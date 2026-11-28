@@ -242,3 +242,29 @@ test('conflicting completed-turn owners remain fail-closed after KO uncertainty 
   assert.deepEqual(tracker.audit().uncertainTurns,[]);
   assert.deepEqual(tracker.audit().uncertainOwnerTurns,[3]);
 });
+
+
+test('owner-completion uncertainty is distinct from KO uncertainty and always fails closed in both seats',()=>{
+  for(const [ownerId,opponentId] of [['A','B'],['B','A']]){
+    const tracker=createKnockoutTurnTracker(0);
+    tracker.markOwnerUncertain(3);
+    tracker.completeTurn(3,ownerId);
+    assert.equal(tracker.snapshotWithTurn(ownerId,opponentId,4),null);
+    assert.deepEqual(tracker.audit().uncertainTurns,[]);
+    assert.deepEqual(tracker.audit().uncertainOwnerTurns,[3]);
+  }
+});
+
+test('mismatched native EndTurnEffect owner is recorded as owner uncertainty, not KO uncertainty',()=>{
+  const {store,a,b}=storeAt(0);
+  const {tracker,uninstall}=installStoreKnockoutTurnTracker(store,{
+    KnockOutEffect,EndTurnEffect,GamePhase
+  });
+  store.state.turn=2;
+  store.reduceEffect(store.state,new EndTurnEffect(b)); // active actor A, claimed owner B
+  tracker.completeTurn(2,a.id); // a later owner receipt must not erase the mismatch
+  assert.equal(tracker.snapshotWithTurn(a.id,b.id,3),null);
+  assert.deepEqual(tracker.audit().uncertainTurns,[]);
+  assert.deepEqual(tracker.audit().uncertainOwnerTurns,[2]);
+  uninstall();
+});
