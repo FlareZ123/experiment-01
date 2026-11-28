@@ -608,3 +608,76 @@ test('setup masks face-down opposing Pokemon without reading physical names',()=
   assert.throws(()=>actorObservation(state,0),
     /Read forbidden setup Active identity/);
 });
+
+
+test('v5 actor view preserves detached set/collector identity and printed tags without reading concealed cards',()=>{
+  const state=fixture();
+  const ownActive=state.players[0].active.getPokemonCard();
+  ownActive.set='UNM';
+  ownActive.setNumber='71';
+  ownActive.stage=2;
+  ownActive.tags=['GX','TAG TEAM'];
+  const ownEnergy=state.players[0].active.energies.cards[0];
+  ownEnergy.set='SVE';
+  ownEnergy.setNumber='59';
+  const ownTool=state.players[0].active.tools[0];
+  ownTool.set='BKT';
+  ownTool.setNumber='137';
+  const ownHand=state.players[0].hand.cards[0];
+  ownHand.set='PHF';
+  ownHand.setNumber='92';
+  const ownDiscard=state.players[0].discard.cards[0];
+  ownDiscard.set='CRE';
+  ownDiscard.setNumber='135';
+  const faceUpPrize=state.players[0].prizes[0];
+  faceUpPrize.faceUpPrize=true;
+  faceUpPrize.cards[0].set='TEU';
+  faceUpPrize.cards[0].setNumber='53';
+
+  const hiddenOpponentHand=state.players[1].hand.cards[0];
+  Object.defineProperties(hiddenOpponentHand,{
+    set:{get(){throw new Error('concealed opponent hand set was read');}},
+    setNumber:{get(){throw new Error('concealed opponent hand number was read');}}
+  });
+  const hiddenOpponentPrize=state.players[1].prizes[0].cards[0];
+  Object.defineProperties(hiddenOpponentPrize,{
+    set:{get(){throw new Error('face-down Prize set was read');}},
+    setNumber:{get(){throw new Error('face-down Prize number was read');}}
+  });
+
+  const view=actorObservation(state,0);
+  assert.deepEqual(view.ownHandIdentities,[{set:'PHF',setNumber:'92'}]);
+  assert.deepEqual(view.ownPublic.active.printingIdentity,{set:'UNM',setNumber:'71'});
+  assert.equal(view.ownPublic.active.printed.stage,2,
+    'native Stage enum remains separate and numeric');
+  assert.deepEqual(view.ownPublic.active.printed.tags,['GX','TAG TEAM'],
+    'native Card.tags remains a distinct printed-tag channel');
+  assert.deepEqual(view.ownPublic.active.evolutionPrintingIdentities,
+    [{set:'UNM',setNumber:'71'}]);
+  assert.deepEqual(view.ownPublic.active.energyIdentities,
+    [{set:'SVE',setNumber:'59'}]);
+  assert.deepEqual(view.ownPublic.active.toolIdentities,
+    [{set:'BKT',setNumber:'137'}]);
+  assert.deepEqual(view.ownPublic.discardIdentities,
+    [{set:'CRE',setNumber:'135'}]);
+  assert.deepEqual(view.ownPublic.prizeSlots[0],
+    {index:0,printing:'Gengar & Mimikyu-GX TEU',
+      printingIdentity:{set:'TEU',setNumber:'53'}});
+  assert.equal(view.opponentPublic.publicHandIdentities,null);
+  assert.deepEqual(view.opponentPublic.prizeSlots[0],{index:0},
+    'face-down Prize identity remains absent');
+  assert.doesNotThrow(()=>protocol.validateActorObservation(view,0));
+
+  const misaligned=JSON.parse(JSON.stringify(view));
+  misaligned.ownHandIdentities.push({set:'PHF',setNumber:'93'});
+  assert.throws(()=>protocol.validateActorObservation(misaligned,0),
+    error=>error.code==='BAD_PRINTING_IDENTITY_ALIGNMENT');
+  const incomplete=JSON.parse(JSON.stringify(view));
+  incomplete.ownHandIdentities[0]={set:null,setNumber:'93'};
+  assert.throws(()=>protocol.validateActorObservation(incomplete,0),
+    error=>error.code==='INCOMPLETE_PRINTING_IDENTITY');
+  const forgedSubtype=JSON.parse(JSON.stringify(view));
+  forgedSubtype.ownPublic.active.printed.tags.push(42);
+  assert.throws(()=>protocol.validateActorObservation(forgedSubtype,0),
+    error=>error.code==='BAD_STRING_ARRAY');
+});
