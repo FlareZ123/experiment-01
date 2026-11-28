@@ -91,3 +91,8 @@ The rank-4 comparison makes the score difference observable as a real choice: wi
 - Require the rank-1 Wobbuffet case to return “No” with exact PHF 36 identity and to fail closed/abstain for an unresolved PHF set-only identity; require PHF 37 to remain non-matching.
 - Keep the original `printing` string unchanged in the public actor contract. If a decision-only canonical string is materialized for legacy policies, retain the original request separately for audit and never derive identity from hidden zones.
 - Defer that integration work until the current candidate-policy convergence gate permits it. This result is a consumer-compatibility blocker, not authorization to open a new branch, dispatch CI/native Store, run a game, or qualify any matchup.
+
+
+## Contract-surface addendum
+
+A further inspection of PR #112's exact branch confirms that the sidecar is also populated as `sourcePrintingIdentity` in prompt provenance and as `actorPrintingIdentity` / `targetPrintingIdentity` on native action-frontier items. Those fields are real inputs available to a future consumer bridge; they were not all exercised by this 12-case matrix. The worker-host gap remains unchanged: the branch does not modify `agent49-policy-worker.cjs`, and the worker still receives the raw request without an identity-aware consumer projection.
