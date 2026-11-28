@@ -206,3 +206,40 @@ test('response options admit a certified older opponent turn on actor extra turn
   receipt.opponentLastTurnOwnerCertified=false;
   assert.deepEqual(previousTurnResponseOptions(view,receipt,()=>true),[]);
 });
+
+
+test('owner-turn KO uncertainty preserves the last opponent KO, while opponent-turn uncertainty fails closed in both seats',()=>{
+  for(const [ownerId,opponentId] of [['A','B'],['B','A']]){
+    const tracker=createKnockoutTurnTracker(0);
+    tracker.record({turn:2,victimPlayerId:ownerId,attackerPlayerId:opponentId,byAttack:true});
+    tracker.completeTurn(2,opponentId);
+    // The owner takes an extra turn. A prevented/unrecorded KO attempt by
+    // that owner can only concern the opponent's Pokémon.
+    tracker.markUncertain(3);
+    tracker.completeTurn(3,ownerId);
+    assert.deepEqual(tracker.snapshotWithTurn(ownerId,opponentId,4),{
+      turn:2,events:[{turn:2,victimPlayerId:ownerId,attackerPlayerId:opponentId,byAttack:true}]
+    });
+    assert.deepEqual(tracker.audit().uncertainTurns,[3]);
+    assert.deepEqual(tracker.audit().uncertainOwnerTurns,[]);
+  }
+  for(const [ownerId,opponentId] of [['A','B'],['B','A']]){
+    const tracker=createKnockoutTurnTracker(0);
+    tracker.record({turn:2,victimPlayerId:ownerId,attackerPlayerId:opponentId,byAttack:true});
+    tracker.completeTurn(2,opponentId);
+    // The same uncertainty on the opponent-owned turn may hide a KO of owner.
+    tracker.markUncertain(3);
+    tracker.completeTurn(3,opponentId);
+    assert.equal(tracker.snapshotWithTurn(ownerId,opponentId,4),null);
+  }
+});
+
+test('conflicting completed-turn owners remain fail-closed after KO uncertainty is owner-scoped',()=>{
+  const tracker=createKnockoutTurnTracker(0);
+  tracker.completeTurn(2,'A');
+  tracker.completeTurn(2,'B');
+  tracker.completeTurn(3,'A');
+  assert.equal(tracker.snapshotWithTurn('B','A',4),null);
+  assert.deepEqual(tracker.audit().uncertainTurns,[]);
+  assert.deepEqual(tracker.audit().uncertainOwnerTurns,[2]);
+});
