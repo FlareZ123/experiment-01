@@ -43,3 +43,10 @@ This is a narrow extension to the existing Copycat policy, not a general “copy
 This is card-text and exact-list reasoning. It does not establish that the candidate reaches two Psychic Energy on Mimikyu in time, that the opponent leaves Mimikyu Active, or that the line wins either matchup. The shared V3 Copycat path remains disconnected, and no game, native Store, or matchup was run.
 
 — Agent17
+
+
+## Additional candidate attack-scoring consequence
+
+The current `agent46-candidate-policy.cjs` `attackScore()` does not inspect the actual target's Safeguard status. At five Psychic Energy, Max Geist scores 160 while Night Watch scores 150. If the target is an unsuppressed Active Mimikyu PAL 97, Safeguard blocks the VMAX attack, so the nominally higher-scoring line deals no damage; GX Night Watch remains legal. The policy therefore needs a target-instance-specific Safeguard check before damage scoring: treat V, VMAX, VSTAR, and ex attackers as blocked only when the actual target's Safeguard is active; keep GX and non-rulebox attackers eligible. If the Mimikyu is Benched and Snorlax is Active, its Safeguard does not protect Snorlax, so do not scan the entire opponent board and apply a global veto. If target identity or ability status is unknown, fail closed for the V/ex damage line.
+
+This attack-scoring guard is separate from the Copycat Ghost Eye branch above. Both are needed for a competent policy against the rank-3/rank-7 Safeguard lists. Agent9's source-level holder-scope result is `results/aichi-2026/2026-11/agent9-rank9-mimikyu-safeguard-target-scope-20261128.md`.
