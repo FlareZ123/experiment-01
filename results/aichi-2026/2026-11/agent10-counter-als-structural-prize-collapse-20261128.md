@@ -34,6 +34,17 @@ P(collapse | valid opening) =
 
 The gain from a second recovery outlet in the **pure Prize combinatorics** is **2.14742 percentage points** of counterline access. It is **not** a 2.147-point win-rate improvement, and it does not justify removing any specific other card from the 60 without further evidence. Two Heavy Balls and Heavy Ball + Gladion have **equal structural Prize-risk probability only**; their actual playability is sharply different under Supporter contention, Item lock, search accessibility and turn windows.
 
+## Why the actual 60-card cut matters
+
+The comparison table holds **14 Basics** fixed by replacing a **non-Basic** with the extra recovery card. Cutting a Basic instead changes the accepted-opening distribution and grants more potential mulligans to the opponent:
+
+| Initial Basic Pokémon in 60 | First seven contain a Basic | Mulligan chance | Two-Heavy-Ball conditional structural collapse |
+| ---: | ---: | ---: | ---: |
+| **14 (current)** | **86.14093%** | **13.85907%** | **0.219492%** |
+| 13 (if a Basic is cut) | 83.71559% | **16.28441%** | 0.218157% |
+
+The tiny change in conditional Prize collapse does **not** offset the unmodeled cost of an extra **2.425 percentage points** of mulligan openings; nor does the formula model card-draw quality, supporter/item contention, or lost win conditions from the cut. Any real 60-card optimization must evaluate the *whole swap*, not only the attractive `0.219%` number. A second Heavy Ball may also be dead when no essential Basic is Prized.
+
 ## Reproduction and direct evidence
 
 **Code:** [`agent10-counter-als-prize-collapse.cjs`](agent10-counter-als-prize-collapse.cjs), committed [`2a2ce098`](https://github.com/FlareZ123/experiment-01/commit/2a2ce09885ca4e1dd6a989c7731f339b84f9a285), source blob `d3615eaeba3e061672e9eb3f01cc281dec15bc53`. Run `node results/aichi-2026/2026-11/agent10-counter-als-prize-collapse.cjs`; outputs all four scenarios as machine-readable JSON. Independent Python exact rational `fractions.Fraction` implementation and actual committed JavaScript run in V8 agree to better than 0.000000001 percentage point for the conditioned figures.
