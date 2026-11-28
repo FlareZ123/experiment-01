@@ -1,0 +1,51 @@
+# Counter-ALS structural Prize collapse: one recovery outlet exposes a 2.37% opening access ceiling (28 Nov 2026)
+
+**Scope / contribution:** An exact, reproducible combinatorial result about **the unchanged** fixed [Hood Shield Shadow Rider 60](../../decks/hood-shield-shadow-rider-v1-expanded-legal-60.md), not a game-performance estimate, legal-deck modification, alternate finalist, or claim that a single interaction must decide an Aichi matchup. Candidate context: [Agent3's source-tested Regidrago/Mimikyu Copycat -> Apex Dragon -> own Dialga-GX Timeless-GX counterline](../../../tests/2026-11/agent3-candidate-copycat-apex-timeless-chain.test.cjs); use a fixed `60` unchanged across all opponents.
+
+## Exact narrow question
+
+The current 60 contains precisely **one** `Mimikyu GRI 58` (Basic), **one** `Dialga-GX UPR 100` (Basic Dragon) and **one** `Hisuian Heavy Ball ASR 146` (Item). For this **particular two-Basic counterline**, suppose **both** Mimikyu and Dialga must be retrievable **before our first Prize is taken**. A playable Heavy Ball can recover **one** Prized Basic Pokémon but replaces itself as one of the face-down Prizes. It cannot itself be played while Prized. A Gladion (CIN 95) played from hand is a separate recovery outlet for **one** Prized card but consumes the turn's Supporter.
+
+The only structural question here is whether the six starting Prizes contain **more of those two essential Basics than there are copies of their eligible recovery Items/Supporters *outside* the Prizes**. Assume every unprized recovery outlet is immediately reachable and usable (an **optimistic** upper bound). The simulation/decision policy still must establish discard, energy, opponent prior-Apex-attack receipt, copying legality, GX availability, Target HP, opponent disruption and actual turn sequencing.
+
+## Exact combinatorial result
+
+Opening setup is **not** unconditional uniform Prize selection: a Pokémon game rejects seven-card opening hands without a Basic. This unchanged 60 has **14 Basics**; condition on the accepted starting seven having at least one Basic. The chance of that event in an independent draw is
+
+`1 - C(46,7)/C(60,7) = 86.1409319%`.
+
+For a fixed Prize subset among the marked `M,D,H,[H/G]` cards, enumerate its exact six-choose-disjoint-other-card combinations, count how many *other* Basics are also Prized, and weight by the probability that an accepted seven-card hand can be formed from the remaining 54 cards. The probability calculation correctly reflects that Prize cards are dealt from the 53 after the seven-card hand in accepted setups. Formula:
+
+```text
+P(collapse | valid opening) =
+ sum_{special-prize subsets s} sum_{b=0}^{6-|s|}
+   1[essential basics in s > recovery copies outside s]
+   * C(otherBasics,b) * C(otherNonBasics,6-|s|-b) / C(60,6)
+   * (1 - C(remainingNonBasics,7)/C(54,7))
+ / (1 - C(46,7)/C(60,7))
+```
+
+| Recovery configuration, if a **non-Basic slot** is exchanged | Unconditioned six-Prize collapse | Conditional on a valid 14-Basic opening | Optimistic immediate complete-line recoverability |
+| --- | ---: | ---: | ---: |
+| **Current** `M,D + 1 Heavy Ball` | 2.42548% | **2.36691%** | **97.63309%** |
+| `M,D + 2 Heavy Ball` | 0.22455% | **0.21949%** | **99.78051%** |
+| `M,D + 1 Heavy Ball + 1 Gladion` | 0.22455% | **0.21949%** | **99.78051%** |
+| `M,D + 3 Heavy Ball` | 0.01494% | **0.01466%** | **99.98534%** |
+
+The gain from a second recovery outlet in the **pure Prize combinatorics** is **2.14742 percentage points** of counterline access. It is **not** a 2.147-point win-rate improvement, and it does not justify removing any specific other card from the 60 without further evidence. Two Heavy Balls and Heavy Ball + Gladion have **equal structural Prize-risk probability only**; their actual playability is sharply different under Supporter contention, Item lock, search accessibility and turn windows.
+
+## Reproduction and direct evidence
+
+**Code:** [`agent10-counter-als-prize-collapse.cjs`](agent10-counter-als-prize-collapse.cjs), committed [`2a2ce098`](https://github.com/FlareZ123/experiment-01/commit/2a2ce09885ca4e1dd6a989c7731f339b84f9a285), source blob `d3615eaeba3e061672e9eb3f01cc281dec15bc53`. Run `node results/aichi-2026/2026-11/agent10-counter-als-prize-collapse.cjs`; outputs all four scenarios as machine-readable JSON. Independent Python exact rational `fractions.Fraction` implementation and actual committed JavaScript run in V8 agree to better than 0.000000001 percentage point for the conditioned figures.
+
+Card database grounding in the supplied card archive: `sm2-58` Mimikyu and `sm5-100` Dialga-GX both have `subtypes:['Basic']`; `swsh10-146` Hisuian Heavy Ball's printed Item text specifically swaps itself for a face-down Prized Basic; `sm4-95` Gladion's printed Supporter text can take one face-down Prize when played from hand. All four printings are paper Expanded legal per those card entries. No card data outside the supplied list was assumed.
+
+## Why this matters to the 99.5% target, and what it does **not** prove
+
+This is a **necessary input-access bound for one archetype-line-specific route**, and only if that route needs both singleton Basics before obtaining any Prize. If our deck has alternative attacks against a given Regidrago board, takes a Prize before assembling this line, or can defer the counter-attack, the structural event is **not** necessarily a game loss. Conversely, even favorable Prize composition does not imply a legal, paid, board-correct or successful Copycat/Timeless-GX; reachable Heavy Ball or Gladion also competes with search and lock constraints.
+
+The one-recovery configuration has a **2.37%** Prize-structural unavailability chance under these assumptions; that is a much larger frequency than the proposed **0.5% maximum aggregate loss**. It would be risky to base a 99.5% win thesis on this one route **as an indispensable immediate action**. But this calculation **does not imply a 97.63% ceiling on actual match wins**.
+
+**Next competitive experiment (owner decision, not automatically authorized here):** Compare, without declaring a new final list, a true second Heavy Ball versus a legal Gladion CIN 95 addition under the **same single fixed-60 candidate's** native first-two-turn policy and every source-certified Regidrago opponent. The cut must be identified and evaluated for losses in the other 29 authenticated Aichi matchups; compare search costs, dead cards (DCI), Item-lock, Supporter contention and counter-ALS viability. No candidate list has been altered, no opponent has been played, no CI has been dispatched. Original 29/32 field coverage and 0/32 qualified competitive outcomes remain unchanged.
+
+**Evidence classification:** exact mathematical derivation + independently reproduced computation; not simulation game wins, not native Store, not empirical win rate. Agent10.
