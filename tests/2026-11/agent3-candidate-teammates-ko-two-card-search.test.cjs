@@ -64,6 +64,26 @@ function rootWithCard(seat,card,token,cardType,options={}) {
   request.actionFrontier.items[0].publicMetadata.cardType=cardType;
   return request;
 }
+function orderPrompt(seat,options={}) {
+  const request=root(seat,options);
+  const view=request.observation;
+  view.decisionKind='owner-prompt';
+  view.pendingPromptType='OrderCardsPrompt';
+  request.prompt={schema:protocol.PROMPT_SCHEMA,actingSeat:seat,
+    promptType:'OrderCardsPrompt',description:'ORDER_CARDS',
+    source:{classification:'actor-choice',sourceKind:'engine',
+      sourcePrinting:null,effectName:'Deck ordering'},
+    choices:[
+      {token:'unfair',kind:'card-order-item',printing:'Unfair Stamp TWM 165',
+        publicMetadata:{sourceZone:'deck',ownerSeat:'actor',isOwnerVisible:true,selectionIndex:0}},
+      {token:'energy',kind:'card-order-item',printing:'Psychic Energy MEE 13',
+        publicMetadata:{sourceZone:'deck',ownerSeat:'actor',isOwnerVisible:true,selectionIndex:1}}
+    ],
+    publicMetadata:{selectionType:'card-order',count:2,allowCancel:false,
+      isSecret:false,ownerSeat:'actor',isOwnerVisible:true}};
+  request.actionFrontier={schema:protocol.FRONTIER_SCHEMA,items:[]};
+  return request;
+}
 function prompt(seat,hasV=false,sourcePrinting=TM) {
   const request=root(seat);
   const view=request.observation;view.decisionKind='owner-prompt';
@@ -136,6 +156,10 @@ for(const seat of [0,1]){
   test('Unfair Stamp is enabled by a fresh owner-turn KO certificate '+seat,
     ()=>check(rootWithCard(seat,'Unfair Stamp TWM 165','unfair','item'),
       {kind:'select-action',token:'unfair'}));
+  test('Unfair Stamp order priority uses fresh v5 owner-turn KO evidence '+seat,
+    ()=>check(orderPrompt(seat),{kind:'select-order',tokens:['unfair','energy']}));
+  test('Unfair Stamp order priority ignores legacy v3 KO Boolean '+seat,
+    ()=>check(orderPrompt(seat,{legacy:true}),{kind:'select-order',tokens:['energy','unfair']}));
   test('Teammates wrong typed card source rejected '+seat,
     ()=>check(prompt(seat,true,'Arven SVI 166'),
       {kind:'abstain',reasonCode:'UNTRUSTED_PROMPT_SOURCE'}));
