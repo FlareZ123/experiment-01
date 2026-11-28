@@ -70,7 +70,20 @@ A faster alternative in a Hood-containing list is **Hood on Lillie's Clefairy ex
 
 Tool Jammer v2 is not a direct replacement for the Stage2 attack: it suppresses opposing Tool effects on the Active Pokémon, including Stealthy Hood, but does not itself turn off BUS Vileplume's Ability. It can open the Dusclops Ability line; it does not make a Basic attacker ignore the BUS lock.
 
-## 5. Decision and evidence boundary
+## 5. Candidate's three-Prize answer to Mega Absol
+
+The engine-KO line is not one-sided. The candidate has a high-value counterline against a 280-HP Mega Absol:
+
+- Dusknoir's **Cursed Blast** places 130 damage on the opponent's Pokémon and Knocks Out Dusknoir (the opponent takes one Prize).
+- Mewtwo & Mew-GX's printed **Miraculous Duo-GX** deals 200, taking Mega Absol from 130 to 330 damage and Knocking it Out for three Prizes. This is a favorable one-Prize-for-three-Prize exchange if the GX attack remains unused.
+- Miraculous Duo-GX is printed on Mewtwo & Mew-GX; it does not require Perfection, so Garbotoxin does not suppress the attack itself. It costs [P][P][C]; if New Moon is suppressed and Wondrous is still active, the extra Colorless makes four Energy units. The v10 list has six Energy cards. One additional Energy beyond the attack cost turns on the printed heal-all-Pokémon effect.
+- Mewtwo & Mew-GX has 270 HP and Psychic Weakness, not Darkness Weakness. Claw of Darkness's 200 damage does not Knock it Out in one hit; Miraculous Duo-GX can heal that damage if at least one extra Energy is attached.
+
+The key gate is **Cursed Blast availability**. Under active Garbotoxin, the candidate needs Hood on Dusknoir or to remove/suppress the Garbodor Tool/Ability. Hood on Dusknoir leaves New Moon exposed; Hood on Lunatone preserves New Moon but leaves Cursed Blast suppressed, with Shadow Bind still available. The candidate may also use its Field Blower/Cologne routes when Items are available. The rank16 Budew Item lock makes sequencing important. The GX allowance must remain unused; spending it on Horror House-GX removes this three-Prize punish.
+
+This makes the relevant rank11/rank16 test a **race between Mega Absol's engine-targeting attack and the candidate's Cursed Blast → Miraculous Duo-GX prize trade**, not an assumed one-sided engine break. Agent1's v3 finisher policy already models the conditional 130+200 line; the decision to reserve the GX attack versus spend it on Horror House is the strategic question to test. No frequency or game result is inferred here.
+
+## 6. Decision and evidence boundary
 
 For the next owner-authorized comparison, preserve the same fixed 60 and separate the tests:
 
