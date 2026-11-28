@@ -859,7 +859,7 @@ test('Underworld Door AttachEnergyPrompt stubbed projection contract projects ac
   const SuperType={ENERGY:9};
   class EnergyCard {
     constructor(name,energyType,provides){
-      this.name=name;this.fullName=name+' SVE';this.set='SVE';this.setNumber='59';
+      this.name=name;this.fullName=name+' CRE';this.set='CRE';this.setNumber='232';
       this.energyType=energyType;this.provides=provides;
     }
   }
@@ -886,13 +886,17 @@ test('Underworld Door AttachEnergyPrompt stubbed projection contract projects ac
     actor.hand.cards=[darknessEnergy,psychicEnergy,specialPsychicEnergy];
     const nonPsychic=pokemon('Non-Psychic base, non-Psychic dynamic');
     nonPsychic.dynamicTypes=[CardType.FIGHTING];
-    const dynamicPsychic=pokemon('Dynamic Psychic target',false);
-    dynamicPsychic.set='SIT';
-    dynamicPsychic.setNumber='62';
+    const dynamicPsychic=pokemon('Mewtwo & Mew-GX UNM');
+    dynamicPsychic.name='Mewtwo & Mew-GX';
+    dynamicPsychic.set='UNM';
+    dynamicPsychic.setNumber='71';
     dynamicPsychic.dynamicTypes=[CardType.PSYCHIC];
     const dynamicNonPsychic=pokemon('Dynamic non-Psychic target',true);
     dynamicNonPsychic.dynamicTypes=[CardType.FIGHTING];
-    const printedPsychic=pokemon('Printed Psychic target',true);
+    const printedPsychic=pokemon('Gengar & Mimikyu-GX TEU');
+    printedPsychic.name='Gengar & Mimikyu-GX';
+    printedPsychic.set='TEU';
+    printedPsychic.setNumber='53';
     printedPsychic.dynamicTypes=[CardType.PSYCHIC];
     actor.bench=[
       slot(nonPsychic),slot(dynamicPsychic),slot(dynamicNonPsychic),slot(printedPsychic),slot()
@@ -936,15 +940,15 @@ test('Underworld Door AttachEnergyPrompt stubbed projection contract projects ac
     assert.equal(projection.promptProjection.choices.length,2);
     assert.deepEqual(projection.promptProjection.choices.map(choice=>choice.publicMetadata.benchIndex),[1,3]);
     assert.deepEqual(projection.promptProjection.choices[0].printingIdentity,
-      {set:'SVE',setNumber:'59'});
+      {set:'CRE',setNumber:'232'});
     assert.deepEqual(projection.promptProjection.choices[0].targetPrintingIdentity,
-      {set:'SIT',setNumber:'62'});
+      {set:'UNM',setNumber:'71'});
     assert.deepEqual(projection.promptProjection.choices.map(choice=>choice.label),[
-      'Attach Psychic Energy SVE to Bench 2: Dynamic Psychic target',
-      'Attach Psychic Energy SVE to Bench 4: Printed Psychic target'
+      'Attach Psychic Energy CRE to Bench 2: Mewtwo & Mew-GX UNM',
+      'Attach Psychic Energy CRE to Bench 4: Gengar & Mimikyu-GX TEU'
     ]);
     assert.equal(projection.promptProjection.choices.some(choice=>
-      choice.printing==='Darkness Energy SVE'),false);
+      choice.printing==='Darkness Energy CRE'),false);
     assert.equal(projection.promptProjection.choices.some(choice=>
       choice.label.includes('Non-Psychic')),false);
     const selectedToken=projection.promptProjection.choices[0].token;
@@ -977,7 +981,7 @@ test('Underworld Door AttachEnergyPrompt stubbed projection contract projects ac
     const forgedChoice={
       ...projection.promptProjection.choices[0],
       token:'forged-non-psychic-target',
-      label:'Attach Psychic Energy SVE to Bench 1: Non-Psychic target',
+      label:'Attach Psychic Energy CRE to Bench 1: Non-Psychic target',
       publicMetadata:{
         ...projection.promptProjection.choices[0].publicMetadata,
         choiceIndex:projection.promptProjection.choices.length
@@ -1000,7 +1004,8 @@ test('Underworld Door AttachEnergyPrompt stubbed projection fails closed when a 
   const CardType={PSYCHIC:5,FIGHTING:7};
   const SuperType={ENERGY:9};
   class EnergyCard {
-    constructor(){this.name='Psychic Energy';this.fullName='Psychic Energy SVE';
+    constructor(){this.name='Psychic Energy';this.fullName='Psychic Energy CRE';
+      this.set='CRE';this.setNumber='232';
       this.energyType=EnergyType.BASIC;this.provides=[CardType.PSYCHIC];}
   }
   class CheckPokemonTypeEffect {
@@ -1036,7 +1041,8 @@ test('Underworld Door AttachEnergyPrompt stubbed projection exposes a cancel-onl
   class EnergyCard {
     constructor(){
       this.name='Psychic Energy';
-      this.fullName='Psychic Energy SVE';
+      this.fullName='Psychic Energy CRE';
+      this.set='CRE';this.setNumber='232';
       this.energyType=EnergyType.BASIC;
       this.provides=[CardType.PSYCHIC];
     }
@@ -1223,12 +1229,15 @@ test('cloned prompt validation requires the cloned Store to settle the exact pen
 test('prompt source and actor-visible card choices carry exact native printing identity',()=>{
   const state=makeState();
   const source=state.players[0].discard.cards[0];
-  source.set='CRE';
-  source.setNumber='135';
+  source.fullName='Quick Ball SSH';
+  source.set='SSH';
+  source.setNumber='179';
   const first=state.players[0].deck.cards[0];
+  first.fullName='Battle Compressor Team Flare Gear PHF';
   first.set='PHF';
   first.setNumber='92';
   const second=state.players[0].deck.cards[1];
+  second.fullName="Team Rocket's Handiwork FCO";
   second.set='FCO';
   second.setNumber='112';
   const prompt=basePrompt(ChooseCardsPrompt,state,{
@@ -1239,8 +1248,9 @@ test('prompt source and actor-visible card choices carry exact native printing i
     prompt,state,actorSeat:0,native,
     provenanceHook:provenance(source,'Quick Ball')
   });
+  assert.equal(projection.promptProjection.source.sourcePrinting,'Quick Ball SSH');
   assert.deepEqual(projection.promptProjection.source.sourcePrintingIdentity,
-    {set:'CRE',setNumber:'135'});
+    {set:'SSH',setNumber:'179'});
   assert.deepEqual(projection.promptProjection.choices[0].printingIdentity,
     {set:'PHF',setNumber:'92'});
   assert.deepEqual(projection.promptProjection.choices[1].printingIdentity,
