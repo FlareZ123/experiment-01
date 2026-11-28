@@ -156,6 +156,9 @@ for(const seat of [0,1]){
   test('Unfair Stamp is enabled by a fresh owner-turn KO certificate '+seat,
     ()=>check(rootWithCard(seat,'Unfair Stamp TWM 165','unfair','item'),
       {kind:'select-action',token:'unfair'}));
+  test('Unfair Stamp is not enabled by known-empty v5 KO history '+seat,
+    ()=>check(rootWithCard(seat,'Unfair Stamp TWM 165','unfair','item',{knockout:false}),
+      {kind:'select-action',token:'pass'}));
   test('Unfair Stamp order priority uses fresh v5 owner-turn KO evidence '+seat,
     ()=>check(orderPrompt(seat),{kind:'select-choices',tokens:['unfair','energy']}));
   test('Unfair Stamp order priority ignores legacy v3 KO Boolean '+seat,
