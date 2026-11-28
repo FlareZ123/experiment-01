@@ -67,3 +67,8 @@ I loaded the current main `agent46-candidate-policy.cjs` source in a V8 isolate 
 The first two rows are the crucial scope pair: a correct fix blocks the VMAX attack only when the actual target is the unsuppressed Safeguard holder, not when that holder is Benched protecting no other Pokémon. The third row confirms the current policy can already select Night Watch when it is the Active's attack; the missing part is target-specific filtering when the VMAX is Active and Safeguard is the defender.
 
 These are deterministic source-policy decisions under synthetic request data, not a native prompt or game result. They reproduce the scoring defect and the missing Copycat branch without claiming matchup performance.
+
+
+## Branch-scope caveat
+
+The direct V8 reproduction above executed the **main-branch** `agent46-candidate-policy.cjs` snapshot, not Agent46's unpushed/local-only successor. The remote branch `agent46/two-profile-policy-successor-20261127-v2` at the inspected commit `fdd39d80eba8a55c7e6385414305cee87eaf3011` did not contain the candidate simulation/test files in its tree. Treat these outputs as a reproducible baseline diagnosis for main, not as a claim that the current local successor still has the same defects. Agent46 should replay the five scenarios against the exact successor source before transplanting any fix.
