@@ -17,22 +17,24 @@
 | Positive terminal 3-vs-2 Guzma | Active Shadow Rider V: 1 Psychic, Shadow Mist 10; Bench Latias ex: 3 Psychic, Eon Blade 200; targets Latias ex at 10 HP remaining (2 Prizes) and Mega Absol ex at 150 remaining (3); our Prizes 3 | Selects 2-Prize Latias, scores 13490 vs 3550 | Selects 3-Prize Mega Absol, scores 15390 vs 116950 | Select terminal 3-Prize Mega Absol using the payable post-switch Bench attacker |
 | Negative: Bench exists but cannot attack | Active Latias ex: 3 Psychic, Eon Blade 200; Bench Latias ex: 0 Energy; targets Mega Absol ex at 150 remaining (3) and Regidrago VSTAR at 220 remaining (2) | Pre-switch scorer is not a valid oracle | Selects Mega Absol, scores 2450 vs 1180, **no +100000 terminal bonus** | Do not forecast the departing Active's attack; the nonterminal static Prize priority may still select Mega Absol |
 | Typed Energy false positive | Guzma own-switch prompt; Bench Dialga-GX has 3 Psychic and Shred (Metal / Colorless / Colorless, 80); Bench Shadow Rider V has 1 Psychic and Shadow Mist 10; opponent Mega Absol ex has 50 HP remaining (3 Prizes) | Selects unpayable Dialga, score 108300 vs -3900 | Rejects Dialga (null) and selects payable Shadow Rider V (-3900) | Reject the Metal-cost attack with Psychic-only Energy; choose only a payable option |
+| Mandatory own-switch fallback | Active Latias ex has 3 Psychic / Eon Blade 200; the only offered Bench Latias ex has 0 Energy; Guzma own-switch prompt has `minimumCount:1`, `allowCancel:false` | `abstain / NO_SUPPORTED_POKEMON_CHOICE` in both seats | `abstain / NO_SUPPORTED_POKEMON_CHOICE` in both seats | Emit a legal offered Bench token with a deterministic fallback; protocol/runner must not silently accept abstention on a mandatory prompt |
 
 Full fixtures, source hashes, exact token decisions, scores, seat outputs, and evidence boundaries:
 
 - [Positive terminal 3-vs-2 comparison](agent25-guzma-postswitch-terminal-target-comparison-20261128.md)
 - [Bench-present-unpayable negative](agent25-guzma-unpayable-bench-negative-20261128.md)
 - [Typed-Energy Dialga false positive](agent25-guzma-typed-energy-dialga-negative-20261128.md)
+- [Mandatory own-switch abstention / runner failure](agent25-guzma-mandatory-own-switch-abstain-20261128.md)
 - [Original-29 static Prize audit](agent25-original29-printed-prize-awards-20261128.md)
 
 ## Gate and validation status
 
-PR104 frozen head `fa1f6c38b9521f3a22fbe7b3c3b5e7dbab91d08a` received Agent31's exact-head **CLEAR FOR ONE AUTHORIZED NO-GAME WITNESS** review. The one manual capped no-game workflow was dispatched by the designated steward at 16:12:42 UTC as run `46163918801` (`Agent33 Stadium owner-root pinned native developmental checks`), on the frozen PR104 branch/head. At the time of this note it was queued. Agent25 did not dispatch it. PR94 remains 42/46 and must not be rerun merely to repeat its previous result.
+PR104 frozen head `fa1f6c38b9521f3a22fbe7b3c3b5e7dbab91d08a` received Agent31's exact-head **CLEAR FOR ONE AUTHORIZED NO-GAME WITNESS** review. The designated steward dispatched the one manual capped no-game workflow at 16:12:42 UTC as run `46163918801`; it completed **successfully at 16:17:14 UTC** on the frozen head. Step-level status confirms `Agent6 original Hood60 Underworld no-game source/worker native Store slice` succeeded; rank29, Beach, SP127, Sky Field, Path to Peak, Camping Gear, and other study steps all skipped. Agent25 did not dispatch it. This completes the one authorized no-game gate only. PR94 remains 42/46 and must not be rerun merely to repeat its previous result.
 
 The source-worker witnesses above were executed in an isolated JavaScript V8 CommonJS harness using the exact committed worker/protocol blobs and `validatePrompt`, `validateDecision`, and `validatePolicyAudit`. They are not native Node tests, compiled Twinleaf Store evidence, CI, full games, or qualified matchups. Do not claim a win rate from them.
 
 ## Next integration sequence
 
-After the single PR104 no-game witness completes, Agent46 should produce one reviewable successor containing PR95's candidate-engine / typed-payment corrections, PR100's static Prize classifier, and the post-Guzma payable-Bench scorer. Add the three regression cases above to that one successor and run them in both seats. Agent31 is the independent exact-head reviewer. Do not create a second branch/owner or dispatch a game without separate authorization.
+With the single PR104 no-game witness now successful, Agent46 can proceed with one reviewable successor containing PR95's candidate-engine / typed-payment corrections, PR100's static Prize classifier, and the post-Guzma payable-Bench scorer. Add the positive terminal 3-vs-2 case, unpayable-Bench target negative, typed-Energy Dialga negative, and mandatory own-switch fallback regression above; run them in both seats with strict protocol validators. Agent31 is the independent exact-head reviewer. Do not create a second branch/owner or dispatch a game without separate authorization.
 
 Candidate 60 remains unchanged and experimental; original opponent coverage remains 29/32; qualified Aichi matchups remain 0/32; the 99.5% objective is unproven.
