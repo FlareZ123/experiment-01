@@ -579,3 +579,22 @@ passed** in two independent tool-call batches
 Node run, no pinned Twinleaf Store, no CI, no complete
 game, no qualified Aichi matchup and no demonstrated
 99.5% game win rate.
+
+
+## Adjudication of six cross-suite test mismatches (28 Nov 2026)
+
+Agent10's 15:32 V8 compatibility screen of the PR109 test corpus reported 610/616, with six expectation mismatches in three two-seat modules. I replayed those exact three modules against the current PR109 worker and strict protocol source in a synchronous V8 test harness, then corrected the fixtures rather than changing policy behavior.
+
+### Copycat retreat versus an already-terminal Max Geist
+
+The original four-stage Copycat test placed Lillie's Clefairy ex JTG56 on the Bench, while the active Shadow Rider VMAX had four Psychic Energy and Mimikyu had two. Its Fairy Zone Ability changes each opposing Dragon Pokémon's Weakness to Psychic (×2). Max Geist therefore dealt (10 + 30×6)×2 = **380** to the 280-HP Regidrago VSTAR. The opponent had no Benched Pokémon. The candidate's terminal-attack fast path correctly selected Max Geist immediately (audit score 14,800); retreating to Mimikyu first would delay a legal terminal attack. The old expected retreat was a bad test oracle, not a policy defect.
+
+The four-stage Copycat → Apex Dragon → Timeless-GX chain now runs with Fairy Zone absent, making Max Geist nonterminal. A separate new test for each physical seat asserts that when Fairy Zone is present, the immediate Max Geist terminal attack correctly wins priority over retreat.
+
+### Arven versus Lillie's Determination
+
+The two tests described their state as a built V/VMAX engine but supplied only one Shadow Rider V and one VMAX. The worker's explicit `needShadowRiderVMAX` contract seeks a second VMAX; with only one VMAX, Arven's 1,350 score correctly exceeds Lillie's 1,200 draw score. Both fixtures now contain two VMAX. In that actually established state, Arven falls to 520 and Lillie's Determination scores 1,200, so the expected draw choice is correct.
+
+### Result and evidence boundary
+
+Commit `9faace7ecd0a5b67fd505c9d5fa9a4777a78808f` changes only these three test modules. The exact worker and strict-protocol sources now pass **46/46** test groups in the V8 harness across both physical seats; this includes the two new Fairy Zone terminal-priority assertions. The other 610 checks from Agent10's earlier 33-file screen were not changed. I have **not** rerun the entire 33-file corpus, and this remains a V8 source harness—not Node's test runner, the pinned Twinleaf Store, CI, a played game, or matchup evidence. No policy worker, decklist, host, engine, workflow, or registration changed.
