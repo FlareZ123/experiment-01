@@ -49,3 +49,12 @@ I also implemented the tag-presence contract on the same PR branch (without chan
 - Commit `a31a8d4b4e780ce535379aa1cde081231496cbca`: tests the strict v5 option and missing-tags rejection; v5 seat fixtures validate with the option, and the existing stripped v4 fixture still validates without it.
 
 This is limited to the source-required printed-tag channel and does not implement the separate Stage strictness or mandatory-prompt abstention fixes. No CI was dispatched.
+
+## Strict numeric Stage validation contributed
+
+Following the exact pinned Stage enum verification above, I also committed a small v5-only strictness fix to the same PR branch:
+
+- `3d8f9ea045101dd214a397de042b2497eb3c79f3`: `validateRequest` now passes `requireNativeStage:true` for the v5 observation schema; visible Pokémon Stage must be null or a safe integer in the pinned 0–11 enum range. Legacy v4 retains the existing scalar-compatible behavior.
+- `5ab2164e1153fdbb42de2399fd5befdd436f22c3`: tests reject string, boolean and out-of-range Stage under the v5 option, and exercise valid old Mega Stage.MEGA=9 / modern Mega Stage.BASIC=2 alongside the exact raw tag pair.
+
+The strict tag-presence and strict Stage changes are separate options and only enabled for v5 at the request boundary. No CI was dispatched.
