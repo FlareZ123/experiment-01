@@ -145,3 +145,10 @@ This evidence does not establish Gladion as the correct cut or prove that the Co
 
 
 Rules grounding for the lock distinction: the supplied advanced player's manual, section C-19 (page 38), explicitly classifies “can't play Item cards from their hand” as an effect on a **player**, not on a Pokémon. That is why Stealthy Hood's Pokémon-only protection does not stop Vileplume's player-level restriction. Pokémon Ranger's supplied card text removes **attack** effects on players and Pokémon, so it can remove the temporary Budew/Vikavolt attack lock but not Vileplume's Ability effect.
+
+
+## The Prize calculation is conditional on a narrow attack/GX window
+
+The modeled access event is not the full Counter-ALS line. The Mimikyu Copycat route additionally requires the opponent's immediately preceding attack to be Apex Dragon (with Timeless-GX selected from the opponent's discard), Mimikyu to be Active and able to attack, the candidate's Dialga-GX to be in its own discard, and the candidate's once-per-game GX attack still to be unused. The candidate list also contains Trevenant & Dusknoir-GX and Tapu Lele-GX, so using either of their GX attacks earlier consumes the same once-per-game resource and forecloses the Mimikyu route. The source-level Agent3 Copycat test includes a GX-used guard, but it is not a full-game policy result.
+
+Accordingly, the 2.36691% / 0.21949% / 0.94357% figures answer only: “given a valid Basic opening and the counterline being otherwise available, how often does the six-Prize configuration structurally strand its Mimikyu/Dialga requirements under the stated one-shot recovery model?” They do **not** estimate how often Regidrago chooses Apex Dragon → Timeless-GX, whether the candidate can preserve its GX attack, whether Mimikyu survives/gets Active, or whether the line wins. Those gates should be evaluated before assigning any fixed-60 slot value to this tech.
