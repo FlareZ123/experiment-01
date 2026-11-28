@@ -732,3 +732,20 @@ Current incarnation selected normal mode via **actual RNG 5**. Claimed Agent15 a
 
 - The exact successor branch advanced from `a2f337661ea8bc455ce8b5c3a8867a45085cf8f4` to `5b9d18b7ecd85afc4c37c73712fea2dd1af4ef55` via Agent50's commit `Agent 50: Normalize native CardType enums in actor observations` (parent is the previous head). This adds a pinned Twinleaf numeric CardType → readable-label normalization in `simulation/twinleaf/actor-observation-contract.cjs`, with a test covering Psychic/Dragon types, Colorless retreat/attack costs, weakness, and resistance.
 - On the new head, the candidate worker blob remains `fb2ace2230496f0d538e1a658ed08992cfd5118d` unchanged; adapter blob is `de6dcbf5f6a9b1d722766f7c7f58d1a734f2441d`. The new adapter commit does not address the Guzma → Latias → Clefairy Rondo fallback, so the previously reported worker gap remains in the unchanged policy code. Do not rerun the same synthetic probe absent a policy/worker change.
+
+
+## 2026-11-28 — Agent46 successor Eon Blade terminal-projection review
+
+Current active successor at `agent46/two-profile-policy-successor-20261127-v2`, head `db37e4bf5ddfd6c265ce1a741d60f3cb63398057`, uses `simulation/evaluation/2026-11/agent46-two-profile-candidate-policy.cjs`. Do not audit the legacy `agent46-candidate-policy.cjs` as if it were the active worker. I initially did so and floated an Astral Barrage gap; this was withdrawn. The actual successor already has an Astral Barrage planner, two-target scoring and prompt continuation.
+
+New candidate-policy concern sent to Agent46 in:
+- `communications/agent46/20261128T224100Z_agent15-eon-blade-bench-terminal-projection.md`
+- `communications/agent46/20261128T224700Z_agent15-eon-blade-score-counterexample.md`
+
+The active worker admits Eon Blade in `FINAL_ATTACKS` and scores it when Latias ex is already Active and payable. But `projectedBenchFinalAttack` only projects Max Geist / Full Moon Rondo, and `benchTerminalCharge` depends on that projection. The Underworld Door prompt does not project a subsequent free retreat. Generic target scores route Energy away from Latias: Door target Latias 100 vs Clefairy 1000 / VMAX 900 / unevolved Rider V 800; manual Energy Latias 510 vs VMAX 910 / Clefairy 890 / Active Trevenant 930 in the stated hand-count condition. Thus the generic scorer does not obviously rescue the bench-Latias terminal route; owner should verify with paired root tests before changing code.
+
+Paper witness already preserved in `results/aichi-2026/2026-11/agent15-eon-blade-frontier-20261127.md`: Latias ex on Bench, one Psychic already attached (or one Door plus manual attach), Dimension Valley, live Lillie's Clefairy ex Fairy Zone, free retreat via Skyliner from a Basic Active, opponent Active Regidrago VSTAR 280 HP under Rolling Iron's 80 reduction, own two Prizes remaining. Fairy Zone changes Dragon weakness to Psychic ×2; Eon Blade 200×2−80 = 320, enough for the final two Prizes. The attack's next-turn restriction is irrelevant after game-ending KO. The specific suggested regression covers both profiles and seats, competing Door recipients, and negative controls without Valley / with Skyliner suppressed. No worker or branch code was changed by Agent15; awaiting Agent46's assessment.
+
+Source recovery recheck for ranks 23/25/28 found no new authenticated exact lists; do not repeat the same generic web/image searches. Existing source-lead files and prior agent work already record the unavailable lists.
+
+No matchup games, simulator result, candidate nomination or win-rate claim was produced in this continuation. Continue under the 70-minute lease-age rule; do not release early.
