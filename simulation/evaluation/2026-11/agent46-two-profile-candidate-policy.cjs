@@ -828,19 +828,24 @@ function hasEffectiveStealthyHood(target, view, targetSeat) {
   return true;
 }
 
-function weaknessMultiplier(attacker, target, view, attackerSeat='actor') {
+function applyWeaknessToDamage(baseDamage, attacker, target, view, attackerSeat='actor') {
+  const base = Number.isFinite(baseDamage) ? Math.max(0, baseDamage) : 0;
+  if (base === 0) return base;
   const types = attacker?.printed?.types ?? [];
   const targetSeat=attackerSeat==='actor'?'opponent':'actor';
   if (isDragon(target) && fairyZoneStatusForSeat(view,attackerSeat) === true &&
       hasEffectiveStealthyHood(target, view, targetSeat) === false)
-    return types.includes('Psychic')?2:1;
+    return types.includes('Psychic') ? base * 2 : base;
   const weakness = (target?.printed?.weakness ?? []).find(row =>
     types.includes(row.type));
-  if (!weakness || weakness.value === null) return 1;
-  const value = String(weakness.value);
-  if (value.includes('2')) return 2;
-  const numeric = Number.parseFloat(value);
-  return Number.isFinite(numeric) && numeric > 1 ? numeric : 1;
+  if (!weakness) return base;
+  // Twinleaf Weakness.value is optional: undefined/null means x2; a number is
+  // an additive +N modifier, not a multiplier.
+  if (weakness.value == null) return base * 2;
+  if (typeof weakness.value === 'string' &&
+      ['x2','×2'].includes(weakness.value.trim().toLowerCase())) return base * 2;
+  const bonus = Number(weakness.value);
+  return Number.isFinite(bonus) && bonus > 0 ? base + bonus : base;
 }
 
 function resistancePenalty(attacker, target) {
@@ -943,9 +948,8 @@ function estimatedDamage(attacker, attack, view, target, ignoreWeakness=false) {
   if(d&&(d.beforeWeaknessReduction===null||d.reduction===null))return null;
   const pre=Math.max(0,base-(a?.outgoingReduction??0)-(d?.beforeWeaknessReduction??0));
   const bypass=attack.name==='Energy Drive'||attack.name==='Mind Shock';
-  const multiplier=bypass||ignoreWeakness?1:weaknessMultiplier(attacker,target,view);
-  if(multiplier===null)return null;
-  let damage=Math.max(0,pre*multiplier-(bypass?0:resistancePenalty(attacker,target))-(a?.outgoingAfterWeaknessReduction??0));
+  const afterWeakness=bypass||ignoreWeakness?pre:applyWeaknessToDamage(pre,attacker,target,view);
+  let damage=Math.max(0,afterWeakness-(bypass?0:resistancePenalty(attacker,target))-(a?.outgoingAfterWeaknessReduction??0));
   if(d?.reduction>0){
     const applies=d.reductionFilter==='none'?true:filterMatchesAttacker(d.reductionFilter,attacker);
     if(applies===null)return null;
@@ -1914,7 +1918,8 @@ function visibleCounterattackThreat(view,slot){
     if(view.opponentPublic.publicTurnRestrictions?.alteredCreationDamage===true)base+=30;
     if(!temple)base=Math.max(0,base-20*opponent.energies.filter(e=>hasName(e,'Double Turbo Energy')).length);
     const bypass=a.name==='Energy Drive'||a.name==='Mind Shock';
-    return Math.max(0,base*(bypass?1:weaknessMultiplier(opponent,slot,view,'opponent'))-(bypass?0:resistancePenalty(opponent,slot)));
+    const afterWeakness=bypass?base:applyWeaknessToDamage(base,opponent,slot,view,'opponent');
+    return Math.max(0,afterWeakness-(bypass?0:resistancePenalty(opponent,slot)));
   }));
 }
 function acerolaTargetScore(view,slot){
@@ -4994,7 +4999,7 @@ Object.defineProperty(module.exports, '__test', {
     viewAfterRemovingAbilityStadiums, fieldBlowerHoodBlocksFairyZone,
     paleMoonExtraPsychicAvailable, paleMoonRetreatStatus, paleMoonScore,
     publicEnergySupply, publicEnergyCanPay,
-    projectedStadium, usefulCandidateStadium, chooseEnergyPayment, weaknessMultiplier, stealthyHoodTargetScore,
+    projectedStadium, usefulCandidateStadium, chooseEnergyPayment, applyWeaknessToDamage, stealthyHoodTargetScore,
     isBasicPokemon, isUltraBeast, isRuleBoxPokemon, prizeLiability, ownRetreatCost, effectiveAbilityStatus,
     afterRangerAttackEffectClear, usefulRanger
   })

@@ -145,7 +145,23 @@ function runRoot(seat, profile, view, actions) {
 function paired(name, fn) {
   for (const seat of [0, 1]) {
     for (const profile of PROFILES) {
-      test(name + ' / ' + profile.profileId + ' / seat ' + seat, () => fn(seat, profile));
+      test('pinned Weakness defaults to x2 and explicit values are additive', () => {
+  const attacker = pokemon({ printing: 'Psychic attacker', types: ['Psychic'] });
+  const target = pokemon({ printing: 'Grass defender', types: ['Grass'] });
+  target.printed.weakness = [{ type: 'Psychic' }];
+  assert.equal(worker.__test.applyWeaknessToDamage(90, attacker, target, {}, 'actor'), 180);
+  target.printed.weakness = [{ type: 'Psychic', value: null }];
+  assert.equal(worker.__test.applyWeaknessToDamage(90, attacker, target, {}, 'actor'), 180);
+  target.printed.weakness = [{ type: 'Psychic', value: 20 }];
+  assert.equal(worker.__test.applyWeaknessToDamage(90, attacker, target, {}, 'actor'), 110);
+  target.printed.weakness = [{ type: 'Psychic', value: 0 }];
+  assert.equal(worker.__test.applyWeaknessToDamage(90, attacker, target, {}, 'actor'), 90);
+  target.printed.weakness = [];
+  assert.equal(worker.__test.applyWeaknessToDamage(90, attacker, target, {}, 'actor'), 90);
+  assert.equal(worker.__test.applyWeaknessToDamage(0, attacker, target, {}, 'actor'), 0);
+});
+
+test(name + ' / ' + profile.profileId + ' / seat ' + seat, () => fn(seat, profile));
     }
   }
 }
