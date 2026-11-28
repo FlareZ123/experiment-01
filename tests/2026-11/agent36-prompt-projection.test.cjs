@@ -1285,3 +1285,25 @@ test('concealed opponent Pokémon prompt choices carry no native printing identi
   }
   assert.doesNotThrow(()=>protocol.validatePrompt(projection.promptProjection,0));
 });
+
+
+test('legacy v3 prompt projections remain accepted without additive printing identity fields',()=>{
+  const state=makeState();
+  const prompt=basePrompt(ChooseCardsPrompt,state,{
+    cards:state.players[0].deck,
+    options:{min:1,max:1,blocked:[],allowCancel:true,isSecret:true}
+  });
+  const projection=projectPrompt({
+    prompt,state,actorSeat:0,native,
+    provenanceHook:provenance(prompt.sourceCard,'Quick Ball')
+  });
+  const legacy=JSON.parse(JSON.stringify(projection.promptProjection));
+  legacy.schema='aichi-owner-prompt-projection-v3';
+  delete legacy.source.sourcePrintingIdentity;
+  for(const choice of legacy.choices){
+    delete choice.printingIdentity;
+    delete choice.targetPrinting;
+    delete choice.targetPrintingIdentity;
+  }
+  assert.doesNotThrow(()=>protocol.validatePrompt(legacy,0));
+});
