@@ -32,7 +32,7 @@ The hand-discard chooser selects the lowest discard value. In a legal Mysterious
 - Hood list blob: `24ace2d6feb9ce5d9056bcf271827cfe31b7357b`
 - Lockbridge list blob: `32557af137c70010970cde8dc5eaa1105935b59d`
 
-I loaded the exact worker, protocol and root-test helper source into an isolated V8 CommonJS harness. The custom prompt used the existing `cardPrompt()` helper with `sourceZone: 'hand'`, `effectName: 'Mysterious Treasure'`, and one required card. The observation had an Active Shadow Rider Calyrex V with three Psychic Energy, and the hand contained exactly `Trevenant & Dusknoir-GX SMP` plus `Psychic Energy SVE`.
+I loaded the exact worker, protocol and root-test helper source into an isolated V8 CommonJS harness. The custom prompt used the existing `cardPrompt()` helper with `sourceZone: 'hand'`, `effectName: 'Mysterious Treasure'`, and one required card. The observation had an Active Shadow Rider Calyrex V with three Psychic Energy, and the hand contained exactly `Trevenant & Dusknoir-GX SMP` plus `Psychic Energy MEE` (the exact Basic Energy set code in both candidate 60s). This exact-MEE13 variant was separately re-run for both profiles and both seats; it reproduced the same 50-versus-650 scores and Trevenant discard.
 
 | Policy source | Seat | Profile | Selected discard |
 |---|---:|---|---|
