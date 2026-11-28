@@ -61,7 +61,7 @@ The [142,112-byte no-runtime-import worker](../../../simulation/evaluation/2026-
 
 The updated combined worker is `b26f098980cc79578285985b8bbdc1f230630553`; its no-import standalone is 142,020 bytes (blob `68a6931989f5d5577e7019d477e97900a2a72c32`). The builder now embeds the shared `DIRECT_GUST_TARGETS` table used by both the staged gust and direct-Active terminal selector. Exact output was byte-compared against the builder; the standalone contains no runtime `require()` and passes all 53 worker decisions with `require` unavailable.
 
-Current source-level V8 harness: 131 actor-sequence + 70 Ability-only terminal + 83 direct-gust + 53 combined-worker = **337 passing assertions**. This is not a Node CLI run, CI, Twinleaf/Store game, or matchup evidence. All 32 benchmark matchups remain unqualified.
+Current source-level V8 harness: 131 actor-sequence + 70 Ability-only terminal + 83 direct-gust + 53 combined-worker = **337 passing checks**. This is not a Node CLI run, CI, Twinleaf/Store game, or matchup evidence. All 32 benchmark matchups remain unqualified.
 
 
 ## 28 November 2026 ~21:00 UTC — opponent Prize clock, not our Prize clock
@@ -70,6 +70,6 @@ The first family-coverage correction exposed a second, more consequential bug: t
 
 All three paths now use `opponentPublic.prizeCount` / `opp.prizeCount`. The direct-gust root still separately requires own Prizes to exceed opponent Prizes so Counter Catcher is legal, and its current supported profile caps own remaining Prizes at 3. The Ability-only root continues to reject opponent-at-1 states so a Dusknoir self-KO cannot hand over the opponent's last Prize; it now checks that the target KO itself takes all opponent Prizes before calling the branch terminal.
 
-Asymmetric regressions cover direct-terminal own5/opponent2 positives and own2/opponent3 negatives, direct-gust own3/opponent2 terminal access across all 14 families, and Ability-only own5/opponent2 positives versus own2/opponent3 and own1/opponent2 negatives. Current source-level V8 totals are 131 actor-sequence + 79 Ability-only + 83 direct-gust + 53 combined-worker = **346 passing assertions**. The updated standalone is 142,112 bytes (blob `4d421cd5d7eead67b269d127b25aada2993b091d`, commit `de8af386a6c624eb356c999f94ff0e75b8e33597`), byte-identical to builder output and independently passing 53 worker decisions with `require` unavailable.
+Asymmetric regressions cover direct-terminal own5/opponent2 positives and own2/opponent3 negatives, direct-gust own3/opponent2 terminal access across all 14 families, and Ability-only own5/opponent2 positives versus own2/opponent3 and own1/opponent2 negatives. Current source-level V8 totals are 131 actor-sequence + 79 Ability-only + 83 direct-gust + 53 combined-worker = **346 passing source-level checks**. The updated standalone is 142,112 bytes (blob `4d421cd5d7eead67b269d127b25aada2993b091d`, commit `de8af386a6c624eb356c999f94ff0e75b8e33597`), byte-identical to builder output and independently passing 53 worker decisions with `require` unavailable.
 
 These remain synthetic source/prompt tests only. No native game, CI, Store, matchup, or win-rate evidence has been produced; the fixed 60 and benchmark lists remain unchanged.
