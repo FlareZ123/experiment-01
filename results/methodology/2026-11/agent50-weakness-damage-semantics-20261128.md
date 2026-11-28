@@ -33,6 +33,12 @@ Commit `c1ad8051b3571cf895987de435c9b64db4fb3e5c` (now included in branch head `
 
 The worker blob is `083905dbe6a6d2e86a33a1c23efcc84f38191d0b`; the current source-policy test blob is `42aab37f5a38610c887c5dea553514bb8cf61343`.
 
+## Aichi field coverage
+
+The 29 available lists in `results/aichi-2026/full-decklists.json` contain 102 unique Pokémon printings. Crosswalking by PTCGO set code/card number against `resources/card-list.zip` matched 97 exact names: 83 have default `×2` weakness and 14 have no weakness; none of the matched field entries has an additive `+N` weakness. Two card-name aliases (Ditto Prism Star, LOT 154; Tapu Koko Prism Star, TEU 51) were also verified as default `×2`. The three remaining promo printings were checked in the pinned Twinleaf source: Trevenant & Dusknoir-GX SMP 217, Jirachi XYP 67, and Regirock XYP 49 each omit `Weakness.value`, so they also use default `×2`.
+
+In total, **88 unique printings / 341 copies** have default `×2` weakness across **all 29 available lists**. The old worker would understate damage whenever a candidate/opponent attack type matched one of these weaknesses. This is static card-field coverage; it does not imply every such Pokémon is attacked in every matchup or quantify changed decisions.
+
 ## Validation and limits
 
 Five focused JavaScript-logic assertions passed for the expected cases (90→180 for default ×2; 90→110 for +20; and no-change cases). The committed worker/test source was fetched back and checked for the helper, both call sites, and regression. These assertions reproduce the helper logic; they do **not** execute the repository worker module or Node test suite.
