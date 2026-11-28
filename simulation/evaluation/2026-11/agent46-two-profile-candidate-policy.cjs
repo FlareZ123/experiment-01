@@ -1736,17 +1736,23 @@ function rangerUnlocksUsefulItem(view,receipt) {
 // never removes an opponent's ongoing Ability lock such as Vileplume BUS.
 // This projection ranks the Supporter; native actions still decide legality.
 function afterRangerAttackEffectClear(view) {
-  const own=view.ownPublic;
+  const own=view.ownPublic,opponent=view.opponentPublic;
   const active=own.active;
-  if(!active)return view;
-  const r=own.publicTurnRestrictions??{};
-  const a=active.publicRestrictions??{};
-  return {...view,ownPublic:{...own,
-    publicTurnRestrictions:{...r,attackLockTurnsRemaining:0,
-      attackMaxEnergyTurnsRemaining:0},
-    active:{...active,publicRestrictions:{...a,cannotAttackNextTurn:false,
-      cannotUseAttacksNextTurn:[],blockedAttackNameNextTurn:null,
-      onlyAllowedAttackNameNextTurn:null}}}};
+  const ownRestrictions=own.publicTurnRestrictions??{};
+  const activeRestrictions=active?.publicRestrictions??{};
+  const opponentRestrictions=opponent.publicTurnRestrictions??{};
+  return {...view,
+    ownPublic:{...own,
+      publicTurnRestrictions:{...ownRestrictions,attackLockTurnsRemaining:0,
+        attackMaxEnergyTurnsRemaining:0,alteredCreationDamage:false,
+        usedAlteredCreation:false},
+      ...(active?{active:{...active,publicRestrictions:{...activeRestrictions,
+        cannotAttackNextTurn:false,cannotUseAttacksNextTurn:[],
+        blockedAttackNameNextTurn:null,onlyAllowedAttackNameNextTurn:null}}}:{})},
+    opponentPublic:{...opponent,
+      publicTurnRestrictions:{...opponentRestrictions,
+        alteredCreationDamage:false,usedAlteredCreation:false}}
+  };
 }
 function rangerOpensPaidAttack(view) {
   const active=view.ownPublic.active;
@@ -1782,7 +1788,13 @@ function usefulRanger(view,receipt=null) {
     (a.cannotUseAttacksNextTurn ?? []).length > 0 ||
     isText(a.blockedAttackNameNextTurn)) &&
     rangerOpensPaidAttack(view);
-  return unlockItems || unlockOther || unlockAttack;
+  const opponentRestrictions=view.opponentPublic.publicTurnRestrictions??{};
+  const ownAlteredCreationActive=r.alteredCreationDamage===true||
+    r.usedAlteredCreation===true;
+  const unlockOpponentAlteredCreation=!ownAlteredCreationActive&&
+    (opponentRestrictions.alteredCreationDamage===true||
+     opponentRestrictions.usedAlteredCreation===true);
+  return unlockItems || unlockOther || unlockAttack || unlockOpponentAlteredCreation;
 }
 function rangerReserveNeed(view,printing) {
   if(!hasName(printing,'Pokémon Ranger')||itemLocked(view)||
@@ -4983,7 +4995,8 @@ Object.defineProperty(module.exports, '__test', {
     paleMoonExtraPsychicAvailable, paleMoonRetreatStatus, paleMoonScore,
     publicEnergySupply, publicEnergyCanPay,
     projectedStadium, usefulCandidateStadium, chooseEnergyPayment, weaknessMultiplier, stealthyHoodTargetScore,
-    isBasicPokemon, isUltraBeast, isRuleBoxPokemon, prizeLiability, ownRetreatCost, effectiveAbilityStatus
+    isBasicPokemon, isUltraBeast, isRuleBoxPokemon, prizeLiability, ownRetreatCost, effectiveAbilityStatus,
+    afterRangerAttackEffectClear, usefulRanger
   })
 });
 
