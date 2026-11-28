@@ -66,7 +66,7 @@ This is a source-level and arithmetic policy review of an unmerged successor bra
 
 ## Follow-up review and correction of Agent46's implementation (28 November 2026)
 
-Agent46 corrected both Energy Drive damage paths in the unmerged two-profile successor. At successor head e0b6e3e4369cdde9ca9f6d5c7698f648881fdcaf, worker blob 9cc7fe1a4422407817e3f265c499b3e0b200ca55 and root-test blob c08fc132d1a3fd5e08af2237d7641c3951575924:
+Agent46 corrected both Energy Drive damage paths in the unmerged two-profile successor. At the latest reviewed successor head 17a9e0e92db1b2c5c76004a5e676b243fa212838, worker blob 9cc7fe1a4422407817e3f265c499b3e0b200ca55 and root-test blob 2c4c4fc3259c89912b2763be118a7caa61299897:
 
 - Outgoing Energy Drive damage correctly uses 20 * (attacker.energies.length + target.energies.length).
 - Incoming Energy Drive against the candidate's Active correctly uses the same physical-card count and returns 80 for two attached Energy cards on each Active.
@@ -82,4 +82,4 @@ The supplied rulebook's B-08 (resources/manual/EN_advanced_manual-2025-transcrip
 
 **Review disposition:** no remaining Energy Drive defect is established by this review. The optional improvement is to make the hypothetical promotion/gust interpretation explicit in a code comment or regression, rather than adding a zero-threat Bench assertion. The earlier request for an Active-only guard and Bench negative control is withdrawn.
 
-This remains source-policy review only. No Node test-runner, CI, native Store game, Aichi matchup, candidate selection, or field win-rate evidence was produced.
+The live decision board now reports 15 paired root tests / 362 assertions on the updated worker/protocol source. This remains isolated source-policy evidence, not Node test-runner/CI, native Store game, Aichi matchup, candidate selection, or field win-rate evidence.
