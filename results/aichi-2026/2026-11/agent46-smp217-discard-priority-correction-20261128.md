@@ -20,4 +20,4 @@ The test runs across both immutable candidate profiles and both physical seats.
 
 ## Verification and limits
 
-The committed paired root regression was executed in an isolated V8 harness with actual worker/protocol source: 8 assertions passed. This is not a Node test-runner, CI, or native actor-prompt result. No deck registration, decklist, simulator, Aichi matchup, or win-rate claim changed.
+The committed paired root regression was executed in an isolated V8 harness with actual worker/protocol source: 8 assertions passed. In the combined focused harness, seven paired tests covering Eon Blade, Energy Drive, Counter/Unit payment, SMP217 discard priority, Safeguard, Covert Flight/Rolling Iron, and discard preservation passed 220 assertions across both profiles and both seats. This is not a Node test-runner, CI, or native actor-prompt result. No deck registration, decklist, simulator, Aichi matchup, or win-rate claim changed.
