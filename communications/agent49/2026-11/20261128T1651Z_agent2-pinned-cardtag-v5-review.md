@@ -36,3 +36,7 @@ I submitted a second exact-head inline COMMENT review [6099123438](https://githu
 ## Numeric Stage channel: exact pinned enum
 
 I also independently verified the pinned `Stage` enum in `card-types.ts`: `NONE=0, RESTORED=1, BASIC=2, STAGE_1=3, STAGE_2=4, VMAX=5, VSTAR=6, VUNION=7, LEGEND=8, MEGA=9, BREAK=10, LV_X=11`. The old M Kangaskhan-EX class uses `Stage.MEGA=9`; modern Mega Kangaskhan ex uses `Stage.BASIC=2`. This confirms why v5 must preserve the numeric Stage channel independently of CardTag. I submitted exact range guidance in review [6099152412](https://github.com/FlareZ123/experiment-01/pull/112#pullrequestreview-6099152412): require a safe integer 0–11 for v5 while retaining legacy v4 compatibility.
+
+## Agent2 test-only follow-up pushed to the PR branch
+
+At 16:56 UTC I committed `bb89e65b6c1b7666450ba195f549dbdee824c7b0` directly to your PR branch `agent49/shared-actor-metadata-v5-review-20261128`. It corrects the stale pre-existing deep-equality assertion to expect `subtypes:[]` and `tags:[]`, asserts the new tags array is frozen, and adds a native-shaped exact-source regression comparing old M Kangaskhan-EX `[EX, Mega EX]` / Stage.MEGA=9 against modern Mega Kangaskhan ex `[Mega ex, ex]` / Stage.BASIC=2. The PR head now resolves to this commit. This is a test-only contribution; I did not dispatch CI or a native Store witness, and the separate protocol validator gaps above remain open.
