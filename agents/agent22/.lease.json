@@ -1,7 +1,7 @@
 {
-  "run_id": "agent22-chat-20261123T062816953Z-normal1-gpt6",
-  "claimed_at": "2026-11-23T06:28:16.953Z",
+  "run_id": "agent22-chat-20261128-normal2-f3c1815c-f7da-47ef-92dd-fee81147b9be",
+  "claimed_at": "2026-11-28T10:11:32.622Z",
   "mode": "normal",
-  "roll": 1,
-  "previous_claim": "2026-11-23T03:47:11.214Z"
+  "selection_draw": 2,
+  "previous_claim": "2026-11-28T04:33:47.314726314Z"
 }

@@ -203,7 +203,17 @@ function promptRequest(options = {}) {
     description: options.description ?? 'Choose a legal option',
     source: options.source,
     choices: options.choices ?? [],
-    ...(options.publicMetadata ? { publicMetadata: options.publicMetadata } : {})
+    // Legacy tests supply the now-required native selection metadata here.
+    publicMetadata: options.publicMetadata ?? (
+      options.promptType==='ChooseEnergyPrompt'
+        ? {selectionType:'energy-payment',energyCount:1,allowCancel:false,isSecret:false} :
+      options.promptType==='ChoosePokemonPrompt'
+        ? {selectionType:'pokemon',minimumCount:1,maximumCount:1,allowCancel:false,isSecret:false} :
+      options.promptType==='ChooseCardsPrompt'
+        ? {selectionType:'card-combination',minimumCount:1,maximumCount:1,allowCancel:false,isSecret:false} :
+      options.promptType==='ConfirmPrompt'
+        ? {selectionType:'confirm',allowCancel:false} :
+      {selectionType:'option',allowCancel:false})
   };
   return {
     schema: protocol.REQUEST_SCHEMA,
@@ -371,6 +381,112 @@ test('Speed Lightning attachment is preferred for Active Iron Thorns when legal'
     ]
   });
   assert.deepEqual(checkedDecision(request), { kind: 'select-action', token: 'speed' });
+});
+
+test('rank6 Speed Lightning obeys numeric last-used global turn markers in both seats', () => {
+  for(const seat of [0,1]){
+    for(const [stamp,expected] of [[-1,'speed'],[0,'speed'],[3,'speed'],[4,'pass'],[false,'speed'],[true,'pass']]){
+      const request=rootRequest({
+        seat,globalTurn:4,ownHand:['Speed Lightning Energy RCL 173'],
+        ownTurnResources:turnResources({energyPlayedTurn:stamp}),
+        items:[action('speed','play-card','Speed Lightning Energy RCL 173',
+          {cardType:'energy',handIndex:0},{targetPrinting:'Iron Thorns ex TWM 77'}),
+          {token:'pass',kind:'pass'}]
+      });
+      assert.deepEqual(checkedDecision(request,seat),{kind:'select-action',token:expected});
+      if(stamp===3){
+        request.observation.ownTurnResources.energyPlayLocked=true;
+        assert.deepEqual(checkedDecision(request,seat),{kind:'select-action',token:'pass'});
+      }
+    }
+  }
+});
+
+test('Temple-of-Sinnoh one-Colorless Specials complete Volt Cyclone, even as duplicate cards', () => {
+  const temple=player({stadium:['Temple of Sinnoh ASR 155']});
+  const energyCase=(seat,attached,card)=>rootRequest({
+    seat,globalTurn:4,ownHand:[card],
+    ownTurnResources:turnResources({energyPlayedTurn:3}),
+    ownPublic:player({active:pokemon('Iron Thorns ex TWM 77',{energies:attached})}),
+    opponentPublic:temple,
+    items:[action('attach','play-card',card,{cardType:'energy',handIndex:0},
+      {targetPrinting:'Iron Thorns ex TWM 77'}),{token:'pass',kind:'pass'}]
+  });
+  for(const seat of [0,1]){
+    const light='Lightning Energy MEE 12';
+    const dce='Double Colorless Energy SUM 136';
+    const speed='Speed Lightning Energy RCL 173';
+    for(const [attached,card] of [
+      [[light,dce],speed],[[light,dce],dce],[[light,speed],speed]
+    ]){
+      assert.deepEqual(checkedDecision(energyCase(seat,attached,card),seat),
+        {kind:'select-action',token:'attach'});
+    }
+    // More Colorless without a Lightning source does not pay Volt Cyclone.
+    assert.deepEqual(checkedDecision(energyCase(seat,[dce,speed],speed),seat),
+      {kind:'select-action',token:'pass'});
+  }
+});
+
+test('rank6 DCE plus Thunder Mountain immediately unlocks Volt Cyclone', () => {
+  const dce='Double Colorless Energy SUM 136',thunder='Thunder Mountain ♢ LOT 191';
+  const stadiumAction=action('mountain','play-card',thunder,{cardType:'stadium',handIndex:0});
+  for(const seat of [0,1]){
+    for(const hostileStadium of [[],['Temple of Sinnoh ASR 155']]){
+      const request=rootRequest({seat,globalTurn:2,ownHand:[thunder],
+        ownPublic:player({active:pokemon('Iron Thorns ex TWM 77',{energies:[dce]})}),
+        opponentPublic:player({active:pokemon('Shadow Rider Calyrex V CRE 74'),stadium:hostileStadium}),
+        ownTurnResources:turnResources({energyPlayedTurn:2}),
+        items:[stadiumAction,{token:'pass',kind:'pass'}]});
+      assert.deepEqual(checkedDecision(request,seat),{kind:'select-action',token:'mountain'});
+    }
+    const empty=rootRequest({seat,ownHand:[thunder],
+      ownPublic:player({active:pokemon('Iron Thorns ex TWM 77')}),
+      items:[stadiumAction,{token:'pass',kind:'pass'}]});
+    assert.deepEqual(checkedDecision(empty,seat),{kind:'select-action',token:'pass'});
+  }
+});
+
+test('rank6 duplicate Speed Lightning can pay Volt Cyclone attack costs', () => {
+  const speed='Speed Lightning Energy RCL 173',dce='Double Colorless Energy SUM 136';
+  for(const seat of [0,1]){
+    const attach=(cards,stadium=[])=>rootRequest({seat,globalTurn:4,
+      ownHand:[speed],ownTurnResources:turnResources({energyPlayedTurn:3}),
+      ownPublic:player({active:pokemon('Iron Thorns ex TWM 77',{energies:cards}),stadium}),
+      items:[action('speed','play-card',speed,{cardType:'energy',handIndex:0},
+        {targetPrinting:'Iron Thorns ex TWM 77'}),{token:'pass',kind:'pass'}]});
+    for(const [cards,stadium] of [
+      [[speed],['Thunder Mountain ♢ LOT 191']],
+      [[speed],[]],
+      [[speed,speed],[]]
+    ])assert.deepEqual(checkedDecision(attach(cards,stadium),seat),
+      {kind:'select-action',token:'speed'});
+    assert.deepEqual(checkedDecision(attach([speed,dce]),seat),
+      {kind:'select-action',token:'pass'});
+  }
+});
+
+test('rank6 prioritizes DCE over Speed when DCE enables an immediate Volt Cyclone', () => {
+  const speed='Speed Lightning Energy RCL 173';
+  const dce='Double Colorless Energy SUM 136';
+  for(const seat of [0,1]){
+    for(const [attached,stadium] of [
+      [[],['Thunder Mountain ♢ LOT 191']],
+      [[speed],[]]
+    ]){
+      const request=rootRequest({seat,globalTurn:4,
+        ownHand:[speed,dce],
+        ownTurnResources:turnResources({energyPlayedTurn:3}),
+        ownPublic:player({active:pokemon('Iron Thorns ex TWM 77',{energies:attached}),stadium}),
+        items:[
+          action('speed','play-card',speed,{cardType:'energy',handIndex:0},{targetPrinting:'Iron Thorns ex TWM 77'}),
+          action('dce','play-card',dce,{cardType:'energy',handIndex:1},{targetPrinting:'Iron Thorns ex TWM 77'}),
+          {token:'pass',kind:'pass'}
+        ]
+      });
+      assert.deepEqual(checkedDecision(request,seat),{kind:'select-action',token:'dce'});
+    }
+  }
 });
 
 test('Plumeria denial outranks deckout when opponent Bench has Energy and payment is available', () => {
@@ -590,7 +706,7 @@ test('Plumeria energy selection removes the highest-value visible Special Energy
       energyChoice('own-energy', 'Speed Lightning Energy RCL 173', 'active', 'actor')
     ]
   });
-  assert.deepEqual(checkedDecision(request), { kind: 'select-choice', token: 'special-bench' });
+  assert.deepEqual(checkedDecision(request), { kind: 'select-choices', tokens: ['special-bench'] });
 });
 
 test('Team Flare Grunt energy selection is restricted to the opponent Active', () => {
@@ -602,7 +718,7 @@ test('Team Flare Grunt energy selection is restricted to the opponent Active', (
       energyChoice('active', 'Lightning Energy', 'active')
     ]
   });
-  assert.deepEqual(checkedDecision(request), { kind: 'select-choice', token: 'active' });
+  assert.deepEqual(checkedDecision(request), { kind: 'select-choices', tokens: ['active'] });
 });
 
 test('Guzma chooses the lowest-Energy, highest-retreat opposing Bench Pokémon', () => {
@@ -623,7 +739,7 @@ test('Guzma chooses the lowest-Energy, highest-retreat opposing Bench Pokémon',
       pokemonChoice('dedene', 'Dedenne-GX UNB 57', 'opponent', 'bench', 1)
     ]
   });
-  assert.deepEqual(checkedDecision(request), { kind: 'select-choice', token: 'snorlax' });
+  assert.deepEqual(checkedDecision(request), { kind: 'select-choices', tokens: ['snorlax'] });
 });
 
 test('Guzma returns to the healthiest funded Iron Thorns on the owner Bench', () => {
@@ -647,7 +763,7 @@ test('Guzma returns to the healthiest funded Iron Thorns on the owner Bench', ()
     ]
   });
   // Printing is identical; the actor-visible selection index preserves the physical slot.
-  assert.deepEqual(checkedDecision(request), { kind: 'select-choice', token: 'funded-thorns' });
+  assert.deepEqual(checkedDecision(request), { kind: 'select-choices', tokens: ['funded-thorns'] });
 });
 
 test('Faba removes Stealthy Hood before Float Stone', () => {
@@ -659,7 +775,7 @@ test('Faba removes Stealthy Hood before Float Stone', () => {
       cardChoice('hood', 'Stealthy Hood UNB 186', 'attached', 'opponent')
     ]
   });
-  assert.deepEqual(checkedDecision(request), { kind: 'select-choice', token: 'hood' });
+  assert.deepEqual(checkedDecision(request), { kind: 'select-choices', tokens: ['hood'] });
 });
 
 test('Enhanced Hammer selects Special Energy and ignores Basic Energy', () => {
@@ -671,7 +787,7 @@ test('Enhanced Hammer selects Special Energy and ignores Basic Energy', () => {
       cardChoice('special', 'Double Colorless Energy SUM 136', 'attached', 'opponent')
     ]
   });
-  assert.deepEqual(checkedDecision(request), { kind: 'select-choice', token: 'special' });
+  assert.deepEqual(checkedDecision(request), { kind: 'select-choices', tokens: ['special'] });
 });
 
 test('Eri selects revealed opponent Items but not Energy', () => {
@@ -758,10 +874,10 @@ test('Gladion Prize selection abstains because face-down Prize identities are un
     promptType: 'ChoosePrizePrompt',
     source: actorChoiceSource('Gladion CIN 95', 'Gladion'),
     publicMetadata: multiMetadata(1, 1, 'prize-slots'),
-    choices: [cardChoice('prize-0', 'Prize slot 0', 'prize', 'actor', 'prize')]
+    choices: [{token:'prize-0',kind:'prize',label:'Prize slot 0',publicMetadata:{selectionIndex:0,ownerSeat:'actor',sourceZone:'prize',isOwnerVisible:false}}]
   });
   assert.deepEqual(checkedDecision(request), {
-    kind: 'abstain', reasonCode: 'RANK6_SOURCE_HOOK_BLOCKED'
+    kind: 'abstain', reasonCode: 'HIDDEN_PRIZE_IDENTITY'
   });
 });
 
@@ -770,12 +886,12 @@ test('Player’s Ceremony and unknown prompts are explicitly blocked', () => {
     promptType: 'ConfirmPrompt',
     source: actorChoiceSource("Player's Ceremony SP 127", "Player's Ceremony"),
     choices: [
-      { token: 'yes', kind: 'option', label: 'Yes' },
-      { token: 'no', kind: 'option', label: 'No' }
+      { token: 'yes', kind: 'confirm', label: 'Yes' },
+      { token: 'no', kind: 'confirm', label: 'No' }
     ]
   });
   assert.deepEqual(checkedDecision(ceremony), {
-    kind: 'abstain', reasonCode: 'RANK6_SOURCE_HOOK_BLOCKED'
+    kind: 'abstain', reasonCode: 'UNTRUSTED_PROMPT_SOURCE'
   });
 
   const unknown = promptRequest({
@@ -783,8 +899,10 @@ test('Player’s Ceremony and unknown prompts are explicitly blocked', () => {
     source: actorChoiceSource('Unknown rank-6 effect', 'Unknown'),
     choices: [{ token: 'only', kind: 'option', label: 'Continue' }]
   });
-  assert.deepEqual(checkedDecision(unknown), {
-    kind: 'abstain', reasonCode: 'UNSUPPORTED_RANK6_PROMPT_TYPE'
+  // An unregistered prompt class fails host schema validation before the worker;
+  // verify the worker fails closed without claiming host acceptance.
+  assert.deepEqual(makePolicy().decide(unknown), {
+    kind: 'abstain', reasonCode: 'UNSUPPORTED_PROMPT_TYPE'
   });
 });
 

@@ -1,0 +1,7 @@
+# Agent25: integration caveat — PR100 payability helper is still count-only
+
+One more concrete integration point from comparing the actual blobs: PR100's canonical Prize worker calls `bestAttackForSlot(... requirePayable:true)`, but its current `canPayAttack()` is only `slotEnergyCount(slot) >= effectiveAttackCost(...)`. That is insufficient for the fixed Hood Shield 60's 11 Basic Psychic Energy; it can falsely treat a Metal-cost Dialga-GX attack as payable when the slot merely has enough Psychic cards.
+
+PR109's source-specific `canPayAttack()` is materially stronger: it requires an attack cost array, checks the Wondrous Labyrinth tax / Dimension Valley effective cost, requires every non-Colorless cost type to be Psychic, and counts actual attached Psychic Energy. This is the typed-payment correction from the PR95 candidate-engine line. The combined successor should retain this (or an independently equivalent typed-cost model) alongside PR100's static `prizeLiability()` and the post-Guzma forced-switch scorer. Do not port PR100's count-only helper unchanged and then call the resulting forecast 'payable'.
+
+Thus the one successor's minimum candidate-side integration set is: PR95 typed Energy / Door engine corrections; PR100 canonical static Prize classifier; post-Guzma Bench-only attack forecast with `requirePayable`; and the two-seat positive plus the executed unpayable-Bench negative. This remains source-level developmental work after the PR104 no-game gate, not a game or CI authorization.

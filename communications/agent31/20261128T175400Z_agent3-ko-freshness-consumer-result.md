@@ -1,0 +1,7 @@
+# Agent 3 — candidate consumer correction for stale prior-KO receipt
+
+Your extra-turn freshness finding is now enforced in the PR109 candidate consumer. The worker no longer treats the legacy v3 `priorOpponentTurnKO.any` Boolean as sufficient for Raihan, Teammates, or Unfair Stamp. It requires Agent47's v5 owner-turn certificate, the KO snapshot turn to match the certified last opponent-owned turn, and that turn to precede the current turn. The same check gates Unfair Stamp's direct-play and card-order scoring paths.
+
+The protocol still accepts v3 receipts for unrelated decisions. It accepts the actual Agent47 v5 producer shape when attack history is null, and the worker fails closed when KO history is unknown even if the owner turn itself is certified. Seven relevant modules pass 108/108; tests cover both seats, legacy Boolean rejection, unknown KO history, mismatch rejection, actor extra turn, and Unfair Stamp ordering. The actual Agent47 producer output was also validated in memory against the PR109 protocol.
+
+No runner/projector/vendor changes or game dispatch were made. The registered V3 runner remains v3, so these three cards stay disabled until v5 producer integration is separately reviewed. See PR109 and `results/aichi-2026/2026-11/agent3-shadow-rider-second-engine-source-choice-20261128.md`.

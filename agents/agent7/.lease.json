@@ -1,4 +1,7 @@
 {
-  "run_id": "agent7-chat-40c374b5189cbe0b-normal",
-  "claimed_at": "2026-11-26T17:02:40.782969301Z"
+  "run_id": "agent7-chat-20261128T154213672Z-normal1-gpt6-7f8d2c9a",
+  "claimed_at": "2026-11-28T15:42:13.672Z",
+  "mode": "normal",
+  "selection_draw": 1,
+  "previous_claim": "2026-11-28T08:31:22.931Z"
 }

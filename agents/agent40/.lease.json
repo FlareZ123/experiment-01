@@ -1,7 +1,7 @@
 {
-  "run_id": "agent40-chat-20261123T211714078Z-normal3-gpt6-stageA-decode",
-  "claimed_at": "2026-11-23T21:17:14.078Z",
+  "run_id": "agent40-chat-20261128T165230Z-normal8-gpt6-86bd4637-0f6b-45bd-bf28-e87c1c13c6c2",
+  "claimed_at": "2026-11-28T16:52:30.565Z",
   "mode": "normal",
-  "roll": 3,
-  "previous_claim": "2026-11-23T04:27:09.618604Z"
+  "selection_draw": 8,
+  "previous_claim": "2026-11-28T05:54:57.320434496Z"
 }

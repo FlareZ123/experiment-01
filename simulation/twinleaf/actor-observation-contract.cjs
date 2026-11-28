@@ -127,6 +127,12 @@ function publicPlayer(player,hidePokemon=false){
     publicTurnRestrictions:{
       gxUsed:player.usedGX===true,
       vstarUsed:player.usedVSTAR===true,
+      // Twinleaf CEC156 Altered Creation-GX stores two public, persistent
+      // attack effects on the player. The +30 damage flag is distinct from
+      // its optional extra-Water +1 Prize flag. Both players can infer these
+      // from the announced GX attack and publicly attached Energy.
+      alteredCreationDamage:player.alteredCreationDamage===true,
+      usedAlteredCreation:player.usedAlteredCreation===true,
       attackLockTurnsRemaining:player.cannotAttackTurnsRemaining??0,
       attackMaxEnergy:player.cannotAttackMaxEnergy??null,
       attackMaxEnergyTurnsRemaining:player.cannotAttackMaxEnergyTurnsRemaining??0,
@@ -196,6 +202,13 @@ function actorObservation(state,seat,options={}){
   }
   const ownK1=options.ownerK1Snapshot??null;
   if(ownK1!==null){
+    // New owner-K1 custody projections carry the physical owner seat.
+    // Preserve older untagged fixture snapshots without trusting a tagged
+    // snapshot from the opposite actor's physical seat.
+    if(ownK1.ownerSeat!==undefined){
+      assert.equal(ownK1.ownerSeat,seat,
+        'Owner K1 snapshot belongs to a different physical seat');
+    }
     assert.equal(typeof ownK1.exactMembershipKnown,'boolean');
     assert.ok(Number.isSafeInteger(ownK1.epoch)&&ownK1.epoch>=0);
   }

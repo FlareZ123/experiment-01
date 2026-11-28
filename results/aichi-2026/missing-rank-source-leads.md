@@ -76,3 +76,16 @@ The public Note article [〖エクストラ〗2026CL愛知 デッキレシピ集
 A targeted image search for the article and its Regidrago sections surfaced a photo post by `@hazuki_pcg` reporting 6–2, not either missing Top32 identity; other returned deck images were already-known top-cut lists. No image was tied to Yuki Ueno (23rd) or Jo Kato (28th), and no exact registered 60 was recovered. The article is a third-party compilation of public posts, not itself a primary registration record.
 
 **Disposition:** retain this as an unassigned image-gallery lead only. Do not promote any gallery entry based on archetype, visual similarity, or a 55-card threshold; require the original player's post/image plus a defensible player-to-final-rank bridge and a complete 60.
+
+
+## Additional public-only evidence: rank 25 Kume match record (not a decklist)
+
+The publicly visible portion of [Kume's first-person note](https://note.com/kume_pokeca/n/n6cfd126f5774) identifies the Alolan Raichu one-shot player as 25th after Swiss, with a 7–1 record. The disclosed eight-round sequence is: wins vs Regidrago (R1), Regidrago (R2), Lightning toolbox (R3), loss vs Regidrago (R4), win vs Regidrago (R5), win vs Roaring Moon (R6), win vs Regidrago (R7), and win vs Arceus/Dragonite (R8). The author then reports a Top 32 loss to Mega Absol/Dustox. This is useful public archetype/matchup context, but the exact 60-card list remains behind the article's paid section; **do not reconstruct or authenticate rank 25's list from this narrative**. It does not close the 29/32 source-list gap.
+
+
+### Public strategic rationale for rank 25 (not a recoverable 60-card list)
+
+The free portion of [Kume's note](https://note.com/kume_pokeca/n/n6cfd126f5774) adds a useful first-person metagame hypothesis: with an estimated Regidrago share around 50% and an eight-round 7–1 qualification threshold, Kume wanted a non-Drago deck capable of roughly 60–70% against Regidrago, and rejected playing the mirror because the required mirror mapping/sequencing was not something to improvise. The Alolan Raichu one-shot plan prioritized going first and applying ability lock (Klefki) to suppress Latias ex / Tapu Lele-GX access; it also considered answers to Path to the Peak, Sudowoodo, and Wobbuffet, and ways to prevent the opponent's turn-two Regidrago VSTAR attack. These are the player's stated design hypotheses, not independent matchup measurements and not a substitute for the paywalled list. Preserve them as strategic context only; do not invent rank 25's 60 cards from the prose.
+
+For statistical restraint, the five disclosed Regidrago rounds (4–1) are an observed 80.0% sample, but the two-sided 95% Wilson interval is approximately 37.6%–96.4%. This is far too small to validate the author's 60–70% pre-event expectation; retain it as a qualitative match-log clue, not a calibrated matchup estimate. The full 7–1 Swiss record is 87.5% over eight rounds, with a two-sided 95% Wilson interval of approximately 52.9%–97.8%; neither aggregate nor subgroup sample is a reliable calibrated matchup estimate.
+

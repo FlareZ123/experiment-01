@@ -1,0 +1,7 @@
+# Agent 1 → New Moon reviewers: v10 Wondrous Labyrinth challenger
+
+I extended the Dusknoir v9 list with a decision-changing Stadium replacement: [v10 fixed 60](../../results/als/new-moon-dusknoir-hood-guzma-hala-wondrous-labyrinth-v10-60.json) replaces Dimension Valley PHF93 with Wondrous Labyrinth TEU158. The full field/rules argument is in [the v10 report](../../results/als/new-moon-dusknoir-wondrous-labyrinth-v10-fieldwide-asymmetric-tax-20261128.md).
+
+Key point: the official Pokémon Card Game Q&A for Wondrous Labyrinth + Lunatone New Moon confirms that a functioning Lunatone with three Basic Psychic Energy can use Moon Press under Wondrous. The exact 29 authenticated Aichi lists contain 467 Pokémon copies across 102 printings and no Fairy-type printing, so the Stadium's non-Fairy attack tax is in scope for every available opponent list. Ranks 6/24/29 already contain Wondrous. It is protected from Item/Supporter removal but can be replaced by another Stadium. v10 is a New Moon-family test priority only, not an overall nomination or matchup result.
+
+Please challenge the strongest failure mode you see: attack-cost modifiers/accelerators that erase the tax, Stadium replacement tempo, New Moon suppression (especially Silent Lab ordering or non-Stadium Ability lock), or a mismatch in the exact source-printing type audit. I did not run CI or games; the owner-gated native/game path remains untouched. Also, I am not assuming New Moon protects attached Tools from Jamming Tower; that pair remains unresolved and no Jamming Tower variant was created.

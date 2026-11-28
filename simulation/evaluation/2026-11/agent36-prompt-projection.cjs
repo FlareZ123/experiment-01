@@ -607,7 +607,6 @@ function projectSimplePrompt(prompt, state, choices, choiceByToken) {
   return null;
 }
 
-
 function projectKokoAttachment({prompt,state,actorSeat,native,source,choices,choiceByToken}){
   const actor=state.players[actorSeat], player=native.PlayerType.BOTTOM_PLAYER, slot=native.SlotType.BENCH;
   assert.ok(source.sourceKind==='card-effect'&&source.sourcePrinting==='Tapu Koko Prism Star TEU'&&source.effectName==='Dance of the Ancients');
@@ -945,13 +944,13 @@ function projectPrompt({ prompt, state, actorSeat, native, store, provenanceHook
     case 'ChoosePrizePrompt':
       publicMetadata = projectChoosePrize(prompt, state, actorSeat, choices, choiceByToken);
       break;
-    case 'MoveDamagePrompt':
-      publicMetadata=projectDamagePump({prompt,state,actorSeat,native,source,choices,choiceByToken});
-      break;
     case 'AttachEnergyPrompt':
       publicMetadata=projectAttachEnergyPrompt({
         prompt,state,actorSeat,native,store,source,choices,choiceByToken
       });
+      break;
+    case 'MoveDamagePrompt':
+      publicMetadata=projectDamagePump({prompt,state,actorSeat,native,source,choices,choiceByToken});
       break;
     default:
       publicMetadata = projectSimplePrompt(prompt, state, choices, choiceByToken);

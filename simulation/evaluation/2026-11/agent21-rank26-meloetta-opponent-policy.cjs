@@ -247,11 +247,289 @@ function planPowerMobility(input){
 module.exports={planPowerMobility};
 
 return module.exports;})();
+
+// Agent16 shared physical-cost ledger blob 611be143635b04c9c001a86aa1871f243aad9e4d.
+const __resource=(()=>{const module={exports:{}};
+'use strict';
+/**
+ * Reconcile known rank-26 power/mobility and Prize-donation traces against ONE
+ * physical Trainer inventory. This is a sufficient resource gate, not an
+ * engine, policy, card search, or proof of a terminal attack. The source
+ * planners certify positioning/KO geometry separately. No future draws,
+ * hidden deck/Prize contents, or implicit card access is granted here.
+ *
+ * Ordering contract: every power action is executed before every donation
+ * action. If a turn needs a donation-before-power interleave, the result is
+ * 'unsupported-order' rather than an impossible-game conclusion.
+ */
+const CAPS=Object.freeze({tm:2,float:1,col:1,rope:1,pump:4,carrier:2});
+const ITEM_BY_ACTION=Object.freeze({
+  'attach-tm':'tm', 'attach-float':'float', cologne:'col',
+  'escape-rope':'rope', 'damage-pump':'pump', 'rescue-carrier':'carrier'
+});
+const RECOGNIZED=new Set([
+  'bench','attach-energy','retreat','dance','attach-tm','attach-float',
+  'cologne','escape-rope','dowsing','propagate','farewell-letter',
+  'rescue-carrier','damage-pump'
+]);
+function reconciledTurnCosts(input){
+  const fail=(status,reason,at,extra={})=>({status,reason,at,...extra});
+  if(!input||!Array.isArray(input.powerActions)||!Array.isArray(input.donationActions)||
+      !input.hand||!input.discard||typeof input.dowsingAvailable!=='boolean'||
+      !Number.isSafeInteger(input.fodder)||input.fodder<0||input.fodder>60)
+    return fail('invalid','SHAPE',-1);
+  const hand={},discard={};
+  for(const [card,cap] of Object.entries(CAPS)){
+    const h=input.hand[card]??0,d=input.discard[card]??0;
+    if(!Number.isSafeInteger(h)||!Number.isSafeInteger(d)||h<0||d<0||h+d>cap)
+      return fail('invalid','TRAINER_INVENTORY',-1,{card});
+    hand[card]=h;discard[card]=d;
+  }
+  const physicalTools=input.equippedTools??{};
+  if(!physicalTools||typeof physicalTools!=='object'||Array.isArray(physicalTools))
+    return fail('invalid','EQUIPPED_TOOLS',-1);
+  const tools={};
+  for(const [id,tool] of Object.entries(physicalTools)){
+    if(!id||!['tm','float','fss',''].includes(tool))
+      return fail('invalid','EQUIPPED_TOOLS',-1);
+    if(tool)tools[id]=tool;
+  }
+  for(const card of ['tm','float']){
+    const equipped=Object.values(tools).filter(x=>x===card).length;
+    if(hand[card]+discard[card]+equipped>CAPS[card])
+      return fail('invalid','TRAINER_OVERCOMMITTED',-1,{card});
+  }
+  const actions=[...input.powerActions,...input.donationActions];
+  const boundary=input.powerActions.length;
+  const tape=[];
+  let fodder=input.fodder,dowsing=input.dowsingAvailable;
+  const spent={};
+  const spendDowsing=(card,at,implicit=false)=>{
+    if(!Object.hasOwn(CAPS,card))return fail('unsupported','UNSUPPORTED_DOWSING_TARGET',at,{card});
+    if(!dowsing)return fail('infeasible','DOWSING_ALREADY_SPENT',at,{card});
+    if(fodder<2)return fail('infeasible','INSUFFICIENT_DOWSING_FODDER',at,{card});
+    if(discard[card]<1)return fail('infeasible','DOWSING_TARGET_NOT_DISCARDED',at,{card});
+    dowsing=false;fodder-=2;discard[card]--;hand[card]++;
+    tape.push({kind:'dowsing',trainer:card,implicit,at});
+    return null;
+  };
+  for(let i=0;i<actions.length;i++){
+    const a=actions[i];
+    if(!a||typeof a.kind!=='string'||!RECOGNIZED.has(a.kind))
+      return fail('unsupported','UNSUPPORTED_ACTION',i,{kind:a?.kind});
+    if(i<boundary&&['damage-pump','rescue-carrier'].includes(a.kind))
+      return fail('invalid','DONATION_ACTION_IN_POWER_PHASE',i);
+    if(i>=boundary&&['attach-tm','attach-float','attach-energy','retreat','dance','cologne','escape-rope','dowsing'].includes(a.kind))
+      return fail('unsupported','POWER_ACTION_AFTER_DONATION_BOUNDARY',i);
+    if(a.kind==='dowsing'){
+      const error=spendDowsing(a.trainer,i);
+      if(error)return error;
+      continue;
+    }
+    if(a.kind==='dance'){
+      const koko=input.kokoId;
+      if(typeof koko!=='string'||!koko)
+        return fail('unsupported','KOKO_ID_NOT_SUPPLIED',i);
+      const tool=tools[koko];
+      if(tool){
+        if(tool==='fss')return fail('unsupported','FSS_DISCARD_NOT_MODELED',i);
+        discard[tool]++;delete tools[koko];
+        tape.push({kind:'discard-koko-tool',trainer:tool,at:i});
+      }
+    }
+    const card=ITEM_BY_ACTION[a.kind];
+    if(card){
+      if(hand[card]===0){
+        // The donation planner takes a number of payable Pump uses but does
+        // not model Dowsing. Insert the one *physically legal* recovery only
+        // when a used Pump is already in the discard and Dowsing remains.
+        if(a.kind!=='damage-pump')
+          return fail('infeasible','ITEM_NOT_IN_HAND',i,{card});
+        const error=spendDowsing('pump',i,true);
+        if(error)return error;
+      }
+      hand[card]--;spent[card]=(spent[card]??0)+1;
+      // Tools become attached, not discarded. Other Items do discard.
+      if(a.kind==='attach-tm'||a.kind==='attach-float'){
+        if(typeof a.id!=='string'||!a.id||tools[a.id])
+          return fail('unsupported','TOOL_RECIPIENT_NOT_UNEQUIPPED',i);
+        tools[a.id]=card;
+      } else discard[card]++;
+    }
+    tape.push({kind:a.kind,at:i,...(card?{trainer:card}:{})});
+  }
+  return {
+    status:'feasible-resource-trace',
+    powerActions:boundary,donationActions:actions.length-boundary,
+    dowsingUsed:input.dowsingAvailable&&!dowsing,
+    hand,discard,fodderRemaining:fodder,equippedTools:tools,spent,tape
+  };
+}
+module.exports={reconciledTurnCosts,CAPS};
+
+return module.exports;})();
+
+// Agent16 bounded joint search blob 5d581611863dcc62e62af2f81c797fef45b9034b.
+const __joint=(()=>{const module={exports:{}};
+'use strict';
+/* Bounded rank-26 source-turn coupling. Drives existing two tactical
+ * searchers through one physical inventory before admitting a combined line.
+ * Not a native worker: actor-known input and a caller-supplied derived
+ * post-power donation state are preconditions. No draws, hidden Prize IDs,
+ * search order, target promotion, or terminal combat are inferred here.
+ */
+const {planPowerMobility}=__power;
+const {planDonationResources}=__donation;
+const {reconciledTurnCosts}=__resource;
+
+
+/* Require the donor phase to preserve every real post-power Active/Bench
+ * occupant. Otherwise omitted Pokémon fabricate Bench room and invented
+ * Pokémon fabricate damage donors. Unmodeled known basics must be explicitly
+ * certified by their physical identity, kind and starting zone.
+ */
+function verifyPostPowerProjection(powerInput,powerFinal,donation,certifiedDonors=[]){
+ const fail=reason=>({valid:false,reason});
+ if(!powerFinal||!Array.isArray(powerFinal.board)||!donation||
+    !['eggs','unown','fixed','handDonors'].every(k=>Array.isArray(donation[k]))||
+    (donation.small!==undefined&&!Array.isArray(donation.small)))
+   return fail('POST_POWER_PROJECTION_SHAPE');
+ // The power solver has no Stadium or Item-lock-changing action.
+ // An opponent Wobbuffet still locking Grass Propagation cannot be ignored
+ // merely by beginning a separate donation search.
+ if(donation.riskyRuinsActive!==powerInput.ruins)
+   return fail('POST_POWER_STADIUM_MISMATCH');
+ if(donation.itemsPlayable!==powerInput.itemsPlayable)
+   return fail('POST_POWER_ITEM_LOCK_MISMATCH');
+ if(powerFinal.locked===true&&donation.propagationAvailable===true)
+   return fail('WOBBUFFET_STILL_BLOCKS_PROPAGATION');
+ const taggedEntries=['eggs','unown','fixed','handDonors','small']
+   .flatMap(section=>(donation[section]??[]).map(entry=>({section,entry})));
+ const entries=taggedEntries.map(t=>t.entry);
+ const knownCardKind=new Map([...powerInput.board,...powerInput.handBasics].map(p=>[p.id,p.kind]));
+ const certified=new Map();
+ if(!Array.isArray(certifiedDonors))return fail('UNTRUSTED_KNOWN_DONOR_INVENTORY');
+ for(const c of certifiedDonors){
+   if(!c||typeof c.id!=='string'||!c.id||
+       !['E','U','B','S','C','D','K'].includes(c.kind)||
+       !['H','D','X'].includes(c.zone)||knownCardKind.has(c.id)||certified.has(c.id))
+     return fail('UNTRUSTED_KNOWN_DONOR_INVENTORY');
+   certified.set(c.id,c);
+ }
+ for(const {section,entry} of taggedEntries){
+   const expectedKind=knownCardKind.get(entry?.id)??certified.get(entry?.id)?.kind;
+   if(!expectedKind)return fail('UNCERTIFIED_DONOR_CARD');
+   if((section==='eggs'&&expectedKind!=='E')||
+       (section==='unown'&&expectedKind!=='U')||
+       (section==='small'&&expectedKind!=='B')||
+       (section==='fixed'&&!['M','K','S','C','D'].includes(expectedKind))||
+       (section==='handDonors'&&!['S','C','D','K'].includes(expectedKind)))
+     return fail('DONOR_CARD_KIND_MISMATCH');
+   const declared=certified.get(entry.id);
+   if(declared&&(entry.zone!==declared.zone||entry.counters!==0))
+     return fail('UNCERTIFIED_DONOR_ZONE_CHANGE');
+ }
+ const ids=entries.map(p=>p?.id);
+ if(ids.some(x=>typeof x!=='string'||!x)||new Set(ids).size!==ids.length)
+   return fail('DUPLICATED_DONOR_IDENTITY');
+ const expected=new Map(powerFinal.board.map(p=>[p.id,p]));
+ if(expected.size!==powerFinal.board.length)return fail('POWER_BOARD_IDENTITY');
+ const accounted=new Set();
+ const beforeIds=new Set([...powerInput.board,...powerInput.handBasics].map(p=>p.id));
+ const handIds=new Set(powerFinal.handBasics.map(p=>p.id));
+ const presentIds=new Set([...expected.keys(),...handIds]);
+ for(const entry of entries){
+   if(beforeIds.has(entry.id)&&!presentIds.has(entry.id)&&entry.zone!=='X')
+     return fail('POST_POWER_LOST_ZONE_RESURRECTION');
+   if(handIds.has(entry.id)&&entry.zone!=='H')
+     return fail('POST_POWER_HAND_ZONE_MISMATCH');
+   if(!['A','B'].includes(entry.zone))continue;
+   const card=expected.get(entry.id);
+   if(!card)return fail('INVENTED_POST_POWER_BOARD_CARD');
+   if((entry.zone==='A')!==card.active || entry.counters!==card.counters)
+     return fail('POST_POWER_ZONE_OR_DAMAGE_MISMATCH');
+   accounted.add(entry.id);
+ }
+ if(accounted.size!==expected.size)return fail('MISSING_POST_POWER_BOARD_CARD');
+ return {valid:true};
+}
+
+function planJointKnownTurn({powerInput,makeDonationInput,physical}={}){
+ const fail=(status,reason,checks=[])=>({status,reason,checks});
+ if(!powerInput||typeof makeDonationInput!=='function'||!physical||
+    typeof physical.dowsingAvailable!=='boolean'||!physical.hand||!physical.discard||
+    !Number.isSafeInteger(physical.fodder)||physical.fodder<0||
+    powerInput.dowsingAvailable!==physical.dowsingAvailable) {
+   return fail('invalid','INCONSISTENT_PHYSICAL_INPUT');
+ }
+ const variants=[{dowsing:physical.dowsingAvailable}];
+ if(physical.dowsingAvailable)variants.push({dowsing:false});
+ let best=null,anyLimit=false;
+ const checks=[];
+ for(const variant of variants){
+   const power=planPowerMobility({...powerInput,dowsingAvailable:variant.dowsing});
+   if(power.status!=='solved'){
+     anyLimit ||= power.status==='limit';
+     checks.push({variant,phase:'power',status:power.status,reason:power.reason??null});
+     continue;
+   }
+   // The post-power donor state must come from actual known physical cards,
+   // not optimistic unmodeled search/draw. The caller owns that projection.
+   const base=makeDonationInput(power.final, power.actions);
+   if(!base||typeof base!=='object'){
+     checks.push({variant,phase:'donation-input',status:'unsupported'});
+     continue;
+   }
+   const projected=verifyPostPowerProjection(powerInput,power.final,base,physical.certifiedDonors??[]);
+   if(!projected.valid){
+     checks.push({variant,phase:'post-power-projection',status:'unsupported',
+       reason:projected.reason});
+     continue;
+   }
+   // The source has four distinct Damage Pump cards, plus at most one
+   // recovered copy when Dowsing remains unspent. Rather than presume that
+   // fifth use, try all three/four/five-action ceilings and verify each
+   // concrete trace with the shared physical spending gate.
+   for(const pumpBudget of [0,1,2,3,4,5]){
+     const donation=planDonationResources({...base,pumps:pumpBudget});
+     if(donation.status!=='solved'){
+       anyLimit ||= donation.status==='limit';
+       checks.push({variant,pumpBudget,phase:'donation',status:donation.status,reason:donation.reason??null});
+       continue;
+     }
+     const bill=reconciledTurnCosts({
+       powerActions:power.actions,donationActions:donation.actions,
+       hand:physical.hand,discard:physical.discard,
+       equippedTools:physical.equippedTools,kokoId:physical.kokoId,
+       dowsingAvailable:physical.dowsingAvailable,fodder:physical.fodder
+     });
+     checks.push({variant,pumpBudget,phase:'joint-physical',status:bill.status,
+       reason:bill.reason??null,powerDowsing:power.dowsingUsed,
+       donationPumps:donation.pumpsUsed});
+     if(bill.status!=='feasible-resource-trace')continue;
+     const score={actions:power.actions.length+donation.actions.length,
+       dowsing:bill.dowsingUsed?1:0,pumps:donation.pumpsUsed};
+     if(best===null||score.actions<best.score.actions||
+       (score.actions===best.score.actions&&score.dowsing<best.score.dowsing)||
+       (score.actions===best.score.actions&&score.dowsing===best.score.dowsing&&score.pumps<best.score.pumps)){
+        best={score,power,donation,bill,variant,pumpBudget};
+     }
+   }
+ }
+ if(best)return {status:'feasible-joint-resource-trace',
+   score:best.score,variant:best.variant,pumpBudget:best.pumpBudget,
+   power:best.power,donation:best.donation,physical:best.bill,checks};
+ return fail(anyLimit?'limit':'no-verified-joint-resource-trace',
+   anyLimit?'SOURCE_SEARCH_LIMIT':'NO_COMPOSED_PATH_IN_BOUNDED_SEARCH',checks);
+}
+module.exports={planJointKnownTurn,verifyPostPowerProjection};
+
+return module.exports;})();
 (function rank26(module){
-  const VERSION='agent21-rank26-meloetta-opponent-v1';
+  const VERSION='agent21-rank26-meloetta-opponent-v2';
   const SOURCE_RANK=26, SOURCE_LIST_BLOB_SHA1='ae773f6201d7aa69d31914dbfee66f3fba692200';
   const ENGINE_PIN='a9905a76a6c4103ba4b6cb9a49e86bad795c5c05';
-  const PROTOCOL_BLOB='51d447d439e8275979533ffad7a4e87be2b14338';
+  const PROTOCOL_BLOB='3c8135f9bc6aa03147630b6b7c661d0b9d90d919';
   // Name matching is limited to the exact rank26 roster, including native Koko name aliases.
   const P={M:/^Meloetta ex\b/i,K:/^Tapu Koko (?:[◇♢♦]|Prism Star)(?:\s|$)/i,U:/^Unown\b/i,E:/^Exeggcute\b/i,B:/^Bunnelby\b/i,S:/^Squawkabilly ex\b/i,C:/^Crobat V\b/i,D:/^Dedenne-GX\b/i,L:/^(?:Basic )?Lightning Energy\b/i,DCE:/^Double Colorless Energy\b/i,TM:/^Technical Machine: Crisis Punch\b/i,R:/^Risky Ruins\b/i, QB:/^Quick Ball\b/i,VIP:/^Battle VIP Pass\b/i,BC:/^Battle Compressor\b/i,DP:/^Damage Pump\b/i,MAIL:/^Trainers' Mail\b/i,PAD:/^Order Pad\b/i,HB:/^Hisuian Heavy Ball\b/i,BI:/^Bicycle\b/i,RC:/^Rescue Carrier\b/i,TK:/^Redeemable Ticket\b/i,COL:/^Canceling Cologne\b/i,NAV:/^Stadium Nav\b/i,ROPE:/^Escape Rope\b/i,DM:/^Dowsing Machine\b/i,CC:/^Counter Catcher\b/i,RED:/^Special Red Card\b/i,FSS:/^Forest Seal Stone\b/i,FLOAT:/^Float Stone\b/i,CAR:/^Carmine\b/i,IONO:/^Iono\b/i};
   const BASIC=new Set(['M','K','U','E','B','S','C','D']);
@@ -661,45 +939,19 @@ return module.exports;})();
   // Reserve two distinct physical cards without counting the ACE SPEC itself,
   // a pump, a carrier, lock removal, Energy, or any potential Pokemon donor.
   function dowsingFodder(o){
-    if(!terminalReady(o)||!has(hand(o),'DM'))return null;
-    const safe=hand(o).filter(x=>{const k=kind(x);return (ITEM.has(k)&&!['DM','DP','RC','COL'].includes(k))||['R','TM','FLOAT','FSS','CAR','IONO'].includes(k);});
+    if(!has(hand(o),'DM'))return null;
+    const safe=hand(o).filter(x=>{const k=kind(x);return (ITEM.has(k)&&!['DM','DP','RC','COL','TM','FLOAT','ROPE'].includes(k))||['R','FSS','CAR','IONO'].includes(k);});
     return safe.length>=2?safe.slice(0,2).map(printing):null;
   }
-  function donationAction(o,rows){
-    let line=donationPlan(o);
-    if(!line){
-      const cost=dowsingFodder(o);
-      if(cost&&(has(discard(o),'DP')||has(hand(o),'DP'))){
-        line=donationPlan(o,1);
-        if(line&&has(discard(o),'DP')){
-          const a=rows.find(x=>x.kind==='play-card'&&kind(x.actorPrinting)==='DM');
-          return a?{action:a,intent:{type:'dowsing-pump',cost,phase:'pay'}}:null;
-        }
-        // If no Pump is in discard yet, the first real Pump creates the
-        // recovery target. The two reserved cards are not modeled donations.
-      }
-    }
-    if(!line||!line.plan.actions.length)return null;
-    const step=line.plan.actions[0], loc=line.map.get(step.id);
-    const play=k=>rows.find(x=>x.kind==='play-card'&&kind(x.actorPrinting)===k);
-    let a=null,intent=null;
-    if(step.kind==='bench'){
-      a=rows.find(x=>x.kind==='play-card'&&kind(x.actorPrinting)===loc?.k&&meta(x).handIndex===loc.index);
-      if(['D','C'].includes(loc?.k))intent={type:'donor-entry',role:loc.k};
-    }
-    if(step.kind==='propagate'||step.kind==='farewell-letter'){
-      const name=step.kind==='propagate'?'Propagation':'Farewell Letter';
-      a=rows.find(x=>x.kind==='use-ability'&&meta(x).abilityName===name&&meta(x).sourceZone===loc?.zone&&meta(x).sourceIndex===loc.index);
-    }
-    if(step.kind==='rescue-carrier'){
-      a=play('RC');intent={type:'carrier',roles:step.ids.map(id=>line.map.get(id)?.k)};
-    }
-    if(step.kind==='damage-pump'){
-      a=play('DP');
-      const from=line.map.get(step.from), dest=step.moves.flatMap(x=>Array(x.counters).fill(line.map.get(x.id)));
-      if(!from||dest.some(x=>!x))return null;
-      intent={type:'pump',from:coord(from),dest:dest.map(coord).sort(),damage:board(o).map(x=>[coord(x),printing(x.p),x.p.damage]),prizes:opp(o).prizeCount};
-    }
+  function donationAction(o,rows,joint){
+    if(!joint||joint.power.actions.length)return null;const line={plan:joint.donation,map:donationMap(o)};if(!line.plan.actions.length)return null;
+    const pumpDowsing=joint.physical.tape.some(x=>x.kind==='dowsing'&&x.trainer==='pump'&&x.at>=joint.physical.powerActions&&x.implicit===true);
+    if(pumpDowsing&&has(hand(o),'DM')&&has(discard(o),'DP')){const cost=dowsingFodder(o),a=rows.find(x=>x.kind==='play-card'&&kind(x.actorPrinting)==='DM');return cost&&a?{action:a,intent:{type:'dowsing-pump',cost,phase:'pay'}}:null;}
+    const step=line.plan.actions[0],loc=line.map.get(step.id),play=k=>rows.find(x=>x.kind==='play-card'&&kind(x.actorPrinting)===k);let a=null,intent=null;
+    if(step.kind==='bench'){a=rows.find(x=>x.kind==='play-card'&&kind(x.actorPrinting)===loc?.k&&meta(x).handIndex===loc.index);if(['D','C'].includes(loc?.k))intent={type:'donor-entry',role:loc.k};}
+    if(step.kind==='propagate'||step.kind==='farewell-letter'){const name=step.kind==='propagate'?'Propagation':'Farewell Letter';a=rows.find(x=>x.kind==='use-ability'&&meta(x).abilityName===name&&meta(x).sourceZone===loc?.zone&&meta(x).sourceIndex===loc.index);}
+    if(step.kind==='rescue-carrier'){a=play('RC');intent={type:'carrier',roles:step.ids.map(id=>line.map.get(id)?.k)};}
+    if(step.kind==='damage-pump'){a=play('DP');const from=line.map.get(step.from),dest=step.moves.flatMap(x=>Array(x.counters).fill(line.map.get(x.id)));if(!from||dest.some(x=>!x))return null;intent={type:'pump',from:coord(from),dest:dest.map(coord).sort(),damage:board(o).map(x=>[coord(x),printing(x.p),x.p.damage]),prizes:opp(o).prizeCount};}
     return a?{action:a,intent}:null;
   }
   function pumpChoice(p,o,intent){
@@ -724,36 +976,59 @@ return module.exports;})();
     return rows.length?chooseChoice(rows[0].x.token):abstain('NO_LEGAL_CARD_SET');
   }
 
-  function powerPlan(o){
-    // First vertical slice: do not force a switch against an opposing Bench,
-    // and do not spend Dowsing resources needed for the donation search.
+  function powerInputFor(o,allowDowsing=false){
     if(Number(o.globalTurn)!==1||slots(opp(o)).length!==1||!itemOpen(o))return null;
-    const t=opp(o).active;
-    if(!targetSpec(t))return null;
-    const h=hand(o),tr=o.ownTurnResources??{}, map=new Map(), bs=[],hs=[];
-    const toolCode={TM:'tm',FLOAT:'float',FSS:'fss'};
-    for(const x of board(o)){
-      const k=kind(x.p),id=coord(x),tools=arr(x.p.tools),en=arr(x.p.energies).map(kind);
+    const t=opp(o).active;if(!targetSpec(t))return null;
+    const h=hand(o),tr=o.ownTurnResources??{},map=new Map(),bs=[],hs=[],toolCode={TM:'tm',FLOAT:'float',FSS:'fss'};
+    for(const x of board(o)){const k=kind(x.p),id=coord(x),tools=arr(x.p.tools),en=arr(x.p.energies).map(kind);
       if(!BASIC.has(k)||tools.length>1||(tools.length&&!toolCode[kind(tools[0])])||en.some(e=>!['L','DCE'].includes(e))||!Number.isSafeInteger(x.p.damage)||x.p.damage%10!==0)return null;
-      map.set(id,{...x,k});bs.push({id,kind:k,active:x.zone==='active',energy:en,tool:tools.length?toolCode[kind(tools[0])]:'',counters:x.p.damage/10});
-    }
-    h.forEach((x,i)=>{const k=kind(x);if(BASIC.has(k)){let id='hand:'+i;hs.push({id,kind:k});map.set(id,{zone:'hand',index:i,k});}});
-    const target=bs.find(x=>x.kind==='M')??hs.find(x=>x.kind==='M');
-    if(!target||!Number.isSafeInteger(tr.energyPlayedTurn)||!Number.isSafeInteger(tr.retreatedTurn))return null;
-    const observed=find(o,'M');
-    const debut=observed?suppression(observed.p,'Debut Performance')===false:!lockLive(o)||/^Wobbuffet PHF/.test(printing(t));
-    const ct=(list)=>({rope:n(list,'ROPE'),float:n(list,'FLOAT'),tm:n(list,'TM'),col:n(list,'COL')});
-    const result=__power.planPowerMobility({firstTurnGoingFirst:true,debutEffective:debut,ropeSafe:true,
-      wobLocked:lockLive(o),itemsPlayable:true,toolsPlayable:toolLive(o)&&!tr.toolPlayLocked,
-      ruins:ruins(o),manualAvailable:tr.energyPlayedTurn!==o.globalTurn&&!tr.energyPlayLocked&&!tr.specialEnergyPlayLocked,
+      map.set(id,{...x,k,p:x.p});bs.push({id,kind:k,active:x.zone==='active',energy:en,tool:tools.length?toolCode[kind(tools[0])]:'',counters:x.p.damage/10});}
+    h.forEach((x,i)=>{const k=kind(x);if(BASIC.has(k)){const id='hand:'+i;hs.push({id,kind:k});map.set(id,{zone:'hand',index:i,k,p:x});}});
+    const target=bs.find(x=>x.kind==='M')??hs.find(x=>x.kind==='M');if(!target||!Number.isSafeInteger(tr.energyPlayedTurn)||!Number.isSafeInteger(tr.retreatedTurn))return null;
+    const observed=find(o,'M'),debut=observed?suppression(observed.p,'Debut Performance')===false:!lockLive(o)||/^Wobbuffet PHF/.test(printing(t));
+    const fodder=allowDowsing?dowsingFodder(o):null,dowsingAvailable=!!fodder;
+    const ct=list=>({rope:n(list,'ROPE'),float:n(list,'FLOAT'),tm:n(list,'TM'),col:n(list,'COL')});
+    const input={firstTurnGoingFirst:true,debutEffective:debut,ropeSafe:true,wobLocked:lockLive(o),itemsPlayable:itemOpen(o),
+      toolsPlayable:toolLive(o)&&!tr.toolPlayLocked,ruins:ruins(o),manualAvailable:tr.energyPlayedTurn!==o.globalTurn&&!tr.energyPlayLocked&&!tr.specialEnergyPlayLocked,
       retreatAvailable:tr.retreatedTurn!==o.globalTurn&&!own(o).active?.publicRestrictions?.cannotRetreat&&!own(o).active?.publicRestrictions?.cannotRetreatWhileActive,
-      dowsingAvailable:false,fodder:0,board:bs,handBasics:hs,attackerId:target.id,
-      lightningHand:n(h,'L'),lightningDiscard:n(discard(o),'L'),dceHand:n(h,'DCE'),
-      trainersHand:ct(h),trainersDiscard:ct(discard(o)),maxStates:15000});
-    return result.status==='solved'?{result,map}:null;
+      dowsingAvailable,fodder:fodder?.length??0,board:bs,handBasics:hs,attackerId:target.id,lightningHand:n(h,'L'),
+      lightningDiscard:n(discard(o),'L'),dceHand:n(h,'DCE'),trainersHand:ct(h),trainersDiscard:ct(discard(o)),maxStates:15000};
+    return {input,map};
   }
-  function powerAction(o,rows){
-    const line=powerPlan(o);
+  function powerPlan(o,allowDowsing=false){const built=powerInputFor(o,allowDowsing);if(!built)return null;const result=__power.planPowerMobility(built.input);return result.status==='solved'?{result,map:built.map,input:built.input}:null;}
+  function jointPlan(o){
+    const built=powerInputFor(o,true);if(!built)return null;const input=built.input,map=built.map,h=hand(o),d=discard(o),fodder=dowsingFodder(o);
+    const trainerCounts=list=>({tm:n(list,'TM'),float:n(list,'FLOAT'),col:n(list,'COL'),rope:n(list,'ROPE'),pump:n(list,'DP'),carrier:n(list,'RC')});
+    const equippedTools={};for(const x of board(o)){const tool=arr(x.p.tools)[0];if(tool){const k=kind(tool),code={TM:'tm',FLOAT:'float',FSS:'fss'}[k];if(!code)return null;equippedTools[coord(x)]=code;}}
+    const kokoId=input.board.find(x=>x.kind==='K')?.id??input.handBasics.find(x=>x.kind==='K')?.id??null;
+    const certifiedDonors=d.flatMap((c,i)=>{const k=kind(c);return ['E','U','B'].includes(k)?[{id:'discard:'+i,kind:k,zone:'D'}]:[];});
+    const physical={hand:trainerCounts(h),discard:trainerCounts(d),equippedTools,kokoId,dowsingAvailable:input.dowsingAvailable,fodder:fodder?.length??0,certifiedDonors};
+    const makeDonationInput=final=>{
+      const attacker=final.board.find(x=>x.kind==='M'&&x.active),target=opp(o).active,rem=publicRemaining(target),spec=targetSpec(target);
+      const observed=attacker?map.get(attacker.id)?.p:null,energyUnits=attacker?.energy?.reduce((sum,e)=>sum+(e==='DCE'?2:1),0)??0;
+      if(!attacker||attacker.tool!=='tm'||energyUnits<3||!input.debutEffective||(observed&&arr(observed.specialConditions).length)||!target||!spec||
+         !Number.isSafeInteger(rem)||rem<=0||rem>280||arr(target.tools).length||slots(opp(o)).length!==1||!itemOpen(o)||!ruins(o)||!toolLive(o))return null;
+      const terminalAttack={attacker:'Meloetta ex BLK 44',attackerId:attacker.id,attackReady:true,toolEffective:true,stableAttackConditions:true,
+        energyUnits,ownPrizes:own(o).prizeCount,firstTurnGoingFirst:true,debutEffective:true,opponentBench:[],
+        opponentActive:{id:'opponent-active',hpRemaining:rem,damagePerPunch:280,prizes:spec[1]}};
+      const eggs=[],unown=[],fixed=[],handDonors=[],small=[];
+      const add=(k,id,zone,counters)=>{const x={id,zone,counters};if(k==='E')eggs.push(x);else if(k==='U')unown.push(x);else if(k==='B')small.push(x);else if(zone==='A'||zone==='B')fixed.push(x);else if(zone==='H'&&['S','C','D','K'].includes(k))handDonors.push({...x,darkness:k==='C'});};
+      for(const x of final.board){if(['E','U','B'].includes(x.kind)&&(x.energy.length||x.tool))return null;add(x.kind,x.id,x.active?'A':'B',x.counters);}
+      for(const x of final.handBasics)add(x.kind,x.id,'H',0);
+      d.forEach((c,i)=>{const k=kind(c);if(['E','U','B'].includes(k))add(k,'discard:'+i,'D',0);});
+      while(eggs.length<2){const id='unavailable-egg-'+eggs.length;eggs.push({id,zone:'X',counters:0});if(!certifiedDonors.some(c=>c.id===id))certifiedDonors.push({id,kind:'E',zone:'X'});}
+      return {finishReady:true,itemsPlayable:itemOpen(o),riskyRuinsActive:ruins(o),opponentBenchCount:0,propagationAvailable:!lockLive(o),
+        farewellAvailable:!lockLive(o)||/^Wobbuffet PHF/.test(printing(target)),opponentPrizes:opp(o).prizeCount,pumps:0,carriers:n(h,'RC'),
+        drawCapacity:own(o).deckCount,eggs,unown,fixed,handDonors,small,allowUnownKO:true,maxStates:30000,terminalAttack};
+    };
+    const result=__joint.planJointKnownTurn({powerInput:input,makeDonationInput,physical});
+    if(result.status!=='feasible-joint-resource-trace')return null;return {...result,powerMap:map};
+  }
+  function donationMap(o){const map=new Map();for(const x of board(o))map.set(coord(x),{...x,k:kind(x.p)});
+    hand(o).forEach((x,i)=>{const k=kind(x);if(['E','U','B','S','C','D','K'].includes(k))map.set('hand:'+i,{zone:'hand',index:i,k,p:x});});
+    discard(o).forEach((x,i)=>{const k=kind(x);if(['E','U','B'].includes(k))map.set('discard:'+i,{zone:'discard',index:i,k,p:x});});return map;}
+  function powerAction(o,rows,joint){
+    const line=joint&&joint.power.actions.length?{result:joint.power,map:joint.powerMap}:powerPlan(o,false);
     if(!line||!line.result.actions.length)return null;
     const step=line.result.actions[0],loc=line.map.get(step.id),to=line.map.get(step.to);
     const play=(k,t)=>rows.find(a=>a.kind==='play-card'&&kind(a.actorPrinting)===k&&(!t||(meta(a).targetSeat==='actor'&&meta(a).targetZone===t.zone&&meta(a).targetIndex===t.index)));
@@ -765,6 +1040,7 @@ return module.exports;})();
     if(step.kind==='attach-tm'||step.kind==='attach-float')a=play(step.kind==='attach-tm'?'TM':'FLOAT',loc);
     if(step.kind==='attach-energy')a=play(step.energy,loc);
     if(step.kind==='cologne')a=play('COL');
+    if(step.kind==='dowsing'){const cost=dowsingFodder(o),trainer=String(step.trainer??'').toUpperCase();a=cost&&has(discard(o),trainer)?play('DM'):null;if(a)intent={type:'dowsing-power',trainer,cost,phase:'pay'};}
     if(step.kind==='dance'){
       const k=find(o,'K');a=rows.find(a=>a.kind==='use-ability'&&meta(a).abilityName==='Dance of the Ancients'&&meta(a).sourceZone==='bench'&&meta(a).sourceIndex===k?.index);
       const indices=step.targets.map(id=>line.map.get(id)).map(x=>x?.index);
@@ -787,10 +1063,10 @@ return module.exports;})();
     context.intent=null;
     const direct=rows.find(a=>scoreAttack(a,o)>=3000);
     if(direct)return chooseAction(direct.token);
-    const donation=donationAction(o,rows);
-    if(donation){context.intent=donation.intent;return chooseAction(donation.action.token);}
-    const power=powerAction(o,rows);
-    if(power){context.intent=power.intent;return chooseAction(power.action.token);}
+    const joint=jointPlan(o);
+    if(joint&&joint.power.actions.length){const power=powerAction(o,rows,joint);if(power){context.intent=power.intent;return chooseAction(power.action.token);}return abstain('NO_SUPPORTED_ROOT_ACTION');}
+    if(joint&&joint.donation.actions.length){const donation=donationAction(o,rows,joint);if(donation){context.intent=donation.intent;return chooseAction(donation.action.token);}return abstain('NO_SUPPORTED_ROOT_ACTION');}
+    const power=powerAction(o,rows,null);if(power){context.intent=power.intent;return chooseAction(power.action.token);}
     const ranked=rows.map((a,i)=>({a,i,s:scoreRoot(a,o)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||a.i-b.i);
     if(ranked.length)return chooseAction(ranked[0].a.token);
     // Do not mislabel a blocked archetype-critical action as a deliberate pass.
@@ -807,7 +1083,7 @@ return module.exports;})();
     if(p.promptType==='ChooseCardsPrompt'){
       const z=m.sourceZone;
       if(m.ownerSeat!=='actor'||m.isOwnerVisible!==true)return abstain('UNTRUSTED_CARD_SELECTION');
-      if(sk==='DM'&&context.intent?.type==='dowsing-pump'){
+      if(sk==='DM'&&['dowsing-pump','dowsing-power'].includes(context.intent?.type)){
         const intent=context.intent;
         if(z==='hand'&&intent.phase==='pay'){
           const wanted=intent.cost.slice(),selected=[];
@@ -816,7 +1092,8 @@ return module.exports;})();
           intent.phase='recover';return chooseChoices(selected);
         }
         if(z==='discard'&&intent.phase==='recover'){
-          const choice=arr(p.choices).find(c=>visible(c,'discard')&&kind(c)==='DP');
+          const targetKind=intent.type==='dowsing-pump'?'DP':intent.trainer;
+          const choice=arr(p.choices).find(c=>visible(c,'discard')&&kind(c)===targetKind);
           return choice&&m.minimumCount===1&&m.maximumCount===1?chooseChoices([choice.token]):abstain('NO_LEGAL_CARD_SET');
         }
         return abstain('UNSUPPORTED_PROMPT_TYPE');
@@ -893,5 +1170,5 @@ return module.exports;})();
       return req.prompt?prompt(req,context):root(req,context);
     }});
   }
-  module.exports={POLICY_VERSION:VERSION,SOURCE_RANK,SOURCE_LIST_BLOB_SHA1,ENGINE_PIN,WORKER_PROTOCOL_BLOB_SHA1:PROTOCOL_BLOB,createPolicy,scoreRoot,scoreAttack,kind,root,prompt,donationPlan,terminalReady,powerPlan,dowsingFodder,acquisitionInventory,resourceNeeds,expectedUseful,expectedDrawValue,resetValue};
+  module.exports={POLICY_VERSION:VERSION,SOURCE_RANK,SOURCE_LIST_BLOB_SHA1,ENGINE_PIN,WORKER_PROTOCOL_BLOB_SHA1:PROTOCOL_BLOB,createPolicy,scoreRoot,scoreAttack,kind,root,prompt,donationPlan,terminalReady,powerPlan,powerInputFor,jointPlan,powerAction,donationAction,dowsingFodder,acquisitionInventory,resourceNeeds,expectedUseful,expectedDrawValue,resetValue};
 })(module);

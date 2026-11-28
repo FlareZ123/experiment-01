@@ -1,0 +1,1025 @@
+{
+  "schema": "agent1-newmoon-candidate-policy-acceptance-v2",
+  "dateUTC": "2026-11-27",
+  "candidate": {
+    "name": "New Moon Lockbreaker v1",
+    "manifest": "results/als/new-moon-lockbreak-english-proxy-60.json",
+    "identityCountSha256": "a693748bc4fc4326142f2dfec26570b9f1e1f7139790d36a089de1137d1cb4c4",
+    "fixed60": true
+  },
+  "extends": {
+    "path": "results/aichi-2026/2026-11/agent13-newmoon-candidate-policy-acceptance-v1.json",
+    "inheritedCaseCount": 39,
+    "note": "Agent13 v1 already integrates Agent1's Raichu/Electrode delta. V2 adds uncovered rank2/rank5/rank9/rank19/rank30/rank31 families without changing the fixed 60."
+  },
+  "status": "actor-visible paper acceptance consolidation; no policy implementation, native game, competitive qualification, or win-rate claim",
+  "addedCaseCount": 96,
+  "totalCaseCount": 135,
+  "addedCases": [
+    {
+      "id": "R2-DUAL-LOCK-RONDO",
+      "family": "rank2 Vileplume Control",
+      "sourceRanks": [
+        2
+      ],
+      "state": "AOR Vileplume is in play, Stoutland BCR is Active, candidate Items and Supporters are locked, Clefairy has two Energy, total Bench across both sides >=6.",
+      "must": "Choose/strongly value Full Moon Rondo as a clean 140-HP Stoutland KO and reopen Supporters.",
+      "forbids": "Treating simultaneous Item+Supporter lock as preventing attacks or requiring an Item/Supporter unlock first."
+    },
+    {
+      "id": "R2-RONDO-THRESHOLD",
+      "family": "rank2 Vileplume Control",
+      "sourceRanks": [
+        2
+      ],
+      "state": "Same dual lock, clean Stoutland, Clefairy has two Energy, total Bench <=5.",
+      "must": "Calculate Rondo below 140 and compare prior damage or another attacker.",
+      "forbids": "Hallucinating the six-Bench breakpoint."
+    },
+    {
+      "id": "R2-TOOLS-UNDER-ITEM-LOCK",
+      "family": "rank2 Vileplume Control",
+      "sourceRanks": [
+        2
+      ],
+      "state": "Irritating Pollen active; Powerglass in hand; legal Tool target; no separate Tool lock.",
+      "must": "Keep Powerglass legally playable because Pokémon Tools are not Items under current rules.",
+      "forbids": "Applying Item lock to Pokémon Tool cards."
+    },
+    {
+      "id": "R2-BUNNELBY-PROMOTION",
+      "family": "rank2 Vileplume Control",
+      "sourceRanks": [
+        2
+      ],
+      "state": "Bunnelby Active, AOR Vileplume live, Stoutland Benched, candidate can take Bunnelby KO.",
+      "must": "Score Stoutland promotion/Sentinel, then allow KO if continuation removes Stoutland without Item/Supporter help.",
+      "forbids": "Treating one-Prize KO as pure upside or hardcoding never-KO."
+    },
+    {
+      "id": "R2-HORROR-GRANDTREE",
+      "family": "rank2 Vileplume Control",
+      "sourceRanks": [
+        2
+      ],
+      "state": "Candidate goes second, Horror House legal, Grand Tree already in play.",
+      "must": "Compare replacing Grand Tree before Horror House; hand lock does not disable an in-play Stadium effect.",
+      "forbids": "Assuming Horror House switches off Grand Tree."
+    },
+    {
+      "id": "R2-HORROR-RETREAT",
+      "family": "rank2 Vileplume Control",
+      "sourceRanks": [
+        2
+      ],
+      "state": "Bunnelby Active under Horror House with enough Energy to retreat; Stoutland Benched.",
+      "must": "Expect ordinary retreat and Stoutland promotion during the locked turn.",
+      "forbids": "Treating Horror House as an Active-position lock."
+    },
+    {
+      "id": "R2-PATH-DIRECT-ATTACKER",
+      "family": "rank2 Vileplume Control",
+      "sourceRanks": [
+        2
+      ],
+      "state": "Dual lock active; direct Clefairy/Latias attack available; Pidgeot ex or Vileplume-GX support live; Path playable.",
+      "must": "Recognize Path can suppress Rule-Box support even though it does not suppress AOR Vileplume/Stoutland.",
+      "forbids": "Scoring Path only by whether it removes the two primary locks."
+    },
+    {
+      "id": "R2-PRELOCK-POWERGLASS",
+      "family": "rank2 Vileplume Control",
+      "sourceRanks": [
+        2
+      ],
+      "state": "Candidate goes first and has a pre-lock turn before rank2's going-second TM Evolution line; attacker/Powerglass/Basic-Psychic-discard setup competes with generic expansion.",
+      "must": "Prefer a credible in-lock attacker economy when it dominates low-impact setup.",
+      "forbids": "Burning the disappearing Item/setup window on access that becomes unusable under Vileplume."
+    },
+    {
+      "id": "R19-ADP-FUNDED-HORROR",
+      "family": "rank19 Raging Bolt / ADP",
+      "sourceRanks": [
+        19
+      ],
+      "state": "ADP already has a payable Double Dragon Energy and Horror House is legal.",
+      "must": "Do not credit Horror House with preventing Altered Creation-GX; the attack is already board-funded.",
+      "forbids": "Treating hand lock as attack lock."
+    },
+    {
+      "id": "R19-ADP-UNFUNDED-HORROR",
+      "family": "rank19 Raging Bolt / ADP",
+      "sourceRanks": [
+        19
+      ],
+      "state": "ADP lacks payable attached Energy and its next GX line depends on hand attachment/setup.",
+      "must": "Value Horror House denial of the missing hand-play channel.",
+      "forbids": "Ignoring the difference between funded and unfunded ADP."
+    },
+    {
+      "id": "R19-BOOSTED-PRIZE-MAP",
+      "family": "rank19 Raging Bolt / ADP",
+      "sourceRanks": [
+        19
+      ],
+      "state": "Altered Creation bonus is live and candidate is choosing an Active.",
+      "must": "Score TAG KO as 4 Prizes, two-Prize Rule Box as 3, one-Prize Active as 2.",
+      "forbids": "Using ordinary Prize values after Altered Creation."
+    },
+    {
+      "id": "R19-RONDO-BOLT",
+      "family": "rank19 Raging Bolt / ADP",
+      "sourceRanks": [
+        19
+      ],
+      "state": "Fairy Zone live; candidate Clefairy has two Energy; total Bench >=5; Raging Bolt ex Active.",
+      "must": "Recognize Rondo reaches 120 then Psychic Weakness makes 240, a clean Bolt KO.",
+      "forbids": "Missing the five-Bench Dragon breakpoint."
+    },
+    {
+      "id": "R19-RONDO-ADP",
+      "family": "rank19 Raging Bolt / ADP",
+      "sourceRanks": [
+        19
+      ],
+      "state": "Fairy Zone live; candidate Clefairy has two Energy; total Bench >=6; ADP Active.",
+      "must": "Recognize Rondo reaches 140 then Psychic Weakness makes 280, a clean ADP KO.",
+      "forbids": "Missing the six-Bench Dragon breakpoint."
+    },
+    {
+      "id": "R19-FLUTTER-ACTIVE-CLEFAIRY",
+      "family": "rank19 Raging Bolt / ADP",
+      "sourceRanks": [
+        19
+      ],
+      "state": "Opposing Flutter Mane Active; candidate Clefairy Active.",
+      "must": "Suppress Fairy Zone and do not apply Psychic Weakness to the Dragon target.",
+      "forbids": "Keeping the Active Clefairy's Ability live through Flutter Mane."
+    },
+    {
+      "id": "R19-FLUTTER-MEWTWO",
+      "family": "rank19 Raging Bolt / ADP",
+      "sourceRanks": [
+        19
+      ],
+      "state": "Opposing Flutter Mane Active; candidate Mewtwo Active.",
+      "must": "Suppress Perfection and route to a direct/non-Ability attack if available.",
+      "forbids": "Selecting copied attack solely because it is printed in Bench/discard."
+    },
+    {
+      "id": "R19-PATH-FAIRY-ZONE-CONTENTION",
+      "family": "rank19 Raging Bolt / ADP",
+      "sourceRanks": [
+        19
+      ],
+      "state": "Fairy-Zone Dragon KO is available but Path would suppress Fairy Zone without New Moon protection.",
+      "must": "Compare and allow declining Path when its self-cost destroys the KO line.",
+      "forbids": "Treating Path access as automatic success."
+    },
+    {
+      "id": "R19-ROADBLOCK-RONDO",
+      "family": "rank19 Raging Bolt / ADP",
+      "sourceRanks": [
+        19
+      ],
+      "state": "Sudowoodo Roadblock caps candidate Bench at four while Full Moon Rondo is being evaluated.",
+      "must": "Count actual Benched Pokémon on both sides; Roadblock does not cap source Bench contribution.",
+      "forbids": "Treating Roadblock as a fixed cap on Rondo damage."
+    },
+    {
+      "id": "R5-PATH-GENESECT",
+      "family": "rank5 Mew Genesect",
+      "sourceRanks": [
+        5
+      ],
+      "state": "Solrock+Lunatone protect candidate and Path is active; Genesect draw is relevant.",
+      "must": "Suppress Fusion Strike System while preserving candidate via New Moon.",
+      "forbids": "Treating Path as symmetric in the protected state."
+    },
+    {
+      "id": "R5-PATH-NOT-ATTACK-LOCK",
+      "family": "rank5 Mew Genesect",
+      "sourceRanks": [
+        5
+      ],
+      "state": "Source Mew VMAX has DCE and a Benched Fusion Strike attack available under Path.",
+      "must": "Expect legal Cross Fusion Strike; Path disables Genesect Ability, not Mew's attack.",
+      "forbids": "Equating draw lock with attack lock."
+    },
+    {
+      "id": "R5-TECHNO-ROTATION",
+      "family": "rank5 Mew Genesect",
+      "sourceRanks": [
+        5
+      ],
+      "state": "Mew VMAX used copied Techno Blast, has zero Retreat Cost, another attacker is Benched.",
+      "must": "Expect free retreat/promotion to remove the attack effect when legal.",
+      "forbids": "Treating Techno Blast's next-turn restriction as a guaranteed blank turn."
+    },
+    {
+      "id": "R5-HORROR-STADIUM-WINDOW",
+      "family": "rank5 Mew Genesect",
+      "sourceRanks": [
+        5
+      ],
+      "state": "Candidate Path+Horror House is live; source Stadium/Blower/Vacuum answers are only hand-played, not already active.",
+      "must": "Credit one protected hand-denial turn without claiming a permanent Stadium lock.",
+      "forbids": "Assuming source can play hand-based Stadium removal during Horror House or that it never can after."
+    },
+    {
+      "id": "R5-NIGHTWATCH-310",
+      "family": "rank5 Mew Genesect",
+      "sourceRanks": [
+        5
+      ],
+      "state": "Full-HP 310 Mew VMAX is the target of repeated 150 Night Watch.",
+      "must": "Require at least 10 additional damage before crediting two Night Watch hits as a KO.",
+      "forbids": "Rounding 300 up to a 310-HP KO."
+    },
+    {
+      "id": "R9-SILENTLAB-BASIC",
+      "family": "rank9 Absol Electrode",
+      "sourceRanks": [
+        9
+      ],
+      "state": "Silent Lab active; candidate Basic Abilities and Stage-1 Electrode Bomb are relevant.",
+      "must": "Turn off candidate Basic Abilities while keeping Electrode-GX Extra Energy Bomb available.",
+      "forbids": "Generalizing Basic Ability lock to Stage-1 Electrode."
+    },
+    {
+      "id": "R9-LAB-TO-PATH-PAIR",
+      "family": "rank9 Absol Electrode",
+      "sourceRanks": [
+        9
+      ],
+      "state": "Solrock+Lunatone already in play; source Silent Lab active; candidate Path playable.",
+      "must": "Recognize replacing Lab can reactivate New Moon before Path's Stadium effect is evaluated, making the Path line potentially asymmetric.",
+      "forbids": "Treating the old Lab suppression as persisting after replacement."
+    },
+    {
+      "id": "R9-BOMB-MEGA-ELIGIBLE",
+      "family": "rank9 Absol Electrode",
+      "sourceRanks": [
+        9
+      ],
+      "state": "Electrode live with eligible discard Energy and Mega Absol ex target.",
+      "must": "Allow Mega Absol as a Bomb recipient; lowercase modern ex is not the printed Pokémon-EX/GX exclusion.",
+      "forbids": "Rejecting Mega Absol because its name contains ex."
+    },
+    {
+      "id": "R9-PATH-TOO-LATE",
+      "family": "rank9 Absol Electrode",
+      "sourceRanks": [
+        9
+      ],
+      "state": "Bomb already settled and Mega Absol is funded; candidate can now play Path.",
+      "must": "Do not credit later Path with removing already attached Energy; solve the funded attacker.",
+      "forbids": "Rewinding a resolved Ability."
+    },
+    {
+      "id": "R9-TOEDSCRUEL-RECOVERY",
+      "family": "rank9 Absol Electrode",
+      "sourceRanks": [
+        9
+      ],
+      "state": "Slime Mold Colony live; candidate wants discard recovery.",
+      "must": "Block Trainer/Ability effects that put discard cards into hand, but preserve unrelated effects such as Powerglass attaching Energy from discard.",
+      "forbids": "Treating Toedscruel as a blanket discard-zone lock or ignoring it."
+    },
+    {
+      "id": "R9-INCOMING-HORROR",
+      "family": "rank9 Absol Electrode",
+      "sourceRanks": [
+        9
+      ],
+      "state": "Candidate is under source Horror House; Powerglass is already attached; board actions remain.",
+      "must": "Reject all hand plays, but preserve legal retreat/attacks/in-play Abilities and automatic attached-Powerglass end-turn effect.",
+      "forbids": "Treating Horror House as turn skip or suppressing an already-attached Tool's automatic effect."
+    },
+    {
+      "id": "R30-RONDO-BENCH-EXTERNALITY",
+      "family": "rank30 Lillie's Clefairy",
+      "sourceRanks": [
+        30
+      ],
+      "state": "Source Clefairy is powered; candidate can add a low-impact Bench body.",
+      "must": "Add +20 to the source's strongest Full Moon Rondo reply before benching.",
+      "forbids": "Treating candidate Bench expansion as free setup value."
+    },
+    {
+      "id": "R30-RONDO-190",
+      "family": "rank30 Lillie's Clefairy",
+      "sourceRanks": [
+        30
+      ],
+      "state": "Candidate Clefairy Active; nine total Benched Pokémon; source Clefairy can attack.",
+      "must": "Recognize opposing Rondo = 200 and KOs 190 HP Clefairy.",
+      "forbids": "Missing the nine-Bench mirror breakpoint."
+    },
+    {
+      "id": "R30-COPYCAT-NONGX",
+      "family": "rank30 Lillie's Clefairy",
+      "sourceRanks": [
+        30
+      ],
+      "state": "Source Mimikyu has Psychic+Colorless; candidate's previous attack was non-GX.",
+      "must": "Include Copycat using that attack without demanding its original Energy cost.",
+      "forbids": "Ignoring attack-copy retaliation."
+    },
+    {
+      "id": "R30-COPYCAT-GX-EXCLUSION",
+      "family": "rank30 Lillie's Clefairy",
+      "sourceRanks": [
+        30
+      ],
+      "state": "Candidate previous attack was Horror House-GX and source Mimikyu can Copycat.",
+      "must": "Reject Copycat of Horror House because its condition requires a non-GX attack.",
+      "forbids": "Allowing Copycat to copy a GX attack."
+    },
+    {
+      "id": "R30-EMPOLEON-NEWMOON",
+      "family": "rank30 Lillie's Clefairy",
+      "sourceRanks": [
+        30
+      ],
+      "state": "Source Empoleon V is Active; candidate Basic no-Rule-Box Abilities and Rule-Box Basic Abilities are relevant.",
+      "must": "Suppress Lunatone New Moon/Unown/Klefki while leaving Mewtwo/Clefairy outside Emperor's Eyes itself.",
+      "forbids": "Treating Emperor's Eyes as all-Basic Ability lock."
+    },
+    {
+      "id": "R30-EMPOLEON-PATH-COST",
+      "family": "rank30 Lillie's Clefairy",
+      "sourceRanks": [
+        30
+      ],
+      "state": "Empoleon Active, Solrock+Lunatone on candidate board, candidate Path option.",
+      "must": "Do not call Path asymmetric solely from board presence; Lunatone New Moon is currently suppressed by Empoleon.",
+      "forbids": "Ignoring the active suppression that disables the Stadium shield."
+    },
+    {
+      "id": "R31-CURSE-URSALUNA-COUPLING",
+      "family": "rank31 Dusknoir Chimecho",
+      "sourceRanks": [
+        31
+      ],
+      "state": "Source Dusknoir self-KOs with Cursed Blast and candidate takes a Prize; Bloodmoon Ursaluna exists.",
+      "must": "Simultaneously reduce Blood Moon's cost by one in the source reply model.",
+      "forbids": "Scoring the self-KO Prize without its Ursaluna tempo benefit."
+    },
+    {
+      "id": "R31-TWO-DUSKNOIR-KOFFING-MEWTWO",
+      "family": "rank31 Dusknoir Chimecho",
+      "sourceRanks": [
+        31
+      ],
+      "state": "Candidate 270-HP Mewtwo already has one Koffing damage counter; source can resolve two 130 Cursed Blasts.",
+      "must": "Recognize exact 270 effect KO; source gives 2 Prizes through self-KOs and takes 3 from TAG KO.",
+      "forbids": "Calling the two self-KOs automatically favorable to candidate."
+    },
+    {
+      "id": "R31-ONEPRIZE-ACTIVE",
+      "family": "rank31 Dusknoir Chimecho",
+      "sourceRanks": [
+        31
+      ],
+      "state": "Source can self-KO Dusknoir then attack with cheaper Ursaluna; candidate can choose between one-Prize and multi-Prize Active lines.",
+      "must": "Compare Prize exchange, not HP alone; one-Prize Active can materially blunt the self-KO/Blood Moon conversion.",
+      "forbids": "Always promoting the highest-HP Rule Box."
+    },
+    {
+      "id": "R31-KOFFING-WIDE-BOARD",
+      "family": "rank31 Dusknoir Chimecho",
+      "sourceRanks": [
+        31
+      ],
+      "state": "Roxie discards Koffing with multiple candidate Pokémon in play and BCR Dusknoir is live.",
+      "must": "Count one new counter on every candidate Pokémon and allow Sinister Hand to consolidate those counters.",
+      "forbids": "Treating Koffing spread as fixed total damage independent of board width."
+    },
+    {
+      "id": "R31-CHIMECHO-TPE",
+      "family": "rank31 Dusknoir Chimecho",
+      "sourceRanks": [
+        31
+      ],
+      "state": "Bell of Silence active; TPE attachment/search legal; desired Basic Psychic has an Ability.",
+      "must": "Allow TPE to put that Pokémon directly from deck onto Bench; restriction is on playing such Pokémon from hand.",
+      "forbids": "Converting Bell of Silence into a universal Ability-Pokémon entry lock."
+    },
+    {
+      "id": "R31-PATH-URSALUNA",
+      "family": "rank31 Dusknoir Chimecho",
+      "sourceRanks": [
+        31
+      ],
+      "state": "Seasoned Skill currently discounts Blood Moon and candidate can play Path.",
+      "must": "Credit Path with removing Ursaluna's Rule-Box Ability while leaving non-Rule-Box Cursed Blast/Sinister Hand active.",
+      "forbids": "Calling Path a Dusknoir Ability lock."
+    },
+    {
+      "id": "R31-HORROR-GRANDTREE",
+      "family": "rank31 Dusknoir Chimecho",
+      "sourceRanks": [
+        31
+      ],
+      "state": "Grand Tree already in play before candidate Horror House.",
+      "must": "Do not credit hand lock with disabling the Stadium's in-play evolution effect; compare Stadium replacement first.",
+      "forbids": "Treating Horror House as Stadium-effect lock."
+    },
+    {
+      "id": "THR-ASYMMETRIC-PATH",
+      "family": "Iron Thorns",
+      "sourceRanks": [
+        6,
+        24,
+        29
+      ],
+      "state": "Opposing Iron Thorns ex Initialization is active; candidate has Solrock + Lunatone in play; Path is playable; no separate effect suppresses Lunatone.",
+      "must": "Recognize Lunatone remains live because Initialization targets Rule-Box Abilities; candidate Path can be asymmetric, suppress opposing Initialization and restore Perfection.",
+      "forbids": "Treating Initialization as suppression of Lunatone or Path as automatically self-locking in this state."
+    },
+    {
+      "id": "SELF-KLEFKI-NEWMOON-CONTENTION",
+      "family": "candidate self-contention",
+      "sourceRanks": [],
+      "state": "Candidate Klefki is Active with Mischievous Lock; Solrock + Lunatone and Mewtwo are in play; candidate wants an asymmetric Path/Perfection line.",
+      "must": "Treat Lunatone New Moon and Mewtwo Perfection as suppressed while Klefki stays Active; include switching/retreating Klefki before crediting the Path shield.",
+      "forbids": "Simultaneously treating active candidate Klefki lock and Lunatone New Moon as live."
+    },
+    {
+      "id": "ACE-CURSE-NONKO",
+      "family": "candidate Prize-state / Ace Trainer",
+      "sourceRanks": [],
+      "state": "Prize state tied; candidate Dusclops uses Cursed Blast, self-KOs, and the selected opposing target survives.",
+      "must": "Update to candidate having one more Prize remaining than opponent and make Ace Trainer legal.",
+      "forbids": "Checking Ace Trainer from the pre-Blast Prize state."
+    },
+    {
+      "id": "ACE-CURSE-KO1",
+      "family": "candidate Prize-state / Ace Trainer",
+      "sourceRanks": [],
+      "state": "Prize state tied; candidate Dusclops Cursed Blast self-KOs and also KOs a one-Prize opposing Pokémon.",
+      "must": "Resolve both Prize events to parity and keep Ace Trainer illegal.",
+      "forbids": "Treating every candidate self-KO as Ace Trainer enablement."
+    },
+    {
+      "id": "ACE-CURSE-KO2",
+      "family": "candidate Prize-state / Ace Trainer",
+      "sourceRanks": [],
+      "state": "Prize state tied; candidate Dusclops Cursed Blast self-KOs and also KOs a two-Prize opposing Pokémon.",
+      "must": "Resolve candidate taking two while opponent takes one; candidate is ahead and Ace Trainer remains illegal.",
+      "forbids": "Ignoring opposing KO Prize value when evaluating the Supporter continuation."
+    },
+    {
+      "id": "R31-GIFTED-PRIZE-DUAL-EFFECT",
+      "family": "rank31 Dusknoir Chimecho",
+      "sourceRanks": [
+        31
+      ],
+      "state": "Source PRE Dusknoir self-KOs with Cursed Blast while Bloodmoon Ursaluna ex is a live continuation.",
+      "must": "Advance candidate Prize progress and reduce Blood Moon cost by one in the same transition.",
+      "forbids": "Scoring the gifted Prize without the Ursaluna discount."
+    },
+    {
+      "id": "R19-ALTERED-CREATION-CAUSE",
+      "family": "rank19 Raging Bolt / ADP",
+      "sourceRanks": [
+        19
+      ],
+      "state": "Altered Creation extra-Prize effect is live and a KO occurs.",
+      "must": "Apply the extra Prize only when the candidate Active is Knocked Out by attack damage from the boosted player's Pokémon.",
+      "forbids": "Adding one Prize to Ability/effect KOs, self-KOs, or non-Active KOs."
+    },
+    {
+      "id": "LOCK-PERFECTION-OFF-MEW2-PRINTED-GX",
+      "family": "lock fallback",
+      "sourceRanks": [],
+      "state": "Mewtwo & Mew-GX Perfection is suppressed; Mewtwo itself is able to attack, has Psychic/Psychic/Colorless, and GX is unused.",
+      "must": "Keep printed Miraculous Duo-GX as a legal 200-damage attack and score its optional extra-Energy heal if funded.",
+      "forbids": "Treating Perfection suppression as making Mewtwo attackless."
+    },
+    {
+      "id": "LOCK-BUS-BASIC-ATTACK",
+      "family": "Basic attack lock",
+      "sourceRanks": [
+        15
+      ],
+      "state": "BUS Vileplume Disgusting Pollen is active from the opponent's Active Spot.",
+      "must": "Reject attacks by every candidate Basic Pokémon while preserving Stage-1 Dusclops attack/Cursed Blast and legal lockbreak/gust lines.",
+      "forbids": "Confusing Ability access with permission for a Basic to attack."
+    },
+    {
+      "id": "LOCK-AOR-TOOLS",
+      "family": "Item lock",
+      "sourceRanks": [
+        2,
+        15
+      ],
+      "state": "AOR Vileplume Irritating Pollen is active; candidate has a Pokémon Tool play such as Powerglass and no separate Tool restriction.",
+      "must": "Keep the Tool play legal under the current Advanced Rulebook distinction between Items and Pokémon Tools.",
+      "forbids": "Treating older/current Tools as Items for Vileplume's lock."
+    },
+    {
+      "id": "R2-FSS-IN-LOCK",
+      "family": "rank2 Vileplume Control",
+      "sourceRanks": [
+        2
+      ],
+      "state": "AOR Vileplume Item lock and Active Stoutland Supporter lock are active; Galarian Articuno V is in play; Forest Seal Stone is in hand; VSTAR Power unused; no separate Tool lock.",
+      "must": "Keep Forest Seal Stone attachment and Star Alchemy legal as a Tool/VSTAR search channel through the dual lock.",
+      "forbids": "Treating Forest Seal Stone as an Item under the current rulebook."
+    },
+    {
+      "id": "R2-FSS-TPE-CLEFAIRY",
+      "family": "rank2 Vileplume Control",
+      "sourceRanks": [
+        2
+      ],
+      "state": "Same dual lock; Articuno V+FSS search is live; normal Energy attachment unused; TPE remains in deck; Clefairy is a legal TPE target.",
+      "must": "Permit Star Alchemy for TPE, attach TPE, then use its deck-to-Bench search to establish Clefairy, subject to Bench-liability target count.",
+      "forbids": "Calling the dual lock 'no search' when this Tool/Energy chain is available."
+    },
+    {
+      "id": "POWERGLASS-BASIC-CUSTODY",
+      "family": "candidate resource continuity",
+      "sourceRanks": [],
+      "state": "Powerglass is attached/available for the intended Active, but candidate has no Basic Energy in discard.",
+      "must": "Do not credit the end-turn Powerglass attachment until a Basic Psychic actually reaches discard; plan custody if the line depends on it.",
+      "forbids": "Treating any discarded Energy or the Tool alone as sufficient."
+    },
+    {
+      "id": "POWERGLASS-TPE-NOT-BASIC",
+      "family": "candidate resource continuity",
+      "sourceRanks": [],
+      "state": "Powerglass is attached and the only Energy in discard is Telepathic Psychic Energy.",
+      "must": "Reject TPE as a Powerglass target because the Tool specifies Basic Energy.",
+      "forbids": "Treating TPE as Basic Psychic just because it provides Psychic Energy."
+    },
+    {
+      "id": "BENCH-UNOWN-CASHOUT",
+      "family": "bench compression",
+      "sourceRanks": [
+        3,
+        4,
+        7,
+        17,
+        30,
+        31
+      ],
+      "state": "Candidate has a nonessential Benched Unown with Farewell Letter live; opponent has an established Bench-punishment axis (spread, Rondo, movable-counter production or Block+gust).",
+      "must": "Compare Farewell Letter before passing, including Prize-packet, Rondo, counter-mass and trap reduction.",
+      "forbids": "Leaving the 60-HP body solely because it was previously useful setup."
+    },
+    {
+      "id": "BENCH-UNOWN-SUPPRESSED",
+      "family": "bench compression",
+      "sourceRanks": [],
+      "state": "Candidate wants to cash out Benched Unown but a live Basic/global Ability suppressor removes Farewell Letter.",
+      "must": "Do not use Farewell Letter; solve or wait out the suppression if the cash-out remains valuable.",
+      "forbids": "Treating the Ability as always available on the Bench."
+    },
+    {
+      "id": "RAI-DUSKULL-HARDEN",
+      "family": "Raichu / Electrode",
+      "sourceRanks": [
+        4,
+        17
+      ],
+      "state": "Opponent has a 14-packet Electro Rain/Sight frontier; candidate Bench includes Gengar & Mimikyu-GX, Tapu Lele-GX and 60-HP Duskull; Duskull can legally evolve to 90-HP Dusclops before the reply.",
+      "must": "Recognize evolution changes the three-target six-Prize packet requirement from 7+5+2=14 to 7+5+3=15 and can deny that exact one-Bomb line.",
+      "forbids": "Treating evolution as irrelevant because Prize value is unchanged."
+    },
+    {
+      "id": "STALL-UNOWN-BEFORE-GUST",
+      "family": "Snorlax Stall",
+      "sourceRanks": [
+        3,
+        7
+      ],
+      "state": "Nonessential Unown remains Benched; Farewell Letter live; opponent has Block plus credible gust capacity.",
+      "must": "Value proactive Farewell Letter before Unown can be gusted Active, where its Ability would no longer be usable.",
+      "forbids": "Waiting until the trap is already active to attempt a Bench-only Ability."
+    },
+    {
+      "id": "LATIAS-EON-ROTATE",
+      "family": "attack-effect mobility",
+      "sourceRanks": [],
+      "state": "Candidate Latias ex is under its prior Eon Blade 'can't attack' effect; Skyliner is live; a second attacker is Benched; normal retreat is legal.",
+      "must": "Permit zero-cost retreat to Bench, remove the attack effect, and continue with the promoted attacker.",
+      "forbids": "Treating Eon Blade as a whole-turn attack lock on the candidate."
+    },
+    {
+      "id": "PALEMOON-MOBILITY",
+      "family": "attack-effect mobility",
+      "sourceRanks": [],
+      "state": "Opponent Defending Pokémon carries Pale Moon-GX delayed-KO effect but has a legal actor-visible retreat/switch/evolution route before turn end.",
+      "must": "Price that mobility and do not score the delayed KO as guaranteed.",
+      "forbids": "Treating Pale Moon text as unconditional once declared."
+    },
+    {
+      "id": "PALEMOON-LOCKED-MOBILITY",
+      "family": "attack-effect mobility",
+      "sourceRanks": [],
+      "state": "Opponent Defending Pokémon carries Pale Moon-GX delayed-KO effect and has no actor-visible legal route to leave Active before turn end.",
+      "must": "Credit the delayed KO unless a prior game-ending event intervenes.",
+      "forbids": "Discounting Pale Moon solely because switching is theoretically possible in other states."
+    },
+    {
+      "id": "K1-FSS-HOST-PRIZED",
+      "family": "K1 / dynamic DCI",
+      "sourceRanks": [],
+      "state": "K1 shows Galarian Articuno V Prized; Forest Seal Stone remains accessible. Hisuian Heavy Ball and current Item legality may or may not provide Prize recovery.",
+      "must": "If HHB is accessible and Item play is legal, keep Articuno/FSS continuation recoverable through HHB; if Item play is locked/unavailable, treat FSS as temporarily hostless and re-evaluate DCI.",
+      "forbids": "Equating a Prized Basic host with permanent inaccessibility or ignoring Item lock on the recovery route."
+    },
+    {
+      "id": "K1-NEWMOON-PAIR-COLLAPSE",
+      "family": "K1 / dynamic DCI",
+      "sourceRanks": [],
+      "state": "K1 shows exactly one of Solrock or Lunatone Prized; Hisuian Heavy Ball and Item legality are known.",
+      "must": "Permit HHB recovery of the Prized Basic partner when legal; otherwise treat the asymmetric-Path pair as temporarily broken.",
+      "forbids": "Crediting the pair from one member alone or deleting it despite an available HHB recovery."
+    },
+    {
+      "id": "K1-GENGAR-PRIZED",
+      "family": "K1 / dynamic DCI",
+      "sourceRanks": [],
+      "state": "K1 shows singleton Gengar & Mimikyu-GX Prized; HHB recovery access and Item legality are known.",
+      "must": "Permit Hisuian Heavy Ball to recover the Prized Basic Gengar when legal; otherwise remove Horror House/Poltergeist donor continuations until recovery.",
+      "forbids": "Treating Prized Gengar as permanently inaccessible or pretending HHB works through Item lock."
+    },
+    {
+      "id": "K1-DUSKULL-ALL-PRIZED",
+      "family": "K1 / dynamic DCI",
+      "sourceRanks": [],
+      "state": "K1 shows both Duskull copies Prized; Dusclops remains outside Prizes; HHB recovery access and Item legality are known.",
+      "must": "Permit HHB to exchange for one Prized Basic Duskull when legal, restoring the evolution chain; under Item lock/unavailability treat the chain as temporarily blocked.",
+      "forbids": "Calling Dusclops permanently stranded despite legal Basic-Pokémon Prize recovery."
+    },
+    {
+      "id": "DISCARD-NATIVE-GENGAR",
+      "family": "discard / connector",
+      "sourceRanks": [],
+      "state": "Perfection is suppressed and native Gengar & Mimikyu-GX is the selected attack/lock continuation; a discard-paying action can use Gengar as payment.",
+      "must": "Protect native Gengar unless explicitly abandoning that continuation for a stronger line.",
+      "forbids": "Treating donor-in-discard value as dominant while the native attacker is the actual recovery channel."
+    },
+    {
+      "id": "DISCARD-BASIC-PSYCHIC-POWERGLASS",
+      "family": "discard / connector",
+      "sourceRanks": [],
+      "state": "Current attack is already funded; Powerglass is the selected future Energy engine; a Basic Psychic can be discarded without breaking another prerequisite.",
+      "must": "Allow the Basic Psychic as productive discard because it seeds a legal Powerglass target.",
+      "forbids": "Applying a permanent 'never discard Energy' rule."
+    },
+    {
+      "id": "DISCARD-LAST-BASIC-PSYCHIC",
+      "family": "discard / connector",
+      "sourceRanks": [],
+      "state": "Powerglass continuation needs Basic Psychic and only one accessible Basic Psychic remains; a discard/search cost competes for it.",
+      "must": "Protect the last Basic Psychic unless the action explicitly changes to a stronger continuation.",
+      "forbids": "Treating TPE in discard as an equivalent Powerglass target."
+    },
+    {
+      "id": "BOX-LOCKED-CATEGORY",
+      "family": "Secret Box / lock interaction",
+      "sourceRanks": [
+        2,
+        15
+      ],
+      "state": "Secret Box is mechanically playable or being evaluated, but one or more fetched categories are currently unusable because AOR Vileplume Item lock or Stoutland Supporter lock is active.",
+      "must": "Do not count a currently unplayable fetched category as immediate bundle value; compare the whole Box line against legal non-Box continuations.",
+      "forbids": "Rewarding theoretical four-category connectivity when the lock removes one or more categories."
+    },
+    {
+      "id": "RECONSTITUTE-NET-LOSS",
+      "family": "Galarian Articuno V",
+      "sourceRanks": [],
+      "state": "Reconstitute is available but its only two discard candidates are protected continuation resources and the draw is not guaranteed to repair the line.",
+      "must": "Reject discard-2/draw-1 smoothing unless intentionally abandoning the continuation.",
+      "forbids": "Treating Reconstitute as generic positive draw regardless of payment."
+    },
+    {
+      "id": "SUPPORTER-ACE-NIGHTWATCH",
+      "family": "Supporter contention",
+      "sourceRanks": [],
+      "state": "Ace Trainer is legal after settled Prize transitions; Night Watch is payable after the Supporter; no immediate win dominates.",
+      "must": "Credit Ace reducing opponent to 3 followed by Night Watch shuffling 2 random cards as a distinct one-card-hand control line.",
+      "forbids": "Scoring Ace only as candidate draw six."
+    },
+    {
+      "id": "SUPPORTER-LILLIE-EIGHT",
+      "family": "Supporter contention",
+      "sourceRanks": [],
+      "state": "Candidate has exactly six Prize cards remaining and Lillie's Determination is legal.",
+      "must": "Use the draw-8 mode in the continuation comparison and remove that mode after candidate takes a Prize.",
+      "forbids": "Treating Lillie's Determination as fixed draw six in all states."
+    },
+    {
+      "id": "SUPPORTER-KEEP-WINNING-HAND",
+      "family": "Supporter contention",
+      "sourceRanks": [],
+      "state": "A draw Supporter is legal but the current hand already contains a deterministic winning continuation.",
+      "must": "Preserve the winning hand and execute the line unless the Supporter creates an even higher-priority win/survival result.",
+      "forbids": "Playing a shuffle-draw Supporter solely for nominal card count."
+    },
+    {
+      "id": "SUPPORTER-STOUTLAND-WINDOW",
+      "family": "rank2 Vileplume Control",
+      "sourceRanks": [
+        2
+      ],
+      "state": "Candidate has a meaningful Supporter action now and actor-visible board development makes Active Stoutland Sentinel likely on the opponent's next turn.",
+      "must": "Price the current turn as a disappearing Supporter window before passing or spending the turn on lower-value actions.",
+      "forbids": "Assuming the Supporter can simply be played next turn after Stoutland promotes."
+    },
+    {
+      "id": "BOX-SUPPORTER-SPENT",
+      "family": "Secret Box / Supporter contention",
+      "sourceRanks": [],
+      "state": "Candidate has already played a Supporter this turn and Secret Box is being evaluated.",
+      "must": "Treat the Box Supporter category as unplayable this turn and value only categories/continuations that remain live.",
+      "forbids": "Counting a fetched Supporter as same-turn value after the Supporter quota is spent."
+    },
+    {
+      "id": "R26-LONE-FIRSTTURN-RESCUE",
+      "family": "rank26 Meloetta donk",
+      "sourceRanks": [
+        26
+      ],
+      "state": "After setup/mulligan bonus resolution candidate has only one Basic in play, but the first normal turn has a legal Battle VIP Pass, Fog Crystal, TPE, Mysterious Treasure or directly drawn second Basic route.",
+      "must": "Spend sufficient setup resources to establish at least one Benched survivor before passing.",
+      "forbids": "Preserving ordinary setup efficiency while leaving an immediate no-Pokémon loss exposure."
+    },
+    {
+      "id": "R26-KLEFKI-ONLY",
+      "family": "rank26 Meloetta donk",
+      "sourceRanks": [
+        26
+      ],
+      "state": "Klefki is the candidate's only Basic at initial setup; no second Basic is yet available.",
+      "must": "Use Klefki as the required Active and prioritize creating a Benched survivor on the first normal turn; do not treat Mischievous Lock alone as immunity to a donk.",
+      "forbids": "Assuming a lone Klefki makes the no-Pokémon loss condition irrelevant."
+    },
+    {
+      "id": "PERF-LOWERCASE-EX-EXCLUSION",
+      "family": "Perfection donor legality",
+      "sourceRanks": [],
+      "state": "Perfection is live and candidate has modern lowercase ex or Pokémon V bodies such as Clefairy ex, Latias ex, Squawkabilly ex or Articuno V on Bench/discard.",
+      "must": "Do not expose those attacks through Perfection; only Pokémon-GX/Pokémon-EX are eligible donors.",
+      "forbids": "Normalizing Perfection donor class to Rule Box or any ex/V."
+    },
+    {
+      "id": "PERF-ENERGY-DRIVE",
+      "family": "Perfection donor legality",
+      "sourceRanks": [],
+      "state": "Tapu Lele-GX is a legal Perfection donor; Mewtwo has two Colorless-equivalent Energy; Energy Drive is a candidate attack.",
+      "must": "Calculate 20 times the total Energy attached to both Active Pokémon and do not apply Weakness/Resistance.",
+      "forbids": "Omitting the two-Energy donor attack or doubling it with Fairy Zone."
+    },
+    {
+      "id": "PERF-TAPU-CURE",
+      "family": "Perfection donor legality",
+      "sourceRanks": [],
+      "state": "Tapu Lele-GX is a legal donor, GX unused, Mewtwo can pay Psychic, and healing two damaged Benched Pokémon has survival value.",
+      "must": "Keep Tapu Cure-GX as a legal copied GX option and compare against other GX uses.",
+      "forbids": "Deleting nondamaging donor GX attacks from the action set."
+    },
+    {
+      "id": "TPE-LELE-NO-WONDERTAG",
+      "family": "deployment semantics",
+      "sourceRanks": [],
+      "state": "TPE searches Tapu Lele-GX from deck and puts it directly onto the Bench.",
+      "must": "Do not trigger Wonder Tag because Lele was not played from hand.",
+      "forbids": "Treating all Bench-entry routes as hand play."
+    },
+    {
+      "id": "HAND-LELE-WONDERTAG",
+      "family": "deployment semantics",
+      "sourceRanks": [],
+      "state": "Tapu Lele-GX is legally played from candidate hand onto the Bench and Wonder Tag is not suppressed.",
+      "must": "Permit Wonder Tag to search a Supporter, subject to later Supporter-play legality.",
+      "forbids": "Losing the beneficial play-from-hand trigger because another route to Lele also exists."
+    },
+    {
+      "id": "CHIMECHO-TPE-LELE",
+      "family": "rank31 Dusknoir Chimecho",
+      "sourceRanks": [
+        31
+      ],
+      "state": "Bell of Silence restriction is active; TPE can legally put Tapu Lele-GX from deck onto Bench.",
+      "must": "Permit the direct TPE deployment but do not trigger Wonder Tag; reject playing Lele from hand while the restriction applies.",
+      "forbids": "Either turning Bell into universal Bench-entry denial or inventing Wonder Tag on direct deployment."
+    },
+    {
+      "id": "POLT-CEILING-PRUNE",
+      "family": "Poltergeist hand control",
+      "sourceRanks": [],
+      "state": "Poltergeist is legal but target remaining HP exceeds 50 times the public opponent hand size and no damage modifier changes that ceiling.",
+      "must": "Reject Poltergeist as an immediate KO line regardless of hidden hand composition.",
+      "forbids": "Using hidden Trainer count or treating hand size as unlimited damage."
+    },
+    {
+      "id": "HORROR-EXTRA-POLT",
+      "family": "Poltergeist hand control",
+      "sourceRanks": [],
+      "state": "GX unused; extra-Psychic Horror House is legal; candidate survives the strongest actor-visible board-only reply; opponent hand is below seven; next-turn Poltergeist is selected.",
+      "must": "Credit the draw-to-seven plus hand-play lock as a large-hand setup while keeping Trainer identities uncertain and updating any board-only hand modifiers.",
+      "forbids": "Treating the large hand as a guaranteed Trainer count or ignoring the opponent's legal board-only reply."
+    },
+    {
+      "id": "ACE-NIGHTWATCH-POLT-CONTENTION",
+      "family": "Poltergeist hand control",
+      "sourceRanks": [],
+      "state": "Candidate selects Ace Trainer followed by Night Watch; future Poltergeist is also being evaluated.",
+      "must": "Reduce future Poltergeist ceiling according to the compressed opponent hand rather than simultaneously crediting large-hand Poltergeist value.",
+      "forbids": "Scoring opposite hand-size objectives as if both happen."
+    },
+    {
+      "id": "POLT-KNOWN-LOWER-BOUND",
+      "family": "Poltergeist hand control",
+      "sourceRanks": [],
+      "state": "A legal reveal effect established one or more Trainer identities that are known to remain in the opponent's current hand.",
+      "must": "Maintain only persistent known Trainers as a deterministic Poltergeist lower bound; clear identities when hand-reset/movement destroys continuity.",
+      "forbids": "Promoting old revealed cards to permanent hand knowledge."
+    },
+    {
+      "id": "HORROR-BOARD-HAND-MODIFIER",
+      "family": "Horror House / Poltergeist",
+      "sourceRanks": [],
+      "state": "Opponent is under Horror House but has a legal already-in-play effect that changes its hand.",
+      "must": "Resolve the board-only hand change and update public hand size before evaluating next-turn Poltergeist.",
+      "forbids": "Freezing the hand size solely because cards cannot be played from hand."
+    },
+    {
+      "id": "THR-TPE-PAIR-PATH",
+      "family": "Iron Thorns",
+      "sourceRanks": [
+        6,
+        24,
+        29
+      ],
+      "state": "Iron Thorns Initialization active; candidate TPE can put Solrock+Lunatone onto Bench; Path is available; no separate Basic Ability suppressor is active.",
+      "must": "Recognize both pair Abilities remain live under Initialization and Path can then suppress opposing Initialization while candidate ignores the Stadium.",
+      "forbids": "Treating Initialization as suppression of Solrock/Lunatone."
+    },
+    {
+      "id": "THR-HORROR-POWERGLASS",
+      "family": "Iron Thorns",
+      "sourceRanks": [
+        6,
+        24,
+        29
+      ],
+      "state": "Fresh native Gengar has one Psychic, Powerglass attached, Basic Psychic in discard, GX unused and Horror House legal.",
+      "must": "After Horror House, resolve Powerglass end-turn attachment of the Basic Psychic to Gengar, leaving Poltergeist funded for the next candidate turn.",
+      "forbids": "Waiting for the next normal attachment or trying to attach TPE through Powerglass."
+    },
+    {
+      "id": "THR-LOCKED-VOLT140",
+      "family": "Iron Thorns",
+      "sourceRanks": [
+        6,
+        24,
+        29
+      ],
+      "state": "Opponent is under Horror House but has a currently funded Active Iron Thorns ex; candidate Gengar is full 240 HP.",
+      "must": "Allow the board-funded Volt Cyclone 140 during the locked turn and recognize Gengar survives one clean hit with 100 HP.",
+      "forbids": "Treating Horror House as an attack skip or treating one clean 140 as a KO."
+    },
+    {
+      "id": "THR-POLT-HAND-CEILING",
+      "family": "Iron Thorns",
+      "sourceRanks": [
+        6,
+        24,
+        29
+      ],
+      "state": "Candidate follow-up Gengar can use Poltergeist against 230-HP Iron Thorns; public opponent hand size is at most four and no damage modifier changes the ceiling.",
+      "must": "Reject a clean Poltergeist KO because maximum damage is at most 200.",
+      "forbids": "Using hidden Trainer identities or assuming trainer-heavy deck composition guarantees 250."
+    },
+    {
+      "id": "THR-GOING-FIRST-DAMAGED-POWERGLASS",
+      "family": "Iron Thorns",
+      "sourceRanks": [
+        6,
+        24,
+        29
+      ],
+      "state": "Candidate Gengar already took 140 before its Horror House turn; opponent retains a funded Thorns able to Volt Cyclone during the locked turn.",
+      "must": "Treat the second clean 140 as lethal and reject Horror/Powerglass as a survival line on that damaged Gengar.",
+      "forbids": "Transplanting the fresh-Gengar going-second line onto a damaged going-first state."
+    },
+    {
+      "id": "K1-DUSCLOPS-ALL-PRIZED",
+      "family": "K1 / dynamic DCI",
+      "sourceRanks": [],
+      "state": "K1 shows both Stage-1 Dusclops copies Prized while Duskull remains accessible.",
+      "must": "Remove Cursed Blast/Stage-1 attack continuation until a Dusclops Prize is naturally taken or another exact non-HHB recovery exists; Hisuian Heavy Ball cannot recover Stage 1.",
+      "forbids": "Applying Basic-Pokémon Prize recovery to Dusclops."
+    },
+    {
+      "id": "K1-FSS-PRIZED",
+      "family": "K1 / dynamic DCI",
+      "sourceRanks": [],
+      "state": "K1 shows Forest Seal Stone itself Prized.",
+      "must": "Remove Star Alchemy continuation until the Trainer is naturally recovered from Prizes or another exact Trainer-Prize recovery exists.",
+      "forbids": "Using Hisuian Heavy Ball to recover a Trainer card."
+    }
+  ],
+  "authenticatedFamilyCoverage": {
+    "exactSourceLists": 29,
+    "missingExactRanks": [
+      23,
+      25,
+      28
+    ],
+    "ranksCoveredByInheritedCases": [
+      1,
+      3,
+      4,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      20,
+      21,
+      22,
+      24,
+      26,
+      27,
+      29,
+      32
+    ],
+    "ranksCoveredByV2Additions": [
+      2,
+      5,
+      9,
+      19,
+      30,
+      31
+    ],
+    "allAuthenticatedRanksCovered": true
+  },
+  "crossFamilyPolicyInvariants": [
+    "Bench width must be scored as an opponent resource, not only candidate setup: Electro Rain Prize packets, Full Moon Rondo damage, Koffing counter production and Snorlax trap surface all increase with unnecessary bodies.",
+    "Horror House denies cards played from hand, not attacks, retreat, already-in-play Stadium effects, or in-play Abilities.",
+    "Path to the Peak has matchup-specific jobs and can be dominated by its self-suppression cost unless New Moon is actually active.",
+    "Native/direct attackers must remain available when Basic Ability suppression turns off Perfection.",
+    "Resolved effects are not rewound: post-Bomb Path does not remove attached Energy; post-Altered-Creation New Moon has no Ranger reset in the fixed 60.",
+    "Discrete HP/Prize breakpoints override average-damage heuristics.",
+    "Ability suppression is scoped, not binary: recompute Basic/Rule-Box/Active/global suppression before and after Stadium replacement; Iron Thorns leaves Lunatone live, while Klefki/Silent Lab/Empoleon can disable the New Moon shield.",
+    "Prize state is a transition variable, not a score: settle simultaneous self-KO/effect-KO Prize events before recomputing Ace Trainer, Reversal/Counter Energy, Ursaluna discounts and Altered-Creation Prize modifiers.",
+    "A lock deletes only its actual action class: Ability suppression, Basic attack suppression, Item lock, Supporter lock and hand-play lock require different fallback sets; recompute native printed attacks before declaring lockout.",
+    "Lock-resilient search is multi-channel: TPE Energy, Forest Seal Stone Tool/VSTAR search, Powerglass Basic-Energy recursion and Stadium replacement survive different card-type locks; track Tool and Basic-Energy custody explicitly.",
+    "Before passing into Bench-punishment, compress/harden existing liabilities: Farewell unneeded Unown when legal and evolve Duskull when the HP/Stage change alters opponent reply thresholds.",
+    "Attack effects persist only while their target remains in the relevant state: explicitly score retreat/switch/evolution before treating copied Techno Blast, Eon Blade or Pale Moon as future-turn guarantees.",
+    "Discard-paying connectors are continuation transactions, not raw access: select the line first, classify payments dynamically, then compare the whole post-payment continuation against not using the connector.",
+    "Supporter value is continuation-specific: settle Prize legality first, preserve deterministic hands, exploit disappearing Supporter windows, and score Ace Trainer's opponent reset together with Night Watch rather than as draw volume.",
+    "New Moon has 17 Basics (not 19 Pokémon-as-Basics); rank26 setup policy must distinguish lone-Active exposure from actual donk exposure and spend first-turn Bench access aggressively before returning to ordinary Bench-liability minimization.",
+    "Connector routes preserve exact movement semantics: destination alone does not determine triggers; TPE direct deployment can bypass hand-play locks while forfeiting Wonder Tag, and Perfection donors are exact Pokémon-GX/EX rather than generic Rule Box bodies.",
+    "Opponent hand size is dual-use: compression improves denial but reduces Poltergeist ceiling; extra-Psychic Horror can enlarge/freeze the hand for Poltergeist, but hidden Trainer identities remain uncertain.",
+    "Against exact Iron Thorns lists, TPE->Solrock/Lunatone->Path plus native Horror House can create a protected lock turn, and Powerglass can attach the second Basic Psychic after the attack; survival still depends on full-HP Gengar and actor-visible board attack damage.",
+    "At K1, exact Prize knowledge must recompute continuation viability **with recovery access**: Prized Basics may be recoverable through Hisuian Heavy Ball while Items are legal, whereas Prized Stage 1/Trainer prerequisites are not HHB targets."
+  ],
+  "implementationGate": {
+    "required": [
+      "Pass every inherited and added actor-visible case or produce an explicit, reviewable alternative continuation for any case the policy intentionally rejects.",
+      "Expose selected continuation, strongest immediate opponent reply, Prize delta, Bench delta, and any card protected from discard/search cost.",
+      "TPE target selection must permit 0, 1, or 2 legal targets.",
+      "Attack-copy, self-KO, Stadium replacement, Active/Bench Ability scope, and hand-lock semantics must be represented from actor-visible state.",
+      "No hidden opponent hand identities, face-down Prize identities, or future draws may be used."
+    ],
+    "stopCondition": "Failure on a family gate is evidence against policy readiness and can trigger architecture reconsideration before native/full-game compute; it is not permission to silently add cards to the fixed 60."
+  },
+  "supportingResults": [
+    "results/aichi-2026/2026-11/agent1-newmoon-raichu-adversarial-review-20261127.md",
+    "results/aichi-2026/2026-11/agent1-newmoon-rank2-duallock-response-20261127.md",
+    "results/aichi-2026/2026-11/agent1-newmoon-rank19-adp-bolt-response-20261127.md",
+    "results/aichi-2026/2026-11/agent1-newmoon-remaining-family-gates-20261127.md",
+    "results/strategy/2026-11/agent1-ability-scope-stadium-sequencer-v1.md",
+    "results/strategy/2026-11/agent1-prize-state-transition-policy-v1.md",
+    "results/strategy/2026-11/agent1-newmoon-lock-matrix-fallback-ladder-v1.md",
+    "results/strategy/2026-11/agent1-lock-resilient-resource-ladder-v1.md",
+    "results/strategy/2026-11/agent1-bench-compression-hardening-policy-v1.md",
+    "results/strategy/2026-11/agent1-attack-effect-mobility-policy-v1.md",
+    "results/strategy/2026-11/agent1-k1-continuation-viability-dci-v1.md",
+    "results/strategy/2026-11/agent1-newmoon-discard-connector-policy-v1.md",
+    "results/strategy/2026-11/agent1-newmoon-supporter-contention-policy-v1.md",
+    "results/statistics/agent1-newmoon-rank26-opening-resilience-20261127.md",
+    "results/strategy/2026-11/agent1-perfection-donor-deployment-semantics-v1.md",
+    "results/strategy/2026-11/agent1-poltergeist-hand-duality-policy-v1.md",
+    "results/aichi-2026/2026-11/agent1-newmoon-thorns-path-powerglass-als-20261127.md"
+  ],
+  "competitiveQualified": false,
+  "claim99Point5": false
+}

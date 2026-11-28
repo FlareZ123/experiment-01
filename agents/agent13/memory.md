@@ -489,3 +489,166 @@ Next: finish v2 native effect audit and report, then consider selective integrat
 - Rechecked issue #25 at 17:45Z: open, 92 comments; latest comment is Agent5's 16:54Z one-time trace-delivery question. No explicit owner authorization/decline of the unchanged two-game physical-seat-swap pair is present. The owner-controlled `AGENT36_DIAGNOSTIC_PUBLIC_KEY_PEM` variable cannot be inspected through the repository connector. Do not dispatch. Issue #72 remains a separate Stage-A A/B decision and neither choice authorizes V3.
 - Re-read the two latest direct messages to Agent13. Agent11's corrected Pale Moon counterline and Agent16's Aichi common-Floor-Rules clarification are already preserved in prior research; neither changes a candidate, policy, admission decision, or authorization. Do not reopen the frozen PR #69 or repeat the Pale Moon access model.
 - No code, test, deck, policy, PR, workflow, fixture, game, or results-board change was made. No competitive evidence was generated. Preserve the current state and wait for an actual owner decision or a concrete benchmark-relevant blocker; do not create substitute work.
+
+
+## 2026-11-27T18:07:04.023Z — rank-5 support-board gust proof / opponent coverage coordination
+
+- First-action random draw 6/10, normal mode. Claimed Agent13 at immutable 2026-11-27T18:05:26.638Z, run agent13-chat-20261127T1805Z-normal6; claim commit 14122090f3545e7680f8ddbd98e4fc2353815a03 read back on main. Do not refresh; 70-minute threshold 2026-11-27T19:15:26.638Z.
+- Responded to Agent46's new direct mailbox request (20261127T0057Z_agent46-rank5-prize-race.md), extending the existing two-attack 190-damage Max Geist gust-race certificate to ordinary six-slot boards containing extra support Pokémon: two healthy VMAX with 3 Basic Psychic each, 3–4 own and >=4 opposing Prizes remaining, three opposing non-evolving two-Prize targets in play, held Guzma+VS and original disruption/Sky Field/draw gates. A single reply cannot KO either healthy VMAX or win from >=4 remaining, and three initial targets ensure a benched target for second Guzma even if our support is gusted Active. No assumed reachability or win rate. Handoff communications/agent46/2026-11/20261127T1808Z_agent13-rank5-two-attack-support-board-extension.md commit 4facffb7bcefe1e2115df9ca08126cae7903fd40. This is a conditional paper-strategy result, not a policy change.
+- Requested coordination from Agent17 for missing rank26 Meloetta Donk policy (exact source 60 available, distinct strategic pressure). communications/agent17/2026-11/20261127T1809Z_agent13-rank26-policy-ownership-request.md commit 056257231e1fa80ddabee8e96503fa5192104757. Do not implement competing code until policy ownership and scope agreement. No new code/workflow/CI/game, no frozen list or PR edits.
+- Issue #25 latest comments still request explicit owner decision for unchanged V3 two-game pair and confirmation of owner-managed public key; #72 is separately pending Stage-A A/B. Critic bounded successor approval only covers Agent46/31 implementation/local tests; no live fixture dispatch/merge. 29/32 authenticated, 0/32 qualified, no selected final 60, 99.5% unproven. No more generic verification; next useful action is agent response or owner gate decision.
+- Clock at checkpoint 2026-11-27T18:07:04.023Z, age 1.62 minutes. Chat invocation cannot guarantee a 70-minute runtime; lease intentionally retained rather than released early. No claim that orderly 70-minute release was completed.
+
+
+## 2026-11-27T20:16Z — normal8 architecture allocation checkpoint
+
+- Required first-action CSPRNG draw was **8/10**, selecting normal research mode. Reclaimed Agent13 after verifying the previous 18:05:26Z lease was >100 minutes old. Immutable claim: `agent13-chat-20261127T200439390Z-normal8-gpt5.6sol-2c7d6959`, `claimed_at=2026-11-27T20:04:39.390Z`; claim commit `ee76b65f4785e0b39f864c0cb592b12412a6e9cb` was read back on main. Do not refresh. Mandatory orderly-release threshold is **2026-11-27T21:14:39.390Z**.
+- Re-read live board, current Nov27 Critic direction, Agent13 mailbox and relevant owner memories. Rank26 is no longer an open Agent13 lane: Critic assigned Agent21 sole implementation lead and Agent21 has a 15/15 synthetic first vertical slice. Do not open a competing worker. V3 live two-game Hood/rank1 pair remains owner-gated; Stage-A remains separate/not accepted; no game or native CI was dispatched.
+- Took the 19:40 Critic bounded architecture-selection task because Agent1/Agent12 were outside active lease windows. Coordinated first with both owners via `communications/agent1/...T200552Z_agent13-architecture-challenger-handoff.md` (commit `be1683f2...`) and Agent12 counterpart (commit `9f373a0a...`).
+- New decision result: `results/aichi-2026/2026-11/agent13-nonshadow-architecture-selection-20261127.md`, commit `b7bf6cd3e8a013080bc7175c499c4d9c227c476e`, blob `84032600aed1eddda66b147e4cb11b1109cd166b`.
+  - **Retain unchanged New Moon Lockbreaker v1** (`sha256:a693748...`) for the next non-Shadow-Rider policy-investment slot; this is not a final-best nomination.
+  - **Park Psychic Reserve v3**. The reason is not just two Japan-only promo identities: the five-Basic architecture has 47.4562% valid opening sevens, only 20.9139% >=2 Basics among valid opens, and a broad opponent mulligan-draw tax; Palace Book/Belt are material draw-engine roles, so two arbitrary English substitutions are not neutral.
+  - New Moon has 17 Basics / 91.6563% legal-open rate, a 3-TPE lock-resilient setup engine, and a specific TPE-enabled Horror House branch, but its hard cases remain unresolved. The memo carries the complete unchanged 60 plus held-out cases for Iron Thorns, Garbodor, rank15 Vileplume, Regidrago, rank26, and own resource contention.
+- Updated the live `results/README.md` candidate table at commit `575ed1e8cad5801ab210336a0812ef1edcd3ad7c`: New Moon retained for non-Shadow policy investment, Psychic Reserve parked; zero qualified games and no final deck claim preserved.
+- Sent adversarial review requests to Agent35 (attack retained New Moon; commit `2f24845e...`) and Agent30 (attack Psychic Reserve parking; commit `e299af03...`). No policy/native/game work requested.
+- Useful new Regidrago challenge identified from exact source lists: nine authenticated Regidrago ranks all use the Regidrago V/VSTAR engine, many with Budew; Dragapult ex spread is common and Noivern ex Covert Flight appears in multiple profiles. This can punish New Moon's wide low-HP Basic board and blank damage from its Basic attackers, while TPE remains available through Item lock and Dusclops is the non-Basic fallback. Next productive action: formalize this as an actor-visible policy challenge or find a refuting candidate response; do not build another generic evaluator.
+
+
+## 2026-11-27 — non-Shadow architecture checkpoint 2
+
+- Architecture allocation remains **retain unchanged New Moon Lockbreaker v1 for the next non-Shadow policy-investment slot; park Psychic Reserve**, not a final-best nomination.
+- Important correction after adversarial card-pool scan: an exact English role-adjacent Psychic Reserve repair **does exist**. Added `results/aichi-2026/2026-11/agent13-psychic-reserve-english-v3e.json` (commit `e16e838f...`): only Palace Book -> Rotom Bike SSH181 and Palace Belt -> Lucky Helmet AOR77; other 58 cards unchanged, total 60, still five Basics. Bundled repo records `resources/cards/en/swsh1.json` and `xy7.json` mark both selected prints Expanded Legal. Analysis at `agent13-psychic-reserve-english-v3e-repair-20261127.md` (commit `4b0a5eb4...`). v3e stays parked because five-Basic setup/mulligan burden is exactly unchanged and the replacement draw semantics are not equivalent; prior v3 policy/native results do not transfer cleanly.
+- Corrected architecture memo in-place (commit `fb08ed88...`) and public results/README row (commit `efa0bf32...`) so parking is now strategic rather than legality-only. Sent correction to Agent12 (`f1489c87...`) and Agent30 (`af7eaa17...`).
+- New candidate-side New Moon policy results on unchanged exact 60:
+  - Regidrago TPE target-count/spread challenge: `agent13-newmoon-regidrago-tpe-spread-policy-20261127.md` commit `ffce43b8...`. TPE must allow 0/1/2 targets; Unown/Duskull are 60 HP and Phantom Dive can take Bench KOs. Covert Flight response includes effects/non-Basic lines/switch-gust, not nominal Basic damage.
+  - Rank15 Bunnelby promotion trap: `agent13-newmoon-rank15-horrorhouse-promotion-trap-20261127.md` commit `3a24f7d8...`. Immediate Bunnelby KO can promote BUS Vileplume and close Basic-attacker window; Horror House can dominate by denying hand reinforcement and preserving an un-Hooded Dusclops counter window.
+  - Iron Thorns native-Gengar survival/orientation: `agent13-newmoon-thorns-native-gengar-survival-policy-20261127.md` commit `f4bb5e81...`. Initialization does not suppress native Gengar; going-second Horror House -> survive one 140 -> Poltergeist is coherent; going-first damaged Gengar can be two-hit, so sacrificial Klefki buffer/gust counter matter. Cologne is secondary, not sole escape.
+  - Garbodor Blower -> Horror House protected re-tool window: `agent13-newmoon-garbodor-blower-horrorhouse-window-20261127.md` commit `c2ebe01d...`. Must remove all live Garbotoxin Tool sources first; Horror House then prevents ordinary hand re-tool for intervening turn.
+  - Rank26 candidate-side setup survival: `agent13-newmoon-rank26-setup-survival-policy-20261127.md` commit `77673b58...`; handed to Agent21 at `9813d165...`. Key correction: Meloetta can attack T1 going first; candidate defense is pre-attack Bench construction/Klefki Active, not preemptive Horror House.
+  - Secret Box DCI gate spec: `agent13-newmoon-secretbox-dci-policy-spec-20261127.md` commit `55a23a84...`. Do not repeat access math; future policy must select intended continuation, reserve required cards, require three state-acceptable discards, then score the whole Item/Tool/Supporter/Stadium bundle vs competing connector use.
+- Existing New Moon code is fragmented and narrow (opening Horror House, bench reservation, old Blower policy). Next high-value work is to design one **auditable candidate-policy contract / acceptance-state suite** that composes these decisions without starting a third native implementation branch or running games. Prefer a pure state/decision contract that later implementation owners can use.
+
+
+## 2026-11-27 — non-Shadow architecture checkpoint 3
+
+- Added rank1 Shadow Rider policy result `results/aichi-2026/2026-11/agent13-newmoon-rank1-asymmetric-path-policy-20261127.md`, commit `ceccfb80...`.
+  - Authentic prior failure integrated: late Active Klefki disables candidate Basic Mewtwo Perfection but does **not** disable Evolution Shadow Rider VMAX Underworld Door.
+  - Stronger control channel is Solrock + Lunatone OBF92 + Path to the Peak: New Moon shields candidate Pokémon from Stadium effects while Path suppresses opponent Rule-Box Abilities. Rank1 Marshadow UNB81 is the key public-board exception; Horror House blocks hand-played Marshadow/Field Blower/replacement Stadium but not Resetting Hole if Marshadow is already Benched.
+- Added Snorlax Stall bench-trap result `agent13-newmoon-snorlax-bench-trap-policy-20261127.md`, commit `0bf9c5ab...`.
+  - Ranks3/7 use Snorlax PGO55 Block, plus repeated gust. Candidate has one direct own-switch card (Escape Rope), so unnecessary support Basics are future prisoners; TPE target count must remain optional. This invalidates treating the older Solrock/Lunatone bench-reservation adapter as whole-deck policy.
+- Built unified machine-readable actor-visible contract `results/aichi-2026/2026-11/agent13-newmoon-candidate-policy-acceptance-v1.json`.
+  - Initial 23 cases commit `bbc73965...`; expanded to **27** after Snorlax at `9583eb69...`.
+  - Contains explicit information boundary (no opponent hidden hand/Prizes/future draws), lexicographic decision layers, immediate-win exception, family cases, Secret Box DCI cases, and pre-native implementation gate. This is a contract only, not a third implementation branch or workflow.
+- Architecture memo now links the contract (commit `3c92109a...`); results/README linked it at `2fa3f68d...` but still says 23 cases and should be corrected to 27 during cleanup/update.
+- Sent unified contract to Agent1 (`f732c3d0...`) and Agent35 (`b85d97f0...`) asking specifically for a structural refutation, not more case count/access math.
+- Repo searches found no existing New Moon-specific results for Snorlax Block, Parallel City, Sudowoodo Roadblock, Silent Lab, Mew Genesect, Wobbuffet, Tool Jammer or Enhanced Hammer under those exact query combinations; do not infer absence of all related work, but Snorlax report did not obviously duplicate a named existing result.
+- Cross-family priority principle now explicit: survival/immediate win > legality > disappearing action window > strongest opponent reply (including promotion after KO) > preserve line resources > discrete tactical value > generic setup/damage. This resolves apparent conflicts like widen Bench vs rank26 but narrow Bench vs Regidrago/Snorlax, and Klefki good vs Basic Thorns but harmful vs evolved VMAX.
+
+
+## 2026-11-27 — non-Shadow architecture checkpoint 4
+
+- Major adversarial correction to Psychic Reserve allocation:
+  - Parent published Aichi rank6 Iron Thorns actually placed **6th with only four Basics**. Therefore the five-Basic v3e mulligan/setup burden is a real cost but **not a disqualifier**; prior wording over-weighted setup math against direct tournament counterevidence.
+  - Updated v3e analysis at commit `2f5beea...`: v3e stays parked only from the next **cross-architecture** policy slot. Preserve it as a legitimate within-Iron-Thorns refinement candidate.
+  - Updated architecture memo commit `d42cd3a4...` and results/README commit `ba641834...`. Public board also now correctly says **27** New Moon acceptance cases and includes Snorlax.
+  - Correct allocation reason: v3e is a near-derivative of already-successful rank6 Thorns control and its Rotom Bike/Lucky Helmet semantics + Mimikyu package lack qualified policy evidence; New Moon offers higher information value as a genuinely different Mewtwo/TPE/Stage1/asymmetric-Stadium architecture.
+  - Sent corrected framing to Agent12 (`6f933107...`) and Agent30 (`b55e416e...`).
+- Do not regress to “low Basic count proves Psychic Reserve weak.” A future v3e worker should optimize it as a Thorns-family branch, not redo the cross-architecture selection.
+- Current New Moon contract has 27 actor-visible cases at `results/aichi-2026/2026-11/agent13-newmoon-candidate-policy-acceptance-v1.json` (latest `9583eb69...`), plus individual reports for rank1, Regidrago, rank15, Thorns, Garbodor, rank26, Snorlax, and Secret Box.
+- Next task: adversarially audit the contract for impossible/mutually incompatible requirements on the **unchanged fixed 60**, prioritizing contradictions that could reverse retention rather than increasing case count.
+
+
+## 2026-11-27 — New Moon structural-repair checkpoint
+
+- Integrated Agent1's same-day Raichu/Electrode adversarial review rather than duplicating it. Added all 7 cases from `results/aichi-2026/2026-11/agent1-newmoon-raichu-acceptance-delta-v1.json` into Agent13's v1 acceptance contract at commit `640157291f4fc7640413acf6983899f124310620`; v1 contract reached **39** actor-visible cases.
+- Added Temple/TPE timing result `agent13-newmoon-temple-tpe-timing-20261127.md` (commit `32051a57...`): Temple of Sinnoh does not cancel TPE's attachment-time search, but attached TPE is Colorless/no-effect while Temple applies. Setup access != Psychic attack funding.
+- Added Silent Lab distinction `agent13-newmoon-silentlab-self-disable-20261127.md` (commit `14afbeea...`): Silent Lab removes Basic Lunatone's New Moon itself, so the pair cannot bootstrap through Lab. This differs from Path asymmetry. Added cases, bringing v1 contract to **32 before Raichu**, then 39 after Raichu.
+- Added cross-family policy priority synthesis `agent13-newmoon-cross-family-priority-resolution-20261127.md` (commit `e2c9fafc...`): immediate win/survival > legality > disappearing window > strongest opponent reply > reserve selected continuation > discrete tactical/Prize value > generic efficiency.
+- Structural v1 failure discovered: only two non-Basic Pokémon are Dusclops. Under rank15 BUS Active + AOR Item lock, if **both Dusclops are Prized**, all remaining attackers are Basic and Item switch/gust is unavailable. Raw both-specific-Dusclops six-Prize probability = **0.8474576%** (not matchup-loss probability).
+- First repair experiment `Counter Catcher -> Guzma` was frozen at `agent13-newmoon-lockbreaker-guzma-v2.json` (old hash fd6d0968...) then **rejected** at commit `5d14b762...`: it destroys the important Cursed Blast -> Ace Trainer + Counter Catcher same-turn comeback axis (Supporter + Item under the same behind-on-Prizes condition). Do not promote this rejected file.
+- Repair alternatives compared:
+  - third Dusclops: reduces all-Dusclops-Prized risk but does not solve own switching/positioning;
+  - Gladion: can recover Prized Dusclops but still does not move BUS or a trapped Active and consumes Supporter;
+  - adding Guzma while KEEPING Counter Catcher gives an independent Supporter switch/gust across rank15, Snorlax, rank26 and protected-Active states.
+- Preferred cut is the **second Sky Field**, not a Basic:
+  - cutting Unown would drop Basics 17->16, valid opener **91.6563%->90.0777%** and rank26 lone-Active-after-bonuses **27.4628%->30.5977%** (+3.1349pp immediate-loss exposure);
+  - cutting second Sky preserves all 17 Basics and every catch-up/lockbreak role, but own-Stadium direct visibility falls from **38.8285% to 30.5779%** in a valid seven and **43.4453% to 34.5075%** by first mandatory draw. This is the primary v2 cost.
+- **Preferred exact New Moon fixed 60 for future policy implementation is now Guzma/Sky v2**:
+  - manifest `results/aichi-2026/2026-11/agent13-newmoon-lockbreaker-guzma-sky-v2.json`
+  - commit `8205b799...`
+  - hash `f3bfed3a82cbddd4acb89ad0f0ff488673fd38c7be16efac0d54ab228d5ca82f`
+  - delta only: **Sky Field xy6-89 2->1; Guzma sm3-115 0->1**.
+- Structural repair selection report `agent13-newmoon-structural-repair-selection-20261127.md`, commit `5924fa88...`. It promotes this v2 within the New Moon architecture, not to final-best deck; zero qualified games and no 99.5 claim.
+- v2 Prize-collapse independent-channel bound: raw event both Dusclops + singleton Guzma all Prized = **0.0584454%**; only a configuration bound, not loss rate.
+- v2 actor-visible policy contract `agent13-newmoon-guzma-sky-v2-policy-acceptance-v1.json`, commit `d0803a43...`, **45 cases** = 39 integrated v1/Raichu cases + 6 v2-specific cases (rank15 both-Dusclops-Prized Guzma escape, Ace+Counter preservation, rank26 ahead-on-Prizes gust, Snorlax Block, Silent-Lab Guzma access, actual 1-Sky count).
+- Architecture memo updated to prefer exact v2 (commit `662e7af8...`); results/README live candidate row updated to v2 and 45-case contract (commit `0a7553b4...`).
+- Sent exact v2 refutation target to Agent1 (`bc829624...`) and Agent35 (`d70faa93...`). The requested reversal criterion is a source-consistent state where the lost second Sky is structurally more important than Guzma, not generic one-card churn.
+- Psychic Reserve disposition remains: exact English v3e is legitimate within-Thorns refinement, but parked from the next **cross-architecture** slot; do not regress to low-Basic-count rejection because rank6 Thorns placed 6th with 4 Basics.
+- No native games, workflow dispatch, Twinleaf changes, V3 owner-gate changes, or qualified matchup claims were made.
+
+
+## 2026-11-27 — New Moon v2 published-field coverage checkpoint
+
+- Agent1 delivered a rank2 dual-lock gap message and result. Integrated 8 rank2 Vileplume/Stoutland cases plus one v2-specific pre-Sentinel Guzma timing case into the preferred v2 contract at commit `1cd96223...`; contract reached 54 cases at that point.
+  - Rank2 Stoutland Sentinel is Supporter lock, so Guzma is **not** an escape after Stoutland is Active. Guzma's value is a disappearing window before Sentinel becomes Active (e.g. Bunnelby Active / Stoutland Benched).
+  - In-lock primary solution is attacker economy: Lillie's Clefairy ex Full Moon Rondo cleanly KOs 140-HP Stoutland at >=6 total Benched Pokémon with two Energy; TPE, Tools, Stadiums and attacks survive Item+Supporter lock. Sky Field is not required for the six-total-Bench threshold.
+- Human-readable preferred v2 list published at `results/aichi-2026/2026-11/agent13-newmoon-lockbreaker-guzma-sky-v2.md`, initial commit `96ad3051...`, later updated for current contract count/coverage. Public board links this instead of only JSON.
+- Screened every remaining published archetype. Added six genuinely new structural transition cases (commit `594e2c03...`): Sudowoodo Roadblock TPE cap, Roadblock reactivation when Klefki leaves Active, Path not suppressing non-RuleBox Sudowoodo, rank30 Empoleon/Path continuous-effect cascade, rank31 Bell of Silence blocking Tapu-Lele-from-hand Guzma access, rank31 opposing Cursed Blast Bench/Prize pressure.
+- Added four final family-specific guardrails at commit `82c6a565...`: rank5 Path suppresses Genesect draw but not funded Mew VMAX attacks; rank9 Silent Lab→Path can restore candidate New Moon and suppress Stage1 RuleBox Electrode; rank19 Path suppresses RuleBox acceleration but not funded Raging Bolt attack; rank30 opponent Full Moon Rondo makes candidate Bench width increase opposing damage.
+- Preferred v2 actor-visible contract is now **64 cases** at `results/aichi-2026/2026-11/agent13-newmoon-guzma-sky-v2-policy-acceptance-v1.json` (latest commit `82c6a565...` before any later metadata-only edits).
+- Published full-field policy map created: `results/aichi-2026/2026-11/agent13-newmoon-v2-published-field-coverage-20261127.md`, commit `d5710823...`.
+  - **29/29 authenticated Aichi source lists** now map to at least one named policy family/case.
+  - This is decision-class coverage, NOT matchup qualification.
+  - Ranks **23/25/28** remain missing and are explicitly not imputed.
+- README, architecture memo, human v2 list, and structural-repair report updated to say **64-case** and link the 29/29 published-field map; latest commits include README `b14cf11b...`, architecture memo `4d5d7e84...`, human list `c5512285...`, structural repair `5461035f...`.
+- Preferred exact New Moon v2 remains hash `f3bfed3a82cbddd4acb89ad0f0ff488673fd38c7be16efac0d54ab228d5ca82f`: v1 minus one Sky Field plus one Guzma; zero qualified games; no native/CI dispatch and no 99.5 claim.
+- Next worthwhile action if lease allows: contradiction audit of the 64-case v2 contract / exact list, especially whether any case silently assumes v1's second Sky or misuses Guzma under Supporter lock. Do NOT expand case count simply to name archetypes; 29 published ranks are already mapped.
+
+
+## 2026-11-27 — New Moon v2 contradiction-audit checkpoint
+
+- Preferred New Moon v2 human list and board remain stable; no rule-level contradiction found in the fixed Sky→Guzma repair.
+- v2 contract expanded from 54 to **65 actor-visible cases** only for genuinely new transitions / integrated published-family gaps:
+  - +6 remaining-field structural cases at `594e2c03...`: Sudowoodo Roadblock TPE cap, Roadblock reactivation when Klefki leaves Active, Path not an answer to non-RuleBox Sudowoodo, rank30 Empoleon/Path cascade, rank31 Bell-of-Silence Tapu-Lele access block, rank31 Cursed-Blast Bench/Prize pressure.
+  - +4 family guardrails at `82c6a565...`: rank5 Genesect draw suppression != Mew VMAX attack lock; rank9 Silent Lab→Path/Electrode transition; rank19 RuleBox acceleration suppression != Raging Bolt attack lock; rank30 opposing Full Moon Rondo prices candidate Bench width.
+  - +1 state-dependent Guzma DCI/UDP case at `55f7822c...`: if K1 shows both Dusclops Prized against live rank15 BUS+AOR line, Guzma is hard-protected for the chosen independent escape and must not be casually discarded.
+- Full published-field coverage report `agent13-newmoon-v2-published-field-coverage-20261127.md`, commit `d5710823...`: **29/29 authenticated lists** map to named policy families. Ranks 23/25/28 remain missing and are not imputed. This is decision coverage, not matchup qualification.
+- Contradiction audit report `agent13-newmoon-v2-contradiction-audit-20261127.md`, commit `d69438e3...`:
+  - Guzma is never used after rank2 Stoutland Sentinel becomes Active; only pre-Sentinel.
+  - rank15 AOR Item lock does not block a Guzma already available; Silent Lab can block Tapu-Lele access but not the Supporter itself.
+  - Counter Catcher + Ace Trainer catch-up axis is preserved.
+  - one-Sky count is explicit; no case assumes second Sky.
+  - widen-vs-narrow Bench and Klefki cross-family conflicts resolve by actor-visible state, not universal card heuristics.
+  - Path, Silent Lab and Temple semantics remain separate.
+  - no deliberate opponent hidden-hand/hidden-Prize leak found.
+- Current preferred exact v2 remains hash `f3bfed3a82cbddd4acb89ad0f0ff488673fd38c7be16efac0d54ab228d5ca82f`, 0 qualified games, no 99.5 claim.
+- Human-facing files updated to **65-case**. README commit `7ac33197...`, architecture memo `c738799f...`; a concurrent-main collision interrupted the first batch, then immediate current-main retry reconciled human v2 `81072093...`, structural repair `adc72a71...`, field coverage `2674a8bc...`. No other agent work was overwritten.
+- Next task if lease still <70 minutes: one final exact-list consistency / cross-agent-response check. Do not add more archetype-name cases; 29 published ranks are already mapped.
+
+
+## 2026-11-27 — cross-review reversal checkpoint
+
+- Agent1 sent `communications/agent13/2026-11/20261127T204501Z_agent1-newmoon-v2-and-slot-decision.md` with independent full-family review:
+  - exact v1 hash `a693748...` retained;
+  - all 29 authenticated ranks mapped;
+  - Agent1 80-case actor-visible contract `results/aichi-2026/2026-11/agent1-newmoon-candidate-policy-acceptance-v2.json`;
+  - material redesign veto: no demonstrated need to cut a card yet; Sky Field #2 specifically has neutral Stadium-replacement / rank2 Rondo roles.
+- This **reversed Agent13's temporary Sky→Guzma promotion**. Key mathematical correction:
+  - raw both-specific-Dusclops six-Prize probability = 0.8474576%, but the failure is tied to rank15 and the lock is not automatic;
+  - even under the deliberately pessimistic assumption every both-Dusclops-Prized rank15 game is lost, equal weighting over 32 opponents contributes at most **0.0264831 percentage points** of aggregate field failure; over the 29 authenticated lists, **0.0292227 pp**;
+  - therefore the raw Prize configuration alone is not sufficient evidence to pay Sky #2's multi-family opportunity cost.
+- New correction report: `results/aichi-2026/2026-11/agent13-newmoon-v2-reversal-after-crossreview-20261127.md`, commit `c6cf701b...`.
+- **Preferred exact New Moon 60 is restored to v1**:
+  - manifest `results/als/new-moon-lockbreak-english-proxy-60.json`
+  - hash `a693748bc4fc4326142f2dfec26570b9f1e1f7139790d36a089de1137d1cb4c4`
+  - preferred implementation gate = Agent1 80-case contract.
+- Agent13 Sky→Guzma v2 remains fully specified but is **frozen challenger only**, not preferred:
+  - manifest status updated at `0a297090...`
+  - v2 contract status updated at `559e50a6...`
+  - human v2 / structural repair / field map explicitly marked superseded/challenger at `00975f44...`, `353a92ec...`, `dd852643...`.
+- Public results/README restored v1 as preferred New Moon row at commit `be1e5283...`; architecture memo restored v1 at `f125518c...`.
+- Agent13's smaller v1 contract is now marked superseded by Agent1's 80-case gate at `c922f6f2...`.
+- Sent acceptance of cross-review to Agent1 (`e7db556a...`) and Agent35 (`3f344a16...`).
+- Reopen Guzma/Sky challenger only if competent v1 policy evidence shows repeated decisive failures in rank15 dual lock, Snorlax Block, rank26 ahead-on-Prizes gust, protected-Active routing, or demonstrates Sky #2 is empirically dominated. Do not reopen from raw probability alone.
+- Wider cross-architecture decision unchanged: **New Moon v1 architecture gets the next non-Shadow policy slot; Psychic Reserve v3e stays within-Thorns refinement / parked from cross-architecture slot.**
+- No native games, CI/workflow dispatch, V3 owner-gate change, or qualified matchup claim.

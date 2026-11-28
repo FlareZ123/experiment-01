@@ -129,3 +129,35 @@ test('Dowsing: five-Pump resource proof binds exact payment and recovery prompts
  const pay=mk('hand',2,2,['Damage Pump LOR','Bicycle PLS','Order Pad UPR']);const d=w.decide(req(o,[],pay));assert.deepEqual(d.tokens,['hand1','hand2']);
  const recover=mk('discard',1,1,['Battle Compressor PHF','Damage Pump LOR']);assert.deepEqual(w.decide(req(o,[],recover)).tokens,['discard1']);
 });
+
+function jointScenario({float=false,twoEggs=false,carrier=false}={}){
+ const o=funded();o.globalTurn=1;o.ownPublic.active=card('Meloetta ex BLK',20,200,{abilitySuppressions:[{abilityName:'Debut Performance',suppressed:false}]});
+ o.ownPublic.bench=[];o.ownPublic.stadium=['Risky Ruins MEG'];o.ownPublic.discard=['Lightning Energy'];o.ownPublic.deckCount=30;o.ownPublic.prizeCount=6;
+ o.opponentPublic.active=card('Shadow Rider Calyrex V CRE',0,210);o.opponentPublic.bench=[];o.opponentPublic.prizeCount=6;
+ o.ownHand=['Tapu Koko Prism Star TEU','Squawkabilly ex PAL','Dedenne-GX UNB',...(twoEggs?['Exeggcute PLF','Exeggcute PLF']:['Exeggcute PLF']),
+  'Double Colorless Energy SUM','Technical Machine: Crisis Punch PAF','Escape Rope BST',...Array(4).fill('Damage Pump LOR'),
+  'Dowsing Machine PLS','Order Pad UPR','Bicycle PLS',...(float?['Float Stone BKT']:[]),...(carrier?['Rescue Carrier EVS']:[])];
+ o.ownTurnResources={energyPlayedTurn:0,retreatedTurn:0};return o;
+}
+test('joint policy rejects a Rope line that spends its only Dowsing before the required fifth Pump',()=>assert.equal(A.jointPlan(jointScenario()),null));
+test('joint policy preserves Dowsing for the fifth Pump when Float supplies the power pivot',()=>{
+ const line=A.jointPlan(jointScenario({float:true}));assert.ok(line);assert.equal(line.power.dowsingUsed,false);assert.equal(line.donation.pumpsUsed,5);
+ assert.ok(line.physical.tape.some(x=>x.kind==='dowsing'&&x.trainer==='pump'&&x.implicit===true));
+});
+test('joint policy accepts Dowsing-for-Rope when two Eggs plus Carrier reduce donation to three Pumps',()=>{
+ const line=A.jointPlan(jointScenario({twoEggs:true,carrier:true}));assert.ok(line);assert.equal(line.power.dowsingUsed,true);assert.equal(line.donation.pumpsUsed,3);
+ assert.ok(line.physical.tape.some(x=>x.kind==='dowsing'&&x.trainer==='rope'&&x.at<line.physical.powerActions));
+});
+test('power Dowsing root and prompt bind the recovered Trainer and exact two-card payment',()=>{
+ const o=jointScenario();o.ownHand=o.ownHand.filter(x=>x!=='Escape Rope BST');o.ownPublic.discard.push('Escape Rope BST');
+ const rows=[{kind:'play-card',actorPrinting:'Dowsing Machine PLS',token:'dm'}],action=A.powerAction(o,rows,{power:{actions:[{kind:'dowsing',trainer:'rope'}]},powerMap:new Map()});
+ assert.ok(action);assert.equal(action.action.token,'dm');assert.equal(action.intent.type,'dowsing-power');
+ const context={intent:action.intent},choice=(token,printing,zone)=>({kind:'card',token,printing,publicMetadata:{ownerSeat:'actor',isOwnerVisible:true,sourceZone:zone}});
+ const pay={promptType:'ChooseCardsPrompt',source:{sourceKind:'card-effect',sourcePrinting:'Dowsing Machine PLS'},publicMetadata:{sourceZone:'hand',ownerSeat:'actor',isOwnerVisible:true,minimumCount:2,maximumCount:2},choices:[choice('pad','Order Pad UPR','hand'),choice('bike','Bicycle PLS','hand'),choice('pump','Damage Pump LOR','hand')]};
+ assert.deepEqual(A.prompt({prompt:pay,observation:o},context).tokens,['pad','bike']);
+ const recover={promptType:'ChooseCardsPrompt',source:{sourceKind:'card-effect',sourcePrinting:'Dowsing Machine PLS'},publicMetadata:{sourceZone:'discard',ownerSeat:'actor',isOwnerVisible:true,minimumCount:1,maximumCount:1},choices:[choice('rope','Escape Rope BST','discard'),choice('tm','Technical Machine: Crisis Punch PAF','discard')]};
+ assert.deepEqual(A.prompt({prompt:recover,observation:o},context).tokens,['rope']);
+});
+test('Dowsing fodder excludes Rope, TM, Float and Cologne that a power route may consume',()=>{
+ const o=jointScenario();o.ownHand=['Dowsing Machine PLS','Escape Rope BST','Technical Machine: Crisis Punch PAF','Float Stone BKT','Canceling Cologne ASR'];assert.equal(A.dowsingFodder(o),null);
+});

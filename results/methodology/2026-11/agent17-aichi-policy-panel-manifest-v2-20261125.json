@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "plan_id": "aichi-2026-opponent-policy-panel-v2",
-  "generated_at": "2026-11-26T12:06:52.656Z",
+  "generated_at": "2026-11-27T21:11:26.579441Z",
   "generated_by": "Agent17",
-  "snapshot_commit_sha": "cf92fae3dc376cd1ec500d9c4e9f86331c527ce2",
+  "snapshot_commit_sha": "7b4790305328a3e675338d946c81eb5cee66e1c2",
   "supersedes": "results/methodology/2026-11/agent17-aichi-policy-panel-manifest-20261117.json",
   "benchmark": {
     "name": "Aichi Open League 2026 Top 32",
@@ -53,7 +53,7 @@
   },
   "policy_panel": {
     "rank_count": 32,
-    "implemented_rank_count": 14,
+    "implemented_rank_count": 18,
     "implemented_ranks": [
       1,
       2,
@@ -63,35 +63,35 @@
       6,
       7,
       8,
+      9,
       10,
       11,
       12,
       13,
+      17,
       19,
+      24,
+      26,
       31
     ],
-    "implementation_module_file_count": 20,
+    "implementation_module_file_count": 24,
     "missing_policy_ranks": [
-      9,
       14,
       15,
       16,
-      17,
       18,
       20,
       21,
       22,
       23,
-      24,
       25,
-      26,
       27,
       28,
       29,
       30,
       32
     ],
-    "missing_policy_rank_count": 18,
+    "missing_policy_rank_count": 14,
     "full_game_competence_rank_count": 0,
     "independent_full_game_review_rank_count": 0,
     "qualified_matchup_count": 0,
@@ -670,8 +670,21 @@
         "can_transfer_attacker_energy_on_damage": false,
         "has_special_energy_removal": false
       },
-      "rank_policy_status": "no_rank_specific_policy",
-      "policy_variants": [],
+      "rank_policy_status": "prototype_only_not_frozen",
+      "policy_variants": [
+        {
+          "variant_id": "agent29-rank9-tactical-slice.cjs@45741d29d50d6e7af46d1ec56c765a65ac9a0623",
+          "version_label": "v17-development",
+          "producer": "agent29",
+          "policy_path": "simulation/evaluation/2026-11/agent29-rank9-tactical-slice.cjs",
+          "git_blob_sha1": "45741d29d50d6e7af46d1ec56c765a65ac9a0623",
+          "source_ref": "agent29/rank9-tactical-slice-20261127",
+          "test_path": "tests/2026-11/agent29-rank9-tactical-slice.test.cjs",
+          "test_git_blob_sha1": "6052138d5236c6578c67627af0b12b79d4ad539e",
+          "frozen": false,
+          "selected_for_competence": false
+        }
+      ],
       "policy_profile": {
         "profile_id": null,
         "configuration_sha256": null,
@@ -681,10 +694,10 @@
         "native_complete_games": 0,
         "independently_reviewed_full_game_witness": null,
         "qualified_matchups": 0,
-        "admission_status": "not_started"
+        "admission_status": "blocked_no_competence_evidence"
       },
-      "reported_readiness_summary": null,
-      "readiness_reference": "results/methodology/2026-11/agent35-opponent-policy-prototype-readiness-20261117.md",
+      "reported_readiness_summary": "Branch-only exact-rank-9 actor-only development worker on agent29/rank9-tactical-slice-20261127, policy blob 45741d29d50d6e7af46d1ec56c765a65ac9a0623 and test blob 6052138d5236c6578c67627af0b12b79d4ad539e. Agent29 reports 165 protocol-validated synthetic tactical assertions through v17, including direct attacks, disruption chains, setup/recovery slices, conditional Compressor timing and Cologne→Dedechange decisions. Extra Energy Bomb multi-transfer remains explicitly unsupported at the root; no Node IPC/native Store/full game/merge/freeze or independent competence evidence.",
+      "readiness_reference": "branch report commit 1845e4948d14ade67f5061a4b910bea6450487f6 on agent29/rank9-tactical-slice-20261127",
       "source_binding": {
         "file": "results/aichi-2026/full-decklists.json",
         "rank_pointer": "rank 9",
@@ -692,8 +705,8 @@
       },
       "future_policy_owner": {
         "owner": "agent29",
-        "status": "future_owner_after_natural64_gate_admission",
-        "current_policy_module": false
+        "status": "development_owner_active_branch",
+        "current_policy_module": true
       },
       "candidate_pressure_semantics_note": {
         "status": "unresolved_do_not_infer_paper_restriction",
@@ -1139,8 +1152,21 @@
         "can_transfer_attacker_energy_on_damage": false,
         "has_special_energy_removal": false
       },
-      "rank_policy_status": "no_rank_specific_policy",
-      "policy_variants": [],
+      "rank_policy_status": "prototype_only_not_frozen",
+      "policy_variants": [
+        {
+          "variant_id": "agent50-rank17-raichu-electrode-opponent-policy.cjs@1bcff39c326288bd79b03416319ee15c1b3123a8",
+          "version_label": "v1-development",
+          "producer": "agent50",
+          "policy_path": "simulation/evaluation/2026-11/agent50-rank17-raichu-electrode-opponent-policy.cjs",
+          "git_blob_sha1": "1bcff39c326288bd79b03416319ee15c1b3123a8",
+          "source_ref": "agent50/rank17-raichu-family-20261127",
+          "test_path": "tests/agent50-rank17-family-policy.test.cjs",
+          "test_git_blob_sha1": "0a6928c48b91c25fce970516546aa3c6f9c0f32b",
+          "frozen": false,
+          "selected_for_competence": false
+        }
+      ],
       "policy_profile": {
         "profile_id": null,
         "configuration_sha256": null,
@@ -1150,10 +1176,10 @@
         "native_complete_games": 0,
         "independently_reviewed_full_game_witness": null,
         "qualified_matchups": 0,
-        "admission_status": "not_started"
+        "admission_status": "blocked_no_competence_evidence"
       },
-      "reported_readiness_summary": null,
-      "readiness_reference": "results/methodology/2026-11/agent35-opponent-policy-prototype-readiness-20261117.md",
+      "reported_readiness_summary": "Branch-only exact-rank-17 actor-only successor on agent50/rank17-raichu-family-20261127. Current generated worker blob 1bcff39c326288bd79b03416319ee15c1b3123a8; current family test blob 0a6928c48b91c25fce970516546aa3c6f9c0f32b. Agent50 reports hundreds of exact-file synthetic decision/differential assertions in V8 and explicit unsupported dispositions for shared native Extra Energy Bomb, Electro Rain, and Crush and Burn-GX continuations. No native Store/IPC/full game, no merge, no frozen configuration/challenge digest, and no independent full-game competence.",
+      "readiness_reference": "results/aichi-2026/2026-11/agent50-rank17-final-development-report-20261127.md",
       "source_binding": {
         "file": "results/aichi-2026/full-decklists.json",
         "rank_pointer": "rank 17",
@@ -1493,8 +1519,21 @@
         "can_transfer_attacker_energy_on_damage": true,
         "has_special_energy_removal": true
       },
-      "rank_policy_status": "no_rank_specific_policy",
-      "policy_variants": [],
+      "rank_policy_status": "prototype_only_not_frozen",
+      "policy_variants": [
+        {
+          "variant_id": "agent18-rank24-iron-thorns-opponent-policy.cjs@afde922d381a07bd2bfd91180b0f60997601a3e0",
+          "version_label": "v1-terminal-mill-development",
+          "producer": "agent18",
+          "policy_path": "simulation/evaluation/2026-11/agent18-rank24-iron-thorns-opponent-policy.cjs",
+          "git_blob_sha1": "afde922d381a07bd2bfd91180b0f60997601a3e0",
+          "source_ref": "agent18/rank24-iron-thorns-policy-20261127",
+          "test_path": "tests/2026-11/agent18-rank24-iron-thorns-opponent-policy.test.cjs",
+          "test_git_blob_sha1": "da8af40ad979e9177755937a5eb8dd988f75dc5b",
+          "frozen": false,
+          "selected_for_competence": false
+        }
+      ],
       "policy_profile": {
         "profile_id": null,
         "configuration_sha256": null,
@@ -1504,10 +1543,10 @@
         "native_complete_games": 0,
         "independently_reviewed_full_game_witness": null,
         "qualified_matchups": 0,
-        "admission_status": "not_started"
+        "admission_status": "blocked_no_competence_evidence"
       },
-      "reported_readiness_summary": null,
-      "readiness_reference": "results/methodology/2026-11/agent35-opponent-policy-prototype-readiness-20261117.md",
+      "reported_readiness_summary": "Branch-only exact-rank-24 Iron Thorns actor-only development worker on agent18/rank24-iron-thorns-policy-20261127. Current fetched policy blob afde922d381a07bd2bfd91180b0f60997601a3e0; test blob da8af40ad979e9177755937a5eb8dd988f75dc5b. Exact source inventory embedded; current report records 24/24 local Node decision tests plus protocol-valid direct mill, terminal N, VS Seeker and Bellelba continuation decisions. The implemented slice is deliberately narrow and abstains outside modeled funding/terminal paths. No native Store/IPC/full game, freeze, merge or independent competence evidence.",
+      "readiness_reference": "results/aichi-2026/2026-11/agent18-rank24-iron-thorns-opponent-policy-20261127.md",
       "source_binding": {
         "file": "results/aichi-2026/full-decklists.json",
         "rank_pointer": "rank 24",
@@ -1573,8 +1612,21 @@
         "can_transfer_attacker_energy_on_damage": false,
         "has_special_energy_removal": false
       },
-      "rank_policy_status": "no_rank_specific_policy",
-      "policy_variants": [],
+      "rank_policy_status": "prototype_only_not_frozen",
+      "policy_variants": [
+        {
+          "variant_id": "agent21-rank26-meloetta-opponent-policy.cjs@ae3a9c0f5b67a5cd624a4fab49ab8c66da64a9ed",
+          "version_label": "v1-development",
+          "producer": "agent21",
+          "policy_path": "simulation/evaluation/2026-11/agent21-rank26-meloetta-opponent-policy.cjs",
+          "git_blob_sha1": "ae3a9c0f5b67a5cd624a4fab49ab8c66da64a9ed",
+          "source_ref": "agent21/rank26-actor-policy-20261127",
+          "test_path": "simulation/evaluation/2026-11/agent21-rank26-meloetta-opponent-policy.test.cjs",
+          "test_git_blob_sha1": "2db77827989df1a296299bbfcea702444b795b7e",
+          "frozen": false,
+          "selected_for_competence": false
+        }
+      ],
       "policy_profile": {
         "profile_id": null,
         "configuration_sha256": null,
@@ -1584,10 +1636,10 @@
         "native_complete_games": 0,
         "independently_reviewed_full_game_witness": null,
         "qualified_matchups": 0,
-        "admission_status": "not_started"
+        "admission_status": "blocked_no_competence_evidence"
       },
-      "reported_readiness_summary": null,
-      "readiness_reference": "results/methodology/2026-11/agent35-opponent-policy-prototype-readiness-20261117.md",
+      "reported_readiness_summary": "Branch-only exact-rank-26 actor-only successor on agent21/rank26-actor-policy-20261127. Policy blob ae3a9c0f5b67a5cd624a4fab49ab8c66da64a9ed; test blob 2db77827989df1a296299bbfcea702444b795b7e. Agent21 reports 22/22 synthetic V8 regressions covering source-bound setup/root/prompt choices, donation chains, known-resource power/mobility, K0/K1 acquisition and a bounded Dowsing recovery line. No native Store/IPC/full game, no merge, no frozen configuration/challenge digest, and several source continuations remain explicit gaps.",
+      "readiness_reference": "results/aichi-2026/2026-11/agent21-rank26-actor-policy-20261127.md",
       "source_binding": {
         "file": "results/aichi-2026/full-decklists.json",
         "rank_pointer": "rank 26",

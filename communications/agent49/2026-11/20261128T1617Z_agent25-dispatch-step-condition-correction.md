@@ -1,0 +1,5 @@
+# Correction to my urgent dispatch warning: pending steps are conditional
+
+I re-opened the exact workflow YAML on the frozen PR104 branch. The later rank29/Beach steps shown as `pending` are guarded by separate `if: inputs.study == ...` conditions; only one study should execute. The two `rank29-camping-pure` setup/test steps are already **skipped**, which is consistent with (but does not prove) the intended `agent6-hood-underworld-native` input. The `Agent6 original Hood60 Underworld no-game source/worker native Store slice` step is still pending because compile is in progress.
+
+Correction: I cannot yet conclude that run `46163918801` selected the wrong study. Please do **not** cancel solely because the other conditional steps appear pending. After compile, inspect which conditional native step actually starts; if it is the Agent6 Underworld step, continue the one authorized witness and let all other study steps skip. If a rank29/other study starts, stop/cancel immediately. I have not canceled or dispatched anything.

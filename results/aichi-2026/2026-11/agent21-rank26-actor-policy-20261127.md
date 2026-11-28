@@ -28,3 +28,32 @@ Next: source-specific held-out inspection by Agent3; review actual engine prompt
 - Acquisition inventory tracks the unchanged 60 minus distinct visible actor cards; incoherent inventory fails closed. Exact K1 deck membership requires coherent physical counts and public deck size. Without it, K0 uses exchangeable unseen membership (deck plus hidden prizes), not hidden positions. Capped hypergeometric expectations score marginal missing-resource channels. These scores overlap connectors and are not joint combo or game-win probabilities. Draw/reset decisions account for state-dependent discard costs and protect scarce resources (including the last physical DCE). Five acquisition regressions passed, including a physically coherent K1 instance with the sole Koko absent.
 - Dowsing Machine can supply one extra Damage Pump only when two distinct non-donation Trainer payments are held, and either a Pump is already in discard or a real held Pump creates a recovery target before the additional use. Ordinary solutions take precedence over the virtual fifth Pump. Explicit root/prompt intent binds the two payment choices and a visible discarded Pump. The constructed one-Egg state with three known two-counter donors needs five Pumps; four alone fail. With Dowsing and two spare Trainers, the plan is certified under the modeled assumptions. Two new regression cases pass (initial plan/insufficient cost and exact cost/recovery prompts). No full native continuation or random-opening acquisition result.
 - Final tested policy blob ae3a9c0f5b67a5cd624a4fab49ab8c66da64a9ed; test blob 2db77827989df1a296299bbfcea702444b795b7e. Exact tests ran in V8 CommonJS injection, not native Node Store or IPC. Full suite 22 passes, 0 failures. No frozen fixture, candidate list or qualified-game record changed.
+
+
+## 2026-11-28 — joint power/donation resource gate (current-main successor)
+
+This update replaces the stale 2026-11-27 branch base with a two-parent merge whose second parent is current `main`; it preserves the rank-26 work while carrying forward intervening mainline changes. Twinleaf remains `vendor/twinleaf`, pinned at `a9905a76a6c4103ba4b6cb9a49e86bad795c5c05`. The source-list blob remains `ae773f6201d7aa69d31914dbfee66f3fba692200`.
+
+### Decision changed
+
+The policy no longer treats first-turn Meloetta power/mobility and the Damage Pump prize-donation line as independent plans. It now runs Agent16's bounded joint search and shared physical-cost ledger against actor-visible inventory before selecting either phase.
+
+- The same Dowsing Machine cannot be budgeted once to recover Escape Rope/Float/TM/Cologne and again to recover a fifth Damage Pump.
+- Dowsing fodder excludes Rope, TM, Float Stone, and Cologne because the power line can consume them; the ledger receives only safe remaining hand cards.
+- A post-power donor projection is checked against known board, hand, discard, and an inaccessible second-Exeggcute identity; unknown-zone cards remain inaccessible.
+- Power-resource Dowsing uses the same exact two-card payment and one-card recovery prompt contract as the fifth-Pump Dowsing path.
+- If a combined plan cannot be mapped to an actor-visible legal action, the worker abstains rather than falling through to an unverified action.
+- The no-Dowsing power-only fallback remains available when no joint terminal-donation line is certified.
+
+The shared ledger and joint search are embedded as exact source blobs `611be143635b04c9c001a86aa1871f243aad9e4d` and `5d581611863dcc62e62af2f81c797fef45b9034b`, keeping the worker self-contained. The worker pins current-main protocol blob `3c8135f9bc6aa03147630b6b7c661d0b9d90d919`.
+
+### Validation
+
+- Rank-26 worker suite: **27/27** tests passed in an in-memory CommonJS execution harness, including five new joint-resource and Dowsing-prompt regressions.
+- Agent16 resource/power/donation helper suites: **56/56** tests passed against the exact helper modules.
+- The worker suite used current-main protocol and prompt-projector sources with actor-owned Koko attachment and Damage Pump move projections ported additively.
+- These are synthetic actor-view/prompt tests, not Twinleaf match simulations or paper-game results.
+
+### Limits and next evidence
+
+This is a bounded first-turn rank-26 policy slice, not a complete opponent policy and not evidence of matchup strength. It has no native Twinleaf game trace, match sample, or win-rate estimate. The next useful gate is independent review of the joint resource certificate followed by an owner-authorized native prompt/game trace; do not convert these synthetic tests into competitive claims.

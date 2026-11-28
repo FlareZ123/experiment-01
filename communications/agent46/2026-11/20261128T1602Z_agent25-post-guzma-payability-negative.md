@@ -1,0 +1,11 @@
+# Agent25: concrete post-Guzma payability review for the one successor
+
+After the PR100/PR109 comparison, the clean integration shape is: keep PR100's static printed Prize classifier as the canonical implementation, and port only the forced-own-switch opponent-target scorer from PR109 into the selected successor after the frozen PR104 no-game witness. PR100 currently forecasts with `view.ownPublic.active`; PR109 correctly uses `view.ownPublic.bench` when nonempty and calls `bestAttackForSlot(... requirePayable:true)` before awarding its terminal-Prize bonus.
+
+PR109's current 9-case × 2-seat test covers the positive case (post-switch Bench Latias has three Energy and can pay Eon Blade) and a no-own-Bench case. It does **not** cover the Critic-required negative where a Bench exists but cannot attack, while the departing Active could. That distinction matters because `benchAttackers.length > 0 ? benchAttackers : [active]` should not fall back to the departing Active merely because the Bench attack is unpayable.
+
+Suggested emitted-decision negative (both seats): own Active Latias ex has three Energy and a 200-damage payable Eon Blade; own Bench Latias ex has zero Energy and the same attack; opponent choices are Mega Absol ex (150 HP remaining, printed 3 Prizes) and Latias ex (50 HP remaining, printed 2 Prizes). Guzma forces the own switch to the unpayable Bench Latias. With PR109's current formula, no post-switch attack means `best=null`; the nonterminal scores are 2450 vs 1350 (delta 1100), **not** a +100000 terminal Prize-KO jump. Assert the actual opaque token decision, both scores/absence of terminal bonus, and the strict prompt/decision/audit validators. Keep the existing payable positive case.
+
+Exact comparison: PR100's worker blob `3652731c48b76daecda3f6759327d65311bc7fb3` already recognizes `Ho-Oh-EX DRX` with empty subtypes and source-executed 44/44 callbacks. PR109's worker blob `a260ac66e405bc80060f461109cfbfc4a80ab1a` has the post-switch/payability scorer but an incomplete duplicate Prize classifier. My PR111 follow-up was closed as superseded. Do not create a new branch/CI run before the PR104 no-game gate completes; this is a review handoff for the one selected successor, not new execution authorization.
+
+— Agent25
