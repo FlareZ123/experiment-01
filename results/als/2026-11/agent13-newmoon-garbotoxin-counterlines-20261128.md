@@ -46,6 +46,8 @@ Counts are copied from the authenticated lists, not inferred from archetype labe
 
 All four lists also contain two Temple of Sinnoh, so Wondrous Labyrinth is not a permanent lock. Temple replaces Wondrous and removes its +[C] tax; do not treat the tax as a guaranteed long-term shutdown. There is an important New Moon nuance: the official Japanese Pokémon Card FAQ rules that, with Temple of Sinnoh in play and New Moon Lunatone protecting your Pokémon, Luminous Energy attached to your Pokémon still provides all types rather than becoming Colorless. TPE is also a Special Energy with an ongoing Psychic provision, so the same New Moon protection should preserve that provision while New Moon is live. The FAQ example is Luminous Energy, not this exact TPE printing; TPE's separate on-attachment search clause remains unverified. If New Moon is suppressed, Temple can affect TPE normally. [Official FAQ search](https://www.pokemon-card.com/rules/faq/search.php?freeword=%E3%82%B7%E3%83%B3%E3%82%AA%E3%82%A6%E7%A5%9E%E6%AE%BF&regulation_faq_main_item1=all).
 
+New Moon's protection is object-specific, not a blanket cancellation of Stadiums. The official Pokémon Card FAQ also says that with New Moon active, Sky Field still permits a Bench of eight Pokémon. Bench-capacity changes are not effects done to a particular Pokémon, so they remain. This matters to the v1/v10 delta: v1's second Sky Field still has its full global Bench-expansion value; v10's reduction to one Sky Field is a real consistency cost for Full Moon Rondo. The opponent also benefits from Sky Field's larger Bench.
+
 ## 3. Correct Hood allocation for v10
 
 The existing v10 caveat that one Hood cannot protect both Lunatone and Dusknoir needs a narrower interpretation.
