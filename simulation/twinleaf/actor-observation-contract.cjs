@@ -9,6 +9,22 @@ const printing=card=>{
 };
 
 /**
+ * Detached, printed identity fields from the pinned native Card base class.
+ * The legacy fullName string remains the policy-facing display contract.
+ * Empty/missing collector numbers are unknown, never guessed.
+ * @param {object} card
+ * @returns {{set:string|null,setNumber:string|null}}
+ */
+const printingIdentity=card=>({
+  set:typeof card?.set==='string'&&card.set.length>0?card.set:null,
+  setNumber:typeof card?.setNumber==='string'&&card.setNumber.length>0?
+    card.setNumber:null
+});
+
+/** @param {object[]} cards */
+const printingIdentities=cards=>cards.map(printingIdentity);
+
+/**
  * A complete detached, exact-printing description of a face-up Pokémon.
  * Every field here is visible to both players in a paper match.
  * @param {object} slot Pinned engine Pokémon card list.
@@ -25,7 +41,8 @@ function visiblePokemon(slot){
         reasonCode:null,sourcePrinting:null
       })):null;
   return {
-    printing:printing(pokemon),name:pokemon.name,
+    printing:printing(pokemon),printingIdentity:printingIdentity(pokemon),
+    name:pokemon.name,
     hp:pokemon.hp,damage:slot.damage,
     lastPlayedOrEvolvedTurn:slot.pokemonPlayedTurn,
     // Zero is the native "no established Active locker" sentinel.
@@ -37,6 +54,9 @@ function visiblePokemon(slot){
     printed:{
       stage:pokemon.stage??null,
       subtypes:[...(pokemon.subtypes??[])],
+      // Card.tags is the pinned printed CardTag[] getter. Keep it distinct
+      // from Stage and legacy subtype fields; do not synthesize subtypes.
+      tags:[...(pokemon.tags??[])],
       types:[...(pokemon.cardType??[])],
       retreatCost:[...(pokemon.retreat??[])],
       weakness:(pokemon.weakness??[]).map(weakness=>({
@@ -65,8 +85,11 @@ function visiblePokemon(slot){
       cannotEvolveNextTurn:slot.cannotEvolveNextTurn===true
     },
     evolutionPrintings:slot.cards.map(printing),
+    evolutionPrintingIdentities:printingIdentities(slot.cards),
     energies:slot.energies.cards.map(printing),
+    energyIdentities:printingIdentities(slot.energies.cards),
     tools:slot.tools.map(printing),
+    toolIdentities:printingIdentities(slot.tools),
     attacks:pokemon.attacks.map(attack=>({
       name:attack.name,cost:[...attack.cost],
       damage:attack.damage??null,
@@ -100,6 +123,7 @@ function publicPlayer(player,hidePokemon=false){
     active:pokemonView(player.active),
     bench:player.bench.map(pokemonView),
     stadium:player.stadium.cards.map(printing),
+    stadiumIdentities:printingIdentities(player.stadium.cards),
     // Twinleaf writes Parallel City's orientation to this owning Stadium
     // CardList, not to the card object. It determines which Bench is capped;
     // preserve it for policy decisions rather than keeping only the printing.
@@ -107,18 +131,26 @@ function publicPlayer(player,hidePokemon=false){
       ['up','down'].includes(player.stadium.stadiumDirection)?
         player.stadium.stadiumDirection:null,
     discard:player.discard.cards.map(printing),
+    discardIdentities:printingIdentities(player.discard.cards),
     lostZone:player.lostzone.cards.map(printing),
+    lostZoneIdentities:printingIdentities(player.lostzone.cards),
     resolvingSupporter:player.supporter.cards.map(printing),
+    resolvingSupporterIdentities:printingIdentities(player.supporter.cards),
     // Public hidden-zone reveals participate in the actor information key.
     // Concealed hand and face-down Prize identities remain absent.
     publicHand:player.hand.isPublic===true?
       player.hand.cards.map(printing):null,
+    publicHandIdentities:player.hand.isPublic===true?
+      printingIdentities(player.hand.cards):null,
     prizeSlots:player.prizes.flatMap((slot,index)=>{
       if(slot.cards.length===0)return [];
       if(slot.faceUpPrize===true) {
         assert.equal(slot.cards.length,1,
           'A face-up Prize slot must contain exactly one card');
-        return [{index,printing:printing(slot.cards[0])}];
+        return [{
+          index,printing:printing(slot.cards[0]),
+          printingIdentity:printingIdentity(slot.cards[0])
+        }];
       }
       return [{index}];
     }),
@@ -222,6 +254,7 @@ function actorObservation(state,seat,options={}){
       pending.constructor?.name==='ChooseCardsPrompt'&&
       pending.cards===owner.deck),
     ownHand:owner.hand.cards.map(printing),
+    ownHandIdentities:printingIdentities(owner.hand.cards),
     ownPublic:publicPlayer(owner),
     // In SETUP/WAITING_FOR_PLAYERS the other side's chosen Pokémon are
     // physically face-down. Reveal only occupied slot geometry until start.
@@ -262,4 +295,7 @@ function actorObservation(state,seat,options={}){
   return freezeView(result);
 }
 
-module.exports={printing,visiblePokemon,publicPlayer,actorObservation};
+module.exports={
+  printing,printingIdentity,printingIdentities,
+  visiblePokemon,publicPlayer,actorObservation
+};
