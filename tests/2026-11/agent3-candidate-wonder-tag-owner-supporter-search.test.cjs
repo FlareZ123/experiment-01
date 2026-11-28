@@ -16,6 +16,7 @@ const side=(active,bench=[])=>({
 });
 function view(seat,hasV=false,lock=false){
   const benched=hasV?[mon('Shadow Rider Calyrex V CRE 74'),
+    mon('Shadow Rider Calyrex VMAX CRE 75'),
     mon('Shadow Rider Calyrex VMAX CRE 75')]:[];
   return {actorSeat:seat,decisionKind:'owner-root',
     ownPublic:side(mon('Mimikyu GRI 58'),benched),
@@ -69,7 +70,7 @@ for(const seat of [0,1]){
    root(seat,true),{kind:'select-action',token:'pass'}));
  test('Wonder Tag gets Arven when V engine absent '+seat,()=>check(
    choose(seat,false),{kind:'select-choices',tokens:['card-0']}));
- test('Wonder Tag gets Lillie draw when V+VMAX established '+seat,()=>check(
+ test('Wonder Tag gets Lillie draw when two VMAX are established '+seat,()=>check(
    choose(seat,true),{kind:'select-choices',tokens:['card-1']}));
  test('Wonder Tag optional zero Supporter search chooses empty '+seat,()=>check(
    choose(seat,false,'Tapu Lele-GX GRI 60',['Psychic Energy MEE 13']),
