@@ -45,6 +45,10 @@ This means the candidate's Copycat lines are currently tested as synthetic worke
 
 The source identity part should be coordinated with the shared actor-observation contract owner rather than implemented as a competing format.
 
+## Additional identity mismatch: the Copycat attacker itself
+
+The same exact-string problem also applies to the candidate's own GRI58 attacker. At the pinned revision, `Mimikyu GRI` has `fullName='Mimikyu GRI'` and `setNumber='58'`; main's actor observation therefore supplies `active.printing='Mimikyu GRI'`. The candidate worker's `copycatApexPotential()` and `copycatGhostEyePotential()` both first require `attacker.printing === 'Mimikyu GRI 58'`. Thus the helpers fail their attacker predicate even if the history receipt were connected. The shared identity repair must normalize the acting Pokémon, the target Pokémon, and each prior-attack source consistently—not only the receipt row.
+
 ## Limits
 
 No Twinleaf vendor code was modified. No CI or game was dispatched. No full Aichi matchup was qualified, no decklist changed, and no 99.5% claim is made. The report is an integration finding about why current source-policy Copycat tests do not yet establish a usable candidate decision path.
