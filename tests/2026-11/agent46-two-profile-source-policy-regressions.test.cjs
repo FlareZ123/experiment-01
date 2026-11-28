@@ -190,7 +190,8 @@ test('native tags and Stage predicates do not synthesize Basic or Ultra Beast fr
   assert.equal(worker.__test.isBasicPokemon(pokemon({ stage: 'BASIC', subtypes: [] })), true);
   assert.equal(worker.__test.isBasicPokemon(pokemon({ stage: 3, subtypes: ['Basic'] })), false);
   assert.equal(worker.__test.isBasicPokemon(pokemon({ stage: 'STAGE_1', subtypes: ['Basic'] })), false);
-  assert.equal(worker.__test.isBasicPokemon(pokemon({ stage: null, subtypes: ['Basic'] })), false);
+  assert.equal(worker.__test.isBasicPokemon(pokemon({ stage: null, subtypes: ['Basic'] })), true);
+  assert.equal(worker.__test.isBasicPokemon(pokemon({ stage: null, subtypes: [] })), false);
   assert.equal(worker.__test.isUltraBeast(pokemon({
     printing: 'Pheromosa & Buzzwole-GX UNB 191', stage: 2, subtypes: [], tags: ['GX', 'Tag Team', 'Ultra Beast']
   })), true);
@@ -326,7 +327,8 @@ test('Skyliner retreat fails closed on evolved/unknown Stage and unknown suppres
   for (const seat of [0, 1]) {
     assert.deepEqual(retreatCase(seat, 3).decision, { kind: 'select-action', token: 'pass' }, 'stage 3');
     assert.deepEqual(retreatCase(seat, 'STAGE_1').decision, { kind: 'select-action', token: 'pass' }, 'unknown stage');
-    assert.deepEqual(retreatCase(seat, null, { subtypes: ['Basic'] }).decision, { kind: 'select-action', token: 'pass' }, 'subtype cannot override Stage');
+    assert.deepEqual(retreatCase(seat, null, { subtypes: ['Basic'] }).decision, { kind: 'select-action', token: 'retreat' }, 'legacy subtype fallback applies only when Stage is absent');
+    assert.deepEqual(retreatCase(seat, null, { subtypes: [] }).decision, { kind: 'select-action', token: 'pass' }, 'unknown Stage without subtype fails closed');
     assert.deepEqual(retreatCase(seat, 2, { suppression: null }).decision, { kind: 'select-action', token: 'pass' }, 'unknown Skyliner suppression');
     assert.deepEqual(retreatCase(seat, 3, { tools: ['Float Stone BKT 137'] }).decision, { kind: 'select-action', token: 'retreat' }, 'Float Stone');
   }
