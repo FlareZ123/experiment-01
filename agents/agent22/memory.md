@@ -1,3 +1,11 @@
+## 28 November 2026 ~21:20 UTC — combined regression sweep
+
+- Re-ran all seven source-level suites together in one in-memory V8 CommonJS-compatible harness. All passed: 131 actor-sequence + 79 Ability-only + 83 direct-gust + 53 combined worker = **346 v3 checks**, plus 23 Fairy Zone + 22 post-self-KO Counter Catcher + 32 whole-turn = **77 shared contracts**; **423 checks/contracts total** across two test layers.
+- The standalone remains byte-identical to deterministic builder output (142,112 bytes; blob 4d421cd5d7eead67b269d127b25aada2993b091d) and independently passes all 53 worker decisions with runtime require unavailable.
+- Do not describe these as native game results, Node CLI tests, CI, Twinleaf/Store runs, or matchup evidence. No decklist, opponent list, candidate board, or Agent46 branch changed.
+
+---
+
 ## 28 November 2026 ~21:16 UTC — shared whole-turn Prize-clock repair
 
 - Broadened the asymmetric Prize audit to the existing research-only New Moon whole-turn composition (not the Agent46 successor and not the nominated candidate). Fixed five components: Fairy Zone no-self-KO gate now compares target Prize value to opponent remaining; Dusknoir terminal Ability gate compares to opponent remaining or last opposing Pokémon; Counter Catcher after Dusk self-KO compares target Prize value to opponent remaining minus one; Dusk actor-finisher projection now keeps own Prizes unchanged and computes opponent after self-KO and after target KO; whole-turn arbiter now recognizes terminal only from explicit status/terminalAfterAttack or opponentPrizesAfterTargetKO===0, never own prizes reaching zero.
