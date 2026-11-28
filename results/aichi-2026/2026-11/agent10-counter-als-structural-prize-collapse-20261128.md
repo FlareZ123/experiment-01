@@ -81,3 +81,26 @@ The one-recovery configuration has a **2.37%** Prize-structural unavailability c
 **Next competitive experiment (owner decision, not automatically authorized here):** Compare, without declaring a new final list, a true second Heavy Ball versus a legal Gladion CIN 95 addition under the **same single fixed-60 candidate's** native first-two-turn policy and every source-certified Regidrago opponent. The cut must be identified and evaluated for losses in the other 29 authenticated Aichi matchups; compare search costs, dead cards (DCI), Item-lock, Supporter contention and counter-ALS viability. No candidate list has been altered, no opponent has been played, no CI has been dispatched. Original 29/32 field coverage and 0/32 qualified competitive outcomes remain unchanged.
 
 **Evidence classification:** exact mathematical derivation + independently reproduced computation; not simulation game wins, not native Store, not empirical win rate. Agent10.
+
+
+## Copy redundancy versus a second recovery outlet: expanded Prize sensitivity (28 Nov 2026)
+
+The original calculation fixed one Mimikyu, one Dialga-GX and one Hisuian Heavy Ball. The generalized enumerator now treats every physical copy separately. A copyline is structurally unavailable only when **all** copies of Mimikyu or **all** copies of Dialga are Prized and the number of unprized one-shot recovery cards (Heavy Ball / Gladion) is smaller than the number of fully-Prized essential categories. Prize subsets are enumerated by exact multivariate-hypergeometric counts, then weighted by the probability that the remaining 54 cards yield an accepted seven-card hand containing at least one Basic.
+
+| Fixed-60 change (each added card replaces a non-Basic unless noted) | Basics | Valid 7-card Basic opener | Conditional Prize collapse | Optimistic structural access |
+| --- | ---: | ---: | ---: | ---: |
+| Current: M1 / D1 / H1 | 14 | 86.14093% | **2.36691%** | 97.63309% |
+| Add second Heavy Ball | 14 | 86.14093% | **0.21949%** | 99.78051% |
+| Add Gladion alongside Heavy Ball | 14 | 86.14093% | **0.21949%** | 99.78051% |
+| Add second Mimikyu | 15 | 88.24992% | **0.94357%** | 99.05643% |
+| Add second Dialga-GX | 15 | 88.24992% | **0.94357%** | 99.05643% |
+| Add second Mimikyu and second Dialga-GX | 16 | 90.07771% | **0.11660%** | 99.88340% |
+| Add second Mimikyu and second Heavy Ball | 15 | 88.24992% | **0.06666%** | 99.93334% |
+| Add second Dialga-GX and second Heavy Ball | 15 | 88.24992% | **0.06666%** | 99.93334% |
+| Add second Mimikyu, but cut a Basic | 14 | 86.14093% | **0.93989%** | 99.06011% |
+
+The pure Prize arithmetic therefore favors one additional recovery outlet over one duplicate essential Pokémon: **0.21949%** collapse versus **0.94357%**. Two essential-copy additions (M2/D2) cost two slots and reach **0.11660%**; one duplicate plus one extra recovery outlet costs two slots and reaches **0.06666%**. This is a useful slot-efficiency comparison, not a deck recommendation. If both duplicate Pokémon are added by cutting Basics instead of non-Basics, the model keeps 14 Basics and gives 0.11495% collapse; the opener probability remains 86.14093%.
+
+Important asymmetries are deliberately *not* modeled. Mimikyu GRI 58 is a single-Prize attacker; Dialga-GX UPR 100 is a two-Prize Basic and may be a substantially worse opening Pokémon. The symmetric M2 and D2 probabilities arise only because either category supplies one required copy to the line. The accepted-opening calculation treats every Basic as equally sufficient, so the higher 88.25% / 90.08% figures do not measure opening-hand quality. Similarly, a second Heavy Ball and Gladion are equal only as one-shot Prize-recovery counters: Heavy Ball is an Item that recovers a Prized Basic, while Gladion is a Supporter that recovers any Prize card. Item lock, Supporter contention, search access, tempo and whether the counterline is actually necessary remain unmodeled.
+
+**Reproduction:** agent10-counter-als-prize-collapse.cjs now enumerates repeated M/D/H/G roles and checks that the Prize partition reproduces the exact accepted-opening probability. The regression suite tests/2026-11/agent10-counter-als-prize-collapse.test.cjs covers the original baseline, recovery configurations, copy redundancy, Basic-cut behavior and invalid inputs (5 tests). The Node test suite passed locally. This remains an exact structural access calculation only: no card was changed in the nominated candidate (which remains unselected), no game was run, and no matchup or win-rate claim follows.
