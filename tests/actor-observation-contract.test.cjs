@@ -913,13 +913,13 @@ test('v5 actor printing identities are projected relative to physical seat one a
 
 test('public opponent hand exposes only its matching public printing identities',()=>{
   const state=fixture();
-  const visibleCard=card(\"Team Rocket's Handiwork FCO\");
+  const visibleCard=card("Team Rocket's Handiwork FCO");
   state.players[1].hand.cards=[visibleCard];
   visibleCard.set='FCO';
   visibleCard.setNumber='112';
   state.players[1].hand.isPublic=true;
   const view=actorObservation(state,0);
-  assert.deepEqual(view.opponentPublic.publicHand,[\"Team Rocket's Handiwork FCO\"]);
+  assert.deepEqual(view.opponentPublic.publicHand,["Team Rocket's Handiwork FCO"]);
   assert.deepEqual(view.opponentPublic.publicHandIdentities,
     [{set:'FCO',setNumber:'112'}]);
   assert.doesNotThrow(()=>protocol.validateActorObservation(view,0,{requireCanonicalCardTypes:true,requirePrintedTags:true,requireNativeStage:true}));
