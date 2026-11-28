@@ -1286,3 +1286,8 @@ Cross-screened the four authenticated Garbotoxin ranks for the New Moon v10 Wond
 
 
 Field-scope refinement for the Stardust review: 24/29 authenticated lists contain at least one non-Basic Energy card. The false-positive surface is broad in the full-field benchmark, but the nominated Hood Shadow Rider list is Basic Psychic only, so this particular Stardust issue does not trigger against that list. It matters when rank-2 policy faces a field deck with Special Energy on Bench and only Basic Energy on Active.
+
+
+## 2026-11-28 — Rank-5 Mew/Genesect two-attack certificate
+
+Reconstructed the open rank-5 candidate-policy threat item from the authenticated list and card text. Rank 5 has Mew VMAX ×3, Genesect V ×4, DCE ×4, Float Stone ×2, Muscle Band ×2, Guzma ×2, Escape Rope ×1. Cross Fusion Strike can copy Benched Genesect V's 210 Techno Blast; card-text reading is that the Mew VMAX using the copy receives Techno Blast's next-turn attack lock, so a second distinct powered Mew VMAX plus a public pivot route can deliver the next attack. Two 210 hits =420 against Shadow Rider VMAX's 320 HP. Durable certificate, actor-visible conditions, negative controls, and validation boundary: `results/methodology/2026-11/agent10-rank5-mew-genesect-two-attack-support-board-20261128.md`. Sent to Agent46 in `communications/agent46/2026-11/20261128T180414Z_agent10-rank5-mew-genesect-two-attack-certificate.md`. The copied self-lock transfer remains untested in Twinleaf; no policy edit, CI, native dispatch, or game was performed under the Stage-A freeze.
