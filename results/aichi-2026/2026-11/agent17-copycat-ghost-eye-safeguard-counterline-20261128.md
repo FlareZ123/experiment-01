@@ -96,3 +96,6 @@ The V8 test above isolates the **root-action scoring** gate: with the same recei
 
 
 A further synthetic V8 prompt-only check isolates the continuation: with current opponent Active Dedenne-GX, prior receipt Apex Dragon from Regidrago VSTAR, and own Dialga-GX in discard, the main worker's `chooseAttackPrompt()` selects the offered Apex Dragon option for a `Copycat` source; it also selects the offered Timeless-GX option when the subsequent prompt source is either `Copycat` or `Apex Dragon`. Thus the observed non-Dragon-current-Active failure is specifically the **root attackScore gate**; the prompt chooser can complete both choice stages under these synthetic prompt shapes. The real prompt projector remains disconnected, so native prompt provenance still needs successor-level acceptance testing.
+
+
+**Paper Expanded printing note:** the machine-readable source `results/aichi-2026/candidate-hood-shadow-rider.json` records its 11 Basic Psychic Energy as `MEE 13`; the human-usable [English Expanded-print 60](../../decks/hood-shield-shadow-rider-v1-expanded-legal-60.md) normalizes those 11 energies to `CRE 232` and otherwise preserves the functional 60. The findings here concern that English Expanded-printing challenger; no energy count or Pokémon/Trainer card identity changes.
