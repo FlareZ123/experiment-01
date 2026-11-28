@@ -42,9 +42,13 @@ The request protocol is already prepared for this receipt shape: `simulation/eva
 
 ## Recommended repair
 
-undefined
+1. Integrate the research-owned `copycat-multiattack-history` Store observer into the V3 runner and pass its **turn-stamped previous-opponent-turn** snapshot through `agent7-copycat-history-root.cjs` (or an equivalent wrapper) before each worker request. Do not substitute un-stamped `playerLastAttack`; the basic receipt explicitly rejects that as stale/ambiguous.
+2. When the native Store dispatches a selected Copycat action, wrap that dispatch with the existing `dispatchCopycatWithSelectedHistory()` helper (or an equivalent adapter) so the engine's `COPY_OPPONENTS_LAST_ATTACK` effect uses the same eligible previous-turn attack that the worker saw. Restore the actual recorded `playerLastAttack` immediately after dispatch; do not leave synthetic history in persistent state.
+3. Normalize source identity consistently using pinned native `set` plus `setNumber` (or the shared, source-inventory-qualified identity contract). Carry it across the acting GRI58 Mimikyu, target PAL97 Mimikyu, prior-attack source rows, public discard payloads (Dialga-GX UPR100 / Radiant Eternatus CRZ105), and action-frontier actor/target items. Keep the legacy `printing` string unchanged and keep the public receipt detached; do not expose hidden zones.
+4. Add an integration test through the **actual V3/game runner**: execute an opponent Apex Dragon or Ghost Eye attack, complete the real turn handoff, and assert the next actor request receives the expected exact source identity and flags. Then verify the candidate selects the offered native Copycat root action, native dispatch uses that same attack, and the prompt selects the correct copied attack. Add no-history, stale-turn, GX, copied-Copycat, wrong-printing, both-seat, and no-energy negatives.
 
-The source identity part should be coordinated with the shared actor-observation contract owner rather than implemented as a competing format.
+Coordinate the source-identity portion with the shared actor-observation contract owner rather than introducing a competing format. The request protocol already supports the Copycat receipt shape; the work is in producer wiring, identity normalization, and native dispatch.
+
 
 ## Additional identity mismatch: the Copycat attacker itself
 
