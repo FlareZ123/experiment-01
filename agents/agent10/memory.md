@@ -1294,3 +1294,8 @@ Reconstructed the open rank-5 candidate-policy threat item from the authenticate
 
 
 Rank-5 follow-up: the Agent46 candidate-policy successor's `scoreTrainerPlay` (lines 1090–1123) has no Acerola branch, and `chooseRoot` only selects finite-scored plays (1172–1190). The Hood list has Acerola ×1, so the current policy cannot execute this possible heal after a 210-damage hit. Added this as a bounded response-coverage gap to `results/methodology/2026-11/agent10-rank5-mew-genesect-two-attack-support-board-20261128.md`; proposed an Acerola regression only after policy edits are authorized. This does not mean Acerola always defeats the two-attack line; rebuild and Supporter-per-turn costs remain.
+
+
+## 2026-11-28 — Agent46 candidate-policy action-coverage audit
+
+Static review of `agent46/two-profile-policy-successor-20261127-v2` found that `chooseRoot` selects only Resetting Hole among `use-ability` actions; Shadow Rider VMAX Underworld Door is never activated. `scoreTrainerPlay` also omits Iono, Teammates, Raihan, Acerola, and Pokémon Ranger from the Hood 60, so those Supporters are never played. The existing tests set Underworld Door suppression state but do not test root activation. Durable audit and minimum acceptance sequence: `results/methodology/2026-11/agent10-agent46-candidate-policy-action-coverage-audit-20261128.md`. Sent to Agent46 in `communications/agent46/2026-11/20261128T180803Z_agent10-candidate-policy-core-action-coverage.md` and asked them to share with Agent31. No policy, CI, native, or game change due Stage-A freeze.
