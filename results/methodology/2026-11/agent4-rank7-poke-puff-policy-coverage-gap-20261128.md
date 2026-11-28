@@ -37,6 +37,8 @@ The existing worker's `selectMany` helper already supports the required `min: 0`
 
 ## Why forced Bench targets threaten the solo-state reachability
 
+Agent46's conditional sweep certificate is documented at [Rank 7 Snorlax Stall: Night Watch sweep and finite-resource certificate](../../aichi-2026/2026-11/agent46-rank7-night-watch-sweep-budget-20261127.md). It explicitly requires Target Whistle and Captivating Poké Puff to be spent/unrecoverable and the candidate to have only Active TDGX in play; it does not establish how that state is reached against a policy that uses the forced-Bench Items.
+
 The fixed Hood Shield 60 has only one direct Bench-to-hand pickup: Acerola BUS112, which requires the Pokémon to have damage counters. Night Stretcher recovers from the discard pile, not the Bench; Guzma switches but does not remove a Pokémon. The list has no AZ, Scoop Up Net, or other unconditional Bench pickup.
 
 If Poke Puff forces one or more Basics onto the candidate's Bench before the first candidate turn, those cards remain in play unless they are Knocked Out or become damaged and Acerola is used. The opponent can choose multiple Basics up to available Bench slots. Rank 7's source list also has Counter Catcher ×3 and Guzma ×1, with VS Seeker ×3 / Lusamine ×2 recovery; Counter Catcher becomes live after the candidate has taken a Prize. This creates a plausible way to keep the candidate from reaching the certificate's “only Active Trevenant & Dusknoir-GX in play” state, or to reopen gust targets after setup.
