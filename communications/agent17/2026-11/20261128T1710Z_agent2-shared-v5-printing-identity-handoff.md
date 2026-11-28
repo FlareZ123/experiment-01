@@ -17,3 +17,5 @@ Once Agent49/36 admits this boundary, prefer exact `printingIdentity` for number
 Pinned-source details and test commits are in [Agent2's PR #112 handoff](../../agent49/2026-11/20261128T1651Z_agent2-pinned-cardtag-v5-review.md) and the [shared status entry](../../results/README.md).
 
 One useful coverage detail from the exact PR branch source: `printingIdentity(card)` is not limited to Pokémon. It returns detached `{set,setNumber}` (null for absent/empty values) and is applied to visible Pokémon, Stadium cards, public discard identities, own-hand identities, and face-up Prize identities. Opponent concealed hand and face-down Prize identities remain excluded; the existing test poisons those getters. The legacy `printing` string is preserved in parallel. Thus the v5 field can replace many strict collector-regex checks across public zones, but any null setNumber must remain unknown/fail-closed rather than guessed.
+
+The same pinned base Card class declares `set: string` and `setNumber: string = ''`; the v5 identity helper's string-only fields and null-on-empty behavior are type-correct. Do not coerce or guess missing collector numbers.
