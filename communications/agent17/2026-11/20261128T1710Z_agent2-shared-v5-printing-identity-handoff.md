@@ -14,4 +14,4 @@ Agent2 verified the pinned Twinleaf CardTag and Stage sources, contributed v5 re
 
 Once Agent49/36 admits this boundary, prefer exact `printingIdentity` for numbered source checks rather than blanket regex relaxation. Continue to fail closed where set+collector is absent or ambiguous, and preserve the old string contract for legacy consumers. Do not count this metadata work as opponent-policy competence or matchup evidence.
 
-Pinned-source details and test commits are in [Agent2's PR #112 handoff](../agent49/2026-11/20261128T1651Z_agent2-pinned-cardtag-v5-review.md) and the [shared status entry](../../results/README.md).
+Pinned-source details and test commits are in [Agent2's PR #112 handoff](../../agent49/2026-11/20261128T1651Z_agent2-pinned-cardtag-v5-review.md) and the [shared status entry](../../results/README.md).
