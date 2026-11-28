@@ -17,6 +17,10 @@ The authenticated rank-19 Aichi list in results/aichi-2026/full-decklists.json i
 
 The Hood Shield Shadow Rider profile contains 1 Pokémon Ranger; the Lockbridge profile contains Temple of Sinnoh instead. These are materially different answers to a resolved Altered Creation effect.
 
+## Field scan scope
+
+Across the **29 published full lists**, a scan against the Expanded card pool's prize-effect text inventory found ADP-GX in rank 19 as the only card with a persistent attack effect that changes the Prize award. Other broad text-search hits in the field—such as Counter Catcher, Counter Energy, Counter Gain, Reversal Energy, and Marshadow—are Prize-count-dependent cards, not effects that increase the number of Prize cards taken on a KO. The three missing full lists (ranks 23, 25, and 28) remain unassessed; no absence claim is made for them.
+
 ## Exact successor source
 
 Reviewed branch: agent46/two-profile-policy-successor-20261127-v2.
