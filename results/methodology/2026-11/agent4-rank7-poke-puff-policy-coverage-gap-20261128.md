@@ -80,7 +80,7 @@ The forced Pokémon remain candidate-controlled, so target selection should be b
 | Dialga-GX UPR100 | No Ability; its attacks require Metal, absent from the candidate's Psychic Energy package | High-priority liability |
 | Tapu Lele-GX GRI60 | Wonder Tag does not trigger; Energy Drive remains payable, and Psychic Pokémon are exempt from Wobbuffet's Bide Barricade if replayed normally | Conditional liability; do not assume it is inert |
 | Mimikyu GRI58 / Girafarig LOT94 | Low-HP, one-Prize Basics; their attacks can be paid with Psychic Energy | Conditional gust targets; account for their utility to the candidate |
-| Shadow Rider Calyrex V CRE74 | Cannot evolve on the turn it is forced into play, but can evolve next turn | Avoid unless an immediate gust line outweighs enabling another VMAX |
+| Shadow Rider Calyrex V CRE74 | Cannot evolve on the turn it is forced into play, but can evolve next turn; Psychic VMAX Underworld Door is exempt from Wobbuffet's Bide Barricade | Avoid unless an immediate gust line outweighs enabling another VMAX |
 | Trevenant & Dusknoir-GX SMP SM217 | 270-HP, three-Prize attacker with Night Watch / Pale Moon-GX | Avoid forcing it unless the follow-up can exploit it |
 | Latias ex SSP76 | Skyliner is a continuous Ability; Latias is Psychic and is exempt from Wobbuffet's Bide Barricade, so the retreat-cost benefit remains active | Usually avoid |
 | Marshadow UNB81 | Resetting Hole is an activated Bench Ability, not a hand-play trigger; Marshadow is Psychic and is exempt from Wobbuffet's Bide Barricade, so it can still be used on the candidate's next turn | Usually avoid |
