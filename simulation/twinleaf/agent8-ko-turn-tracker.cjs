@@ -23,6 +23,10 @@ function createKnockoutTurnTracker(startingTurn){
   const eventsByTurn=new Map();
   const completedTurns=new Map();
   const uncertainTurns=new Set();
+  // Turn-owner conflicts are distinct from uncertain KO observations. An
+  // owner-turn KO attempt targets the opponent's Pokémon and must not erase
+  // the certified KO history from the previous opponent-owned turn.
+  const uncertainOwnerTurns=new Set();
   let recordedEvents=0;
 
   // A numbered turn may be followed by ANOTHER turn from the same player.
@@ -32,10 +36,17 @@ function createKnockoutTurnTracker(startingTurn){
     if(ownerId===undefined||opponentId===undefined||ownerId===opponentId||
        !safeTurn(currentTurn)||currentTurn<=1)return null;
     for(let t=currentTurn-1;t>=coveredFromTurn;t--){
-      if(!completedTurns.has(t)||uncertainTurns.has(t))return null;
+      if(!completedTurns.has(t)||uncertainOwnerTurns.has(t))return null;
       const completedOwner=completedTurns.get(t);
       if(completedOwner!==ownerId&&completedOwner!==opponentId)return null;
-      if(completedOwner===opponentId)return t;
+      if(completedOwner===opponentId){
+        // A KO uncertainty on the opponent-owned turn may hide a KO of the
+        // receipt owner, so the last-opponent-turn result is not certifiable.
+        if(uncertainTurns.has(t))return null;
+        return t;
+      }
+      // An uncertain KO on an owner-owned turn concerns the opponent's
+      // Pokémon, not whether the owner was KO'd on the last opponent turn.
     }
     return null;
   }
@@ -81,7 +92,7 @@ function createKnockoutTurnTracker(startingTurn){
       if(turn<coveredFromTurn)return;
       const before=completedTurns.get(turn);
       if(before!==undefined && before!==ownerPlayerId){
-        uncertainTurns.add(turn);
+        uncertainOwnerTurns.add(turn);
         return;
       }
       completedTurns.set(turn,ownerPlayerId);
@@ -98,7 +109,8 @@ function createKnockoutTurnTracker(startingTurn){
         completedTurnOwners:Object.freeze([...completedTurns.entries()]
           .sort((a,b)=>a[0]-b[0]).map(([turn,ownerPlayerId])=>
             Object.freeze({turn,ownerPlayerId}))),
-        uncertainTurns:Object.freeze([...uncertainTurns].sort((a,b)=>a-b))
+        uncertainTurns:Object.freeze([...uncertainTurns].sort((a,b)=>a-b)),
+        uncertainOwnerTurns:Object.freeze([...uncertainOwnerTurns].sort((a,b)=>a-b))
       });
     }
   });
