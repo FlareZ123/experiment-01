@@ -619,8 +619,9 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
   ownActive.tags=['GX','TAG TEAM'];
   ownActive.subtypes=['Basic']; // synthetic legacy field is not native PokemonCard metadata
   const ownEnergy=state.players[0].active.energies.cards[0];
-  ownEnergy.set='SVE';
-  ownEnergy.setNumber='59';
+  ownEnergy.fullName='Psychic Energy CRE';
+  ownEnergy.set='CRE';
+  ownEnergy.setNumber='232';
   const ownTool=state.players[0].active.tools[0];
   ownTool.set='BKT';
   ownTool.setNumber='137';
@@ -629,7 +630,7 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
   ownHand.setNumber='92';
   const ownDiscard=state.players[0].discard.cards[0];
   ownDiscard.set='CRE';
-  ownDiscard.setNumber='135';
+  ownDiscard.setNumber='140';
   const ownStadium=card('Silent Lab PRC');
   ownStadium.set='PRC';
   ownStadium.setNumber='140';
@@ -670,11 +671,11 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
   assert.deepEqual(view.ownPublic.active.evolutionPrintingIdentities,
     [{set:'UNM',setNumber:'71'}]);
   assert.deepEqual(view.ownPublic.active.energyIdentities,
-    [{set:'SVE',setNumber:'59'}]);
+    [{set:'CRE',setNumber:'232'}]);
   assert.deepEqual(view.ownPublic.active.toolIdentities,
     [{set:'BKT',setNumber:'137'}]);
   assert.deepEqual(view.ownPublic.discardIdentities,
-    [{set:'CRE',setNumber:'135'}]);
+    [{set:'CRE',setNumber:'140'}]);
   assert.deepEqual(view.ownPublic.stadiumIdentities,
     [{set:'PRC',setNumber:'140'}]);
   assert.deepEqual(view.ownPublic.lostZoneIdentities,
