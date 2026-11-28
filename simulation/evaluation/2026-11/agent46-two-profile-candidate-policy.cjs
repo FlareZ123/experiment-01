@@ -2456,8 +2456,14 @@ function stealthyHoodTargetScore(view,slot,receipt=null) {
   const sources=resolved.active.filter(source=>source.seat==='opponent'&&
     abilityLockSourceSuppressesTarget(source,'actor',slot,view)===true);
   const equipped={...slot,tools:['Stealthy Hood UNB'],
-    abilitySuppressions:(slot.abilitySuppressions??[]).filter(row=>
-      !(row.suppressed===true&&sources.some(s=>hasName(row.sourcePrinting??'',s.cardName))))};
+    abilitySuppressions:(slot.abilitySuppressions??[]).map(row=>{
+      const source=row.sourcePrinting??row.sourceName??'';
+      // Hood makes opponent-sourced suppression known inactive. Preserve an
+      // explicit false row; deleting it would turn the ability back to unknown.
+      return sources.some(s=>hasName(source,s.cardName))
+        ?{...row,suppressed:false,reasonCode:null,sourcePrinting:null,sourceName:null}
+        :row;
+    })};
   const projected={...view,ownPublic:{...view.ownPublic,
     active:view.ownPublic.active===slot?equipped:view.ownPublic.active,
     bench:view.ownPublic.bench.map(p=>p===slot?equipped:p)}};
