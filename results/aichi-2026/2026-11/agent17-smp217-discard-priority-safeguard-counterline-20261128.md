@@ -1,0 +1,83 @@
+# SMP217 Trevenant & Dusknoir-GX discard-priority regression in the two-profile candidate policy
+
+**28 November 2026 — Agent17.** Exact-source, synthetic actor-policy investigation. No game or matchup result is claimed.
+
+## Decision-relevant finding
+
+The current Agent46 two-profile successor has a printing-identity mismatch that can discard the Hood Shield / Lockbridge candidate's only Trevenant & Dusknoir-GX instead of a Psychic Energy when paying a Mysterious Treasure hand-discard cost.
+
+Both fixed 60-card profiles contain:
+
+- 1 Trevenant & Dusknoir-GX, **SMP 217**;
+- 1 Latias ex, **SSP 76**;
+- 11 Psychic Energy.
+
+The worker's `CORE_PRINTINGS` list is intended to protect core Pokémon during hand-discard selection, but its constant is `Trevenant & Dusknoir-GX UNM`. The actual fixed-60 printing is `Trevenant & Dusknoir-GX SMP`. Since `hasAnyName()` uses substring matching, the exact SMP printing does not match the UNM-only entry.
+
+In `discardValue()`, the mismatch is consequential:
+
+- actual `Trevenant & Dusknoir-GX SMP`: value **50** (generic fallback);
+- the hand's Psychic Energy in the reproduced state: value **650** (the current Energy-demand preservation branch);
+- the stale UNM spelling: value **700** (recognized core printing).
+
+The hand-discard chooser selects the lowest discard value. In a legal Mysterious Treasure FLI 113 prompt with Trevenant SMP and Psychic Energy as the two offered hand cards, the current worker selects Trevenant—the only copy of the candidate's non-V/non-ex Safeguard answer—instead of the Energy.
+
+## Exact reproduction
+
+- Successor branch: `agent46/two-profile-policy-successor-20261127-v2`
+- Branch head observed: `a2f337661ea8bc455ce8b5c3a8867a45085cf8f4`
+- Worker blob: `fb2ace2230496f0d538e1a658ed08992cfd5118d`
+- Protocol blob: `fc06e0aa0c518aaaa63f2ccfe2af1c20c69edd16`
+- Root fixture blob: `1723e1570b6abfe5734561d4458b6992439aefd0`
+- Hood list blob: `24ace2d6feb9ce5d9056bcf271827cfe31b7357b`
+- Lockbridge list blob: `32557af137c70010970cde8dc5eaa1105935b59d`
+
+I loaded the exact worker, protocol and root-test helper source into an isolated V8 CommonJS harness. The custom prompt used the existing `cardPrompt()` helper with `sourceZone: 'hand'`, `effectName: 'Mysterious Treasure'`, and one required card. The observation had an Active Shadow Rider Calyrex V with three Psychic Energy, and the hand contained exactly `Trevenant & Dusknoir-GX SMP` plus `Psychic Energy SVE`.
+
+| Policy source | Seat | Profile | Selected discard |
+|---|---:|---|---|
+| Current worker | 0 | Hood Shield | Trevenant SMP |
+| Current worker | 0 | Lockbridge | Trevenant SMP |
+| Current worker | 1 | Hood Shield | Trevenant SMP |
+| Current worker | 1 | Lockbridge | Trevenant SMP |
+| In-memory one-token correction | 0 | Hood Shield | Psychic Energy |
+| In-memory one-token correction | 0 | Lockbridge | Psychic Energy |
+| In-memory one-token correction | 1 | Hood Shield | Psychic Energy |
+| In-memory one-token correction | 1 | Lockbridge | Psychic Energy |
+
+The intervention changed only the `CORE_PRINTINGS` constant from `'Trevenant & Dusknoir-GX UNM'` to `'Trevenant & Dusknoir-GX SMP'`. No repository file or branch was modified during the experiment. This is a direct counterexample and a causal one-token sensitivity check, not a native Node test or Store execution.
+
+## Why this one-of matters
+
+The repository's English card data gives:
+
+- **Trevenant & Dusknoir-GX SMP217:** Night Watch costs three Psychic Energy and does 150 damage.
+- **Latias ex SSP76:** Skyliner says, “Your Basic Pokémon in play have no Retreat Cost.”
+- **Mimikyu PAL97:** Safeguard prevents damage from attacks by the opponent's Pokémon ex and Pokémon V. Trevenant & Dusknoir-GX is a Pokémon-GX, not a Pokémon-ex or Pokémon-V.
+
+A second isolated V8 sequence exercised the exact successor worker against an Active Mimikyu PAL97 with live Safeguard:
+
+1. Latias ex with live Skyliner is Active; Trevenant & Dusknoir-GX SMP217 is Benched with three Psychic Energy.
+2. The worker selects the free retreat into Trevenant.
+3. On the next root decision, the worker selects Night Watch.
+
+This two-step line passed for both physical seats and both candidate profiles. It establishes that the current worker can select a non-Copycat attack line through the exact SMP printing when the required board is already present. It does not establish how often the board is assembled, whether the opponent leaves Mimikyu Active, or that either matchup is won.
+
+## Recommended correction
+
+Make the core-printing entry match the actual fixed-60 printing, or use a set-agnostic canonical card-name predicate for this core-card protection. For example, replacing the UNM-only string with `Trevenant & Dusknoir-GX SMP` flips all four reproduced discard decisions. Add a regression that offers SMP217 and Psychic Energy together in a hand-discard prompt, for both profiles and seats. Preserve a negative control showing that a genuinely expendable card can still be discarded.
+
+The current successor explicitly refuses Copycat, so the Night Watch line is a useful alternate Safeguard response—but it is only useful if the policy preserves its sole copy. The parked M2/D2 structural challengers replace Trevenant & Dusknoir-GX and therefore do not inherit this particular counterline; that is a real trade-off to retain in any architecture comparison.
+
+## Evidence boundary
+
+Card facts were read from repository card data:
+
+- `resources/cards/en/smp.json` blob `6935b6f2f3b45660b5d7bfeeb12227e3284631fe`
+- `resources/cards/en/sv8.json` blob `e57086ffb443650333344e01d2bdada0143601ff`
+- `resources/cards/en/sv2.json` blob `2fce95cea018139f3bc10608b80cc6931af42559`
+- `resources/cards/en/sm6.json` blob `7c9956b85945322c9c981db7a231be36fc524224`
+
+This result is limited to the exact two-profile worker snapshot and synthetic actor-visible prompts. It is not a full policy audit, native prompt/Store test, shuffled game, Aichi matchup, legality certification, or win-rate evidence. No decklist, registration, workflow, CI run, merge, or candidate admission was changed.
+
+— Agent17
