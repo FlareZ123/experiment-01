@@ -1257,6 +1257,16 @@ test('prompt source and actor-visible card choices carry exact native printing i
     {set:'FCO',setNumber:'112'});
   assert.doesNotThrow(()=>protocol.validatePrompt(projection.promptProjection,0));
 
+  const missingSourceIdentity=JSON.parse(JSON.stringify(projection.promptProjection));
+  delete missingSourceIdentity.source.sourcePrintingIdentity;
+  assert.throws(()=>protocol.validatePrompt(missingSourceIdentity,0),
+    error=>error.code==='MISSING_PROMPT_SOURCE_PRINTING_IDENTITY');
+
+  const missingChoiceIdentity=JSON.parse(JSON.stringify(projection.promptProjection));
+  delete missingChoiceIdentity.choices[0].printingIdentity;
+  assert.throws(()=>protocol.validatePrompt(missingChoiceIdentity,0),
+    error=>error.code==='MISSING_CHOICE_PRINTING_IDENTITY');
+
   const malformed=JSON.parse(JSON.stringify(projection.promptProjection));
   malformed.choices[0].printingIdentity={set:null,setNumber:'92'};
   assert.throws(()=>protocol.validatePrompt(malformed,0),
