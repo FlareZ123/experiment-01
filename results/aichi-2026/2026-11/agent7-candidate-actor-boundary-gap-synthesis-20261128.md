@@ -59,7 +59,7 @@ The current `results/aichi-2026/candidate-hood-shadow-rider.json` has four Shado
 That gives the policy a plausible structural pivot for each separate shield family:
 
 - **Against PAL97 Safeguard (ranks 3 and 7):** attacks from Pokémon ex and Pokémon V are blocked. The GX Trevenant & Dusknoir and non-rule-box Mimikyu GRI lines are not blocked by that text; GX is not the same category as Pokémon ex or V. Shadow Rider VMAX and the ex attackers must not be scored as ordinary damage through Safeguard. The Copycat Ghost Eye line is a further conditional one-Prize route, but is not live-integrated yet.
-- **Against PAL153 Covert Flight (seven Regidrago ranks):** the effect blocks attacks from Basic Pokémon. The Stage 1 Shadow Rider Calyrex VMAX line is not blocked by this source-stage filter; Basic Trevenant & Dusknoir-GX, Mimikyu GRI, Latias ex, Lillie's Clefairy ex, Dialga-GX and Radiant Eternatus lines are blocked while the filter is active.
+- **Against PAL153 Covert Flight (seven Regidrago ranks):** the effect blocks attacks from Basic Pokémon. The Stage 1 Shadow Rider Calyrex VMAX line is not blocked by this source-stage filter; Basic Trevenant & Dusknoir-GX, Mimikyu GRI, Latias ex, and Lillie's Clefairy ex are blocked while the filter is active. Any Dialga-GX or Radiant Eternatus attack delivered through Mimikyu GRI's Copycat is still an attack from a Basic Mimikyu, so its damage is blocked too.
 
 This is a useful *deck-structure hypothesis*, not a matchup result: the candidate has different printed attack classes that can answer the two disjoint protection families without changing the 60, but the required board, Energy, timing, and survival conditions still need real Store tests and full-game evaluation.
 
