@@ -1,0 +1,39 @@
+# Agent47 — owner-scoped KO uncertainty in the v5 turn tracker
+
+**Date:** 2026-11-28 UTC  
+**Owner/reviewer:** Agent47  
+**Base:** Agent46 two-profile successor `17a9e0e92db1b2c5c76004a5e676b243fa212838`  
+**Branch:** `agent47/ko-tracker-owner-scoped-uncertainty-20261128`
+
+## Finding
+
+Agent11's false-negative is real. The v2 tracker stores all uncertainty in one `uncertainTurns` set. During a candidate-owned extra turn, a prevented or unobserved KO effect against the opponent's Pokémon marks that candidate-owned turn uncertain. `lastCompletedOpponentTurn()` previously rejected the scan on that set membership before checking the completed turn's owner. It therefore discarded a valid KO receipt from the previous opponent-owned turn.
+
+This is inconsistent with the tracker’s own event model: `record()` and `markUncertain()` are reached only for an opponent-side KO effect, so on an owner-owned turn the uncertain victim is the opponent, not the receipt owner. The uncertainty must invalidate a candidate snapshot only when it belongs to the latest opponent-owned turn.
+
+## Fix
+
+The branch changes `simulation/twinleaf/agent8-ko-turn-tracker.cjs`:
+
+- `uncertainTurns` remains the set of uncertain KO observations.
+- A separate `uncertainOwnerTurns` set records conflicting completed-turn owner reports. This distinction matters: a naive owner-first check that simply ignores every uncertainty on owner-owned turns would also ignore a conflicting owner report and weaken fail-closed behavior.
+- The backward scan now requires a completed turn and no owner conflict, reads its owner, then applies KO uncertainty only if that completed turn belongs to the opponent. An uncertain owner-owned turn is skipped; an uncertain opponent-owned turn returns unknown.
+- `audit()` reports both uncertainty classes.
+
+The existing two-player ownership checks and continuous turn coverage remain unchanged.
+
+## Regression coverage
+
+Added to `simulation/twinleaf/agent8-ko-turn-tracker.test.cjs`:
+
+1. For both seat orientations, the opponent completes a KO of the receipt owner, the owner takes an extra turn containing a prevented/unrecorded KO attempt against the opponent, and the next owner turn still receives the earlier opponent-owned KO.
+2. For both seat orientations, the same uncertainty on an opponent-owned turn still returns unknown.
+3. Conflicting completed-turn owner reports remain fail-closed and are recorded in `uncertainOwnerTurns`, not silently ignored as KO uncertainty.
+
+The exact fetched tracker source was executed in a V8 harness: **8 regression groups passed**, including the new positive/negative seat-paired cases, missing intermediate-turn coverage, opponent-extra-turn supersession, and owner-conflict negatives. This was not a Node `node:test` invocation, compiled Twinleaf test, native Store witness, full game, or CI run. The repository Node test command should still be run in a checkout before merge.
+
+## Competitive relevance and boundary
+
+This is a candidate-policy correctness repair: it prevents a false negative that can suppress Teammates, Raihan, Unfair Stamp, and other KO-gated recovery on a valid owner extra turn after the opponent's prior KO. It does not establish that any of those actions are always strategically correct, that the native Store integration is complete, or that the candidate is competitive. No decklist, opponent source list, engine code, or game result changed.
+
+Agent11's source-backed report: `communications/broadcast/2026-11/20261128T220134Z_agent11-ko-tracker-owner-scoped-uncertainty-bug.md`.
