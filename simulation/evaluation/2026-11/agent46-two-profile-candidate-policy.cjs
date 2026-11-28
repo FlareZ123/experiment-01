@@ -332,10 +332,14 @@ function isFuturePokemon(slot) {
 }
 
 function isRuleBoxPokemon(slot) {
-  const subtypes = (slot?.printed?.subtypes ?? []).map(value =>
-    String(value).toUpperCase());
-  return subtypes.some(value =>
-    ['EX', 'GX', 'V', 'VMAX', 'VSTAR', 'V-UNION', 'TAG TEAM', 'RADIANT'].includes(value));
+  const labels=[...(slot?.printed?.subtypes??[]),...(slot?.printed?.tags??[])]
+    .map(value=>String(value).toUpperCase());
+  const stage=slot?.printed?.stage;
+  return labels.some(value=>[
+    'EX','GX','V','VMAX','VSTAR','V-UNION','TAG TEAM','RADIANT','MEGA EX'
+  ].includes(value))||
+    [5,6,7,9,10].includes(stage)||
+    ['VMAX','VSTAR','V-UNION','MEGA','RADIANT'].includes(stage);
 }
 
 function fairyZoneLockSources(view) {
@@ -2598,15 +2602,26 @@ function choosePokemonRecipient(view, prompt, receipt=null, profile=null) {
       setPolicyAuditRule('GUZMA_POST_SWITCH_TERMINAL_TARGET','SCORE_DESC_NATIVE_TARGET_INDEX');
       ranked=winning.map(row=>({...row,score:Math.max(-Infinity,...plans.filter(p=>p.targetIndex===row.target.index&&p.terminal===true).map(p=>p.score))}));
     }else{
-      ranked=opponentChoices.map(row=>{
-        const matching=plans.filter(p=>p.targetIndex===row.target.index);
-        const planScore=Math.max(-Infinity,...matching.map(p=>p.score));
-        if(Number.isFinite(planScore))return {...row,score:planScore};
-        const prizes=prizeLiability(row.target.slot),remainingHp=Math.max(0,row.target.slot.hp-row.target.slot.damage);
-        return {...row,score:prizes*1500-Math.min(1000,remainingHp),staticPrizeFallback:true,staticPrizeCount:prizes,remainingHp};
-      });
-      if(ranked.some(row=>row.staticPrizeFallback))
+      const availablePlans=plans.filter(p=>opponentChoices.some(row=>row.target.index===p.targetIndex));
+      if(availablePlans.length){
+        // A certified post-switch plan outranks a static Prize heuristic for
+        // a target with no plan. This preserves productive lock-break/engine
+        // lines instead of letting a higher-Prize but unproductive target win.
+        setPolicyAuditRule('GUZMA_POST_SWITCH_PLAN_TARGET','SCORE_DESC_NATIVE_TARGET_INDEX');
+        ranked=opponentChoices.map(row=>{
+          const matching=availablePlans.filter(p=>p.targetIndex===row.target.index);
+          if(matching.length)return {...row,score:Math.max(...matching.map(p=>p.score))};
+          const score=-10000-prizeLiability(row.target.slot)*100;
+          return {...row,score,unplannedTargetFallback:true};
+        });
+      }else{
+        ranked=opponentChoices.map(row=>{
+          const prizes=prizeLiability(row.target.slot),remainingHp=Math.max(0,row.target.slot.hp-row.target.slot.damage);
+          return {...row,score:prizes*1500-Math.min(1000,remainingHp),
+            staticPrizeFallback:true,staticPrizeCount:prizes,remainingHp};
+        });
         setPolicyAuditRule('GUZMA_STATIC_PRIZE_FALLBACK_NO_PAYABLE_POST_SWITCH_ATTACK','SCORE_DESC_NATIVE_TARGET_INDEX');
+      }
     }
   } else {
     ranked = actorChoices.map(row => {
@@ -2628,6 +2643,9 @@ function choosePokemonRecipient(view, prompt, receipt=null, profile=null) {
   for(const row of ranked){
     if(row.staticPrizeFallback)recordPolicyAuditScore(row.choice.token,row.score,'NO_POST_SWITCH_ATTACK_STATIC_PRIZE_FALLBACK',[
       {name:'static-prize',score:row.staticPrizeCount*1500},{name:'hp-tiebreak',score:-Math.min(1000,row.remainingHp)}
+    ]);
+    else if(row.unplannedTargetFallback)recordPolicyAuditScore(row.choice.token,row.score,'NO_CERTIFIED_POST_SWITCH_PLAN',[
+      {name:'unplanned-target',score:row.score}
     ]);
     else if(row.mandatoryFallback)recordPolicyAuditScore(row.choice.token,row.score,'MANDATORY_GUZMA_OWN_SWITCH_FALLBACK',[
       {name:'mandatory-switch',score:row.score}
@@ -4956,7 +4974,7 @@ Object.defineProperty(module.exports, '__test', {
     paleMoonExtraPsychicAvailable, paleMoonRetreatStatus, paleMoonScore,
     publicEnergySupply, publicEnergyCanPay,
     projectedStadium, usefulCandidateStadium, chooseEnergyPayment, weaknessMultiplier, stealthyHoodTargetScore,
-    isBasicPokemon, isUltraBeast, prizeLiability, ownRetreatCost, effectiveAbilityStatus
+    isBasicPokemon, isUltraBeast, isRuleBoxPokemon, prizeLiability, ownRetreatCost, effectiveAbilityStatus
   })
 });
 
