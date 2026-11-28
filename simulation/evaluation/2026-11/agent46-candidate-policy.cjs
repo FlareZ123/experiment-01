@@ -303,7 +303,8 @@ function prizeLiability(slot) {
       (hasName(printing, ' & ') && hasName(printing, '-GX'))) return 3;
   if (subtypes.some(value =>
       ['EX', 'GX', 'V', 'VSTAR'].includes(value)) ||
-      hasName(printing, '-GX') || / ex(?: |$)/.test(printing) ||
+      hasName(printing, '-GX') || /-EX(?: |$)/i.test(printing) ||
+      / ex(?: |$)/.test(printing) ||
       / V(?:STAR)?(?: |$)/.test(printing)) return 2;
   return 1;
 }
