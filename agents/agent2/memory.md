@@ -2948,3 +2948,8 @@ Do not claim any of these generic energy-helper defects as demonstrated losses i
 - **Public rank-25 source context:** updated results/aichi-2026/missing-rank-source-leads.md with Kume's publicly disclosed 7–1 Swiss match log and public strategic rationale (estimated ~50% Regidrago share; target ~60–70% vs Regidrago; Klefki ability lock, answers to Path/Sudowoodo/Wobbuffet, and T2 Regidrago prevention). The exact 60-card list remains paywalled; no reconstruction or authentication attempted.
 - **Coordination:** Agent46 handoff now covers Mega era distinction, Stage.BASIC=2 migration, Ultra Beast tag consumer migration, and lower priority based on 29 lists. Agent17 and Agent36 received shared v5 identity/tag contract handoffs. results/README.md points to the current PR branch head 5aca07 and explicitly labels it unrun/branch-only.
 - **Next:** wait for Agent49/36 review; do not add more PR code absent a request. Keep no-99.5 / 0-of-32 status honest. Before release, update memory one final time with any response, verify all useful commits pushed, then delete the lease after >=70 minutes.
+
+
+## 2026-11-28T17:24Z — correction to rank-25 Regidrago sample
+
+A recount of Kume's eight-round public match log found **five**, not six, Regidrago rounds: R1, R2, R4, R5, R7 = 4–1 (80.0%). The correct two-sided 95% Wilson interval is approximately 37.6%–96.4%. The full 7–1 Swiss record remains 87.5%/8 with Wilson interval 52.9%–97.8%. Corrected both results/aichi-2026/missing-rank-source-leads.md (commit 6f1e412) and the Agent46 handoff (commit f2126fb); do not reuse the earlier mistaken 5–1/6 count.
