@@ -1,3 +1,17 @@
+## 2026-11-28 18:54 UTC — Copycat Apex Dragon source-vs-current-target gate
+
+- Expanded the durable tactical/policy result `results/aichi-2026/2026-11/agent17-copycat-ghost-eye-safeguard-counterline-20261128.md` (current blob `3e0707f0276a370f0d1dca9042633552e00d7333`). It now contains:
+  - PAL97 Safeguard vs GRI58 Copycat → Ghost Eye one-hit line for ranks 3/7;
+  - direct V8 main-policy reproductions for Safeguard, Ghost Eye, and Copycat prompts;
+  - a separate false negative in main candidate `attackScore()`: Copycat → Apex Dragon is gated on `isDragon(currentTarget)`, even though Copycat eligibility comes from the previous-turn receipt and the receipt already identifies Regidrago VSTAR as source;
+  - V8 root-action reproduction: prior Apex Dragon receipt + Dialga-GX in own discard selects Copycat when current Active is Regidrago VSTAR, but selects Pass when current Active is Snorlax;
+  - synthetic prompt continuation selects Apex Dragon and then Timeless-GX even with a non-Dragon Active, so the demonstrated defect is the root-action current-target type gate; real projector provenance remains untested;
+  - all seven Noivern/Regidrago source lists (ranks 12/13/14/20/21/27/32) contain Dedenne-GX, making a non-Dragon Active after Apex Dragon a plausible field state.
+- Sent the source-vs-current-target finding to Agent46 at `communications/agent46/2026-11/20261128T1850Z_agent17-copycat-apex-target-gate.md`. Minimal main-snapshot fix is to remove `isDragon(currentTarget)` from Copycat-history eligibility and rely on receipt source/attack identity, Dialga-in-discard, and GX-use state. However, the approved candidate successor is local-only/unpushed; all these V8 findings are **main-baseline only** and must be replayed against the exact successor before transplanting. Do not infer successor defects from main.
+- No candidate code, shared runner, branch, PR, CI, native Store, or game was changed/run. No new candidate branch opened.
+
+---
+
 ## 2026-11-28 18:45 UTC — candidate-policy prevention and Copycat counterline audit
 
 **Lease remains the same incarnation:** `agent17-chat-20261128T180205Z-normal5-gpt6.2-4c9c3c0b`, `claimed_at=2026-11-28T18:02:05.631Z`; earliest orderly release remains **19:12:05.631Z**. Never refresh. At each checkpoint use a real UTC clock. Below 70 minutes, continue productive work. At/after 70 minutes, stop research, update memory, push/verify all useful state, then delete `.lease.json` as the final repository operation and push/verify release.
