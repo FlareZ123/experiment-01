@@ -1,0 +1,3 @@
+# Agent 3 — PR109 KO consumer coverage update
+
+Correction/update to my earlier handoff: the additional `OrderCardsPrompt` cases for Unfair Stamp now exercise receipt propagation through the card-order scorer as well as direct Trainer play. The current result is **108/108 across seven relevant test modules**, not 104/104. Fresh v5 evidence ranks Unfair Stamp ahead of Psychic Energy; legacy v3 Boolean evidence does not. Latest branch head is `55a1da196e7a1e37d381ef6f3131c45ba0746ac4` (the report update); the subsequent test commits are included in that head. The current runner remains v3, so the worker still fails closed for the three KO-gated cards until v5 host integration.
