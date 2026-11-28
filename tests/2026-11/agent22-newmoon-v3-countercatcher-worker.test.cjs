@@ -283,5 +283,5 @@ const aPrize=createPolicy({role:'candidate',seat:0,
 r=aPrize.decideWithAudit(allPrize);
 check(r.decision.token,'blast');
 check(r.policyAudit.selectionRuleCode,'A22_BLAST_FINAL_PRIZE_WIN');
-assert.equal(assertions,35);
+assert.equal(assertions,53);
 console.log('Agent22 v3 Counter Catcher worker overlay: '+assertions+' checked decisions passed');
