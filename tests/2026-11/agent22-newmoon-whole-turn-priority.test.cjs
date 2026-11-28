@@ -154,13 +154,13 @@ assert.equal(x.gameTerminalProposed,true);
 assert.equal(x.entry.terminalMode,'all-prizes');
 // An Ability-only Prize close outranks a no-selfKO attack that would need
 // another turn, but not an immediate certified paid game-winning attack.
-b=fairy();b.public.ownPrizesRemaining=3;b.public.targetPrizeValue=2;
+b=fairy();b.public.ownPrizesRemaining=3;b.public.opponentPrizesRemaining=3;b.public.targetPrizeValue=2;
 ss=JSON.parse(JSON.stringify(terminal));
 ss.public.ownPrizesRemaining=3;ss.public.targets[0].prizeValue=3;
 x=check(root({fairyZoneDirect:b,duskTerminalBlast:ss}),
  'candidate','duskTerminalBlast');
 assert.equal(x.gameTerminalProposed,true);
-b=fairy();b.public.ownPrizesRemaining=2;b.public.targetPrizeValue=2;
+b=fairy();b.public.ownPrizesRemaining=2;b.public.opponentPrizesRemaining=2;b.public.targetPrizeValue=2;
 x=check(root({fairyZoneDirect:b,duskTerminalBlast:terminal}),
  'candidate','fairyZoneDirect');
 assert.equal(x.gameTerminalProposed,true);
