@@ -504,7 +504,7 @@ test('face-up attack metadata and vulnerabilities stay detached',()=>{
   Object.assign(c.powers[0],{powerType:2,text:'Printed power description'});
   const p=actorObservation(s,0).opponentPublic.active;
   assert.deepEqual(p.printed,{
-    stage:5,subtypes:['Basic','TAG TEAM','GX'],types:['DRAGON'],retreatCost:['COLORLESS'],
+    stage:5,subtypes:[],tags:[],types:['DRAGON'],retreatCost:['COLORLESS'],
     weakness:[{type:'FAIRY',value:null}],
     resistance:[{type:'FIGHTING',value:-30}]
   });
@@ -515,6 +515,7 @@ test('face-up attack metadata and vulnerabilities stay detached',()=>{
     suppressed:null,reasonCode:null,sourcePrinting:null}]);
   assert.ok(Object.isFrozen(p.abilitySuppressions[0]));
   assert.ok(Object.isFrozen(p.printed.subtypes));
+  assert.ok(Object.isFrozen(p.printed.tags));
   assert.ok(Object.isFrozen(p.printed.weakness[0]));
   assert.ok(Object.isFrozen(p.abilityDetails[0]));
   c.cardType.push('PSYCHIC');
@@ -609,6 +610,31 @@ test('setup masks face-down opposing Pokemon without reading physical names',()=
     /Read forbidden setup Active identity/);
 });
 
+
+test('v5 raw tags preserve old and modern Mega identities separately from numeric Stage',()=>{
+  const state=fixture();
+  const oldMega=state.players[0].active.getPokemonCard();
+  Object.assign(oldMega,{
+    name:'M Kangaskhan-EX',fullName:'M Kangaskhan-EX FLF',
+    set:'FLF',setNumber:'79',stage:9,
+    tags:['EX','Mega EX'],subtypes:['MEGA','EX']
+  });
+  const modernMega=state.players[1].active.getPokemonCard();
+  Object.assign(modernMega,{
+    name:'Mega Kangaskhan ex',fullName:'Mega Kangaskhan ex M1S',
+    set:'MEG',setNumber:'104',stage:2,
+    tags:['Mega ex','ex'],subtypes:['MEGA','ex']
+  });
+  const view=actorObservation(state,0);
+  assert.deepEqual(view.ownPublic.active.printingIdentity,{set:'FLF',setNumber:'79'});
+  assert.deepEqual(view.ownPublic.active.printed.tags,['EX','Mega EX']);
+  assert.equal(view.ownPublic.active.printed.stage,9);
+  assert.deepEqual(view.ownPublic.active.printed.subtypes,[]);
+  assert.deepEqual(view.opponentPublic.active.printingIdentity,{set:'MEG',setNumber:'104'});
+  assert.deepEqual(view.opponentPublic.active.printed.tags,['Mega ex','ex']);
+  assert.equal(view.opponentPublic.active.printed.stage,2);
+  assert.deepEqual(view.opponentPublic.active.printed.subtypes,[]);
+});
 
 test('v5 actor view preserves detached set/collector identity and printed tags without reading concealed cards',()=>{
   const state=fixture();
