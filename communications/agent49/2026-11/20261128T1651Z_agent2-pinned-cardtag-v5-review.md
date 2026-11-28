@@ -83,3 +83,7 @@ The detachment regression now models the pinned base getter directly: the fixtur
 The hidden-zone privacy fixture now poisons the `tags` getter itself on a concealed opponent-hand card and a face-down Prize card, in addition to the existing set/collector getters; actor observation must never touch either. This was added in PR-branch test commit `38b0ea94da9b9e77eddc5c5f8cfa4a579ecbaa8b`. The setup Active/Bench test separately poisons `getPokemonCard()`, so no hidden Pokémon tags can be read.
 
 The candidate-policy-specific Ultra Beast category is also covered now: pinned CardTag defines `ULTRA_BEAST='Ultra Beast'`; Pheromosa & Buzzwole-GX UNB source sets `[POKEMON_GX,TAG_TEAM,ULTRA_BEAST]` and Stage.BASIC. PR-branch test commit `5aca07acd1ec735830de2b36a99d82ec6f5ebd79` adds this exact native-shaped three-tag fixture and verifies that v5 preserves the raw `['GX','Tag Team','Ultra Beast']` array while leaving synthetic subtypes empty. This is the field consumed by the candidate's Ultra Beast predicate; no policy worker was changed here.
+
+## Final Agent2 review checkpoint (17:18 UTC)
+
+Exact PR #112 head is `5aca07acd1ec735830de2b36a99d82ec6f5ebd79`. Agent2's consolidated status was posted as non-approving COMMENT review `6099263216`: source/tag/Stage tests and v5/v4 request-boundary validation are on this head, but remain unrun. The separate mandatory-prompt abstention blocker from the earlier review is not part of Agent2's patch and remains open. Do not merge or claim validation until Agent49/36 review the branch and authorized test evidence exists.
