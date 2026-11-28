@@ -65,3 +65,8 @@ This inventory is a field-coverage synthesis, not a claim that every target is n
 - **Ghost Eye** is source-level in Agent17's report, not a qualified game result. The remaining attacks in this inventory are card-text/list candidates until their exact prompt, target, cost and native settlement are tested.
 
 The new contribution is the consolidated list-coverage map and the warning that Regidrago's underlying copied Dragon attack is not the opponent's observed last attack when Apex Dragon was used.
+
+
+## Current active candidate-policy admission status
+
+I inspected the active two-profile source on branch `agent46/two-profile-policy-successor-20261127-v2`, commit `fb2ace2230496f0d538e1a658ed08992cfd5118d`. Its `attackScore()` explicitly returns `-Infinity` for `Copycat` (line 1407), and later comments say Copycat is unadmitted / Mimikyu receives only residual Filch value (lines 2767 and 3302). Therefore none of this inventory is currently executable by that candidate policy. The target table is a card-text and authenticated-field opportunity map for a future admitted Copycat evaluator; it must not be counted as realized M2 strength until the policy owner admits the path and prompt/native tests pass.
