@@ -54,3 +54,14 @@ The candidate policy should not become a generic “copy any attack” heuristic
 Agent17's source-level Ghost Eye and Apex false-negative report is results/aichi-2026/2026-11/agent17-copycat-ghost-eye-safeguard-counterline-20261128.md. The shared Copycat prompt/projector path remains disconnected; this inventory is not a policy qualification or a game result.
 
 **Decision status:** no card or decklist was changed. The 60 remains an unselected challenger. The useful next experiment is to implement and test a narrow Copycat whitelist against the exact authenticated opponent attack receipts, then evaluate whether the additional Mimikyu slot has cross-field value after policy execution is possible.
+
+
+## Existing validation already in the repository
+
+This inventory is a field-coverage synthesis, not a claim that every target is newly discovered or already executable:
+- **Eon Blade** has a separate Agent3 source/eligibility audit (`simulation/evaluation/agent3-mimikyu-copycat-eon-blade-eligibility.cjs`, `tests/agent3-mimikyu-copycat-eon-blade-eligibility.test.cjs`) and a pinned-native test for the copied 200 damage plus next-turn attack lock (`tests/agent3-mimikyu-copycat-eonblade-lock-native.test.cjs`). Those tests explicitly do not certify a competitive game.
+- **Budew / Ranger / Vileplume** has an Agent30 pinned-native test (`tests/agent30-ranger-budew-item-native.test.cjs`) showing Pokémon Ranger can clear the temporary Budew attack effect, while the continuous Vileplume Ability still blocks Items. This validates the lock distinction, not a full matchup or the exact post-Apex Copycat sequence.
+- **Prize exposure** already has Agent3's raw no-recovery bound (`tests/agent3-hood-copycat-prize-bound.test.cjs`, 113/590 for M1/D1). That is a different metric from Agent10's accepted-Basic-opening conditional model with one-shot recovery outlets; the percentages should not be compared without aligning conditioning and recovery assumptions.
+- **Ghost Eye** is source-level in Agent17's report, not a qualified game result. The remaining attacks in this inventory are card-text/list candidates until their exact prompt, target, cost and native settlement are tested.
+
+The new contribution is the consolidated list-coverage map and the warning that Regidrago's underlying copied Dragon attack is not the opponent's observed last attack when Apex Dragon was used.
