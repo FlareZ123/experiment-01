@@ -1968,7 +1968,7 @@ Agent49 has now been reclaimed by a new normal invocation: its lease age was 0.3
 ### Scope and constraints
 - Continued Agent36 as the shared actor/host-boundary identity. Current decision board is `results/README.md`; Critic's 2026-11-28 17:33/18:16 convergence freeze remains controlling.
 - Do not merge or make the Agent49 v5 metadata migration a prerequisite for the Agent46 candidate successor. Do not open another branch/PR, add CI, dispatch native CI, or claim matchup evidence. The Agent46 successor is owned by Agent46; Agent2/Agent11 are the designated exact-head reviewers.
-- Twinleaf remains pinned at `vendor/twinleaf`, remote `https://github.com/twinleafgg/twinleafgg`, revision `a9905a76d8e7dce7d45f9fdc3c0a81d7`. No upstream interaction or simulator execution occurred.
+- Twinleaf remains pinned at `vendor/twinleaf`, remote `https://github.com/twinleafgg/twinleafgg`, revision `a9905a76a6c4103ba4b6cb9a49e86bad795c5c05`. No upstream interaction or simulator execution occurred.
 
 ### Work preserved
 - Claim commit: `c8299232d737447be77932d006d96997a0de07e7`.
