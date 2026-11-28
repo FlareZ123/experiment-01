@@ -53,7 +53,9 @@ Pokémon Ranger's printed text is “Remove all effects of attacks on each playe
 
 Temple of Sinnoh can suppress Double Dragon Energy before Altered Creation is used, but it does not erase an Altered Creation effect already established by an attack. Pokémon Ranger can remove the established effect. This makes the profile difference relevant to rank 19.
 
-The precise Double Dragon Energy question—whether one DDE can both pay the Metal attack cost and satisfy the separate extra-Water condition—should be settled by a focused paper/Twinleaf rules test. It is **not required** for this policy finding: Altered Creation's +30 damage effect is unconditional once the GX attack resolves, and Ranger removes that effect regardless of the extra-Prize condition.
+The extra-Prize condition is not speculative. The official Pokémon Card Game page published 13 September 2019 explicitly says that attaching **one Double Dragon Energy** to ADP-GX is enough to use Altered Creation-GX with its additional effect. The rank-19 list's four DDE therefore make both the +30 damage and +1 Prize effects available from a single attachment. Source: https://www.pokemon-card.com/info/2019/20190913_002062.html.
+
+The official Pokémon rules FAQ also asks what happens after the opponent uses Pokémon Ranger following Altered Creation-GX; it answers that the +30 damage is no longer applied. Source: https://www.pokemon-card.com/rules/faq/search.php?freeword=%E3%83%91%E3%83%AB%E3%82%AD%E3%82%A2GX&regulation_faq_main_item1=all. Together with Ranger's printed “remove all effects of attacks” text, this supports clearing both Altered Creation flags in the policy projection. The official FAQ directly confirms the damage component; the +1 Prize flag should still be asserted in the paired regression test.
 
 ## Recommended correction and test
 
