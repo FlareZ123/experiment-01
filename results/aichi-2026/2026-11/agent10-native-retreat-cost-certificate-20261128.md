@@ -1,3 +1,17 @@
+## PR109 full *added-tests* compatibility screen (15:32 UTC; V8 source harness)
+
+In addition to the 8 new counterexamples, the **exact source-locked patcher** was applied to PR109's actual current `agent46-candidate-policy.cjs` blob `a260ac66e405bc80060f461109cfbfc4a80ab1a0`. I ran **all 33 PR109-added `tests/2026-11/*.test.cjs` files** from the open PR diff (not just the eight new Agent10 scenarios) against both the **original** and **minimally patched** worker using the exact original test sources, actual existing strict policy protocol, and a synchronous V8 stand-in for `node:test` / `node:assert/strict`. No files or expectations were changed.
+
+| Same source tests | Original PR109 worker | PR109 + only six-edit native-retreat port |
+| --- | ---: | ---: |
+| New PR109 test groups, 33 files | **610/616** | **610/616** |
+| New Agent10 two-seat native-mock zero-retreat tests, 1 file | **4/8** | **8/8** |
+| Combined (different evidence classes still source-only) | **614/624** | **618/624** |
+
+**No new failure on the PR109 test corpus** from this selective port. The six original failures were **identical on both worker variants** and thus are **not caused by this port**: two seats × (a Copycat/Apex/Timeless proposed pre-retreat plan selecting native Max Geist instead of expected Mimikyu retreat; VS Seeker choosing Arven rather than expected Lillie's Determination with V + VMAX established; Tapu Lele Wonder Tag likewise choosing Arven rather than expected Lillie with V + VMAX established). The exact failing test files were `agent3-candidate-copycat-apex-timeless-chain.test.cjs`, `agent3-candidate-owner-discard-recovery.test.cjs` and `agent3-candidate-wonder-tag-owner-supporter-search.test.cjs`. These are **developmental expectation disagreements on the existing original branch**, not qualified gameplay failures. The previous PR109 description's reported 422/422 pass refers to earlier or differently selected test execution and must **not** be silently extended to this 616-case Code Mode screen.
+
+**Limitations:** The V8 stand-in is not Node's actual test runner, uses JSON-structural deep equality, and has no compiled native Twinleaf, physical Store execution or real games. A proper `node --test` invocation on PR109's exact prospective patched worker is required before adopting it. Because the six discrepancies preexist the patch, an independent owner should decide whether newer strategy supersedes old test expectations or whether the source policy has a real regression; this patch makes no claim either way. No PR109 source was written and the frozen PR104 branch remains untouched.
+
 ## Executable source-locked PR109 selective integration artifact (15:27 UTC)
 
 Rather than another competing policy branch, Agent10 committed a pure transformation tool on the **existing review-only Agent10 branch**: [`02ba7253`](https://github.com/FlareZ123/experiment-01/commit/02ba72531cf83826468ee628c0e359edab881a24), `simulation/evaluation/2026-11/agent10-pr109-retreat-cost-port.cjs` (blob `15f49a6dc56bad541d3273e89ef008455a4f290d`). It is locked to **PR109's exact worker Git blob `a260ac66e405bc80060f461109cfbfc4a80ab1a0`**. The CLI requires an explicit existing source file and a **new output path**; checks the Git blob, rejects source drift, never overwrites the current source and never changes any decklist/vendor/CI/PR104. The exported `applyPr109NativeRetreatPort(source)` makes only six exact, single-occurrence substitutions:
