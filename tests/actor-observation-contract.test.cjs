@@ -634,6 +634,9 @@ test('v5 raw tags preserve old and modern Mega identities separately from numeri
   assert.deepEqual(view.opponentPublic.active.printed.tags,['Mega ex','ex']);
   assert.equal(view.opponentPublic.active.printed.stage,2);
   assert.deepEqual(view.opponentPublic.active.printed.subtypes,[]);
+  assert.doesNotThrow(()=>protocol.validateActorObservation(view,0,{
+    requireCanonicalCardTypes:true,requirePrintedTags:true,requireNativeStage:true
+  }));
 });
 
 test('v5 actor view preserves detached set/collector identity and printed tags without reading concealed cards',()=>{
@@ -729,13 +732,25 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
   assert.deepEqual(view.opponentPublic.prizeSlots[0],{index:0},
     'face-down Prize identity remains absent');
   assert.doesNotThrow(()=>protocol.validateActorObservation(view,0,{
-    requireCanonicalCardTypes:true,requirePrintedTags:true
+    requireCanonicalCardTypes:true,requirePrintedTags:true,requireNativeStage:true
   }));
   const missingPrintedTags=JSON.parse(JSON.stringify(view));
   delete missingPrintedTags.ownPublic.active.printed.tags;
   assert.throws(()=>protocol.validateActorObservation(missingPrintedTags,0,{
-    requirePrintedTags:true
+    requirePrintedTags:true,requireNativeStage:true
   }),error=>error.code==='MISSING_PRINTED_TAGS');
+  const stringStage=JSON.parse(JSON.stringify(view));
+  stringStage.ownPublic.active.printed.stage='BASIC';
+  assert.throws(()=>protocol.validateActorObservation(stringStage,0,{requireNativeStage:true}),
+    error=>error.code==='BAD_PRINTED_STAGE');
+  const booleanStage=JSON.parse(JSON.stringify(view));
+  booleanStage.ownPublic.active.printed.stage=true;
+  assert.throws(()=>protocol.validateActorObservation(booleanStage,0,{requireNativeStage:true}),
+    error=>error.code==='BAD_PRINTED_STAGE');
+  const outOfRangeStage=JSON.parse(JSON.stringify(view));
+  outOfRangeStage.ownPublic.active.printed.stage=12;
+  assert.throws(()=>protocol.validateActorObservation(outOfRangeStage,0,{requireNativeStage:true}),
+    error=>error.code==='BAD_PRINTED_STAGE');
 
   const legacyView=JSON.parse(JSON.stringify(view));
   const stripV5=(value)=>{
@@ -798,7 +813,7 @@ test('v5 actor printing identities are projected relative to physical seat one a
   assert.equal(view.ownPublic.active.printed.stage,3);
   assert.deepEqual(view.ownPublic.active.printed.tags,[]);
   assert.equal(view.opponentPublic.publicHandIdentities,null);
-  assert.doesNotThrow(()=>protocol.validateActorObservation(view,1,{requireCanonicalCardTypes:true,requirePrintedTags:true}));
+  assert.doesNotThrow(()=>protocol.validateActorObservation(view,1,{requireCanonicalCardTypes:true,requirePrintedTags:true,requireNativeStage:true}));
 });
 
 
@@ -813,5 +828,5 @@ test('public opponent hand exposes only its matching public printing identities'
   assert.deepEqual(view.opponentPublic.publicHand,[\"Team Rocket's Handiwork FCO\"]);
   assert.deepEqual(view.opponentPublic.publicHandIdentities,
     [{set:'FCO',setNumber:'112'}]);
-  assert.doesNotThrow(()=>protocol.validateActorObservation(view,0,{requireCanonicalCardTypes:true,requirePrintedTags:true}));
+  assert.doesNotThrow(()=>protocol.validateActorObservation(view,0,{requireCanonicalCardTypes:true,requirePrintedTags:true,requireNativeStage:true}));
 });
