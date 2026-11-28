@@ -618,6 +618,13 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
   ownActive.stage=2;
   ownActive.tags=['GX','Tag Team'];
   ownActive.subtypes=['Basic']; // synthetic legacy field is not native PokemonCard metadata
+  ownActive.cardType=[5,9,11]; // Psychic, Colorless, Dragon in pinned CardType
+  ownActive.retreat=[5,9];
+  ownActive.weakness=[{type:11,value:2}];
+  ownActive.resistance=[{type:9,value:-30}];
+  ownActive.attacks=[{name:'Psychic Infinity',cost:[5,9],damage:'200',
+    damageCalculation:null,text:null,gxAttack:false,barrage:false}];
+  state.players[0].ignoreAttackCostCardTypes=[5,11];
   const ownEnergy=state.players[0].active.energies.cards[0];
   ownEnergy.fullName='Psychic Energy CRE';
   ownEnergy.set='CRE';
@@ -666,6 +673,13 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
     'native Stage enum remains separate and numeric');
   assert.deepEqual(view.ownPublic.active.printed.subtypes,[],
     'the pinned PokemonCard has no subtypes field; synthetic aliases are ignored');
+  assert.deepEqual(view.ownPublic.active.printed.types,['Psychic','Colorless','Dragon']);
+  assert.deepEqual(view.ownPublic.active.printed.retreatCost,['Psychic','Colorless']);
+  assert.deepEqual(view.ownPublic.active.printed.weakness,[{type:'Dragon',value:2}]);
+  assert.deepEqual(view.ownPublic.active.printed.resistance,[{type:'Colorless',value:-30}]);
+  assert.deepEqual(view.ownPublic.active.attacks[0].cost,['Psychic','Colorless']);
+  assert.deepEqual(view.ownPublic.publicTurnRestrictions.ignoreAttackCostCardTypes,
+    ['Psychic','Dragon']);
   assert.deepEqual(view.ownPublic.active.printed.tags,['GX','Tag Team'],
     'native Card.tags remains a distinct printed-tag channel');
   assert.deepEqual(view.ownPublic.active.evolutionPrintingIdentities,
@@ -688,7 +702,7 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
   assert.equal(view.opponentPublic.publicHandIdentities,null);
   assert.deepEqual(view.opponentPublic.prizeSlots[0],{index:0},
     'face-down Prize identity remains absent');
-  assert.doesNotThrow(()=>protocol.validateActorObservation(view,0));
+  assert.doesNotThrow(()=>protocol.validateActorObservation(view,0,{requireCanonicalCardTypes:true}));
 
   const legacyView=JSON.parse(JSON.stringify(view));
   const stripV5=(value)=>{
@@ -702,6 +716,12 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
     }
   };
   stripV5(legacyView);
+  legacyView.ownPublic.active.printed.types=[5,9,11];
+  legacyView.ownPublic.active.printed.retreatCost=[5,9];
+  legacyView.ownPublic.active.printed.weakness[0].type=11;
+  legacyView.ownPublic.active.printed.resistance[0].type=9;
+  legacyView.ownPublic.active.attacks[0].cost=[5,9];
+  legacyView.ownPublic.publicTurnRestrictions.ignoreAttackCostCardTypes=[5,11];
   assert.doesNotThrow(()=>protocol.validateActorObservation(legacyView,0),
     'v4 observations remain valid when additive v5 metadata is absent');
 
@@ -717,6 +737,10 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
   forgedSubtype.ownPublic.active.printed.tags.push(42);
   assert.throws(()=>protocol.validateActorObservation(forgedSubtype,0),
     error=>error.code==='BAD_STRING_ARRAY');
+  const unknownCardType=JSON.parse(JSON.stringify(view));
+  unknownCardType.ownPublic.active.printed.types.push(53);
+  assert.throws(()=>protocol.validateActorObservation(unknownCardType,0,
+    {requireCanonicalCardTypes:true}),error=>error.code==='UNKNOWN_CARD_TYPE');
 });
 
 
