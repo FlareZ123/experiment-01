@@ -1209,3 +1209,70 @@ test('cloned prompt validation requires the cloned Store to settle the exact pen
   assert.equal(unresolved.prompt.result,undefined,
     'failed cloned validation must leave the original prompt untouched');
 });
+
+
+test('prompt source and actor-visible card choices carry exact native printing identity',()=>{
+  const state=makeState();
+  const source=state.players[0].discard.cards[0];
+  source.set='CRE';
+  source.setNumber='135';
+  const first=state.players[0].deck.cards[0];
+  first.set='PHF';
+  first.setNumber='92';
+  const second=state.players[0].deck.cards[1];
+  second.set='FCO';
+  second.setNumber='112';
+  const prompt=basePrompt(ChooseCardsPrompt,state,{
+    cards:state.players[0].deck,
+    options:{min:1,max:1,blocked:[],allowCancel:true,isSecret:true}
+  });
+  const projection=projectPrompt({
+    prompt,state,actorSeat:0,native,
+    provenanceHook:provenance(source,'Quick Ball')
+  });
+  assert.deepEqual(projection.promptProjection.source.sourcePrintingIdentity,
+    {set:'CRE',setNumber:'135'});
+  assert.deepEqual(projection.promptProjection.choices[0].printingIdentity,
+    {set:'PHF',setNumber:'92'});
+  assert.deepEqual(projection.promptProjection.choices[1].printingIdentity,
+    {set:'FCO',setNumber:'112'});
+  assert.doesNotThrow(()=>protocol.validatePrompt(projection.promptProjection,0));
+
+  const malformed=JSON.parse(JSON.stringify(projection.promptProjection));
+  malformed.choices[0].printingIdentity={set:null,setNumber:'92'};
+  assert.throws(()=>protocol.validatePrompt(malformed,0),
+    error=>error.code==='INCOMPLETE_PRINTING_IDENTITY');
+});
+
+test('concealed opponent Pokémon prompt choices carry no native printing identity',()=>{
+  const hiddenActive=pokemon('HIDDEN_OPPONENT_ACTIVE_IDENTITY');
+  const hiddenBench=pokemon('HIDDEN_OPPONENT_BENCH_IDENTITY');
+  Object.defineProperties(hiddenActive,{
+    set:{get(){throw new Error('hidden active set was read');}},
+    setNumber:{get(){throw new Error('hidden active number was read');}}
+  });
+  Object.defineProperties(hiddenBench,{
+    set:{get(){throw new Error('hidden bench set was read');}},
+    setNumber:{get(){throw new Error('hidden bench number was read');}}
+  });
+  const state=makeState({phase:0,opponentActive:hiddenActive,opponentBench:hiddenBench});
+  const prompt=basePrompt(ChoosePokemonPrompt,state,{
+    playerType:PlayerType.ANY,
+    slots:[SlotType.ACTIVE,SlotType.BENCH],
+    options:{min:1,max:1,allowCancel:false,blocked:[]},
+    decode(result){return result;},
+    validate(result){return Array.isArray(result)&&result.length===1;}
+  });
+  const projection=projectPrompt({
+    prompt,state,actorSeat:0,native,
+    provenanceHook:provenance(prompt.sourceCard,'Choose a Pokémon')
+  });
+  const opponentChoices=projection.promptProjection.choices.filter(choice=>
+    choice.publicMetadata.ownerSeat==='opponent');
+  assert.equal(opponentChoices.length,2);
+  for(const choice of opponentChoices){
+    assert.equal(Object.hasOwn(choice,'printing'),false);
+    assert.equal(Object.hasOwn(choice,'printingIdentity'),false);
+  }
+  assert.doesNotThrow(()=>protocol.validatePrompt(projection.promptProjection,0));
+});
