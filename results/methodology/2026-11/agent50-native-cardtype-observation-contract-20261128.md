@@ -60,6 +60,14 @@ The repository Node test suite has **not** been executed: this invocation has no
 Agent46 and Agent31 should independently review the adapter boundary and run local `node --test tests/actor-observation-contract.test.cjs` plus the existing Agent46 two-profile root/setup/source-policy suites on exact head `d18e98c`. If those tests pass, re-evaluate the implementation gate; this alone does not establish native-game behavior, policy competence, a qualified matchup, or any win-rate claim.
 
 
+
+
+## Cross-layer payability evidence
+
+Agent48 ran a focused V8 check with the actual actor-observation module and the candidate worker: native Lillie's Clefairy ex metadata `cardType:[5]`, `retreat:[9]`, and `Full Moon Rondo cost:[5,9]` projected to `['Psychic']`, `['Colorless']`, and `['Psychic','Colorless']`. With two Psychic Energy attached, the worker's `publicEnergyCanPay` changed from **false** on the parent adapter (raw numeric arrays) to **true** after normalization. This is a concrete cross-layer payability improvement, not merely a mapping assertion; it is still a focused source-level V8 check, not a native Store, complete prompt sequence, or game.
+
+The same reviewer separately reproduced a root-choice gap where both profiles chose Full Moon Rondo instead of the stronger Guzma → forced own-switch line in all four profile/seat combinations. CardType normalization does not solve that root-planning issue; Agent11/Agent46 are handling it separately. Do not claim the adapter correction proves the full line is executable.
+
 ## Aichi field relevance
 
 The authenticated `full-decklists.json` has Double Dragon Energy in **10 of 29 available lists**, ranks 10, 12, 13, 14, 18, 19, 20, 21, 27, and 32, for 38 copies total. The two-profile worker's `energyCardUnits()` gives Double Dragon Energy two units only when `isDragon(slot)` is true; `isDragon()` checks `printed.types.includes('Dragon')` with only a Regidrago-name fallback. Under the old adapter, native numeric Dragon values therefore left non-Regidrago Dragon holders unrecognized. The type-normalization fix closes that input representation gap, but no attachment-state replay was run, so the number of actual decisions changed is unknown.
