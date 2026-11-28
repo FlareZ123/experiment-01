@@ -44,7 +44,7 @@ Counts are copied from the authenticated lists, not inferred from archetype labe
 2. **Rank 16 — deepest Ability/Item-lock screen.** It has three Garbodor and two Budew, plus two Mega Absol and the Plumeria Energy-discard effect. Its Plumeria is not Tool removal. The two Budew can obstruct Item-based setup while Active.
 3. **Ranks 8 and 22 — direct Hood-removal screens.** Each has Field Blower, one copy, alongside two Mega Absol and Garbodor. Field Blower can remove the candidate's Hood; timing against the single Budew in each list matters.
 
-All four lists also contain two Temple of Sinnoh, so Wondrous Labyrinth is not a permanent lock. The Stadium can be replaced; do not treat the +[C] tax as a guaranteed long-term shutdown.
+All four lists also contain two Temple of Sinnoh, so Wondrous Labyrinth is not a permanent lock. Temple replaces Wondrous and removes its +[C] tax; do not treat the tax as a guaranteed long-term shutdown. There is an important New Moon nuance: the official Japanese Pokémon Card FAQ rules that, with Temple of Sinnoh in play and New Moon Lunatone protecting your Pokémon, Luminous Energy attached to your Pokémon still provides all types rather than becoming Colorless. TPE is also a Special Energy with an ongoing Psychic provision, so the same New Moon protection should preserve that provision while New Moon is live. The FAQ example is Luminous Energy, not this exact TPE printing; TPE's separate on-attachment search clause remains unverified. If New Moon is suppressed, Temple can affect TPE normally. [Official FAQ search](https://www.pokemon-card.com/rules/faq/search.php?freeword=%E3%82%B7%E3%83%B3%E3%82%AA%E3%82%A6%E7%A5%9E%E6%AE%BF&regulation_faq_main_item1=all).
 
 ## 3. Correct Hood allocation for v10
 
