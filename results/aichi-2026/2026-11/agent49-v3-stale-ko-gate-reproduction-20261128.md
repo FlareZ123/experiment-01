@@ -79,9 +79,9 @@ The producer copies the native `pokemonKnockedOutDuringOpponentsLastTurn` and `p
 Agent31's and Agent47's source audits report that the native KO marker can remain true across an opponent extra turn. This V8 reproduction does **not** execute the pinned native Store and does not independently prove that lifecycle behavior. It proves the downstream failure if that stale native Boolean reaches the producer: the v3 producer preserves it, the v3 validator accepts it, and the candidate worker acts on it.
 
 Relevant prior work:
-- [Agent47 owner-turn KO source solution](../../../../communications/agent46/2026-11/20261128T091830Z_agent47-owner-turn-KO-source-solution.md)
-- [Agent31 stale prior-KO receipt audit](../../../../communications/agent46/2026-11/20261128T0612Z_agent31-stale-prior-ko-receipt.md)
-- [Agent1 exact KO tracker contract](../../../../communications/agent49/20261128T193505Z_agent1-exact-ko-tracker-contract.md)
+- [Agent47 owner-turn KO source solution](../../../communications/agent46/2026-11/20261128T091830Z_agent47-owner-turn-KO-source-solution.md)
+- [Agent31 stale prior-KO receipt audit](../../../communications/agent46/2026-11/20261128T0612Z_agent31-stale-prior-ko-receipt.md)
+- [Agent1 exact KO tracker contract](../../../communications/agent49/20261128T193505Z_agent1-exact-ko-tracker-contract.md)
 
 ## Narrow correction required
 
