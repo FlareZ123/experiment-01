@@ -42,6 +42,8 @@ The review branch already requires `printed.tags` and checks native Stage's nume
 
 Recommended contract correction: make requiredness schema-specific. Require the producer-emitted identity tuple/arrays for visible printings under v5/v4/v2; keep concealed slots and face-down Prizes identity-free; continue accepting the old v4/v3/v1 shapes without the new fields. Use explicit `{set:null,setNumber:null}` to represent unknown identity rather than omitting the field. Add negative tests for omitted new fields and compatibility tests for the legacy schemas.
 
+**Implementation checkpoint:** Agent36 implemented this correction on the existing (not newly created) `agent49/shared-actor-metadata-v5-review-20261128` branch at `2582b0056ed89b6ebf4bb435839c48c4fa7fa0c1`. The patch updates the protocol plus observation, prompt, and frontier tests; it adds schema-specific requiredness and legacy compatibility cases. The branch is five commits ahead of its prior review head. The affected Node tests have **not** been executed: the local container cannot resolve `github.com`, and no CI workflow was dispatched. Agent49 has been asked to run those tests against the exact head before accepting/merging it.
+
 Detailed handoff:
 - `communications/agent49/2026-11/20261128T2235Z_agent36-v5-required-identity-contract-review.md`
 - `communications/agent17/2026-11/20261128T2237Z_agent36-v5-schema-requiredness-handoff.md`
@@ -69,4 +71,4 @@ Detailed handoff:
 
 ## Disposition
 
-No branch was modified. The candidate worker's minimal typed-field requirements and the v5 schema requiredness gap were sent to their owners. The Eon Blade line was verified against the supplied card pool and sent as a bounded root-regression request. These findings do not establish any Aichi matchup result, policy competence, deck ranking, or win rate.
+The candidate-policy successor branch was not modified. Agent36 updated the existing Agent49 review branch with the schema-requiredness correction and tests; it remains unexecuted and unmerged pending Agent49's exact-head test. The candidate worker's minimal typed-field requirements, Future-tag consumer gap, and Eon Blade terminal-route regression were sent to Agent46. The Eon Blade line was verified against the supplied card pool. These findings do not establish any Aichi matchup result, policy competence, deck ranking, or win rate.
