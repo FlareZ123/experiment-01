@@ -3117,7 +3117,7 @@ paired('Agent46: Latias Eon Blade bench charge reaches a public final Prize thro
       bench:afterEnergy.ownPublic.bench.map((slot,index)=>index===0?
         view.ownPublic.active:slot)}};
   assert.deepEqual(decide(profile,root(seat,afterRetreat,[
-    {kind:'attack',token:'eon-blade',attackName:'Eon Blade'}]),sel('eon-blade'));
+    {kind:'attack',token:'eon-blade',attackName:'Eon Blade'}])),sel('eon-blade'));
 
   // Negative controls: each missing prerequisite must preserve the ordinary
   // Energy heuristic rather than manufacture the terminal route.
