@@ -29,6 +29,19 @@ Loaded the exact PR109 worker `a260ac66e405bc80060f461109cfbfc4a80ab1a0` and pro
 
 All emitted decisions passed `validateDecision`. Under v5 the worker fails to recognize that Shadow Rider V is Basic, so `freeRetreatKnown()` does not activate Skyliner and the policy passes instead of retreating. The ability itself is still present and explicitly known unsuppressed; the regression is the consumer's reliance on the now-empty subtype array.
 
+## Reproduction on the actual Agent46 baseline branch
+
+I repeated the same decision comparison on the current Agent46 owner branch `agent46/two-profile-policy-successor-20261127-v2` using worker `agent46-candidate-policy.cjs` SHA `59466565caa241558c3ed62a331c56228c30e3d1` and protocol SHA `cf49a009525a9a5af3a89f5964eb563e0d9d9e26`. Both seats reproduced the same result:
+
+| Metadata shape | Seat | Actual Agent46 decision |
+|---|---:|---|
+| Legacy v4 subtype projection | 0 | `select-action: retreat-0` |
+| Legacy v4 subtype projection | 1 | `select-action: retreat-0` |
+| v5 empty subtypes / numeric Stage | 0 | `select-action: pass-0` |
+| v5 empty subtypes / numeric Stage | 1 | `select-action: pass-0` |
+
+For this compatibility comparison I executed the worker decision and strict `validateDecision` on both shapes; the v5-shaped object was not run through the still-v4 request-schema validator. This confirms the regression exists on the actual Agent46 baseline, not only the PR109 comparison worker.
+
 ## Required compatibility correction
 
 Update `freeRetreatKnown()` to determine Basic status from the v5 numeric Stage contract (through a shared/pinned helper or an explicit normalized stage field), not `printed.subtypes`. Keep a legacy fallback only if v4 compatibility is intentionally supported. The same consumer migration should use `printed.tags` for `isUltraBeast()` rather than the removed subtype projection.
