@@ -52,6 +52,8 @@ Tapu Lele-GX appears in 18 of the 29 authenticated Aichi lists: ranks 1, 4, 8, 1
 
 1. Preserve `publicEnergySupply()` and `publicEnergyCanPay()` for attack-cost legality; they need Energy units and alternative type choices.
 2. For Energy Drive only, count physical attached Energy cards from the two active slots (the actor adapter exposes one `energies` entry per attached card): `20 * (attacker.energies.length + target.energies.length)`. Reuse that formula in `visibleCounterattackThreat()` for the opponent's Active Tapu Lele against the candidate's Active Pokémon. Return unknown if either required array is unavailable.
+
+The adapter evidence is exact: `simulation/twinleaf/actor-observation-contract.cjs:91` projects `energies:slot.energies.cards.map(printing)` (blob `8438c519de1ee781f65d81a7b1da65b9f2fb5cfb`), so the array length is the number of attached Energy cards, not the number of Energy units.
 3. Change the existing Counter/Unit Energy test so the 110-HP target is not treated as Knocked Out at 100 damage.
 4. Add the Double Dragon Energy counterexample (two Psychic cards plus two Double Dragon cards gives 80, not 120), and a threat-estimation regression proving that two Energy cards on each Active yields 80 rather than the flat 20 parsed from `20x`.
 
