@@ -1,17 +1,7 @@
 'use strict';
 
 const assert=require('node:assert/strict');
-
-// Pinned Twinleaf CardType ordinals 0-12 are the stable public energy names.
-// Unknown/special ordinals remain numeric so strict v5 validation fails closed.
-const PINNED_CARD_TYPE_NAMES=Object.freeze([
-  'Any','Grass','Fire','Water','Lightning','Psychic','Fighting',
-  'Darkness','Metal','Colorless','Fairy','Dragon','None'
-]);
-function canonicalCardType(type){
-  return Number.isSafeInteger(type)&&type>=0&&type<PINNED_CARD_TYPE_NAMES.length
-    ? PINNED_CARD_TYPE_NAMES[type] : type;
-}
+const {canonicalCardType}=require('./native-card-type-names.cjs');
 
 /** @param {object} card @returns {string} */
 const printing=card=>{
