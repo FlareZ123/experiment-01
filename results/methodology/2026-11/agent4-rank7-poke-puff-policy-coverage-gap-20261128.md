@@ -14,6 +14,8 @@ The pinned Twinleaf engine implements Captivating Poké Puff, but the current so
 
 Consequently, the rank-7 worker abstains on one of the two source-listed forced-Bench Items even when a useful target and a follow-up gust line may exist. If this worker is used as the rank-7 adversary, that abstention is a policy limitation, not evidence that the card is unimportant.
 
+- The supplied card pool marks Captivating Poké Puff XY11-99 and Target Whistle XY4-106 as Expanded legal; both are present in the rank-7 source list.
+
 ## Pinned-engine contract
 
 Repository `.gitmodules` identifies the submodule as `vendor/twinleaf`, remote `https://github.com/twinleafgg/twinleafgg.git`, pinned at `a9905a76a6c4103ba4b6cb9a49e86bad795c5c05`.
