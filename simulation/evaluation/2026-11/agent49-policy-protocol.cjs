@@ -541,12 +541,18 @@ function validatePokemonSlot(slot, allowConcealed, options = {}) {
   } else if (slot.printed.tags !== undefined) {
     stringArray(slot.printed.tags);
   }
+  if (options.requirePrintingIdentities === true && slot.printingIdentity === undefined) {
+    fail('MISSING_PRINTING_IDENTITY');
+  }
   if (slot.printingIdentity !== undefined) validatePrintingIdentity(slot.printingIdentity);
   for (const [identityKey, printingKey] of [
     ['evolutionPrintingIdentities', 'evolutionPrintings'],
     ['energyIdentities', 'energies'],
     ['toolIdentities', 'tools']
   ]) {
+    if (options.requirePrintingIdentities === true && slot[identityKey] === undefined) {
+      fail('MISSING_PRINTING_IDENTITY_ARRAY');
+    }
     if (slot[identityKey] !== undefined) {
       validatePrintingIdentityArray(slot[identityKey], slot[printingKey]);
     }
@@ -621,12 +627,18 @@ function validatePublicPlayer(player, allowConcealed, options = {}) {
     ['lostZoneIdentities', 'lostZone'],
     ['resolvingSupporterIdentities', 'resolvingSupporter']
   ]) {
+    if (options.requirePrintingIdentities === true && player[identityKey] === undefined) {
+      fail('MISSING_PRINTING_IDENTITY_ARRAY');
+    }
     if (player[identityKey] !== undefined) {
       validatePrintingIdentityArray(player[identityKey], player[printingKey]);
     }
   }
   if (!(player.stadiumDirection === undefined || player.stadiumDirection === null || player.stadiumDirection === 'up' || player.stadiumDirection === 'down')) fail('BAD_STADIUM_DIRECTION');
   if (player.publicHand !== null) stringArray(player.publicHand);
+  if (options.requirePrintingIdentities === true && player.publicHandIdentities === undefined) {
+    fail('MISSING_PRINTING_IDENTITY_ARRAY');
+  }
   if (player.publicHandIdentities !== undefined) {
     if (player.publicHand === null) {
       if (player.publicHandIdentities !== null) fail('HIDDEN_PUBLIC_HAND_IDENTITY');
@@ -639,6 +651,10 @@ function validatePublicPlayer(player, allowConcealed, options = {}) {
     exactKeys(slot, ['index'], ['printing', 'printingIdentity']);
     if (!Number.isSafeInteger(slot.index) || slot.index < 0 || slot.index > 5 ||
         (slot.printing !== undefined && !boundedString(slot.printing, null, 256))) fail('BAD_PRIZE_SLOT');
+    if (options.requirePrintingIdentities === true &&
+        slot.printing !== undefined && slot.printingIdentity === undefined) {
+      fail('MISSING_PRINTING_IDENTITY');
+    }
     if (slot.printingIdentity !== undefined) {
       if (slot.printing === undefined) fail('PRINTING_IDENTITY_WITHOUT_PRINTING');
       validatePrintingIdentity(slot.printingIdentity);
@@ -684,6 +700,9 @@ function validateActorObservation(view, seat, options = {}) {
   if (view.decisionKind === 'owner-prompt' && view.pendingPromptType === null) fail('PROMPT_TYPE_MISSING');
   if (view.pendingOwnerDeckSearch && (view.decisionKind !== 'owner-prompt' || view.pendingPromptType !== 'ChooseCardsPrompt')) fail('BAD_OWNER_DECK_SEARCH_FLAG');
   stringArray(view.ownHand);
+  if (options.requirePrintingIdentities === true && view.ownHandIdentities === undefined) {
+    fail('MISSING_PRINTING_IDENTITY_ARRAY');
+  }
   if (view.ownHandIdentities !== undefined) {
     validatePrintingIdentityArray(view.ownHandIdentities, view.ownHand);
   }
@@ -965,6 +984,18 @@ function validatePrompt(prompt, seat) {
     if (prompt.source[key] !== undefined && prompt.source[key] !== null &&
         !boundedString(prompt.source[key], null, 256)) fail('BAD_PROMPT_SOURCE');
   }
+  const requirePrintingIdentities = prompt.schema === PROMPT_SCHEMA;
+  if (requirePrintingIdentities &&
+      prompt.source.sourceKind === 'card-effect' &&
+      prompt.source.sourcePrinting !== null &&
+      prompt.source.sourcePrintingIdentity === undefined) {
+    fail('MISSING_PROMPT_SOURCE_PRINTING_IDENTITY');
+  }
+  if (requirePrintingIdentities &&
+      prompt.source.copiedSourcePrinting !== undefined &&
+      prompt.source.copiedSourcePrintingIdentity === undefined) {
+    fail('MISSING_PROMPT_COPIED_SOURCE_PRINTING_IDENTITY');
+  }
   if (prompt.source.sourcePrintingIdentity !== undefined) {
     if (prompt.source.sourcePrinting === null) fail('PRINTING_IDENTITY_WITHOUT_SOURCE');
     validatePrintingIdentity(prompt.source.sourcePrintingIdentity);
@@ -1000,6 +1031,14 @@ function validatePrompt(prompt, seat) {
     ]);
     if (!boundedString(choice.kind, /^[A-Za-z][A-Za-z0-9._-]{0,63}$/)) fail('BAD_CHOICE_KIND');
     if (choice.printing !== undefined && !boundedString(choice.printing, null, 256)) fail('BAD_CHOICE_PRINTING');
+    if (requirePrintingIdentities &&
+        choice.printing !== undefined && choice.printingIdentity === undefined) {
+      fail('MISSING_CHOICE_PRINTING_IDENTITY');
+    }
+    if (requirePrintingIdentities &&
+        choice.targetPrinting !== undefined && choice.targetPrintingIdentity === undefined) {
+      fail('MISSING_CHOICE_TARGET_PRINTING_IDENTITY');
+    }
     if (choice.printingIdentity !== undefined) {
       if (choice.printing === undefined) fail('PRINTING_IDENTITY_WITHOUT_CHOICE_PRINTING');
       validatePrintingIdentity(choice.printingIdentity);
@@ -1018,6 +1057,7 @@ function validatePrompt(prompt, seat) {
 }
 
 function validateFrontier(frontier) {
+  const requirePrintingIdentities = frontier.schema === FRONTIER_SCHEMA;
   exactKeys(frontier, ['schema', 'items']);
   if (!ACCEPTED_FRONTIER_SCHEMAS.has(frontier.schema)) fail('BAD_ACTION_FRONTIER_SCHEMA');
   if (!Array.isArray(frontier.items) || frontier.items.length > 512) fail('BAD_ACTION_FRONTIER');
@@ -1035,6 +1075,14 @@ function validateFrontier(frontier) {
     if (EXECUTABLE_ACTION_KINDS.has(item.kind)) selectableTokens.add(item.token);
     for (const key of ['label', 'actorPrinting', 'targetPrinting', 'attackName']) {
       if (item[key] !== undefined && !boundedString(item[key], null, 256)) fail('BAD_ACTION_METADATA');
+    }
+    if (requirePrintingIdentities &&
+        item.actorPrinting !== undefined && item.actorPrintingIdentity === undefined) {
+      fail('MISSING_ACTION_PRINTING_IDENTITY');
+    }
+    if (requirePrintingIdentities &&
+        item.targetPrinting !== undefined && item.targetPrintingIdentity === undefined) {
+      fail('MISSING_ACTION_TARGET_PRINTING_IDENTITY');
     }
     if (item.actorPrintingIdentity !== undefined) {
       if (item.actorPrinting === undefined) fail('PRINTING_IDENTITY_WITHOUT_ACTION_PRINTING');
@@ -1063,7 +1111,8 @@ function validateRequest(message, init, expectedSequence, seenRequestIds) {
   validateActorObservation(message.observation, init.seat, {
     requireCanonicalCardTypes: message.observationSchema === OBSERVATION_SCHEMA,
     requirePrintedTags: message.observationSchema === OBSERVATION_SCHEMA,
-    requireNativeStage: message.observationSchema === OBSERVATION_SCHEMA
+    requireNativeStage: message.observationSchema === OBSERVATION_SCHEMA,
+    requirePrintingIdentities: message.observationSchema === OBSERVATION_SCHEMA
   });
   if (message.prompt !== null && message.observation.decisionKind !== 'owner-prompt') fail('PROMPT_ROOT_MISMATCH');
   if (message.prompt === null && message.observation.decisionKind === 'owner-prompt') fail('MISSING_PROMPT_PROJECTION');
