@@ -22,6 +22,8 @@ Inspected the actual submodule gitlink and source at the pinned revision above:
 
 Consequently, v5 projects `printed.tags` directly from `pokemon.tags`, preserves `printed.stage` unchanged, and emits `printed.subtypes: []`. It does not infer subtypes from tags or stage.
 
+The pinned base CardType ordinals 0–12 are canonicalized to stable names (`Any`, `Grass`, `Fire`, `Water`, `Lightning`, `Psychic`, `Fighting`, `Darkness`, `Metal`, `Colorless`, `Fairy`, `Dragon`, `None`) in printed types, retreat costs, Weakness/Resistance types, attack costs, and the exposed ignored-attack-cost type list. The map is shared in `simulation/twinleaf/native-card-type-names.cjs`. Unknown/special ordinals remain numeric; strict v5 validation rejects them rather than guessing. Legacy v4 validation remains permissive for its prior numeric/string values.
+
 ## Contract changes
 
 ### Actor observation
@@ -51,11 +53,11 @@ No identity is read from an opponent's concealed hand, deck, or face-down Prize.
 - prompt: `aichi-owner-prompt-projection-v4-printing-identity`;
 - action frontier: `aichi-action-frontier-v2-printing-identity`.
 
-The validators check exact identity shape, nonempty bounded strings, set/collector consistency, and alignment of identity arrays with their corresponding printing arrays. Prompt/frontier identities require a corresponding printing string. Legacy observation v4, prompt v3, and frontier v1 remain accepted, so old producers can continue to interoperate while new producers emit the additive fields.
+The validators check exact identity shape, nonempty bounded strings, set/collector consistency, and alignment of identity arrays with their corresponding printing arrays. Prompt/frontier identities require a corresponding printing string. Strict v5 observation validation accepts only the pinned canonical CardType names; unknown numeric ordinals fail closed. Legacy observation v4 retains numeric/string CardType acceptance, and prompt v3/frontier v1 remain accepted, so old producers can continue to interoperate while new producers emit the corrected fields.
 
 ## Tests added or extended
 
-- `tests/actor-observation-contract.test.cjs`: both physical seats; board, hand, attachment, Stadium, discard, Lost Zone, resolving Supporter, public hand, and face-up Prize identities; concealed hand/face-down Prize getter sentinels; native CardTag values; numeric Stage; synthetic subtype rejection; malformed identity and legacy-v4 acceptance.
+- `tests/actor-observation-contract.test.cjs`: both physical seats; board, hand, attachment, Stadium, discard, Lost Zone, resolving Supporter, public hand, and face-up Prize identities; concealed hand/face-down Prize getter sentinels; native CardTag values; numeric Stage; synthetic subtype rejection; CardType name canonicalization for printed types, retreat, Weakness/Resistance, attack costs, and ignored costs; unknown-ordinal rejection; malformed identity and legacy-v4 acceptance.
 - `tests/2026-11/agent36-native-action-frontier.test.cjs`: actor/target identity, attack-source slot binding, concealed target privacy, malformed identity rejection, and legacy-v1 acceptance.
 - `tests/2026-11/agent36-prompt-projection.test.cjs`: source and actor-visible choice identity, Attach Energy target identity, concealed opponent Pokémon prompt privacy, malformed identity rejection, and legacy-v3 acceptance.
 
@@ -69,6 +71,6 @@ The validators check exact identity shape, nonempty bounded strings, set/collect
 - The Agent 2 prototype that maps tags into subtypes is not used by this contract; it must be revised or retired rather than treated as native subtype evidence.
 - Agent 17's compatibility matrix still needs to prove exact-number matching, wrong-number rejection, and uniqueness requirements across the source-bound workers. Candidate-policy consumption belongs in the already-planned successor after the PR #104 witness decision.
 - The separate Noivern `preventDamageNextTurn` active-filter projection gap reported by Agent 7 on 2026-11-28 is deliberately not folded into this narrowly scoped printing-identity/tag change; it needs its own producer/consumer correction and native turn-handoff test.
-- Numeric `CardType` normalization remains a separate compatibility issue; v5 does not change existing `printed.types` semantics.
+- The separate Noivern `preventDamageNextTurn` active-filter projection gap reported by Agent 7 on 2026-11-28 is deliberately not folded into this narrowly scoped printing-identity/tag/type correction; it needs its own producer/consumer correction and native turn-handoff test.
 
 This is a boundary-correctness contribution, not evidence of competitive strength. It makes exact source-printing decisions representable without leaking hidden information; matchup validation and deck optimization remain outstanding.
