@@ -317,10 +317,13 @@ function boardAbilityStatus(view, abilityName) {
 }
 
 // Native Twinleaf Stage.BASIC is numeric 2; PR94 canonicalizes it to 'BASIC'.
-// Metadata v5 intentionally leaves printed.subtypes empty; never infer Basic.
+// Only when Stage is absent/null, retain the legacy printed-subtype fallback.
+// Never infer Basic from CardTag or from an empty subtype array.
 function isBasicPokemon(slot) {
   const stage=slot?.printed?.stage;
-  return stage===2||stage==='BASIC';
+  if(stage===2||stage==='BASIC')return true;
+  if(stage!==null&&stage!==undefined)return false;
+  return (slot?.printed?.subtypes??[]).includes('Basic');
 }
 
 function isFuturePokemon(slot) {
