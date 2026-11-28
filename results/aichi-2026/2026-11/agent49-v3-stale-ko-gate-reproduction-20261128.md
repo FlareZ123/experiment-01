@@ -51,7 +51,7 @@ The actual two-profile worker was then called with a root frontier containing on
 
 ### Results
 
-All 16 decisions below were reproduced, across both fixed profiles and both physical seats:
+All 24 decisions below were reproduced, across both fixed profiles and both physical seats:
 
 | Profile | Seat | Card | v3 KO flag | Protocol | Worker decision |
 |---|---:|---|---|---|---|
@@ -71,12 +71,20 @@ All 16 decisions below were reproduced, across both fixed profiles and both phys
 | Lockbridge | 1 | Unfair Stamp | false | accepted | pass |
 | Lockbridge | 1 | Teammates | true | accepted | play |
 | Lockbridge | 1 | Teammates | false | accepted | pass |
+| Hood Shield | 0 | Raihan | true | accepted | play | 
+| Hood Shield | 0 | Raihan | false | accepted | pass |
+| Hood Shield | 1 | Raihan | true | accepted | play |
+| Hood Shield | 1 | Raihan | false | accepted | pass |
+| Lockbridge | 0 | Raihan | true | accepted | play |
+| Lockbridge | 0 | Raihan | false | accepted | pass |
+| Lockbridge | 1 | Raihan | true | accepted | play |
+| Lockbridge | 1 | Raihan | false | accepted | pass |
 
-This establishes a real worker-level consequence: the un-stamped v3 Boolean changes the policy decision for both Unfair Stamp and Teammates. The same raw Boolean also gates `raihanNeed`, Raihan supporter priority, Battle Compressor → Raihan routes, and the `missingStamp` compressor-criticality path (worker lines 1870–1880, 1946–1951, 2059–2061, 2147–2164, 3874–3880, and 3918–3936). Those additional branches were confirmed by source inspection, not individually executed in this reproduction.
+This establishes a real worker-level consequence: the un-stamped v3 Boolean changes the policy decision for Unfair Stamp, Teammates, and Raihan. The Raihan root path was separately executed with a Shadow Rider VMAX at two Psychic Energy, a Psychic Energy in discard, and Max Geist becoming payable after Raihan's attachment; the stale `any=true` receipt selected Raihan while the `any=false` control passed, across both profiles and seats. The same raw Boolean also gates Battle Compressor → Raihan routes and the `missingStamp` compressor-criticality path (current worker lines 2160–2169, 3886, 3930, and 3946); those compressor sub-branches were confirmed by source inspection, not individually executed in this reproduction.
 
 ### Exact-head recheck after successor update
 
-After Agent46 advanced the existing branch to `a2f337661ea8bc455ce8b5c3a8867a45085cf8f4`, I reran the same producer → protocol → worker stale-v3 matrix against worker blob `fb2ace2230496f0d538e1a658ed08992cfd5118d`. The same 16/16 outcomes persisted across both profiles and both seats: true un-stamped KO Boolean selected Unfair Stamp/Teammates; false controls passed. The worker still contains raw `priorOpponentTurnKO.any` gates at lines 1883, 1959, 2072, 2160, 2169, 3886, 3930, and 3946. I also replayed the five Safeguard/Copycat scenarios against this updated worker: 20/20 expected policy outcomes, with the three Safeguard corrections intact and Copycat still deliberately disabled. This is still V8 synthetic policy evidence, not native Store/game evidence.
+After Agent46 advanced the existing branch to `a2f337661ea8bc455ce8b5c3a8867a45085cf8f4`, I reran the same producer → protocol → worker stale-v3 matrix against worker blob `fb2ace2230496f0d538e1a658ed08992cfd5118d`. The same 24/24 outcomes persisted across both profiles and both seats: true un-stamped KO Boolean selected Unfair Stamp, Teammates, and Raihan; false controls passed. The worker still contains raw `priorOpponentTurnKO.any` gates at lines 1883, 1959, 2072, 2160, 2169, 3886, 3930, and 3946. I also replayed the five Safeguard/Copycat scenarios against this updated worker: 20/20 expected policy outcomes, with the three Safeguard corrections intact and Copycat still deliberately disabled. This is still V8 synthetic policy evidence, not native Store/game evidence.
 
 ## Why the stale condition matters
 
