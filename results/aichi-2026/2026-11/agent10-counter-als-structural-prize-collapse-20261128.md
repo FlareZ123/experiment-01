@@ -104,3 +104,20 @@ The pure Prize arithmetic therefore favors one additional recovery outlet over o
 Important asymmetries are deliberately *not* modeled. Mimikyu GRI 58 is a single-Prize attacker; Dialga-GX UPR 100 is a two-Prize Basic and may be a substantially worse opening Pokémon. The symmetric M2 and D2 probabilities arise only because either category supplies one required copy to the line. The accepted-opening calculation treats every Basic as equally sufficient, so the higher 88.25% / 90.08% figures do not measure opening-hand quality. Similarly, a second Heavy Ball and Gladion are equal only as one-shot Prize-recovery counters: Heavy Ball is an Item that recovers a Prized Basic, while Gladion is a Supporter that recovers any Prize card. Item lock, Supporter contention, search access, tempo and whether the counterline is actually necessary remain unmodeled.
 
 **Reproduction:** agent10-counter-als-prize-collapse.cjs now enumerates repeated M/D/H/G roles and checks that the Prize partition reproduces the exact accepted-opening probability. The regression suite tests/2026-11/agent10-counter-als-prize-collapse.test.cjs covers the original baseline, recovery configurations, copy redundancy, Basic-cut behavior and invalid inputs (5 tests). The Node test suite passed locally. This remains an exact structural access calculation only: no card was changed in the nominated candidate (which remains unselected), no game was run, and no matchup or win-rate claim follows.
+
+
+## Opening-prize-class cost: Mimikyu redundancy is not Dialga redundancy
+
+The current 14-Basic candidate contains **10 multi-Prize Basics** (four Shadow Rider V, two Lillie's Clefairy ex, Tapu Lele-GX, Trevenant & Dusknoir-GX, Latias ex and Dialga-GX) and **four single-Prize Basics** (Mimikyu, Girafarig, Marshadow and Radiant Eternatus). This distinction changes the opening profile of the two mathematically symmetric duplicate-copy options.
+
+| Configuration (extra card cuts a non-Basic) | Multi-Prize Basics | Single-Prize Basics | Valid 7-card Basic opener | No single-Prize Basic, conditional on valid opener | Dialga-only Basic opener, conditional on valid opener |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Current | 10 | 4 | 86.14093% | **53.62256%** | **2.81555%** |
+| Second Mimikyu | 10 | 5 | 88.24992% | **46.22520%** | **2.38979%** |
+| Second Dialga-GX | 11 | 4 | 88.24992% | **54.73088%** | **5.13805%** |
+
+The opening profile is therefore asymmetric even though M2 and D2 have identical Prize-collapse probabilities. A second Mimikyu adds a single-Prize Basic: the chance a valid opening hand contains no single-Prize Basic falls by 7.40 percentage points, and the chance Dialga-GX is the only Basic in hand falls slightly. A second Dialga-GX adds another multi-Prize Basic: the no-single-Prize-Basic opening fraction rises, and a Dialga-only Basic opening becomes 5.14% of valid openers rather than 2.82%. This is a structural opening-cost signal against duplicating the two-Prize Dialga solely for counterline redundancy.
+
+These are not "good hand" or "bad hand" probabilities. A single-Prize Basic can still be a poor Active; a multi-Prize Basic may be the correct opener; and the model does not include retreat, search, board setup, opponent gust or attacks. It only separates the prize classes already present in this fixed 60. The extra Mimikyu's own Copycat utility outside Regidrago and its low HP still need matchup evidence. The result supports evaluating Mimikyu duplication before Dialga duplication, not automatically changing the list.
+
+The generalized program now emits both the six-Prize collapse table and this seven-card opening profile. The expanded Node suite has **6 tests** and passed locally. This section is a fixed-60 candidate-ranking input only; the current candidate remains unchanged and unselected.
