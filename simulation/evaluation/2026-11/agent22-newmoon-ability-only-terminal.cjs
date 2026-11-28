@@ -83,7 +83,7 @@ function createAbilityTerminalSlice({seat}){
   const benchEmpty=opp.bench.filter(Boolean).length===0;
   const targets=[];
   const collect=(t,zone,index)=>{
-   const d=qualifyingTarget(t,own.prizeCount,benchEmpty,zone==='active');
+   const d=qualifyingTarget(t,opp.prizeCount,benchEmpty,zone==='active');
    if(d)targets.push({target:t,zone,index,mode:d.mode});
   };
   collect(opp.active,'active',0);
