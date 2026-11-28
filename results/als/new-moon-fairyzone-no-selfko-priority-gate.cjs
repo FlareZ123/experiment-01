@@ -37,9 +37,11 @@ function fairyZoneNoSelfKoPriority(view){
       isInt(x.preWeaknessBaseDamage)&&bool(x.nativeLegalNow)&&
       bool(x.energyPaidNow)&&bool(x.gxNativeAllowed)))
    return invalid('MISSING_OR_CONFLICTING_ACTOR_FACTS');
- const ownPrize=p.ownPrizesRemaining, targetPrize=p.targetPrizeValue;
- if((ownPrize!==undefined||targetPrize!==undefined)&&
+ const ownPrize=p.ownPrizesRemaining, opponentPrize=p.opponentPrizesRemaining,
+  targetPrize=p.targetPrizeValue;
+ if((ownPrize!==undefined||opponentPrize!==undefined||targetPrize!==undefined)&&
    (!isInt(ownPrize)||ownPrize<1||ownPrize>6||
+    !isInt(opponentPrize)||opponentPrize<1||opponentPrize>6||
     !isInt(targetPrize)||targetPrize<1||targetPrize>3))
    return invalid('UNCERTIFIED_ATTACK_PRIZE_TERMINAL');
  if(p.opponentBenchCount!==undefined&&
@@ -78,13 +80,14 @@ function fairyZoneNoSelfKoPriority(view){
   status:'priority-no-self-ko',reason:'PSYCHIC_X2_CERTIFIED_ONE_HIT',
   firstAction:{type:'attack',name:best.name,sourceToken:best.sourceToken},
   projected:best,alternates:candidates.slice(1),
-  terminalAfterAttack:(isInt(ownPrize)&&isInt(targetPrize)&&
-    targetPrize>=ownPrize)||p.opponentBenchCount===0,
-  terminalMode:(isInt(ownPrize)&&isInt(targetPrize)&&
-    targetPrize>=ownPrize)?'all-prizes':
+  terminalAfterAttack:(isInt(opponentPrize)&&isInt(targetPrize)&&
+    targetPrize>=opponentPrize)||p.opponentBenchCount===0,
+  terminalMode:(isInt(opponentPrize)&&isInt(targetPrize)&&
+    targetPrize>=opponentPrize)?'all-prizes':
     p.opponentBenchCount===0?'no-opponent-pokemon':null,
-  projectedOwnPrizesAfterAttack:isInt(ownPrize)&&isInt(targetPrize)?
-    Math.max(0,ownPrize-targetPrize):null,
+  projectedOwnPrizesAfterAttack:isInt(ownPrize)?ownPrize:null,
+  projectedOpponentPrizesAfterAttack:isInt(opponentPrize)&&isInt(targetPrize)?
+    Math.max(0,opponentPrize-targetPrize):null,
   preventDusknoirCursedBlastThisRoot:true,
   continuation:'Reobserve native state; never spend self-KO Prize if this attack is still legal',
   evidence:'conditional actor-visible no-self-KO decision; no games or win-rate claim'
