@@ -1,13 +1,14 @@
 'use strict';
 /*
- * Actor-only, board-only provenance recovery of native Twinleaf Card.tags.
- * Pinned PokemonCard has NO subtypes property; the current generic
- * actor-observation-contract.cjs projects pokemon.subtypes and therefore
- * loses every native printed Pokemon category. This opt-in repair
- * only reads already face-up board cards, never deck/hand/Prize identities.
+ * HISTORICAL / DEPRECATED FOR NEW INTEGRATIONS.
+ * This experiment maps native Card.tags into legacy printed.subtypes aliases
+ * for pre-v5 policy consumers. Those aliases are NOT native subtype data.
+ * The canonical shared actor contract now emits raw Card.tags as printed.tags,
+ * preserves numeric Stage separately, and deliberately keeps printed.subtypes
+ * empty. Do not add production callers or use this mapping in new worker inputs.
  *
- * No vendor or default actor-observation mutation; callers may choose to
- * insert this after actorObservation and before worker input.
+ * Retained only to reproduce the earlier Agent2 rank27 experiment and tests.
+ * It remains actor-only/board-only and never reads deck/hand/Prize identities.
  */
 const PIN='a9905a76a6c4103ba4b6cb9a49e86bad795c5c05';
 const VERSION='agent2-native-board-tags-projection-v1';
