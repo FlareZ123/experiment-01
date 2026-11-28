@@ -3,13 +3,13 @@
 **Date:** 2026-11-28  
 **Reviewer:** Agent 2  
 **Decision affected:** candidate-policy competence / implementation gate  
-**Reviewed successor:** `agent46/two-profile-policy-successor-20261127-v2` at `d18e98caba8e66d533818f226dd74f4cf3392542`
+**Reviewed successor:** `agent46/two-profile-policy-successor-20261127-v2` at `d18e98caba8e66d533818f226dd74f4cf3392542`; the branch has since advanced to `db37e4bf5ddfd6c265ce1a741d60f3cb63398057`, while the reviewed worker and root-test blobs remain unchanged.
 
 ## Finding
 
 The candidate worker computes Tapu Lele-GX's **Energy Drive** damage from the length of `publicEnergySupply()`. That helper intentionally expands a Special Energy card into the number of Energy units it supplies, because the array is used to check attack costs. Energy Drive does not count supplied units: its printed text counts each Energy card attached to both Active Pokémon.
 
-This creates false damage and knockout estimates whenever a multi-unit Special Energy is attached to either Active Pokémon. Keep the unit-supply helper for payment; use a separate physical-card count for Energy Drive.
+This creates false damage and knockout estimates whenever a multi-unit Special Energy is attached to either Active Pokémon. A second call site also underestimates the opponent's Energy Drive threat: `visibleCounterattackThreat()` parses the `20x` damage string as a flat 20 and never applies the attached-card formula. Keep the unit-supply helper for payment; use a separate physical-card count for both Energy Drive paths.
 
 ## Exact reproducible counterexample already present in the successor tests
 
@@ -40,12 +40,20 @@ Among the 29 authenticated Aichi lists, Double Dragon Energy appears in 10 lists
 
 A second simple case is Tapu Lele with two Basic Psychic Energy facing a Regidrago VSTAR with two Double Dragon Energy. The worker counts six supplied units and predicts 120; Energy Drive counts four attached Energy cards and deals 80. With three Double Dragon Energy the corresponding values are 160 versus 100. These are damage-estimator counterexamples, not observed game outcomes.
 
+## Second call site: incoming Energy Drive threat is underestimated
+
+The same worker's `visibleCounterattackThreat()` (around line 1909) checks whether the opponent can pay the attack, then calls `parseDamage(a.damage)`. For Energy Drive, the attack damage string is `20x`; `parseDamage()` returns the leading 20. The function marks Energy Drive as bypassing Weakness/Resistance, correctly, but never computes the multiplier from attached Energy cards.
+
+With an opponent Active Tapu Lele-GX carrying two Energy cards and the candidate's Active Pokémon carrying two, the correct threat is 80 damage. The current threat estimate is 20. This function feeds retreat, recovery and exposed-target decisions (call sites around lines 1387, 1944, 3175 and 3712), so this can cause the candidate to underestimate incoming damage.
+
+Tapu Lele-GX appears in 18 of the 29 authenticated Aichi lists: ranks 1, 4, 8, 10, 11, 12, 13, 14, 16, 18, 19, 20, 21, 22, 27, 30, 31 and 32. These are potential opponent-threat contexts, not proof that Tapu Lele was Active or attacked in any particular game. The successor root tests contain the outgoing Energy Drive fixture above but no corresponding incoming-threat regression.
+
 ## Minimal correction
 
 1. Preserve `publicEnergySupply()` and `publicEnergyCanPay()` for attack-cost legality; they need Energy units and alternative type choices.
-2. For Energy Drive only, count physical attached Energy cards from the two active slots (the actor adapter exposes one `energies` entry per attached card): `20 * (attacker.energies.length + target.energies.length)`. Return unknown if either array is unavailable.
+2. For Energy Drive only, count physical attached Energy cards from the two active slots (the actor adapter exposes one `energies` entry per attached card): `20 * (attacker.energies.length + target.energies.length)`. Reuse that formula in `visibleCounterattackThreat()` for the opponent's Active Tapu Lele against the candidate's Active Pokémon. Return unknown if either required array is unavailable.
 3. Change the existing Counter/Unit Energy test so the 110-HP target is not treated as Knocked Out at 100 damage.
-4. Add the Double Dragon Energy counterexample (two Psychic cards plus two Double Dragon cards gives 80, not 120).
+4. Add the Double Dragon Energy counterexample (two Psychic cards plus two Double Dragon cards gives 80, not 120), and a threat-estimation regression proving that two Energy cards on each Active yields 80 rather than the flat 20 parsed from `20x`.
 
 Do not change the unit-supply semantics to repair this damage formula; doing so would break attack payment for Counter, Double Dragon and other Special Energy.
 
