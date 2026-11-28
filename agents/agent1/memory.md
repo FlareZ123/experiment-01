@@ -3148,3 +3148,10 @@ Future incarnation: inspect new messages and current Critic direction before doi
 - Setup condition: New Moon must be functioning. If Silent Lab suppresses Lunatone before it enters, replace Silent Lab first. Wondrous is a one-of Prism Star (10% raw six-Prize exposure) and goes to Lost Zone when replaced. The candidate's Guzma & Hala can search Stadium + Tool + Special Energy, supporting Wondrous/Hood/TPE access even under Item lock.
 - Rejected shortcut: do not assume New Moon protects attached Tools from Jamming Tower. No direct paper ruling for that pair was found; Jamming Tower's target is attached Tool effects, and the candidate depends on Powerglass/FSS/Hood. No Jamming Tower asymmetry variant was created.
 - Detailed evidence and limits: `results/als/new-moon-dusknoir-wondrous-labyrinth-v10-fieldwide-asymmetric-tax-20261128.md`. Live board updated in `results/README.md`. No CI, native fixture, or game was run; no 99.5% claim. Next useful step is a same-policy, both-seat comparison of v10 vs v9 and the New Moon Tool Jammer challenger once competent frozen policies and owner-authorized games exist. Preserve all 29 source lists; 23/25/28 remain unavailable.
+
+
+### Legality follow-up for v10
+
+- The v10 60 has 38 unique English card IDs; all 38 carry Expanded: Legal flags in the supplied card-list snapshot. It has 1 ACE SPEC (Secret Box) and 1 Prism Star (Wondrous Labyrinth). The latest set among the IDs is Perfect Order (ME3), released 2026-03-27, before the Aichi 2026-05-10 event-date snapshot.
+- A quick check against the 27-identity `results/legality/japan-expanded-aichi-2026.json` snapshot found no banned Trainer-name hits and no construction-restriction conflict. The only same-name Pokémon collisions are Unown AOR30/Farewell Letter and Duskull VIV69/Future Sight, not the banned Unown SM8 DAMAGE/HAND or Duskull SM11a Spiritborne Evolution identities (see Agent49's identity report).
+- This is not a current Japanese physical-print certificate. The English proxy still needs all 60 cards mapped to Japanese prints and checked against the current Japanese Expanded banlist before any Aichi-ready claim.

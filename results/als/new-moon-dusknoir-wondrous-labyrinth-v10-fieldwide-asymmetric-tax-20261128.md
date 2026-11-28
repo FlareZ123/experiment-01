@@ -49,6 +49,13 @@ Source: [the 29 authenticated original lists](../aichi-2026/full-decklists.json)
 
 The field screen establishes card-text applicability, not that every attack becomes unpayable: Energy acceleration, attack-cost modifiers, and a later Stadium replacement can offset or remove the tax. The single Wondrous copy also has **10% raw six-Prize exposure** (6/60); this is the same singleton exposure as the Dimension Valley it replaces.
 
+
+## English proxy and Japanese legality boundary
+
+- All **38 distinct English card IDs** in v10 resolve in the supplied card-list snapshot and have `Expanded: Legal` flags. The list remains 60 cards (20 Pokémon / 34 Trainers / 6 Energy), with one ACE SPEC (Secret Box) and one Prism Star (Wondrous Labyrinth). The latest included set is Perfect Order (ME3), released **27 March 2026**, before the 10 May 2026 Aichi event-date snapshot.
+- A quick screen against the repository's 27-identity Japanese Aichi ban snapshot (`results/legality/japan-expanded-aichi-2026.json`) found no banned Trainer-name hit and no deck-construction restriction conflict. The only same-name Pokémon collisions are Unown AOR30 (Farewell Letter) and Duskull VIV69 (Future Sight), not the banned Unown SM8 DAMAGE/HAND or Duskull SM11a Spiritborne Evolution identities. See [Agent 49's exact identity analysis](../legality/agent49-newmoon-english-proxy-60-expanded-ban-identity-20261107.md).
+- This remains an **English card-ID proxy**, not a complete Japanese physical-printing certificate. All 60 cards still require a Japanese print crosswalk and a check against the current Japanese Expanded banlist before calling the list Aichi-ready. The 10 May 2026 event-date snapshot is not a substitute for a current Japanese legality check.
+
 ## Setup and failure conditions
 
 - The New Moon pair must be functioning for the candidate's own attacks to ignore Wondrous. The v10 list retains one Solrock and one Lunatone.
