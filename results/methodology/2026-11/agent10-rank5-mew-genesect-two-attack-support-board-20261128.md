@@ -45,6 +45,15 @@ Treat the line as a **possible consecutive-turn threat** only when the observati
 
 The certificate must be derived from card identities and current public board state, not from the opponent's rank or from the fact that the decklist contains three Mew VMAX, four DCE, or two Float Stone. Decklist counts are not evidence that hidden copies or hidden switching cards are available.
 
+
+## How this interacts with the active candidate policy
+
+The active Agent46 two-profile policy **does support Acerola**: `scoreTrainerPlay` scores it at lines 3855–3858, and `acerolaTargetScore` evaluates it at lines 1876–1908. The earlier Agent10 claim that Acerola was unsupported is retracted; it came from inspecting the stale base file rather than the active two-profile source.
+
+The remaining gap is narrower and directly related to this certificate: `visibleCounterattackThreat` at lines 1851–1874 explicitly examines only `view.opponentPublic.active`, and `acerolaTargetScore` calls it at line 1885. It does not inspect a distinct Benched Mew VMAX with visible Energy and a pivot route, so it cannot currently certify the alternating-Mew follow-up. It also checks Energy payment without first excluding an Active attack that is publicly locked by `cannotAttackNextTurn` / `cannotUseAttacksNextTurn`. The policy therefore has an Acerola play branch, but its exposure estimate is scoped to the current opposing Active rather than this multi-attacker support board.
+
+**Recommended integration:** extend the public counterattack projection with the rank-5 certificate, and exclude attacks barred by visible attack restrictions. Keep the existing Acerola branch; do not add a duplicate Acerola play path. Regression cases should verify both (a) the second powered Mew VMAX + Genesect + public pivot makes Acerola exposure finite, and (b) a locked Active with no powered second attacker does not create a false threat.
+
 ## Negative controls / regression cases
 
 - No Benched Genesect V: do not certify a Techno Blast copy.
