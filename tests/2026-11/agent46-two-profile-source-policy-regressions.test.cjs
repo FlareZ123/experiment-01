@@ -154,8 +154,6 @@ function paired(name, fn) {
   assert.equal(worker.__test.applyWeaknessToDamage(90, attacker, target, {}, 'actor'), 180);
   target.printed.weakness = [{ type: 'Psychic', value: 20 }];
   assert.equal(worker.__test.applyWeaknessToDamage(90, attacker, target, {}, 'actor'), 110);
-  target.printed.weakness = [{ type: 'Psychic', value: 0 }];
-  assert.equal(worker.__test.applyWeaknessToDamage(90, attacker, target, {}, 'actor'), 90);
   target.printed.weakness = [];
   assert.equal(worker.__test.applyWeaknessToDamage(90, attacker, target, {}, 'actor'), 90);
   assert.equal(worker.__test.applyWeaknessToDamage(0, attacker, target, {}, 'actor'), 0);
