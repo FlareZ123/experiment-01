@@ -6,8 +6,8 @@ const protocol=require('../simulation/evaluation/2026-11/agent49-policy-protocol
 
 /** @param {string} fullName */
 function card(fullName){
-  const name=fullName.replace(/ (?:BKP|LTR|GRI|TEU|UNM|SIT|CRE|MEE|SVE)$/,'');
-  return {fullName,name,hp:210,
+  const name=fullName.replace(/ (?:BKP|LTR|GRI|TEU|UNM|SIT|CRE|MEE|SVE|PHF|BKT|FCO)$/,'');
+  return {fullName,name,set:null,setNumber:null,tags:[],hp:210,
     attacks:[{name:'Printed Attack',cost:['PSYCHIC','COLORLESS']}],
     powers:[{name:'Printed Ability'}]};
 }
