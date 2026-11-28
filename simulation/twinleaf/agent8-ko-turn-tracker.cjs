@@ -85,6 +85,10 @@ function createKnockoutTurnTracker(startingTurn){
       assert.ok(safeTurn(turn));
       if(turn>=coveredFromTurn)uncertainTurns.add(turn);
     },
+    markOwnerUncertain(turn){
+      assert.ok(safeTurn(turn));
+      if(turn>=coveredFromTurn)uncertainOwnerTurns.add(turn);
+    },
     completeTurn(turn,ownerPlayerId){
       assert.ok(safeTurn(turn));
       assert.ok(ownerPlayerId!==undefined && ownerPlayerId!==null,
@@ -193,7 +197,7 @@ function installStoreKnockoutTurnTracker(store,dependencies={}){
         // certify a turn inferred from the post-transition activePlayer.
         const owner=effect.player;
         if(owner?.id===actor?.id)tracker.completeTurn(turn,owner.id);
-        else tracker.markUncertain(turn);
+        else tracker.markOwnerUncertain(turn);
       }
     }
     return result;
