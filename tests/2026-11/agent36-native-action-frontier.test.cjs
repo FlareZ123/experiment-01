@@ -827,3 +827,59 @@ test('generic Item canPlay predicates are not promoted into a broad preflight',(
   assert.equal(built.diagnostics.preflightRejectedCount,0);
   assert.deepEqual(built.actionFrontier.items.map(row=>row.kind),['play-card','pass']);
 });
+
+
+test('action frontier carries exact native printing identity and fails closed on incomplete identity',()=>{
+  const state=fixtureState();
+  const actorCard=new TrainerCard("Team Rocket's Handiwork FCO");
+  actorCard.set='FCO';
+  actorCard.setNumber='112';
+  state.players[0].hand.cards=[actorCard];
+  const targetCard=new PokemonCard('Mewtwo & Mew-GX UNM');
+  targetCard.set='UNM';
+  targetCard.setNumber='71';
+  state.players[0].bench[0]=slot(targetCard);
+  const native=fakeNative({
+    actions:[
+      {type:'PLAY_CARD_ACTION',id:'p0',handIndex:0,
+        target:{player:1,slot:2,index:0}},
+      {type:'PASS_TURN',clientId:'p0'}
+    ]
+  });
+  const built=buildNativeActionFrontier({state,actorSeat:0,native});
+  const play=built.actionFrontier.items.find(item=>item.kind==='play-card');
+  assert.equal(play.actorPrinting,"Team Rocket's Handiwork FCO");
+  assert.deepEqual(play.actorPrintingIdentity,{set:'FCO',setNumber:'112'});
+  assert.equal(play.targetPrinting,'Mewtwo & Mew-GX UNM');
+  assert.deepEqual(play.targetPrintingIdentity,{set:'UNM',setNumber:'71'});
+  assert.doesNotThrow(()=>protocol.validateFrontier(built.actionFrontier));
+
+  const incomplete={...built.actionFrontier,items:built.actionFrontier.items.map(item=>
+    item===play?{...item,actorPrintingIdentity:{set:null,setNumber:'112'}}:item)};
+  assert.throws(()=>protocol.validateFrontier(incomplete),
+    error=>error.code==='INCOMPLETE_PRINTING_IDENTITY');
+});
+
+test('action frontier never reads or emits exact identity for a concealed opponent target',()=>{
+  const state=fixtureState();
+  state.phase=0;
+  const hidden=new PokemonCard('HIDDEN_OPPONENT_BENCH');
+  Object.defineProperties(hidden,{
+    set:{get(){throw new Error('concealed target set was read');}},
+    setNumber:{get(){throw new Error('concealed target number was read');}}
+  });
+  state.players[1].bench[0]=slot(hidden);
+  const native=fakeNative({
+    actions:[
+      {type:'PLAY_CARD_ACTION',id:'p0',handIndex:0,
+        target:{player:2,slot:2,index:0}},
+      {type:'PASS_TURN',clientId:'p0'}
+    ]
+  });
+  const built=buildNativeActionFrontier({state,actorSeat:0,native});
+  const play=built.actionFrontier.items.find(item=>item.kind==='play-card');
+  assert.equal(play.publicMetadata.isOwnerVisible,false);
+  assert.equal(Object.hasOwn(play,'targetPrinting'),false);
+  assert.equal(Object.hasOwn(play,'targetPrintingIdentity'),false);
+  assert.doesNotThrow(()=>protocol.validateFrontier(built.actionFrontier));
+});
