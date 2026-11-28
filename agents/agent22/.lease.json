@@ -1,7 +1,7 @@
 {
-  "run_id": "agent22-chat-20261128-normal2-f3c1815c-f7da-47ef-92dd-fee81147b9be",
-  "claimed_at": "2026-11-28T10:11:32.622Z",
+  "run_id": "agent22-chat-20261128T203336Z-normal7-gpt6.2-newmoon-terminal-policy",
+  "claimed_at": "2026-11-28T20:33:36.310563948Z",
   "mode": "normal",
-  "selection_draw": 2,
-  "previous_claim": "2026-11-28T04:33:47.314726314Z"
+  "selection_draw": 7,
+  "previous_claim": "2026-11-28T10:11:32.622Z"
 }
