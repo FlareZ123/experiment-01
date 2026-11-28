@@ -22,6 +22,8 @@ const workerProtocol=require('./agent49-policy-protocol.cjs');
 const workerLauncher=require('./agent36-docker-policy-worker.cjs');
 const {createDockerPolicySession}=require('./agent36-async-docker-policy-session.cjs');
 const {publicEventReceipt}=require('../../twinleaf/agent8-public-event-receipt.cjs');
+const {installStoreKnockoutTurnTracker,PINNED:KO_TRACKER_PINNED}=require('../../twinleaf/agent8-ko-turn-tracker.cjs');
+const {installKoTrackedPromptProvenanceHook}=require('../../twinleaf/agent46-ko-v5-store-hook.cjs');
 const fixtureRuntimePin=require('./agent49-fixture-scoped-runtime-pin.cjs');
 const sanitizedDiagnostic=require('./agent2-v3-sanitized-diagnostic.cjs');
 const {buildSetupPromptAudit,projectV3WorkerExecutionBoundaryToTrial}=require('./agent19-setup-prompt-audit.cjs');
@@ -367,8 +369,8 @@ function projectV3WorkerAuditForFailure(audit) {
     nativeStateDisclosedToWorker:bool(audit.nativeStateDisclosedToWorker),
     opponentPrivateZonesDisclosedToWorker:bool(audit.opponentPrivateZonesDisclosedToWorker),
     workerInputScope:audit.workerInputScope===
-      'actor-observation-v3+actor-prompt-projection+public-event-receipt-v3+typed-action-frontier-v1'?
-        'actor-observation-v3+actor-prompt-projection+public-event-receipt-v3+typed-action-frontier-v1':null
+      'actor-observation-v3+actor-prompt-projection+public-event-receipt-v5-opponent-owned-ko+owner-turn-ko-tracker-v2+typed-action-frontier-v1'?
+        'actor-observation-v3+actor-prompt-projection+public-event-receipt-v5-opponent-owned-ko+owner-turn-ko-tracker-v2+typed-action-frontier-v1':null
   };
 }
 
@@ -1140,11 +1142,18 @@ const V3_FIXTURE_PROMPT_CHAIN = [
 
 
 
+assert.equal(KO_TRACKER_PINNED,V3_FIXTURE.engineCommit,
+  'owner-turn KO tracker must match the committed Twinleaf engine pin');
+assert.equal(publicEventReceipt.VERSION,workerProtocol.EVENT_RECEIPT_VERSION_V5,
+  'runner and strict protocol must use the same v5 public event receipt');
+
 const V3_FIXTURE_WORKER_COMMON_BINDINGS = [
   { name: 'observe', path: 'simulation/twinleaf/actor-observation-contract.cjs', exportName: 'actorObservation' },
   { name: 'roleComposer', path: 'simulation/twinleaf/agent44-role-scoped-policy-composition.cjs', exportName: 'withCandidateOpponentPolicyRoles' },
   { name: 'roleSeatMap', path: 'simulation/twinleaf/agent44-role-scoped-policy-composition.cjs', exportName: 'candidateOpponentRoleSeats' },
   { name: 'publicEventReceipt', path: 'simulation/twinleaf/agent8-public-event-receipt.cjs', exportName: 'publicEventReceipt' },
+  { name: 'ownerTurnKoTracker', path: 'simulation/twinleaf/agent8-ko-turn-tracker.cjs', exportName: 'installStoreKnockoutTurnTracker' },
+  { name: 'koV5StoreHook', path: 'simulation/twinleaf/agent46-ko-v5-store-hook.cjs', exportName: 'installKoTrackedPromptProvenanceHook' },
   { name: 'workerProtocol', path: 'simulation/evaluation/2026-11/agent49-policy-protocol.cjs', exportName: 'validateRequest' },
   { name: 'workerLauncher', path: 'simulation/evaluation/2026-11/agent36-docker-policy-worker.cjs', exportName: 'createPolicyBundle' },
   { name: 'workerSession', path: 'simulation/evaluation/2026-11/agent36-async-docker-policy-session.cjs', exportName: 'createDockerPolicySession' },
@@ -1194,7 +1203,9 @@ const V3_FIXTURE_WORKER_COMMON_BINDINGS = [
 
 const V3_FIXTURE_WORKER_PROMPT_CHAIN = [
   { name: 'actor-observation-v3', path: 'simulation/twinleaf/actor-observation-contract.cjs' },
-  { name: 'public-event-receipt-v3', path: 'simulation/twinleaf/agent8-public-event-receipt.cjs' },
+  { name: 'owner-turn-ko-tracker-v2', path: 'simulation/twinleaf/agent8-ko-turn-tracker.cjs' },
+  { name: 'ko-v5-store-hook', path: 'simulation/twinleaf/agent46-ko-v5-store-hook.cjs' },
+  { name: 'public-event-receipt-v5-opponent-owned-ko', path: 'simulation/twinleaf/agent8-public-event-receipt.cjs' },
   { name: 'host-native-action-frontier', path: 'simulation/evaluation/2026-11/agent36-native-action-frontier.cjs' },
   { name: 'active-effect-prompt-provenance', path: 'simulation/evaluation/2026-11/agent36-prompt-provenance.cjs' },
   { name: 'typed-owner-prompt-projection', path: 'simulation/evaluation/2026-11/agent36-prompt-projection.cjs' },
@@ -1572,7 +1583,7 @@ function validateNoGameWitnessReceipt(receipt,expected={}) {
     assert.equal(witness.hostStoppedBeforeLiveDispatch,true);
     assert.equal(witness.actorOnlyWorkerInput,true);
     assert.equal(witness.workerInputScope,
-      'actor-observation-v3+actor-prompt-projection+public-event-receipt-v3+typed-action-frontier-v1');
+      'actor-observation-v3+actor-prompt-projection+public-event-receipt-v5-opponent-owned-ko+owner-turn-ko-tracker-v2+typed-action-frontier-v1');
     assert.equal(witness.nativeStateDisclosedToWorker,false);
     assert.equal(witness.opponentPrivateZonesDisclosedToWorker,false);
     assert.equal(witness.physicalSeedDisclosedToWorker,false);
@@ -1708,7 +1719,7 @@ function buildFixturePolicyConstraints({ patchDescriptor, botOptionsProfile, wor
     candidateRecoveryAutonomyApplied: false,
     policyCompetenceIndependentlyReviewed: false,
     ...(workerProfile?{enginePlayerShellProfile:botOptionsProfile}:{botOptionsProfile}),
-    observationSurface: workerProfile ? 'actor-observation-v3 plus public-event-receipt-v3, typed host action frontier and prompt projection; workers receive no native state or physical RNG' : 'actorObservation contract supplied to the existing role composer; whole-policy information safety not certified',
+    observationSurface: workerProfile ? 'actor-observation-v3 plus public-event-receipt-v5 and owner-turn-ko-tracker-v2, typed host action frontier and prompt projection; workers receive no native state or physical RNG' : 'actorObservation contract supplied to the existing role composer; whole-policy information safety not certified',
     decisionBudget: { maxActions: V3_FIXTURE.maxActions },
     randomizationProtocol: {
       algorithm: workerProfile ? 'xorshift32-physical-host-only-v1' : 'xorshift32-physical-and-seat-policy-streams-v1',
@@ -2059,37 +2070,12 @@ function bindTwoProfileCandidate({prepared,candidateIdentity,candidateSeat,nativ
   return Object.freeze({
     native:successorNative,
     onStoreCreated(store){
-      let paperHook=null,provenanceHook=null;
-      try{
-        paperHook=installPaperAstralBarrageTargets();
-        assert.equal(paperHook?.installed,true,
-          'paper Astral Barrage target hook failed to install');
-        provenanceHook=installPromptProvenanceHook(store);
-        knowledge.bindStore(store,provenanceHook);
-        provenanceContext.current=provenanceHook;
-      }catch(error){
-        try{provenanceHook?.restore();}finally{paperHook?.restore();}
-        throw error;
-      }
-      let restoreAttempted=false;
-      return {
-        getPromptProvenance(prompt){return provenanceHook.getPromptProvenance(prompt);},
-        restore(){
-          if(restoreAttempted)return;
-          let failure=null;
-          try{provenanceHook.restore();}catch(error){failure=error;}
-          try{paperHook.restore();}catch(error){failure??=error;}
-          restoreAttempted=true;
-          if(failure)throw failure;
-        },
-        get activeEffectDepth(){return provenanceHook.activeEffectDepth;},
-        get restored(){
-          return restoreAttempted&&provenanceHook.restored===true&&paperHook.restored===true;
-        },
-        get paperAstralBarrageTargets(){
-          return paperHook.installed===true?TWO_PROFILE_ASTRAL_HOOK_ID:null;
-        }
-      };
+      return installKoTrackedPromptProvenanceHook(store,{
+        installStoreKnockoutTurnTracker,installPromptProvenanceHook,
+        provenanceContext,knowledge,
+        installPaperHook:installPaperAstralBarrageTargets,
+        paperHookId:TWO_PROFILE_ASTRAL_HOOK_ID
+      });
     },
     onAction(record,context){knowledge.onAction(record,context);if(onAction)onAction(record,context);},
     resolverOptions:Object.freeze({native:successorNative,candidateSeat,opponentSeat:1-candidateSeat,provenanceContext}),
@@ -2168,7 +2154,7 @@ function createV3WorkerExecutionAudit({
     policySeedDisclosedToWorker:false,
     nativeStateDisclosedToWorker:false,
     opponentPrivateZonesDisclosedToWorker:false,
-    workerInputScope:'actor-observation-v3+actor-prompt-projection+public-event-receipt-v3+typed-action-frontier-v1',
+    workerInputScope:'actor-observation-v3+actor-prompt-projection+public-event-receipt-v5-opponent-owned-ko+owner-turn-ko-tracker-v2+typed-action-frontier-v1',
     roles:{
       candidate:role('candidate',candidateSeat,candidatePolicyVersion),
       opponent:role('opponent',opponentSeat,opponentPolicyVersion),
@@ -2598,8 +2584,16 @@ function createV3WorkerDecisionResolver({
         'driver actor observation decision kind does not match the native request');
       assert.ok(request.decisionKind==='owner-root'||request.decisionKind==='owner-prompt',
         'native worker request has an unsupported decision kind');
-      const receipt=request.state.activePlayer===actorSeat?
-        eventReceipt(request.state,actorSeat,null,null):null;
+      let receipt=null;
+      if(request.state.activePlayer===actorSeat){
+        const tracker=provenanceContext?.current?.knockoutTracker??null;
+        const ownerId=request.state.players?.[actorSeat]?.id;
+        const opponentId=request.state.players?.[1-actorSeat]?.id;
+        const snapshot=tracker&&ownerId!==undefined&&opponentId!==undefined?
+          tracker.snapshotWithTurn(ownerId,opponentId,request.state.turn):null;
+        receipt=eventReceipt(request.state,actorSeat,null,null,
+          snapshot?.events??null,snapshot?.turn??null,snapshot?.turn??null);
+      }
       bindTraceInputs(decisionTrace,receipt,null,emptyFrontier);
       if(request.prompt){
         const activeProvenanceHook=provenanceContext?.current??provenanceHook;
@@ -3193,9 +3187,10 @@ async function runV3FixtureGame({
             requireFullStateDiagnostics:diagnosticMode==='encrypted-full'&&!witnessOnly,
             processLockToken,
             onStoreCreated(store){
-              const hook=installPromptProvenanceHook(store);
-              provenanceContext.current=hook;
-              return hook;
+              return installKoTrackedPromptProvenanceHook(store,{
+                installStoreKnockoutTurnTracker,installPromptProvenanceHook,
+                provenanceContext
+              });
             },
             onGameReady:fullStateTraceRecorder?({store,state})=>{
               assert.equal(fullStateTraceInitialCaptured,false,

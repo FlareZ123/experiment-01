@@ -133,6 +133,20 @@ const defender=(overrides={})=>pokemon({printing:'Regidrago VSTAR SIT',name:'Reg
   subtypes:['VSTAR'],...overrides});
 const root=(seat,view,actions,receipt=null)=>({role:'candidate',seat,observation:view,prompt:null,
   actionFrontier:{items:[...actions,{token:'pass',kind:'pass'}]},publicEventReceipt:receipt});
+const KO_RECEIPT_VERSION='agent47-public-event-receipt-v5-opponent-owned-ko';
+function freshKoReceipt(view,any=true,turn=view.globalTurn-1,byAttack=false){
+  const certified=Number.isSafeInteger(turn)&&turn>=0&&turn<view.globalTurn;
+  if(any===null)return {version:KO_RECEIPT_VERSION,actorSeat:view.actorSeat,turn:view.globalTurn,
+    priorOpponentTurnKO:{turn:null,any:null,byAttack:null},
+    opponentLastTurnTurn:certified?turn:null,opponentLastTurnOwnerCertified:certified};
+  if(!certified)return {version:KO_RECEIPT_VERSION,actorSeat:view.actorSeat,turn:view.globalTurn,
+    priorOpponentTurnKO:{turn:null,any:null,byAttack:null},
+    opponentLastTurnTurn:null,opponentLastTurnOwnerCertified:false};
+  return {version:KO_RECEIPT_VERSION,actorSeat:view.actorSeat,turn:view.globalTurn,
+    priorOpponentTurnKO:{turn,any,byAttack:any===false?false:byAttack},
+    opponentLastTurnTurn:turn,opponentLastTurnOwnerCertified:true};
+}
+
 const play=(token,actorPrinting,targetPrinting=null,metadata={})=>({token,kind:'play-card',actorPrinting,targetPrinting,publicMetadata:metadata});
 const target=(zone,index)=>({targetSeat:'actor',targetZone:zone,targetIndex:index,isOwnerVisible:true});
 const sel=token=>({kind:'select-action',token});
@@ -275,7 +289,7 @@ paired('certified fully Prized Radiant prefers Heavy Ball over the dead tutor', 
 paired('Raihan after manual attachment funds the Active, not the unfundable Metal attacker',(seat,profile)=>{
   const name='Raihan EVS',view=observation(seat,{active:vmax([P,P]),bench:[dialga()],ownHand:[name],ownDiscard:[P],opponentActive:defender({damage:180})});
   view.ownTurnResources.energyPlayedTurn=true;
-  const receipt={priorOpponentTurnKO:{any:true}};
+  const receipt=freshKoReceipt(view,true);
   assert.deepEqual(decide(profile,root(seat,view,[play('raihan',name)],receipt)),sel('raihan'));
   const m={sourceZone:'discard',ownerSeat:'actor',isOwnerVisible:true,energyType:'BASIC'};
   const prompt={actingSeat:seat,promptType:'AttachEnergyPrompt',description:'ATTACH_ENERGY_CARDS',
@@ -319,10 +333,34 @@ paired('Teammates obtains distinct complementary bottlenecks rather than duplica
   const req=cardPrompt(seat,view,'Teammates PRC','Teammates','deck',[M,M,P],2,2);
   assert.deepEqual(decide(profile,req),mult('card-0','card-2'));
 });
+paired('KO-gated Supporters require a matching v5 owner-turn certificate and accept an older opponent turn',(seat,profile)=>{
+  const view=observation(seat,{active:vmax([P,P]),opponentActive:defender(),ownHand:['Teammates PRC']});
+  const action=play('team','Teammates PRC');
+  const older=freshKoReceipt(view,true,view.globalTurn-2,true);
+  assert.deepEqual(decide(profile,root(seat,view,[action],older)),sel('team'));
+  const legacy={version:'agent8-public-event-receipt-v3-turn-stamped',actorSeat:seat,
+    turn:view.globalTurn,priorOpponentTurnKO:{any:true,byAttack:true}};
+  assert.deepEqual(decide(profile,root(seat,view,[action],legacy)),sel('pass'));
+  assert.deepEqual(decide(profile,root(seat,view,[action],freshKoReceipt(view,false))),sel('pass'));
+  assert.deepEqual(decide(profile,root(seat,view,[action],freshKoReceipt(view,null))),sel('pass'));
+  const stale=freshKoReceipt(view,true);
+  stale.priorOpponentTurnKO={turn:view.globalTurn-2,any:true,byAttack:true};
+  assert.deepEqual(decide(profile,root(seat,view,[action],stale)),sel('pass'));
+});
+paired('Unfair Stamp requires a fresh owner-certified opponent turn',(seat,profile)=>{
+  const name='Unfair Stamp TWM 165';
+  const view=observation(seat,{active:vmax([P,P]),opponentActive:defender(),ownHand:[name]});
+  view.opponentPublic.handCount=6;
+  const action=play('stamp',name);
+  assert.deepEqual(decide(profile,root(seat,view,[action],freshKoReceipt(view,true,view.globalTurn-2,true))),sel('stamp'));
+  const legacy={version:'agent8-public-event-receipt-v3-turn-stamped',actorSeat:seat,
+    turn:view.globalTurn,priorOpponentTurnKO:{any:true,byAttack:true}};
+  assert.deepEqual(decide(profile,root(seat,view,[action],legacy)),sel('pass'));
+});
 paired('Raihan beats Teammates when acceleration unlocks a knockout now',(seat,profile)=>{
   const view=observation(seat,{active:vmax([P,P]),bench:[v([P,P,P])],opponentActive:defender({hp:180}),ownHand:['Raihan EVS','Teammates PRC'],ownDiscard:[P]});
   view.ownTurnResources.energyPlayedTurn=true;
-  const receipt={priorOpponentTurnKO:{any:true}};
+  const receipt=freshKoReceipt(view,true);
   assert.deepEqual(decide(profile,root(seat,view,[play('team','Teammates PRC'),play('raihan','Raihan EVS')],receipt)),sel('raihan'));
 });
 paired('Do not reset a nearly empty deck or throw away a live Gate hand for no gain',(seat,profile)=>{
@@ -2248,13 +2286,13 @@ test('Agent46: owner Ranger chain through Battle Compressor then VS Seeker then 
 
 test('Agent46: Compressor via VS Seeker restores Raihan or Teammates after a real opposing KO',()=>{
   const bc='Battle Compressor PHF',raihan='Raihan EVS',teammates='Teammates PRC';
-  const koReceipt={priorOpponentTurnKO:{any:true}};
   for(const seat of [0,1])for(const profile of profiles){
     for(const useRaihan of [false,true]){
       const active=useRaihan?vmax([P,P]):v([P]);
       const view=observation(seat,{active,opponentActive:defender(),
         ownHand:[bc,VS],ownDiscard:useRaihan?[P]:[]});
       view.globalTurn=8;
+      const koReceipt=freshKoReceipt(view,true);
       const compressor=play('compress',bc),seeker=play('seeker',VS);
       const rootReq=root(seat,view,[compressor,seeker],koReceipt);
       assert.deepEqual(decide(profile,rootReq),sel('compress'));
@@ -2284,11 +2322,11 @@ test('Agent46: Compressor via VS Seeker restores Raihan or Teammates after a rea
 
 test('Agent46: Compressor fuels held Raihan with precisely one searchable Psychic Energy',()=>{
   const bc='Battle Compressor PHF',raihan='Raihan EVS';
-  const koReceipt={priorOpponentTurnKO:{any:true}};
   for(const seat of [0,1])for(const profile of profiles){
     const view=observation(seat,{active:vmax([P,P]),opponentActive:defender(),
       ownHand:[bc,raihan],ownDiscard:[]});
     view.globalTurn=8;
+    const koReceipt=freshKoReceipt(view,true);
     const playBC=play('compress',bc),playRaihan=play('raihan',raihan);
     assert.deepEqual(decide(profile,root(seat,view,[playBC,playRaihan],koReceipt)),
       sel('compress')); // Direct Raihan has no discard fuel.
@@ -2320,7 +2358,7 @@ test('Agent46: attack-effect Ranger opens a guaranteed final and defeats competi
       opponentActive:dragon,ownHand:[ranger,raihan],ownDiscard:[P]});
     view.globalTurn=8;view.ownPublic.prizeCount=2;
     view.ownPublic.publicTurnRestrictions.attackLockTurnsRemaining=1;
-    const koReceipt={priorOpponentTurnKO:{any:true}};
+    const koReceipt=freshKoReceipt(view,true);
     const opts=[play('ranger',ranger),play('raihan',raihan)];
     const get=()=>worker.createPolicy({role:'candidate',seat,
       policyVersion:worker.POLICY_VERSION,config:profiles[0]})
@@ -2404,11 +2442,11 @@ test('Agent46: native unaccented Pokemon Ranger name still reaches legal source 
 test('Agent46: Compressor leaves a searchable deck for Raihan or Teammates',()=>{
   const bc='Battle Compressor PHF',ranger='Pokémon Ranger STS',
     raihan='Raihan EVS';
-  const ko={priorOpponentTurnKO:{any:true}};
   for(const seat of [0,1])for(const profile of profiles){
     const view=observation(seat,{active:vmax([P,P]),opponentActive:defender(),
       ownHand:[bc,raihan]});
     view.ownPublic.deckCount=1;view.globalTurn=8;
+    const ko=freshKoReceipt(view,true);
     const offer=[play('compress',bc)];
     assert.deepEqual(decide(profile,root(seat,view,offer,ko)),sel('pass'));
     view.ownPublic.deckCount=2;
@@ -2621,12 +2659,10 @@ paired('Agent2: paid last-Prize Compressor jointly selects Raihan plus Psychic u
   view.ownTurnResources.energyPlayedTurn=3;
   const prompt=cardPrompt(seat,view,compressor,'Battle Compressor',
     'deck',[raihan,psychic,teammates,'Sky Field ROS 89'],0,3);
-  prompt.publicEventReceipt={priorOpponentTurnKO:{any:true}};
+  prompt.publicEventReceipt=freshKoReceipt(view,true);
   assert.deepEqual(decide(profile,prompt),mult('card-0','card-1'));
   // No certified prior KO means Raihan cannot be played; no pair.
-  const withoutKo={...prompt,publicEventReceipt:{
-    priorOpponentTurnKO:{any:false}
-  }};
+  const withoutKo={...prompt,publicEventReceipt:freshKoReceipt(view,false)};
   assert.deepEqual(decide(profile,withoutKo),choice('empty'));
   // When the normal attachment remains, the two-card sacrifice is
   // dominated. The existing policy chooses a different single payload.

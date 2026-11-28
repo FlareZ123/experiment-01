@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 
-const VERSION='agent8-public-event-receipt-v3-turn-stamped';
+const VERSION='agent47-public-event-receipt-v5-opponent-owned-ko';
 
 /**
  * Only face-up cards and native public-use markers enter this detached
@@ -14,17 +14,31 @@ const VERSION='agent8-public-event-receipt-v3-turn-stamped';
  *   Research-owned, turn-stamped public history; null means unavailable,
  *   while [] means the opponent's previous turn contained no attacks.
  * @param {number|null} [previousOpponentTurnTurn=null]
- *   The tracker snapshot's turn. Required for known-empty history; inferred
- *   from rows only for backward-compatible non-empty callers.
+ *   The attack tracker snapshot's turn. Required for known-empty history.
+ * @param {object[]|null} [previousOpponentTurnKOs=null]
+ *   Store-tracked opponent KO events; null means unavailable, [] means
+ *   known-empty history for the supplied snapshot turn.
+ * @param {number|null} [previousOpponentTurnKOTurn=null]
+ *   The KO tracker snapshot's turn. A stale snapshot becomes unknown.
+ * @param {number|null} [certifiedLastOpponentTurn=null]
+ *   Actual last completed opponent-OWNED turn, authenticated by a turn-owner
+ *   tracker. Independent of whether an attack was seen on that turn.
  * @returns {Readonly<object>}
  */
 function publicEventReceipt(state,seat,previousOpponentTurnAttacks=null,
-    previousOpponentTurnTurn=null){
+    previousOpponentTurnTurn=null,previousOpponentTurnKOs=null,
+    previousOpponentTurnKOTurn=null,certifiedLastOpponentTurn=null){
   assert.ok((seat===0||seat===1)&&state?.players?.length===2);
   assert.equal(state.activePlayer,seat,'Event receipt is actor-turn scoped');
   const owner=state.players[seat];
   const opponent=state.players[1-seat];
-  let opponentLastTurnTurn=null;
+  if(certifiedLastOpponentTurn!==null)
+    assert.ok(Number.isSafeInteger(certifiedLastOpponentTurn)&&
+      certifiedLastOpponentTurn>=0&&certifiedLastOpponentTurn<state.turn,
+      'Certified last opponent turn must be completed and earlier');
+  // Turn ownership is independent of whether the opponent attacked. Never
+  // promote a last-attack timestamp alone into a last-opponent-turn witness.
+  const opponentLastTurnTurn=certifiedLastOpponentTurn;
   let opponentLastTurnAttacks=null;
   if(previousOpponentTurnAttacks!==null){
     assert.ok(Array.isArray(previousOpponentTurnAttacks));
@@ -35,7 +49,9 @@ function publicEventReceipt(state,seat,previousOpponentTurnAttacks=null,
       'Known previous-turn history requires its snapshot turn stamp');
     assert.ok(snapshotTurn<state.turn,
       'Previous-opponent-turn history must predate the acting turn');
-    opponentLastTurnTurn=snapshotTurn;
+    if(certifiedLastOpponentTurn!==null)
+      assert.equal(snapshotTurn,certifiedLastOpponentTurn,
+        'Attack snapshot must match the certified last opponent-owned turn');
     const barragePairs=new Map();
     for(const row of previousOpponentTurnAttacks){
       if(row.barragePairId===undefined){
@@ -82,6 +98,37 @@ function publicEventReceipt(state,seat,previousOpponentTurnAttacks=null,
   }else{
     assert.equal(previousOpponentTurnTurn,null,
       'Unavailable previous-turn history cannot carry a turn stamp');
+  }
+
+  let priorOpponentTurnKO=Object.freeze({turn:null,any:null,byAttack:null});
+  if(previousOpponentTurnKOs!==null){
+    assert.ok(Array.isArray(previousOpponentTurnKOs));
+    const snapshotTurn=previousOpponentTurnKOTurn;
+    assert.ok(Number.isSafeInteger(snapshotTurn)&&snapshotTurn>=0,
+      'Known previous-turn KO history requires its snapshot turn stamp');
+    for(const row of previousOpponentTurnKOs){
+      assert.equal(row.turn,snapshotTurn,
+        'All previous-turn KO events must share the snapshot turn');
+      assert.equal(row.victimPlayerId,owner.id,
+        'KO victim must be the receipt owner');
+      assert.equal(row.attackerPlayerId,opponent.id,
+        'KO actor must be the opponent');
+      assert.ok(row.byAttack===true||row.byAttack===false||
+        row.byAttack===null);
+    }
+    if(Number.isSafeInteger(state.turn)&&state.turn>1&&
+       certifiedLastOpponentTurn!==null&&
+       snapshotTurn===certifiedLastOpponentTurn){
+      const byAttack=previousOpponentTurnKOs.some(row=>row.byAttack===true)?
+        true:previousOpponentTurnKOs.every(row=>row.byAttack===false)?
+          false:null;
+      priorOpponentTurnKO=Object.freeze({
+        turn:snapshotTurn,any:previousOpponentTurnKOs.length>0,byAttack
+      });
+    }
+  }else{
+    assert.equal(previousOpponentTurnKOTurn,null,
+      'Unavailable previous-turn KO history cannot carry a turn stamp');
   }
 
   /** @param {object} slot @returns {object|null} */
@@ -140,16 +187,13 @@ function publicEventReceipt(state,seat,previousOpponentTurnAttacks=null,
     ownerBench:Object.freeze(owner.bench.map(slot=>clone(view(slot)))),
     // Last-opponent-turn copied attack history is intentionally unknown:
     // pinned playerLastAttack has no turn stamp and can outlive a Pass.
-    priorOpponentTurnKO:Object.freeze({
-      any:typeof owner.pokemonKnockedOutDuringOpponentsLastTurn==='boolean'?
-        owner.pokemonKnockedOutDuringOpponentsLastTurn:null,
-      byAttack:typeof owner.pokemonKnockedOutByAttackDuringOpponentsLastTurn==='boolean'?
-        owner.pokemonKnockedOutByAttackDuringOpponentsLastTurn:null
-    }),
+    // Never use the native owner-side KO Boolean: it can survive a skipped turn.
+    priorOpponentTurnKO,
     // Legacy single-record field stays unknown; the turn-stamped list below
     // is supplied only by the research-owned Store event tracker.
     opponentLastTurnAttack:null,
     opponentLastTurnTurn,
+    opponentLastTurnOwnerCertified:certifiedLastOpponentTurn!==null,
     opponentLastTurnAttacks
   });
 }

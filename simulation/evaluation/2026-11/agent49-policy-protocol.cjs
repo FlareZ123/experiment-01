@@ -8,6 +8,7 @@ const POLICY_AUDIT_SCHEMA = 'agent6-policy-audit-v1';
 const OBSERVATION_SCHEMA = 'aichi-actor-observation-v4-ability-lock-order';
 const PROMPT_SCHEMA = 'aichi-owner-prompt-projection-v3';
 const EVENT_RECEIPT_VERSION = 'agent8-public-event-receipt-v3-turn-stamped';
+const EVENT_RECEIPT_VERSION_V5 = 'agent47-public-event-receipt-v5-opponent-owned-ko';
 const FRONTIER_SCHEMA = 'aichi-action-frontier-v1';
 const ABSTENTION_REASON_CODEBOOK_VERSION = 'agent49-v3-abstention-reasons-v1';
 const PUBLIC_ABSTENTION_REASON_CODE = 'POLICY_ABSTAINED';
@@ -694,12 +695,15 @@ function eventAttackSignature(row) {
 
 function validatePublicEventReceipt(receipt, view) {
   if (receipt === null) return;
-  exactKeys(receipt, [
+  const isFreshKoReceipt = receipt.version === EVENT_RECEIPT_VERSION_V5;
+  if (receipt.version !== EVENT_RECEIPT_VERSION && !isFreshKoReceipt) fail('BAD_PUBLIC_EVENT_RECEIPT');
+  const receiptKeys = [
     'version', 'actorSeat', 'turn', 'ownerActive', 'ownerBench', 'priorOpponentTurnKO',
     'opponentLastTurnAttack', 'opponentLastTurnTurn', 'opponentLastTurnAttacks'
-  ], ['opponentCopycatChoices', 'mimikyuCopycatCompatible']);
-  if (receipt.version !== EVENT_RECEIPT_VERSION ||
-      receipt.actorSeat !== view.actorSeat || receipt.turn !== view.globalTurn) fail('BAD_PUBLIC_EVENT_RECEIPT');
+  ];
+  if (isFreshKoReceipt) receiptKeys.push('opponentLastTurnOwnerCertified');
+  exactKeys(receipt, receiptKeys, ['opponentCopycatChoices', 'mimikyuCopycatCompatible']);
+  if (receipt.actorSeat !== view.actorSeat || receipt.turn !== view.globalTurn) fail('BAD_PUBLIC_EVENT_RECEIPT');
   validateEventPokemon(receipt.ownerActive, view.ownPublic.active);
   const viewActivePrinting = view.ownPublic.active === null ? null : view.ownPublic.active.printing;
   const receiptActivePrinting = receipt.ownerActive === null ? null : receipt.ownerActive.printing;
@@ -713,9 +717,29 @@ function validatePublicEventReceipt(receipt, view) {
     const receiptPrinting = slot === null ? null : slot.printing;
     if (viewPrinting !== receiptPrinting) fail('EVENT_OWNER_BENCH_MISMATCH');
   }
-  exactKeys(receipt.priorOpponentTurnKO, ['any', 'byAttack']);
+  if (isFreshKoReceipt) {
+    exactKeys(receipt.priorOpponentTurnKO, ['turn', 'any', 'byAttack']);
+  } else {
+    exactKeys(receipt.priorOpponentTurnKO, ['any', 'byAttack']);
+  }
   for (const key of ['any', 'byAttack']) {
     if (!(receipt.priorOpponentTurnKO[key] === null || typeof receipt.priorOpponentTurnKO[key] === 'boolean')) fail('BAD_PRIOR_KO');
+  }
+  if (isFreshKoReceipt) {
+    const prior = receipt.priorOpponentTurnKO;
+    if (!(prior.turn === null || Number.isSafeInteger(prior.turn)) ||
+        (prior.turn !== null && prior.turn >= view.globalTurn) ||
+        typeof receipt.opponentLastTurnOwnerCertified !== 'boolean' ||
+        receipt.opponentLastTurnOwnerCertified !== (receipt.opponentLastTurnTurn !== null)) {
+      fail('BAD_PRIOR_KO');
+    }
+    if (prior.any === null) {
+      if (prior.turn !== null || prior.byAttack !== null) fail('BAD_PRIOR_KO');
+    } else {
+      if (!receipt.opponentLastTurnOwnerCertified ||
+          prior.turn !== receipt.opponentLastTurnTurn ||
+          (prior.any === false && prior.byAttack !== false)) fail('BAD_PRIOR_KO');
+    }
   }
   if (receipt.opponentLastTurnAttack !== null) fail('LEGACY_ATTACK_RECEIPT_FORBIDDEN');
   if (receipt.opponentLastTurnTurn !== null && (!Number.isSafeInteger(receipt.opponentLastTurnTurn) || receipt.opponentLastTurnTurn >= view.globalTurn)) fail('BAD_PREVIOUS_TURN');
@@ -725,7 +749,7 @@ function validatePublicEventReceipt(receipt, view) {
       validateEventAttack(row);
       if (row.turn !== receipt.opponentLastTurnTurn) fail('EVENT_ATTACK_TURN_MISMATCH');
     }
-  } else if (receipt.opponentLastTurnTurn !== null) fail('EVENT_TURN_WITHOUT_ATTACK_HISTORY');
+  } else if (!isFreshKoReceipt && receipt.opponentLastTurnTurn !== null) fail('EVENT_TURN_WITHOUT_ATTACK_HISTORY');
   const hasCopycatChoices = Object.prototype.hasOwnProperty.call(receipt, 'opponentCopycatChoices');
   const hasCopycatCompatibility = Object.prototype.hasOwnProperty.call(receipt, 'mimikyuCopycatCompatible');
   if (hasCopycatChoices !== hasCopycatCompatibility) fail('INCOMPLETE_COPYCAT_RECEIPT');
@@ -1172,6 +1196,7 @@ module.exports = {
   OBSERVATION_SCHEMA,
   PROMPT_SCHEMA,
   EVENT_RECEIPT_VERSION,
+  EVENT_RECEIPT_VERSION_V5,
   FRONTIER_SCHEMA,
   ABSTENTION_REASON_CODEBOOK_VERSION,
   PUBLIC_ABSTENTION_REASON_CODE,

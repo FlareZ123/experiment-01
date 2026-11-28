@@ -1883,8 +1883,18 @@ function handResetNeed(view, printing) {
   const value=draw-count+disruption*0.8-protectedPieces*1.8;
   return value>=2?Math.min(115,55+value*7):-Infinity;
 }
+const FRESH_KO_RECEIPT_VERSION='agent47-public-event-receipt-v5-opponent-owned-ko';
+function hasFreshOpponentTurnKO(view,receipt){
+  const prior=receipt?.priorOpponentTurnKO;
+  const turn=receipt?.opponentLastTurnTurn;
+  return receipt?.version===FRESH_KO_RECEIPT_VERSION&&
+    receipt.actorSeat===view.actorSeat&&receipt.turn===view.globalTurn&&
+    receipt.opponentLastTurnOwnerCertified===true&&
+    Number.isSafeInteger(turn)&&turn>=0&&turn<view.globalTurn&&
+    prior?.any===true&&prior.turn===turn;
+}
 function raihanNeed(view,receipt) {
-  if(receipt?.priorOpponentTurnKO?.any!==true||!discardHas(view,'Psychic Energy')||view.ownPublic.deckCount<=0)return -Infinity;
+  if(!hasFreshOpponentTurnKO(view,receipt)||!discardHas(view,'Psychic Energy')||view.ownPublic.deckCount<=0)return -Infinity;
   const funded={...view,ownTurnResources:{...view.ownTurnResources,energyPlayedTurn:false,energyPlayLocked:false},
     ownPublic:{...view.ownPublic,publicTurnRestrictions:{...view.ownPublic.publicTurnRestrictions,energyPlayLocked:false}}};
   const energy=view.ownPublic.discard.find(p=>hasName(p,'Psychic Energy'));
@@ -1961,7 +1971,7 @@ function acerolaNeed(view){
   return Number.isFinite(best)?best:-Infinity;
 }
 function supporterNeedScore(view, printing, receipt) {
-  const priorOpponentKO = receipt?.priorOpponentTurnKO?.any === true;
+  const priorOpponentKO = hasFreshOpponentTurnKO(view,receipt);
   if (hasName(printing, 'Teammates')) return priorOpponentKO ? 100 : -5;
   if (hasName(printing, 'Raihan')) {
     return raihanNeed(view,receipt);
@@ -2074,7 +2084,7 @@ function searchNeedScore(view, printing, effectName = '', receipt = null) {
   }
   if (hasName(printing, 'Night Stretcher')) return !itemLocked(view) && view.ownPublic.discard.some(p=>recoveryNeedScore(view,p,receipt)>=70) ? 75 : 0;
   if (hasName(printing, 'Unfair Stamp')) {
-    return receipt?.priorOpponentTurnKO?.any === true && Number.isFinite(handResetNeed(view,printing)) ? 80 : 0;
+    return hasFreshOpponentTurnKO(view,receipt) && Number.isFinite(handResetNeed(view,printing)) ? 80 : 0;
   }
   if (effectName === 'Arven' && hasAnyName(printing, TOOL_NAMES)) return 70;
   return 0;
@@ -2162,7 +2172,7 @@ function compressorSeekerSupporterNeed(view,printing,receipt) {
 // Project only the single hypothetical discard, then use the existing
 // Raihan evaluator; never guess hidden actual deck composition.
 function compressorRaihanDoubleDumpNeed(view,receipt){
- if(receipt?.priorOpponentTurnKO?.any!==true||!supporterAvailable(view)||
+ if(!hasFreshOpponentTurnKO(view,receipt)||!supporterAvailable(view)||
   energyAvailableNow(view)||!handHas(view,'VS Seeker')||handHas(view,'Raihan')||
   discardHas(view,'Raihan')||discardHas(view,'Psychic Energy')||
   knownFullyPrized(view,'Raihan')||view.ownPublic.deckCount<3||
@@ -2171,7 +2181,7 @@ function compressorRaihanDoubleDumpNeed(view,receipt){
  return projected&&publicFinalAttack(projected,new Set(['Max Geist']))?160:-Infinity;
 }
 function compressorRaihanFuelNeed(view,receipt) {
-  if(receipt?.priorOpponentTurnKO?.any!==true ||
+  if(!hasFreshOpponentTurnKO(view,receipt) ||
      !supporterAvailable(view) || !handHas(view,'Raihan') ||
      discardHas(view,'Psychic Energy') || view.ownPublic.deckCount<2)
     return -Infinity;
@@ -3888,7 +3898,7 @@ function hasStarAlchemyBottleneck(view, receipt, profile) {
     !handHas(view, "Lillie's Clefairy ex");
   const missingStadiumAnswer = hasStadiumRemovalTarget(view) &&
     !handHas(view, 'Field Blower') && !boardHas(view, 'Marshadow');
-  const missingStamp = receipt?.priorOpponentTurnKO?.any === true &&
+  const missingStamp = hasFreshOpponentTurnKO(view,receipt) &&
     !handHas(view, 'Unfair Stamp') && !discardHas(view, 'Unfair Stamp');
   const lowHand = view.ownPublic.handCount <= 1 && view.ownPublic.deckCount > 0;
   const paidGateTutor = !itemLocked(view) && view.ownHand.some(p=>hasAnyName(p,['Mysterious Treasure','Quick Ball'])&&hasDiscardableHand(view,1,p,receipt));
@@ -3932,7 +3942,7 @@ function scoreTrainerPlay(item, view, receipt, profile) {
     if (value>=70) return 770+value;
   }
   if (hasName(name,'Hisuian Heavy Ball') && heavyBallNeed(view)>0) return heavyBallNeed(view);
-  if (hasName(name, 'Unfair Stamp') && receipt?.priorOpponentTurnKO?.any === true && Number.isFinite(handResetNeed(view,name))) return 980;
+  if (hasName(name, 'Unfair Stamp') && hasFreshOpponentTurnKO(view,receipt) && Number.isFinite(handResetNeed(view,name))) return 980;
   if (hasName(name, 'Forest Seal Stone')) {
     const target = actionTargetSlot(view, item.publicMetadata);
     if (target && isShadowRiderVTarget(target) &&
@@ -3948,7 +3958,7 @@ function scoreTrainerPlay(item, view, receipt, profile) {
     if (hasOpponentToolRemovalTarget(view)) return 720;
   }
   if (hasName(name, 'Teammates') && !supporterUsed &&
-      receipt?.priorOpponentTurnKO?.any === true) return 900;
+      hasFreshOpponentTurnKO(view,receipt)) return 900;
   if (hasName(name, 'Raihan') && !supporterUsed &&
       Number.isFinite(raihanNeed(view,receipt))) return raihanNeed(view,receipt)>=160?2400:raihanNeed(view,receipt)>=100?960:880;
   if (hasName(name,'Acerola')&&!supporterUsed){
