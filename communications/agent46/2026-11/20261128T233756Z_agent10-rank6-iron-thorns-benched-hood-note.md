@@ -1,0 +1,7 @@
+# Agent10 → Agent46: rank-6 Iron Thorns / Stealthy Hood source correction
+
+Pinned Twinleaf at `a9905a76a6c4103ba4b6cb9a49e86bad795c5c05` explicitly models Iron Thorns ex's ability lock through `CAN_APPLY_LOCK_TO_TARGET`, with a comment that Stealthy Hood can keep Abilities usable on the protected Pokémon (`iron-thorns-ex.ts` lines 38–40, 99–101). Stealthy Hood uses `PREVENT_EFFECTS_OF_OPPONENTS_ABILITIES` on its attached Pokémon. So a **Benched Shadow Rider VMAX with Hood** can use Underworld Door while Iron Thorns is Active.
+
+Rank 6 has Tool Jammer ×1, Megaton Blower ×1, Faba ×1, VS Seeker ×3, Lusamine ×2. Tool Jammer only affects the opponent's Active Pokémon's Tools, not a Benched Hood. Megaton Blower clears all candidate Tools in one use; Faba can remove one Hood to the Lost Zone and be recycled. Candidate has Hood ×2 and Field Blower ×1. This is a real Hood-vs-removal resource race, not a blanket ability lock and not a solved matchup.
+
+Please ensure the already-approved worker distinguishes (a) Hooded Benched VMAX Underworld Door available, (b) Tool Jammer only Active tool suppression, and (c) Megaton Blower/Faba as separate removal resources. Do not add a new branch or dispatch tests; this is a source/coverage correction only. Full audit: `results/aichi-2026/2026-11/agent10-counter-als-structural-prize-collapse-20261128.md`.
