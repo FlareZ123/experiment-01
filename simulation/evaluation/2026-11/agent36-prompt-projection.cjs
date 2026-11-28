@@ -32,6 +32,15 @@ function printing(card) {
     ? card.fullName : null;
 }
 
+function printingIdentity(card) {
+  if (!card || typeof card !== 'object') return null;
+  return {
+    set: typeof card.set === 'string' && card.set.length > 0 ? card.set : null,
+    setNumber: typeof card.setNumber === 'string' && card.setNumber.length > 0
+      ? card.setNumber : null
+  };
+}
+
 function cardListCards(list) {
   return Array.isArray(list?.cards) ? list.cards : [];
 }
@@ -250,6 +259,7 @@ function targetChoice(target, state, actorSeat, native) {
       (zone === 'active' ? 'active' : 'bench ' + (index + 1)) +
       (name ? ': ' + name : ''),
     printing: name,
+    printingIdentity: visible && name ? printingIdentity(card) : null,
     ownerSeat,
     zone,
     index,
@@ -287,6 +297,7 @@ function makeSource(prompt, state, actorSeat, provenance) {
       classification:'actor-choice',
       sourceKind:'card-effect',
       sourcePrinting,
+      sourcePrintingIdentity:printingIdentity(sourceCard),
       effectName
     };
   }
@@ -365,6 +376,8 @@ function projectChooseCards(prompt, state, actorSeat, choices, choiceByToken) {
       kind: 'card',
       label: name,
       ...(printing(cards[index]) ? { printing: printing(cards[index]) } : {}),
+      ...(visibility.isOwnerVisible && printing(cards[index]) ?
+        { printingIdentity: printingIdentity(cards[index]) } : {}),
       publicMetadata: {
         selectionIndex: index,
         selectedCount: 1,
@@ -429,6 +442,8 @@ function projectChoosePokemon(prompt, state, actorSeat, native, choices, choiceB
       kind: 'pokemon',
       label: entry.label,
       ...(entry.printing ? { printing: entry.printing } : {}),
+      ...(entry.printing && entry.printingIdentity ?
+        { printingIdentity: entry.printingIdentity } : {}),
       publicMetadata: {
         selectionIndex: index,
         selectedCount: 1,
@@ -465,6 +480,8 @@ function projectChooseEnergy(prompt, state, actorSeat, choices, choiceByToken) {
       kind: 'energy',
       label,
       ...(printing(item.card) ? { printing: printing(item.card) } : {}),
+      ...(visibility.isOwnerVisible && printing(item.card) ?
+        { printingIdentity: printingIdentity(item.card) } : {}),
       publicMetadata: {
         selectionIndex: index,
         selectedCount: 1,
@@ -497,6 +514,8 @@ function projectChooseAttack(prompt, state, actorSeat, choices, choiceByToken) {
         kind: 'attack',
         label: (printing(card) ?? ('Pokémon ' + (index + 1))) + ' — ' + attack.name,
         ...(printing(card) ? { printing: printing(card) } : {}),
+        ...(visibility.isOwnerVisible && printing(card) ?
+          { printingIdentity: printingIdentity(card) } : {}),
         publicMetadata: {
           choiceIndex: index,
           sourceAttack: attack.name,
@@ -590,6 +609,8 @@ function projectSimplePrompt(prompt, state, choices, choiceByToken) {
         kind: 'card-order-item',
         label: printing(cards[index]) ?? ('Card ' + (index + 1)),
         ...(printing(cards[index]) ? { printing: printing(cards[index]) } : {}),
+        ...(visibility.isOwnerVisible && printing(cards[index]) ?
+          { printingIdentity: printingIdentity(cards[index]) } : {}),
         publicMetadata: {
           selectionIndex: index,
           selectedCount: 1,
@@ -695,6 +716,11 @@ function projectAttachEnergyPrompt({
       addChoice(choices,choiceByToken,rawResult,{
         kind:'energy',
         printing:printing(energy)??energy.name,
+        ...(printing(energy)?{printingIdentity:printingIdentity(energy)}:{}),
+        ...(printing(target.pokemon)?{
+          targetPrinting:printing(target.pokemon),
+          targetPrintingIdentity:printingIdentity(target.pokemon)
+        }:{}),
         label:'Attach '+(printing(energy)??energy.name)+' to Bench '+(target.index+1)+
           ': '+(printing(target.pokemon)??target.pokemon.name??'Psychic Pokemon'),
         publicMetadata:{
