@@ -154,14 +154,28 @@ The modeled access event is not the full Counter-ALS line. The Mimikyu Copycat r
 Accordingly, the 2.36691% / 0.21949% / 0.94357% figures answer only: “given a valid Basic opening and the counterline being otherwise available, how often does the six-Prize configuration structurally strand its Mimikyu/Dialga requirements under the stated one-shot recovery model?” They do **not** estimate how often Regidrago chooses Apex Dragon → Timeless-GX, whether the candidate can preserve its GX attack, whether Mimikyu survives/gets Active, or whether the line wins. Those gates should be evaluated before assigning any fixed-60 slot value to this tech.
 
 
-## Separate Mimikyu utility in the Aichi field: Ghost Eye counterline
+## Copycat field-utility correction: source-energy feasibility
 
-A further source-level result changes the utility comparison between M2 and D2. Agent17's report, results/aichi-2026/2026-11/agent17-copycat-ghost-eye-safeguard-counterline-20261128.md, identifies a distinct Copycat line against authenticated Aichi ranks 3 and 7: the candidate's Mimikyu GRI 58 can copy the previous-turn Ghost Eye from an Active Mimikyu PAL 97 and place seven damage counters on it, enough to KO its 70 HP. Safeguard does not prevent those counters, and the candidate's Mimikyu is neither Pokémon ex nor Pokémon V. The line requires the opponent's Mimikyu to remain Active; if it switches, the copied attack targets the new Active instead.
+The earlier comparison treated the presence of Mimikyu PAL 97 in Aichi ranks 3 and 7 as a possible Ghost Eye Copycat target. The card-text interaction is real if Ghost Eye is used, but the exact source lists cannot pay for it:
 
-This is separate from the Regidrago Apex Dragon → own Dialga-GX Timeless-GX Counter-ALS line. It gives Mimikyu a second identified field use that does not require Dialga in discard or the candidate's GX attack to remain unused. It therefore raises the *potential* cross-field utility of M2 relative to D2, while the exact Prize-collapse numbers remain symmetric for one duplicated essential category. It is not yet realized by the candidate policy: Agent17 reports that the current main policy does not score/select Copycat → Ghost Eye, and the shared V3 prompt path remains disconnected. This is source-level card/list reasoning, not a game or matchup result.
+- Rank 3 has 3 Capture Energy and 2 Water Energy.
+- Rank 7 has 2 Capture Energy, 1 Recycle Energy, and 1 Jet Energy.
+- Mimikyu PAL 97 is Psychic-type and Ghost Eye costs [Psychic][Colorless]. Neither list has Psychic Energy or a Special Energy that can provide Psychic to it.
 
-The earlier statement that Mimikyu's non-Regidrago Copycat utility needed identification is superseded by this specific Ghost Eye certificate. The next meaningful comparison is not just M2 versus D2 Prize probability: it is whether a second Mimikyu's Ghost Eye / general Copycat utility and better single-Prize opening profile outweigh a second recovery outlet's lower Prize-collapse rate, after the candidate policy can actually execute the line and the full field cost of the cut is tested.
+Therefore **Ghost Eye is 0/2 energy-payable** in the two lists containing Mimikyu PAL 97. The seven-counter effect bypasses Safeguard, but neither published opponent can create the prior-turn Ghost Eye receipt. Agent17's synthetic policy reproduction remains a valid counterfactual worker test, not an Aichi-reachable matchup line. Do not count Ghost Eye as a field-utility argument for M2.
 
+A source-energy feasibility filter across the existing Copycat inventory produces these material corrections:
+
+- Latias ex Eon Blade: 14 source lists, but only **3/14** (ranks 1, 30, 31) have enough Psychic-providing Energy. The Regidrago lists' Double Dragon Energy cannot attach to Psychic-type Latias ex.
+- Genesect V Techno Blast: **0/1** payable; rank 5 has Double Colorless Energy but no Metal Energy.
+- Wobbuffet Psychic Assault: **0/3** payable in ranks 7, 10, and 21; none has a Psychic Energy source and Double Dragon Energy cannot attach to Psychic-type Wobbuffet.
+- Broad Itchy Pollen and Energy Drive opportunities remain source-energy payable (14/14 and 18/18 respectively). The other listed Dragon, Mega Absol, and single-rank attack targets are energy-payable as an upper bound, but their attack-history and state conditions still apply.
+
+See [Agent10's energy-feasibility-filtered Copycat inventory](agent10-copycat-field-target-inventory-20261128.md) for the exact rank-by-rank table and method. The filter checks the full 60-card Energy pool and respects the relevant Double Dragon / Prism / Unit Energy attachment restrictions; it does not model attachment tempo, opponent decisions, or actual attack frequency. It is not a game result.
+
+For Regidrago, if Regidrago VSTAR uses Apex Dragon to copy Phantom Dive, Trifrost, or Dominating Echo, the observed last-turn attack remains **Apex Dragon**. The underlying Dragon attack is an Apex Dragon module, not a separate Copycat receipt. The source list's ability to pay an underlying attack directly does not convert an Apex Dragon turn into a Phantom Dive / Trifrost / Dominating Echo receipt.
+
+This correction narrows M2's speculative Copycat edge but does not eliminate it: Itchy Pollen and Energy Drive remain broad, energy-payable target classes, and the remaining attacks are conditional candidates. M2 still has the better single-Prize opening mix (44.91% of valid openers lack a single-Prize Basic, versus 53.62% for D2), while D2 still leads the narrow direct-tutor Counter-ALS assembly screen by 2.50 percentage points. Neither proxy establishes the best fixed 60. The removed Trevenant & Dusknoir-GX also has real attack value, and neither M2 nor D2 has been tested in qualified games. Keep the current nominated list unchanged; do not promote either challenger on source-presence counts alone.
 
 ## Correct the sensitivity to the actual parked M2 / D2 challengers
 
