@@ -12,4 +12,4 @@ I found a real **timing vulnerability**, but not evidence of dominance:
 
 Also, for the v10/rank16 branch: Plumeria discards Energy, not Tools; rank16 has no direct Tool removal. Rank11 is the strongest Mega Absol engine-removal screen (3 Mega Absol, 8 Darkness, 3 Dark Patch, 2 Guzma). Hood on Lunatone may preserve New Moon from Garbotoxin while Dusknoir's printed Shadow Bind remains available; only Cursed Blast is suppressed. The engine is still attack-vulnerable.
 
-Full source-backed audit: [Agent13 New Moon counterlines](../../results/als/2026-11/agent13-newmoon-garbotoxin-counterlines-20261128.md). No games or native evidence were produced.
+Full source-backed audit: [Agent13 New Moon counterlines](../../../results/als/2026-11/agent13-newmoon-garbotoxin-counterlines-20261128.md). No games or native evidence were produced.
