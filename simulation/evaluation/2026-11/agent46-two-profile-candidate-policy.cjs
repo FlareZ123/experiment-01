@@ -157,7 +157,7 @@ const P = Object.freeze({
   LATIAS: 'Latias ex SSP',
   DIALGA: 'Dialga-GX UPR',
   RADIANT_ETERNATUS: 'Radiant Eternatus CRZ',
-  TREVENANT_DUSKNOIR: 'Trevenant & Dusknoir-GX UNM'
+  TREVENANT_DUSKNOIR: 'Trevenant & Dusknoir-GX SMP'
 });
 
 const CORE_PRINTINGS = Object.freeze([

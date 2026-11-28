@@ -3239,3 +3239,21 @@ paired('Agent46: Energy Drive damage uses attached-card counts in both direction
   assert.equal(worker.__test.attackBaseDamage(lele,lele.attacks[0],ddeView,
     {...regidrago,energies:null}),null);
 });
+
+
+paired('Agent46: SMP217 Trevenant is protected from Mysterious Treasure hand discard',(seat,profile)=>{
+  const trev='Trevenant & Dusknoir-GX SMP 217';
+  const psychic='Psychic Energy MEE';
+  const treasure='Mysterious Treasure FLI';
+  const mimikyu='Mimikyu GRI 97';
+  const view=observation(seat,{active:v([P,P,P]),opponentActive:defender(),
+    ownHand:[trev,psychic]});
+  assert.deepEqual(decide(profile,cardPrompt(seat,view,treasure,
+    'Mysterious Treasure','hand',[trev,psychic])),mult('card-1'));
+
+  // The core one-of remains protected, but an expendable alternate answer
+  // remains a legal lower-value discard.
+  view.ownHand=[trev,mimikyu];view.ownPublic.handCount=2;
+  assert.deepEqual(decide(profile,cardPrompt(seat,view,treasure,
+    'Mysterious Treasure','hand',[trev,mimikyu])),mult('card-1'));
+});
