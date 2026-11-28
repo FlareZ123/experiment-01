@@ -2,6 +2,17 @@
 
 const assert=require('node:assert/strict');
 
+// Pinned Twinleaf CardType ordinals 0-12 are the stable public energy names.
+// Unknown/special ordinals remain numeric so strict v5 validation fails closed.
+const PINNED_CARD_TYPE_NAMES=Object.freeze([
+  'Any','Grass','Fire','Water','Lightning','Psychic','Fighting',
+  'Darkness','Metal','Colorless','Fairy','Dragon','None'
+]);
+function canonicalCardType(type){
+  return Number.isSafeInteger(type)&&type>=0&&type<PINNED_CARD_TYPE_NAMES.length
+    ? PINNED_CARD_TYPE_NAMES[type] : type;
+}
+
 /** @param {object} card @returns {string} */
 const printing=card=>{
   assert.ok(typeof card?.fullName==='string'&&card.fullName.length>0);
@@ -61,13 +72,13 @@ function visiblePokemon(slot){
       subtypes:[],
       // Card.tags is the pinned printed CardTag[] getter, detached as strings.
       tags:[...printedTags],
-      types:[...(pokemon.cardType??[])],
-      retreatCost:[...(pokemon.retreat??[])],
+      types:(pokemon.cardType??[]).map(canonicalCardType),
+      retreatCost:(pokemon.retreat??[]).map(canonicalCardType),
       weakness:(pokemon.weakness??[]).map(weakness=>({
-        type:weakness.type,value:weakness.value??null
+        type:canonicalCardType(weakness.type),value:weakness.value??null
       })),
       resistance:(pokemon.resistance??[]).map(resistance=>({
-        type:resistance.type,value:resistance.value
+        type:canonicalCardType(resistance.type),value:resistance.value
       }))
     },
     // Public temporary restrictions must be visible to an attack/retreat
@@ -95,7 +106,7 @@ function visiblePokemon(slot){
     tools:slot.tools.map(printing),
     toolIdentities:printingIdentities(slot.tools),
     attacks:pokemon.attacks.map(attack=>({
-      name:attack.name,cost:[...attack.cost],
+      name:attack.name,cost:attack.cost.map(canonicalCardType),
       damage:attack.damage??null,
       damageCalculation:attack.damageCalculation??null,
       text:attack.text??null,
@@ -172,7 +183,7 @@ function publicPlayer(player,hidePokemon=false){
       attackLockTurnsRemaining:player.cannotAttackTurnsRemaining??0,
       attackMaxEnergy:player.cannotAttackMaxEnergy??null,
       attackMaxEnergyTurnsRemaining:player.cannotAttackMaxEnergyTurnsRemaining??0,
-      ignoreAttackCostCardTypes:[...(player.ignoreAttackCostCardTypes??[])],
+      ignoreAttackCostCardTypes:(player.ignoreAttackCostCardTypes??[]).map(canonicalCardType),
       ignoreAttackCostTurnsRemaining:player.ignoreAttackCostTurnsRemaining??0,
       cannotUseGXAttacks:player.cannotUseGXAttacks===true,
       pokemonPlayLocked:player.cannotPlayPokemonCards===true,
