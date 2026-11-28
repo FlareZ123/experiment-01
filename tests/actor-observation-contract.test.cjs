@@ -633,6 +633,14 @@ test('v5 raw tags preserve old and modern Mega identities separately from numeri
     tags:['Tag Team','GX'],subtypes:['Basic','TAG TEAM','GX']
   });
   state.players[0].bench[0]=trevenantSlot;
+  const ultraBeastSlot=pokemon('Pheromosa & Buzzwole-GX UNB');
+  const ultraBeast=ultraBeastSlot.getPokemonCard();
+  Object.assign(ultraBeast,{
+    name:'Pheromosa & Buzzwole-GX',fullName:'Pheromosa & Buzzwole-GX UNB',
+    set:'UNB',setNumber:'1',stage:2,
+    tags:['GX','Tag Team','Ultra Beast'],subtypes:['Basic','TAG TEAM','GX','Ultra Beast']
+  });
+  state.players[1].bench[0]=ultraBeastSlot;
   const view=actorObservation(state,0);
   assert.deepEqual(view.ownPublic.active.printingIdentity,{set:'FLF',setNumber:'79'});
   assert.deepEqual(view.ownPublic.active.printed.tags,['EX','Mega EX']);
@@ -645,6 +653,8 @@ test('v5 raw tags preserve old and modern Mega identities separately from numeri
   assert.deepEqual(view.ownPublic.bench[0].printed.tags,['Tag Team','GX'],
     'pinned Trevenant & Dusknoir-GX source order is preserved, not normalized');
   assert.deepEqual(view.ownPublic.bench[0].printed.subtypes,[]);
+  assert.deepEqual(view.opponentPublic.bench[0].printed.tags,['GX','Tag Team','Ultra Beast']);
+  assert.deepEqual(view.opponentPublic.bench[0].printed.subtypes,[]);
   assert.doesNotThrow(()=>protocol.validateActorObservation(view,0,{
     requireCanonicalCardTypes:true,requirePrintedTags:true,requireNativeStage:true
   }));
