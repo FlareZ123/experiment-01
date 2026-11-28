@@ -47,7 +47,7 @@ The producer emitted this relevant receipt:
 
 The actual v3 `validatePublicEventReceipt(receipt, view)` accepted it. The v3 protocol validates `priorOpponentTurnKO.any/byAttack` as nullable Booleans independently of `opponentLastTurnTurn`; when attack history is `null`, it requires the attack-turn stamp to be `null`, but it does not require a KO-turn stamp. See protocol lines 695–728 and producer lines 141–153.
 
-The actual two-profile worker was then called with a root frontier containing only the tested card and `pass`. The synthetic observation used `globalTurn=8`, actor seat 0 or 1, one card in hand, deck count 30, and opponent hand count 7. The stale-v3 receipt above was supplied unchanged. A paired known-empty control changed only `priorOpponentTurnKO.any` to `false`.
+The actual two-profile worker was then called with a root frontier containing only the tested card and `pass`. The synthetic observation used `globalTurn=8`, actor seat 0 or 1, one card in hand, deck count 30, and opponent hand count 7. The stale-v3 receipt above was supplied unchanged. A paired known-empty control changed only `priorOpponentTurnKO.any` to `false`. In the complete 24-row matrix below, every row invokes the actual producer with the corresponding actor seat and owner-Active projection, validates that generated receipt with the strict v3 protocol, and passes that exact receipt unchanged to the worker.
 
 ### Results
 
@@ -80,7 +80,7 @@ All 24 decisions below were reproduced, across both fixed profiles and both phys
 | Lockbridge | 1 | Raihan | true | accepted | play |
 | Lockbridge | 1 | Raihan | false | accepted | pass |
 
-This establishes a real worker-level consequence: the un-stamped v3 Boolean changes the policy decision for Unfair Stamp, Teammates, and Raihan. The Raihan root path was separately executed with a Shadow Rider VMAX at two Psychic Energy, a Psychic Energy in discard, and Max Geist becoming payable after Raihan's attachment; the stale `any=true` receipt selected Raihan while the `any=false` control passed, across both profiles and seats. This Raihan run used the actual v3 producer and validator with a matching owner-Active projection, so its eight paired receipts were protocol-accepted as well. The same raw Boolean also gates Battle Compressor → Raihan routes and the `missingStamp` compressor-criticality path (current worker lines 2160–2169, 3886, 3930, and 3946); those compressor sub-branches were confirmed by source inspection, not individually executed in this reproduction.
+This establishes a real worker-level consequence: the un-stamped v3 Boolean changes the policy decision for Unfair Stamp, Teammates, and Raihan. The Raihan root path was separately executed with a Shadow Rider VMAX at two Psychic Energy, a Psychic Energy in discard, and Max Geist becoming payable after Raihan's attachment; the stale `any=true` receipt selected Raihan while the `any=false` control passed, across both profiles and seats. The Raihan rows use the same actual producer→validator→worker path with a matching Shadow Rider VMAX owner-Active projection. The same raw Boolean also gates Battle Compressor → Raihan routes and the `missingStamp` compressor-criticality path (current worker lines 2160–2169, 3886, 3930, and 3946); those compressor sub-branches were confirmed by source inspection, not individually executed in this reproduction.
 
 ### Exact-head recheck after successor update
 
