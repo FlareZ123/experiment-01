@@ -15,7 +15,7 @@ const printing=card=>{
  * remain untouched rather than being guessed.
  */
 const NATIVE_CARD_TYPE_LABELS=Object.freeze([
-  'Any','Grass','Fire','Water','Lightning','Psychic','Fighting','Dark',
+  'Any','Grass','Fire','Water','Lightning','Psychic','Fighting','Darkness',
   'Metal','Colorless','Fairy','Dragon','None'
 ]);
 function printedCardType(value){
@@ -159,7 +159,7 @@ function publicPlayer(player,hidePokemon=false){
       attackLockTurnsRemaining:player.cannotAttackTurnsRemaining??0,
       attackMaxEnergy:player.cannotAttackMaxEnergy??null,
       attackMaxEnergyTurnsRemaining:player.cannotAttackMaxEnergyTurnsRemaining??0,
-      ignoreAttackCostCardTypes:[...(player.ignoreAttackCostCardTypes??[])],
+      ignoreAttackCostCardTypes:printedCardTypes(player.ignoreAttackCostCardTypes),
       ignoreAttackCostTurnsRemaining:player.ignoreAttackCostTurnsRemaining??0,
       cannotUseGXAttacks:player.cannotUseGXAttacks===true,
       pokemonPlayLocked:player.cannotPlayPokemonCards===true,
