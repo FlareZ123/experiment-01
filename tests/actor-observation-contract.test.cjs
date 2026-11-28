@@ -617,6 +617,7 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
   ownActive.setNumber='71';
   ownActive.stage=2;
   ownActive.tags=['GX','TAG TEAM'];
+  ownActive.subtypes=['Basic']; // synthetic legacy field is not native PokemonCard metadata
   const ownEnergy=state.players[0].active.energies.cards[0];
   ownEnergy.set='SVE';
   ownEnergy.setNumber='59';
@@ -650,6 +651,8 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
   assert.deepEqual(view.ownPublic.active.printingIdentity,{set:'UNM',setNumber:'71'});
   assert.equal(view.ownPublic.active.printed.stage,2,
     'native Stage enum remains separate and numeric');
+  assert.deepEqual(view.ownPublic.active.printed.subtypes,[],
+    'the pinned PokemonCard has no subtypes field; synthetic aliases are ignored');
   assert.deepEqual(view.ownPublic.active.printed.tags,['GX','TAG TEAM'],
     'native Card.tags remains a distinct printed-tag channel');
   assert.deepEqual(view.ownPublic.active.evolutionPrintingIdentities,
