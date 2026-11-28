@@ -8,7 +8,7 @@ const protocol=require('../simulation/evaluation/2026-11/agent49-policy-protocol
 function card(fullName){
   const name=fullName.replace(/ (?:BKP|LTR|GRI|TEU|UNM|SIT|CRE|MEE|SVE|PHF|BKT|FCO)$/,'');
   return {fullName,name,set:null,setNumber:null,tags:[],hp:210,
-    attacks:[{name:'Printed Attack',cost:['PSYCHIC','COLORLESS']}],
+    attacks:[{name:'Printed Attack',cost:[5,9]}],
     powers:[{name:'Printed Ability'}]};
 }
 /** @param {string} fullName */
@@ -54,7 +54,7 @@ test('genuine owner/public printing identities, amounts and detached shape',()=>
   assert.equal(v.opponentPublic.active.printing,'Garbodor BKP');
   assert.deepEqual(v.opponentPublic.active.tools,['Float Stone BKT']);
   assert.deepEqual(v.opponentPublic.active.attacks[0].cost,
-    ['PSYCHIC','COLORLESS']);
+    ['Psychic','Colorless']);
   assert.deepEqual(v.opponentPublic.handCount,1);
   assert.equal(v.opponentPublic.prizeCount,1);
   assert.equal(v.opponentPublic.publicHand,null);
