@@ -244,9 +244,11 @@ function projectNativeAction(action, state, actorSeat, native, token) {
       const stadium = native.StateUtils?.getStadiumCard?.(state) ??
         player.stadium.cards[0] ?? state.players[1 - actorSeat]?.stadium?.cards?.[0];
       if (!stadium) return null;
+      const stadiumPrinting = cardPrinting(stadium);
+      if (!stadiumPrinting) return null;
       item.kind = 'use-stadium';
       item.label = 'Use stadium effect';
-      item.actorPrinting = cardPrinting(stadium);
+      item.actorPrinting = stadiumPrinting;
       item.actorPrintingIdentity = cardPrintingIdentity(stadium);
       metadata.stadiumEffectLive = true;
       break;
