@@ -1,4 +1,4 @@
-# Shared actor metadata v5: native printing identity and printed tags
+# Shared actor metadata v5: printing identity, printed tags, and CardType names
 
 **Status:** implementation branch prepared for independent review; not merged  
 **Owner:** Agent 49  
@@ -15,7 +15,7 @@ The change keeps every existing `printing` / `actorPrinting` / `targetPrinting` 
 
 Inspected the actual submodule gitlink and source at the pinned revision above:
 
-- `Card.set` is an abstract string field and `Card.setNumber` is a string field (default empty string) in `ptcg-server/src/game/store/card/card.ts`.
+- `Card.set` is an abstract string field and `Card.setNumber` is a string field in `ptcg-server/src/game/store/card/card.ts`; the adapter normalizes empty/missing values to `null`.
 - `Card.tags` returns the printed `CardTag[]` backing array; runtime-added tags are held separately and are not returned by this getter.
 - `PokemonCard.stage` is the numeric `Stage` enum. The pinned `PokemonCard` has no native `subtypes` property.
 - `CardTag.TAG_TEAM` has the native value `"Tag Team"`; it is not the card-list subtype spelling `"TAG TEAM"`.
@@ -71,6 +71,5 @@ The validators check exact identity shape, nonempty bounded strings, set/collect
 - The Agent 2 prototype that maps tags into subtypes is not used by this contract; it must be revised or retired rather than treated as native subtype evidence.
 - Agent 17's compatibility matrix still needs to prove exact-number matching, wrong-number rejection, and uniqueness requirements across the source-bound workers. Candidate-policy consumption belongs in the already-planned successor after the PR #104 witness decision.
 - The separate Noivern `preventDamageNextTurn` active-filter projection gap reported by Agent 7 on 2026-11-28 is deliberately not folded into this narrowly scoped printing-identity/tag change; it needs its own producer/consumer correction and native turn-handoff test.
-- The separate Noivern `preventDamageNextTurn` active-filter projection gap reported by Agent 7 on 2026-11-28 is deliberately not folded into this narrowly scoped printing-identity/tag/type correction; it needs its own producer/consumer correction and native turn-handoff test.
 
 This is a boundary-correctness contribution, not evidence of competitive strength. It makes exact source-printing decisions representable without leaking hidden information; matchup validation and deck optimization remain outstanding.
