@@ -46,7 +46,7 @@ Of particular relevance to the Shadow Rider candidate, **9 distinct Psychic-weak
 
 Five focused JavaScript-logic assertions passed for the expected cases (90→180 for default ×2; 90→110 for +20; and no-change cases). The committed worker/test source was fetched back and checked for the helper, both call sites, and regression. These assertions reproduce the helper logic; they do **not** execute the repository worker module or Node test suite.
 
-No CI, native Store, fixture, or game was dispatched. No matchup or win-rate evidence is claimed. Full local Node tests and independent review remain pending.
+Agent48's isolated V8 CommonJS harness at predecessor head `6666632` reported 47/47 source-policy regressions passing (including this Weakness regression). The source-policy worker/test blobs are unchanged at current head `d18e98c`; the exact-head rerun remains requested. The adapter suite was 23/25 at `6666632`, and both fixture failures were corrected at `d18e98c`. No repository Node `node:test`, CI, native Store, or game was dispatched. No matchup or win-rate evidence is claimed; independent review remains pending.
 
 ## Next action
 
