@@ -31,7 +31,8 @@ function test(change,status,reason){
 let r=test(null,'terminal-candidate','BLAST_SELFKO_ENABLES_COUNTER_CATCHER_FOR_WIN');
 assert.equal(r.terminalMode,'all-prizes');
 assert.equal(r.firstAction.targetToken,'bench-mega');
-assert.equal(r.projectedPrizes.ownAfterTargetKO,0);
+assert.equal(r.projectedPrizes.ownAfterTargetKO,3);
+assert.equal(r.projectedPrizes.opponentAfterTargetKO,0);
 assert.equal(r.projectedPrizes.opponentAfterSelfKO,2);
 assert.equal(r.proposedDamage.total,330);
 assert.equal(r.conditionalContinuation.length,3);
@@ -54,7 +55,10 @@ test(x=>x.public.benchTargets[0].remainingHp=130,'blocked',
  'NO_CERTIFIED_POST_SELFKO_GUST_TERMINAL');
 test(x=>x.public.benchTargets[0].blastCountersApply=false,'blocked',
  'NO_CERTIFIED_POST_SELFKO_GUST_TERMINAL');
-test(x=>x.public.benchTargets[0].prizeValue=2,'blocked',
+r=test(x=>x.public.benchTargets[0].prizeValue=2,'terminal-candidate');
+assert.equal(r.projectedPrizes.opponentAfterSelfKO,2);
+assert.equal(r.projectedPrizes.opponentAfterTargetKO,0);
+test(x=>x.public.benchTargets[0].prizeValue=1,'blocked',
  'NO_CERTIFIED_POST_SELFKO_GUST_TERMINAL');
 test(x=>x.combat.allPostGustEffectsCertified=false,'blocked',
  'POST_GUST_ATTACK_UNCERTIFIED');
@@ -79,6 +83,6 @@ r=test(x=>{
  }];
 },'terminal-candidate');
 assert.equal(r.conditionalContinuation[2].name,'Night Watch');
-assert.equal(count,21);
+assert.equal(count,22);
 console.log('Agent22 selfKO-enabled Counter Catcher: '+count+
  ' synthetic actor contracts passed');
