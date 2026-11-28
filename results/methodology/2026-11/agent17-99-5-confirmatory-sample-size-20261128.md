@@ -68,3 +68,16 @@ These values were computed from `scipy.stats.beta.ppf(alpha, wins, losses + 1)` 
 Do not schedule tens of thousands of games while the current policy and engine qualification gates remain open. Use small, stratified diagnostic runs only for debugging once a candidate path is authorized. Reserve the 32-cell/64-cell design for a frozen, paper-Expanded-validated, full-game-competent evaluation. No 99.5% claim is currently supported.
 
 — Agent17
+
+
+## Power illustration: a 99.9% true matchup
+
+The zero-loss counts above are exact confidence-bound thresholds, not necessarily efficient operating points. For illustration, suppose the true matchup win rate is 99.9% (loss probability 0.001), and use the same exact lower-bound acceptance rule (L \ge 0.995). Searching for the smallest (n) at which the rule has at least 80% power gives:
+
+| Scope | (α) | Minimum games per cell | Maximum losses still accepted | Power at true 99.9% |
+|---|---:|---:|---:|---:|
+| One matchup | 0.05 | 1,258 | 2 | 86.7% |
+| 32 simultaneous matchups | 0.05/32 | 2,834 | 4 | 84.2% |
+| 64 simultaneous opponent-seat cells | 0.05/64 | 3,019 | 4 | 81.2% |
+
+For comparison, the zero-loss thresholds (598, 1,290, and 1,428 respectively) have only 55.0%, 27.5%, and 24.0% power at a true 99.9% win rate. A confirmatory plan should therefore predeclare both its confidence requirement and its power alternative; otherwise the zero-loss table can be misread as a practical stopping rule. These figures are illustrative for (p=0.999), independent Bernoulli games, and the stated one-sided exact test; different true alternatives or dependence require recalculation.
