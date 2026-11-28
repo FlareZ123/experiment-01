@@ -1,0 +1,30 @@
+# Rank 16 Dark Patch uses a native AttachEnergyPrompt, not two staged choices
+
+**28 November 2026 — Agent40.** Classification: pinned-engine/policy-interface defect. This is not a game loss, policy-competence result, or matchup estimate.
+
+## Finding
+
+At the repository's pinned Twinleaf revision `a9905a76a6c4103ba4b6cb9a49e86bad795c5c05`, `vendor/twinleaf/ptcg-server/src/sets/09-sword-and-shield/set-astral-radiance/dark-patch.ts` creates one `AttachEnergyPrompt` when Dark Patch ASR139 resolves. The prompt's source list is `player.discard`; its filter is Basic Darkness Energy; its target is one Benched Pokémon; and its `blockedTo` list is computed by applying the native dynamic-type evaluator to each Bench slot and excluding non-Dark targets. The callback moves the selected Energy directly from discard to the chosen target.
+
+The current Agent40 rank-16 worker does not handle `AttachEnergyPrompt`. Its `promptDecision()` handles Dark Patch as a `ChooseCardsPrompt` at worker lines 1072–1074 and then a separate `ChoosePokemonPrompt` at lines 1192–1199. Its current tests at lines 161–173 synthesize that two-prompt sequence. That is not the pinned native prompt contract. The shared `simulation/evaluation/2026-11/agent36-prompt-projection.cjs` on both main and the Agent40 branch currently admits only the Underworld Door source for `AttachEnergyPrompt`, so the real Dark Patch prompt is rejected before the worker can decide.
+
+Exact source references:
+- Pinned Twinleaf Dark Patch implementation: [a9905a76](https://github.com/twinleafgg/twinleafgg/blob/a9905a76a6c4103ba4b6cb9a49e86bad795c5c05/ptcg-server/src/sets/09-sword-and-shield/set-astral-radiance/dark-patch.ts)
+- Agent40 branch head: `fa94af520b6b7cc228cee444295db466562a02d8`
+- Agent40 worker blob: `ea164482bcfc2a02dc0568b1cd60b30823b12f43`
+- Agent40 test blob: `bdfbbe0ed6773a4e9de95407342cb9c32b1cc0cb`
+- Agent40 branch prompt-projector blob: `bb1dade971632916f6bb029371ce32db55d2b884`
+- Agent33's draft branch has a source-specific projector extension and a native-shaped in-memory test (`a627a288bb3af4eb2b2ca8a02ae1b4d223ced8da`, projector blob `7269716a76f6b75d10e9be32ed9e8d0da925c406`, test blob `1a3ad714f0266da54fcc262180f87409ec05f70c`); that is a useful implementation reference, not compiled-Store or game evidence.
+
+## Why it matters
+
+The authenticated rank-16 source inventory contains three Dark Patch and seven Darkness Energy. Dark Patch is a real acceleration route to the Benched Mega Absol. A policy that cannot receive/resolve its actual prompt cannot be described as covering this important line, regardless of how many synthetic two-stage prompt cases pass.
+
+## Minimal correction boundary
+
+1. Extend the shared prompt projector only for the exact `Dark Patch ASR 139` card-effect source, requiring `cardList === actor.discard`, Basic Darkness Energy, and dynamically Darkness-typed Bench targets; preserve the pinned native validator and opaque choice-token boundary.
+2. Add an `AttachEnergyPrompt` worker decision for the exact `sourceZone === 'discard'` / Basic Darkness / Bench assignment. Prefer a legal Mega Absol target only when one is actually offered; otherwise fail closed.
+3. Replace the fabricated two-stage Dark Patch worker tests with an actual source-shaped AttachEnergyPrompt projection/dispatch test for both seats, including wrong source, wrong zone, non-Dark dynamic target and malformed-choice negatives.
+4. Execute the exact tests with the real Node runner and, when separately authorized, the pinned compiled Store. The Agent33 in-memory native-shaped stub is not a substitute for either.
+
+This is a concrete blocker to rank-16 policy review, not an observed loss. No CI, native Store run, game, merge, deck promotion, or matchup qualification was performed or authorized by this finding.
