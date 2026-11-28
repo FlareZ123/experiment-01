@@ -1,5 +1,7 @@
 'use strict';
 
+const {isCanonicalCardTypeName}=require('../../twinleaf/native-card-type-names.cjs');
+
 const INIT_SCHEMA = 'aichi-policy-worker-init-v2';
 const READY_SCHEMA = 'aichi-policy-worker-ready-v3';
 const REQUEST_SCHEMA = 'aichi-policy-request-v2';
@@ -342,6 +344,25 @@ function stringArray(value) {
   if (!Array.isArray(value) || value.length > 2048 ||
       value.some(item => typeof item !== 'string' || item.length > 512)) fail('BAD_STRING_ARRAY');
 }
+function cardTypeArray(value, requireCanonicalNames = false) {
+  if (!Array.isArray(value) || value.length > 2048) fail('BAD_CARD_TYPE_ARRAY');
+  for (const item of value) {
+    if (requireCanonicalNames) {
+      if (!isCanonicalCardTypeName(item)) fail('UNKNOWN_CARD_TYPE');
+    } else if (!(isCanonicalCardTypeName(item) ||
+        (Number.isSafeInteger(item) && item >= 0 && item <= 255))) {
+      fail('BAD_CARD_TYPE_ARRAY');
+    }
+  }
+}
+function cardTypeValue(value, requireCanonicalNames = false) {
+  if (requireCanonicalNames) {
+    if (!isCanonicalCardTypeName(value)) fail('UNKNOWN_CARD_TYPE');
+  } else if (!(isCanonicalCardTypeName(value) ||
+      (Number.isSafeInteger(value) && value >= 0 && value <= 255))) {
+    fail('BAD_CARD_TYPE');
+  }
+}
 function validatePrintingIdentity(value) {
   exactKeys(value, ['set', 'setNumber']);
   for (const key of ['set', 'setNumber']) {
@@ -489,7 +510,7 @@ function validateActionMetadata(value) {
   }
   return value;
 }
-function validatePokemonSlot(slot, allowConcealed) {
+function validatePokemonSlot(slot, allowConcealed, options = {}) {
   if (slot === null) return;
   if (!isRecord(slot)) fail('BAD_POKEMON_SLOT');
   if (allowConcealed && slot.concealed === true) {
@@ -517,15 +538,15 @@ function validatePokemonSlot(slot, allowConcealed) {
       validatePrintingIdentityArray(slot[identityKey], slot[printingKey]);
     }
   }
-  for (const key of ['subtypes', 'types', 'retreatCost']) {
-    if (!Array.isArray(slot.printed[key])) fail('BAD_PRINTED_ARRAY');
-    assertBoundedJson(slot.printed[key]);
-  }
+  stringArray(slot.printed.subtypes);
+  cardTypeArray(slot.printed.types, options.requireCanonicalCardTypes === true);
+  cardTypeArray(slot.printed.retreatCost, options.requireCanonicalCardTypes === true);
   for (const key of ['weakness', 'resistance']) {
     if (!Array.isArray(slot.printed[key])) fail('BAD_PRINTED_MODIFIERS');
     for (const row of slot.printed[key]) {
       exactKeys(row, ['type', 'value']);
-      if (!scalarOrNull(row.type) || !scalarOrNull(row.value)) fail('BAD_PRINTED_MODIFIER');
+      cardTypeValue(row.type, options.requireCanonicalCardTypes === true);
+      if (!scalarOrNull(row.value)) fail('BAD_PRINTED_MODIFIER');
     }
   }
   specialConditionArray(slot.specialConditions);
@@ -549,7 +570,7 @@ function validatePokemonSlot(slot, allowConcealed) {
         !(attack.text === null || typeof attack.text === 'string') ||
         typeof attack.gxAttack !== 'boolean' || typeof attack.barrage !== 'boolean' ||
         (attack.canUseOnFirstTurn !== undefined && typeof attack.canUseOnFirstTurn !== 'boolean')) fail('BAD_ATTACK_RECORD');
-    assertBoundedJson(attack.cost);
+    cardTypeArray(attack.cost, options.requireCanonicalCardTypes === true);
   }
   if (!Array.isArray(slot.abilityDetails)) fail('BAD_ABILITY_DETAILS');
   for (const ability of slot.abilityDetails) {
@@ -575,11 +596,11 @@ function validatePokemonSlot(slot, allowConcealed) {
     if (seen.size !== knownAbilityNames.size) fail('INCOMPLETE_ABILITY_SUPPRESSION_VIEW');
   }
 }
-function validatePublicPlayer(player, allowConcealed) {
+function validatePublicPlayer(player, allowConcealed, options = {}) {
   exactKeys(player, PLAYER_KEYS, PLAYER_OPTIONAL_KEYS);
-  validatePokemonSlot(player.active, allowConcealed);
+  validatePokemonSlot(player.active, allowConcealed, options);
   if (!Array.isArray(player.bench) || player.bench.length > 10) fail('BAD_BENCH');
-  for (const slot of player.bench) validatePokemonSlot(slot, allowConcealed);
+  for (const slot of player.bench) validatePokemonSlot(slot, allowConcealed, options);
   for (const key of ['stadium', 'discard', 'lostZone', 'resolvingSupporter']) stringArray(player[key]);
   for (const [identityKey, printingKey] of [
     ['stadiumIdentities', 'stadium'],
@@ -626,7 +647,8 @@ function validatePublicPlayer(player, allowConcealed) {
   }
   if (!(player.publicTurnRestrictions.attackMaxEnergy === null ||
       (Number.isSafeInteger(player.publicTurnRestrictions.attackMaxEnergy) && player.publicTurnRestrictions.attackMaxEnergy >= 0))) fail('BAD_PLAYER_RESTRICTION');
-  stringArray(player.publicTurnRestrictions.ignoreAttackCostCardTypes);
+  cardTypeArray(player.publicTurnRestrictions.ignoreAttackCostCardTypes,
+    options.requireCanonicalCardTypes === true);
   const stadiumSuppression=player.publicTurnRestrictions.stadiumAndToolHaveNoEffectTurnsRemaining;
   if (!(stadiumSuppression===null ||
       (Number.isSafeInteger(stadiumSuppression)&&stadiumSuppression>=0)))
@@ -635,7 +657,7 @@ function validatePublicPlayer(player, allowConcealed) {
     if (!Number.isSafeInteger(player[key]) || player[key] < 0) fail('BAD_PUBLIC_COUNT');
   }
 }
-function validateActorObservation(view, seat) {
+function validateActorObservation(view, seat, options = {}) {
   exactKeys(view, ACTOR_KEYS, ACTOR_OPTIONAL_KEYS);
   if (view.turnSeat !== undefined &&
       !(view.turnSeat === null || view.turnSeat === 0 || view.turnSeat === 1)) {
@@ -652,8 +674,8 @@ function validateActorObservation(view, seat) {
   if (view.ownHandIdentities !== undefined) {
     validatePrintingIdentityArray(view.ownHandIdentities, view.ownHand);
   }
-  validatePublicPlayer(view.ownPublic, false);
-  validatePublicPlayer(view.opponentPublic, view.phase === 0 || view.phase === 1);
+  validatePublicPlayer(view.ownPublic, false, options);
+  validatePublicPlayer(view.opponentPublic, view.phase === 0 || view.phase === 1, options);
   exactKeys(view.ownTurnResources, TURN_RESOURCE_KEYS);
   assertBoundedJson(view.ownTurnResources);
   if (view.ownerK1 !== null) {
@@ -1025,7 +1047,9 @@ function validateRequest(message, init, expectedSequence, seenRequestIds) {
   if (!Number.isSafeInteger(message.sequence) || message.sequence !== expectedSequence) fail('BAD_SEQUENCE');
   if (message.role !== init.role || message.seat !== init.seat) fail('ROLE_SEAT_CHANGED');
   if (!ACCEPTED_OBSERVATION_SCHEMAS.has(message.observationSchema)) fail('BAD_OBSERVATION_SCHEMA');
-  validateActorObservation(message.observation, init.seat);
+  validateActorObservation(message.observation, init.seat, {
+    requireCanonicalCardTypes: message.observationSchema === OBSERVATION_SCHEMA
+  });
   if (message.prompt !== null && message.observation.decisionKind !== 'owner-prompt') fail('PROMPT_ROOT_MISMATCH');
   if (message.prompt === null && message.observation.decisionKind === 'owner-prompt') fail('MISSING_PROMPT_PROJECTION');
   const prompt = validatePrompt(message.prompt, init.seat);
