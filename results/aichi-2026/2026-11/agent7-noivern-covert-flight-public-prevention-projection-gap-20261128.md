@@ -31,6 +31,12 @@ The current experimental 60 includes several Basic attackers, including Latias e
 
 This is a concrete false-terminal-risk in seven original opponent lists. It is **not** evidence that the candidate loses those matchups, and no win-rate or matchup result is claimed.
 
+## Important rules distinction: damage counters are not attack damage
+
+The supplied Advanced Player's Manual, section **C-07 (Put damage counters)**, states that counters placed by an attack effect are not treated as damage; neither Weakness, Resistance, nor damage-related effects on the Defending Pokémon apply. The pinned Noivern implementation is a `PreventDamageEffect` (not a general effect-prevention effect), and its native class comment likewise says it prevents attack damage.
+
+Therefore this finding is specifically about ordinary damage from Basic attackers. Do not blanket-veto every Basic attack effect when adding prevention metadata. For example, a copied Ghost Eye that puts seven damage counters is an effect-counter attack and is not stopped by Covert Flight, although the seven Noivern lists themselves do not contain PAL97 Mimikyu as the Ghost Eye source. A producer-level test should include both a Basic damage attack that is prevented and a counter-placement attack that is not.
+
 ## Recommended shared-boundary repair
 
 Keep the fix research-owned; do not patch the Twinleaf submodule.
