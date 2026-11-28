@@ -268,3 +268,14 @@ test('mismatched native EndTurnEffect owner is recorded as owner uncertainty, no
   assert.deepEqual(tracker.audit().uncertainOwnerTurns,[2]);
   uninstall();
 });
+
+
+test('fresh pinned Store turn zero covers the first actual player turn one',()=>{
+  const tracker=createKnockoutTurnTracker(0);
+  assert.equal(tracker.coveredFromTurn,1);
+  tracker.record({turn:1,victimPlayerId:'A',attackerPlayerId:'B',byAttack:true});
+  tracker.completeTurn(1,'B');
+  assert.deepEqual(tracker.snapshotWithTurn('A','B',2),{
+    turn:1,events:[{turn:1,victimPlayerId:'A',attackerPlayerId:'B',byAttack:true}]
+  });
+});
