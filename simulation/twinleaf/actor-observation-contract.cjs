@@ -33,6 +33,9 @@ const printingIdentities=cards=>cards.map(printingIdentity);
 function visiblePokemon(slot){
   const pokemon=slot.getPokemonCard();
   if(!pokemon)return null;
+  const printedTags=pokemon.tags??[];
+  assert.ok(Array.isArray(printedTags)&&printedTags.every(tag=>typeof tag==='string'),
+    'pinned Card.tags must be a string array');
   const powers=pokemon.powers;
   const abilitySuppressions=powers.every(power=>
     typeof power?.name==='string'&&power.name.length>0)?
@@ -57,7 +60,7 @@ function visiblePokemon(slot){
       // compatibility slot empty; never infer it from tags or Stage.
       subtypes:[],
       // Card.tags is the pinned printed CardTag[] getter, detached as strings.
-      tags:[...(pokemon.tags??[])],
+      tags:[...printedTags],
       types:[...(pokemon.cardType??[])],
       retreatCost:[...(pokemon.retreat??[])],
       weakness:(pokemon.weakness??[]).map(weakness=>({
