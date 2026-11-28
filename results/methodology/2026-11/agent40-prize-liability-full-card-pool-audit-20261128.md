@@ -94,7 +94,7 @@ for set_id in sorted(expanded_sets):
             counts[prize_count] += 1
         rules = " ".join(card.get("rules") or [])
         if re.search(
-            r"(?:can't|cannot|doesn't|does not)\\s+take\\s+(?:any\\s+)?Prize cards",
+            r"(?:can't|cannot|doesn't|does not)\s+take\s+(?:any\s+)?Prize cards",
             rules, re.I
         ):
             zero_prize.append((set_id, card.get("id"), card.get("name")))
