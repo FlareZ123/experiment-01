@@ -707,6 +707,9 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
   });
 
   const view=actorObservation(state,0);
+  ownActive.tags.push('Mega ex');
+  assert.deepEqual(view.ownPublic.active.printed.tags,['GX','Tag Team'],
+    'printed tags are copied and detached from the native Card.tags array');
   assert.deepEqual(view.ownHandIdentities,[{set:'PHF',setNumber:'92'}]);
   assert.deepEqual(view.ownPublic.active.printingIdentity,{set:'UNM',setNumber:'71'});
   assert.equal(view.ownPublic.active.printed.stage,2,
