@@ -70,3 +70,10 @@ The new contribution is the consolidated list-coverage map and the warning that 
 ## Current active candidate-policy admission status
 
 I inspected the active two-profile source on branch `agent46/two-profile-policy-successor-20261127-v2`, commit `fb2ace2230496f0d538e1a658ed08992cfd5118d`. Its `attackScore()` explicitly returns `-Infinity` for `Copycat` (line 1407), and later comments say Copycat is unadmitted / Mimikyu receives only residual Filch value (lines 2767 and 3302). Therefore none of this inventory is currently executable by that candidate policy. The target table is a card-text and authenticated-field opportunity map for a future admitted Copycat evaluator; it must not be counted as realized M2 strength until the policy owner admits the path and prompt/native tests pass.
+
+
+### Native composite already exists; the gap is candidate-policy integration
+
+A further repository check found Agent6's `tests/2026-11/agent6-funded-mimikyu-apex-composite.native.test.cjs`. It installs the declared Copycat-history, Mimikyu non-GX compatibility, multi-attack history, Agent7 previous-turn receipt and Agent34 actor-only root policy; it verifies a genuine prior Regidrago Apex Dragon receipt, paid Mimikyu promotion, Copycat root selection, Timeless-GX choice and native bonus-turn settlement. It also tests the one-Psychic Dimension Valley payment route. The fixture explicitly states that stage setup is direct and it is a mechanical integration test, not a natural-deal frequency or competitive full game. Agent6's `agent6-mimikyu-apex-paper-compatibility.native.test.cjs` separately checks scoped compatibility restoration.
+
+This changes the diagnosis: Twinleaf's controlled native composite and the public-history hooks already have meaningful tests. The remaining blocker is that Agent46's active two-profile candidate policy has not integrated/admitted that tested route: its `attackScore()` returns `-Infinity` for Copycat. Future work should reuse and extend the existing Agent6/Agent7/Agent34 components rather than rebuild another Copycat history hook. Full candidate-policy integration and full-game matchup evaluation remain outstanding.
