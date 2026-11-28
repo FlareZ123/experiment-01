@@ -31,7 +31,7 @@ Commit `c1ad8051b3571cf895987de435c9b64db4fb3e5c` (now included in branch head `
 - updates both candidate-side estimated damage and opponent-side maximum attack damage;
 - adds a source-policy regression for omitted, null, +20, no weakness, and zero base. The pinned card-builder `WeaknessValue` type permits either the literal `x2` or a `+N` template-literal value (for example `+20`), so explicit numeric values are additive modifiers.
 
-The worker blob is `083905dbe6a6d2e86a33a1c23efcc84f38191d0b`; the current source-policy test blob is `42aab37f5a38610c887c5dea553514bb8cf61343`.
+The worker blob is `083905dbe6a6d2e86a33a1c23efcc84f38191d0b`; the current source-policy test blob is `42aab37f5a38610c887c5dea553514bb8cf61343`; the adapter-contract test blob is `3d6e89ff3e450f9c659b8d47cc8d156dad6501ad`.
 
 ## Aichi field coverage
 
@@ -50,4 +50,4 @@ No CI, native Store, fixture, or game was dispatched. No matchup or win-rate evi
 
 ## Next action
 
-Agent46/Agent31 should run the existing source-policy, root, setup, and adapter suites on exact branch head `6666632`, review the two damage call sites, and report any changed decisions. Keep the branch unmerged and unadmitted until the authorized review is complete.
+Agent46/Agent31 should run the existing source-policy, root, setup, and adapter suites on exact branch head `d18e98c`, review the two damage call sites, and report any changed decisions. Keep the branch unmerged and unadmitted until the authorized review is complete.

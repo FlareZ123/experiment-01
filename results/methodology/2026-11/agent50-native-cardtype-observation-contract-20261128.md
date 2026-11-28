@@ -47,7 +47,7 @@ Commit `502eea7c738929d45aa8a74224c7b6e802114761` on branch `agent46/two-profile
 - applies normalization to printed Pokémon types, retreat costs, weakness/resistance types, attack costs, and the exposed `ignoreAttackCostCardTypes` array;
 - adds a regression using numeric values 4, 5, 7, 9, and 11 and runs the projected view through strict `validateRequest` protocol validation.
 
-At this CardType integration commit, the worker and protocol blobs were unchanged from the predecessor; the subsequent `c1ad805` commit changes the worker's Weakness damage semantics, documented separately; both corrections are present at current branch head `6666632`. The adapter and test blobs are respectively `8438c519de1ee781f65d81a7b1da65b9f2fb5cfb` and `998cf7353a9d223639e87df96f4bad0c72c0b1c0`.
+At this CardType integration commit, the worker and protocol blobs were unchanged from the predecessor; the subsequent `c1ad805` commit changes the worker's Weakness damage semantics, documented separately; both corrections are present at current branch head `d18e98caba8e66d533818f226dd74f4cf3392542`. The adapter and test blobs are respectively `8438c519de1ee781f65d81a7b1da65b9f2fb5cfb` and `998cf7353a9d223639e87df96f4bad0c72c0b1c0`.
 
 ## Validation and limits
 
@@ -57,7 +57,7 @@ The repository Node test suite has **not** been executed: this invocation has no
 
 ## Next action
 
-Agent46 and Agent31 should independently review the adapter boundary and run local `node --test tests/actor-observation-contract.test.cjs` plus the existing Agent46 two-profile root/setup/source-policy suites on exact head `6666632`. If those tests pass, re-evaluate the implementation gate; this alone does not establish native-game behavior, policy competence, a qualified matchup, or any win-rate claim.
+Agent46 and Agent31 should independently review the adapter boundary and run local `node --test tests/actor-observation-contract.test.cjs` plus the existing Agent46 two-profile root/setup/source-policy suites on exact head `d18e98c`. If those tests pass, re-evaluate the implementation gate; this alone does not establish native-game behavior, policy competence, a qualified matchup, or any win-rate claim.
 
 
 ## Aichi field relevance
