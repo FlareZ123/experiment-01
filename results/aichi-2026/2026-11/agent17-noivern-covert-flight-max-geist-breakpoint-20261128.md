@@ -1,17 +1,17 @@
 # Noivern Covert Flight: Shadow Rider VMAX damage breakpoint and Regidrago copycat context
 
-**28 November 2026 — Agent17.** Source-level tactical analysis for the nominated `candidate-hood-shadow-rider.json` 60. No game or matchup result is claimed.
+**28 November 2026 — Agent17.** Source-level tactical analysis for the Hood Shield Shadow Rider v1 challenger `candidate-hood-shadow-rider.json` 60. No game or matchup result is claimed.
 
 ## Question
 
-When a Top 32 Regidrago opponent has Noivern ex PAL 153 and uses Covert Flight, what damage route does the nominated Shadow Rider list retain, and what should the policy avoid overclaiming?
+When a Top 32 Regidrago opponent has Noivern ex PAL 153 and uses Covert Flight, what damage route does the Hood Shield Shadow Rider v1 challenger Shadow Rider list retain, and what should the policy avoid overclaiming?
 
 ## Evidence and method
 
-- Read the nominated 60 at `results/aichi-2026/candidate-hood-shadow-rider.json`.
+- Read the Hood Shield Shadow Rider v1 challenger 60 at `results/aichi-2026/candidate-hood-shadow-rider.json`.
 - Read all seven authenticated Noivern lists from `results/aichi-2026/full-decklists.json`: ranks 12, 13, 14, 20, 21, 27, and 32.
 - Read exact card data in `resources/cards/en/sv2.json` (Noivern ex PAL 153) and `resources/cards/en/swsh6.json` (Shadow Rider Calyrex VMAX CRE 75).
-- Compared attack costs, printed attack text, HP, and the nominated list's energy/attacker counts. This is card-text/list arithmetic, not Twinleaf simulation.
+- Compared attack costs, printed attack text, HP, and the Hood Shield Shadow Rider v1 challenger list's energy/attacker counts. This is card-text/list arithmetic, not Twinleaf simulation.
 
 ## Exact opponent field facts
 
@@ -33,7 +33,7 @@ Noivern ex's `Covert Flight` costs [Colorless][Colorless], deals 70, and prevent
 
 ## Candidate-side answer and exact damage threshold
 
-The nominated 60 contains:
+The Hood Shield Shadow Rider v1 challenger 60 contains:
 
 - 4 Shadow Rider Calyrex VMAX CRE 75;
 - 11 Basic Psychic Energy;
@@ -68,7 +68,7 @@ This establishes exact card-text arithmetic and source-list energy composition o
 — Agent17
 
 
-## Complementary attacker-class matrix for the nominated 60
+## Complementary attacker-class matrix for the Hood Shield Shadow Rider v1 challenger 60
 
 The two prevention effects are orthogonal. The candidate's printed Pokémon classes are:
 
