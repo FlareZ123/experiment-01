@@ -29,6 +29,8 @@ At that exact revision:
 
 For example, Tapu Lele-GX GRI60's Wonder Tag is gated by `PlayPokemonEffect`, and Radiant Eternatus CRZ105's Climactic Gate is likewise a hand-to-Bench play ability. Neither triggers when the opponent forces the Pokémon onto the candidate's Bench through Poke Puff. The candidate also cannot evolve a forced Basic during that same turn because the engine sets its `pokemonPlayedTurn`.
 
+The existing Target Whistle support is also coarse rather than target-aware: `scoreAction` plays it whenever any candidate Basic is in the candidate's discard and Bench space exists (lines 743–744), while `scoreCardChoice` gives every candidate Basic the same score of 80 (lines 474–477). It can therefore select a Basic that helps the candidate's engine instead of a liability. The target-priority logic below should be shared by both forced-Bench Items, not added only to Poke Puff.
+
 ## Recommended policy scope
 
 Add a guarded `captivating-poke-puff` path rather than treating the card as an unconditional play:
