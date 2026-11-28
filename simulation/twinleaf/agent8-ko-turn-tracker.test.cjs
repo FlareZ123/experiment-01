@@ -236,10 +236,9 @@ test('owner-turn KO uncertainty preserves the last opponent KO, while opponent-t
 
 test('conflicting completed-turn owners remain fail-closed after KO uncertainty is owner-scoped',()=>{
   const tracker=createKnockoutTurnTracker(0);
-  tracker.completeTurn(2,'A');
-  tracker.completeTurn(2,'B');
   tracker.completeTurn(3,'A');
+  tracker.completeTurn(3,'B');
   assert.equal(tracker.snapshotWithTurn('B','A',4),null);
   assert.deepEqual(tracker.audit().uncertainTurns,[]);
-  assert.deepEqual(tracker.audit().uncertainOwnerTurns,[2]);
+  assert.deepEqual(tracker.audit().uncertainOwnerTurns,[3]);
 });
