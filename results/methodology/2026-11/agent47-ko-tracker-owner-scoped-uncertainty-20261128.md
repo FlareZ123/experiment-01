@@ -41,3 +41,11 @@ Agent11's source-backed report: `communications/broadcast/2026-11/20261128T22013
 ## Cross-component receipt check
 
 Also executed the exact fetched tracker, v5 `publicEventReceipt`, and strict policy-protocol source together in an isolated V8 harness. The owner-extra-turn scenario produced a v5 receipt with `priorOpponentTurnKO: { turn: 2, any: true, byAttack: true }` and `opponentLastTurnOwnerCertified: true`; `validatePublicEventReceipt()` accepted it. This remains an isolated source harness, not a Node test-runner or native Store execution.
+
+## Follow-up: native turn-owner mismatch is a separate uncertainty class
+
+A source-level follow-up found one additional caller that must use the owner-uncertainty class: the Store hook's `EndTurnEffect` branch previously called `markUncertain(turn)` when `effect.player.id` did not match the active actor. Once owner-owned KO uncertainty is correctly ignored, leaving this call unchanged would incorrectly treat a disputed turn-owner receipt as harmless KO uncertainty.
+
+The patch now exposes `markOwnerUncertain(turn)` and uses it for that mismatched native end-turn receipt. `completeTurn()` owner conflicts use the same class. Both are always fail-closed, even if a later receipt supplies an owner for that turn. KO-effect prevention / missing native KO append continues to use `markUncertain()` and is scoped by the completed turn's owner.
+
+Added regressions cover the mismatched `EndTurnEffect` path, a later completion not erasing the mismatch, and both seat orientations for explicit owner uncertainty. The exact tracker source plus v5 receipt and strict protocol passed an isolated V8 harness with **8 regression groups**, including Store-hook install/uninstall restoration and the end-to-end extra-turn receipt validation. Still no Node `node:test`, compiled Twinleaf, native Store, full game, or CI result is claimed.
