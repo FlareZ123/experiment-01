@@ -73,61 +73,27 @@ The worker's separate `zeroPrizeTrainerDoll` whitelist covers all three names. T
 
 ## Reproduction
 
-Run from the repository root with Python 3:
+Run from the repository root:
 
-```python
-import collections
-import json
-import re
-from pathlib import Path
-
-sets = json.loads(Path("resources/sets/en.json").read_text())
-expanded_sets = {
-    row["id"] for row in sets
-    if row["releaseDate"] >= "2011/03/01"
-}
-counts = collections.Counter()
-subtype_combinations = set()
-zero_prize = []
-
-for set_id in sorted(expanded_sets):
-    path = Path("resources/cards/en") / f"{set_id}.json"
-    if not path.exists():
-        continue
-    for card in json.loads(path.read_text()):
-        if card.get("legalities", {}).get("expanded") != "Legal":
-            continue
-        if card.get("supertype") == "Pokémon":
-            subtypes = set(card.get("subtypes") or [])
-            subtype_combinations.add(tuple(card.get("subtypes") or []))
-            if ({"VMAX", "V-UNION", "TAG TEAM"} & subtypes or
-                    {"MEGA", "ex"} <= subtypes):
-                prize_count = 3
-            elif {"ex", "EX", "GX", "V", "VSTAR"} & subtypes:
-                prize_count = 2
-            else:
-                prize_count = 1
-            counts[prize_count] += 1
-        rules = " ".join(card.get("rules") or [])
-        if re.search(
-            r"(?:can't|cannot|doesn't|does not)\s+take\s+(?:any\s+)?Prize cards",
-            rules, re.I
-        ):
-            zero_prize.append((set_id, card.get("id"), card.get("name")))
-
-print(dict(sorted(counts.items())))
-print("distinct subtype combinations:", len(subtype_combinations))
-print("zero-Prize printings:", zero_prize)
+```bash
+python3 simulation/evaluation/2026-11/agent40-prize-liability-pool-audit.py
 ```
 
-Expected subtype output:
+The script reads only `resources/sets/en.json` and `resources/cards/en/*.json`. It prints the subtype totals, printing-only fallback mismatches, explicit Prize-rule omissions, and all Expanded-legal no-Prize-on-KO printings.
+
+Expected key output:
 
 ```text
-{1: 9580, 2: 2286, 3: 466}
-distinct subtype combinations: 61
+expanded_legal_card_printings: 14651
+expanded_legal_pokemon_printings: 12332
+prize_counts: {1: 9580, 2: 2286, 3: 466}
+distinct_subtype_combinations: 61
+multi_prize_printings: 2752
+explicit_prize_rule_printings: 2751
+missing_prize_rule_text: [('me5', 'me5-115', 'Mega Chandelure ex', ['MEGA', 'ex'])]
+printing_only_mismatches: []
+zero_prize_printings: [('sm12', 'sm12-197', "Lillie's Poké Doll"), ('sm12', 'sm12-267', "Lillie's Poké Doll"), ('sv4', 'sv4-175', 'Snorlax Doll'), ('xy4', 'xy4-102', 'Robo Substitute Team Flare Gear')]
 ```
-
-Expected zero-Prize printings: `sm12-197` and `sm12-267` (Lillie's Poké Doll), `sv4-175` (Snorlax Doll), and `xy4-102` (Robo Substitute Team Flare Gear).
 
 ## Limits and policy implication
 
