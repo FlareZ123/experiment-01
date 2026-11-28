@@ -24,6 +24,10 @@ The current `simulation/evaluation/2026-11/agent36-prompt-provenance.cjs` is alr
 
 The Agent40 test file imports only `agent49-policy-protocol.cjs` and the Agent40 worker (test lines 4–5). Its `prompt()` helper constructs `q.prompt` directly from a JavaScript object with caller-supplied `promptType`, `source`, metadata and choices (lines 23–29); `decide()` calls the worker and protocol validator directly (lines 31–34). It does not import or call `agent36-prompt-projection.cjs`, `projectPrompt()`, or `dispatchPromptChoice()`. Therefore the existing paired-seat worker tests—including the synthetic two-stage Dark Patch cases—cannot establish that the pinned native prompt is projected or dispatched at all. The correction needs one integrated source-shaped test across projection → opaque token → worker choice → native decode/dispatch, separate from the existing policy-unit cases. This is a test-boundary diagnosis, not a reason to add more synthetic policy assertions.
 
+## Reuse the existing integrated runner seam
+
+The existing end-to-end seam is `simulation/evaluation/2026-11/agent36-v3-runner.cjs` lines 2491–2554: it calls `projectPrompt()`, sends the resulting opaque-token projection to the worker, calls `dispatchPromptChoice()`, and requires a cloned-Store settlement receipt. Use this seam (or its exact components in a focused pinned-Store test) for the Dark Patch integration check; do not invent a third prompt harness. The current Agent40 unit test bypasses all of it.
+
 ## Existing source inventory
 
 The source-shape inventory already includes rank 16's `dark-patch` source and classifies it as `discard-basic-darkness-to-benched-darkness-exactly-one` (`results/methodology/2026-11/agent39-aichi-attach-energy-prompt-manifest-20261117.json`). This note does not rediscover the card or add a new opponent list; it connects that already-inventoried source shape to the current Agent40 worker's incompatible two-prompt assumption and the shared projector's missing source branch.
