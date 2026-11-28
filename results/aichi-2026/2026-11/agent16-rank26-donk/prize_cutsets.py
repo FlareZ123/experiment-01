@@ -73,6 +73,7 @@ def current_worker_hard_failure(p):
     if p['meloetta']: return 'Meloetta prized; no Heavy Ball/Ticket access'
     if p['koko']: return 'Koko prized; no Heavy Ball/Ticket access'
     if p['dce']: return 'DCE prized'
+    # One accessible Lightning is sufficient under the 31 Jan 2019 TPCi Team Up FAQ.
     if p['lightning']==2: return 'both Lightning prized'
     if p['tm']==2: return 'both Crisis Punch TM prized'
     if p['ruins']==4: return 'all Risky Ruins prized'
