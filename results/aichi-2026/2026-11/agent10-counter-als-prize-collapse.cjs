@@ -131,10 +131,20 @@ if(require.main===module) {
     {label:'Second Mimikyu: Mimikyu is only Basic',...onlyBasicCategoryOpeningProbability({targetCopies:2,otherBasicCopies:13})},
     {label:'Second Dialga-GX: Mimikyu is only Basic',...onlyBasicCategoryOpeningProbability({targetCopies:1,otherBasicCopies:14})}
   ];
+  const matchedChallengerProfiles=[
+    {label:'Actual M2/D1/H1 challenger: remove Trevenant & Dusknoir-GX, add Mimikyu',...openingBasicProfile({multiPrizeBasics:9,singlePrizeBasics:5})},
+    {label:'Actual M1/D2/H1 challenger: remove Trevenant & Dusknoir-GX, add Dialga-GX',...openingBasicProfile({multiPrizeBasics:10,singlePrizeBasics:4})}
+  ];
+  const matchedChallengerOnlyBasicStarts=[
+    {label:'Actual M2/D1/H1: Mimikyu is only Basic',...onlyBasicCategoryOpeningProbability({targetCopies:2,otherBasicCopies:12})},
+    {label:'Actual M2/D1/H1: Dialga-GX is only Basic',...onlyBasicCategoryOpeningProbability({targetCopies:1,otherBasicCopies:13})},
+    {label:'Actual M1/D2/H1: Dialga-GX is only Basic',...onlyBasicCategoryOpeningProbability({targetCopies:2,otherBasicCopies:12})},
+    {label:'Actual M1/D2/H1: Mimikyu is only Basic',...onlyBasicCategoryOpeningProbability({targetCopies:1,otherBasicCopies:13})}
+  ];
   process.stdout.write(JSON.stringify({
     kind:'exact-combinatorial-access-not-winrate',
     assumptions:'60 cards; six Prizes; seven-card accepted opening hand with at least one Basic; unprized H/G each recover one Prized card once; no access/lock/tempo model',
-    rows,openingProfiles,onlyBasicStarts
+    rows,openingProfiles,onlyBasicStarts,matchedChallengerProfiles,matchedChallengerOnlyBasicStarts
   },null,2)+'\n');
 }
 module.exports={choose,patternProbability,openingBasicProfile,onlyBasicCategoryOpeningProbability};
