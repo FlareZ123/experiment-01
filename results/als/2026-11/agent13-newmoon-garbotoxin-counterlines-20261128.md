@@ -84,7 +84,28 @@ The GX decision is therefore not simply "save Miraculous Duo for Mega Absol": **
 
 This makes the rank11/rank16 test a race between Mega Absol's engine-targeting attack and the candidate's Cursed Blast → Night Watch (preferred) or Cursed Blast → Miraculous Duo-GX (fallback) prize trade, not an assumed one-sided engine break. No frequency or game result is inferred here.
 
-## 6. Decision and evidence boundary
+## 6. Exact v10 trade against the currently preferred New Moon v1
+
+The v10 list is a genuine four-for-four structural challenger, not a one-card iteration. Compared with the preferred New Moon v1 manifest `results/als/new-moon-lockbreak-english-proxy-60.json` (canonical hash `a693748bc4fc4326142f2dfec26570b9f1e1f7139790d36a089de1137d1cb4c4`), the v10 fixed 60 keeps all other card IDs/counts and makes exactly these substitutions:
+
+| v10 adds | v1 count → v10 | v10 reduces | v1 count → v10 |
+|---|---:|---|---:|
+| Dusknoir SFA 20 | 0 → 1 | Rescue Carrier | 2 → 1 |
+| Guzma & Hala | 0 → 1 | Sky Field | 2 → 1 |
+| Wondrous Labyrinth ♢ | 0 → 1 | Path to the Peak | 2 → 1 |
+| Stealthy Hood | 0 → 1 | Canceling Cologne | 2 → 1 |
+
+Both are 60 cards with six Energy. v1 has 19 Pokémon / 35 Trainers / 34 unique cards; v10 has 20 Pokémon / 34 Trainers / 38 unique cards.
+
+**What v10 buys:** Dusknoir's Stage2 Shadow Bind 150 and Cursed Blast 130 create the direct BUS lockbreak and the Mega Absol three-Prize finisher; Wondrous taxes the 29 non-Fairy opponent lists; Hood can protect one key Pokémon; Guzma & Hala can search a Tool, Stadium and Special Energy.
+
+**What v10 pays:** one fewer Rescue Carrier, Sky Field, Path to the Peak and Canceling Cologne. That is less recovery, Bench/Stadium flexibility and Active-Ability suppression. Cologne is Active-only in either list; it is not a general answer to a Benched Garbodor. Both lists retain two Field Blower, the general Tool-removal route. The singleton Hood is a flexible but contested slot, and Wondrous can be replaced by the field's other Stadiums.
+
+The matchup trade is concrete: v10 can answer Mega Absol with Cursed Blast + Night Watch/Miraculous Duo and can attack through BUS with Stage2 Shadow Bind, but the Stage2 line has the rank15 Mega Lopunny/Guzma pre-evolution punish. v1 lacks that Stage2 ceiling but has more recovery and disruption redundancy. Against ranks 8/22, v10's Hood is exposed to Field Blower; v1 does not rely on Hood and has the same two Field Blower for opposing Tools. Against ranks 11/16, v10 gains the Dusknoir prize trade, while v1's extra Rescue Carrier/Cologne/Path/Sky Field preserve different defensive and setup options.
+
+This is not enough to promote v10 over v1. It identifies the exact cross-policy question: does the Stage2/one-Hood/Wondrous package outperform the four lost redundancy slots across the same full field? Keep v1 preferred until a controlled full-field comparison under competent policies answers that question. No win-rate or legality certification is implied by this card-count comparison.
+
+## 7. Decision and evidence boundary
 
 For the next owner-authorized comparison, preserve the same fixed 60 and separate the tests:
 
