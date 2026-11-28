@@ -3119,6 +3119,50 @@ paired('Agent46: Latias Eon Blade bench charge reaches a public final Prize thro
   assert.deepEqual(decide(profile,root(seat,afterRetreat,[
     {kind:'attack',token:'eon-blade',attackName:'Eon Blade'}])),sel('eon-blade'));
 
+  // The same projected attack is payable at its full printed cost with
+  // three Psychic Energy even when Dimension Valley is absent.
+  const fullCost={...view,ownPublic:{...view.ownPublic,stadium:[],
+    bench:view.ownPublic.bench.map((slot,index)=>index===0?
+      {...slot,energies:[P,P]}:slot)}};
+  assert.deepEqual(decide(profile,root(seat,fullCost,actions)),sel('latias-energy'));
+  const afterFullCostEnergy={...fullCost,ownHand:[],
+    ownPublic:{...fullCost.ownPublic,handCount:0,
+      bench:fullCost.ownPublic.bench.map((slot,index)=>index===0?
+        {...slot,energies:[...slot.energies,P]}:slot)},
+    ownTurnResources:{...fullCost.ownTurnResources,energyPlayedTurn:view.globalTurn}};
+  assert.deepEqual(decide(profile,root(seat,afterFullCostEnergy,[retreatLatias])),
+    sel('retreat-latias'));
+  const afterFullCostRetreat={...afterFullCostEnergy,
+    ownTurnResources:{...afterFullCostEnergy.ownTurnResources,retreatedTurn:view.globalTurn},
+    ownPublic:{...afterFullCostEnergy.ownPublic,active:afterFullCostEnergy.ownPublic.bench[0],
+      bench:afterFullCostEnergy.ownPublic.bench.map((slot,index)=>index===0?
+        view.ownPublic.active:slot)}};
+  assert.deepEqual(decide(profile,root(seat,afterFullCostRetreat,[
+    {kind:'attack',token:'eon-full-cost',attackName:'Eon Blade'}])),sel('eon-full-cost'));
+
+  // Skyliner is helpful, not mandatory: a known paid retreat remains a legal
+  // continuation when the outgoing Active has the two Energy needed.
+  const paidRetreatBench=view.ownPublic.bench.map((slot,index)=>index===0?
+    {...slot,abilitySuppressions:slot.abilitySuppressions.map(row=>({...row,
+      suppressed:true,reasonCode:'TEST_SUPPRESSION',sourcePrinting:'Silent Lab PRC'}))}:slot);
+  const paidRetreat={...view,ownPublic:{...view.ownPublic,
+    active:{...view.ownPublic.active,energies:[P,P]},bench:paidRetreatBench}};
+  assert.deepEqual(decide(profile,root(seat,paidRetreat,actions)),sel('latias-energy'));
+  const afterPaidEnergy={...paidRetreat,ownHand:[],
+    ownPublic:{...paidRetreat.ownPublic,handCount:0,
+      bench:paidRetreat.ownPublic.bench.map((slot,index)=>index===0?
+        {...slot,energies:[...slot.energies,P]}:slot)},
+    ownTurnResources:{...paidRetreat.ownTurnResources,energyPlayedTurn:view.globalTurn}};
+  assert.deepEqual(decide(profile,root(seat,afterPaidEnergy,[retreatLatias])),
+    sel('retreat-latias'));
+  const afterPaidRetreat={...afterPaidEnergy,
+    ownTurnResources:{...afterPaidEnergy.ownTurnResources,retreatedTurn:view.globalTurn},
+    ownPublic:{...afterPaidEnergy.ownPublic,active:afterPaidEnergy.ownPublic.bench[0],
+      bench:afterPaidEnergy.ownPublic.bench.map((slot,index)=>index===0?
+        view.ownPublic.active:slot)}};
+  assert.deepEqual(decide(profile,root(seat,afterPaidRetreat,[
+    {kind:'attack',token:'eon-paid-retreat',attackName:'Eon Blade'}])),sel('eon-paid-retreat'));
+
   // Negative controls: each missing prerequisite must preserve the ordinary
   // Energy heuristic rather than manufacture the terminal route.
   const noValley={...view,ownPublic:{...view.ownPublic,stadium:[]}};
@@ -3136,6 +3180,19 @@ paired('Agent46: Latias Eon Blade bench charge reaches a public final Prize thro
       suppressed:true,reasonCode:'TEST_SUPPRESSION',sourcePrinting:'Silent Lab PRC'}))}:slot);
   const noFairy={...view,ownPublic:{...view.ownPublic,bench:noFairyBench}};
   assert.deepEqual(decide(profile,root(seat,noFairy,actions)),sel('active-energy'));
+
+  const unknownSkylinerBench=view.ownPublic.bench.map((slot,index)=>index===0?
+    {...slot,abilitySuppressions:slot.abilitySuppressions.map(row=>({...row,
+      suppressed:null,reasonCode:'ABILITY_SUPPRESSION_UNKNOWN',sourcePrinting:null}))}:slot);
+  const unknownSkyliner={...view,ownPublic:{...view.ownPublic,bench:unknownSkylinerBench}};
+  assert.deepEqual(decide(profile,root(seat,unknownSkyliner,
+    [attachLatias,attachRider,attachClefairy,attachActive])),sel('active-energy'));
+
+  const unknownReduction={...view,opponentPublic:{...view.opponentPublic,
+    active:{...view.opponentPublic.active,publicDamageEffects:{
+      prevention:'none',chancePrevention:false,beforeWeaknessReduction:0,
+      reduction:null,reductionFilter:'none'}}}};
+  assert.deepEqual(decide(profile,root(seat,unknownReduction,actions)),sel('active-energy'));
 
   const blockedBench=view.ownPublic.bench.map((slot,index)=>index===0?
     {...slot,publicRestrictions:{...slot.publicRestrictions,
