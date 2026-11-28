@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {patternProbability}=require('../../results/aichi-2026/2026-11/agent10-counter-als-prize-collapse.cjs');
+const {patternProbability,openingBasicProfile,onlyBasicCategoryOpeningProbability}=require('../../results/aichi-2026/2026-11/agent10-counter-als-prize-collapse.cjs');
 const pct=row=>row.conditionalPrizeCollapse*100;
 
 test('original singleton baseline and recovery-outlet results remain stable',()=>{
@@ -33,4 +33,17 @@ test('invalid structural patterns fail closed',()=>{
   assert.throws(()=>patternProbability(['M','H']));
   assert.throws(()=>patternProbability(['M','D','X']));
   assert.throws(()=>patternProbability(['M','M','D','H'],{basicCount:2}));
+});
+
+test('Mimikyu redundancy improves single-Prize opener mix relative to Dialga redundancy',()=>{
+  const base=openingBasicProfile({multiPrizeBasics:10,singlePrizeBasics:4});
+  const m2=openingBasicProfile({multiPrizeBasics:10,singlePrizeBasics:5});
+  const d2=openingBasicProfile({multiPrizeBasics:11,singlePrizeBasics:4});
+  assert.ok(Math.abs(base.conditionalNoSinglePrizeBasic*100-53.62255586592178)<1e-10);
+  assert.ok(Math.abs(m2.conditionalNoSinglePrizeBasic*100-46.22520115025997)<1e-10);
+  assert.ok(Math.abs(d2.conditionalNoSinglePrizeBasic*100-54.73087983268946)<1e-10);
+  const d2Only=onlyBasicCategoryOpeningProbability({targetCopies:2,otherBasicCopies:13});
+  const m2Only=onlyBasicCategoryOpeningProbability({targetCopies:1,otherBasicCopies:14});
+  assert.ok(Math.abs(d2Only.conditionalTargetOnlyBasic*100-5.138050561090616)<1e-10);
+  assert.ok(Math.abs(m2Only.conditionalTargetOnlyBasic*100-2.3897909586467985)<1e-10);
 });
