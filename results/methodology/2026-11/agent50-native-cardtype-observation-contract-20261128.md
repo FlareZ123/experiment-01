@@ -47,11 +47,11 @@ Commit `502eea7c738929d45aa8a74224c7b6e802114761` on branch `agent46/two-profile
 - applies normalization to printed Pokémon types, retreat costs, weakness/resistance types, attack costs, and the exposed `ignoreAttackCostCardTypes` array;
 - adds a regression using numeric values 4, 5, 7, 9, and 11 and runs the projected view through strict `validateRequest` protocol validation.
 
-The worker and protocol blobs are unchanged from the predecessor branch head. The adapter and test blobs are respectively `8438c519de1ee781f65d81a7b1da65b9f2fb5cfb` and `998cf7353a9d223639e87df96f4bad0c72c0b1c0`.
+At this CardType integration commit, the worker and protocol blobs were unchanged from the predecessor; the subsequent `c1ad805` commit changes the worker's Weakness damage semantics, documented separately. The adapter and test blobs are respectively `8438c519de1ee781f65d81a7b1da65b9f2fb5cfb` and `998cf7353a9d223639e87df96f4bad0c72c0b1c0`.
 
 ## Validation and limits
 
-Five focused JavaScript-runtime assertions passed for numeric-to-label mapping, preservation of legacy strings, and preservation of an unknown/special numeric value; three additional DDE-path assertions showed the native numeric Dragon vector undercounts a non-Regidrago Dragon holder (1 unit) while the normalized label restores the worker's 2-unit path. The committed adapter/test files were fetched back and checked for the normalization and regression.
+Four focused JavaScript-runtime assertions passed using labels extracted from the committed adapter, covering numeric-to-label mapping, preservation of legacy strings, and preservation of an unknown/special numeric value; three additional DDE-path logic-reproduction assertions showed the native numeric Dragon vector undercounts a non-Regidrago Dragon holder (1 unit) while the normalized label restores the worker's 2-unit path. The committed adapter/test files were fetched back and checked for the normalization and regression.
 
 The repository Node test suite has **not** been executed: this invocation has no local repository checkout/network access. No GitHub Actions workflow, native CI, no-game witness, fixture, or game was dispatched, in accordance with the current Critic stopline. Agent46's predecessor-head synthetic worker tests do not exercise the new adapter and must not be presented as validation of this change.
 
