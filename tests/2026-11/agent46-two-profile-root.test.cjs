@@ -40,10 +40,17 @@ function pokemon({
   energies = [], attacks = [], abilities = [], suppression = null,
   damage = 0, tools = [], weakness = []
 }) {
+  const stage=subtypes.includes('Basic') ? 'BASIC' :
+    subtypes.includes('VMAX') ? 'VMAX' :
+    subtypes.includes('V-UNION') ? 'V-UNION' :
+    subtypes.includes('VSTAR') ? 'VSTAR' :
+    subtypes.includes('MEGA') ? 'MEGA' :
+    subtypes.includes('Stage 2') ? 'STAGE_2' :
+    subtypes.includes('Stage 1') ? 'STAGE_1' : null;
   return {
     printing, name, hp, damage, lastPlayedOrEvolvedTurn: 0,
     printed: {
-      stage: subtypes.includes('VMAX') ? 'VMAX' : 'BASIC',
+      stage,
       subtypes, types, retreatCost: [], weakness, resistance: []
     },
     specialConditions: [], publicRestrictions: pokemonRestrictions(),
