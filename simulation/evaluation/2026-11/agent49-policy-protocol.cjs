@@ -1057,9 +1057,9 @@ function validatePrompt(prompt, seat) {
 }
 
 function validateFrontier(frontier) {
-  const requirePrintingIdentities = frontier.schema === FRONTIER_SCHEMA;
   exactKeys(frontier, ['schema', 'items']);
   if (!ACCEPTED_FRONTIER_SCHEMAS.has(frontier.schema)) fail('BAD_ACTION_FRONTIER_SCHEMA');
+  const requirePrintingIdentities = frontier.schema === FRONTIER_SCHEMA;
   if (!Array.isArray(frontier.items) || frontier.items.length > 512) fail('BAD_ACTION_FRONTIER');
   uniqueTokens(frontier.items, 'token');
   const selectableTokens = new Set();
