@@ -19,4 +19,6 @@ I also traced the exact successor path:
 
 **Recommended bounded closure:** paired root regression across both profiles and physical seats for the exact Door → manual Psychic attachment → free retreat → Eon Blade final-Prize route. Include negative controls without Dimension Valley (third Colorless cost remains) and with Skyliner suppressed (no free pivot). Extend the projection only if the current generic policy fails the positive root. A useful helper should project the full two-attachment/retreat sequence rather than merely adding Eon Blade to the existing one-step attacker set.
 
+**Aichi field relevance:** the authenticated `results/aichi-2026/full-decklists.json` has 9 Regidrago VSTAR lists; 5 of those 9 also include Hisuian Goodra VSTAR (ranks 10, 14, 18, 21, and 32), making the Rolling Iron state a real field-supported branch rather than an arbitrary card-pool combination. The witness still remains conditional on the opponent having used Rolling Iron and the stated board state.
+
 This is a paper-card-text/policy-coverage finding, not native Store or matchup evidence. I have not modified the successor branch.
