@@ -2,6 +2,8 @@
 const assert=require('node:assert/strict');
 const {createPolicy,POLICY_VERSION,DECK_PATH,supportedDirectTerminal}=
  require('../../simulation/evaluation/2026-11/agent22-newmoon-v3-countercatcher-worker.cjs');
+const {DIRECT_GUST_TARGETS}=
+ require('../../simulation/evaluation/2026-11/agent22-newmoon-countercatcher-actor-sequence.cjs');
 let assertions=0;
 const check=(a,b)=>{assert.equal(a,b);assertions++;};
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -109,6 +111,76 @@ check(supportedDirectTerminal(unknown.observation,unknown.actionFrontier.items),
 const resistance=clone(natural);
 resistance.observation.opponentPublic.active.printed.resistance=[{type:'Psychic',value:-20}];
 check(supportedDirectTerminal(resistance.observation,resistance.actionFrontier.items),false);
+
+// Every exact published Aichi target family is a valid direct terminal when
+// a paid printed 200-GX attack takes the final matching two/three Prizes.
+// The opponent still has a Bench Pokemon, so this tests Prize-value mapping,
+// not the separate "last Pokemon" terminal condition.
+for(const [name,hp,prizes] of DIRECT_GUST_TARGETS){
+ const q=base();
+ q.observation.ownPublic.prizeCount=prizes;
+ q.observation.opponentPublic.prizeCount=prizes;
+ q.observation.ownPublic.active.attacks=[{
+  name:'Miraculous Duo-GX',damage:200}];
+ q.observation.ownPublic.active.tools=[];
+ q.observation.ownPublic.stadium=[];
+ q.observation.opponentPublic.stadium=[];
+ q.observation.opponentPublic.active={
+  printing:name+' source',hp,damage:Math.max(0,hp-200),tools:[],
+  printed:{resistance:[],types:name==='Mega Dragonite ex'?['Dragon']:[]}};
+ q.observation.opponentPublic.bench=[{
+  printing:'Pikachu',hp:60,damage:0,tools:[]}];
+ delete q.actionFrontier.items[1].publicMetadata.damageAfterResistance;
+ check(supportedDirectTerminal(q.observation,q.actionFrontier.items),true);
+}
+// Do not assign a Prize count to an unknown active Rule-box card, and do not
+// call a two-Prize target terminal when three own Prizes remain.
+{
+ const q=base();
+ q.observation.ownPublic.prizeCount=2;
+ q.observation.opponentPublic.prizeCount=2;
+ q.observation.ownPublic.active.attacks=[{
+  name:'Miraculous Duo-GX',damage:200}];
+ q.observation.ownPublic.active.tools=[];
+ q.observation.ownPublic.stadium=[];
+ q.observation.opponentPublic.stadium=[];
+ q.observation.opponentPublic.active={
+  printing:'Unregistered ex',hp:160,damage:0,tools:[],
+  printed:{resistance:[]}};
+ q.observation.opponentPublic.bench=[{printing:'Pikachu',hp:60,damage:0,tools:[]}];
+ delete q.actionFrontier.items[1].publicMetadata.damageAfterResistance;
+ check(supportedDirectTerminal(q.observation,q.actionFrontier.items),false);
+ const twoPrize=clone(q);
+ twoPrize.observation.ownPublic.prizeCount=3;
+ twoPrize.observation.opponentPublic.prizeCount=3;
+ twoPrize.observation.opponentPublic.active={
+  printing:'Dedenne-GX source',hp:160,damage:0,tools:[],
+  printed:{resistance:[]}};
+ check(supportedDirectTerminal(twoPrize.observation,twoPrize.actionFrontier.items),false);
+}
+// Iron Thorns' Active Ability can make the old selector sacrifice Dusknoir
+// even though a paid printed Mewtwo GX takes the final two Prizes now.
+{
+ const q=base();
+ q.observation.ownPublic.prizeCount=2;
+ q.observation.opponentPublic.prizeCount=2;
+ q.observation.ownPublic.active.attacks=[{
+  name:'Miraculous Duo-GX',damage:200}];
+ q.observation.ownPublic.active.tools=[];
+ q.observation.ownPublic.stadium=[];
+ q.observation.opponentPublic.stadium=[];
+ q.observation.opponentPublic.active={
+  printing:'Iron Thorns ex TWM077',hp:230,damage:30,tools:[],
+  printed:{resistance:[]}};
+ q.observation.opponentPublic.bench=[{printing:'Pikachu',hp:60,damage:0,tools:[]}];
+ delete q.actionFrontier.items[1].publicMetadata.damageAfterResistance;
+ const directPolicy=createPolicy({role:'candidate',seat:0,
+  policyVersion:POLICY_VERSION,config:{}});
+ r=directPolicy.decideWithAudit(q);
+ check(r.decision.token,'duo');
+ check(r.policyAudit.selectionRuleCode,
+  'A22_PRINTED_DIRECT_BASE_DAMAGE_TERMINAL_PROJECTION');
+}
 // Already-behind Prize clock (3>2) makes Counter Catcher legal *now*.
 // Gust a previously damaged Mega, take the final 3 Prizes WITHOUT Dusk KO.
 const behind=base();
