@@ -106,9 +106,9 @@ Important asymmetries are deliberately *not* modeled. Mimikyu GRI 58 is a single
 **Reproduction:** agent10-counter-als-prize-collapse.cjs now enumerates repeated M/D/H/G roles and checks that the Prize partition reproduces the exact accepted-opening probability. The regression suite tests/2026-11/agent10-counter-als-prize-collapse.test.cjs covers the original baseline, recovery configurations, copy redundancy, Basic-cut behavior and invalid inputs (5 tests). The Node test suite passed locally. This remains an exact structural access calculation only: no card was changed in the nominated candidate (which remains unselected), no game was run, and no matchup or win-rate claim follows.
 
 
-## Opening-prize-class cost: Mimikyu redundancy is not Dialga redundancy
+## Hypothetical non-Basic-cut opening-prize-class cost: Mimikyu vs Dialga
 
-The current 14-Basic candidate contains **10 multi-Prize Basics** (four Shadow Rider V, two Lillie's Clefairy ex, Tapu Lele-GX, Trevenant & Dusknoir-GX, Latias ex and Dialga-GX) and **four single-Prize Basics** (Mimikyu, Girafarig, Marshadow and Radiant Eternatus). This distinction changes the opening profile of the two mathematically symmetric duplicate-copy options.
+This table is a **non-Basic-cut sensitivity only**; the actual parked M2/D2 challengers cut Trevenant & Dusknoir-GX and are analyzed separately below. The current 14-Basic candidate contains **10 multi-Prize Basics** (four Shadow Rider V, two Lillie's Clefairy ex, Tapu Lele-GX, Trevenant & Dusknoir-GX, Latias ex and Dialga-GX) and **four single-Prize Basics** (Mimikyu, Girafarig, Marshadow and Radiant Eternatus). This distinction changes the opening profile of the two mathematically symmetric duplicate-copy options.
 
 | Configuration (extra card cuts a non-Basic) | Multi-Prize Basics | Single-Prize Basics | Valid 7-card Basic opener | No single-Prize Basic, conditional on valid opener | Dialga-only Basic opener, conditional on valid opener |
 | --- | ---: | ---: | ---: | ---: | ---: |
