@@ -693,7 +693,7 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
   assert.deepEqual(view.ownPublic.stadiumIdentities,
     [{set:'PRC',setNumber:'140'}]);
   assert.deepEqual(view.ownPublic.lostZoneIdentities,
-    [{set:'CRE',setNumber:'125'}]);
+    [{set:'CRE',setNumber:'140'}]);
   assert.deepEqual(view.ownPublic.resolvingSupporterIdentities,
     [{set:'NVI',setNumber:'101'}]);
   assert.deepEqual(view.ownPublic.prizeSlots[0],
