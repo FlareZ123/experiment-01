@@ -9,6 +9,15 @@ const OBSERVATION_SCHEMA = 'aichi-actor-observation-v5-printing-identity-tags';
 const PROMPT_SCHEMA = 'aichi-owner-prompt-projection-v4-printing-identity';
 const EVENT_RECEIPT_VERSION = 'agent8-public-event-receipt-v3-turn-stamped';
 const FRONTIER_SCHEMA = 'aichi-action-frontier-v2-printing-identity';
+const ACCEPTED_OBSERVATION_SCHEMAS = new Set([
+  OBSERVATION_SCHEMA, 'aichi-actor-observation-v4-ability-lock-order'
+]);
+const ACCEPTED_PROMPT_SCHEMAS = new Set([
+  PROMPT_SCHEMA, 'aichi-owner-prompt-projection-v3'
+]);
+const ACCEPTED_FRONTIER_SCHEMAS = new Set([
+  FRONTIER_SCHEMA, 'aichi-action-frontier-v1'
+]);
 const ABSTENTION_REASON_CODEBOOK_VERSION = 'agent49-v3-abstention-reasons-v1';
 const PUBLIC_ABSTENTION_REASON_CODE = 'POLICY_ABSTAINED';
 const ABSTENTION_REASON_CODES = Object.freeze([
@@ -907,7 +916,7 @@ function validatePrompt(prompt, seat) {
   if (prompt === null) return null;
   exactKeys(prompt, ['schema', 'actingSeat', 'promptType', 'description', 'source', 'choices', 'publicMetadata']);
   if (seat !== 0 && seat !== 1) fail('BAD_SEAT');
-  if (prompt.schema !== PROMPT_SCHEMA || prompt.actingSeat !== seat) fail('BAD_PROMPT_PROJECTION');
+  if (!ACCEPTED_PROMPT_SCHEMAS.has(prompt.schema) || prompt.actingSeat !== seat) fail('BAD_PROMPT_PROJECTION');
   exactKeys(prompt.source, ['classification', 'sourceKind', 'sourcePrinting', 'effectName'], [
     'copiedSourcePrinting', 'copiedAttackName',
     'sourcePrintingIdentity', 'copiedSourcePrintingIdentity'
@@ -975,7 +984,7 @@ function validatePrompt(prompt, seat) {
 
 function validateFrontier(frontier) {
   exactKeys(frontier, ['schema', 'items']);
-  if (frontier.schema !== FRONTIER_SCHEMA) fail('BAD_ACTION_FRONTIER_SCHEMA');
+  if (!ACCEPTED_FRONTIER_SCHEMAS.has(frontier.schema)) fail('BAD_ACTION_FRONTIER_SCHEMA');
   if (!Array.isArray(frontier.items) || frontier.items.length > 512) fail('BAD_ACTION_FRONTIER');
   uniqueTokens(frontier.items, 'token');
   const selectableTokens = new Set();
@@ -1015,7 +1024,7 @@ function validateRequest(message, init, expectedSequence, seenRequestIds) {
   if (seenRequestIds.has(message.requestId)) fail('DUPLICATE_REQUEST_ID');
   if (!Number.isSafeInteger(message.sequence) || message.sequence !== expectedSequence) fail('BAD_SEQUENCE');
   if (message.role !== init.role || message.seat !== init.seat) fail('ROLE_SEAT_CHANGED');
-  if (message.observationSchema !== OBSERVATION_SCHEMA) fail('BAD_OBSERVATION_SCHEMA');
+  if (!ACCEPTED_OBSERVATION_SCHEMAS.has(message.observationSchema)) fail('BAD_OBSERVATION_SCHEMA');
   validateActorObservation(message.observation, init.seat);
   if (message.prompt !== null && message.observation.decisionKind !== 'owner-prompt') fail('PROMPT_ROOT_MISMATCH');
   if (message.prompt === null && message.observation.decisionKind === 'owner-prompt') fail('MISSING_PROMPT_PROJECTION');
