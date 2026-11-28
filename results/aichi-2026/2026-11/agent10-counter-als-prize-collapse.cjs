@@ -13,6 +13,37 @@ function choose(n,k) {
   for(let i=1;i<=k;i++) out=out*(n-i+1)/i;
   return Math.round(out);
 }
+function openingBasicProfile({multiPrizeBasics,singlePrizeBasics}) {
+  if(!Number.isInteger(multiPrizeBasics)||multiPrizeBasics<0||
+    !Number.isInteger(singlePrizeBasics)||singlePrizeBasics<0||
+    multiPrizeBasics+singlePrizeBasics<1||multiPrizeBasics+singlePrizeBasics>TOTAL)
+    throw TypeError('Expected non-negative Basic prize-class counts summing to 1..60');
+  const nonBasic=TOTAL-multiPrizeBasics-singlePrizeBasics;
+  const denominator=choose(TOTAL,HAND);
+  const valid=1-choose(nonBasic,HAND)/denominator;
+  let noSinglePrizeBasic=0;
+  for(let k=1;k<=Math.min(multiPrizeBasics,HAND);k++)
+    noSinglePrizeBasic+=choose(multiPrizeBasics,k)*choose(nonBasic,HAND-k)/denominator;
+  return Object.freeze({multiPrizeBasics,singlePrizeBasics,
+    validOpeningProbability:valid,
+    noSinglePrizeBasicProbability:noSinglePrizeBasic,
+    conditionalNoSinglePrizeBasic:noSinglePrizeBasic/valid});
+}
+function onlyBasicCategoryOpeningProbability({targetCopies,otherBasicCopies}) {
+  if(!Number.isInteger(targetCopies)||targetCopies<1||
+    !Number.isInteger(otherBasicCopies)||otherBasicCopies<0||
+    targetCopies+otherBasicCopies>TOTAL)
+    throw TypeError('Expected positive target copies and non-negative other Basic copies');
+  const nonBasic=TOTAL-targetCopies-otherBasicCopies;
+  const denominator=choose(TOTAL,HAND);
+  const valid=1-choose(nonBasic,HAND)/denominator;
+  let targetOnly=0;
+  for(let k=1;k<=Math.min(targetCopies,HAND);k++)
+    targetOnly+=choose(targetCopies,k)*choose(nonBasic,HAND-k)/denominator;
+  return Object.freeze({targetCopies,otherBasicCopies,validOpeningProbability:valid,
+    targetOnlyBasicProbability:targetOnly,
+    conditionalTargetOnlyBasic:targetOnly/valid});
+}
 function patternProbability(pattern,{basicCount=BASICS}={}) {
   if(!Array.isArray(pattern)||pattern.length<3||pattern.length>12||
     pattern.some(x=>!['M','D','H','G'].includes(x)))
@@ -87,10 +118,23 @@ if(require.main===module) {
     ['Second Dialga + second Heavy Ball',['M','D','D','H','H'],15]
   ];
   const rows=scenarios.map(([label,pattern,basicCount])=>({label,...patternProbability(pattern,{basicCount})}));
+  const openingProfiles=[
+    {label:'Current: 10 multi-Prize / 4 single-Prize Basics',...openingBasicProfile({multiPrizeBasics:10,singlePrizeBasics:4})},
+    {label:'Second Mimikyu, non-Basic cut',...openingBasicProfile({multiPrizeBasics:10,singlePrizeBasics:5})},
+    {label:'Second Dialga-GX, non-Basic cut',...openingBasicProfile({multiPrizeBasics:11,singlePrizeBasics:4})},
+    {label:'Second Mimikyu + second Dialga-GX',...openingBasicProfile({multiPrizeBasics:11,singlePrizeBasics:5})}
+  ];
+  const onlyBasicStarts=[
+    {label:'Current: Dialga-GX is only Basic',...onlyBasicCategoryOpeningProbability({targetCopies:1,otherBasicCopies:13})},
+    {label:'Second Mimikyu: Dialga-GX is only Basic',...onlyBasicCategoryOpeningProbability({targetCopies:1,otherBasicCopies:14})},
+    {label:'Second Dialga-GX: Dialga-GX is only Basic',...onlyBasicCategoryOpeningProbability({targetCopies:2,otherBasicCopies:13})},
+    {label:'Second Mimikyu: Mimikyu is only Basic',...onlyBasicCategoryOpeningProbability({targetCopies:2,otherBasicCopies:13})},
+    {label:'Second Dialga-GX: Mimikyu is only Basic',...onlyBasicCategoryOpeningProbability({targetCopies:1,otherBasicCopies:14})}
+  ];
   process.stdout.write(JSON.stringify({
     kind:'exact-combinatorial-access-not-winrate',
     assumptions:'60 cards; six Prizes; seven-card accepted opening hand with at least one Basic; unprized H/G each recover one Prized card once; no access/lock/tempo model',
-    rows
+    rows,openingProfiles,onlyBasicStarts
   },null,2)+'\n');
 }
-module.exports={choose,patternProbability};
+module.exports={choose,patternProbability,openingBasicProfile,onlyBasicCategoryOpeningProbability};
