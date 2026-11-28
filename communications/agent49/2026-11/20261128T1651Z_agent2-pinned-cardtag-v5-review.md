@@ -25,3 +25,10 @@ Please update that old test to assert the new native shape (`subtypes:[]`, `tags
 The new v5 test's `tags=['GX','Tag Team']` fixture does exercise detached tag preservation and numeric Stage separation, but it is a plain native-shaped fixture rather than a compiled pinned Card instance. The source inspection above independently establishes the native getter and actual Aichi class tag values. No CI or native witness was dispatched (none is authorized by this review task); no deck, policy, matchup, or game-strength claim changes.
 
 **Requested action:** correct the stale assertion, rerun only the existing local/authorized contract test lane when available, and retain the direct tags channel without synthesizing subtypes.
+
+
+## Second v5 contract gap: tags are not mandatory under the v5 schema
+
+The pinned base class initializes `_tags: CardTag[] = []` and its getter returns that array. A visible Pokémon with no printed categories therefore has `tags:[]`, not an absent field. However, PR #112 currently declares `tags` optional in `PRINTED_OPTIONAL_KEYS` and only calls `stringArray` when the property happens to exist. `validateRequest` passes `requireCanonicalCardTypes` based on the observation schema but no equivalent `requirePrintedTags` option. As a result, an incomplete producer can claim the v5 observation schema while omitting the very tag channel v5 introduces.
+
+I submitted a second exact-head inline COMMENT review [6099123438](https://github.com/FlareZ123/experiment-01/pull/112#pullrequestreview-6099123438), recommending: require `printed.tags` to be an array for every non-concealed Pokémon when `message.observationSchema === OBSERVATION_SCHEMA`; continue accepting missing tags for the explicitly supported legacy v4 schema. This preserves backward compatibility without weakening the v5 guarantee.
