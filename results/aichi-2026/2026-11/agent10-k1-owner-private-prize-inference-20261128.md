@@ -24,6 +24,16 @@ If any check fails, return **K0 with no card identities**. If all pass, return t
 
 The tests cover unauthorized K0, legitimate K1, duplicate Energy printings, incomplete deck snapshot, inconsistent counts, fake card identities, wrong player/zone and no fake Prize-slot knowledge. This gives a deterministic and conservatively safe *pure computational component*; it does **not** magically authenticate a physical source search. Host custody, event provenance, hidden-zone isolation, memory snapshot lifetime and public/private policy interfaces still require a separate, independently reviewed common-host integration. **Do not wire this onto every root observation or expose face-down Prize contents directly.**
 
+## Exact unchanged 60 in a concrete triple-Prized counterline example
+
+Additional regression [`c28a84e0`](https://github.com/FlareZ123/experiment-01/commit/c28a84e0494ab4acafca0038dd5d01e3d87f65cc), `tests/2026-11/agent10-k1-hood-full60-prize-state.test.cjs`, builds **all 60 exact printing strings by parsing the repository's actual Hood Shield decklist**, removes a six-Prize set containing `Mimikyu GRI 58`, `Dialga-GX UPR 100`, `Hisuian Heavy Ball ASR 146`, `Shadow Rider Calyrex VMAX CRE 75`, `Psychic Energy MEE 13`, and `Float Stone BKT 137`. It constructs an accepted opening containing Basic Shadow Rider V, ten owner-visible hand/board printings, and the remaining **44** cards under a complete legal deck-search inventory. The **unchanged** source `deriveK1PrizeInventory` returns:
+
+- **K0 with no Prized names** before the authenticated own-deck search;
+- **K1 with all six exact names, but no slot-position identity**, after the certified full-deck search;
+- **K0** for the same real 60 if the search host supplied only a filtered Psychic/Shadow Rider subset instead of the full 44-card inspection.
+
+All **3/3** exact-source test cases passed in synchronous V8 with a stub filesystem serving the exact GitHub decklist text; together with the original independent seven tests, **10/10** source-level test cases passed. No native Store or actual gameplay, no policy integration. This demonstrates the pure K1 ledger can identify the specific mathematically rare two-Basic + recovery Prized configuration on the *actual* fixed 60 without reading face-down cards, provided the host legitimately surfaces a complete actor-visible search inventory.
+
 ## Competitive significance and limits
 
 The current 60's Mimikyu–Dialga line has **2.3669% structural Prize collapse** in valid starting hands under the single Heavy Ball idealization. A high-skill player needs to know **when the line is impossible** and pivot to Clefairy/Shadow Rider offense or seek Prizes, not keep spending the only Arven/Tool/Bench connection on an inaccessible Basic. K1 computation provides the data structure for a rational pivot **after a real deck search**, without leaking pre-search hidden information.
