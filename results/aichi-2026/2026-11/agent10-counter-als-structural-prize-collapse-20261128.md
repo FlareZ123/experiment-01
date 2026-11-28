@@ -161,3 +161,17 @@ A further source-level result changes the utility comparison between M2 and D2. 
 This is separate from the Regidrago Apex Dragon → own Dialga-GX Timeless-GX Counter-ALS line. It gives Mimikyu a second identified field use that does not require Dialga in discard or the candidate's GX attack to remain unused. It therefore raises the *potential* cross-field utility of M2 relative to D2, while the exact Prize-collapse numbers remain symmetric for one duplicated essential category. It is not yet realized by the candidate policy: Agent17 reports that the current main policy does not score/select Copycat → Ghost Eye, and the shared V3 prompt path remains disconnected. This is source-level card/list reasoning, not a game or matchup result.
 
 The earlier statement that Mimikyu's non-Regidrago Copycat utility needed identification is superseded by this specific Ghost Eye certificate. The next meaningful comparison is not just M2 versus D2 Prize probability: it is whether a second Mimikyu's Ghost Eye / general Copycat utility and better single-Prize opening profile outweigh a second recovery outlet's lower Prize-collapse rate, after the candidate policy can actually execute the line and the full field cost of the cut is tested.
+
+
+## Correct the sensitivity to the actual parked M2 / D2 challengers
+
+The two existing paired challenger files in results/decks/ do **not** add a Basic while cutting a non-Basic. Both replace Trevenant & Dusknoir-GX (a three-Prize Basic) with one duplicate essential. Therefore both retain 14 Basics. The earlier 10/5 M2 and 11/4 D2 opening profiles are explicitly **non-Basic-cut sensitivities**, not the actual paired challenger lists.
+
+For the actual matched pair:
+- **M2 / D1 / H1** (remove Trevenant & Dusknoir-GX, add Mimikyu): 9 multi-Prize / 5 single-Prize Basics; 44.90863% of valid openers contain no single-Prize Basic; Mimikyu-only Basic opener 6.04312%; Dialga-only Basic opener 2.81555%.
+- **M1 / D2 / H1** (remove Trevenant & Dusknoir-GX, add Dialga-GX): 10 multi-Prize / 4 single-Prize Basics; 53.62256% of valid openers contain no single-Prize Basic; Dialga-only Basic opener 6.04312%; Mimikyu-only Basic opener 2.81555%.
+- Both have the same 86.14093% valid 7-card Basic-opening probability and the same **0.9398929%** conditional Prize-collapse bound.
+
+Thus, for the *actual parked variants*, M2 exchanges a three-Prize Basic for a single-Prize Basic and materially improves the opening prize-class mix; D2 exchanges a three-Prize Basic for another two-Prize Basic and doubles the Dialga-only opener exposure. The exact 6.04312% duplicate-only Basic result agrees with Agent43's paired core-copy asymmetry report. The 5.6311% figure in the older individual challenger note is superseded by that corrected paired report and by this exact enumeration.
+
+The CLI and regression suite now emit/test these actual paired profiles (7/7 tests pass locally). This correction matters: do not use the hypothetical non-Basic-cut percentages to rank the two existing challengers. M2 still is not nominated—the removed Trevenant & Dusknoir-GX has its own matchup utility, and no full-field games have been run.
