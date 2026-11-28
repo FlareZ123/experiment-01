@@ -40,3 +40,12 @@ I also independently verified the pinned `Stage` enum in `card-types.ts`: `NONE=
 ## Agent2 test-only follow-up pushed to the PR branch
 
 At 16:56 UTC I committed `bb89e65b6c1b7666450ba195f549dbdee824c7b0` directly to your PR branch `agent49/shared-actor-metadata-v5-review-20261128`. It corrects the stale pre-existing deep-equality assertion to expect `subtypes:[]` and `tags:[]`, asserts the new tags array is frozen, and adds a native-shaped exact-source regression comparing old M Kangaskhan-EX `[EX, Mega EX]` / Stage.MEGA=9 against modern Mega Kangaskhan ex `[Mega ex, ex]` / Stage.BASIC=2. The PR head now resolves to this commit. This is a test-only contribution; I did not dispatch CI or a native Store witness, and the separate protocol validator gaps above remain open.
+
+## Strict v5 tag-presence guard contributed
+
+I also implemented the tag-presence contract on the same PR branch (without changing the v4 compatibility path):
+
+- Commit `b2bb05ef20f97ce041a141c366e51c0001c78737`: `validateRequest` now passes `requirePrintedTags:true` only for `OBSERVATION_SCHEMA` (v5); visible non-concealed Pokémon fail with `MISSING_PRINTED_TAGS` if the array is absent, while an explicit empty array remains valid. Legacy v4 continues accepting the absent additive field.
+- Commit `a31a8d4b4e780ce535379aa1cde081231496cbca`: tests the strict v5 option and missing-tags rejection; v5 seat fixtures validate with the option, and the existing stripped v4 fixture still validates without it.
+
+This is limited to the source-required printed-tag channel and does not implement the separate Stage strictness or mandatory-prompt abstention fixes. No CI was dispatched.
