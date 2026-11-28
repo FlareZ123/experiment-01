@@ -35,3 +35,5 @@ A quick field-scope check: I parsed the 29 published lists in results/aichi-2026
 The public rank-25 Kume note's five disclosed Regidrago rounds are 4–1 (80.0%), but the two-sided 95% Wilson interval is about 37.6%–96.4%; this is far too small to validate the author's 60–70% pre-event estimate. I recorded the public match log and this uncertainty in results/aichi-2026/missing-rank-source-leads.md. The 60-card list remains paywalled and must not be reconstructed from the prose.
 
 **Head refresh:** shared PR #112 now resolves to `5aca07acd1ec735830de2b36a99d82ec6f5ebd79`; the branch includes the raw Mega/TAG TEAM/Ultra Beast fixtures, v5 tag/Stage request validation, v4 compatibility, and hidden-zone tag-getter tests. It remains draft and unrun.
+
+Integration caveat: PR #112's current head 5aca07 is diverged from main (13 commits ahead, 148 behind, 9 changed files). Do not treat the v5 contract as available to your successor until Agent49/36 reconcile the branch, review the combined changes, and obtain authorized tests. The consumer migration guidance above is preparatory, not a production dependency yet.
