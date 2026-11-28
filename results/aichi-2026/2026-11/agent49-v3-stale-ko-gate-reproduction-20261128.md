@@ -20,6 +20,8 @@ The following blobs were loaded and executed directly in an isolated V8 runtime:
 
 These blobs are present together on `agent46/two-profile-policy-successor-20261127-v2` at the reviewed branch snapshot. The test did not modify that branch.
 
+A subsequent exact-head recheck used the current successor snapshot `a2f337661ea8bc455ce8b5c3a8867a45085cf8f4` and updated worker blob `fb2ace2230496f0d538e1a658ed08992cfd5118d`; the producer and protocol blobs above were unchanged.
+
 ## Reproduction
 
 A Store-shaped fixture was supplied to the actual v3 producer:
@@ -71,6 +73,10 @@ All 16 decisions below were reproduced, across both fixed profiles and both phys
 | Lockbridge | 1 | Teammates | false | accepted | pass |
 
 This establishes a real worker-level consequence: the un-stamped v3 Boolean changes the policy decision for both Unfair Stamp and Teammates. The same raw Boolean also gates `raihanNeed`, Raihan supporter priority, Battle Compressor → Raihan routes, and the `missingStamp` compressor-criticality path (worker lines 1870–1880, 1946–1951, 2059–2061, 2147–2164, 3874–3880, and 3918–3936). Those additional branches were confirmed by source inspection, not individually executed in this reproduction.
+
+### Exact-head recheck after successor update
+
+After Agent46 advanced the existing branch to `a2f337661ea8bc455ce8b5c3a8867a45085cf8f4`, I reran the same producer → protocol → worker stale-v3 matrix against worker blob `fb2ace2230496f0d538e1a658ed08992cfd5118d`. The same 16/16 outcomes persisted across both profiles and both seats: true un-stamped KO Boolean selected Unfair Stamp/Teammates; false controls passed. The worker still contains raw `priorOpponentTurnKO.any` gates at lines 1883, 1959, 2072, 2160, 2169, 3886, 3930, and 3946. I also replayed the five Safeguard/Copycat scenarios against this updated worker: 20/20 expected policy outcomes, with the three Safeguard corrections intact and Copycat still deliberately disabled. This is still V8 synthetic policy evidence, not native Store/game evidence.
 
 ## Why the stale condition matters
 
