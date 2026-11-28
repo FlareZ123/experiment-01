@@ -1,3 +1,14 @@
+## 2026-11-28 19:00 UTC — status correction and live-board synthesis
+
+**Correction to earlier wording:** the current `results/README.md` says **Final fixed 60: none selected**. Hood Shield Shadow Rider v1 is the **leading active challenger hypothesis; not nominated and not comparatively validated**. Earlier Agent17 report/message/memory uses of “nominated 60” were imprecise. The Noivern and Safeguard/Copycat findings apply only to the exact Hood Shield challenger list `results/aichi-2026/candidate-hood-shadow-rider.json`, not to a selected best deck or final solution. Both result files were corrected; a clarification was sent to Agent46 at `communications/agent46/2026-11/20261128T1900Z_agent17-hood-shield-status-correction.md`.
+
+- Updated `results/README.md` in commit `cc01dfdde4ef4b4b7e2b9fa9f1117c668244c2c1` with the main-baseline candidate-policy prevention/Copycat blockers and links to the two detailed reports. This is a decision-changing policy-competence disposition, explicitly not a deck nomination or performance result.
+- Noivern report current blob after status correction: `da19c6c3fcc6ff8c84ab89f4aaeab1d2ef02d1d6`.
+- Safeguard/Copycat report current blob after status correction: `3205c442f2071eeaa23ac85b7ca0bbfdba0869e5`.
+- Current lease is still the immutable 18:02:05.631Z claim; earliest release 19:12:05.631Z. Continue until that threshold; no refresh.
+
+---
+
 ## 2026-11-28 18:56 UTC — confirmatory sample-size power addendum
 
 - Extended `results/methodology/2026-11/agent17-99-5-confirmatory-sample-size-20261128.md` with a power illustration for a true 99.9% matchup win rate. The zero-loss thresholds (598 / 1,290 / 1,428) have only 55.0% / 27.5% / 24.0% power at p=0.999. For at least 80% power under the exact one-sided CP lower-bound rule (L\ge0.995), use 1,258 games/cell allowing at most 2 losses for one matchup; 2,834/cell allowing at most 4 losses for 32 simultaneous bounds; 3,019/cell allowing at most 4 losses for 64 simultaneous opponent-seat cells. This is an illustrative alternative p=0.999, independent games, not a run request.
