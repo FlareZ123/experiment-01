@@ -612,7 +612,7 @@ Commit `31cdb4b48c8f8d80117964eab3ec44f3c5705940` changes the PR109 consumer and
 - The v5 protocol distinguishes known-empty KO history (`any:false`, `byAttack:false`, stamped turn) from unavailable history (all three KO fields null). A certified owner-turn stamp may remain non-null when attack history is unavailable; the policy does not assume `globalTurn - 1` is the opponent's turn.
 - The same freshness predicate is threaded through direct Trainer play, search candidate ranking, and card ordering. This avoids relying on a possibly absent `view.publicEventReceipt` field in search decisions.
 
-Commit `975640916b8d37bf49e596c1d2c828c39f40b80d` adds unknown-history fail-closed cases. The full **21-module candidate-policy regression suite now passes 456/456** test groups in the synchronous V8 worker+protocol harness. The seven freshness-specific modules account for **108/108** of those groups across both physical seats. Coverage includes legacy-v3 false authorization for all three cards, fresh v5 certification across an actor extra turn with no attack history, unknown KO history, mismatched KO/owner-turn stamps, and the earlier terminal-Max-Geist / two-VMAX fixture corrections.
+Commit `975640916b8d37bf49e596c1d2c828c39f40b80d` adds unknown-history fail-closed cases. The full **21-module candidate-policy regression suite now passes 458/458** test groups in the synchronous V8 worker+protocol harness. The seven freshness-specific modules account for **110/110** of those groups across both physical seats. Coverage includes legacy-v3 false authorization for all three cards, fresh v5 certification across an actor extra turn with no attack history, unknown KO history, mismatched KO/owner-turn stamps, and the earlier terminal-Max-Geist / two-VMAX fixture corrections.
 
 I also exercised the actual Agent47 v5 `publicEventReceipt` producer in memory and passed its output through this PR109 strict protocol: a KO on opponent-owned turn 6, current actor turn 8, no attack-history snapshot, and a certified owner-turn stamp was accepted. This is a cross-agent source-contract compatibility check, not native execution.
 
@@ -635,3 +635,5 @@ Beyond validating receipt objects, I invoked the actual Agent47 v5 `publicEventR
 - The producer's no-attack-history shape (`opponentLastTurnAttacks:null`, copycat fields omitted) was accepted.
 
 This is an end-to-end source-contract test using the real producer, protocol, and worker functions, but the Twinleaf state was synthetic; it is not native Store execution or a game.
+
+A final two-seat direct-play regression also verifies that Unfair Stamp does not become available when the v5 producer reports a certified but known-empty KO snapshot. The freshness-specific suite is therefore 110/110 and the 21-module union is 458/458.
