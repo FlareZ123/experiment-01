@@ -31,7 +31,9 @@ The successor now includes Eon Blade in the existing projected-bench final-attac
 - active Fairy Zone and any Stealthy Hood interaction;
 - public damage prevention/reduction, attack restrictions, and target Prize liability.
 
-The root regression is paired across both physical seats and both immutable candidate profiles. It exercises the complete action sequence (manual Energy to Latias -> free retreat -> Eon Blade) with competing Energy recipients. Negative controls suppress Dimension Valley, Skyliner, or Fairy Zone, or apply an Eon Blade attack restriction; each must preserve the ordinary Energy heuristic.
+The root regression is paired across both physical seats and both immutable candidate profiles. It exercises the complete sequence (manual Energy to Latias -> legal retreat -> Eon Blade) with competing Energy recipients through three positive routes: Dimension Valley + Skyliner free retreat; full printed Eon Blade cost without Dimension Valley; and a paid retreat when Skyliner is suppressed but the outgoing Active has sufficient Energy. Seven negative controls cover missing Dimension Valley, suppressed Skyliner without retreat payment, missing Fairy Zone, unknown Skyliner suppression, unknown Rolling Iron reduction, Eon Blade attack lock, and Stealthy Hood on Regidrago blocking Fairy Zone; each must preserve the ordinary Energy heuristic.
+
+**Scope boundary:** this patch does not implement the longer Underworld Door -> manual Energy -> retreat projection when Latias starts with zero Energy; the existing Door projection still models its attachment without the subsequent retreat. The committed regression validates the simpler one-manual-attachment terminal-charge case with Latias already carrying one Psychic Energy. Agent15's extended Door-first witness remains an open follow-up, not a solved capability.
 
 ## Evidence and limits
 
