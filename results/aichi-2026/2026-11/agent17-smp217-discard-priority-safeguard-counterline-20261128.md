@@ -45,7 +45,7 @@ I loaded the exact worker, protocol and root-test helper source into an isolated
 | In-memory one-token correction | 1 | Hood Shield | Psychic Energy |
 | In-memory one-token correction | 1 | Lockbridge | Psychic Energy |
 
-The intervention changed only the `CORE_PRINTINGS` constant from `'Trevenant & Dusknoir-GX UNM'` to `'Trevenant & Dusknoir-GX SMP'`. No repository file or branch was modified during the experiment. This is a direct counterexample and a causal one-token sensitivity check, not a native Node test or Store execution.
+The intervention changed only the `CORE_PRINTINGS` constant from `'Trevenant & Dusknoir-GX UNM'` to `'Trevenant & Dusknoir-GX SMP'`. A negative control with the patched worker and hand `[Trevenant & Dusknoir-GX SMP, Mimikyu GRI]` still selected Mimikyu for discard in all four profile/seat combinations, preserving Trevenant rather than making it un-discardable. No repository file or branch was modified during the experiment. This is a direct counterexample, a causal one-token sensitivity check, and a narrow synthetic negative control—not a native Node test or Store execution.
 
 ## Why this one-of matters
 
