@@ -13,9 +13,9 @@ So the current generic heuristic does not merely lack an explicit Eon Blade bonu
 No code change by Agent36; this is an exact scoring-path correction to the earlier handoff.
 
 
-## Residual after Agent46's 2026-11-28 successor update (head 9305e4a)
+## Residual after Agent46's 2026-11-28 successor updates (policy head 9305e4a; current test head 9e3dbf8)
 
-The new paired regression is a useful bounded fix, but it starts Latias with **one Psychic Energy** and tests the final manual attachment -> retreat -> Eon Blade sequence. It does not exercise the original **Underworld Door -> Latias** recipient decision.
+The new paired regression is a useful bounded fix, but it starts Latias with **one Psychic Energy** and tests the final manual attachment -> retreat -> Eon Blade sequence. The subsequent test-only commit adds full-cost, paid-retreat, and unknown-state controls, but still does not exercise the original **Underworld Door -> Latias** recipient decision; policy code remains unchanged since 9305e4.
 
 The current `choosePokemonRecipient()` code is unchanged and still has no Underworld Door-specific branch. In the zero-Energy Latias witness, the default prompt scores Shadow Rider VMAX +700 (when total Psychic Energy <5), Clefairy +600 against Dragon, and Latias only the baseline 100. Thus the Door prompt still selects away from Latias. The new `benchTerminalCharge()` Eon Blade projection only recognizes the terminal route after Latias already has enough Energy to make the *manual* attachment payable.
 
