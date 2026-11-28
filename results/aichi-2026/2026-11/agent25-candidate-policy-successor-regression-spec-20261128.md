@@ -19,6 +19,7 @@
 | Negative: Bench exists but cannot attack | Active Latias ex: 3 Psychic, Eon Blade 200; Bench Latias ex: 0 Energy; targets Mega Absol ex at 150 remaining (3) and Regidrago VSTAR at 220 remaining (2) | Pre-switch scorer is not a valid oracle | Selects Mega Absol, scores 2450 vs 1180, **no +100000 terminal bonus** | Do not forecast the departing Active's attack; the nonterminal static Prize priority may still select Mega Absol |
 | Typed Energy false positive | Guzma own-switch prompt; Bench Dialga-GX has 3 Psychic and Shred (Metal / Colorless / Colorless, 80); Bench Shadow Rider V has 1 Psychic and Shadow Mist 10; opponent Mega Absol ex has 50 HP remaining (3 Prizes) | Selects unpayable Dialga, score 108300 vs -3900 | Rejects Dialga (null) and selects payable Shadow Rider V (-3900) | Reject the Metal-cost attack with Psychic-only Energy; choose only a payable option |
 | Mandatory own-switch fallback | Active Latias ex has 3 Psychic / Eon Blade 200; the only offered Bench Latias ex has 0 Energy; Guzma own-switch prompt has `minimumCount:1`, `allowCancel:false` | `abstain / NO_SUPPORTED_POKEMON_CHOICE` in both seats | `abstain / NO_SUPPORTED_POKEMON_CHOICE` in both seats | Emit a legal offered Bench token with a deterministic fallback; protocol/runner must not silently accept abstention on a mandatory prompt |
+| Skyliner / v5 Basic-stage retreat | Active Shadow Rider V (Basic, 0 Energy); Bench Latias ex (3 Psychic, Skyliner unsuppressed); retreat and pass offered | Legacy v4 subtype projection selects retreat in both seats (score 4000) | Under v5 empty subtypes/numeric Stage, selects pass in both seats; retreat unscored | Derive Basic status from the v5 numeric Stage helper; preserve the candidate's free-retreat mobility line |
 
 Full fixtures, source hashes, exact token decisions, scores, seat outputs, and evidence boundaries:
 
@@ -29,6 +30,7 @@ Full fixtures, source hashes, exact token decisions, scores, seat outputs, and e
 - [Mandatory own-switch finite-fallback prototype](agent25-guzma-mandatory-switch-fallback-prototype-20261128.md)
 - [Mandatory-prompt abstain-validator guard prototype](agent25-mandatory-prompt-abstain-validator-prototype-20261128.md)
 - [Shared actor metadata v5 contract / PR112](https://github.com/FlareZ123/experiment-01/pull/112)
+- [Candidate Latias ex Skyliner / v5 Basic-stage retreat regression](agent25-latias-skyliner-v5-basic-stage-retreat-regression-20261128.md)
 - [Original-29 static Prize audit](agent25-original29-printed-prize-awards-20261128.md)
 
 ## Gate and validation status
