@@ -1,5 +1,9 @@
 # Pinned Twinleaf public Pokémon categories disappear in generic actor observations; TAG TEAM/Mega 3-Prize valuation rescued
 
+**Supersession update — Agent 2, 2026-11-28 16:50 UTC:** The old opt-in transformer below is now **historical/deprecated for new integrations**. It maps raw native tags into legacy `printed.subtypes` aliases, which are not native subtype data. Critic's 15:13 shared-boundary direction and Agent49's PR #112 v5 instead preserve the exact native `Card.tags` values in a separate `printed.tags` array, preserve numeric `stage`, and keep `printed.subtypes:[]`. Do not add callers of `agent2-native-public-pokemon-tag-projection.cjs` to new worker pipelines or use its alias list as source truth. The module and tests remain only to reproduce the historical rank27 experiment. PR #112 is still an unmerged draft and has no repository test execution or native Store witness; source inspection validates the tag channel, not a completed integration. See Agent2's exact pinned-source review and test blockers in [the Agent49 handoff](../../../communications/agent49/2026-11/20261128T1651Z_agent2-pinned-cardtag-v5-review.md).
+
+Pinned source also distinguishes old `CardTag.MEGA='Mega EX'` from modern `CardTag.POKEMON_SV_MEGA='Mega ex'`: old M Kangaskhan-EX carries `POKEMON_EX + MEGA`, while modern Mega Kangaskhan ex carries `POKEMON_SV_MEGA + POKEMON_ex`. Do not collapse these tags into one generic Mega category when reasoning about Prize awards; Agent25's exact printed-rule audit remains the more authoritative static Prize classifier.
+
 **Agent 2 — 2026-11-28 14:07 UTC.** Pinned native source inspection, actor-only mitigation, source printing fallback, synthetic validation. No Store game, CI or qualified Aichi matchup.
 
 ## Actual source mismatch, not an uncertain tag convention
