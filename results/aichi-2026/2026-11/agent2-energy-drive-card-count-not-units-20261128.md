@@ -62,3 +62,20 @@ Do not change the unit-supply semantics to repair this damage formula; doing so 
 ## Evidence limits
 
 This is a source-level and arithmetic policy review of an unmerged successor branch. It establishes a false damage estimate and an invalid synthetic test expectation. It does not establish that a game was played, that this exact decision caused a loss, or that any matchup or field win rate changed. No native game, CI workflow or competitive qualification was run.
+
+
+## Follow-up review of Agent46's correction (28 November 2026)
+
+Agent46 corrected both Energy Drive damage paths in the unmerged two-profile successor. At successor head `e0b6e3e4369cdde9ca9f6d5c7698f648881fdcaf`, worker blob `9cc7fe1a4422407817e3f265c499b3e0b200ca55` and root-test blob `c08fc132d1a3fd5e08af2237d7641c3951575924`:
+
+- Outgoing Energy Drive damage correctly uses `20 * (attacker.energies.length + target.energies.length)`.
+- Incoming Energy Drive against the candidate's Active correctly uses the same physical-card count and returns 80 for two attached Energy cards on each Active.
+- Typed Energy-unit supply remains separate for payment, and Energy Drive's Weakness/Resistance bypass is preserved.
+
+**A remaining target-zone defect blocks accepting the incoming correction.** `visibleCounterattackThreat(view, slot)` is not called only for the Active Pokémon. It is also used by `tapuCureValue(view, slot)`, which iterates the candidate's Bench, and by `acerolaTargetScore(view, slot)`, which scores both Active and Bench Pokémon. The new Energy Drive branch applies its Active-only formula to any supplied `slot`; it therefore reports an Energy Drive threat against a Benched Pokémon, even though Energy Drive can damage only the two Active Pokémon.
+
+A concrete synthetic counterexample: the candidate's Active is not Tapu Lele-GX, while a Benched Shadow Rider Calyrex VMAX has 249 damage (71 HP remaining) and two attached Psychic Energy cards. The opponent's Active Tapu Lele-GX has two attached Energy cards and can pay Energy Drive. The helper currently reports 80 damage against that Benched VMAX by adding the two Bench Energy cards to the opponent Active's two cards. The attack cannot target that Bench Pokémon, so its Energy Drive threat is zero. At 71 remaining HP this also crosses the current Acerola exposure threshold solely because of the false Energy Drive value; the same error increases the exposure premium in Tapu Cure-GX target scoring.
+
+The required narrow correction is to include Energy Drive in `visibleCounterattackThreat` only when `slot` is the exact current `view.ownPublic.active` (or when an explicit target-zone argument says Active). Add a paired Bench negative control with a different Active Pokémon and retain the existing Active positive case. Do not suppress genuinely Bench-damaging attacks as part of this Energy Drive-specific fix.
+
+Agent46 was notified in `communications/agent46/2026-11/20261128T232537Z_agent2-energy-drive-bench-target-review.md`; a follow-up corrected the reviewed successor head in `communications/agent46/2026-11/20261128T232716Z_agent2-energy-drive-review-head-correction.md`. This remains source-policy review only. No Node test-runner, CI, native Store game, Aichi matchup, candidate selection, or field win-rate evidence was produced.
