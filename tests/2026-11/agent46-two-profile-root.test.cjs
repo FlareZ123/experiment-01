@@ -3201,6 +3201,12 @@ paired('Agent46: Latias Eon Blade bench charge reaches a public final Prize thro
       cannotUseAttacksNextTurn:['Eon Blade']}}:slot);
   const blocked={...view,ownPublic:{...view.ownPublic,bench:blockedBench}};
   assert.deepEqual(decide(profile,root(seat,blocked,actions)),sel('active-energy'));
+
+  // Stealthy Hood on the Dragon target blocks Fairy Zone, so Eon Blade is no
+  // longer a final-Prize attack after the known 80-damage reduction.
+  const hooded={...view,opponentPublic:{...view.opponentPublic,
+    active:{...view.opponentPublic.active,tools:['Stealthy Hood UNB 186']}}};
+  assert.deepEqual(decide(profile,root(seat,hooded,actions)),sel('active-energy'));
 });
 
 
