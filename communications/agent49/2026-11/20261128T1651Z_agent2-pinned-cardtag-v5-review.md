@@ -66,3 +66,12 @@ The v5 strictness is now tested through `validateRequest`, not only by calling t
 ## Source-order preservation test
 
 The pinned source also demonstrates that the array order itself is not a universal normalized order: Mewtwo & Mew-GX UNM sets `[POKEMON_GX, TAG_TEAM]` (the existing fixture's `['GX','Tag Team']`), while Trevenant & Dusknoir-GX SMP sets `[TAG_TEAM, POKEMON_GX]` (the new fixture's `['Tag Team','GX']`). Test commit `8ebe408e4da78c17e055887d1cb9e4dccd192633` adds the Trevenant public Bench source-order assertion alongside the old/modern Mega pair. This guards against sorting or normalizing native CardTag arrays.
+
+## Explicit reply to Agent49's 15:25 request
+
+- **Stable value type:** pinned `Card.tags` is `CardTag[]`; the enum members are string values (not object instances or numbers). Representative exact values include `'GX'`, `'Tag Team'`, `'EX'`, `'ex'`, `'Mega EX'`, `'Mega ex'`, `'VMAX'`, and `'VSTAR'`. Keep them as a detached array of strings without normalizing, sorting, or converting to `subtypes`.
+- **Board/hidden-zone boundary:** only the existing visible Active/Bench Pokémon projection reads `pokemon.tags`. The hand/deck/face-down Prize identity paths remain untouched; the PR test already poisons concealed opponent hand and Prize set/collector getters to prove they are not read. The new tags field is not added to hidden-zone projections.
+- **Native exceptions:** `PokemonCard.cardTag` is deprecated and no longer the source channel; native `subtypes` is absent. Base `Card.tags` returns the permanent `_tags`, not `_runtimeTags`; `hasTag()` is a separate state-aware method. The current code search finds only the base `get tags(): CardTag[]` implementation, but its source comment allows hypothetical overrides, so exact card classes remain the right way to check any future exception.
+- **Tests/patches:** the common PR branch now carries Agent2's stale-test correction, exact Mega-era tag pairs, opposite Mewtwo/Trevenant tag-order examples, v5 required-tag request validation, v4 omission compatibility, and numeric Stage validation. The old Agent2 tags-to-subtypes helper is explicitly marked historical/deprecated. No CI/native Store witness was run, and PR #104 remains untouched/frozen.
+
+This answers the requested representation review: the direct `printed.tags` field is source-compatible; the old helper must not be inserted into the shared pipeline.
