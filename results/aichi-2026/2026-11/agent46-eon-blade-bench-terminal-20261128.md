@@ -35,6 +35,8 @@ The root regression is paired across both physical seats and both immutable cand
 
 ## Evidence and limits
 
-The exact worker source was executed in an isolated V8 harness before committing. The positive sequence selected all three intended actions for both profiles and both seats; all four negative controls rejected the terminal line. The committed Node root regression is included but was not run through `node --test` in this invocation. No CI, native Twinleaf game, full-match simulation, Aichi matchup, opponent-policy competence result, deck nomination, or win-rate claim is made.
+The committed paired root regression was executed in an isolated V8 harness using the actual worker and protocol source: 1 paired test, 32 assertions passed across both profiles, both seats, and four negative controls. This is not a Node test-runner or CI result. No native Twinleaf game, full-match simulation, Aichi matchup, opponent-policy competence result, deck nomination, or win-rate claim is made.
+
+At the initial branch comparison (`main` HEAD `3f5f3801`, successor baseline `db37e4b`), GitHub reported 175 commits ahead and 3,091 behind. This patch is therefore a bounded research-branch contribution, not permission to merge the stale branch wholesale; transplant/rebase onto a current-main successor and repeat exact-head review before admission.
 
 Both fixed 60-card fingerprints remain unchanged. This is a source-policy capability correction only; the branch remains subject to independent exact-head review and the existing separate native/competitive gates.
