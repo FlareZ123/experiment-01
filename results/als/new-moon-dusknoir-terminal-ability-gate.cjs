@@ -43,28 +43,31 @@ function terminalCursedBlast(view){
    p.opponentActiveTargetToken===x.token;
  const winners=p.targets.filter(x=>x.remainingHp>0&&x.remainingHp<=130&&
    x.abilityCountersApply&&
-   (x.prizeValue>=p.ownPrizesRemaining||noBenchActive(x)));
+   (x.prizeValue>=p.opponentPrizesRemaining||noBenchActive(x)));
  if(!winners.length)
    return {status:'blocked',reason:'NO_CERTIFIED_ABILITY_ONLY_TERMINAL_KO'};
- winners.sort((a,b)=>Number(b.prizeValue>=p.ownPrizesRemaining)-
-   Number(a.prizeValue>=p.ownPrizesRemaining)||
+ winners.sort((a,b)=>Number(b.prizeValue>=p.opponentPrizesRemaining)-
+   Number(a.prizeValue>=p.opponentPrizesRemaining)||
    b.prizeValue-a.prizeValue||a.remainingHp-b.remainingHp||
    a.token.localeCompare(b.token));
  const target=winners[0];
- const lastPokemonWin=noBenchActive(target)&&
-   target.prizeValue<p.ownPrizesRemaining;
+ const allPrizesWin=target.prizeValue>=p.opponentPrizesRemaining;
+ const lastPokemonWin=noBenchActive(target);
  return {
   status:'terminal-candidate',
-  reason:lastPokemonWin?'ABILITY_KOS_LAST_OPPONENT_POKEMON':
-    'ABILITY_ONLY_WINNING_PRIZE_KO',
-  terminalMode:lastPokemonWin?'no-opponent-pokemon':'all-prizes',
+  reason:allPrizesWin?'ABILITY_ONLY_WINNING_PRIZE_KO':
+    'ABILITY_KOS_LAST_OPPONENT_POKEMON',
+  terminalMode:allPrizesWin?'all-prizes':'no-opponent-pokemon',
   opponentNoPokemonAfterKO:lastPokemonWin,
   firstAction:{type:'use-ability',source:'Benched Dusknoir SFA20',
     ability:'Cursed Blast',targetToken:target.token},
   targetRemainingHp:target.remainingHp,
   prizesTakenFromTarget:target.prizeValue,
-  projectedOwnPrizesAfterKO:Math.max(0,p.ownPrizesRemaining-target.prizeValue),
-  projectedOpponentPrizesAfterDuskSelfKO:p.opponentPrizesRemaining-1,
+  projectedOwnPrizesAfterKO:p.ownPrizesRemaining,
+  projectedOpponentPrizesAfterTargetKO:
+    Math.max(0,p.opponentPrizesRemaining-target.prizeValue),
+  duskSelfKoResolves:false,
+  projectedOpponentPrizesAfterDuskSelfKO:null,
   revalidateNativeEffectOrder:true,
   evidence:'conditional actor-visible terminal Prize hypothesis, not a native game'
  };
