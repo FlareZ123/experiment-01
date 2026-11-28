@@ -99,6 +99,8 @@ x=check(root({duskTerminalBlast:terminal,duskExactAttack:blast(),
 assert.equal(x.firstAction.targetToken,'enemy-vstar');
 assert.equal(x.entry.projectedOwnPrizesAfterKO,5);
 assert.equal(x.entry.projectedOpponentPrizesAfterTargetKO,0);
+assert.equal(x.entry.duskSelfKoResolves,false);
+assert.equal(x.entry.projectedOpponentPrizesAfterDuskSelfKO,null);
 const wrongPrize=JSON.parse(JSON.stringify(terminal));
 wrongPrize.public.ownPrizesRemaining=2;
 wrongPrize.public.opponentPrizesRemaining=3;
