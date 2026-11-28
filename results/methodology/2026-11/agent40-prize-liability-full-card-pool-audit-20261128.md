@@ -42,6 +42,16 @@ The 12,332 printings contain **61 distinct subtype combinations**. The 3-Prize p
 
 Notable one-Prize families left at one by the mapping include BREAK, LEGEND, Prime, Radiant, Prism Star, and the older Star subtype. Legacy MEGA EX remains in the two-Prize class; modern MEGA ex is in the three-Prize class.
 
+## Results: explicit Prize-rule cross-check
+
+A second pass scanned the rules text of every Expanded-legal Pokémon printing in the same scope. It found **2,751 printings with at least one explicit Prize-rule sentence**; every one belongs to a two- or three-Prize subtype family. The subtype scan has 2,752 multi-Prize printings, so there is exactly one card-data exception:
+
+- `Mega Chandelure ex` (`me5-115`) is Expanded legal and has subtypes `MEGA` + `ex`, but its card JSON has no `rules` field.
+- The supplied Advanced Player's Rulebook, D-18 (page 49), states: “When your Mega Evolution ex Pokémon is Knocked Out, your opponent takes 3 Prize cards.”
+- The worker's subtype path therefore classifies this card as three-Prize even though this particular card record omits its rule text.
+
+This is a source-data completeness defect, not a missing classifier branch. It is a useful guard against building the Prize model from rule-text presence alone.
+
 ## Results: zero-Prize Trainer-Doll coverage
 
 The text scan found **four Expanded-legal printings across exactly three names** with an explicit no-Prize-on-KO clause:
