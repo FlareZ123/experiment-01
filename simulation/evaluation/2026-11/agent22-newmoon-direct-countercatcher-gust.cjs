@@ -24,7 +24,7 @@ function targetPrizesAndHp(t){
 }
 function choosePotentialFinish(own,opp,items,t){
  const current=targetPrizesAndHp(t);
- if(!current||!int(own?.prizeCount)||current.prize<own.prizeCount)return null;
+ if(!current||!int(opp?.prizeCount)||current.prize<opp.prizeCount)return null;
  // A terminal paid printed attack is better than Ability-powered copied
  // damage, especially when gusting Iron Thorns ex into Active turns off
  // Mewtwo's Perfection ability. GX conservation has no value after a win.
