@@ -157,9 +157,9 @@ for(const seat of [0,1]){
     ()=>check(rootWithCard(seat,'Unfair Stamp TWM 165','unfair','item'),
       {kind:'select-action',token:'unfair'}));
   test('Unfair Stamp order priority uses fresh v5 owner-turn KO evidence '+seat,
-    ()=>check(orderPrompt(seat),{kind:'select-order',tokens:['unfair','energy']}));
+    ()=>check(orderPrompt(seat),{kind:'select-choices',tokens:['unfair','energy']}));
   test('Unfair Stamp order priority ignores legacy v3 KO Boolean '+seat,
-    ()=>check(orderPrompt(seat,{legacy:true}),{kind:'select-order',tokens:['energy','unfair']}));
+    ()=>check(orderPrompt(seat,{legacy:true}),{kind:'select-choices',tokens:['energy','unfair']}));
   test('Teammates wrong typed card source rejected '+seat,
     ()=>check(prompt(seat,true,'Arven SVI 166'),
       {kind:'abstain',reasonCode:'UNTRUSTED_PROMPT_SOURCE'}));
