@@ -30,7 +30,7 @@ Added to `simulation/twinleaf/agent8-ko-turn-tracker.test.cjs`:
 2. For both seat orientations, the same uncertainty on an opponent-owned turn still returns unknown.
 3. Conflicting completed-turn owner reports remain fail-closed and are recorded in `uncertainOwnerTurns`, not silently ignored as KO uncertainty.
 
-The exact fetched tracker source was executed in a V8 harness: **8 regression groups passed**, including the new positive/negative seat-paired cases, missing intermediate-turn coverage, opponent-extra-turn supersession, and owner-conflict negatives. This was not a Node `node:test` invocation, compiled Twinleaf test, native Store witness, full game, or CI run. The repository Node test command should still be run in a checkout before merge.
+The exact fetched tracker source was executed in a V8 harness: **15 tracker tests and 5 receipt/protocol tests (20 total) passed**, including the new positive/negative seat-paired cases, missing intermediate-turn coverage, opponent-extra-turn supersession, and owner-conflict negatives. This was not a Node `node:test` invocation, compiled Twinleaf test, native Store witness, full game, or CI run. The repository Node test command should still be run in a checkout before merge.
 
 ## Competitive relevance and boundary
 
@@ -49,3 +49,7 @@ A source-level follow-up found one additional caller that must use the owner-unc
 The patch now exposes `markOwnerUncertain(turn)` and uses it for that mismatched native end-turn receipt. `completeTurn()` owner conflicts use the same class. Both are always fail-closed, even if a later receipt supplies an owner for that turn. KO-effect prevention / missing native KO append continues to use `markUncertain()` and is scoped by the completed turn's owner.
 
 Added regressions cover the mismatched `EndTurnEffect` path, a later completion not erasing the mismatch, and both seat orientations for explicit owner uncertainty. The exact tracker source plus v5 receipt and strict protocol passed an isolated V8 harness with **8 regression groups**, including Store-hook install/uninstall restoration and the end-to-end extra-turn receipt validation. Still no Node `node:test`, compiled Twinleaf, native Store, full game, or CI result is claimed.
+
+## Exact test-file harness run
+
+The complete bodies of `simulation/twinleaf/agent8-ko-turn-tracker.test.cjs` and `tests/agent49-public-event-receipt-v5-protocol.test.cjs` were executed against the exact fetched branch modules in a synchronous V8 harness with minimal `node:test` / `node:assert` shims: **15 tracker tests + 5 receipt/protocol tests = 20 passed**. This executes the repository test bodies and their real source dependencies, but is still not Node's native test runner, compiled Twinleaf, a native Store game, or CI.
