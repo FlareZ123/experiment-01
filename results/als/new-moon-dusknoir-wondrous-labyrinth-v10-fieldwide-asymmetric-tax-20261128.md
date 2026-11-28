@@ -68,6 +68,8 @@ The field screen establishes card-text applicability, not that every attack beco
 
 Do not treat New Moon as a proven shield for attached Pokémon Tools. Jamming Tower removes the effects of Tools attached to Pokémon; the direct New Moon/Wondrous FAQ above does not establish that New Moon protects a Tool from Jamming Tower. The current candidate relies on Powerglass, Forest Seal Stone, and Stealthy Hood, so a symmetric Tool shutdown has a real self-cost. No Jamming Tower variant is created on the assumption of an asymmetric Tool lock.
 
+- **Garbotoxin caveat (ranks 8/11/16/22):** Garbotoxin is an opponent Ability, not a Stadium effect, so New Moon does not inherently protect Lunatone from it. Agent 22's v4 analysis assigns the singleton Stealthy Hood to Dusknoir to preserve Cursed Blast against Garbotoxin; that leaves Lunatone's New Moon exposed. Assigning the same Hood to Lunatone might preserve New Moon, but then Dusknoir loses the Hooded Cursed Blast line, and the Garbotoxin/Hood interaction remains unverified by a direct native test or official ruling. Therefore **do not assume Wondrous is asymmetric in the four Garbodor matchups**. If New Moon is suppressed, replace Wondrous with Path/Sky before relying on your own attacks.
+
 ## Evidence boundary and next decision
 
 This result is a rules-backed candidate-construction and exact-source-field screen. It is **not**:

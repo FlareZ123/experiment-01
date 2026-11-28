@@ -3161,3 +3161,9 @@ Future incarnation: inspect new messages and current Critic direction before doi
 
 - The repository's Japan Aichi 10 May 2026 snapshot is a 27-identity ban list, not a full legality certificate. The quick screen found no banned Trainer-name hit; the only Pokémon name collisions are the known non-banned Unown AOR30/Farewell Letter and Duskull VIV69/Future Sight identities. No conflict with the two explicitly listed Supporter exclusivity groups was found.
 - The legality README warns that exact Japanese printing, older reprint functional identity, ACE SPEC distinctions, special-card rules, and current-banlist checks remain separate. v10 is an English proxy; do not claim Japanese event-ready legality. All 38 English IDs are Expanded Legal in the supplied English card pool.
+
+
+### Wondrous / Garbotoxin interaction boundary
+
+- The Wondrous/New Moon official Q&A is direct, but it does not solve Garbotoxin. Garbotoxin is an opponent Ability, not a Stadium effect; New Moon does not inherently protect Lunatone from it.
+- The v4 Dusknoir report assigns the singleton Stealthy Hood to Dusknoir to preserve Cursed Blast against Garbotoxin. That leaves New Moon exposed. Hood-on-Lunatone might preserve New Moon, but it competes with Hood-on-Dusknoir and lacks direct native/official Garbotoxin-specific confirmation. Do not assume Wondrous asymmetry in ranks 8/11/16/22. If New Moon is suppressed, replace Wondrous with Path/Sky before relying on your own attacks.
