@@ -623,3 +623,15 @@ The added `OrderCardsPrompt` regression cases also exercise the Unfair Stamp sea
 I also exercised two additional actual-producer cases against the same strict protocol: a certified owner turn with unavailable KO history (`turn:null, any:null, byAttack:null`) and a certified owner turn with known-empty KO history (`turn:6, any:false, byAttack:false`). Both producer outputs were accepted, preserving the distinction; neither satisfies the worker's positive `any === true` gate.
 
 The 21-module rerun includes the Shadow Rider source-choice, attack/terminal, discard-recovery, supporter-search, copycat, Heavy Ball, Stadium, Garbotoxin, prize, Mimikyu, and Guzma policy suites. This is source-level regression evidence only; no native Twinleaf game or Aichi matchup was executed.
+
+
+### Actual v5 producer → protocol → candidate-worker decision harness
+
+Beyond validating receipt objects, I invoked the actual Agent47 v5 `publicEventReceipt` producer function with a synthetic Twinleaf-shaped state derived from the candidate fixtures, passed each produced receipt through the PR109 protocol, and then passed the same request through the actual candidate worker's `decideWithAudit` path. Across both physical seats:
+
+- Positive turn-6 KO evidence on actor turn 8 selected Teammates, Raihan, and Unfair Stamp.
+- Unknown KO history with a certified turn-6 owner stamp selected pass for all three.
+- Known-empty KO history selected pass for Teammates and Raihan (and cannot satisfy Unfair Stamp's positive gate).
+- The producer's no-attack-history shape (`opponentLastTurnAttacks:null`, copycat fields omitted) was accepted.
+
+This is an end-to-end source-contract test using the real producer, protocol, and worker functions, but the Twinleaf state was synthetic; it is not native Store execution or a game.
