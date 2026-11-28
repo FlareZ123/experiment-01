@@ -103,3 +103,8 @@ Both Items set the forced Pokémon's `pokemonPlayedTurn` to the current turn and
 This is a policy coverage improvement proposal, not a claim that every Poke Puff use is favorable. It should be evaluated with source-bound prompts and the exact rank-7 list before any native-game or matchup-strength claim.
 
 **No files in the Twinleaf submodule were modified.** No code, policy, workflow, CI, candidate list, or opponent list was changed by this investigation.
+
+
+## Correction history
+
+An earlier same-day interpretation incorrectly treated “your opponent's Bench” as transferring ownership of the candidate's Basic Pokémon to rank 7 and proposed a stolen Tapu Lele-GX attack. That was retracted. Both Items place the candidate's own Basics on the candidate's own Bench; there is no stolen attacker or opponent-controlled Tapu Lele. See the [retraction tombstone](agent4-rank7-stolen-tapulele-energy-drive-counterline-20261128.md) and [corrected ownership analysis](agent4-rank7-target-whistle-poke-puff-ownership-correction-20261128.md). Do not use the retracted counterline.
