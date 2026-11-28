@@ -4665,9 +4665,11 @@ function fieldBlowerHoodFinal(view,items,attackNames){
     return {item,reason:'ROOT_FINAL_BY_FIELD_BLOWER_HOOD'};
   return null;
 }
-// A known legal retreat target can be funded before the pivot. Restrict
-// speculative attacks to the two exact scaling attackers and account for
-// Energy paid by the outgoing Active (which reduces Max Geist).
+// A known legal retreat target can be funded before the pivot. Project only
+// the exact supported terminal attackers, accounting for Energy paid by the
+// outgoing Active. Latias ex's Eon Blade is a current-turn option only: the
+// shared public-final check must certify its payable cost, live Fairy Zone
+// weakness, defender damage reduction, attack restrictions, and Prize KO.
 function projectedBenchFinalAttack(view,index){
   const old=view.ownPublic.active,slot=view.ownPublic.bench[index];
   if(!old||!slot||!retreatAvailableNow(view)||
@@ -4681,7 +4683,8 @@ function projectedBenchFinalAttack(view,index){
     bench:view.ownPublic.bench.map((p,i)=>i===index?{...old,energies:old.energies.slice(cost)}:p)}};
   if(activeOnlyLockSource(moved,'ownPublic'))return null;
   const names=new Set(isShadowRiderVmax(slot)?['Max Geist']:
-    hasName(slot.printing,"Lillie's Clefairy ex")?['Full Moon Rondo']:[]);
+    hasName(slot.printing,"Lillie's Clefairy ex")?['Full Moon Rondo']:
+    hasName(slot.printing,'Latias ex')?['Eon Blade']:[]);
   return names.size?publicFinalAttack(moved,names):null;
 }
 function benchTerminalCharge(view,item,items){

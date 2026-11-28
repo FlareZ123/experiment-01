@@ -3065,3 +3065,81 @@ paired('Agent2: held Float Stone attaches to Latias before payable Guzma-Garboto
     assert.deepEqual(decide(profile,root(seat,v,actions)),sel('pass'),name);
   }
 });
+
+
+paired('Agent46: Latias Eon Blade bench charge reaches a public final Prize through Skyliner',(seat,profile)=>{
+  const active=pokemon({printing:T,name:'Trevenant & Dusknoir-GX',hp:270,
+    subtypes:['Basic','GX']});
+  active.printed.retreatCost=['Colorless','Colorless'];
+  const lat=latias();
+  lat.energies=[P];
+  lat.attacks=[attack('Eon Blade',['Psychic','Psychic','Colorless'],'200')];
+  lat.printed.retreatCost=['Colorless','Colorless'];
+  const rider=vmax([P,P]);
+  const clefairy=pokemon({printing:"Lillie's Clefairy ex JTG 56",
+    name:"Lillie's Clefairy ex",hp:190,subtypes:['Basic','ex'],
+    abilities:['Fairy Zone'],suppression:false});
+  const regidrago=defender();
+  // Rolling Iron reduces damage after Weakness and Resistance. prevention is
+  // explicitly known-none; omitted/unknown prevention must fail closed.
+  regidrago.publicDamageEffects={prevention:'none',chancePrevention:false,
+    beforeWeaknessReduction:0,reduction:80,reductionFilter:'none'};
+  const view=observation(seat,{active,bench:[lat,rider,clefairy],
+    opponentActive:regidrago,ownHand:[P],globalTurn:8,
+    ownStadium:['Dimension Valley PHF 93']});
+  view.ownPublic.prizeCount=2;
+  view.opponentPublic.prizeCount=6;
+  const attachLatias=play('latias-energy',P,A,target('bench',0));
+  const attachRider=play('rider-energy',P,M,target('bench',1));
+  const attachClefairy=play('clefairy-energy',P,"Lillie's Clefairy ex",target('bench',2));
+  const attachActive=play('active-energy',P,T,target('active',0));
+  const retreatLatias={kind:'retreat',token:'retreat-latias',targetPrinting:A,
+    publicMetadata:{benchIndex:0}};
+  const actions=[attachLatias,attachRider,attachClefairy,attachActive,retreatLatias];
+
+  // Eon Blade is 200; Fairy Zone supplies the Dragon's Psychic x2 Weakness
+  // (Regidrago VSTAR has no printed Weakness), then Rolling Iron subtracts 80:
+  // 200 x 2 - 80 = 320, enough to take the final two Prizes from 280 HP.
+  assert.equal(worker.__test.applyWeaknessToDamage(200,lat,regidrago,view),400);
+  assert.deepEqual(decide(profile,root(seat,view,actions)),sel('latias-energy'));
+
+  const afterEnergy={...view,ownHand:[],
+    ownPublic:{...view.ownPublic,handCount:0,
+      bench:view.ownPublic.bench.map((slot,index)=>index===0?
+        {...slot,energies:[...slot.energies,P]}:slot)},
+    ownTurnResources:{...view.ownTurnResources,energyPlayedTurn:view.globalTurn}};
+  assert.deepEqual(decide(profile,root(seat,afterEnergy,[retreatLatias])),
+    sel('retreat-latias'));
+
+  const afterRetreat={...afterEnergy,
+    ownTurnResources:{...afterEnergy.ownTurnResources,retreatedTurn:view.globalTurn},
+    ownPublic:{...afterEnergy.ownPublic,active:afterEnergy.ownPublic.bench[0],
+      bench:afterEnergy.ownPublic.bench.map((slot,index)=>index===0?
+        view.ownPublic.active:slot)}};
+  assert.deepEqual(decide(profile,root(seat,afterRetreat,[
+    {kind:'attack',token:'eon-blade',attackName:'Eon Blade'}]),sel('eon-blade'));
+
+  // Negative controls: each missing prerequisite must preserve the ordinary
+  // Energy heuristic rather than manufacture the terminal route.
+  const noValley={...view,ownPublic:{...view.ownPublic,stadium:[]}};
+  assert.deepEqual(decide(profile,root(seat,noValley,actions)),sel('active-energy'));
+
+  const noSkylinerBench=view.ownPublic.bench.map((slot,index)=>index===0?
+    {...slot,abilitySuppressions:slot.abilitySuppressions.map(row=>({...row,
+      suppressed:true,reasonCode:'TEST_SUPPRESSION',sourcePrinting:'Silent Lab PRC'}))}:slot);
+  const noSkyliner={...view,ownPublic:{...view.ownPublic,bench:noSkylinerBench}};
+  assert.deepEqual(decide(profile,root(seat,noSkyliner,
+    [attachLatias,attachRider,attachClefairy,attachActive])),sel('active-energy'));
+
+  const noFairyBench=view.ownPublic.bench.map((slot,index)=>index===2?
+    {...slot,abilitySuppressions:slot.abilitySuppressions.map(row=>({...row,
+      suppressed:true,reasonCode:'TEST_SUPPRESSION',sourcePrinting:'Silent Lab PRC'}))}:slot);
+  const noFairy={...view,ownPublic:{...view.ownPublic,bench:noFairyBench}};
+  assert.deepEqual(decide(profile,root(seat,noFairy,actions)),sel('active-energy'));
+
+  const blockedBench=view.ownPublic.bench.map((slot,index)=>index===0?
+    {...slot,publicRestrictions:{...slot.publicRestrictions,
+      cannotUseAttacksNextTurn:['Eon Blade']}}:slot);
+  const blocked={...view,ownPublic:{...view.ownPublic,bench:blockedBench}};
+  assert.deepEqual(decide(profile,root(seat,blocked,actions)),sel('active-energy'));
+});
