@@ -2189,10 +2189,12 @@ paired('Agent46: CIN Counter and LPM Unit source energy supply is state and Priz
   const supply=(slot,side='opponent')=>worker.__test.publicEnergySupply(slot,view,false,side);
   assert.equal(supply(raichu).length,5);
   assert.deepEqual(supply(raichu)[4],['Lightning','Psychic','Metal']);
-  assert.equal(rule(),'ROOT_PUBLIC_FINAL_PRIZE_ATTACK'); // 2+5 units ->140>=110.
+  assert.equal(worker.__test.attackBaseDamage(tp,tp.attacks[0],view,raichu),100);
+  assert.notEqual(rule(),'ROOT_PUBLIC_FINAL_PRIZE_ATTACK'); // 2+3 attached cards ->100<110.
   view.opponentPublic.prizeCount=1;
   assert.equal(supply(raichu).length,3);
-  assert.notEqual(rule(),'ROOT_PUBLIC_FINAL_PRIZE_ATTACK'); // 2+3 units ->100<110.
+  assert.equal(worker.__test.attackBaseDamage(tp,tp.attacks[0],view,raichu),100);
+  assert.notEqual(rule(),'ROOT_PUBLIC_FINAL_PRIZE_ATTACK'); // Counter changes payment units, not damage cards.
   // GX/EX attached Counter Energy never gains the conditional 2-unit bonus.
   view.opponentPublic.prizeCount=4;
   const gx=pokemon({printing:'Electrode-GX CES',name:'Electrode-GX',
@@ -3199,4 +3201,41 @@ paired('Agent46: Latias Eon Blade bench charge reaches a public final Prize thro
       cannotUseAttacksNextTurn:['Eon Blade']}}:slot);
   const blocked={...view,ownPublic:{...view.ownPublic,bench:blockedBench}};
   assert.deepEqual(decide(profile,root(seat,blocked,actions)),sel('active-energy'));
+});
+
+
+paired('Agent46: Energy Drive damage uses attached-card counts in both directions',(seat,profile)=>{
+  const lele=pokemon({printing:L,name:'Tapu Lele-GX',hp:170,
+    subtypes:['Basic','GX'],energies:[P,P],
+    attacks:[attack('Energy Drive',['Colorless','Colorless'],'20x')]});
+  const regidrago=pokemon({printing:'Regidrago VSTAR SIT',name:'Regidrago VSTAR',
+    hp:100,types:['Dragon'],subtypes:['VSTAR'],
+    energies:['Double Dragon Energy ROS','Double Dragon Energy ROS']});
+  const ddeView=observation(seat,{active:lele,opponentActive:regidrago});
+  assert.equal(worker.__test.publicEnergySupply(regidrago,ddeView,false,'opponent').length,4);
+  assert.equal(worker.__test.attackBaseDamage(lele,lele.attacks[0],ddeView,regidrago),80);
+
+  const raichu=pokemon({printing:'Alolan Raichu UNM',name:'Alolan Raichu',
+    hp:110,types:['Lightning'],subtypes:['Stage 1'],
+    energies:['Counter Energy CIN','Counter Energy CIN','Unit Energy LPM UPR']});
+  const counterView=observation(seat,{active:lele,opponentActive:raichu});
+  counterView.ownPublic.prizeCount=1;counterView.opponentPublic.prizeCount=4;
+  assert.equal(worker.__test.publicEnergySupply(raichu,counterView,false,'opponent').length,5);
+  assert.equal(worker.__test.attackBaseDamage(lele,lele.attacks[0],counterView,raichu),100);
+  counterView.opponentPublic.prizeCount=1;
+  assert.equal(worker.__test.publicEnergySupply(raichu,counterView,false,'opponent').length,3);
+  assert.equal(worker.__test.attackBaseDamage(lele,lele.attacks[0],counterView,raichu),100);
+
+  const ownActive=pokemon({printing:T,name:'Trevenant & Dusknoir-GX',hp:270,
+    subtypes:['Basic','GX'],energies:[P,P]});
+  const opposingLele=pokemon({printing:L,name:'Tapu Lele-GX',hp:170,
+    subtypes:['Basic','GX'],energies:[P,P],
+    attacks:[attack('Energy Drive',['Colorless','Colorless'],'20x')]});
+  const threatView=observation(seat,{active:ownActive,opponentActive:opposingLele});
+  assert.equal(worker.__test.visibleCounterattackThreat(threatView,ownActive),80);
+  assert.equal(worker.__test.visibleCounterattackThreat(threatView,
+    {...ownActive,energies:null}),0);
+
+  assert.equal(worker.__test.attackBaseDamage(lele,lele.attacks[0],ddeView,
+    {...regidrago,energies:null}),null);
 });

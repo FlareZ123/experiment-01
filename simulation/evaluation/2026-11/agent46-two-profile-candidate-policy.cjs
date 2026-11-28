@@ -864,12 +864,10 @@ function attackBaseDamage(attacker, attack, view, target) {
   }
   if (attack.name === 'Psychic Assault') return 10 + Math.max(0,target.damage);
   if (attack.name === 'Energy Drive') {
-    const specialSuppressed=[...view.ownPublic.stadium,...view.opponentPublic.stadium].some(p=>hasName(p,'Temple of Sinnoh')) &&
-      stadiumAndToolEffectsLive(view)===true;
-    const units=slot=>slot.energies.reduce((sum,p)=>sum+(specialSuppressed&&!isBasicEnergyPrinting(p)?1:energyCardUnits(slot,p)),0);
-      const a=publicEnergySupply(attacker,view,specialSuppressed,'actor'),
-      b=publicEnergySupply(target,view,specialSuppressed,'opponent');
-    return a&&b?20*(a.length+b.length):null;
+    // Energy Drive counts attached Energy cards, not the Energy units they
+    // provide for attack costs (for example, Double Dragon Energy is one card).
+    const a=attacker?.energies,b=target?.energies;
+    return Array.isArray(a)&&Array.isArray(b)?20*(a.length+b.length):null;
   }
   if (attack.name === 'Full Moon Rondo') {
     return 20 + 20 * (
@@ -1917,6 +1915,11 @@ function visibleCounterattackThreat(view,slot){
     if(a.name==='Terminal Period'&&slot.damage===60)return slot.hp;
     if(a.name==='Apex Dragon')return 160; // unknown copy, heuristic pressure
     let base=parseDamage(a.damage);
+    // The printed 20x counts attached Energy cards, not typed supply units.
+    if(a.name==='Energy Drive'){
+      if(!Array.isArray(slot?.energies))return 0;
+      base=20*(opponent.energies.length+slot.energies.length);
+    }
     if(a.name==='Full Moon Rondo'&&hasName(opponent.printing,"Lillie's Clefairy ex"))
       base=20+20*(countBench(view.ownPublic)+countBench(view.opponentPublic));
     if(a.name==='Max Geist'&&isShadowRiderVmax(opponent)){
@@ -5014,7 +5017,7 @@ Object.defineProperty(module.exports, '__test', {
     publicEnergySupply, publicEnergyCanPay,
     projectedStadium, usefulCandidateStadium, chooseEnergyPayment, applyWeaknessToDamage, stealthyHoodTargetScore,
     isBasicPokemon, isUltraBeast, isRuleBoxPokemon, prizeLiability, ownRetreatCost, effectiveAbilityStatus,
-    afterRangerAttackEffectClear, usefulRanger
+    afterRangerAttackEffectClear, usefulRanger, attackBaseDamage, visibleCounterattackThreat
   })
 });
 
