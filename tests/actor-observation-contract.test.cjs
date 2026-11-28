@@ -681,3 +681,28 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
   assert.throws(()=>protocol.validateActorObservation(forgedSubtype,0),
     error=>error.code==='BAD_STRING_ARRAY');
 });
+
+
+test('v5 actor printing identities are projected relative to physical seat one as well',()=>{
+  const state=fixture();
+  const ownHand=state.players[1].hand.cards[0];
+  ownHand.set='FCO';
+  ownHand.setNumber='112';
+  const ownActive=state.players[1].active.getPokemonCard();
+  ownActive.set='SIT';
+  ownActive.setNumber='62';
+  ownActive.stage=3;
+  ownActive.tags=['V'];
+  const hiddenOpponentHand=state.players[0].hand.cards[0];
+  Object.defineProperties(hiddenOpponentHand,{
+    set:{get(){throw new Error('seat-one concealed opponent hand set was read');}},
+    setNumber:{get(){throw new Error('seat-one concealed opponent hand number was read');}}
+  });
+  const view=actorObservation(state,1);
+  assert.deepEqual(view.ownHandIdentities,[{set:'FCO',setNumber:'112'}]);
+  assert.deepEqual(view.ownPublic.active.printingIdentity,{set:'SIT',setNumber:'62'});
+  assert.equal(view.ownPublic.active.printed.stage,3);
+  assert.deepEqual(view.ownPublic.active.printed.tags,['V']);
+  assert.equal(view.opponentPublic.publicHandIdentities,null);
+  assert.doesNotThrow(()=>protocol.validateActorObservation(view,1));
+});
