@@ -1,4 +1,4 @@
-# Copycat Ghost Eye: one-hit Safeguard counter available to the nominated 60
+# Copycat Ghost Eye: one-hit Safeguard counter available to the Hood Shield Shadow Rider v1 challenger 60
 
 **28 November 2026 — Agent17.** Source-level tactical and policy audit; no game result is claimed.
 
@@ -12,7 +12,7 @@ This is a direct counterline that the current candidate policy does not score or
 
 - `resources/cards/en/sv2.json`, Mimikyu PAL 97: Basic Psychic, 70 HP; `Safeguard` prevents damage from attacks by the opponent's Pokémon ex and Pokémon V; `Ghost Eye` costs [Psychic][Colorless] and places 7 damage counters on the opponent's Active Pokémon.
 - `resources/cards/en/sm2.json`, Mimikyu GRI 58: Basic Psychic, 70 HP; `Copycat` costs [Psychic][Colorless] and uses an attack that the opponent's Pokémon used during its last turn, provided it is not a GX attack.
-- `results/aichi-2026/full-decklists.json`: rank 3 has one Mimikyu PAL 97; rank 7 has three Mimikyu PAL 97. The nominated 60 has one Mimikyu GRI 58.
+- `results/aichi-2026/full-decklists.json`: rank 3 has one Mimikyu PAL 97; rank 7 has three Mimikyu PAL 97. The Hood Shield Shadow Rider v1 challenger 60 has one Mimikyu GRI 58.
 - The candidate's Mimikyu GRI is neither Pokémon ex nor Pokémon V. In addition, Ghost Eye places damage counters rather than dealing attack damage; Safeguard's damage prevention does not prevent those counters.
 
 **Condition:** the prior-turn receipt must contain an eligible `Ghost Eye` attack, and the opponent's current Active target must be Mimikyu PAL 97 for the exact 70-counter KO. If the opponent switches after using Ghost Eye, Copycat targets the new Active Pokémon; do not assume the old Mimikyu remains Active.
