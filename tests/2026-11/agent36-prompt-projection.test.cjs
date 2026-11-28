@@ -859,7 +859,8 @@ test('Underworld Door AttachEnergyPrompt stubbed projection contract projects ac
   const SuperType={ENERGY:9};
   class EnergyCard {
     constructor(name,energyType,provides){
-      this.name=name;this.fullName=name+' SVE';this.energyType=energyType;this.provides=provides;
+      this.name=name;this.fullName=name+' SVE';this.set='SVE';this.setNumber='59';
+      this.energyType=energyType;this.provides=provides;
     }
   }
   class CheckPokemonTypeEffect {
@@ -876,7 +877,7 @@ test('Underworld Door AttachEnergyPrompt stubbed projection contract projects ac
     const sourceCard={
       name:'Shadow Rider Calyrex VMAX',
       fullName:'Shadow Rider Calyrex VMAX CRE75',
-      set:'CRE'
+      set:'CRE',setNumber:'75'
     };
     actor.active=slot(sourceCard);
     const psychicEnergy=new EnergyCard('Psychic Energy',EnergyType.BASIC,[CardType.PSYCHIC]);
@@ -886,6 +887,8 @@ test('Underworld Door AttachEnergyPrompt stubbed projection contract projects ac
     const nonPsychic=pokemon('Non-Psychic base, non-Psychic dynamic');
     nonPsychic.dynamicTypes=[CardType.FIGHTING];
     const dynamicPsychic=pokemon('Dynamic Psychic target',false);
+    dynamicPsychic.set='SIT';
+    dynamicPsychic.setNumber='62';
     dynamicPsychic.dynamicTypes=[CardType.PSYCHIC];
     const dynamicNonPsychic=pokemon('Dynamic non-Psychic target',true);
     dynamicNonPsychic.dynamicTypes=[CardType.FIGHTING];
@@ -926,10 +929,16 @@ test('Underworld Door AttachEnergyPrompt stubbed projection contract projects ac
     assert.equal(projection.promptProjection.actingSeat,actorSeat);
     assert.equal(projection.promptProjection.promptType,'AttachEnergyPrompt');
     assert.equal(projection.promptProjection.source.sourcePrinting,sourceCard.fullName);
+    assert.deepEqual(projection.promptProjection.source.sourcePrintingIdentity,
+      {set:'CRE',setNumber:'75'});
     assert.equal(projection.promptProjection.source.effectName,'Underworld Door');
     assert.equal(projection.promptProjection.publicMetadata.selectionType,'energy-attachment');
     assert.equal(projection.promptProjection.choices.length,2);
     assert.deepEqual(projection.promptProjection.choices.map(choice=>choice.publicMetadata.benchIndex),[1,3]);
+    assert.deepEqual(projection.promptProjection.choices[0].printingIdentity,
+      {set:'SVE',setNumber:'59'});
+    assert.deepEqual(projection.promptProjection.choices[0].targetPrintingIdentity,
+      {set:'SIT',setNumber:'62'});
     assert.deepEqual(projection.promptProjection.choices.map(choice=>choice.label),[
       'Attach Psychic Energy SVE to Bench 2: Dynamic Psychic target',
       'Attach Psychic Energy SVE to Bench 4: Printed Psychic target'
