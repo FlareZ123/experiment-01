@@ -9,7 +9,7 @@
 
 The current candidate worker's most important protection and Copycat decisions are tested against hand-authored, canonicalized fixtures, but the default V3 actor boundary does not yet provide the same facts. Three independent producer gaps intersect on **nine of the 32 original Aichi opponent lists**:
 
-- Ranks **3 and 7** contain Mimikyu PAL 97 (Safeguard and Ghost Eye).
+- Ranks **3 and 7** contain Mimikyu PAL 97 (one copy at rank 3; three at rank 7), with Safeguard and Ghost Eye.
 - Ranks **12, 13, 14, 20, 21, 27, and 32** each contain Noivern ex PAL 153 (Covert Flight).
 - The candidate's Mimikyu GRI 58 Copycat lines are intended to counter both the Regidrago Apex Dragon and Mimikyu Ghost Eye histories, but the default V3 runner supplies no previous-turn Copycat history.
 
