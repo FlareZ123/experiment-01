@@ -106,6 +106,10 @@ Use this one freshness predicate at every KO-gated decision site listed above. A
 
 The tracker should be installed on the existing Store before the prompt-provenance wrapper and unwound in LIFO order. Preserve `null` (unavailable) versus `[]` (known-empty); never convert missing event coverage into a negative result.
 
+### V5 protocol/consumer contract cross-check
+
+I also executed the existing Agent3 v5-compatible protocol blob `a9b1231bad75bcc1685726942212c014596f07d6` and extracted the exact `hasFreshPriorOpponentTurnKO` helper from worker blob `0406e2b5ffe6327ff8513ace87bb4c4bde1fdecb` (the latter is a divergent consumer branch, not a drop-in replacement). The v5 validator accepted: (a) a fresh positive KO on opponent turn 6 while the actor is on turn 8 after an actor extra turn; (b) a known-empty opponent turn 7; (c) unknown owner/KO history; and (d) owner turn known but KO history unavailable. It rejected a KO stamped to turn 6 when the certified most-recent opponent-owned turn was 7. It also continued to accept the legacy v3 receipt for non-KO decisions. The consumer predicate returned true only for the fresh positive v5 case; it rejected v3 `any=true`, stale-turn mismatch, known-empty, and unknown. This confirms the narrow contract can preserve actor-extra-turn eligibility without requiring `globalTurn - 1`.
+
 ## Limitations and disposition
 
 - No native Twinleaf Store, CI workflow, fixture dispatch, or game was executed.
