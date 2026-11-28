@@ -142,3 +142,6 @@ This makes the equal 0.21949% Prize arithmetic for H2 versus H+Gladion insuffici
 - **Tempo tradeoff:** H+Gladion's extra recovery remains Supporter-limited; H2 remains Item-lock-sensitive. Gladion can recover any Prize card, whereas Heavy Ball only recovers a Basic Pokémon. The correct slot depends on which cross-field recovery jobs are important and whether the candidate can remove or sequence around Item lock.
 
 This evidence does not establish Gladion as the correct cut or prove that the Counter-ALS is necessary. It does show that a choice based only on the identical H2/H+G Prize percentages would omit two persistent Vileplume opponents and the candidate's actual Ranger/Hood text. No deck change or game result follows.
+
+
+Rules grounding for the lock distinction: the supplied advanced player's manual, section C-19 (page 38), explicitly classifies “can't play Item cards from their hand” as an effect on a **player**, not on a Pokémon. That is why Stealthy Hood's Pokémon-only protection does not stop Vileplume's player-level restriction. Pokémon Ranger's supplied card text removes **attack** effects on players and Pokémon, so it can remove the temporary Budew/Vikavolt attack lock but not Vileplume's Ability effect.
