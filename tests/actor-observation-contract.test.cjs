@@ -728,7 +728,14 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
   assert.equal(view.opponentPublic.publicHandIdentities,null);
   assert.deepEqual(view.opponentPublic.prizeSlots[0],{index:0},
     'face-down Prize identity remains absent');
-  assert.doesNotThrow(()=>protocol.validateActorObservation(view,0,{requireCanonicalCardTypes:true}));
+  assert.doesNotThrow(()=>protocol.validateActorObservation(view,0,{
+    requireCanonicalCardTypes:true,requirePrintedTags:true
+  }));
+  const missingPrintedTags=JSON.parse(JSON.stringify(view));
+  delete missingPrintedTags.ownPublic.active.printed.tags;
+  assert.throws(()=>protocol.validateActorObservation(missingPrintedTags,0,{
+    requirePrintedTags:true
+  }),error=>error.code==='MISSING_PRINTED_TAGS');
 
   const legacyView=JSON.parse(JSON.stringify(view));
   const stripV5=(value)=>{
@@ -791,7 +798,7 @@ test('v5 actor printing identities are projected relative to physical seat one a
   assert.equal(view.ownPublic.active.printed.stage,3);
   assert.deepEqual(view.ownPublic.active.printed.tags,[]);
   assert.equal(view.opponentPublic.publicHandIdentities,null);
-  assert.doesNotThrow(()=>protocol.validateActorObservation(view,1,{requireCanonicalCardTypes:true}));
+  assert.doesNotThrow(()=>protocol.validateActorObservation(view,1,{requireCanonicalCardTypes:true,requirePrintedTags:true}));
 });
 
 
@@ -806,5 +813,5 @@ test('public opponent hand exposes only its matching public printing identities'
   assert.deepEqual(view.opponentPublic.publicHand,[\"Team Rocket's Handiwork FCO\"]);
   assert.deepEqual(view.opponentPublic.publicHandIdentities,
     [{set:'FCO',setNumber:'112'}]);
-  assert.doesNotThrow(()=>protocol.validateActorObservation(view,0,{requireCanonicalCardTypes:true}));
+  assert.doesNotThrow(()=>protocol.validateActorObservation(view,0,{requireCanonicalCardTypes:true,requirePrintedTags:true}));
 });
