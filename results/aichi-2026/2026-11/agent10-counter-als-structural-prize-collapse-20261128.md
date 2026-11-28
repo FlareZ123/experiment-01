@@ -34,6 +34,21 @@ P(collapse | valid opening) =
 
 The gain from a second recovery outlet in the **pure Prize combinatorics** is **2.14742 percentage points** of counterline access. It is **not** a 2.147-point win-rate improvement, and it does not justify removing any specific other card from the 60 without further evidence. Two Heavy Balls and Heavy Ball + Gladion have **equal structural Prize-risk probability only**; their actual playability is sharply different under Supporter contention, Item lock, search accessibility and turn windows.
 
+## Which Prize patterns actually create the 2.3669% collapse?
+
+For the actual one-Heavy-Ball list, conditioning on 14-Basic valid openings yields the following exhaustive state partition:
+
+| Initial essential Basics Prized | Heavy Ball Prized? | Probability of valid openings | Two-Basic line structurally recoverable without prior Prize? |
+| --- | --- | ---: | --- |
+| Neither Mimikyu nor Dialga | No | 72.78343% | Yes; no recovery needed |
+| Neither Mimikyu nor Dialga | Yes | 8.45023% | Yes; no recovery needed |
+| Exactly one essential Basic | No | 16.39943% | Yes, use the accessible Heavy Ball |
+| Exactly one essential Basic | Yes | **1.55824%** | **No** |
+| Both essential Basics | No | **0.75247%** | **No** with only one Heavy Ball |
+| Both essential Basics | Yes | **0.05620%** | **No** |
+
+The three bold collapse rows sum to **2.36691%**. Conversely, **81.23366%** of valid openings have **neither singleton Basic Prized**; a second Heavy Ball adds **no structural counterline Prize rescue** in those openings. Its theoretical *additional structural recovery* over one Heavy Ball is limited to **2.14742%** of accepted openings before considering access, Item lock and search paths. This is the upside to weigh against the cost of a 60-card slot, *not* an automatic deck-building mandate. A second Heavy Ball may have other uses (recovering Prized Clefairy, Radiant Eternatus, etc.) not counted here.
+
 ## Relevance to the actual Aichi Top 32 rather than a niche one-off
 
 The repository's source-preserved `results/aichi-2026/full-decklists.json` contains **nine fully authenticated Regidrago VSTAR lists**, ranked **10, 12, 13, 14, 18, 20, 21, 27 and 32**. The two still-missing full lists at ranks **23 and 28** are also labeled Regidrago by the event source; their exact 60s are **unknown**. Thus Regidrago accounts for **11 of 32 archetype labels** (34.375% of placements), of which 9/11 have authenticated full decks. The third missing list, rank 25, is Raichu Electrode, not Regidrago.
