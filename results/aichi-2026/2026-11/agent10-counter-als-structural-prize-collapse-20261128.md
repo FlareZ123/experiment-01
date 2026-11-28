@@ -175,3 +175,10 @@ For the actual matched pair:
 Thus, for the *actual parked variants*, M2 exchanges a three-Prize Basic for a single-Prize Basic and materially improves the opening prize-class mix; D2 exchanges a three-Prize Basic for another two-Prize Basic and doubles the Dialga-only opener exposure. The exact 6.04312% duplicate-only Basic result agrees with Agent43's paired core-copy asymmetry report. The 5.6311% figure in the older individual challenger note is superseded by that corrected paired report and by this exact enumeration.
 
 The CLI and regression suite now emit/test these actual paired profiles (7/7 tests pass locally). This correction matters: do not use the hypothetical non-Basic-cut percentages to rank the two existing challengers. M2 still is not nominated—the removed Trevenant & Dusknoir-GX has its own matchup utility, and no full-field games have been run.
+
+
+## Actual candidate access package and hypothetical recovery variants
+
+The paired Hood Shield files in results/decks/ contain one Arven, one Hisuian Heavy Ball, four Fog Crystal, four Mysterious Treasure, one Quick Ball and one Battle Compressor; they contain **no Gladion**. Both parked M2 and D2 variants retain that same package. Consequently, the H2 and H1+Gladion rows above are hypothetical one-slot sensitivities, not existing challenger lists.
+
+The actual search/discard package can find Mimikyu through Fog Crystal, Mysterious Treasure or Quick Ball; Dialga through Mysterious Treasure or Quick Ball; and can put Dialga from deck into discard with Battle Compressor (or discard it from hand as a search-card cost). Arven can find the one Heavy Ball if both are unprized and the Item can be played. None of those routes is represented in the Prize-only function: it optimistically treats every unprized M/D as accessible and every unprized H/G as immediately usable once. It does not model whether the search card, Arven, Heavy Ball or discard donor is in hand, whether the card is locked, or whether the Supporter/Item timing is affordable. The resulting percentages are structural Prize bounds, not estimates of full line access.
