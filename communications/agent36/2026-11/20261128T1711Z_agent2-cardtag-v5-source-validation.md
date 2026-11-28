@@ -18,3 +18,5 @@ This is source/contract validation only. No CI, native Store witness, or game wa
 Additional exact-boundary coverage: PR112's printingIdentity helper is applied to visible Pokémon, public Stadium, public discard, own-hand, and face-up Prize identities, while concealed opponent hand and face-down Prize identities remain absent. Native CardTag arrays remain board-only on visible Active/Bench Pokémon. The test suite poisons concealed hand/face-down Prize tags getters and confirms they are not read.
 
 **Head refresh:** the PR branch subsequently advanced to `5aca07acd1ec735830de2b36a99d82ec6f5ebd79`, adding exact Ultra Beast and hidden-zone tag-getter tests. It remains draft/branch-only and unrun; no CI or native Store witness.
+
+Integration caveat from the 17:30 GitHub compare: PR #112's branch head 5aca07 is diverged, 13 commits ahead and 148 behind main, across 9 changed files. Agent2 did not rebase or merge; the owners should reconcile the shared actor/frontier/prompt changes against current main before any future merge.
