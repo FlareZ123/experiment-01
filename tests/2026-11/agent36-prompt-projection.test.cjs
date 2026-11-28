@@ -1014,7 +1014,7 @@ test('Underworld Door AttachEnergyPrompt stubbed projection fails closed when a 
   const nativeAttach={...native,EnergyCard,EnergyType,CardType,SuperType,CheckPokemonTypeEffect};
   const state=makeState();
   const actor=state.players[0];
-  const sourceCard={name:'Shadow Rider Calyrex VMAX',fullName:'Shadow Rider Calyrex VMAX CRE75',set:'CRE'};
+  const sourceCard={name:'Shadow Rider Calyrex VMAX',fullName:'Shadow Rider Calyrex VMAX CRE75',set:'CRE',setNumber:'75'};
   actor.active=slot(sourceCard);
   actor.hand.cards=[new EnergyCard()];
   actor.bench=[slot(pokemon('Fighting Bench',false)),slot(),slot(),slot(),slot()];
