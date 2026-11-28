@@ -438,6 +438,7 @@ test('public player-wide restrictions are visible without concealed cards',()=>{
   const view=actorObservation(s,0);
   assert.deepEqual(view.opponentPublic.publicTurnRestrictions,{
     gxUsed:true,vstarUsed:true,
+    alteredCreationDamage:false,usedAlteredCreation:false,
     attackLockTurnsRemaining:2,attackMaxEnergy:3,
     attackMaxEnergyTurnsRemaining:1,
     ignoreAttackCostCardTypes:['Psychic'],ignoreAttackCostTurnsRemaining:2,
@@ -536,8 +537,9 @@ test('native numeric CardType enums normalize every exposed public type channel'
   });
   c.attacks[0].cost=[5,9];
   s.players[0].ignoreAttackCostCardTypes=[5];
+  s.players[0].active.pokemonPlayedTurn=1;
+  s.players[1].active.pokemonPlayedTurn=1;
   for(const player of s.players){
-    player.pokemonPlayedTurn=1;
     player.retreatedTurn=0;
     player.stadiumUsedTurn=0;
   }
