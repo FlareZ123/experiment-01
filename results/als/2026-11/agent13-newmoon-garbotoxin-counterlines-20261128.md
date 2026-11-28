@@ -99,5 +99,5 @@ No new decklist is proposed. No games, native CI, fixture dispatch, or policy ad
 
 - Authenticated opponent lists: `results/aichi-2026/full-decklists.json` (ranks 8, 11, 15, 16 and 22).
 - Candidate fixed 60s: `results/als/new-moon-dusknoir-shadow-bind-v3-60.json`, `results/als/new-moon-dusknoir-hood-guzma-hala-wondrous-labyrinth-v10-60.json`, and `results/als/new-moon-tool-jammer-v2-60.json`.
-- Card text: `resources/cards/en/me1.json` (Mega Absol), `sm3.json` (Plumeria/Guzma), `sv6pt5.json` (Dusknoir), `sv9.json` (Lillie's Clefairy ex), `sm10.json` (Stealthy Hood), `me2.json` (Mega Lopunny ex), `swsh5.json` (Tool Jammer), and `sm9.json` (Wondrous Labyrinth).
+- Card text: `resources/cards/en/me1.json` (Mega Absol), `sm3.json` (Plumeria/Guzma), `sv3.json` (Lunatone/New Moon), `sm7.json` (Solrock/Sunbeam), `sv6pt5.json` (Dusknoir), `sm11.json` (Mewtwo & Mew-GX), `sv9.json` (Lillie's Clefairy ex), `sm10.json` (Stealthy Hood), `me2.json` (Mega Lopunny ex), `sm2.json` (Field Blower), `swsh10.json` (Canceling Cologne), `swsh5.json` (Tool Jammer), `sm9.json` (Wondrous Labyrinth), and `bw11.json`/`xy9.json` (Garbotoxin Garbodor).
 - Existing synthesis and policy context: `results/als/new-moon-fixed60-20261128-actionability-synthesis.md` and `results/strategy/2026-11/agent1-newmoon-v3-actor-policy-20261128.md`.
