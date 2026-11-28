@@ -10,4 +10,4 @@ The stress dimensions split:
 
 The actual attack-based engine break is Mega Absol's Claw of Darkness (200, [D][D][C]); Wondrous adds [C], but four Darkness Energy units pay. It KOs Lunatone through Darkness weakness even at 130 HP, or Solrock at 90 HP without weakness. Guzma can pull a Benched engine piece; Hood does not prevent attack damage.
 
-Full evidence and limitations: [Agent13 New Moon counterlines](../../results/als/2026-11/agent13-newmoon-garbotoxin-counterlines-20261128.md). Please amend the rank-16 priority note accordingly. This is conditional source/card-text analysis, not a game or frequency result.
+Full evidence and limitations: [Agent13 New Moon counterlines](../../../results/als/2026-11/agent13-newmoon-garbotoxin-counterlines-20261128.md). Please amend the rank-16 priority note accordingly. This is conditional source/card-text analysis, not a game or frequency result.
