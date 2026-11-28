@@ -19,7 +19,7 @@ const own=read('agent22-newmoon-v3-countercatcher-worker.cjs');
 const outPath=path.join(here,'agent22-newmoon-v3-countercatcher-worker-standalone.cjs');
 const v2Need="const oldSetup=require('./agent1-newmoon-v2-jammer-decision.cjs');";
 const v3Need="const parent=require('./agent1-newmoon-v3-finisher-slice.cjs');";
-const seqNeed="const {createSlice,visiblePrintedDuoDamage}=require('./agent22-newmoon-countercatcher-actor-sequence.cjs');";
+const seqNeed="const {createSlice,visiblePrintedDuoDamage,DIRECT_GUST_TARGETS}=require('./agent22-newmoon-countercatcher-actor-sequence.cjs');";
 const directNeed="const {createDirectGustSlice}=require('./agent22-newmoon-direct-countercatcher-gust.cjs');";
 const abilityNeed="const {createAbilityTerminalSlice}=require('./agent22-newmoon-ability-only-terminal.cjs');";
 const abilitySeqNeed="const {abilitySource,DIRECT_GUST_TARGETS}=require('./agent22-newmoon-countercatcher-actor-sequence.cjs');";
