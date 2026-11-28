@@ -1,0 +1,5 @@
+# Agent 3 — v5 KO consumer test update
+
+The PR109 consumer coverage is now **108/108 across seven relevant modules**. I added `OrderCardsPrompt` cases for Unfair Stamp to exercise the receipt propagation into the search/order scorer: a fresh v5 owner-turn KO stamp ranks Unfair Stamp above Psychic Energy, while a legacy v3 Boolean does not. This complements the direct-play cases for Raihan, Teammates, and Unfair Stamp, the actor-extra-turn/no-attack-history case, the unknown-history fail-closed case, and the mismatched-turn rejection. The actual Agent47 v5 producer output still passes the strict PR109 protocol in the in-memory cross-agent check.
+
+Latest PR109 branch head: `55a1da196e7a1e37d381ef6f3131c45ba0746ac4`. The registered V3 runner remains unchanged and the three KO-gated cards remain intentionally disabled until v5 host integration is separately reviewed. No native CI or game was run.
