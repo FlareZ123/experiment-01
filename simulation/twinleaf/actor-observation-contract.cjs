@@ -53,9 +53,10 @@ function visiblePokemon(slot){
     // or retreat-cost calculation; effects may modify them in the Store.
     printed:{
       stage:pokemon.stage??null,
-      subtypes:[...(pokemon.subtypes??[])],
-      // Card.tags is the pinned printed CardTag[] getter. Keep it distinct
-      // from Stage and legacy subtype fields; do not synthesize subtypes.
+      // The pinned PokemonCard has no native subtypes field. Keep the
+      // compatibility slot empty; never infer it from tags or Stage.
+      subtypes:[],
+      // Card.tags is the pinned printed CardTag[] getter, detached as strings.
       tags:[...(pokemon.tags??[])],
       types:[...(pokemon.cardType??[])],
       retreatCost:[...(pokemon.retreat??[])],
