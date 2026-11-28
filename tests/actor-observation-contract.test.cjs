@@ -792,6 +792,29 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
 });
 
 
+test('v5 request boundary requires native tags and Stage while preserving explicit legacy compatibility',()=>{
+  const view=actorObservation(fixture(),0);
+  const makeRequest=(observation,observationSchema=protocol.OBSERVATION_SCHEMA)=>({
+    schema:protocol.REQUEST_SCHEMA,type:'decision',requestId:'v5-native-metadata-test',
+    sequence:0,role:'policy',seat:0,observationSchema,observation,
+    prompt:null,publicEventReceipt:null,
+    actionFrontier:{schema:protocol.FRONTIER_SCHEMA,items:[]}
+  });
+  assert.doesNotThrow(()=>protocol.validateRequest(
+    makeRequest(view),{role:'policy',seat:0},0,new Set()
+  ));
+  const missingTags=JSON.parse(JSON.stringify(view));
+  delete missingTags.ownPublic.active.printed.tags;
+  assert.throws(()=>protocol.validateRequest(
+    makeRequest(missingTags),{role:'policy',seat:0},0,new Set()
+  ),error=>error.code==='MISSING_PRINTED_TAGS');
+  const nonNativeStage=JSON.parse(JSON.stringify(view));
+  nonNativeStage.ownPublic.active.printed.stage='BASIC';
+  assert.throws(()=>protocol.validateRequest(
+    makeRequest(nonNativeStage),{role:'policy',seat:0},0,new Set()
+  ),error=>error.code==='BAD_PRINTED_STAGE');
+});
+
 test('v5 actor printing identities are projected relative to physical seat one as well',()=>{
   const state=fixture();
   const ownHand=state.players[1].hand.cards[0];
