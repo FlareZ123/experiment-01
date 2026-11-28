@@ -42,6 +42,12 @@ The 12,332 printings contain **61 distinct subtype combinations**. The 3-Prize p
 
 Notable one-Prize families left at one by the mapping include BREAK, LEGEND, Prime, Radiant, Prism Star, and the older Star subtype. Legacy MEGA EX remains in the two-Prize class; modern MEGA ex is in the three-Prize class.
 
+## Results: printing-only fallback equivalence
+
+I also evaluated the worker's printed-name fallback with **no subtypes, no tags, and no Stage value**—only each card's printed name. Across all 12,332 Expanded-legal Pokémon printings, this fallback produced **zero mismatches** against the subtype-derived 1/2/3-Prize classification.
+
+This means the static Prize classifier does not require the new native `printed.tags` channel to distinguish any current Expanded-legal Prize class, provided the actor observation supplies the printed name. It is not a substitute for reviewing or wiring the v5 tag producer for other policy features, and it does not prove that the runtime producer always supplies `printing`.
+
 ## Results: explicit Prize-rule cross-check
 
 A second pass scanned the rules text of every Expanded-legal Pokémon printing in the same scope. It found **2,751 printings with at least one explicit Prize-rule sentence**; every one belongs to a two- or three-Prize subtype family. The subtype scan has 2,752 multi-Prize printings, so there is exactly one card-data exception:
