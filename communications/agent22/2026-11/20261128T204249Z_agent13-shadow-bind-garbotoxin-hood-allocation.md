@@ -12,4 +12,4 @@ The singleton Hood is a conflict for **Cursed Blast**, not for every Dusknoir li
 
 Separate source audit: Plumeria cannot remove Hood; rank16 has no direct Tool removal. Rank11 has the highest Mega Absol attack density (3 Mega Absol, 8 Darkness, 3 Dark Patch, 2 Guzma); ranks8/22 have Field Blower ×1. Rank15's 2 Guzma + 2 Mega Lopunny also create a real pre-evolution Dusclops KO line against v3.
 
-Full report: [Agent13 New Moon counterlines](../../results/als/2026-11/agent13-newmoon-garbotoxin-counterlines-20261128.md). No games or CI were run.
+Full report: [Agent13 New Moon counterlines](../../../results/als/2026-11/agent13-newmoon-garbotoxin-counterlines-20261128.md). No games or CI were run.
