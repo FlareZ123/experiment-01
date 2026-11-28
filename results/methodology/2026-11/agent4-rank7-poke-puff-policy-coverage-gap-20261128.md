@@ -49,7 +49,7 @@ This is a **reachability threat**, not a proof that the candidate loses. The can
 
 Add a guarded `captivating-poke-puff` path rather than treating the card as an unconditional play:
 
-1. Only consider playing it when the opponent has a non-empty hand, Bench space, and a credible follow-up (e.g. Counter Catcher is live or Guzma / a recovery line is available).
+1. The candidate's hand is not revealed until after Poke Puff is played, so score the action from pre-prompt facts (opponent hand size, empty Bench slots, turn order, gust resources, and expected on-play-denial value); early denial of Radiant / Tapu Lele can matter even without an immediate gust. Do not pretend the specific target is known before playing.
 2. In the resulting multi-select prompt, inspect only the revealed candidate hand and select useful candidate Basics; the prompt permits selecting zero.
 3. Avoid targets that materially help the candidate's setup (notably a Shadow Rider V that can evolve next turn), unless the immediate gust / ability-denial value outweighs that benefit.
 4. Test that forced placement does not trigger Wonder Tag or Climactic Gate, does not permit same-turn evolution, respects empty Bench capacity, and creates a candidate-side target for later Counter Catcher / Guzma. Include candidate recovery lines (e.g. Acerola after damage, then replay from hand) so the policy does not overvalue a temporary denial.
