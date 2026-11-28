@@ -526,7 +526,15 @@ function validatePokemonSlot(slot, allowConcealed, options = {}) {
   if (!Number.isFinite(slot.hp) || !Number.isFinite(slot.damage)) fail('BAD_POKEMON_VITALS');
   if (slot.lastPlayedOrEvolvedTurn !== null && !Number.isSafeInteger(slot.lastPlayedOrEvolvedTurn)) fail('BAD_POKEMON_TURN');
   exactKeys(slot.printed, PRINTED_KEYS, PRINTED_OPTIONAL_KEYS);
-  if (!scalarOrNull(slot.printed.stage)) fail('BAD_PRINTED_STAGE');
+  if (options.requireNativeStage === true) {
+    const stage = slot.printed.stage;
+    if (!(stage === null ||
+        (Number.isSafeInteger(stage) && stage >= 0 && stage <= 11))) {
+      fail('BAD_PRINTED_STAGE');
+    }
+  } else if (!scalarOrNull(slot.printed.stage)) {
+    fail('BAD_PRINTED_STAGE');
+  }
   if (options.requirePrintedTags === true) {
     if (!Array.isArray(slot.printed.tags)) fail('MISSING_PRINTED_TAGS');
     stringArray(slot.printed.tags);
@@ -1054,7 +1062,8 @@ function validateRequest(message, init, expectedSequence, seenRequestIds) {
   if (!ACCEPTED_OBSERVATION_SCHEMAS.has(message.observationSchema)) fail('BAD_OBSERVATION_SCHEMA');
   validateActorObservation(message.observation, init.seat, {
     requireCanonicalCardTypes: message.observationSchema === OBSERVATION_SCHEMA,
-    requirePrintedTags: message.observationSchema === OBSERVATION_SCHEMA
+    requirePrintedTags: message.observationSchema === OBSERVATION_SCHEMA,
+    requireNativeStage: message.observationSchema === OBSERVATION_SCHEMA
   });
   if (message.prompt !== null && message.observation.decisionKind !== 'owner-prompt') fail('PROMPT_ROOT_MISMATCH');
   if (message.prompt === null && message.observation.decisionKind === 'owner-prompt') fail('MISSING_PROMPT_PROJECTION');
