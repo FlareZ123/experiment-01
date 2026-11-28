@@ -1408,7 +1408,7 @@ function createPolicy({role,seat,policyVersion,config}) {
 module.exports={POLICY_VERSION,DECK_PATH,DECK_SHA,createPolicy,ready,validTarget,sourceAttack,shadowBindBus,aceSafe,verifiedAttackDamage,preservedCommonSetup,COMMON_SETUP_REASONS,chooseStage2BusEscape,treasureNeed,chooseTreasureRoot,chooseTreasurePrompt,stage2MissingUnderBus,chooseStage2StarRoot,chooseStage2StarPrompt,actualOwnedAttack,chooseCertifiedLethal,chooseMidgameRefill,choosePaidPressure,choosePerfectionPrompt};
 
 return module.exports;})();
-const {createSlice,visiblePrintedDuoDamage}=/* Static countercatcher sequence module, private lexical scope. */
+const {createSlice,visiblePrintedDuoDamage,DIRECT_GUST_TARGETS}=/* Static countercatcher sequence module, private lexical scope. */
 (()=>{const module={exports:{}};
 'use strict';
 /**
@@ -2747,11 +2747,12 @@ function directTerminal(v,items){
  if(!v||!Array.isArray(items)||!v.opponentPublic?.active||
     !Number.isSafeInteger(v.ownPublic?.prizeCount))return null;
  const target=v.opponentPublic.active,need=v.ownPublic.prizeCount;
- // Exact visible printing carries its known Prize value: never infer an
- // unknown Pokémon's Prize value from its HP, rule box or name substring.
- const prize=target.printing?.includes('Regidrago VSTAR')?2:
-   ['Mega Lopunny ex','Mega Kangaskhan ex','Mega Absol ex',
-    'Mega Dragonite ex'].some(s=>target.printing?.includes(s))?3:null;
+ // Match only a published target family and its exact printed HP.
+ // This includes all 2-Prize support targets as well as the Mega 3-Prizers;
+ // unknown Rule-box cards are never assigned a Prize value by inference.
+ const family=DIRECT_GUST_TARGETS.find(([name,hp])=>
+   target.printing?.includes(name)&&target.hp===hp);
+ const prize=family?.[2]??null;
  const lastOpponentPokemon=Array.isArray(v.opponentPublic.bench)&&
    v.opponentPublic.bench.filter(Boolean).length===0;
  if(!(prize!==null&&prize>=need||lastOpponentPokemon))return null;
