@@ -76,3 +76,8 @@ The public Note article [〖エクストラ〗2026CL愛知 デッキレシピ集
 A targeted image search for the article and its Regidrago sections surfaced a photo post by `@hazuki_pcg` reporting 6–2, not either missing Top32 identity; other returned deck images were already-known top-cut lists. No image was tied to Yuki Ueno (23rd) or Jo Kato (28th), and no exact registered 60 was recovered. The article is a third-party compilation of public posts, not itself a primary registration record.
 
 **Disposition:** retain this as an unassigned image-gallery lead only. Do not promote any gallery entry based on archetype, visual similarity, or a 55-card threshold; require the original player's post/image plus a defensible player-to-final-rank bridge and a complete 60.
+
+
+## Additional public-only evidence: rank 25 Kume match record (not a decklist)
+
+The publicly visible portion of [Kume's first-person note](https://note.com/kume_pokeca/n/n6cfd126f5774) identifies the Alolan Raichu one-shot player as 25th after Swiss, with a 7–1 record. The disclosed eight-round sequence is: wins vs Regidrago (R1), Regidrago (R2), Lightning toolbox (R3), loss vs Regidrago (R4), win vs Regidrago (R5), win vs Roaring Moon (R6), win vs Regidrago (R7), and win vs Arceus/Dragonite (R8). The author then reports a Top 32 loss to Mega Absol/Dustox. This is useful public archetype/matchup context, but the exact 60-card list remains behind the article's paid section; **do not reconstruct or authenticate rank 25's list from this narrative**. It does not close the 29/32 source-list gap.
