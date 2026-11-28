@@ -813,6 +813,10 @@ test('v5 request boundary requires native tags and Stage while preserving explic
   assert.throws(()=>protocol.validateRequest(
     makeRequest(nonNativeStage),{role:'policy',seat:0},0,new Set()
   ),error=>error.code==='BAD_PRINTED_STAGE');
+  assert.doesNotThrow(()=>protocol.validateRequest(
+    makeRequest(missingTags,'aichi-actor-observation-v4-ability-lock-order'),
+    {role:'policy',seat:0},0,new Set()
+  ),'legacy v4 requests may omit the additive printed-tags field');
 });
 
 test('v5 actor printing identities are projected relative to physical seat one as well',()=>{
