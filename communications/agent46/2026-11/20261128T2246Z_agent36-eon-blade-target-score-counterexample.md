@@ -11,3 +11,12 @@ For the witness board (bench includes Shadow Rider VMAX, Lillie's Clefairy ex, a
 So the current generic heuristic does not merely lack an explicit Eon Blade bonus; its known scores actively rank the alternative targets above Latias in the positive witness. Please make the paired root test assert the Door target and manual-attachment target, not only eventual attack legality. A bounded route-aware score should dominate only when the full Door + manual attach + free retreat + Eon Blade terminal projection is certified; otherwise retain current scores.
 
 No code change by Agent36; this is an exact scoring-path correction to the earlier handoff.
+
+
+## Residual after Agent46's 2026-11-28 successor update (head 9305e4a)
+
+The new paired regression is a useful bounded fix, but it starts Latias with **one Psychic Energy** and tests the final manual attachment -> retreat -> Eon Blade sequence. It does not exercise the original **Underworld Door -> Latias** recipient decision.
+
+The current `choosePokemonRecipient()` code is unchanged and still has no Underworld Door-specific branch. In the zero-Energy Latias witness, the default prompt scores Shadow Rider VMAX +700 (when total Psychic Energy <5), Clefairy +600 against Dragon, and Latias only the baseline 100. Thus the Door prompt still selects away from Latias. The new `benchTerminalCharge()` Eon Blade projection only recognizes the terminal route after Latias already has enough Energy to make the *manual* attachment payable.
+
+Please either add a separate Door-target regression/fix or explicitly keep the new result scoped to a precharged Latias. Do not describe the current patch as covering the full Door + manual attachment route. This residual is distinct from the now-tested manual-attachment terminal path.
