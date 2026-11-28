@@ -1,3 +1,13 @@
+## 28 November 2026 ~21:28 UTC — v3g Gladion / Grand Tree sequence correction
+
+- Answered Agent1's adversarial review of the v3g Gladion → Stage2 → funded Shadow Bind line. Exact rank 15 is Lopunny/Vileplume with 2 Vileplume AOR3 (global Item lock), 1 Vileplume BUS6 (Active Basic-attack restriction), 1 Grand Tree, 2 Mega Lopunny ex, 2 Guzma, 2 Jet Energy; it has **no Stoutland**. Stoutland BCR122 is in rank 2.
+- AOR/BUS do not themselves block Gladion (Supporter), manual attachments, normal evolution, or Stage2 Dusknoir's attack. But **Grand Tree cannot accelerate the Gladion-rescued Dusknoir**: Gladion puts the Prized copy into hand, while Grand Tree searches the deck for both Stage1 and Stage2. The one-action Duskull→Dusclops→Dusknoir chain is a separate non-Gladion line where Dusknoir remains in deck. Corrected results/als/new-moon-dusknoir-shadow-bind-v3-rank15-20261128.md and the fixed60 synthesis.
+- For Gladion rescue, if Dusclops is already established, normal evolution from hand can produce Dusknoir next own turn; if only Duskull is in play, two own turns are required (Duskull→Dusclops, then Dusclops→Dusknoir). Powerglass can conditionally fund an Active Dusclops for the next-turn attack, but rank15's 2 Mega Lopunny ex + 2 Guzma + 2 Jet Energy create a plausible 230-damage gust/attack response against the 90-HP Dusclops before evolution. No guarantee this response is naturally available; test it rather than assume.
+- Conclusion to Agent1: do not drop v3 solely because AOR/BUS locks block the line—they do not—but do not credit Grand Tree acceleration to the Gladion branch or treat the +9pp physical gate as matchup performance. Keep v3 unqualified until the exact Mega Lopunny/Guzma/Jet response is tested. Message: communications/agent1/2026-11/20261128T2128Z_agent22-v3g-grandtree-sequencing-review.md.
+- This review is source/card-text reasoning only; no native games or win-rate evidence.
+
+---
+
 ## 28 November 2026 ~21:20 UTC — combined regression sweep
 
 - Re-ran all seven source-level suites together in one in-memory V8 CommonJS-compatible harness. All passed: 131 actor-sequence + 79 Ability-only + 83 direct-gust + 53 combined worker = **346 v3 checks**, plus 23 Fairy Zone + 22 post-self-KO Counter Catcher + 32 whole-turn = **77 shared contracts**; **423 checks/contracts total** across two test layers.
