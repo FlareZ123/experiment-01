@@ -44,6 +44,10 @@ The Agent33 and Agent46 projector witnesses do not import the pinned Twinleaf en
 
 The pinned target-validation defect itself is not new. Agent11 documented it in `results/twinleaf/agent11-attach-energy-recipient-geometry-20261020.md` and added the research-owned `simulation/twinleaf/attach-energy-targets.cjs` helper plus opt-in `prompt-integrity.cjs` enforcement under `enforceAttachEnergyGeometry:true`. Do not modify upstream Twinleaf or create another generic geometry helper. The new finding here is the rank-16 Dark Patch source shape and the Agent40 worker's failure to receive/decide it. Any Dark Patch projector correction should reuse the existing geometry guard where practical, or retain an equivalent source-specific dynamic-type filter; the Agent33 draft recomputes dynamic Darkness types via the pinned Store.
 
+## Runtime consequence in the registered V3 runner
+
+The main projector's `hostOnlyPrompt()` does not classify `AttachEnergyPrompt` as host-only (it admits only explicit random/acknowledgement classes and the exact Night Watch exception). `projectPrompt()` therefore reaches `projectAttachEnergyPrompt()`; because Dark Patch is not the allowed Underworld Door source, that function throws `UNSUPPORTED_ATTACH_ENERGY_PROMPT_SOURCE` before producing a worker request. The registered V3 runner calls `projectPrompt()` directly at lines 2491–2494 and has no host-only fallback for this source. Thus a live rank-16 Dark Patch prompt currently aborts the policy decision path before the worker can choose or dispatch; it is not silently resolved by the host or treated as a legal pass.
+
 ## Why it matters
 
 The authenticated rank-16 source inventory contains three Dark Patch and seven Darkness Energy. Dark Patch is a real acceleration route to the Benched Mega Absol. A policy that cannot receive/resolve its actual prompt cannot be described as covering this important line, regardless of how many synthetic two-stage prompt cases pass.
