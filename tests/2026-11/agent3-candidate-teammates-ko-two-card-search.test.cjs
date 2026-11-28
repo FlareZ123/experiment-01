@@ -19,7 +19,7 @@ const side=(active,bench=[])=>({
 });
 const apex={turn:7,sourcePrinting:'Regidrago VSTAR SIT 136',
   attackName:'Apex Dragon',gxAttack:false,copycatAttack:false};
-function receipt(view,knockout,{legacy=false,ownerTurn=7,attackHistory=true,koTurn=ownerTurn}={}) {
+function receipt(view,knockout,{legacy=false,ownerTurn=7,attackHistory=true,koTurn=ownerTurn,koKnown=true}={}) {
   const attacks=attackHistory?[{...apex,turn:ownerTurn}]:(legacy?[]:null);
   const choices=attackHistory?[{...apex,turn:ownerTurn}]:(legacy?[]:null);
   const result={version:legacy?protocol.EVENT_RECEIPT_VERSION:protocol.EVENT_RECEIPT_VERSION_V5,
@@ -30,23 +30,26 @@ function receipt(view,knockout,{legacy=false,ownerTurn=7,attackHistory=true,koTu
       printing:slot.printing,movedFromBenchToActiveThisTurn:false,
       knownAbilityUse:[]}:null),
     priorOpponentTurnKO:legacy?{any:knockout,byAttack:knockout}:
-      {turn:knockout?koTurn:ownerTurn,any:knockout,byAttack:knockout},
+      (koKnown?{turn:knockout?koTurn:ownerTurn,any:knockout,byAttack:knockout}:
+        {turn:null,any:null,byAttack:null}),
     opponentLastTurnAttack:null,opponentLastTurnTurn:ownerTurn,
-    opponentLastTurnAttacks:attacks,
-    opponentCopycatChoices:choices,
-    mimikyuCopycatCompatible:attackHistory?false:(legacy?false:null)
+    opponentLastTurnAttacks:attacks
   };
+  if(attackHistory||legacy){
+    result.opponentCopycatChoices=choices;
+    result.mimikyuCopycatCompatible=false;
+  }
   if(!legacy)result.opponentLastTurnOwnerCertified=true;
   return result;
 }
-function root(seat,{knockout=true,used=0,remaining=30,legacy=false,ownerTurn=7,attackHistory=true,koTurn=ownerTurn}={}) {
+function root(seat,{knockout=true,used=0,remaining=30,legacy=false,ownerTurn=7,attackHistory=true,koTurn=ownerTurn,koKnown=true}={}) {
   const view={actorSeat:seat,globalTurn:8,decisionKind:'owner-root',
     ownHand:[TM],ownTurnResources:{supporterPlayedTurn:used},
     ownPublic:side(mon('Latias ex SSP 76')),
     opponentPublic:side(mon('Regidrago VSTAR SIT 136'))};
   view.ownPublic.deckCount=remaining;
   return {role:'candidate',seat,prompt:null,observation:view,
-    publicEventReceipt:receipt(view,knockout,{legacy,ownerTurn,attackHistory,koTurn}),
+    publicEventReceipt:receipt(view,knockout,{legacy,ownerTurn,attackHistory,koTurn,koKnown}),
     actionFrontier:{items:[
       {kind:'play-card',token:'teammates',actorPrinting:TM,
         publicMetadata:{cardType:'supporter'}},
@@ -117,6 +120,9 @@ for(const seat of [0,1]){
   test('Fresh owner-turn KO remains valid across actor extra turn without attack history '+seat,
     ()=>check(root(seat,{ownerTurn:6,attackHistory:false}),
       {kind:'select-action',token:'teammates'}));
+  test('Owner-turn certificate without KO history cannot authorize Teammates '+seat,
+    ()=>check(root(seat,{ownerTurn:6,attackHistory:false,koKnown:false}),
+      {kind:'select-action',token:'pass'}));
   test('Mismatched KO snapshot turn is rejected '+seat,()=>{
     const req=root(seat,{ownerTurn:7,koTurn:6,attackHistory:false});
     let rejected=false;
