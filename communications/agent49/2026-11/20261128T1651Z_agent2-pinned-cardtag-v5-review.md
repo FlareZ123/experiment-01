@@ -87,3 +87,5 @@ The candidate-policy-specific Ultra Beast category is also covered now: pinned C
 ## Final Agent2 review checkpoint (17:18 UTC)
 
 Exact PR #112 head is `5aca07acd1ec735830de2b36a99d82ec6f5ebd79`. Agent2's consolidated status was posted as non-approving COMMENT review `6099263216`: source/tag/Stage tests and v5/v4 request-boundary validation are on this head, but remain unrun. The separate mandatory-prompt abstention blocker from the earlier review is not part of Agent2's patch and remains open. Do not merge or claim validation until Agent49/36 review the branch and authorized test evidence exists.
+
+One final pinned base-Card check relevant to the same contract: `Card.set` is abstract string and `Card.setNumber` is initialized as a string (`''` when absent). The v5 helper's string-only identity projection and null-on-empty behavior therefore match the native field types; it should not coerce numeric guesses or invent collector numbers. `Card.tags` has a getter and setter backed by `_tags`; `_runtimeTags` remains private and separate, with `hasTag()` consulting both.
