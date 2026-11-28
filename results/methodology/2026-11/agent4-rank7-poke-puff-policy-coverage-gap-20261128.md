@@ -56,6 +56,18 @@ Add a guarded `captivating-poke-puff` path rather than treating the card as an u
 
 The strongest timing case is rank 7 going first while Radiant Eternatus and/or Tapu Lele-GX are still in the candidate's opening hand. Poke Puff can force either onto the candidate's Bench before the candidate's first turn. Because the engine moves them directly rather than invoking `PlayPokemonEffect`, Radiant's Climactic Gate and Tapu Lele-GX's Wonder Tag do not trigger from the forced placement. They do not trigger merely by remaining on the Bench; the candidate would need to return the Pokémon to hand and play it normally to get a later trigger. This is a concrete setup-denial hypothesis for the rank-7 policy; it is not a measured frequency or matchup result. Target Whistle can similarly force a Basic from discard, but does not undo an Ability that already triggered before the Pokémon entered discard.
 
+### Opening-hand window (not a win-rate estimate)
+
+The source lists give a small exact opening-hand estimate for the first-turn denial opportunity, conditional on rank 7 taking the first turn:
+
+- Candidate 60: 14 Basics, of which Radiant Eternatus and Tapu Lele-GX are the two key hand-to-Bench Ability targets. The probability that its opening seven contains at least one key **and at least one other Basic** (so it can start with the other Basic and retain the key in hand) is
+  `1 - C(58,7)/C(60,7) - 2*C(46,6)/C(60,7) = 17.2962%`.
+- Rank-7 60: 12 Basics and one Captivating Poké Puff. The probability the opening seven contains Poke Puff and at least one Basic to start (so the hand is playable without a mulligan) is
+  `7/60 - C(47,6)/C(60,7) = 8.8864%`.
+- Assuming independent opening hands, no mulligan redraws, and the candidate intentionally retaining a key Basic when it has another Basic to start, the joint first-hand window is **1.5370%** of games in which rank 7 is first.
+
+This is only the frequency of an opening-hand opportunity under those assumptions. It is **not** the probability of a game loss, does not model coin-flip choice, mulligan redraws, later Poke Puff access, or the candidate's recovery, and must not be reported as matchup win-rate evidence. The probability of both key Basics being retained together is smaller; the important case is that either one can be forced.
+
 ## Candidate-side target priorities to test
 
 The forced Pokémon remain candidate-controlled, so target selection should be based on whether the placement creates a liability rather than an opponent attacker. The following are card-text hypotheses for tests, not validated game strategy:
