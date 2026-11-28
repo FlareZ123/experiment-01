@@ -668,6 +668,21 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
     'face-down Prize identity remains absent');
   assert.doesNotThrow(()=>protocol.validateActorObservation(view,0));
 
+  const legacyView=JSON.parse(JSON.stringify(view));
+  const stripV5=(value)=>{
+    if(Array.isArray(value)){for(const item of value)stripV5(item);return;}
+    if(!value||typeof value!=='object')return;
+    for(const key of Object.keys(value)){
+      if(key==='tags'||key==='printingIdentity'||key.endsWith('Identities')||
+          key==='evolutionPrintingIdentities'||key==='energyIdentities'||key==='toolIdentities'){
+        delete value[key];
+      }else stripV5(value[key]);
+    }
+  };
+  stripV5(legacyView);
+  assert.doesNotThrow(()=>protocol.validateActorObservation(legacyView,0),
+    'v4 observations remain valid when additive v5 metadata is absent');
+
   const misaligned=JSON.parse(JSON.stringify(view));
   misaligned.ownHandIdentities.push({set:'PHF',setNumber:'93'});
   assert.throws(()=>protocol.validateActorObservation(misaligned,0),
