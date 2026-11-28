@@ -36,6 +36,10 @@ function visiblePokemon(slot){
     // or retreat-cost calculation; effects may modify them in the Store.
     printed:{
       stage:pokemon.stage??null,
+      // Newer native CardData may expose raw printed tags separately from
+      // legacy subtypes. Preserve them when present without changing older
+      // pinned-card observations that do not carry the field.
+      ...(Array.isArray(pokemon.tags)?{tags:[...pokemon.tags]}:{}),
       subtypes:[...(pokemon.subtypes??[])],
       types:[...(pokemon.cardType??[])],
       retreatCost:[...(pokemon.retreat??[])],
