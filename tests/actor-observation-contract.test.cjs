@@ -630,6 +630,18 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
   const ownDiscard=state.players[0].discard.cards[0];
   ownDiscard.set='CRE';
   ownDiscard.setNumber='135';
+  const ownStadium=card('Silent Lab PRC');
+  ownStadium.set='PRC';
+  ownStadium.setNumber='140';
+  state.players[0].stadium.cards=[ownStadium];
+  const ownLost=card('Fog Crystal CRE');
+  ownLost.set='CRE';
+  ownLost.setNumber='125';
+  state.players[0].lostzone.cards=[ownLost];
+  const ownSupporter=card('N');
+  ownSupporter.set='NVI';
+  ownSupporter.setNumber='101';
+  state.players[0].supporter.cards=[ownSupporter];
   const faceUpPrize=state.players[0].prizes[0];
   faceUpPrize.faceUpPrize=true;
   faceUpPrize.cards[0].set='TEU';
@@ -663,6 +675,12 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
     [{set:'BKT',setNumber:'137'}]);
   assert.deepEqual(view.ownPublic.discardIdentities,
     [{set:'CRE',setNumber:'135'}]);
+  assert.deepEqual(view.ownPublic.stadiumIdentities,
+    [{set:'PRC',setNumber:'140'}]);
+  assert.deepEqual(view.ownPublic.lostZoneIdentities,
+    [{set:'CRE',setNumber:'125'}]);
+  assert.deepEqual(view.ownPublic.resolvingSupporterIdentities,
+    [{set:'NVI',setNumber:'101'}]);
   assert.deepEqual(view.ownPublic.prizeSlots[0],
     {index:0,printing:'Gengar & Mimikyu-GX TEU',
       printingIdentity:{set:'TEU',setNumber:'53'}});
