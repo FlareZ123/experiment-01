@@ -62,3 +62,7 @@ The strict tag-presence and strict Stage changes are separate options and only e
 ## Request-boundary regression coverage
 
 The v5 strictness is now tested through `validateRequest`, not only by calling the lower-level observation validator with options. PR-branch test commit `4fb6f55e1f807e63dd1a4d5d1889a72226a17967` builds a v5 request and confirms the native fixture passes, missing tags fails with `MISSING_PRINTED_TAGS`, and a string Stage fails with `BAD_PRINTED_STAGE`. Commit `99fdc6aa5e27fbe95c2bbe80f893601659098f5b` additionally sends the same tag-omitting observation under the accepted legacy v4 schema and confirms that it remains accepted. This exercises the schema-version branch in `validateRequest` itself.
+
+## Source-order preservation test
+
+The pinned source also demonstrates that the array order itself is not a universal normalized order: Mewtwo & Mew-GX UNM sets `[POKEMON_GX, TAG_TEAM]` (the existing fixture's `['GX','Tag Team']`), while Trevenant & Dusknoir-GX SMP sets `[TAG_TEAM, POKEMON_GX]` (the new fixture's `['Tag Team','GX']`). Test commit `8ebe408e4da78c17e055887d1cb9e4dccd192633` adds the Trevenant public Bench source-order assertion alongside the old/modern Mega pair. This guards against sorting or normalizing native CardTag arrays.
