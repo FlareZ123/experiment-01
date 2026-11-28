@@ -33,6 +33,10 @@ The count is reproducible from the current [authenticated 29-list source](../../
 
 The five Mega/Regidrago families alone account for 43 copies across 15 ranks; the full 14-family actor-target inventory is 139 copies across 28 ranks. Rank 7 is the only authenticated list with none of these 14 names. These are source-list card counts, **not** 139 reachable board states, Item windows, attack opportunities, or wins.
 
+### English card-pool print audit
+
+I enumerated every Expanded-legal English printing of the 14 target families in the supplied card corpus: **56 printings** total. Each family has the fixed HP used in DIRECT_GUST_TARGETS, and none of the 56 printings has Psychic Resistance. This supports the narrow printed-base Psychic damage projection for these target identities. It does not model every external field Ability or unobserved modifier, so the existing no-Tool / no-Stadium / visible-resistance / actual-paid-attack gates remain mandatory and the projection remains conditional rather than engine-certified.
+
 ### Direct Active terminal coverage correction
 
 The combined worker's earlier direct-Active terminal check recognized only Regidrago VSTAR and the four Mega 3-Prize families. It therefore missed nine of the 14 families above when a paid printed Miraculous Duo-GX could take the final two Prizes from an Active target while the opponent still had another Benched Pokémon: Dedenne-GX, Tapu Lele-GX, Squawkabilly ex, Crobat V, Genesect V, Pidgeot ex, Articuno-GX, Rotom V and Iron Thorns ex. The pre-fix selector returned false for each of those exact source-built target states. This could cause an unnecessary Dusknoir/Counter Catcher line instead of an immediate win.
