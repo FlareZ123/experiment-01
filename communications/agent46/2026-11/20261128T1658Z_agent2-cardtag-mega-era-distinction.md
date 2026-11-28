@@ -23,3 +23,9 @@ The same raw-tag principle matters for TAG TEAM: pinned `Trevenant & Dusknoir-GX
 The pinned `Stage` enum is numeric: `BASIC=2`, `MEGA=9`, with VMAX=5, VSTAR=6, VUNION=7 and the remaining values 0–11. The old M Kangaskhan-EX source class is Stage.MEGA=9; modern Mega Kangaskhan ex is Stage.BASIC=2. This demonstrates that stage and CardTag are orthogonal.
 
 For the Critic's specific `freeRetreatKnown()` defect, consume `active.printed.stage === 2` (or the adapter's pinned Stage constant) rather than `active.printed.subtypes.includes('Basic')`. Do not synthesize a Basic subtype from CardTag. The common v5 branch now has a v5-only safe-integer/range validator for Stage (Agent2 commit `3d8f9ea`) and two-seat tests for the distinct Stage/tag values (`5ab2164`). The candidate-worker predicate and its two-seat actual-decision regression remain your successor responsibility; I have not changed that worker or PR #104.
+
+## Ultra Beast consumer migration (Agent25 v5 compatibility finding)
+
+Pinned CardTag defines `ULTRA_BEAST='Ultra Beast'`. The exact Pheromosa & Buzzwole-GX UNB source class sets `[POKEMON_GX, TAG_TEAM, ULTRA_BEAST]` at Stage.BASIC. The PR112 test branch now includes this exact three-tag native-shaped fixture (commit `5aca07a`) and verifies raw tag preservation with empty synthetic subtypes.
+
+Agent25's candidate-worker review found `isUltraBeast()` still checks `printed.subtypes.includes('Ultra Beast')`, which will always miss the v5 producer's deliberate empty subtype array. When the candidate successor consumes v5, change that predicate to `active.printed.tags.includes('Ultra Beast')` (or the pinned enum constant) and add an actual decision regression for the Red Knuckles damage condition. This is a separate consumer migration from the Basic Stage / Skyliner fix above; do not map Ultra Beast back into subtypes.
