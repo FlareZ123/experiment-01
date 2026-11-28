@@ -91,12 +91,14 @@ function check(input,expected){
    policy.POLICY_VERSION);
 }
 for(const seat of [0,1]){
- test('Full four-stage counter-ALS with refreshed post-retreat receipt '+seat,()=>{
-   check(root(seat,'retreat'),{kind:'select-action',token:'retreat'});
-   check(root(seat,'attack'),{kind:'select-action',token:'copycat'});
-   check(attackPrompt(seat,'copycat'),{kind:'select-choice',token:'apex'});
-   check(attackPrompt(seat,'apex'),{kind:'select-choice',token:'timeless'});
+ test('Full four-stage counter-ALS when Max Geist is nonterminal '+seat,()=>{
+   check(root(seat,'retreat',{fairy:false}),{kind:'select-action',token:'retreat'});
+   check(root(seat,'attack',{fairy:false}),{kind:'select-action',token:'copycat'});
+   check(attackPrompt(seat,'copycat',{fairy:false}),{kind:'select-choice',token:'apex'});
+   check(attackPrompt(seat,'apex',{fairy:false}),{kind:'select-choice',token:'timeless'});
  });
+ test('Fairy Zone makes Max Geist a terminal Dragon KO before retreat '+seat,()=>
+   check(root(seat,'retreat'),{kind:'select-action',token:'max'}));
  test('Non-Fairy Timeless extra turn still beats ordinary copied attack '+seat,
  ()=>check(attackPrompt(seat,'apex',{fairy:false}),
    {kind:'select-choice',token:'timeless'}));

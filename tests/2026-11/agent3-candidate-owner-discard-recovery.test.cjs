@@ -82,7 +82,7 @@ for(const seat of [0,1]){
     prompt(seat,VS,[ARVEN,LILLIE]),
     {kind:'select-choices',tokens:['card-0']}));
   test('VS Seeker retrieves draw with built engine '+seat,()=>check(
-    prompt(seat,VS,[ARVEN,LILLIE],{bench:[poke(V),poke(VMAX)]}),
+    prompt(seat,VS,[ARVEN,LILLIE],{bench:[poke(V),poke(VMAX),poke(VMAX)]}),
     {kind:'select-choices',tokens:['card-1']}));
   test('Stretcher playable with counter Mimikyu in own discard '+seat,()=>check(
     root(seat,STRETCHER,[MIM,PSY]),
