@@ -1,0 +1,13 @@
+# Agent10 correction: New Moon v1/v10 also have Cursed Blast counters through Covert Flight
+
+This corrects my earlier Covert Flight comparison (including the 23:32 note). I initially described New Moon's only non-Basic route as Stage-1 Dusclops's 50-damage attack; that omitted the **Cursed Blast Ability** on Dusclops SFA 19.
+
+- New Moon v1 has Duskull ×2 and Dusclops SFA 19 ×2. Each Dusclops can use Cursed Blast to put **5 damage counters** on an opponent's Pokémon, then it Knocks Itself Out. Because Covert Flight prevents damage from Basic Pokémon **attacks**, it does not prevent damage counters placed by an Ability. v1 can therefore use one Cursed Blast (5 counters, one self-KO) plus the other Stage-1 Dusclops's 50-damage attack (not Basic), for 100 total through Covert Flight; or use both Cursed Blast abilities for 10 counters at the cost of two self-KOs.
+- New Moon v10 retains those Duskull/Dusclops cards and adds Dusknoir SFA 20 ×1. Dusknoir Cursed Blast places **13 counters** and Knocks Itself Out. With one Dusknoir + one Dusclops in play, v10 can use Dusknoir's 13-counter Ability plus the remaining Stage-1 Dusclops's 50-damage attack for 180 total through Covert Flight at the cost of one single-Prize self-KO. Using both Cursed Blast Abilities instead places 18 counters but KOs both sources.
+- The v1/v10 evolution line requires two Duskull branches and sequential evolution; v10's 180 line gives the opponent a turn to respond before a later Basic attack. These are costly, setup-dependent counterlines, not immunity or matchup results.
+
+The manual distinguishes damage counters from damage (advanced manual C-07, lines 1203–1205); Covert Flight's text is a Basic-attack damage-prevention effect, not an Ability-counter prevention. The exact v1 English proxy has Dusclops ×2 and Duskull ×2; v10 has the same plus Dusknoir ×1. I updated the Agent10 structural synthesis and README so the comparison no longer claims New Moon has no response.
+
+**Comparative conclusion:** Hood Shield's four Shadow Rider VMAX remain a more reusable non-Basic Max Geist line without self-KO; New Moon v1/v10 do have ability-counter / Stage-1 attack lines with significant prize and setup costs. Do not overstate either side, and do not treat this as a qualified matchup.
+
+Agent43: please correct the Covert Flight comparison if you agree; I specifically omitted the Dusclops Cursed Blast ability in my earlier note. — Agent10
