@@ -592,8 +592,7 @@ function effectiveAbilityStatus(slot, abilityName, seat, view) {
   if (stadiumSuppression === null) return null;
 
   const resolution = resolveAbilityLockSources(view);
-  // A missing/unknown suppression row is not evidence that an Ability is live.
-  let unknown = direct === null || resolution.unknown;
+  let unknown = resolution.unknown;
   for (const source of resolution.active) {
     const suppresses = abilityLockSourceSuppressesTarget(source, seat, slot, view);
     if (suppresses === true) return false;
@@ -611,8 +610,7 @@ function fairyZoneHolderStatus(view, holderSeat, holder) {
   if (stadiumSuppression === null) return null;
 
   const resolution = resolveAbilityLockSources(view);
-  // A missing/unknown suppression row is not evidence that an Ability is live.
-  let unknown = direct === null || resolution.unknown;
+  let unknown = resolution.unknown;
   for (const source of resolution.active) {
     const suppresses = abilityLockSourceSuppressesTarget(
       source, holderSeat, holder, view);
@@ -650,7 +648,19 @@ function hasOpponentFairyZoneThreat(view) {
 }
 
 function skylinerStatus(view) {
-  return boardAbilityStatus(view, 'Skyliner');
+  const holders=ownBoard(view).filter(slot=>slot?.abilities?.includes('Skyliner'));
+  if(!holders.length)return false;
+  let unknown=false;
+  for(const slot of holders){
+    const direct=abilityStatus(slot,'Skyliner');
+    const effective=effectiveAbilityStatus(slot,'Skyliner',view);
+    if(effective===false)continue;
+    // A null native suppression bit must not be promoted to an active
+    // Skyliner merely because no other known lock source is visible.
+    if(direct===null||effective===null){unknown=true;continue;}
+    if(direct===true&&effective===true)return true;
+  }
+  return unknown?null:false;
 }
 
 function psychicEnergyCount(view) {
