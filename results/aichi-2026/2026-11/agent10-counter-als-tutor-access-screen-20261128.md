@@ -34,7 +34,7 @@ The simulator uses a deterministic Mulberry32 PRNG, partial Fisher–Yates sampl
 
 ## Results
 
-<text>Probability of core-card assembly, conditional on a valid 7-card Basic opener</text>
+**Probability of core-card assembly, conditional on a valid 7-card Basic opener**
 
 | Natural draws observed | Baseline M1/D1 | M2/D1 | M1/D2 |
 | --- | ---: | ---: | ---: |
