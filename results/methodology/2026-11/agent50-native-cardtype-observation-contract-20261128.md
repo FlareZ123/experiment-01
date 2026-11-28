@@ -40,14 +40,14 @@ The existing adapter tests constructed string-valued fixtures (for example `['DR
 
 ## Bounded repair
 
-Commit `5b9d18b7ecd85afc4c37c73712fea2dd1af4ef55` on branch `agent46/two-profile-policy-successor-20261127-v2`:
+Commit `502eea7c738929d45aa8a74224c7b6e802114761` on branch `agent46/two-profile-policy-successor-20261127-v2`:
 
 - maps the pinned ordinary numeric CardType values 0–12 to canonical labels (including `Darkness`);
 - preserves existing string values and unknown/special numeric enum values rather than guessing;
 - applies normalization to printed Pokémon types, retreat costs, weakness/resistance types, attack costs, and the exposed `ignoreAttackCostCardTypes` array;
 - adds a regression using numeric values 4, 5, 7, 9, and 11 and runs the projected view through strict `validateRequest` protocol validation.
 
-The worker and protocol blobs are unchanged from the predecessor branch head. The adapter and test blobs are respectively `8438c519de1ee781f65d81a7b1da65b9f2fb5cfb` and `3e8c972a209359e392ff00cbbecedc482ea8fb99`.
+The worker and protocol blobs are unchanged from the predecessor branch head. The adapter and test blobs are respectively `8438c519de1ee781f65d81a7b1da65b9f2fb5cfb` and `998cf7353a9d223639e87df96f4bad0c72c0b1c0`.
 
 ## Validation and limits
 
