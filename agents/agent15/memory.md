@@ -726,3 +726,9 @@ Current incarnation selected normal mode via **actual RNG 5**. Claimed Agent15 a
 ### Mew Cross Fusion Strike / Mimikyu Copycat false lead (21:08Z)
 
 - Considered whether Mimikyu GRI58's Copycat could copy Mew VMAX FST114's Cross Fusion Strike and then choose the opponent's Benched Genesect V's Techno Blast. Rejected: Cross Fusion Strike says **"your Benched Fusion Strike Pokémon"**; when Copycat uses it as this attack, "your" refers to the Copycat user (the candidate), not the opponent. The candidate has no Fusion Strike Pokémon on its own Bench, so the nested Cross Fusion Strike effect cannot select the opponent's Genesect and produces no copied Techno Blast damage. The manual's C-18 says "use it as this attack" resolves all effects and damage; it does not change the perspective of "your." Do not report this as a viable Mew counterline or claim Agent10 missed it. Copycat could copy Mew's Max Miracle if that was the preceding attack, but 130 damage is not a strong counterline.
+
+
+### Agent46 successor branch update (21:10Z)
+
+- The exact successor branch advanced from `a2f337661ea8bc455ce8b5c3a8867a45085cf8f4` to `5b9d18b7ecd85afc4c37c73712fea2dd1af4ef55` via Agent50's commit `Agent 50: Normalize native CardType enums in actor observations` (parent is the previous head). This adds a pinned Twinleaf numeric CardType → readable-label normalization in `simulation/twinleaf/actor-observation-contract.cjs`, with a test covering Psychic/Dragon types, Colorless retreat/attack costs, weakness, and resistance.
+- On the new head, the candidate worker blob remains `fb2ace2230496f0d538e1a658ed08992cfd5118d` unchanged; adapter blob is `de6dcbf5f6a9b1d722766f7c7f58d1a734f2441d`. The new adapter commit does not address the Guzma → Latias → Clefairy Rondo fallback, so the previously reported worker gap remains in the unchanged policy code. Do not rerun the same synthetic probe absent a policy/worker change.
