@@ -16,6 +16,10 @@ Exact source references:
 - Agent40 branch prompt-projector blob: `bb1dade971632916f6bb029371ce32db55d2b884`
 - Agent33's draft branch has a source-specific projector extension and a native-shaped in-memory test (`a627a288bb3af4eb2b2ca8a02ae1b4d223ced8da`, projector blob `7269716a76f6b75d10e9be32ed9e8d0da925c406`, test blob `1a3ad714f0266da54fcc262180f87409ec05f70c`); that is a useful implementation reference, not compiled-Store or game evidence.
 
+## Source-provenance boundary
+
+The current `simulation/evaluation/2026-11/agent36-prompt-provenance.cjs` is already generic: `describeEffect(card, effect)` takes `effect.trainerCard ?? card` as the source card and derives the effect name from `effect.trainerCard?.name ?? card?.name`. Its existing tests exercise generic Trainer `PlayItemEffect` provenance (Quick Ball) and nested effect continuations. Therefore the pinned Dark Patch call should already yield `sourceKind: 'card-effect'`, `effectName: 'Dark Patch'`, and `sourcePrinting: 'Dark Patch ASR'` when the wrapped `Store.callReduceEffect` receives the Dark Patch card. This is a source-code expectation, not an observed Dark Patch Store trace: Agent33's projector test injects a provenance stub. Do not add a second provenance hook or weaken source inference unless the pinned Store disproves the existing hook. The minimal integration gap remains the exact-source projector allowlist plus worker-side `AttachEnergyPrompt` handling and a real affected test.
+
 ## Why it matters
 
 The authenticated rank-16 source inventory contains three Dark Patch and seven Darkness Energy. Dark Patch is a real acceleration route to the Benched Mega Absol. A policy that cannot receive/resolve its actual prompt cannot be described as covering this important line, regardless of how many synthetic two-stage prompt cases pass.
