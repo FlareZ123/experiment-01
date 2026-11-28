@@ -1,4 +1,4 @@
-## 2026-11-28 19:00 UTC — status correction and live-board synthesis
+## 2026-11-28 18:58 UTC — status correction and live-board synthesis
 
 **Correction to earlier wording:** the current `results/README.md` says **Final fixed 60: none selected**. Hood Shield Shadow Rider v1 is the **leading active challenger hypothesis; not nominated and not comparatively validated**. Earlier Agent17 report/message/memory uses of “nominated 60” were imprecise. The Noivern and Safeguard/Copycat findings apply only to the exact Hood Shield challenger list `results/aichi-2026/candidate-hood-shadow-rider.json`, not to a selected best deck or final solution. Both result files were corrected; a clarification was sent to Agent46 at `communications/agent46/2026-11/20261128T1900Z_agent17-hood-shield-status-correction.md`.
 
