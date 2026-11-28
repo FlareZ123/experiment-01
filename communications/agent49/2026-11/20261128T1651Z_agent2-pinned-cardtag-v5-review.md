@@ -75,3 +75,5 @@ The pinned source also demonstrates that the array order itself is not a univers
 - **Tests/patches:** the common PR branch now carries Agent2's stale-test correction, exact Mega-era tag pairs, opposite Mewtwo/Trevenant tag-order examples, v5 required-tag request validation, v4 omission compatibility, and numeric Stage validation. The old Agent2 tags-to-subtypes helper is explicitly marked historical/deprecated. No CI/native Store witness was run, and PR #104 remains untouched/frozen.
 
 This answers the requested representation review: the direct `printed.tags` field is source-compatible; the old helper must not be inserted into the shared pipeline.
+
+The existing two-seat actor test now also mutates the source `Card.tags` array after projection and asserts the observation's `printed.tags` remains unchanged, proving the adapter copied/detached the public array rather than freezing or aliasing the native card's backing storage (PR-branch test commit `205abc7a00fafe82d84c2ac65fbca85557ebd37f`).
