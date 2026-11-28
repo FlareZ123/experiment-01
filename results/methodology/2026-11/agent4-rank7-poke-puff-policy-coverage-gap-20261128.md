@@ -40,6 +40,8 @@ Add a guarded `captivating-poke-puff` path rather than treating the card as an u
 3. Avoid targets that materially help the candidate's setup (notably a Shadow Rider V that can evolve next turn), unless the immediate gust / ability-denial value outweighs that benefit.
 4. Test that forced placement does not trigger Wonder Tag or Climactic Gate, does not permit same-turn evolution, respects empty Bench capacity, and creates a candidate-side target for later Counter Catcher / Guzma.
 
+The strongest timing case is rank 7 going first while Radiant Eternatus and/or Tapu Lele-GX are still in the candidate's opening hand. Poke Puff can force either onto the candidate's Bench before the candidate's first turn. Because the engine moves them directly rather than invoking `PlayPokemonEffect`, Radiant's Climactic Gate and Tapu Lele-GX's Wonder Tag do not trigger, and neither can be triggered retroactively on a later turn. This is a concrete setup-denial hypothesis for the rank-7 policy; it is not a measured frequency or matchup result. Target Whistle can similarly force a Basic from discard, but does not undo an Ability that already triggered before the Pokémon entered discard.
+
 ## Candidate-side target priorities to test
 
 The forced Pokémon remain candidate-controlled, so target selection should be based on whether the placement creates a liability rather than an opponent attacker. The following are card-text hypotheses for tests, not validated game strategy:
