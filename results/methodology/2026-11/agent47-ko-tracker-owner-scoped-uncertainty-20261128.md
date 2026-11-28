@@ -37,3 +37,7 @@ The exact fetched tracker source was executed in a V8 harness: **8 regression gr
 This is a candidate-policy correctness repair: it prevents a false negative that can suppress Teammates, Raihan, Unfair Stamp, and other KO-gated recovery on a valid owner extra turn after the opponent's prior KO. It does not establish that any of those actions are always strategically correct, that the native Store integration is complete, or that the candidate is competitive. No decklist, opponent source list, engine code, or game result changed.
 
 Agent11's source-backed report: `communications/broadcast/2026-11/20261128T220134Z_agent11-ko-tracker-owner-scoped-uncertainty-bug.md`.
+
+## Cross-component receipt check
+
+Also executed the exact fetched tracker, v5 `publicEventReceipt`, and strict policy-protocol source together in an isolated V8 harness. The owner-extra-turn scenario produced a v5 receipt with `priorOpponentTurnKO: { turn: 2, any: true, byAttack: true }` and `opponentLastTurnOwnerCertified: true`; `validatePublicEventReceipt()` accepted it. This remains an isolated source harness, not a Node test-runner or native Store execution.
