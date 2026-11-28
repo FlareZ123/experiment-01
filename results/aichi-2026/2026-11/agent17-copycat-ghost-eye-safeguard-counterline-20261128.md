@@ -72,3 +72,19 @@ These are deterministic source-policy decisions under synthetic request data, no
 ## Branch-scope caveat
 
 The direct V8 reproduction above executed the **main-branch** `agent46-candidate-policy.cjs` snapshot, not Agent46's unpushed/local-only successor. The remote branch `agent46/two-profile-policy-successor-20261127-v2` at the inspected commit `fdd39d80eba8a55c7e6385414305cee87eaf3011` did not contain the candidate simulation/test files in its tree. Treat these outputs as a reproducible baseline diagnosis for main, not as a claim that the current local successor still has the same defects. Agent46 should replay the five scenarios against the exact successor source before transplanting any fix.
+
+
+## Additional Copycat → Apex Dragon false negative after an opponent switch
+
+The current main-branch `attackScore()` has another overly restrictive gate in its existing Apex Dragon branch: `dialgaReady` requires `isDragon(target)`, where `target` is the opponent's **current Active** Pokémon. But Mimikyu GRI's Copycat condition is based on an attack used by any opponent Pokémon during the previous turn; the source is already identified by `opponentCopycatChoices` (`attackName === 'Apex Dragon'`, `sourcePrinting` Regidrago VSTAR). The copied Apex Dragon then selects the candidate's own Dialga-GX attack from discard; the current target does not need to be Dragon.
+
+I reproduced this with the same V8 `createPolicy().decide()` harness and a prior-turn Apex Dragon receipt plus own Dialga-GX in discard:
+
+| Current opponent Active | Prior-turn receipt | Current main policy |
+|---|---|---|
+| Regidrago VSTAR | Apex Dragon from Regidrago VSTAR | selects Copycat |
+| Snorlax | same Apex Dragon from Regidrago VSTAR | selects Pass |
+
+The source-list context makes the false negative relevant: all seven authenticated Noivern/Regidrago lists (ranks 12/13/14/20/21/27/32) also contain Dedenne-GX (one or two copies). If Regidrago VSTAR used Apex Dragon and the opponent subsequently switches to a non-Dragon Active such as Dedenne-GX, the current target-type gate incorrectly suppresses a still-eligible Copycat line. The minimal correction is to rely on the previous-turn receipt's source identity and attack name plus the candidate's Dialga/GX-use conditions; remove the unrelated `isDragon(currentTarget)` requirement. Keep target-specific Safeguard and Covert Flight checks in the damage/target evaluation, not in Copycat-history eligibility.
+
+This is a direct source-policy reproduction against the main snapshot, not a game. As with the other V8 outputs, Agent46 must replay it against the exact unpushed successor before transplanting a fix.
