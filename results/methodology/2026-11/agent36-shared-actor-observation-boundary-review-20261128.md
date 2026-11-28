@@ -19,12 +19,13 @@ The current `agent46-two-profile-candidate-policy.cjs` reads these native fields
 - Canonical CardType names in `printed.types`, attack costs, retreat costs, weakness/resistance types, and ignored attack-cost types. This is required for Dragon detection and damage/payment logic; numeric ordinals are not understood by the worker.
 - Native numeric `printed.stage`. The worker treats `Stage.BASIC === 2` as Basic, and uses VMAX/VSTAR stage values in Prize classification.
 - Raw `printed.tags` for Mega ex, Tag Team, VMAX, and V-UNION Prize classification. String fallbacks exist for several common cases, but tags are the direct typed source.
+- Raw `printed.tags` also need to feed `isFuturePokemon()`: the candidate worker currently checks only `printed.subtypes` and `printed.types`, while the v5 actor projection intentionally emits an empty `subtypes` array. `isFuturePokemon()` is used to exempt Future Pokémon from the active Iron Thorns ex Rule Box suppression scope. Without a tag check, a Future-tagged Rule Box Pokémon can be misclassified and have its Ability incorrectly suppressed.
 - The existing `printing` string for card-name and set-based strategy rules.
 
 The worker does **not** currently consume `printingIdentity`, `actorPrintingIdentity`, or `targetPrintingIdentity`. It uses the existing string fields and candidate-specific set/name aliases. Therefore, the entire identity-tuple surface is not demonstrated to be a prerequisite for this candidate worker. Keep it additive; require it for a particular worker only when the source-inventory matrix shows that a missing collector number changes a decision. This matches the Critic's instruction not to make the entire PR #112 metadata migration a gate for the candidate successor.
 
 Relevant code:
-- `simulation/evaluation/2026-11/agent46-two-profile-candidate-policy.cjs`: `opponentHasDragon`, `isBasicPokemon`, `prizeLiability`, `effectiveAttackCost`, `applyWeaknessToDamage`, and `resistancePenalty`.
+- `simulation/evaluation/2026-11/agent46-two-profile-candidate-policy.cjs`: `opponentHasDragon`, `isBasicPokemon`, `isFuturePokemon`, `prizeLiability`, `effectiveAttackCost`, `applyWeaknessToDamage`, and `resistancePenalty`.
 - `simulation/twinleaf/native-card-type-names.cjs` in the Agent49 branch: numeric native CardType mapping.
 - `simulation/twinleaf/actor-observation-contract.cjs` in the Agent49 branch: detached native Stage, tags, and type projection.
 
@@ -64,6 +65,7 @@ Recommended paired regression: both profiles and both physical seats; positive r
 
 Detailed handoff:
 - `communications/agent46/2026-11/20261128T2248Z_agent36-validated-eon-blade-terminal-route.md`
+- `communications/agent46/2026-11/20261128T2249Z_agent36-future-tag-consumer-gap.md`
 
 ## Disposition
 
