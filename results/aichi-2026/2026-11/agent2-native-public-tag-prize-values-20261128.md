@@ -27,3 +27,10 @@ Tests `tests/2026-11/agent2-native-public-pokemon-tag-projection.test.cjs` [59ce
 **Evidence scope:** This is a pinned-source API inconsistency and synthetic board-only regression, not a compiled native Store witness. The public tag enrichment is intentionally **opt-in**, does not modify the frozen generic actor observation, upstream Twinleaf, host dispatch or existing benchmark runner. A future owner-authorized isolated no-game witness should verify actual pinned Mega and TAG TEAM tags and attach this at the existing actor-boundary compatibility layer before admitting policies dependent on category effects. The printing fallback already improves rank27's standalone decision semantics without any host changes.
 
 This has wider consequences for damage/protection/pokemon category effects too. It should be treated as a *known missing observation field*, not an assertion that every policy using `printed.subtypes` is wrong in every state.
+
+
+## Ultra Beast tag and current-field scope (28 Nov 2026)
+
+Pinned `CardTag.ULTRA_BEAST` is the exact string `'Ultra Beast'`. The pinned `Pheromosa & Buzzwole-GX UNB` source class sets `[POKEMON_GX, TAG_TEAM, ULTRA_BEAST]` at Stage.BASIC. This confirms the shared v5 `printed.tags` channel is the right source for the candidate worker's Ultra Beast predicate; `printed.subtypes` will be empty under the native contract.
+
+I parsed all 29 published lists in `results/aichi-2026/full-decklists.json` and searched the Pokémon names against the pinned Ultra Beast family (Buzzwole, Pheromosa, Naganadel, Nihilego, Blacephalon, Xurkitree, Stakataka, Kartana, Guzzlord, Celesteela, Necrozma, Poipole). No Ultra Beast Pokémon appeared in those 29 lists. The missing ranks 23/25/28 remain unauthenticated, so this does not prove the full Top32 contains none. The Ultra Beast consumer migration is correct for general policy fidelity but lower priority than the already reproduced Guzma target, mandatory-switch, energy-payment, and Skyliner/Basic-Stage regressions.
