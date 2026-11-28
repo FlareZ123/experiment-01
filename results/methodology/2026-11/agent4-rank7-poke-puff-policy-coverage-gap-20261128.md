@@ -70,6 +70,8 @@ The source lists give a small exact opening-hand estimate for the first-turn den
   `7/60 - C(47,6)/C(60,7) = 8.8864%`.
 - Assuming independent opening hands, no mulligan redraws, and the candidate intentionally retaining a key Basic when it has another Basic to start, the joint first-hand window is **1.5370%** of games in which rank 7 is first.
 
+For the specific Wonder Tag denial, the Tapu Lele-GX-only joint window is **0.8212%** conditional on rank 7 going first under the same assumptions. The 1.5370% union also includes Radiant Eternatus; if Wobbuffet is already Active, Radiant's Ability is already suppressed by Bide Barricade, so Poke Puff's marginal value there is forcing it out of hand / creating a target rather than uniquely denying the Ability.
+
 This is only the frequency of an opening-hand opportunity under those assumptions. It is **not** the probability of a game loss, does not model coin-flip choice, mulligan redraws, later Poke Puff access, or the candidate's recovery, and must not be reported as matchup win-rate evidence. The probability of both key Basics being retained together is smaller; the important case is that either one can be forced.
 
 ## Candidate-side target priorities to test
