@@ -41,6 +41,9 @@ In total, **88 unique printings / 341 copies** have default `×2` weakness acros
 
 Of particular relevance to the Shadow Rider candidate, **9 distinct Psychic-weak printings / 42 copies** appear across **15 of the 29 lists**: Girafarig LOT 94 (ranks 1, 2, 3, 7), Mr. Mime PLF 47 (rank 2), Wobbuffet PHF 36 (ranks 7, 10, 21), Garbodor LTR 68 (ranks 8, 16), Unown AOR 30 (ranks 9, 17, 26, 30), Garbodor BKP 57 (ranks 11, 16, 22), Trubbish NVI 48 (rank 22), Koffing CEC 76 (rank 31), and Chimecho CIN 43 (rank 31). The prior worker therefore missed default Psychic weakness on a material subset of the field when estimating Shadow Rider damage. No changed game decisions or matchup results are inferred.
 
+The candidate's Shadow Rider Calyrex VMAX `Max Geist` has base damage `10+` and adds 30 per Psychic Energy attached to all of the candidate's Pokémon. Its attack cost is three Colorless, which the normalized Psychic Energy types can satisfy. At the minimum three Psychic Energy required to pay, the base is 100; default ×2 weakness makes it 200. That crosses the 110-HP Wobbuffet PHF 36 threshold (the only one of these nine printings above 100 HP) and comfortably KOs the other eight 60–100 HP targets. Without the default multiplier, the worker sees only 100 and misses that Wobbuffet KO. This is a rules/card-text arithmetic counterexample, conditional on the attack being payable and no other modifiers; it is not a completed game or observed decision change.
+
+
 
 ## Validation and limits
 
