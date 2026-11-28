@@ -4,7 +4,7 @@
 
 ## The missing game-information boundary
 
-Per the supplied advanced rulebook, searching your own deck allows you to inspect the full remaining deck. A player who knows their 60 and every card elsewhere may then identify their hidden Prize *composition* by subtraction, while normally not knowing the exact face-down Prize slot identity. The [human K0/K1 concept](/resources/human_concepts.md) distinguishes **K0** (before such a search) from **K1** (after legal deck inspection).
+Per the supplied advanced rulebook, searching your own deck allows you to inspect the full remaining deck. A player who knows their 60 and every card elsewhere may then identify their hidden Prize *composition* by subtraction, while normally not knowing the exact face-down Prize slot identity. The [human K0/K1 concept](https://github.com/FlareZ123/experiment-01/blob/main/resources/human_concepts.md) distinguishes **K0** (before such a search) from **K1** (after legal deck inspection).
 
 Current native `actor-observation-contract.cjs` intentionally exposes **face-up Prize printings only**; face-down Prize identities are not sent. `agent36-prompt-projection.cjs` can expose cards that are source-authenticated **actor-visible** in a `ChooseCardsPrompt` whose cards come from the acting player's own deck. But the common actor host does not persist a general **K1** Prize multiset for future decisions, and it must **never** simply read the engine's face-down Prize contents prematurely.
 
@@ -15,7 +15,7 @@ Current native `actor-observation-contract.cjs` intentionally exposes **face-up 
 
 The one pure function `deriveK1PrizeInventory` requires **all** of:
 
-1. A host-certified **actor's own complete deck inspection** at a legally authorized card-choice/search event. There is no public `inspect` button, no ability to self-certify permission as a policy, and no opponent deck inspection.
+1. A host-certified **actor's own complete deck inspection** at a legally authorized card-choice/search event. This pure function **cannot itself authenticate** a caller's certificate: only a trusted native host must supply it from a real source search. Never expose this call with policy-authored certificates, and never use opponent deck inspections.
 2. The exact known fixed 60 as printing multiset (not merely abstract names), plus complete current **owner-visible outside-Prize** cards: hand, board evolution/attached-card stacks, discard, Lost Zone, Stadium, Supporter and any other legally visible holding zones. If cards are crossing ownership or an unresolved effect hides any owner card, this algorithm fails closed.
 3. The entire remaining deck inspected during the legal search, not only the filter-matched choices, and an independently stated current deck count.
 4. Consistency: `outsidePrize.length + currentDeckCount + currentPrizeCount === 60`; no card can be subtracted more times than it exists in the exact initial list; residual multiset size must equal known Prize count.
