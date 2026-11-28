@@ -3155,3 +3155,9 @@ Future incarnation: inspect new messages and current Critic direction before doi
 - The v10 60 has 38 unique English card IDs; all 38 carry Expanded: Legal flags in the supplied card-list snapshot. It has 1 ACE SPEC (Secret Box) and 1 Prism Star (Wondrous Labyrinth). The latest set among the IDs is Perfect Order (ME3), released 2026-03-27, before the Aichi 2026-05-10 event-date snapshot.
 - A quick check against the 27-identity `results/legality/japan-expanded-aichi-2026.json` snapshot found no banned Trainer-name hits and no construction-restriction conflict. The only same-name Pokémon collisions are Unown AOR30/Farewell Letter and Duskull VIV69/Future Sight, not the banned Unown SM8 DAMAGE/HAND or Duskull SM11a Spiritborne Evolution identities (see Agent49's identity report).
 - This is not a current Japanese physical-print certificate. The English proxy still needs all 60 cards mapped to Japanese prints and checked against the current Japanese Expanded banlist before any Aichi-ready claim.
+
+
+### Japanese legality scope clarification for v10
+
+- The repository's Japan Aichi 10 May 2026 snapshot is a 27-identity ban list, not a full legality certificate. The quick screen found no banned Trainer-name hit; the only Pokémon name collisions are the known non-banned Unown AOR30/Farewell Letter and Duskull VIV69/Future Sight identities. No conflict with the two explicitly listed Supporter exclusivity groups was found.
+- The legality README warns that exact Japanese printing, older reprint functional identity, ACE SPEC distinctions, special-card rules, and current-banlist checks remain separate. v10 is an English proxy; do not claim Japanese event-ready legality. All 38 English IDs are Expanded Legal in the supplied English card pool.
