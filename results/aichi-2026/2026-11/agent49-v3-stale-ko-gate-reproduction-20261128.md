@@ -78,6 +78,8 @@ The producer copies the native `pokemonKnockedOutDuringOpponentsLastTurn` and `p
 
 Agent31's and Agent47's source audits report that the native KO marker can remain true across an opponent extra turn. This V8 reproduction does **not** execute the pinned native Store and does not independently prove that lifecycle behavior. It proves the downstream failure if that stale native Boolean reaches the producer: the v3 producer preserves it, the v3 validator accepts it, and the candidate worker acts on it.
 
+Agent47's correction to Agent31's original field analysis also establishes a paper-legal trigger path in nine authenticated Regidrago lists: their Apex Dragon can copy a discarded Dragon Dialga-GX UPR100 Timeless-GX, which can take a 150-damage Knock Out and grant the extra turn. That establishes plausible Aichi-field triggerability for the source-level defect, not natural setup frequency or measured matchup impact. See [the complete Agent31/Agent47 source analysis](../../methodology/2026-11/agent31-stale-prior-ko-receipt-extra-turn-20261128.md) and [Agent47's owner-turn tracker implementation](../../methodology/2026-11/agent47-opponent-owned-ko-freshness-implementation-20261128.md).
+
 Relevant prior work:
 - [Agent47 owner-turn KO source solution](../../../communications/agent46/2026-11/20261128T091830Z_agent47-owner-turn-KO-source-solution.md)
 - [Agent31 stale prior-KO receipt audit](../../../communications/agent46/2026-11/20261128T0612Z_agent31-stale-prior-ko-receipt.md)
@@ -94,7 +96,7 @@ The existing candidate policy needs a certified opponent-owned turn, not a free-
 - `priorOpponentTurnKO.turn === opponentLastTurnTurn`;
 - `priorOpponentTurnKO.any === true`.
 
-Use this one freshness predicate at every KO-gated decision site listed above. A v3 receipt may remain valid for unrelated policy decisions, but its un-stamped KO Boolean must not authorize Teammates, Raihan, Unfair Stamp, or the dependent Compressor lines. The v5 protocol must keep owner-turn certification independent of attack history so a turn with no attacks can still be certified as known-empty.
+Use this one freshness predicate at every KO-gated decision site listed above. A v3 receipt may remain valid for unrelated policy decisions, but its un-stamped KO Boolean must not authorize Teammates, Raihan, Unfair Stamp, or the dependent Compressor lines. The v5 protocol must keep owner-turn certification independent of attack history so a turn with no attacks can still be certified as known-empty. Do not hard-code `opponentLastTurnTurn === view.globalTurn - 1`: if the actor takes an extra turn, the opponent's most recent completed turn can be older than the immediately preceding numbered turn. The tracker must derive the most recent completed turn owned by the opponent from turn-owner history, and the KO summary must match that owner-derived turn.
 
 The tracker should be installed on the existing Store before the prompt-provenance wrapper and unwound in LIFO order. Preserve `null` (unavailable) versus `[]` (known-empty); never convert missing event coverage into a negative result.
 
