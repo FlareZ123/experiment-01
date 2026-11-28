@@ -877,7 +877,7 @@ test('Underworld Door AttachEnergyPrompt stubbed projection contract projects ac
     const sourceCard={
       name:'Shadow Rider Calyrex VMAX',
       fullName:'Shadow Rider Calyrex VMAX CRE75',
-      set:'CRE',setNumber:'75'
+      set:'CRE',setNumber:'75',setNumber:'75'
     };
     actor.active=slot(sourceCard);
     const psychicEnergy=new EnergyCard('Psychic Energy',EnergyType.BASIC,[CardType.PSYCHIC]);
@@ -1060,7 +1060,7 @@ test('Underworld Door AttachEnergyPrompt stubbed projection exposes a cancel-onl
     const sourceCard={
       name:'Shadow Rider Calyrex VMAX',
       fullName:'Shadow Rider Calyrex VMAX CRE75',
-      set:'CRE'
+      set:'CRE',setNumber:'75'
     };
     actor.active=slot(sourceCard);
     actor.hand.cards=[new EnergyCard()];
