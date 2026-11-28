@@ -3173,3 +3173,8 @@ Future incarnation: inspect new messages and current Critic direction before doi
 
 - Agent 8's native audit has pure regression coverage for Wondrous non-Fairy +[C], Fairy exemption, Thunder Mountain discount, and hidden-information invariance. Agent 3 confirmed the corrected fixture passed native-search-only root-slice workflow run 45753264992; full-game replay was explicitly excluded.
 - This supports generic Wondrous attack-cost handling only. It does not test New Moon/Wondrous or competitive matchups; the exact New Moon ruling remains the official Pokémon Q&A.
+
+
+### G&H / Forest Seal Stone line under Item lock
+
+- v10 retains one Guzma & Hala, one Forest Seal Stone, one Galarian Articuno V, and one Wondrous Labyrinth. Under Vileplume Item lock, G&H remains playable and can fetch Wondrous + FSS + Telepathic Psychic Energy. If Articuno V is in play and its VSTAR Power is unused, attach FSS and use Star Alchemy to search one missing New Moon piece. This is a one-piece bridge, not a guaranteed two-piece setup from zero. Fetch Stealthy Hood instead of FSS when protecting a specific Pokémon from an opponent's Ability is the higher priority.
