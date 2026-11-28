@@ -9,6 +9,25 @@ const printing=card=>{
 };
 
 /**
+ * Convert the pinned Twinleaf numeric CardType enum into the readable labels
+ * consumed by actor-owned policy workers. The first 13 values are the native
+ * elemental/retreat types at Twinleaf a9905a76; unknown/special enum values
+ * remain untouched rather than being guessed.
+ */
+const NATIVE_CARD_TYPE_LABELS=Object.freeze([
+  'Any','Grass','Fire','Water','Lightning','Psychic','Fighting','Dark',
+  'Metal','Colorless','Fairy','Dragon','None'
+]);
+function printedCardType(value){
+  return Number.isSafeInteger(value)&&value>=0&&
+    value<NATIVE_CARD_TYPE_LABELS.length?
+      NATIVE_CARD_TYPE_LABELS[value]:value;
+}
+function printedCardTypes(values){
+  return [...(values??[])].map(printedCardType);
+}
+
+/**
  * A complete detached, exact-printing description of a face-up Pokémon.
  * Every field here is visible to both players in a paper match.
  * @param {object} slot Pinned engine Pokémon card list.
@@ -41,13 +60,13 @@ function visiblePokemon(slot){
       // pinned-card observations that do not carry the field.
       ...(Array.isArray(pokemon.tags)?{tags:[...pokemon.tags]}:{}),
       subtypes:[...(pokemon.subtypes??[])],
-      types:[...(pokemon.cardType??[])],
-      retreatCost:[...(pokemon.retreat??[])],
+      types:printedCardTypes(pokemon.cardType),
+      retreatCost:printedCardTypes(pokemon.retreat),
       weakness:(pokemon.weakness??[]).map(weakness=>({
-        type:weakness.type,value:weakness.value??null
+        type:printedCardType(weakness.type),value:weakness.value??null
       })),
       resistance:(pokemon.resistance??[]).map(resistance=>({
-        type:resistance.type,value:resistance.value
+        type:printedCardType(resistance.type),value:resistance.value
       }))
     },
     // Public temporary restrictions must be visible to an attack/retreat
@@ -72,7 +91,7 @@ function visiblePokemon(slot){
     energies:slot.energies.cards.map(printing),
     tools:slot.tools.map(printing),
     attacks:pokemon.attacks.map(attack=>({
-      name:attack.name,cost:[...attack.cost],
+      name:attack.name,cost:printedCardTypes(attack.cost),
       damage:attack.damage??null,
       damageCalculation:attack.damageCalculation??null,
       text:attack.text??null,

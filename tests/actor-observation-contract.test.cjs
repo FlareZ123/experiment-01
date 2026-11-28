@@ -525,6 +525,24 @@ test('face-up attack metadata and vulnerabilities stay detached',()=>{
   assert.equal(p.abilityDetails[0].text,'Printed power description');
 });
 
+test('native numeric CardType enums are normalized before policy evaluation',()=>{
+  const s=fixture(),c=s.players[1].active.getPokemonCard();
+  // Pinned Twinleaf CardType: LIGHTNING=4, PSYCHIC=5,
+  // COLORLESS=9, DRAGON=11.
+  Object.assign(c,{
+    cardType:[5,11],retreat:[9],
+    weakness:[{type:11,value:2}],
+    resistance:[{type:4,value:-30}]
+  });
+  c.attacks[0].cost=[5,9];
+  const p=actorObservation(s,0).opponentPublic.active;
+  assert.deepEqual(p.printed.types,['Psychic','Dragon']);
+  assert.deepEqual(p.printed.retreatCost,['Colorless']);
+  assert.deepEqual(p.printed.weakness,[{type:'Dragon',value:2}]);
+  assert.deepEqual(p.printed.resistance,[{type:'Lightning',value:-30}]);
+  assert.deepEqual(p.attacks[0].cost,['Psychic','Colorless']);
+});
+
 test('observation-only attack veto catches Asleep and named prohibitions',()=>{
   const {certainAttackBlockers}=require(
     '../simulation/twinleaf/actor-observation-negative-action-gates.cjs');
