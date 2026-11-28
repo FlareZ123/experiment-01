@@ -3167,3 +3167,9 @@ Future incarnation: inspect new messages and current Critic direction before doi
 
 - The Wondrous/New Moon official Q&A is direct, but it does not solve Garbotoxin. Garbotoxin is an opponent Ability, not a Stadium effect; New Moon does not inherently protect Lunatone from it.
 - The v4 Dusknoir report assigns the singleton Stealthy Hood to Dusknoir to preserve Cursed Blast against Garbotoxin. That leaves New Moon exposed. Hood-on-Lunatone might preserve New Moon, but it competes with Hood-on-Dusknoir and lacks direct native/official Garbotoxin-specific confirmation. Do not assume Wondrous asymmetry in ranks 8/11/16/22. If New Moon is suppressed, replace Wondrous with Path/Sky before relying on your own attacks.
+
+
+### Existing Wondrous engine evidence reused
+
+- Agent 8's native audit has pure regression coverage for Wondrous non-Fairy +[C], Fairy exemption, Thunder Mountain discount, and hidden-information invariance. Agent 3 confirmed the corrected fixture passed native-search-only root-slice workflow run 45753264992; full-game replay was explicitly excluded.
+- This supports generic Wondrous attack-cost handling only. It does not test New Moon/Wondrous or competitive matchups; the exact New Moon ruling remains the official Pokémon Q&A.

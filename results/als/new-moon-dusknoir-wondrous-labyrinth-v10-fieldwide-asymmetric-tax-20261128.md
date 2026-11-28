@@ -37,6 +37,11 @@ Thus, while New Moon is functioning:
 
 This is a Stadium interaction, not a general lock. If Solrock leaves play, Lunatone is suppressed, or New Moon otherwise stops functioning, Wondrous taxes your own non-Fairy Pokémon too.
 
+
+## Existing native cost support (limited scope)
+
+Agent 8's [Wondrous attack-cost audit](../twinleaf/agent8-wondrous-tax-native-audit-20261030.md) records pure tests for the non-Fairy +[C] tax, Fairy exemption, Thunder Mountain discount, and concealed-information invariance. Agent 3 later confirmed the corrected Wondrous cost fixture passed the main native-search-only root-slice workflow (run [45753264992](https://github.com/FlareZ123/experiment-01/actions/runs/45753264992)); that run explicitly excluded full-game replay. This supports the generic attack-cost calculation, **not** the New Moon/Wondrous interaction or any competitive matchup. The exact New Moon protection remains grounded in the official card Q&A above.
+
 ## Exact Aichi field screen
 
 Source: [the 29 authenticated original lists](../aichi-2026/full-decklists.json), cross-referenced by exact printing against [the English card pool](../../resources/cards/en) and [set-code map](../../resources/sets/en.json).
@@ -72,7 +77,7 @@ Do not treat New Moon as a proven shield for attached Pokémon Tools. Jamming To
 
 ## Evidence boundary and next decision
 
-This result is a rules-backed candidate-construction and exact-source-field screen. It is **not**:
+This result is a rules-backed candidate-construction and exact-source-field screen, reusing existing pure/native-search-only Wondrous cost evidence but adding no new engine test. It is **not**:
 - a played game or a qualified Aichi matchup;
 - a candidate-policy competence result;
 - a full 32-list result (three source lists remain unavailable);
