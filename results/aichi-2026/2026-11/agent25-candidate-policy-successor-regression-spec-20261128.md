@@ -8,7 +8,8 @@
 2. Retain the PR95/PR109 typed Psychic-only attack-payment correction. PR100's current count-only `canPayAttack()` can mistake three Psychic cards for Metal / Colorless / Colorless Shred payment.
 3. For a Guzma opponent-target prompt, when our Bench exists, forecast only a **payable post-switch Bench attacker**. Do not use the departing Active. With no Bench, the Active remains and may be evaluated.
 4. Keep state-dependent Prize effects (e.g. Life Dew / Legacy Energy) explicitly unresolved until separately evidenced. The static classifier does not settle them.
-5. Use the strict protocol validators and actual opaque choice tokens in both physical seat orientations. For a mandatory prompt (`minimumCount > 0`, `allowCancel === false`), the validator must reject `abstain`, and the worker must emit a legal fallback token when all offered Bench attackers are unpayable. No helper-only score tests.
+5. Consume the selected shared actor metadata contract intentionally. PR112 v5 preserves `printing` but emits `printed.subtypes:[]`, native `printed.tags`, numeric `printed.stage`, and canonical title-case CardType names. The current worker's `isUltraBeast()` and `freeRetreatKnown()` still depend on `printed.subtypes`; migrate them to tags / the pinned numeric Stage helper or explicitly exclude them with evidence. `isDragon()` / Psychic type checks already match canonical names.
+6. Use strict protocol validators and actual opaque choice tokens in both physical seat orientations. For a mandatory prompt (`minimumCount > 0`, `allowCancel === false`), the validator must reject `abstain`, and the worker must emit a legal fallback token when all offered Bench attackers are unpayable. No helper-only score tests.
 
 ## Executed source-worker witnesses
 
@@ -27,6 +28,7 @@ Full fixtures, source hashes, exact token decisions, scores, seat outputs, and e
 - [Mandatory own-switch abstention / runner failure](agent25-guzma-mandatory-own-switch-abstain-20261128.md)
 - [Mandatory own-switch finite-fallback prototype](agent25-guzma-mandatory-switch-fallback-prototype-20261128.md)
 - [Mandatory-prompt abstain-validator guard prototype](agent25-mandatory-prompt-abstain-validator-prototype-20261128.md)
+- [Shared actor metadata v5 contract / PR112](https://github.com/FlareZ123/experiment-01/pull/112)
 - [Original-29 static Prize audit](agent25-original29-printed-prize-awards-20261128.md)
 
 ## Gate and validation status
