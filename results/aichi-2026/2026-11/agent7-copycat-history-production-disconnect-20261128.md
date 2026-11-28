@@ -29,6 +29,10 @@ This means the candidate's Copycat lines are currently tested as synthetic worke
 
 6. **Pinned card objects do not use those fullName strings.** At Twinleaf pin `a9905a76a6c4103ba4b6cb9a49e86bad795c5c05`, `Regidrago VSTAR SIT` has `fullName='Regidrago VSTAR SIT'`, `setNumber='136'`; `Mimikyu PAL` has `fullName='Mimikyu PAL'`, `setNumber='97'`. Main's `actor-observation-contract.cjs` likewise projects only `fullName` through `printing(pokemon)`.
 
+## Protocol status
+
+The request protocol is already prepared for this receipt shape: `simulation/evaluation/2026-11/agent49-policy-protocol.cjs` explicitly permits optional `opponentCopycatChoices` and `mimikyuCopycatCompatible`, validates each choice against `opponentLastTurnAttacks`, checks GX/Copycat eligibility, and enforces previous-turn consistency. Do not redesign the protocol schema for this finding; the missing work is to connect the turn-stamped producer to the default V3 runner and normalize the card identity consistently.
+
 ## Consequence for the candidate
 
 - The existing Mimikyu GRI 58 -> Regidrago VSTAR Apex Dragon Copycat line is not reachable through the default V3 runner's receipt.
