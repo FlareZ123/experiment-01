@@ -71,8 +71,8 @@ function orderPrompt(seat,options={}) {
   view.pendingPromptType='OrderCardsPrompt';
   request.prompt={schema:protocol.PROMPT_SCHEMA,actingSeat:seat,
     promptType:'OrderCardsPrompt',description:'ORDER_CARDS',
-    source:{classification:'actor-choice',sourceKind:'engine',
-      sourcePrinting:null,effectName:'Deck ordering'},
+    source:{classification:'actor-choice',sourceKind:'card-effect',
+      sourcePrinting:'Battle Compressor PHF 92',effectName:'Battle Compressor'},
     choices:[
       {token:'unfair',kind:'card-order-item',printing:'Unfair Stamp TWM 165',
         publicMetadata:{sourceZone:'deck',ownerSeat:'actor',isOwnerVisible:true,selectionIndex:0}},
