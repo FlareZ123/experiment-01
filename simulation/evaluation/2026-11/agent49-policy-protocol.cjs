@@ -349,7 +349,7 @@ function cardTypeArray(value, requireCanonicalNames = false) {
   for (const item of value) {
     if (requireCanonicalNames) {
       if (!isCanonicalCardTypeName(item)) fail('UNKNOWN_CARD_TYPE');
-    } else if (!(isCanonicalCardTypeName(item) ||
+    } else if (!(boundedString(item, null, 128) ||
         (Number.isSafeInteger(item) && item >= 0 && item <= 255))) {
       fail('BAD_CARD_TYPE_ARRAY');
     }
@@ -358,7 +358,7 @@ function cardTypeArray(value, requireCanonicalNames = false) {
 function cardTypeValue(value, requireCanonicalNames = false) {
   if (requireCanonicalNames) {
     if (!isCanonicalCardTypeName(value)) fail('UNKNOWN_CARD_TYPE');
-  } else if (!(isCanonicalCardTypeName(value) ||
+  } else if (!(boundedString(value, null, 128) ||
       (Number.isSafeInteger(value) && value >= 0 && value <= 255))) {
     fail('BAD_CARD_TYPE');
   }
