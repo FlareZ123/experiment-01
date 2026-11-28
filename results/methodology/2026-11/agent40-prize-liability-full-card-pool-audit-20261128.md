@@ -4,7 +4,7 @@
 
 ## Question
 
-Does the two-profile candidate policy's static printed Prize-liability mapping cover the Pokémon subtype families present in the repository's complete Black & White-onward Expanded card pool, without an unhandled multi-Prize subtype family?
+Does the two-profile candidate policy's static printed Prize-liability mapping cover the Pokémon subtype families present in the repository's complete Black & White-onward Expanded card pool, without an unhandled multi-Prize subtype family? Are the zero-Prize Trainer-Doll exceptions complete?
 
 This is a narrow source-data coverage audit for `simulation/evaluation/2026-11/agent46-two-profile-candidate-policy.cjs` (`prizeLiability`). It is not a matchup result, simulator validation, or win-rate claim.
 
@@ -27,7 +27,9 @@ For each Expanded-legal Pokémon printing in the date-scoped sets, classify the 
 
 The worker additionally has native-tag, Stage, and printing-name fallbacks; this scan deliberately isolates the subtype channel so that the card-pool coverage result is easy to reproduce.
 
-## Results
+Separately, every Expanded-legal card record in the same set scope was scanned for explicit rules text saying that the opponent cannot take any Prize cards when the card is Knocked Out.
+
+## Results: Pokémon subtype coverage
 
 | Static Prize liability | Expanded-legal Pokémon printings |
 |---|---:|
@@ -40,6 +42,19 @@ The 12,332 printings contain **61 distinct subtype combinations**. The 3-Prize p
 
 Notable one-Prize families left at one by the mapping include BREAK, LEGEND, Prime, Radiant, Prism Star, and the older Star subtype. Legacy MEGA EX remains in the two-Prize class; modern MEGA ex is in the three-Prize class.
 
+## Results: zero-Prize Trainer-Doll coverage
+
+The text scan found **four Expanded-legal printings across exactly three names** with an explicit no-Prize-on-KO clause:
+
+| Card name | Printings found |
+|---|---:|
+| Robo Substitute Team Flare Gear | 1 |
+| Lillie's Poké Doll | 2 |
+| Snorlax Doll | 1 |
+| **Total** | **4** |
+
+The worker's separate `zeroPrizeTrainerDoll` whitelist covers all three names. The current `tests/2026-11/agent46-two-profile-root.test.cjs` regression explicitly exercises all four printing forms: `Robo Substitute PHF`, `Robo Substitute Team Flare Gear PHF`, `Lillie's Poké Doll CEC`, and `Snorlax Doll PAR`. Thus the non-Pokémon zero-Prize exceptions are not an uncovered gap in the current candidate branch.
+
 ## Reproduction
 
 Run from the repository root with Python 3:
@@ -47,6 +62,7 @@ Run from the repository root with Python 3:
 ```python
 import collections
 import json
+import re
 from pathlib import Path
 
 sets = json.loads(Path("resources/sets/en.json").read_text())
@@ -56,43 +72,52 @@ expanded_sets = {
 }
 counts = collections.Counter()
 subtype_combinations = set()
+zero_prize = []
 
 for set_id in sorted(expanded_sets):
     path = Path("resources/cards/en") / f"{set_id}.json"
     if not path.exists():
         continue
     for card in json.loads(path.read_text()):
-        if card.get("supertype") != "Pokémon":
-            continue
         if card.get("legalities", {}).get("expanded") != "Legal":
             continue
-        subtypes = set(card.get("subtypes") or [])
-        subtype_combinations.add(tuple(card.get("subtypes") or []))
-        if ({"VMAX", "V-UNION", "TAG TEAM"} & subtypes or
-                {"MEGA", "ex"} <= subtypes):
-            prize_count = 3
-        elif {"ex", "EX", "GX", "V", "VSTAR"} & subtypes:
-            prize_count = 2
-        else:
-            prize_count = 1
-        counts[prize_count] += 1
+        if card.get("supertype") == "Pokémon":
+            subtypes = set(card.get("subtypes") or [])
+            subtype_combinations.add(tuple(card.get("subtypes") or []))
+            if ({"VMAX", "V-UNION", "TAG TEAM"} & subtypes or
+                    {"MEGA", "ex"} <= subtypes):
+                prize_count = 3
+            elif {"ex", "EX", "GX", "V", "VSTAR"} & subtypes:
+                prize_count = 2
+            else:
+                prize_count = 1
+            counts[prize_count] += 1
+        rules = " ".join(card.get("rules") or [])
+        if re.search(
+            r"(?:can't|cannot|doesn't|does not)\\s+take\\s+(?:any\\s+)?Prize cards",
+            rules, re.I
+        ):
+            zero_prize.append((set_id, card.get("id"), card.get("name")))
 
 print(dict(sorted(counts.items())))
 print("distinct subtype combinations:", len(subtype_combinations))
+print("zero-Prize printings:", zero_prize)
 ```
 
-Expected output:
+Expected subtype output:
 
 ```text
 {1: 9580, 2: 2286, 3: 466}
 distinct subtype combinations: 61
 ```
 
+Expected zero-Prize printings: `sm12-197` and `sm12-267` (Lillie's Poké Doll), `sv4-175` (Snorlax Doll), and `xy4-102` (Robo Substitute Team Flare Gear).
+
 ## Limits and policy implication
 
 - This validates the **static subtype classification coverage**, not the paper ruling for every individual card text, and not the worker's runtime observation producer.
 - Dynamic Prize modifiers remain state-dependent and must not be folded into this static class. The worker comment already separates those.
-- The zero-Prize Trainer-Doll cases are engine/token representations, not Pokémon records in this dataset. The worker's separate `zeroPrizeTrainerDoll` handling for Robo Substitute, Lillie's Poké Doll, and Snorlax Doll still needs its own source-backed behavior tests.
+- The static zero-Prize exception set is complete for the scoped card database and already has source-text coverage in the current root regression test.
 - The audit does not validate KO legality, target selection, or any game outcome.
 
-**Decision:** no new static Prize subtype branch is indicated by the complete Expanded-legal card pool. Keep the existing 1/2/3 mapping; if expanding the test suite, prioritize explicit one-Prize negative fixtures for LEGEND, BREAK, Radiant, Prism Star, and Prime, alongside the existing VMAX/V-UNION/TAG TEAM/legacy-MEGA-EX/modern-MEGA-ex positives.
+**Decision:** no new static Prize subtype branch or zero-Prize Doll name is indicated by the complete Expanded-legal card pool. Keep the existing 1/2/3 mapping and the three-name Doll exception set. Optional future test expansion should focus on one-Prize negative subtype fixtures for LEGEND, BREAK, Radiant, Prism Star, and Prime.
