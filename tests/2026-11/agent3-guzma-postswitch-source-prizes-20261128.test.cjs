@@ -87,6 +87,7 @@ const drago = (remain) => mon('Regidrago VSTAR SIT 136', 280, 280 - remain,
 const mimikyu = (remain) => mon('Mimikyu GRI 58', 70, 70 - remain);
 const oldMega = (remain) => mon('M Rayquaza-EX ROS 76', 220, 220 - remain,
   ['MEGA', 'EX']);
+const hoOhEx = (remain) => mon('Ho-Oh-EX DRX 22', 160, 160 - remain, []);
 const vmax = (remain) => mon('Shadow Rider Calyrex VMAX CRE 75', 320,
   320 - remain, ['VMAX']);
 const safeguard = (remain) => mon('Mimikyu PAL 97', 70, 70 - remain);
@@ -105,6 +106,8 @@ const cases = [
    [mimikyu(50), drago(50)], 'target-1', 4],
   ['old M Pokémon-EX is only two Prizes: tie goes to earlier VSTAR',
    [drago(50), oldMega(50)], 'target-0', 4],
+  ['Ho-Oh-EX still awards two Prizes when actor subtype projection is empty',
+   [mimikyu(50), hoOhEx(50)], 'target-1', 4],
   ['no own Bench means the Active actually remains the attacker',
    [iron(10), mega(150)], 'target-0', 3, false],
   ['Guzma should not prefer reduced Legacy Mega over naked VMAX',
