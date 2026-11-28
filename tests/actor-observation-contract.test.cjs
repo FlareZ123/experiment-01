@@ -30,7 +30,7 @@ function player(activeName){
     discard:{cards:[card('Fog Crystal CRE')]},
     lostzone:{cards:[]},stadium:{cards:[card('Sky Field ROS')],stadiumDirection:'up'},
     supporter:{cards:[]},supporterTurn:0,energyPlayedTurn:0,
-    stadiumPlayedTurn:0,
+    stadiumPlayedTurn:0,retreatedTurn:0,stadiumUsedTurn:0,
     usedVSTAR:false,cannotPlayItemCards:false,
     cannotPlaySupporterCards:false,cannotPlayStadiumCards:false,
     cannotPlaySpecialEnergyCards:false
