@@ -77,3 +77,5 @@ The pinned source also demonstrates that the array order itself is not a univers
 This answers the requested representation review: the direct `printed.tags` field is source-compatible; the old helper must not be inserted into the shared pipeline.
 
 The existing two-seat actor test now also mutates the source `Card.tags` array after projection and asserts the observation's `printed.tags` remains unchanged, proving the adapter copied/detached the public array rather than freezing or aliasing the native card's backing storage (PR-branch test commit `205abc7a00fafe82d84c2ac65fbca85557ebd37f`).
+
+The detachment regression now models the pinned base getter directly: the fixture's `tags` getter returns `_tags`, while `_runtimeTags=['Mega ex']` is separate; the projected `printed.tags` excludes runtime tags, and mutating `_tags` after projection does not mutate the frozen observation. Test commit `0d756f5f8ee8549fd6acedb95d484c17f929bb2f` adds this coverage. This mirrors the source distinction between `get tags()` and `hasTag()`.
