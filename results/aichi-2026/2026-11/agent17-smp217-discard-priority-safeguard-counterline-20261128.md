@@ -20,7 +20,7 @@ In `discardValue()`, the mismatch is consequential:
 - the hand's Psychic Energy in the reproduced state: value **650** (the current Energy-demand preservation branch);
 - the stale UNM spelling: value **700** (recognized core printing).
 
-The hand-discard chooser selects the lowest discard value. In a legal Mysterious Treasure FLI 113 prompt with Trevenant SMP and Psychic Energy as the two offered hand cards, the current worker selects Trevenant—the only copy of the candidate's non-V/non-ex Safeguard answer—instead of the Energy.
+The hand-discard chooser selects the lowest discard value. In a legal Mysterious Treasure FLI 113 prompt with Trevenant SMP and Psychic Energy as the two offered hand cards, the current worker selects Trevenant—the candidate's only Trevenant & Dusknoir-GX copy, which is one of its non-V/non-ex Safeguard attack options—instead of the Energy.
 
 ## Exact reproduction
 
@@ -67,7 +67,7 @@ This two-step line passed for both physical seats and both candidate profiles. I
 
 Make the core-printing entry match the actual fixed-60 printing, or use a set-agnostic canonical card-name predicate for this core-card protection. For example, replacing the UNM-only string with `Trevenant & Dusknoir-GX SMP` flips all four reproduced discard decisions. Add a regression that offers SMP217 and Psychic Energy together in a hand-discard prompt, for both profiles and seats. Preserve a negative control showing that a genuinely expendable card can still be discarded.
 
-The current successor explicitly refuses Copycat, so the Night Watch line is a useful alternate Safeguard response—but it is only useful if the policy preserves its sole copy. The parked M2/D2 structural challengers replace Trevenant & Dusknoir-GX and therefore do not inherit this particular counterline; that is a real trade-off to retain in any architecture comparison.
+The current successor explicitly refuses Copycat, so the Night Watch line is a useful alternate Safeguard response—but it is only useful if the policy preserves its sole copy. The parked M2/D2 structural challengers replace Trevenant & Dusknoir-GX, so they do not inherit this particular Night Watch / hand-disruption line. They retain Tapu Lele-GX, whose Energy Drive is a separate GX attack option against Safeguard; do not characterize Trevenant as the only answer. The trade-off is loss of an additional attacker/hand-disruption line, not loss of all GX answers.
 
 ## Evidence boundary
 
