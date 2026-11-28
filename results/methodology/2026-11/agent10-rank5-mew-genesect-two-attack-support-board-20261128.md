@@ -55,6 +55,15 @@ The certificate must be derived from card identities and current public board st
 - Candidate target is not a Shadow Rider VMAX, or has enough healing/prevention to survive: do not call a two-hit KO.
 - A Muscle Band may raise the damage to 230, but absence of Muscle Band must not invalidate the unboosted 210 ×2 line.
 
+
+## Candidate-side response gap: Acerola is not scored by the current policy
+
+The nominated Hood Shadow Rider list contains Acerola ×1, which can return a damaged Pokémon and its attached cards to hand. That is a possible response after the first 210-damage hit, although the candidate must still rebuild the attacker and the Supporter-per-turn constraint matters.
+
+In the Agent46 two-profile successor, `scoreTrainerPlay` at lines 1090–1123 has no Acerola branch. `chooseRoot` only selects finite-scored plays at lines 1172–1190, so Acerola currently receives no root-play score and is never selected. It appears in discard/card-retention heuristics, but that does not make it playable. Thus the current policy cannot execute this listed healing response to the two-attack Mew line.
+
+**Recommended follow-up once policy edits are authorized:** score Acerola only when a damaged own Pokémon is present and returning the full stack is strategically sound; in particular, test a 210-damaged Shadow Rider VMAX with Acerola in hand against the certified second-Mew threat. Include a negative control with no damage counters and one where picking up the attacker would leave no viable rebuild. This is a policy coverage gap, not proof that Acerola always defeats the two-attack line.
+
 ## Validation boundary and next step
 
 This is a public-state threat-model proposal, not a Twinleaf result. The highest-value staged native test, when authorized, is to verify that Cross Fusion Strike copying Techno Blast places the attack restriction on the attacking Mew VMAX, then exercise the two-Mew/Genesect/DCE/Float Stone board and the negative controls above.
