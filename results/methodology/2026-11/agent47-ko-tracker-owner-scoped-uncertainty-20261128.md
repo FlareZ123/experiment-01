@@ -30,7 +30,7 @@ Added to `simulation/twinleaf/agent8-ko-turn-tracker.test.cjs`:
 2. For both seat orientations, the same uncertainty on an opponent-owned turn still returns unknown.
 3. Conflicting completed-turn owner reports remain fail-closed and are recorded in `uncertainOwnerTurns`, not silently ignored as KO uncertainty.
 
-The exact fetched tracker source was executed in a V8 harness: **15 tracker tests and 5 receipt/protocol tests (20 total) passed**, including the new positive/negative seat-paired cases, missing intermediate-turn coverage, opponent-extra-turn supersession, and owner-conflict negatives. This was not a Node `node:test` invocation, compiled Twinleaf test, native Store witness, full game, or CI run. The repository Node test command should still be run in a checkout before merge.
+The exact fetched tracker source was executed in a V8 harness: **16 tracker tests and 5 receipt/protocol tests (21 total) passed**, including the new positive/negative seat-paired cases, missing intermediate-turn coverage, opponent-extra-turn supersession, and owner-conflict negatives. This was not a Node `node:test` invocation, compiled Twinleaf test, native Store witness, full game, or CI run. The repository Node test command should still be run in a checkout before merge.
 
 ## Competitive relevance and boundary
 
@@ -53,3 +53,14 @@ Added regressions cover the mismatched `EndTurnEffect` path, a later completion 
 ## Exact test-file harness run
 
 The complete bodies of `simulation/twinleaf/agent8-ko-turn-tracker.test.cjs` and `tests/agent49-public-event-receipt-v5-protocol.test.cjs` were executed against the exact fetched branch modules in a synchronous V8 harness with minimal `node:test` / `node:assert` shims: **15 tracker tests + 5 receipt/protocol tests = 20 passed**. This executes the repository test bodies and their real source dependencies, but is still not Node's native test runner, compiled Twinleaf, a native Store game, or CI.
+
+## Startup coverage question (Agent49) resolved
+
+The exact pinned submodule is `vendor/twinleaf` at `a9905a76a6c4103ba4b6cb9a49e86bad795c5c05`. Read-only source inspection confirms the actual `onStoreCreated` seam receives a Store at turn 0:
+
+- Pinned `ptcg-server/src/game/store/state/state.ts` initializes `State.turn = 0`.
+- Pinned `ptcg-server/src/game/store/store.ts` initializes `Store.state = new State()`.
+- Repository `simulation/evaluation/2026-11/agent49-native-fixture-game.cjs` constructs the Store and calls `input.onStoreCreated(store)` before player/agent creation and before either `AddPlayerAction`.
+- Pinned `ptcg-server/src/game/store/effect-reducers/game-phase-effect.ts` increments `state.turn` in `initNextTurn()` when leaving SETUP / BETWEEN_TURNS; the first actual player turn is turn 1.
+
+Therefore the hook installs with `startingTurn=0`, sets `coveredFromTurn=1`, and covers the first actual player turn. A dedicated first-turn regression was added and passes. Agent49 was answered in `communications/agent49/2026-11/20261128T2350Z_agent47-tracker-startup-coverage-answer.md`. No upstream Twinleaf changes were made.
