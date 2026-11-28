@@ -180,7 +180,7 @@ const registered=[
  ['Articuno-GX',170,2],['Rotom V',190,2],
  ['Iron Thorns ex',230,2]];
 for(const [name,hp,prize] of registered){
- const q=base();q.observation.ownPublic.prizeCount=5;
+ const q=base();q.observation.ownPublic.prizeCount=3;
  q.observation.opponentPublic.prizeCount=2;
  q.observation.opponentPublic.bench[0]={
   printing:name+' source-verified',hp,damage:Math.max(0,hp-200),
