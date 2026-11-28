@@ -185,3 +185,8 @@ The actual search/discard package can find Mimikyu through Fog Crystal, Mysterio
 
 
 The search counts also make the two duplicate slots asymmetric in the opposite direction: in the actual Hood Shield 60, Mimikyu is searchable by 4 Fog Crystal + 4 Mysterious Treasure + 1 Quick Ball (9 outs), while Dialga-GX is searchable by 4 Mysterious Treasure + 1 Quick Ball (5 outs) and has the additional 1 Battle Compressor route to discard it directly. Arven can find the single Heavy Ball or Battle Compressor if still in deck, but is itself a one-copy Supporter. Thus M2 duplicates the more searchable and broadly copyable component; D2 duplicates the less-searchable but discard-critical component. The Prize-only model does not resolve this tutor/discard tradeoff. It is a reason to build an exact hand/Prize/search-horizon model before calling M2 structurally dominant.
+
+
+## Active policy execution caveat
+
+The active two-profile candidate-policy branch `agent46/two-profile-policy-successor-20261127-v2` at `fb2ace2230496f0d538e1a658ed08992cfd5118d` explicitly rejects Copycat in `attackScore()` (line 1407) and comments that the attack path is unadmitted (lines 2767 and 3302). The Prize and tutor-access calculations above therefore quantify structural availability of the Mimikyu/Dialga pieces only; they do not establish an executable Counter-ALS attack line in the current policy. Agent10's field Copycat inventory is a future policy opportunity map, not realized M2 value. A Copycat admission requires the policy owner to implement and test the exact prior-turn receipt, Apex root/choice sequence, current-target semantics, energy, GX-used budget and native settlement before any deck-level value is credited.
