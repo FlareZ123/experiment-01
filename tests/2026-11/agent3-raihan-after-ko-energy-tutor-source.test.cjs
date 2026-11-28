@@ -23,20 +23,25 @@ function side(active,bench=[],discard=[]){
   publicTurnRestrictions:{gxUsed:false,vstarUsed:false,
    stadiumAndToolHaveNoEffectTurnsRemaining:0}};
 }
-function receipt(view,ko){
+function receipt(view,ko,{legacy=false,ownerTurn=7,attackHistory=true,koTurn=ownerTurn}={}){
  function seen(p){return p?{printing:p.printing,
    movedFromBenchToActiveThisTurn:false,knownAbilityUse:[]}:null}
- return {version:protocol.EVENT_RECEIPT_VERSION,
+ const result={version:legacy?protocol.EVENT_RECEIPT_VERSION:protocol.EVENT_RECEIPT_VERSION_V5,
   actorSeat:view.actorSeat,turn:view.globalTurn,
   ownerActive:seen(view.ownPublic.active),
   ownerBench:view.ownPublic.bench.map(seen),
-  priorOpponentTurnKO:{any:ko,byAttack:ko},
-  opponentLastTurnAttack:null,opponentLastTurnTurn:7,
-  opponentLastTurnAttacks:[],opponentCopycatChoices:[],
-  mimikyuCopycatCompatible:false};
+  priorOpponentTurnKO:legacy?{any:ko,byAttack:ko}:
+   {turn:ko?koTurn:ownerTurn,any:ko,byAttack:ko},
+  opponentLastTurnAttack:null,opponentLastTurnTurn:ownerTurn,
+  opponentLastTurnAttacks:attackHistory?[]:(legacy?[]:null),
+  opponentCopycatChoices:attackHistory?[]:(legacy?[]:null),
+  mimikyuCopycatCompatible:attackHistory?false:(legacy?false:null)};
+ if(!legacy)result.opponentLastTurnOwnerCertified=true;
+ return result;
 }
 function request(seat,{ko=true,energyInDiscard=true,used=0,
-   alreadyFunded=false,offerTeammates=false,dragon=false}={}){
+   alreadyFunded=false,offerTeammates=false,dragon=false,
+   legacyReceipt=false,ownerTurn=7,attackHistory=true,koTurn=ownerTurn}={}){
  const active=mon(VMAX,alreadyFunded?3:2,[maxAttack]);
  const target=mon(dragon?D:'Iron Thorns ex TWM 77');
  if(dragon)target.printed.types=['Dragon'];
@@ -46,7 +51,7 @@ function request(seat,{ko=true,energyInDiscard=true,used=0,
   ownPublic:side(active,[],energyInDiscard?[P]:[]),
   opponentPublic:side(target)};
  const req={role:'candidate',seat,prompt:null,observation:view,
-  publicEventReceipt:receipt(view,ko),
+  publicEventReceipt:receipt(view,ko,{legacy:legacyReceipt,ownerTurn,attackHistory,koTurn}),
   actionFrontier:{schema:protocol.FRONTIER_SCHEMA,items:[
     {kind:'play-card',token:'raihan',actorPrinting:R,
      publicMetadata:{cardType:'supporter'}},
@@ -118,6 +123,10 @@ function cardPrompt(req,zone,choices,wrong=false) {
  return req;
 }
 const cases=[
+ ['Legacy v3 KO Boolean cannot authorize Raihan without owner-turn certification',
+  seat=>request(seat,{legacyReceipt:true}),{kind:'select-action',token:'pass'}],
+ ['Fresh owner-turn KO remains valid across actor extra turn without attack history',
+  seat=>request(seat,{ownerTurn:6,attackHistory:false}),{kind:'select-action',token:'raihan'}],
  ['Raihan after source-confirmed KO funds otherwise unpayable Active',
   seat=>request(seat),{kind:'select-action',token:'raihan'}],
  ['Raihan excluded before opponent-turn KO',

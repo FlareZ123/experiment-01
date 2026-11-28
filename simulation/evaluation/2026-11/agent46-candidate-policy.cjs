@@ -599,7 +599,7 @@ function nightStretcherRecoveryScore(view, printing) {
   return 0;
 }
 
-function searchNeedScore(view, printing, effectName = '') {
+function searchNeedScore(view, printing, effectName = '', receipt = null) {
   if (!isText(printing)) return -Infinity;
   const regidrago = opponentHasRegidrago(view);
   const dragon = opponentHasDragon(view);
@@ -664,10 +664,24 @@ function searchNeedScore(view, printing, effectName = '') {
     return board.length < 3 ? 20 : 0;
   }
   if (hasName(printing, 'Unfair Stamp')) {
-    return view.publicEventReceipt?.priorOpponentTurnKO?.any === true ? 80 : 0;
+    return hasFreshPriorOpponentTurnKO(view, receipt) ? 80 : 0;
   }
   if (effectName === 'Arven' && hasAnyName(printing, TOOL_NAMES)) return 70;
   return 0;
+}
+
+const FRESH_KO_RECEIPT_VERSION = 'agent47-public-event-receipt-v5-opponent-owned-ko';
+
+function hasFreshPriorOpponentTurnKO(view, receipt) {
+  const prior = receipt?.priorOpponentTurnKO;
+  return receipt?.version === FRESH_KO_RECEIPT_VERSION &&
+    receipt?.opponentLastTurnOwnerCertified === true &&
+    Number.isSafeInteger(receipt?.opponentLastTurnTurn) &&
+    Number.isSafeInteger(view?.globalTurn) &&
+    receipt.opponentLastTurnTurn < view.globalTurn &&
+    receipt.turn === view.globalTurn &&
+    prior?.turn === receipt.opponentLastTurnTurn &&
+    prior?.any === true;
 }
 
 function discardValue(view, printing) {
@@ -760,7 +774,7 @@ function heavyBallPrizePriority(view, printing) {
   return 100;
 }
 
-function searchCandidates(view, prompt, choices) {
+function searchCandidates(view, prompt, choices, receipt) {
   const effectName = prompt.source?.effectName ?? '';
   const sourceZone = prompt.publicMetadata?.sourceZone;
   let rows;
@@ -828,7 +842,7 @@ function searchCandidates(view, prompt, choices) {
     }));
   } else {
     rows = choices.map(choice => ({
-      choice, score: searchNeedScore(view, choice.printing, effectName)
+      choice, score: searchNeedScore(view, choice.printing, effectName, receipt)
     }));
   }
   for (const row of rows) {
@@ -837,7 +851,7 @@ function searchCandidates(view, prompt, choices) {
   return rows;
 }
 
-function chooseCardCombination(view, prompt) {
+function chooseCardCombination(view, prompt, receipt) {
   setPolicyAuditRule('CARD_COMBINATION_SEARCH_SCORE', 'SCORE_DESC_PRINTING_ASC');
   const ownerSourceBindings = {
     'Wonder Tag': 'Tapu Lele-GX GRI 60',
@@ -906,7 +920,7 @@ function chooseCardCombination(view, prompt) {
     return abstain('HIDDEN_PRIZE_IDENTITY');
   }
 
-  const ranked = searchCandidates(view, prompt, choices)
+  const ranked = searchCandidates(view, prompt, choices, receipt)
     .sort((a, b) => b.score - a.score ||
       String(a.choice.printing).localeCompare(String(b.choice.printing)));
 
@@ -1197,7 +1211,7 @@ function choosePrizeSlots(prompt) {
   return { kind: 'select-choices', tokens: selected.map(choice => choice.token) };
 }
 
-function chooseCardOrder(view, prompt) {
+function chooseCardOrder(view, prompt, receipt) {
   setPolicyAuditRule('CARD_ORDER_SEARCH_NEED_SCORE_DESC', 'SCORE_DESC_PRINTING_ASC');
   const metadata = prompt.publicMetadata;
   if (!metadata || metadata.selectionType !== 'card-order') {
@@ -1208,7 +1222,7 @@ function chooseCardOrder(view, prompt) {
     choice.publicMetadata?.ownerSeat === 'actor' &&
     choice.publicMetadata?.isOwnerVisible === true);
   const ranked = choices.map(choice => ({
-    choice, score: searchNeedScore(view, choice.printing, prompt.source?.effectName ?? '')
+    choice, score: searchNeedScore(view, choice.printing, prompt.source?.effectName ?? '', receipt)
   }));
   for (const row of ranked) recordPolicyAuditScore(row.choice.token, row.score, 'NO_CARD_ORDER_SCORE');
   ranked.sort((a, b) => b.score - a.score ||
@@ -1535,7 +1549,7 @@ function choosePrompt(view, prompt, receipt) {
         return chooseRaihanEnergyAssignment(view, prompt);
       return chooseUnderworldEnergyAssignment(view,prompt);
     case 'ChooseCardsPrompt':
-      return chooseCardCombination(view, prompt);
+      return chooseCardCombination(view, prompt, receipt);
     case 'ChoosePokemonPrompt':
       return choosePokemonRecipient(view, prompt);
     case 'ChooseEnergyPrompt':
@@ -1545,7 +1559,7 @@ function choosePrompt(view, prompt, receipt) {
     case 'ChoosePrizePrompt':
       return choosePrizeSlots(prompt);
     case 'OrderCardsPrompt':
-      return chooseCardOrder(view, prompt);
+      return chooseCardOrder(view, prompt, receipt);
     case 'ConfirmPrompt':
       if (prompt.source?.effectName === 'Climactic Gate') {
         return chooseClimacticGateConfirm(view, prompt);
@@ -1855,12 +1869,12 @@ function scoreTrainerPlay(item, view, receipt) {
     return -Infinity;
   }
   if (hasName(name, 'Unfair Stamp') &&
-      receipt?.priorOpponentTurnKO?.any === true) return 980;
+      hasFreshPriorOpponentTurnKO(view, receipt)) return 980;
   if (hasName(name, 'Teammates PRC') && !supporterUsed &&
-      receipt?.priorOpponentTurnKO?.any === true &&
+      hasFreshPriorOpponentTurnKO(view, receipt) &&
       view.ownPublic.deckCount > 0) return 945;
   if (name === 'Raihan EVS 152' && !supporterUsed &&
-      receipt?.priorOpponentTurnKO?.any === true &&
+      hasFreshPriorOpponentTurnKO(view, receipt) &&
       view.ownPublic.discard.includes('Psychic Energy MEE 13') &&
       ownBoard(view).length > 0) {
     const active = view.ownPublic.active;

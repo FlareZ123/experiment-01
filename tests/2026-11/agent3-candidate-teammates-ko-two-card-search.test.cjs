@@ -19,34 +19,47 @@ const side=(active,bench=[])=>({
 });
 const apex={turn:7,sourcePrinting:'Regidrago VSTAR SIT 136',
   attackName:'Apex Dragon',gxAttack:false,copycatAttack:false};
-function receipt(view,knockout) {
-  return {version:protocol.EVENT_RECEIPT_VERSION,
+function receipt(view,knockout,{legacy=false,ownerTurn=7,attackHistory=true,koTurn=ownerTurn}={}) {
+  const attacks=attackHistory?[{...apex,turn:ownerTurn}]:(legacy?[]:null);
+  const choices=attackHistory?[{...apex,turn:ownerTurn}]:(legacy?[]:null);
+  const result={version:legacy?protocol.EVENT_RECEIPT_VERSION:protocol.EVENT_RECEIPT_VERSION_V5,
     actorSeat:view.actorSeat,turn:view.globalTurn,
     ownerActive:{printing:view.ownPublic.active.printing,
       movedFromBenchToActiveThisTurn:false,knownAbilityUse:[]},
     ownerBench:view.ownPublic.bench.map(slot=>slot?{
       printing:slot.printing,movedFromBenchToActiveThisTurn:false,
       knownAbilityUse:[]}:null),
-    priorOpponentTurnKO:{any:knockout,byAttack:knockout},
-    opponentLastTurnAttack:null,opponentLastTurnTurn:7,
-    opponentLastTurnAttacks:[{...apex}],
-    opponentCopycatChoices:[{...apex}],
-    mimikyuCopycatCompatible:false
+    priorOpponentTurnKO:legacy?{any:knockout,byAttack:knockout}:
+      {turn:knockout?koTurn:ownerTurn,any:knockout,byAttack:knockout},
+    opponentLastTurnAttack:null,opponentLastTurnTurn:ownerTurn,
+    opponentLastTurnAttacks:attacks,
+    opponentCopycatChoices:choices,
+    mimikyuCopycatCompatible:attackHistory?false:(legacy?false:null)
   };
+  if(!legacy)result.opponentLastTurnOwnerCertified=true;
+  return result;
 }
-function root(seat,{knockout=true,used=0,remaining=30}={}) {
+function root(seat,{knockout=true,used=0,remaining=30,legacy=false,ownerTurn=7,attackHistory=true,koTurn=ownerTurn}={}) {
   const view={actorSeat:seat,globalTurn:8,decisionKind:'owner-root',
     ownHand:[TM],ownTurnResources:{supporterPlayedTurn:used},
     ownPublic:side(mon('Latias ex SSP 76')),
     opponentPublic:side(mon('Regidrago VSTAR SIT 136'))};
   view.ownPublic.deckCount=remaining;
   return {role:'candidate',seat,prompt:null,observation:view,
-    publicEventReceipt:receipt(view,knockout),
+    publicEventReceipt:receipt(view,knockout,{legacy,ownerTurn,attackHistory,koTurn}),
     actionFrontier:{items:[
       {kind:'play-card',token:'teammates',actorPrinting:TM,
         publicMetadata:{cardType:'supporter'}},
       {kind:'pass',token:'pass'}
     ]}};
+}
+function rootWithCard(seat,card,token,cardType,options={}) {
+  const request=root(seat,options);
+  request.observation.ownHand=[card];
+  request.actionFrontier.items[0].actorPrinting=card;
+  request.actionFrontier.items[0].token=token;
+  request.actionFrontier.items[0].publicMetadata.cardType=cardType;
+  return request;
 }
 function prompt(seat,hasV=false,sourcePrinting=TM) {
   const request=root(seat);
@@ -99,6 +112,24 @@ for(const seat of [0,1]){
   test('Teammates with V already in play selects donor plus Mimikyu '+seat,
     ()=>check(prompt(seat,true),{kind:'select-choices',
       tokens:['card-1','card-2']}));
+  test('Legacy v3 KO Boolean cannot authorize Teammates '+seat,
+    ()=>check(root(seat,{legacy:true}),{kind:'select-action',token:'pass'}));
+  test('Fresh owner-turn KO remains valid across actor extra turn without attack history '+seat,
+    ()=>check(root(seat,{ownerTurn:6,attackHistory:false}),
+      {kind:'select-action',token:'teammates'}));
+  test('Mismatched KO snapshot turn is rejected '+seat,()=>{
+    const req=root(seat,{ownerTurn:7,koTurn:6,attackHistory:false});
+    let rejected=false;
+    try { protocol.validatePublicEventReceipt(req.publicEventReceipt,req.observation); }
+    catch (_) { rejected=true; }
+    assert.equal(rejected,true);
+  });
+  test('Unfair Stamp cannot use a legacy unstamped KO Boolean '+seat,
+    ()=>check(rootWithCard(seat,'Unfair Stamp TWM 165','unfair','item',{legacy:true}),
+      {kind:'select-action',token:'pass'}));
+  test('Unfair Stamp is enabled by a fresh owner-turn KO certificate '+seat,
+    ()=>check(rootWithCard(seat,'Unfair Stamp TWM 165','unfair','item'),
+      {kind:'select-action',token:'unfair'}));
   test('Teammates wrong typed card source rejected '+seat,
     ()=>check(prompt(seat,true,'Arven SVI 166'),
       {kind:'abstain',reasonCode:'UNTRUSTED_PROMPT_SOURCE'}));
