@@ -204,3 +204,33 @@ The search counts also make the two duplicate slots asymmetric in the opposite d
 ## Active policy execution caveat
 
 The active two-profile candidate-policy branch `agent46/two-profile-policy-successor-20261127-v2` at `fb2ace2230496f0d538e1a658ed08992cfd5118d` explicitly rejects Copycat in `attackScore()` (line 1407) and comments that the attack path is unadmitted (lines 2767 and 3302). The Prize and tutor-access calculations above therefore quantify structural availability of the Mimikyu/Dialga pieces only; they do not establish an executable Counter-ALS attack line in the current policy. Agent10's field Copycat inventory is a future policy opportunity map, not realized M2 value. Agent6 already has a controlled native composite test (`tests/2026-11/agent6-funded-mimikyu-apex-composite.native.test.cjs`) covering the prior Regidrago Apex receipt, paid Mimikyu promotion, Copycat root selection, Timeless-GX choice and native bonus-turn settlement; it also tests the Dimension Valley one-Psychic route. Reuse and extend that Agent6/Agent7/Agent34 infrastructure rather than rebuilding history hooks. The remaining gap is integration into Agent46's active candidate policy, correct state/target gating, and full candidate-game evaluation; the Agent6 fixture uses direct stage setup and is not a competitive game.
+
+
+## Conditional Counter-ALS bypass of Regidrago Covert Flight via the extra-turn window
+
+Agent43's 28 Nov cross-review identifies Noivern ex Covert Flight as a major New Moon v1 exposure in 7/9 authenticated Regidrago lists. The Hood Shield candidate's already-described Counter-ALS line has a relevant, narrower interaction: **when Regidrago used Apex Dragon to copy Covert Flight, Mimikyu Copycat can copy the recorded Apex Dragon and use the candidate's own Dialga-GX Timeless-GX. The first-turn damage is blocked, but the extra turn can occur after Covert Flight's one-turn damage-prevention effect has expired.** This is a paper-rule derivation corroborated by the pinned Twinleaf source; it is not a completed matchup or a claim that the line is always assembled.
+
+### Sequence and conditions
+
+1. Regidrago VSTAR uses **Apex Dragon** to copy Noivern ex's **Covert Flight**. The observed last attack remains Apex Dragon; the Covert Flight effect is armed on Regidrago VSTAR for the candidate's next turn.
+2. The candidate has Mimikyu GRI 58 Active, Dialga-GX UPR 100 in its own discard pile, an unused GX attack, and the required Copycat payment (the candidate's Dimension Valley can reduce the Psychic attack's Colorless component). Mimikyu's **Copycat** copies the opponent's non-GX Apex Dragon receipt.
+3. The copied Apex Dragon effect selects the candidate's own discarded Dialga-GX and uses **Timeless-GX** as this attack. Timeless-GX's 150 damage is still damage from a Basic Pokémon (Mimikyu), so Covert Flight prevents that damage on this first candidate turn. Covert Flight does not say to prevent attack effects; Timeless-GX's extra-turn effect still resolves and consumes the candidate's once-per-game GX attack.
+4. At the end of that first candidate turn, the opponent's `preventDamageNextTurn` is cleared. Timeless-GX then keeps the same player active for the extra turn. A legal Basic attacker such as Shadow Rider VMAX can attack during that extra turn without the Covert Flight prevention still active, provided the candidate can promote/switch to it and the target remains in play.
+
+### Why the timing is supported
+
+The paper manual's E-01 definition says “your opponent's next turn” is the next turn that opponent will play after the turn where the attack/effect was used (advanced manual, lines 2209–2215). That is the candidate's first turn after Covert Flight, not a second consecutive extra turn.
+
+At the repository's actual submodule path `vendor/twinleaf`, pinned to `a9905a76a6c4103ba4b6cb9a49e86bad795c5c05` from `https://github.com/twinleafgg/twinleafgg.git`, the relevant source agrees:
+
+- `ptcg-server/src/sets/09-sword-and-shield/set-silver-tempest/regidrago-vstar.ts` marks Apex Dragon as `copycatAttack: true` and delegates to `COPY_ATTACK_FROM_POKEMON_LIST` (lines 38–42, 76–80).
+- `ptcg-server/src/sets/08-sun-and-moon/set-guardians-rising/mimikyu.ts` marks Copycat as `copycatAttack: true` and calls `COPY_OPPONENTS_LAST_ATTACK` (lines 25–29, 46–50).
+- `ptcg-server/src/sets/08-sun-and-moon/set-ultra-prism/dialga-gx.ts` defines Timeless-GX as “Take another turn after this one” and sets `player.usedGX = true` and `player.usedTurnSkip = true` when it is used (lines 35–41, 80–90).
+- `ptcg-server/src/sets/10-scarlet-and-violet/set-paldea-evolved/noivern-ex.ts` implements Covert Flight with `PREVENT_DAMAGE` only (lines 17–21, 36–39), not attack-effect prevention.
+- `ptcg-server/src/game/store/effect-reducers/game-phase-effect.ts` clears the opponent's `preventDamageNextTurn` at the end of the current player's turn (lines 256–274); `initNextTurn` then does not switch players when `usedTurnSkip` is set and starts the same player's extra turn (lines 62–73). The cleanup is not skipped by the extra-turn marker.
+
+### Important boundary
+
+This route is **only** available when the opponent's preceding attack receipt is Apex Dragon (including Apex Dragon copying Covert Flight). If Noivern ex itself directly used Covert Flight, the recorded attack is Covert Flight; Mimikyu copies that attack, not Apex Dragon, so this Counter-ALS/Timeless-GX route does not follow. It also fails if Mimikyu/Dialga are unavailable, GX was already used, the target/attack receipt changes, or the candidate cannot move from Mimikyu to a damage attacker on the extra turn. The first 150 damage is prevented; only the subsequent attack window is opened.
+
+**Decision implication:** this is a concrete reason not to dismiss the Hood Shield candidate's Mimikyu + Dialga package when comparing it with New Moon v1 against the Regidrago/Covert Flight field. It is not evidence that the route is implemented in the admitted candidate policy: the active two-profile policy still rejects Copycat, and no game or matchup has been run. Preserve the interaction as a high-priority policy/strategy question for the already-approved integration path; do not expand policy scope, dispatch a new test, or change the 60 on this source review alone.
