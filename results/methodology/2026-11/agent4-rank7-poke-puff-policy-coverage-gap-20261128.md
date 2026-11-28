@@ -36,6 +36,24 @@ Add a guarded `captivating-poke-puff` path rather than treating the card as an u
 3. Avoid targets that materially help the candidate's setup (notably a Shadow Rider V that can evolve next turn), unless the immediate gust / ability-denial value outweighs that benefit.
 4. Test that forced placement does not trigger Wonder Tag or Climactic Gate, does not permit same-turn evolution, respects empty Bench capacity, and creates a candidate-side target for later Counter Catcher / Guzma.
 
+## Candidate-side target priorities to test
+
+The forced Pokémon remain candidate-controlled, so target selection should be based on whether the placement creates a liability rather than an opponent attacker. The following are card-text hypotheses for tests, not validated game strategy:
+
+| Candidate Basic | Effect of forced placement | Initial policy treatment |
+|---|---|---|
+| Radiant Eternatus CRZ105 | Climactic Gate is a hand-to-Bench play ability and does not trigger; it is Dragon, so an Active Wobbuffet can suppress it; Power Beam needs Fire/Darkness/Colorless, unavailable in this candidate list | High-priority liability if a gust follow-up exists |
+| Dialga-GX UPR100 | No Ability; its attacks require Metal, absent from the candidate's Psychic Energy package | High-priority liability |
+| Tapu Lele-GX GRI60 | Wonder Tag does not trigger; Energy Drive remains a payable attack for the candidate | Conditional liability; do not assume it is inert |
+| Mimikyu GRI58 / Girafarig LOT94 | Low-HP, one-Prize Basics; their attacks can be paid with Psychic Energy | Conditional gust targets; account for their utility to the candidate |
+| Shadow Rider Calyrex V CRE74 | Cannot evolve on the turn it is forced into play, but can evolve next turn | Avoid unless an immediate gust line outweighs enabling another VMAX |
+| Trevenant & Dusknoir-GX SMP SM217 | 270-HP, three-Prize attacker with Night Watch / Pale Moon-GX | Avoid forcing it unless the follow-up can exploit it |
+| Latias ex SSP76 | Skyliner is a continuous Ability and remains active while the Pokémon is in play; it can improve the candidate's Basic retreat costs | Usually avoid |
+| Marshadow UNB81 | Resetting Hole is an activated Bench Ability, not a hand-play trigger; it can still be used on the candidate's next turn | Usually avoid |
+| Lillie's Clefairy ex | Fairy Zone is a continuous Ability; its attack can scale with both Benches | Conditional; test whether its Ability matters against this field |
+
+Both Items set the forced Pokémon's `pokemonPlayedTurn` to the current turn and bypass `PlayPokemonEffect`; the policy should therefore distinguish on-play abilities from persistent/activated abilities. A blanket “all candidate Basics are good targets” score is unsafe. The target scorer should select only Basics whose forced placement is actually adverse, and should account for the candidate's ability to benefit from a newly filled Bench.
+
 This is a policy coverage improvement proposal, not a claim that every Poke Puff use is favorable. It should be evaluated with source-bound prompts and the exact rank-7 list before any native-game or matchup-strength claim.
 
 **No files in the Twinleaf submodule were modified.** No code, policy, workflow, CI, candidate list, or opponent list was changed by this investigation.
