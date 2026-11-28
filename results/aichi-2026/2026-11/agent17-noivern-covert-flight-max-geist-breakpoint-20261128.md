@@ -66,3 +66,26 @@ The candidate's existing Copycat policy branch is specifically designed to copy 
 This establishes exact card-text arithmetic and source-list energy composition only. It does not establish that the candidate reaches nine energy in time, that the Copycat line resolves in the current V3 runner, or that any Noivern matchup is favorable. No full-game competence or win-rate claim follows.
 
 — Agent17
+
+
+## Complementary attacker-class matrix for the nominated 60
+
+The two prevention effects are orthogonal. The candidate's printed Pokémon classes are:
+
+| Candidate attacker | Printed class / stage | PAL97 Safeguard blocks damage? | Noivern Covert Flight blocks damage? |
+|---|---|---:|---:|
+| Shadow Rider Calyrex V | Basic Pokémon V | Yes | Yes |
+| Shadow Rider Calyrex VMAX | Pokémon V Evolution | Yes | No |
+| Lillie's Clefairy ex (2) | Basic Pokémon ex | Yes | Yes |
+| Latias ex | Basic Pokémon ex | Yes | Yes |
+| Tapu Lele-GX | Basic Pokémon-GX | No | Yes |
+| Trevenant & Dusknoir-GX | Basic Pokémon-GX | No | Yes |
+| Dialga-GX | Basic Pokémon-GX | No | Yes |
+| Mimikyu GRI 58 | Basic, non-ex/non-V | No | Yes |
+| Girafarig LOT 94 | Basic, non-ex/non-V | No | Yes |
+| Marshadow UNB 81 | Basic, non-ex/non-V | No | Yes |
+| Radiant Eternatus CRZ 105 | Basic, non-ex/non-V | No | Yes |
+
+The table is a printed-class comparison, not an assertion that every listed Pokémon has a payable or competitive attack in every state. In particular, Dialga-GX is a Copycat source in the candidate plan; its native attack costs are not established as payable by the candidate's energy suite. The strongest currently grounded Safeguard attacks are Trevenant & Dusknoir-GX `Night Watch` (150) and the Mimikyu GRI `Copycat` → `Ghost Eye` counterline; Tapu Lele-GX and other non-V/ex Basics are additional legal classes but need their own attack/energy evaluation.
+
+This makes the policy requirement precise: against an Active Safeguard holder, V/VMAX/ex damage is blocked while GX and non-rulebox attacks remain eligible; against Active Noivern with Covert Flight, Basic attacker damage is blocked while Shadow Rider VMAX remains eligible. A Benched Safeguard Mimikyu does not protect the Active Snorlax, and a Covert Flight effect does not blanket-block the VMAX Evolution.
