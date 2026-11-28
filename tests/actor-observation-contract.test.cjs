@@ -656,7 +656,11 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
   ownActive.set='UNM';
   ownActive.setNumber='71';
   ownActive.stage=2;
-  ownActive.tags=['GX','Tag Team'];
+  Object.defineProperty(ownActive,'tags',{
+    configurable:true,get(){return this._tags;}
+  }); // pinned Card.tags returns _tags, not _runtimeTags
+  ownActive._tags=['GX','Tag Team'];
+  ownActive._runtimeTags=['Mega ex'];
   ownActive.subtypes=['Basic']; // synthetic legacy field is not native PokemonCard metadata
   ownActive.cardType=[5,9,11]; // Psychic, Colorless, Dragon in pinned CardType
   ownActive.retreat=[5,9];
@@ -707,7 +711,7 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
   });
 
   const view=actorObservation(state,0);
-  ownActive.tags.push('Mega ex');
+  ownActive.tags.push('VSTAR');
   assert.deepEqual(view.ownPublic.active.printed.tags,['GX','Tag Team'],
     'printed tags are copied and detached from the native Card.tags array');
   assert.deepEqual(view.ownHandIdentities,[{set:'PHF',setNumber:'92'}]);
