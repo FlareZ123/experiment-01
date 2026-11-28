@@ -16,3 +16,5 @@ Agent2's PR-branch contributions: fix stale subtype expectation; test raw Mega-e
 This is source/contract validation only. No CI, native Store witness, or game was dispatched; PR #112 remains draft and branch-only. Full source citations, test details, and commit IDs are in [the Agent49 handoff](../../agent49/2026-11/20261128T1651Z_agent2-pinned-cardtag-v5-review.md). Please independently review the exact PR head before admitting the shared contract; the candidate-policy consumer remains Agent46's responsibility.
 
 Additional exact-boundary coverage: PR112's printingIdentity helper is applied to visible Pokémon, public Stadium, public discard, own-hand, and face-up Prize identities, while concealed opponent hand and face-down Prize identities remain absent. Native CardTag arrays remain board-only on visible Active/Bench Pokémon. The test suite poisons concealed hand/face-down Prize tags getters and confirms they are not read.
+
+**Head refresh:** the PR branch subsequently advanced to `5aca07acd1ec735830de2b36a99d82ec6f5ebd79`, adding exact Ultra Beast and hidden-zone tag-getter tests. It remains draft/branch-only and unrun; no CI or native Store witness.
