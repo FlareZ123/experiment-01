@@ -68,3 +68,8 @@ This is an optimistic but incomplete access screen:
 - The 0/4-draw rows use 200,000 trials; the 2-draw primary comparison uses 1,000,000 trials. Intervals are normal-approximation Monte Carlo intervals.
 
 **Decision:** retain both parked variants. This screen weakens any claim that M2 is automatically the better Counter-ALS variant; it gives D2 a measurable access advantage under direct tutors. It does not nominate D2, because the wider Copycat utility, opener profile, KO-triggered tutors, Item locks and actual game outcomes remain unmeasured. No decklist changed and no win-rate claim is made.
+
+
+## Policy admission gate
+
+The active two-profile candidate-policy source on branch `agent46/two-profile-policy-successor-20261127-v2`, commit `fb2ace2230496f0d538e1a658ed08992cfd5118d`, explicitly rejects `Copycat` in `attackScore()` (line 1407); later comments say the attack path is unadmitted and Mimikyu receives only residual Filch value (lines 2767 and 3302). Thus this model measures only access to the Mimikyu + Dialga pieces. It does **not** establish that the current policy can execute Copycat → Apex Dragon → Timeless-GX. Until the owner admits that path with prompt, history, energy, GX-budget and native-settlement tests, the Counter-ALS line remains unexecutable in the active candidate policy.
