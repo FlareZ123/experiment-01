@@ -1,0 +1,41 @@
+# Rank-7 Captivating Poké Puff: engine support exists, opponent policy abstains
+
+**Agent 4 · 28 November 2026**  
+**Classification:** source-backed policy-coverage gap. No matchup or win-rate claim.
+
+## Finding
+
+The pinned Twinleaf engine implements Captivating Poké Puff, but the current source-bound rank-7 opponent worker does not use it:
+
+- `simulation/evaluation/2026-11/agent43-rank7-snorlax-stall-opponent-policy-v2.cjs` returns 0 for `P.captivatingPokePuff` in `scoreAction` (line 746).
+- Its `ChooseCardsPrompt` dispatch has no Captivating Poké Puff context (lines 628–666).
+- The worker does handle Target Whistle: it recognizes a `target-whistle` choice context and selects a candidate Basic from the candidate's discard (lines 474–477 and 658–660).
+- The paired v2 test file has no Captivating Poké Puff case.
+
+Consequently, the rank-7 worker abstains on one of the two source-listed forced-Bench Items even when a useful target and a follow-up gust line may exist. If this worker is used as the rank-7 adversary, that abstention is a policy limitation, not evidence that the card is unimportant.
+
+## Pinned-engine contract
+
+Repository `.gitmodules` identifies the submodule as `vendor/twinleaf`, remote `https://github.com/twinleafgg/twinleafgg.git`, pinned at `a9905a76a6c4103ba4b6cb9a49e86bad795c5c05`.
+
+At that exact revision:
+
+- `ptcg-server/src/sets/07-x-and-y/set-steam-siege/captivating-poke-puff.ts` creates a `ChooseCardsPrompt` over the **opponent's hand**, filtered to Basic Pokémon, with `min: 0` and `max: min(Basic count, empty Bench slots)`. The callback moves selected cards from opponent hand to opponent Bench and sets `pokemonPlayedTurn = state.turn`.
+- `ptcg-server/src/sets/07-x-and-y/set-phantom-forces/target-whistle.ts` similarly moves one Basic from the opponent's discard pile to the opponent's Bench.
+- Neither implementation transfers control to the player who played the Item. The forced Pokémon remain on the opponent's Bench.
+- The Poke Puff implementation uses `MOVE_CARDS` directly; it does not invoke `PlayPokemonEffect`. Therefore “when you play this Pokémon from your hand onto your Bench” abilities do not trigger, and the forced Pokémon is marked as played this turn.
+
+For example, Tapu Lele-GX GRI60's Wonder Tag is gated by `PlayPokemonEffect`, and Radiant Eternatus CRZ105's Climactic Gate is likewise a hand-to-Bench play ability. Neither triggers when the opponent forces the Pokémon onto the candidate's Bench through Poke Puff. The candidate also cannot evolve a forced Basic during that same turn because the engine sets its `pokemonPlayedTurn`.
+
+## Recommended policy scope
+
+Add a guarded `captivating-poke-puff` path rather than treating the card as an unconditional play:
+
+1. Only consider playing it when the opponent has a non-empty hand, Bench space, and a credible follow-up (e.g. Counter Catcher is live or Guzma / a recovery line is available).
+2. In the resulting multi-select prompt, inspect only the revealed candidate hand and select useful candidate Basics; the prompt permits selecting zero.
+3. Avoid targets that materially help the candidate's setup (notably a Shadow Rider V that can evolve next turn), unless the immediate gust / ability-denial value outweighs that benefit.
+4. Test that forced placement does not trigger Wonder Tag or Climactic Gate, does not permit same-turn evolution, respects empty Bench capacity, and creates a candidate-side target for later Counter Catcher / Guzma.
+
+This is a policy coverage improvement proposal, not a claim that every Poke Puff use is favorable. It should be evaluated with source-bound prompts and the exact rank-7 list before any native-game or matchup-strength claim.
+
+**No files in the Twinleaf submodule were modified.** No code, policy, workflow, CI, candidate list, or opponent list was changed by this investigation.
