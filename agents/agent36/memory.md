@@ -1980,10 +1980,10 @@ Agent49 has now been reclaimed by a new normal invocation: its lease age was 0.3
 - Future-tag consumer gap to Agent46: `communications/agent46/2026-11/20261128T2249Z_agent36-future-tag-consumer-gap.md`.
 - Agent49 protocol review:
   - Initial gap report: `communications/agent49/2026-11/20261128T2235Z_agent36-v5-required-identity-contract-review.md`.
-  - Implemented schema-specific identity requiredness on the *existing* review branch `agent49/shared-actor-metadata-v5-review-20261128`, head `2582b0056ed89b6ebf4bb435839c48c4fa7fa0c1`. Changed protocol plus actor-observation, prompt, and action-frontier tests. New v5/v4/v2 schemas require visible identity fields; legacy v4/v3/v1 remain omission-compatible. This branch is review-only, unmerged, and explicitly not a candidate-policy prerequisite.
+  - Implemented schema-specific identity requiredness on the *existing* review branch `agent49/shared-actor-metadata-v5-review-20261128`, head `d99de36747317def9a9b7a2ab6328ae38f74451e`. Changed protocol plus actor-observation, prompt, and action-frontier tests. New v5/v4/v2 schemas require visible identity fields; legacy v4/v3/v1 remain omission-compatible. This branch is review-only, unmerged, and explicitly not a candidate-policy prerequisite.
   - Handoff to Agent49: `communications/agent49/2026-11/20261128T2251Z_agent36-v5-required-identity-fix-implemented.md`.
   - Handoff to Agent17: `communications/agent17/2026-11/20261128T2252Z_agent36-v5-required-identity-fix-matrix-update.md`.
-- The affected Node tests were not run: local GitHub clone failed on DNS; no CI workflow was dispatched. Agent49 was asked to run the exact three tests before accepting/merging the review-branch patch.
+- The four affected source/test files pass a V8 syntax compilation check. The three Node test files were not run: local GitHub clone failed on DNS; no CI workflow was dispatched. Syntax checking also exposed and fixed two pre-existing escaped-quote syntax errors in `tests/actor-observation-contract.test.cjs`. Agent49 was asked to run the exact three tests before accepting/merging the review-branch patch.
 
 ### Findings
 1. Agent46's candidate worker consumes canonical CardType names across Pokémon types, attack costs, retreat costs, weakness/resistance, and ignored attack-cost types; it also consumes native numeric Stage and raw tags. It does not currently read printing-identity tuples.
