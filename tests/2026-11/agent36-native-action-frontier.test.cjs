@@ -858,6 +858,16 @@ test('action frontier carries exact native printing identity and fails closed on
     item===play?{...item,actorPrintingIdentity:{set:null,setNumber:'112'}}:item)};
   assert.throws(()=>protocol.validateFrontier(incomplete),
     error=>error.code==='INCOMPLETE_PRINTING_IDENTITY');
+
+  const missingActorIdentity=JSON.parse(JSON.stringify(built.actionFrontier));
+  delete missingActorIdentity.items.find(item=>item.kind==='play-card').actorPrintingIdentity;
+  assert.throws(()=>protocol.validateFrontier(missingActorIdentity),
+    error=>error.code==='MISSING_ACTION_PRINTING_IDENTITY');
+
+  const missingTargetIdentity=JSON.parse(JSON.stringify(built.actionFrontier));
+  delete missingTargetIdentity.items.find(item=>item.kind==='play-card').targetPrintingIdentity;
+  assert.throws(()=>protocol.validateFrontier(missingTargetIdentity),
+    error=>error.code==='MISSING_ACTION_TARGET_PRINTING_IDENTITY');
 });
 
 test('action frontier never reads or emits exact identity for a concealed opponent target',()=>{
