@@ -702,12 +702,14 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
   const hiddenOpponentHand=state.players[1].hand.cards[0];
   Object.defineProperties(hiddenOpponentHand,{
     set:{get(){throw new Error('concealed opponent hand set was read');}},
-    setNumber:{get(){throw new Error('concealed opponent hand number was read');}}
+    setNumber:{get(){throw new Error('concealed opponent hand number was read');}},
+    tags:{get(){throw new Error('concealed opponent hand tags were read');}}
   });
   const hiddenOpponentPrize=state.players[1].prizes[0].cards[0];
   Object.defineProperties(hiddenOpponentPrize,{
     set:{get(){throw new Error('face-down Prize set was read');}},
-    setNumber:{get(){throw new Error('face-down Prize number was read');}}
+    setNumber:{get(){throw new Error('face-down Prize number was read');}},
+    tags:{get(){throw new Error('face-down Prize tags were read');}}
   });
 
   const view=actorObservation(state,0);
