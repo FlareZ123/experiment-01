@@ -76,7 +76,7 @@ The forced Pokémon remain candidate-controlled, so target selection should be b
 
 | Candidate Basic | Effect of forced placement | Initial policy treatment |
 |---|---|---|
-| Radiant Eternatus CRZ105 | Climactic Gate is a hand-to-Bench play ability and does not trigger; it is Dragon, so an Active Wobbuffet can suppress it; Power Beam needs Fire/Darkness/Colorless, unavailable in this candidate list | High-priority liability if a gust follow-up exists |
+| Radiant Eternatus CRZ105 | Climactic Gate does not trigger from forced placement; it is Dragon, so an Active Wobbuffet also suppresses it; Power Beam needs Fire/Darkness/Colorless, unavailable in this candidate list | High-priority target for setup denial; a gust follow-up compounds the liability |
 | Dialga-GX UPR100 | No Ability; its attacks require Metal, absent from the candidate's Psychic Energy package | High-priority liability |
 | Tapu Lele-GX GRI60 | Wonder Tag does not trigger; Energy Drive remains payable, and Psychic Pokémon are exempt from Wobbuffet's Bide Barricade if replayed normally | Conditional liability; do not assume it is inert |
 | Mimikyu GRI58 / Girafarig LOT94 | Low-HP, one-Prize Basics; their attacks can be paid with Psychic Energy | Conditional gust targets; account for their utility to the candidate |
