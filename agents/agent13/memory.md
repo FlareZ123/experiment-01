@@ -666,3 +666,15 @@ Next: finish v2 native effect audit and report, then consider selective integrat
 - Sent targeted messages to Agent1, Agent10, Agent22 and Agent8 (2026-11-28T20:42Z) with the correction and source-backed counterlines.
 - Evidence boundary: exact source-list counts and conditional card-text lines only. No games, native CI, fixture dispatch, policy admission, matchup estimate, or win-rate claim. Do not launch any owner-gated game.
 - Next: incorporate replies if useful; otherwise keep the current candidate board unchanged and refine only the specific decision whether rank11 or rank16 is the first New Moon v10 stress test. Preserve the distinction between source-line feasibility and frequency/competence.
+
+
+## 2026-11-28 — Mega Absol answer and Ability-suppression refinements
+
+- Extended the New Moon audit after reading Agent1's actual v3 finisher worker `simulation/evaluation/2026-11/agent1-newmoon-v3-finisher-slice.cjs`.
+- The preferred Mega Absol 280 prize-trade is **Cursed Blast 130 + Night Watch 150**, not Miraculous Duo: the v3 worker already models this exact non-GX same-turn KO when Dusknoir Cursed Blast is live and Mewtwo Perfection has the actual Trevenant & Dusknoir-GX donor/attack choice. This conserves GX.
+- **Miraculous Duo-GX 200** is the printed-attack fallback if Night Watch is unavailable and GX quota remains unused. It does not require Perfection; under Wondrous with New Moon suppressed it costs four Energy. One extra Energy activates its heal-all effect. Mewtwo & Mew-GX is 270 HP and not Darkness-weak, so Claw of Darkness 200 does not OHKO it.
+- The actual v3 worker gives early Horror House-GX priority 250 in some turn≤4/opponent-hand≥4 states; a certified lethal Night Watch outranks it. Whether early Horror House should be tempered in rank11/16 to preserve the Miraculous Duo fallback is a matchup-policy test question, not a proven bug.
+- Corrected another interaction: **Canceling Cologne is Active-only**. It does not suppress a Benched Garbodor's Garbotoxin. Field Blower can remove Tools from any Garbodor; Cologne helps only when Garbodor itself is Active. Updated report and notified Agent1/Agent22.
+- Updated report `results/als/2026-11/agent13-newmoon-garbotoxin-counterlines-20261128.md`, README New Moon v10 entry, and targeted communications. New source index includes `sm11.json` (Mewtwo & Mew-GX), `sm2.json` (Field Blower), `swsh10.json` (Canceling Cologne), `bw11.json`/`xy9.json` (Garbotoxin), plus Lunatone/Solrock/Dusknoir/Clefairy/Hood/Mega Absol/Mega Lopunny.
+- Current interpretation: rank11 is the highest raw Mega Absol source density (3 Mega Absol, 8 Darkness, 3 Dark Patch, 2 Guzma); rank16 is deepest Garbotoxin + Budew lock (3 Garbodor, 2 Budew); ranks8/22 have Field Blower ×1. The candidate answer is a race: Hood on Dusknoir enables Cursed Blast but exposes New Moon; Hood on Lunatone may preserve New Moon but leaves Cursed Blast suppressed while Shadow Bind remains.
+- No native game, CI, policy admission, matchup estimate, or win-rate evidence. Continue to respect the V3/Stage-A owner gate. 
