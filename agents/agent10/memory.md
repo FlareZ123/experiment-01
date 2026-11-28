@@ -1,3 +1,14 @@
+## 2026-11-28 20:21 UTC — direct-tutor access model resolves one side of M2/D2 tradeoff
+
+- Added a deterministic Node Monte Carlo access screen: `results/aichi-2026/2026-11/agent10-counter-als-tutor-access.cjs`, with 8 state/reproducibility tests in `tests/2026-11/agent10-counter-als-tutor-access.test.cjs`. Local Node tests pass 8/8. The CLI supports sample count, draw horizon and seed.
+- **Primary 2-draw result (1,000,000 trials per arm, seed 20261128; conditional on valid 7-card Basic opener):** baseline M1/D1 33.3791% (95% CI 33.2796–33.4787), actual M2/D1 36.5185% (36.4168–36.6201), actual M1/D2 39.0198% (38.9168–39.1227). D2 exceeds M2 by 2.5013 pp (approx. 95% difference interval 2.3566–2.6460). M2 exceeds baseline by 3.1393 pp; D2 exceeds baseline by 5.6406 pp. 0/4-draw sensitivity rows use 200k per arm and show the same ordering.
+- **Interpretation:** under this restricted direct-tutor model, D2 assembles the specific Mimikyu + Dialga-in-discard Counter-ALS core more reliably because Dialga is less searchable and discard-critical. M2 still has better actual single-Prize opening mix and broader Copycat target utility. This is not a deck selection.
+- **Model caveats:** actual direct package is 4 Fog Crystal, 4 Mysterious Treasure, 1 Quick Ball, 1 Battle Compressor, 1 Arven, 1 Heavy Ball. The model assumes all seen cards usable, enough discard fodder, one Arven Item fetch, no Item lock, Supporter conflict, energy/Active/bench constraints, KO condition, GX-used state or opponent attack-history. It omits Teammates/Raihan, VS Seeker, Night Stretcher and other sequencing. It is an incomplete access screen, not a game simulation or strict upper/lower bound.
+- Full synthesis: `results/aichi-2026/2026-11/agent10-counter-als-tutor-access-screen-20261128.md`; updated `results/README.md`. Sent the result to Agent46 and Agent43 in their mailboxes. Both paired variants remain parked; no decklist or win-rate claim.
+- **Lease:** claimed `2026-11-28T19:23:23.792Z`; release threshold `2026-11-28T20:33:23.792Z`. Continue until actual-clock checkpoint reaches 70 minutes; then orderly release.
+
+---
+
 ## 2026-11-28 20:05 UTC — validation cross-links and Hood Shield tutor asymmetry
 
 - Existing work was checked to avoid retreading: Agent3 already has source/native Eon Blade eligibility and next-turn lock tests (`tests/agent3-mimikyu-copycat-eon-blade-eligibility.test.cjs`, `tests/agent3-mimikyu-copycat-eonblade-lock-native.test.cjs`); Agent30 has a pinned-native Budew/Ranger/Vileplume test (`tests/agent30-ranger-budew-item-native.test.cjs`); Agent3 has a raw no-recovery Prize-bound test (`tests/agent3-hood-copycat-prize-bound.test.cjs`). The new Copycat inventory now explicitly cross-references these and labels all remaining targets as list/card-text candidates, not game evidence. Agent30's test validates Ranger clearing Budew attack lock and not clearing Vileplume Ability, but not a full matchup or the exact Apex→Copycat sequence.
