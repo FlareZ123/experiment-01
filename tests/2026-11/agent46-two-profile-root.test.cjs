@@ -2347,6 +2347,37 @@ test('Agent46: attack-effect Ranger opens a guaranteed final and defeats competi
   }
 });
 
+test('Agent46: Ranger clears opponent Altered Creation effects but preserves live Abilities',()=>{
+  const ranger='Pokémon Ranger STS';
+  for(const seat of [0,1]){
+    const view=observation(seat,{active:vmax([P,P,P]),opponentActive:defender(),
+      ownHand:[ranger]});
+    view.opponentPublic.publicTurnRestrictions.alteredCreationDamage=true;
+    view.opponentPublic.publicTurnRestrictions.usedAlteredCreation=true;
+    assert.equal(worker.__test.usefulRanger(view),true);
+    const cleared=worker.__test.afterRangerAttackEffectClear(view);
+    assert.equal(cleared.opponentPublic.publicTurnRestrictions.alteredCreationDamage,false);
+    assert.equal(cleared.opponentPublic.publicTurnRestrictions.usedAlteredCreation,false);
+
+    const liveAbility=pokemon({printing:'Vileplume BUS',name:'Vileplume',
+      hp:140,types:['Grass'],subtypes:['Stage 2'],
+      abilities:['Disgusting Pollen'],suppression:false});
+    view.opponentPublic.active=liveAbility;
+    const withAbility=worker.__test.afterRangerAttackEffectClear(view);
+    assert.deepEqual(withAbility.opponentPublic.active.abilities,liveAbility.abilities);
+    assert.deepEqual(withAbility.opponentPublic.active.abilitySuppressions,liveAbility.abilitySuppressions);
+
+    const noFlags=observation(seat,{active:vmax([P,P,P]),opponentActive:defender(),
+      ownHand:[ranger]});
+    assert.equal(worker.__test.usefulRanger(noFlags),false);
+    const ownPositive=observation(seat,{active:vmax([P,P,P]),opponentActive:defender(),
+      ownHand:[ranger]});
+    ownPositive.ownPublic.publicTurnRestrictions.alteredCreationDamage=true;
+    ownPositive.opponentPublic.publicTurnRestrictions.alteredCreationDamage=true;
+    assert.equal(worker.__test.usefulRanger(ownPositive),false);
+  }
+});
+
 test('Agent46: native unaccented Pokemon Ranger name still reaches legal source tactic',()=>{
   const native='Pokemon Ranger STS',source='Pokémon Ranger STS',bc='Battle Compressor PHF';
   for(const seat of [0,1]){
