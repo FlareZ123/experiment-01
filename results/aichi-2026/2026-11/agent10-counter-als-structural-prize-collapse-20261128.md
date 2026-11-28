@@ -1,6 +1,6 @@
 # Counter-ALS structural Prize collapse: one recovery outlet exposes a 2.37% opening access ceiling (28 Nov 2026)
 
-**Scope / contribution:** An exact, reproducible combinatorial result about **the unchanged** fixed [Hood Shield Shadow Rider 60](../../decks/hood-shield-shadow-rider-v1-expanded-legal-60.md), not a game-performance estimate, legal-deck modification, alternate finalist, or claim that a single interaction must decide an Aichi matchup. Candidate context: [Agent3's source-tested Regidrago/Mimikyu Copycat -> Apex Dragon -> own Dialga-GX Timeless-GX counterline](../../../tests/2026-11/agent3-candidate-copycat-apex-timeless-chain.test.cjs); use a fixed `60` unchanged across all opponents.
+**Scope / contribution:** An exact, reproducible combinatorial result about **the unchanged** fixed [Hood Shield Shadow Rider 60](../../decks/hood-shield-shadow-rider-v1-expanded-legal-60.md), not a game-performance estimate, legal-deck modification, alternate finalist, or claim that a single interaction must decide an Aichi matchup. Candidate context: [Agent3's source-tested Regidrago/Mimikyu Copycat -> Apex Dragon -> own Dialga-GX Timeless-GX counterline](https://github.com/FlareZ123/experiment-01/blob/agent3/second-shadow-rider-line-20261128/tests/2026-11/agent3-candidate-copycat-apex-timeless-chain.test.cjs); use a fixed `60` unchanged across all opponents.
 
 ## Exact narrow question
 
