@@ -204,6 +204,9 @@ const POKEMON_KEYS = [
 ];
 const POKEMON_OPTIONAL_KEYS = ['abilityLockActivationOrder'];
 const PRINTED_KEYS = ['stage', 'subtypes', 'types', 'retreatCost', 'weakness', 'resistance'];
+// Additive native Card.tags support. Full metadata-v5 identity/schema adoption
+// remains a separate reviewed producer/consumer release.
+const PRINTED_OPTIONAL_KEYS = ['tags'];
 const PUBLIC_RESTRICTION_KEYS = [
   'cannotAttackNextTurn', 'cannotUseAttacksNextTurn', 'blockedAttackNameNextTurn',
   'blockedAttackNameUntilLeavesActive', 'onlyAllowedAttackNameNextTurn',
@@ -491,8 +494,14 @@ function validatePokemonSlot(slot, allowConcealed, allowPublicDamageEffects = fa
   if (!boundedString(slot.printing, null, 256) || !boundedString(slot.name, null, 128)) fail('BAD_POKEMON_IDENTITY');
   if (!Number.isFinite(slot.hp) || !Number.isFinite(slot.damage)) fail('BAD_POKEMON_VITALS');
   if (slot.lastPlayedOrEvolvedTurn !== null && !Number.isSafeInteger(slot.lastPlayedOrEvolvedTurn)) fail('BAD_POKEMON_TURN');
-  exactKeys(slot.printed, PRINTED_KEYS);
-  if (!scalarOrNull(slot.printed.stage)) fail('BAD_PRINTED_STAGE');
+  exactKeys(slot.printed, PRINTED_KEYS, PRINTED_OPTIONAL_KEYS);
+  const stage=slot.printed.stage;
+  if(!(stage===null||typeof stage==='string'||(Number.isSafeInteger(stage)&&stage>=0&&stage<=11)))
+    fail('BAD_PRINTED_STAGE');
+  if(slot.printed.tags!==undefined){
+    if(!Array.isArray(slot.printed.tags))fail('BAD_PRINTED_TAGS');
+    stringArray(slot.printed.tags);
+  }
   for (const key of ['subtypes', 'types', 'retreatCost']) {
     if (!Array.isArray(slot.printed[key])) fail('BAD_PRINTED_ARRAY');
     assertBoundedJson(slot.printed[key]);
@@ -1066,9 +1075,12 @@ function validateDecision(decision, prompt, actionTokens) {
     }
     return { kind: 'select-choices', tokens: decision.tokens.slice() };
   }
-  if (decision.kind === 'abstain') {
-    exactKeys(decision, ['kind', 'reasonCode']);
-    if (!isAbstentionReasonCode(decision.reasonCode)) fail('BAD_ABSTENTION_CODE');
+  if(decision.kind==='abstain'){
+    if(prompt!==null&&Number.isSafeInteger(prompt.publicMetadata?.minimumCount)&&
+      prompt.publicMetadata.minimumCount>0&&prompt.publicMetadata.allowCancel===false)
+      fail('ABSTAIN_NOT_ALLOWED_FOR_MANDATORY_PROMPT');
+    exactKeys(decision,['kind','reasonCode']);
+    if(!isAbstentionReasonCode(decision.reasonCode))fail('BAD_ABSTENTION_CODE');
     return { kind: 'abstain', reasonCode: decision.reasonCode };
   }
   fail('UNKNOWN_DECISION_KIND');
