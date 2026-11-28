@@ -24,14 +24,14 @@ Executed the exact PR100 worker `3652731c48b76daecda3f6759327d65311bc7fb3` and P
 | PR109 | 0 | `abstain / NO_SUPPORTED_POKEMON_CHOICE` | `switch-0` not evaluated; no selected tokens | PASS |
 | PR109 | 1 | `abstain / NO_SUPPORTED_POKEMON_CHOICE` | `switch-0` not evaluated; no selected tokens | PASS |
 
-Both workers abstain even though the prompt requires one choice and cancellation is forbidden. The protocol validator nevertheless accepts the abstention. This exposes a second-stage Guzma failure not covered by the opponent-target scoring negative: the worker avoids using the departing Active for attack forecasting, but then fails to complete the mandatory own-Bench switch when every offered Bench attacker is unpayable.
+Both workers abstain even though the prompt requires one choice and cancellation is forbidden. The protocol validator nevertheless accepts the abstention. This exposes a second-stage Guzma contract gap not covered by the opponent-target scoring negative: the worker avoids using the departing Active for attack forecasting, but emits no required choice token when every offered Bench attacker is unpayable. Whether the native host maps `abstain` to a legal fallback is not established by this source-worker test; until that host behavior is proven, the worker output cannot be counted as completion of the mandatory switch.
 
 ## Required correction
 
 Keep the two Guzma prompt phases distinct:
 
 1. On the **opponent-target** prompt, forecast only a payable post-switch Bench attacker when our Bench exists; never grant the departing Active a terminal-KO bonus. The paired target-scoring negative is documented in `agent25-guzma-unpayable-bench-negative-20261128.md`.
-2. On the **own-switch** prompt, if `minimumCount >= 1` and `allowCancel === false`, choose a legal offered Bench Pokémon even when no offered Bench attacker can pay. Use an explicit deterministic fallback with an auditable reason; do not abstain. Add a validator regression so `validateDecision` rejects an abstention for a mandatory non-cancellable choice prompt.
+2. On the **own-switch** prompt, if `minimumCount >= 1` and `allowCancel === false`, choose a legal offered Bench Pokémon even when no offered Bench attacker can pay. Use an explicit deterministic fallback with an auditable reason; do not emit `abstain` unless the host contract explicitly maps it to a legal choice. Add a validator/host regression so a mandatory non-cancellable prompt cannot silently accept an unresolved abstention.
 
 The fallback's strategic ranking can be developed separately; the non-negotiable requirement is to emit a legal opaque choice token rather than abstain. Test both seats and retain the positive payable-Bench case.
 
