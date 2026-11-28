@@ -200,6 +200,10 @@ test('native tags and Stage predicates do not synthesize Basic or Ultra Beast fr
   assert.equal(worker.__test.isUltraBeast(pokemon({
     printing: 'Unknown', stage: 'BASIC', subtypes: ['Ultra Beast'], tags: []
   })), true);
+  assert.equal(worker.__test.isRuleBoxPokemon(pokemon({ stage: 2, subtypes: [], tags: ['ex'] })), true);
+  assert.equal(worker.__test.isRuleBoxPokemon(pokemon({ stage: 2, subtypes: [], tags: ['Mega ex'] })), true);
+  assert.equal(worker.__test.isRuleBoxPokemon(pokemon({ stage: 6, subtypes: [], tags: [] })), true);
+  assert.equal(worker.__test.isRuleBoxPokemon(pokemon({ stage: 2, subtypes: [], tags: [] })), false);
 });
 
 test('strict slot schema accepts native printed tags and bounded numeric Stage', () => {
