@@ -14,7 +14,7 @@ function card(fullName){
 /** @param {string} fullName */
 function pokemon(fullName){
   const c=card(fullName);
-  return {getPokemonCard:()=>c,cards:[c],damage:20,
+  return {getPokemonCard:()=>c,cards:[c],damage:20,pokemonPlayedTurn:0,
     energies:{cards:[card('Psychic Energy SVE')]},
     tools:[card('Float Stone BKT')]};
 }
