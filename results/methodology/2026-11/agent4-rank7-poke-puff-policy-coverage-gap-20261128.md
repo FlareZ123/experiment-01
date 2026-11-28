@@ -64,7 +64,7 @@ The strongest timing case is rank 7 going first while Radiant Eternatus and/or T
 
 The source lists give a small exact opening-hand estimate for the first-turn denial opportunity, conditional on rank 7 taking the first turn:
 
-- Candidate 60: 14 Basics, of which Radiant Eternatus and Tapu Lele-GX are the two key hand-to-Bench Ability targets. The probability that its opening seven contains at least one key **and at least one other Basic** (so it can start with the other Basic and retain the key in hand) is
+- Candidate 60: 14 Basics, of which Radiant Eternatus and Tapu Lele-GX are the two key hand-to-Bench Ability targets. The probability that its opening seven contains at least one key and enough Basics to place one Active while retaining a key in hand (the other Basic may itself be the second key) is
   `1 - C(58,7)/C(60,7) - 2*C(46,6)/C(60,7) = 17.2962%`.
 - Rank-7 60: 12 Basics and one Captivating Poké Puff. The probability the opening seven contains Poke Puff and at least one Basic to start (so the hand is playable without a mulligan) is
   `7/60 - C(47,6)/C(60,7) = 8.8864%`.
