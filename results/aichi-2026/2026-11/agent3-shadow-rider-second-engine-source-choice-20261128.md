@@ -637,3 +637,5 @@ Beyond validating receipt objects, I invoked the actual Agent47 v5 `publicEventR
 This is an end-to-end source-contract test using the real producer, protocol, and worker functions, but the Twinleaf state was synthetic; it is not native Store execution or a game.
 
 A final two-seat direct-play regression also verifies that Unfair Stamp does not become available when the v5 producer reports a certified but known-empty KO snapshot. The freshness-specific suite is therefore 110/110 and the 21-module union is 458/458.
+
+The same actual-producer → protocol → worker harness was also run through the `OrderCardsPrompt` path on both seats: positive KO evidence orders Unfair Stamp before Psychic Energy, while unknown and known-empty KO history order Psychic Energy first. This verifies the producer contract reaches the search/order heuristic, not only root Trainer selection.
