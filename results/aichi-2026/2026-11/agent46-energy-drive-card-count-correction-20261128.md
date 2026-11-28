@@ -20,7 +20,7 @@ The worker now uses `20 * (attacker.energies.length + target.energies.length)` f
 
 The existing Counter/Unit Energy test no longer encodes a false final-Prize KO. New paired root tests assert outgoing card-count damage for Counter/Unit and Double Dragon Energy, prove that conditional payment-unit changes do not change damage, check incoming threat, and fail closed when the target's attached-Energy array is unavailable.
 
-The committed paired root regression was executed in an isolated V8 harness using the actual worker and protocol source: 1 paired test, 16 assertions passed across both profiles and both seats. The focused Eon Blade regression remains 64/64 in the same harness. These are source-level tests, not Node's test runner or CI.
+Five focused paired root tests were executed in an isolated V8 harness using the actual worker and protocol source: Counter/Unit card-count, Energy Drive outgoing/incoming, Eon Blade terminal sequence, Safeguard, and Covert Flight/Rolling Iron. All 184 assertions passed across both profiles and both seats. These are source-level tests, not Node's test runner or CI.
 
 ## Relevance and limits
 
