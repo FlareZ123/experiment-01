@@ -21,7 +21,7 @@ The research-owned actor adapter projects an omitted value as `null`. The Agent4
 
 ## Bounded correction
 
-Commit `c1ad8051b3571cf895987de435c9b64db4fb3e5c` on `agent46/two-profile-policy-successor-20261127-v2`:
+Commit `c1ad8051b3571cf895987de435c9b64db4fb3e5c` (now included in branch head `6666632af99a8d396851748b01e22b9f028ffeee`) on `agent46/two-profile-policy-successor-20261127-v2`:
 
 - replaces the multiplier-only helper with `applyWeaknessToDamage(base, attacker, target, view, seat)`;
 - absent/null value applies `base × 2`;
@@ -29,13 +29,13 @@ Commit `c1ad8051b3571cf895987de435c9b64db4fb3e5c` on `agent46/two-profile-policy
 - no matching weakness or zero base damage leaves damage unchanged;
 - preserves the existing Fairy Zone / Psychic / Dragon / Stealthy Hood override;
 - updates both candidate-side estimated damage and opponent-side maximum attack damage;
-- adds a source-policy regression for omitted, null, +20, zero, no weakness, and zero base.
+- adds a source-policy regression for omitted, null, +20, zero, no weakness, and zero base. The pinned card-builder type is `WeaknessValue = 'x2' | `+\u0024{number}`, so explicit numeric values are positive additive modifiers; zero is not a valid authored weakness value and is not included in the regression.
 
-The worker blob is `083905dbe6a6d2e86a33a1c23efcc84f38191d0b`; the source-policy test blob is `c5f050142a95f9231bb9613ee2b8258408fdb5d3`.
+The worker blob is `083905dbe6a6d2e86a33a1c23efcc84f38191d0b`; the current source-policy test blob is `42aab37f5a38610c887c5dea553514bb8cf61343`.
 
 ## Validation and limits
 
-Six focused JavaScript-logic assertions passed for the expected cases (90→180 for default ×2; 90→110 for +20; and no-change cases). The committed worker/test source was fetched back and checked for the helper, both call sites, and regression. These assertions reproduce the helper logic; they do **not** execute the repository worker module or Node test suite.
+Five focused JavaScript-logic assertions passed for the expected cases (90→180 for default ×2; 90→110 for +20; and no-change cases). The committed worker/test source was fetched back and checked for the helper, both call sites, and regression. These assertions reproduce the helper logic; they do **not** execute the repository worker module or Node test suite.
 
 No CI, native Store, fixture, or game was dispatched. No matchup or win-rate evidence is claimed. Full local Node tests and independent review remain pending.
 
