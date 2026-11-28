@@ -16,14 +16,14 @@ function targetPrizeValue(t){
  const pair=DIRECT_GUST_TARGETS.find(([name,hp])=>has(t.printing,name)&&t.hp===hp);
  return pair?pair[2]:null;
 }
-function qualifyingTarget(t,ownPrizes,opponentBenchEmpty,active){
+function qualifyingTarget(t,opponentPrizes,opponentBenchEmpty,active){
  if(!t||typeof t.printing!=='string'||!int(t.hp)||
     !int(t.damage)||t.damage>=t.hp||t.hp-t.damage>130||
     !Array.isArray(t.tools)||t.tools.length!==0)return null;
  if(opponentBenchEmpty&&active)
    return {mode:'no-opponent-pokemon',prizes:targetPrizeValue(t)};
  const prize=targetPrizeValue(t);
- if(ownPrizes===1||prize!==null&&prize>=ownPrizes)
+ if(opponentPrizes===1||prize!==null&&prize>=opponentPrizes)
    return {mode:'all-prizes',prizes:prize};
  return null;
 }
@@ -59,7 +59,7 @@ function createAbilityTerminalSlice({seat}){
    if(!t||t.printing!==pending.printing||t.hp!==pending.hp||
       t.damage!==pending.damage||!Array.isArray(t.tools)||t.tools.length||
       // State may alter between root and prompt; no speculative KO.
-      !qualifyingTarget(t,own.prizeCount,
+      !qualifyingTarget(t,opp.prizeCount,
         opp.bench.filter(Boolean).length===0,pending.zone==='active')){
      reset();return null;
    }
