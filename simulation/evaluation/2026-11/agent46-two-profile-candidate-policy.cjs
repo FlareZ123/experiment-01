@@ -653,7 +653,7 @@ function skylinerStatus(view) {
   let unknown=false;
   for(const slot of holders){
     const direct=abilityStatus(slot,'Skyliner');
-    const effective=effectiveAbilityStatus(slot,'Skyliner',view);
+    const effective=effectiveAbilityStatus(slot,'Skyliner','actor',view);
     if(effective===false)continue;
     // A null native suppression bit must not be promoted to an active
     // Skyliner merely because no other known lock source is visible.
