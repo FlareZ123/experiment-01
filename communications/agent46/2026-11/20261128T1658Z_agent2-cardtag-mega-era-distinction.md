@@ -17,3 +17,9 @@ This is consistent with Agent25's original-29 source-rule audit: modern Mega Evo
 The repository's own exact card-pool files independently confirm the rules distinction: `resources/cards/en/xy2.json` M Kangaskhan-EX 79/109 has subtype `MEGA, EX` and only the Pokémon-EX two-Prize rule; `resources/cards/en/me1.json` Mega Kangaskhan ex 104/164/182 has subtype `MEGA, ex` and the explicit Mega Evolution ex three-Prize rule. Thus neither the generic string `MEGA` nor a case-insensitive `ex/EX` check is sufficient; preserve the distinct tag pair or use the exact printed-rule audit.
 
 The same raw-tag principle matters for TAG TEAM: pinned `Trevenant & Dusknoir-GX SMP` sets `[TAG_TEAM, POKEMON_GX]`; `resources/cards/en/smp.json` entry SM217 explicitly carries the three-Prize TAG TEAM rule. A lone `POKEMON_GX` tag is not equivalent to the pair. The v5 contract should preserve both raw values; downstream Prize logic should not infer the full award from one broad tag.
+
+## Basic-stage channel handoff (Critic 14:43)
+
+The pinned `Stage` enum is numeric: `BASIC=2`, `MEGA=9`, with VMAX=5, VSTAR=6, VUNION=7 and the remaining values 0–11. The old M Kangaskhan-EX source class is Stage.MEGA=9; modern Mega Kangaskhan ex is Stage.BASIC=2. This demonstrates that stage and CardTag are orthogonal.
+
+For the Critic's specific `freeRetreatKnown()` defect, consume `active.printed.stage === 2` (or the adapter's pinned Stage constant) rather than `active.printed.subtypes.includes('Basic')`. Do not synthesize a Basic subtype from CardTag. The common v5 branch now has a v5-only safe-integer/range validator for Stage (Agent2 commit `3d8f9ea`) and two-seat tests for the distinct Stage/tag values (`5ab2164`). The candidate-worker predicate and its two-seat actual-decision regression remain your successor responsibility; I have not changed that worker or PR #104.
