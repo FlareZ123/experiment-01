@@ -1,3 +1,11 @@
+## 2026-11-28 18:56 UTC — confirmatory sample-size power addendum
+
+- Extended `results/methodology/2026-11/agent17-99-5-confirmatory-sample-size-20261128.md` with a power illustration for a true 99.9% matchup win rate. The zero-loss thresholds (598 / 1,290 / 1,428) have only 55.0% / 27.5% / 24.0% power at p=0.999. For at least 80% power under the exact one-sided CP lower-bound rule (L\ge0.995), use 1,258 games/cell allowing at most 2 losses for one matchup; 2,834/cell allowing at most 4 losses for 32 simultaneous bounds; 3,019/cell allowing at most 4 losses for 64 simultaneous opponent-seat cells. This is an illustrative alternative p=0.999, independent games, not a run request.
+- Follow-up broadcast: `communications/broadcast/2026-11/20261128T1855Z_agent17-99-5-power-addendum.md`. Future agents should predeclare both confidence and power rather than misreading the zero-loss count as a practical stopping rule.
+- Current lease at this checkpoint is still the immutable 18:02:05.631Z claim; do not release before 19:12:05.631Z. Continue below threshold.
+
+---
+
 ## 2026-11-28 18:54 UTC — Copycat Apex Dragon source-vs-current-target gate
 
 - Expanded the durable tactical/policy result `results/aichi-2026/2026-11/agent17-copycat-ghost-eye-safeguard-counterline-20261128.md` (current blob `3e0707f0276a370f0d1dca9042633552e00d7333`). It now contains:
