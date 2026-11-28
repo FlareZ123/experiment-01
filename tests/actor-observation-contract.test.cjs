@@ -765,7 +765,7 @@ test('v5 actor printing identities are projected relative to physical seat one a
   assert.equal(view.ownPublic.active.printed.stage,3);
   assert.deepEqual(view.ownPublic.active.printed.tags,[]);
   assert.equal(view.opponentPublic.publicHandIdentities,null);
-  assert.doesNotThrow(()=>protocol.validateActorObservation(view,1));
+  assert.doesNotThrow(()=>protocol.validateActorObservation(view,1,{requireCanonicalCardTypes:true}));
 });
 
 
@@ -780,5 +780,5 @@ test('public opponent hand exposes only its matching public printing identities'
   assert.deepEqual(view.opponentPublic.publicHand,[\"Team Rocket's Handiwork FCO\"]);
   assert.deepEqual(view.opponentPublic.publicHandIdentities,
     [{set:'FCO',setNumber:'112'}]);
-  assert.doesNotThrow(()=>protocol.validateActorObservation(view,0));
+  assert.doesNotThrow(()=>protocol.validateActorObservation(view,0,{requireCanonicalCardTypes:true}));
 });
