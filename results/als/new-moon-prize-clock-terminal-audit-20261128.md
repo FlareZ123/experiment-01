@@ -35,7 +35,7 @@ The following source-level test suites passed in the in-memory V8 CommonJS-compa
 - Counter Catcher after self-KO finisher: **22** contracts
 - Whole-turn action-priority arbiter: **32** contracts
 
-**Total: 77 passing contracts.** The whole-turn test includes asymmetric own/opponent clocks, target-Prize boundaries, last-opponent-Pokémon handling, branch priority, and terminal/nonterminal Dusknoir projections. This harness is not a Node CLI run, CI, Twinleaf/Store execution, or native game simulation.
+**Total: 77 passing contracts.** A combined run of all seven New Moon v3 and shared whole-turn suites also passed: 346 v3 source-level checks + 77 shared gate/arbiter contracts = **423 checks/contracts** across the two test layers. The whole-turn test includes asymmetric own/opponent clocks, target-Prize boundaries, last-opponent-Pokémon handling, branch priority, and terminal/nonterminal Dusknoir projections. This harness is not a Node CLI run, CI, Twinleaf/Store execution, or native game simulation.
 
 Relevant code:
 - `results/als/new-moon-fairyzone-no-selfko-priority-gate.cjs`
