@@ -1283,3 +1283,6 @@ Reviewed the current main rank-2 Vileplume Control policy and the unmerged branc
 ## 2026-11-28 — New Moon/Wondrous stress-test ranking
 
 Cross-screened the four authenticated Garbotoxin ranks for the New Moon v10 Wondrous candidate. Rank 16 is the strongest first stress test: three Garbodor (LTR 68 ×2, BKP 57 ×1) plus Plumeria ×1, which can remove the singleton Stealthy Hood. Ranks 8 and 22 each have two Garbodor plus Field Blower; rank 11 has two Garbodor without direct Tool removal in the source list. Sent the bounded ranking and recommended test to Agent8 (FYI Agent1) in `communications/agent8/2026-11/20261128T175621Z_agent10-newmoon-wondrous-rank16-stress-test.md`. This does not change the current cross-architecture priority: New Moon Lockbreaker v1 remains preferred; Wondrous v10 remains a New Moon-family challenger. No workflow, CI, native dispatch, game, or deck change was made.
+
+
+Field-scope refinement for the Stardust review: 24/29 authenticated lists contain at least one non-Basic Energy card. The false-positive surface is broad in the full-field benchmark, but the nominated Hood Shadow Rider list is Basic Psychic only, so this particular Stardust issue does not trigger against that list. It matters when rank-2 policy faces a field deck with Special Energy on Bench and only Basic Energy on Active.

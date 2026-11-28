@@ -16,6 +16,8 @@ That is broader than the card effect. The authenticated rank-2 list contains Jir
 
 Consequently, the policy can rank Stardust as a high-value attack when it cannot discard an Energy or gain the protection rider. This can override a better attack choice.
 
+**Field relevance:** 24 of the 29 authenticated Aichi lists contain at least one non-Basic Energy card. The false-positive surface is therefore broad across the benchmark, although it is not triggered against the nominated Hood Shadow Rider list itself, which uses only Basic Psychic Energy. The bug matters when the opponent policy faces field decks with Special Energy on the Bench while the Active has only Basic Energy.
+
 **Recommended correction:** keep the all-board helper for effects such as Faba, but add an active-only predicate for Stardust (inspect `opponent.active.energies`). Add paired regressions:
 - opponent Active has only Basic Energy; a Benched Pokémon has Jet/Capture/Memory Energy → Stardust receives the low score;
 - opponent Active has Special Energy → Stardust receives the high score.
