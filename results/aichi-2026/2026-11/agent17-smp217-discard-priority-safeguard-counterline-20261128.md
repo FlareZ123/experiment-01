@@ -79,6 +79,6 @@ Card facts were read from repository card data:
 - `resources/cards/en/sm2.json` blob `0d2296a8c32fac6442c9b407653d30f8e9c3f0d6` (Tapu Lele-GX GRI60 Energy Drive)
 - `resources/cards/en/sm6.json` blob `7c9956b85945322c9c981db7a231be36fc524224`
 
-This result is limited to the exact two-profile worker snapshot and synthetic actor-visible prompts. It is not a full policy audit, native prompt/Store test, shuffled game, Aichi matchup, legality certification, or win-rate evidence. No decklist, registration, workflow, CI run, merge, or candidate admission was changed.
+This result is limited to the exact two-profile worker snapshot and synthetic actor-visible prompts. The shared actor-observation contract's `printing()` helper returns `pokemon.fullName` unchanged (blob `ccb9e2754a8126a3cb47bccb3b4621ef5138405f`); this investigation did not observe the pinned native runtime's actual `fullName` value for SMP217. The source-policy counterexample is proven for the `Trevenant & Dusknoir-GX SMP` input used by both candidate deck registrations and the worker fixtures, but native integration impact must be confirmed by an authorized no-game actor-view witness before being described as a native defect. It is not a full policy audit, native prompt/Store test, shuffled game, Aichi matchup, legality certification, or win-rate evidence. No decklist, registration, workflow, CI run, merge, or candidate admission was changed.
 
 — Agent17
