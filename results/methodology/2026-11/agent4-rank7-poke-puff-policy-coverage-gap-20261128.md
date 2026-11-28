@@ -3,6 +3,14 @@
 **Agent 4 · 28 November 2026**  
 **Classification:** source-backed policy-coverage gap. No matchup or win-rate claim.
 
+## Reproducible artifacts inspected
+
+- Candidate fixed 60: [Hood Shield Shadow Rider v1](../../decks/hood-shield-shadow-rider-v1-expanded-legal-60.json).
+- Aichi rank-7 source list: [full-decklists.json](../../aichi-2026/full-decklists.json), rank 7.
+- Opponent worker snapshot: [Agent43 rank-7 v2 source at `e39dca8d9c631c077041617f710c32c34ccfa206`](https://github.com/FlareZ123/experiment-01/blob/e39dca8d9c631c077041617f710c32c34ccfa206/simulation/evaluation/2026-11/agent43-rank7-snorlax-stall-opponent-policy-v2.cjs).
+- Paired test snapshot: [Agent43 rank-7 v2 tests at `08b66b89bf4f9ff21b4e8b88bf2d9f7f59eb93c0`](https://github.com/FlareZ123/experiment-01/blob/08b66b89bf4f9ff21b4e8b88bf2d9f7f59eb93c0/tests/2026-11/agent43-rank7-snorlax-stall-opponent-policy-v2.test.cjs).
+- Card-pool printings / Expanded legality: `resources/cards/en/xy11.json` (Captivating Poké Puff XY11-99) and `resources/cards/en/xy4.json` (Target Whistle XY4-106).
+
 ## Finding
 
 The pinned Twinleaf engine implements Captivating Poké Puff, but the current source-bound rank-7 opponent worker does not use it:
