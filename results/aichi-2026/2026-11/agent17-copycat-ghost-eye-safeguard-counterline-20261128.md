@@ -4,7 +4,7 @@
 
 ## Finding
 
-The nominated `candidate-hood-shadow-rider.json` includes one Mimikyu GRI 58. Two authenticated Aichi opponents—rank 3 and rank 7—include Mimikyu PAL 97 (one and three copies respectively). If an opponent's Mimikyu PAL 97 is still Active after using `Ghost Eye` on its previous turn, the candidate's Mimikyu GRI 58 can copy that non-GX attack. `Ghost Eye` places seven damage counters on the opponent's Active Pokémon; Mimikyu PAL 97 has 70 HP. The copied attack therefore KOs the active Safeguard Mimikyu.
+The Hood Shield Shadow Rider v1 challenger `candidate-hood-shadow-rider.json` includes one Mimikyu GRI 58. Two authenticated Aichi opponents—rank 3 and rank 7—include Mimikyu PAL 97 (one and three copies respectively). If an opponent's Mimikyu PAL 97 is still Active after using `Ghost Eye` on its previous turn, the candidate's Mimikyu GRI 58 can copy that non-GX attack. `Ghost Eye` places seven damage counters on the opponent's Active Pokémon; Mimikyu PAL 97 has 70 HP. The copied attack therefore KOs the active Safeguard Mimikyu.
 
 This is a direct counterline that the current candidate policy does not score or select.
 
