@@ -12,15 +12,36 @@ The root requires a native-offered Counter Catcher Item from our actual hand, ow
 
 These are **opportunity conditions**, not forecasts of how often a Regidrago is damaged on Bench, how often the one Counter Catcher is in hand, or whether the same turn survives opponent locks. The 29 published Aichi opponents contain **139 physical copies of 14 exact HP/Prize target families across 28 of the 29 authenticated ranks**, but no actual native rollout has established the frequency of such board states. In particular, active AOR Vileplume Item lock can eliminate the entire Counter Catcher branch.
 
+The count is reproducible from the current [authenticated 29-list source](../../aichi-2026/full-decklists.json), blob `ae773f6201d7aa69d31914dbfee66f3fba692200`:
+
+| Target family | Copies in the 29 lists |
+| --- | ---: |
+| Regidrago VSTAR | 27 |
+| Dedenne-GX | 22 |
+| Tapu Lele-GX | 20 |
+| Squawkabilly ex | 17 |
+| Crobat V | 15 |
+| Iron Thorns ex | 12 |
+| Mega Absol ex | 10 |
+| Genesect V | 4 |
+| Pidgeot ex | 4 |
+| Mega Dragonite ex | 3 |
+| Mega Lopunny ex | 2 |
+| Mega Kangaskhan ex | 1 |
+| Articuno-GX | 1 |
+| Rotom V | 1 |
+
+The five Mega/Regidrago families alone account for 43 copies across 15 ranks; the full 14-family actor-target inventory is 139 copies across 28 ranks. Rank 7 is the only authenticated list with none of these 14 names. These are source-list card counts, **not** 139 reachable board states, Item windows, attack opportunities, or wins.
+
 ## Actual delivered program
 
 [Actor-contingent no-selfKO gust](../../../simulation/evaluation/2026-11/agent22-newmoon-direct-countercatcher-gust.cjs) uses only the owner-observation-v4 surface and source-authenticated native actions/prompts. It selects *actual* `play-card/Counter Catcher`, revalidates the *actual* target in `ChoosePokemonPrompt`, and after gust uses a **fresh** native `attack/Miraculous Duo-GX` or `use-ability/Perfection` plus the exact `ChooseAttackPrompt`. It never invents Bench-sourced Night Watch AttackActions, hidden Prize knowledge, a hand card, or damage metadata the native frontier does not supply. It rejects changed targets, off-turn calls, unsupported Card printings, unexpectedly changed Prize counts, blocked Items, missing donor/payment, missing source tokens, or a target no longer in play.
 
-It has [82 executed synthetic contract checks](../../../tests/2026-11/agent22-newmoon-direct-countercatcher-gust.test.cjs), including a fully followed Mega and Regidrago route, negative Item/source/target/energy/turn cases and counterexamples where an attack would be insufficient.
+It has [83 executed synthetic contract checks](../../../tests/2026-11/agent22-newmoon-direct-countercatcher-gust.test.cjs), including a fully followed Mega and Regidrago route, negative Item/source/target/energy/turn cases and counterexamples where an attack would be insufficient.
 
-[Combined experimental worker v2](../../../simulation/evaluation/2026-11/agent22-newmoon-v3-countercatcher-worker.cjs) implements **priority: already-payable direct Active win → no-selfKO Counter Catcher gust win → tied-Prize Dusknoir self-KO to *enable* Counter Catcher win → unchanged parent Agent1 v3 policy**. It preserves the original fixed-60 hash `0db19a75d0d1ce43128b9a9fdc4fe3013833eaaba4641972af7af30f4b41e7dd` and aborts interrupted native prompt sequences without delegating an inconsistent half-turn to the parent policy. The combined overlay passes [28 synthetic actor decisions](../../../tests/2026-11/agent22-newmoon-v3-countercatcher-worker.test.cjs), and the staged self-KO route has [129 separate checks](../../../tests/2026-11/agent22-newmoon-countercatcher-actor-sequence.test.cjs).
+[Combined experimental worker v2](../../../simulation/evaluation/2026-11/agent22-newmoon-v3-countercatcher-worker.cjs) implements **priority: already-payable direct Active win → no-selfKO Counter Catcher gust win → tied-Prize Dusknoir self-KO to *enable* Counter Catcher win → unchanged parent Agent1 v3 policy**. It preserves the original fixed-60 hash `0db19a75d0d1ce43128b9a9fdc4fe3013833eaaba4641972af7af30f4b41e7dd` and aborts interrupted native prompt sequences without delegating an inconsistent half-turn to the parent policy. The combined overlay passes [35 synthetic actor decisions](../../../tests/2026-11/agent22-newmoon-v3-countercatcher-worker.test.cjs), and the staged self-KO route has [131 separate checks](../../../tests/2026-11/agent22-newmoon-countercatcher-actor-sequence.test.cjs).
 
-The [no-runtime-import v2 worker](../../../simulation/evaluation/2026-11/agent22-newmoon-v3-countercatcher-worker-standalone.cjs) is reproducibly built by the [builder](../../../simulation/evaluation/2026-11/build-agent22-newmoon-v3-countercatcher-worker.cjs). The builder embeds the original v2/v3 parent, the existing self-KO sequence, and the independent direct gust sequence into isolated private scopes, and exposes a single `createPolicy` interface.
+The [141,984-byte no-runtime-import worker](../../../simulation/evaluation/2026-11/agent22-newmoon-v3-countercatcher-worker-standalone.cjs) is reproducibly built by the [builder](../../../simulation/evaluation/2026-11/build-agent22-newmoon-v3-countercatcher-worker.cjs). The builder embeds the original v2/v3 parent, the existing self-KO sequence, and the independent direct gust sequence into isolated private scopes, and exposes a single `createPolicy` interface.
 
 **Caution on printed damage:** native action-frontier contains provenance and payable attack, **not exact damage-after-effects**. The direct GX branch uses a conditional printed-base estimate only when visible board has no tools/stadium and target has no Psychic Resistance. It is not an engine damage receipt and past attack effects can invalidate the projected KO. The Perfection prompt's allowed attack options provide a stronger payment witness, but full turn and opponent-response success are still untested. Native validation must precede competitive win-rate claims.
 
