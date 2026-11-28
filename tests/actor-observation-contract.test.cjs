@@ -625,6 +625,14 @@ test('v5 raw tags preserve old and modern Mega identities separately from numeri
     set:'MEG',setNumber:'104',stage:2,
     tags:['Mega ex','ex'],subtypes:['MEGA','ex']
   });
+  const trevenantSlot=pokemon('Trevenant & Dusknoir-GX SMP');
+  const trevenant=trevenantSlot.getPokemonCard();
+  Object.assign(trevenant,{
+    name:'Trevenant & Dusknoir-GX',fullName:'Trevenant & Dusknoir-GX SMP',
+    set:'SMP',setNumber:'217',stage:2,
+    tags:['Tag Team','GX'],subtypes:['Basic','TAG TEAM','GX']
+  });
+  state.players[0].bench[0]=trevenantSlot;
   const view=actorObservation(state,0);
   assert.deepEqual(view.ownPublic.active.printingIdentity,{set:'FLF',setNumber:'79'});
   assert.deepEqual(view.ownPublic.active.printed.tags,['EX','Mega EX']);
@@ -634,6 +642,9 @@ test('v5 raw tags preserve old and modern Mega identities separately from numeri
   assert.deepEqual(view.opponentPublic.active.printed.tags,['Mega ex','ex']);
   assert.equal(view.opponentPublic.active.printed.stage,2);
   assert.deepEqual(view.opponentPublic.active.printed.subtypes,[]);
+  assert.deepEqual(view.ownPublic.bench[0].printed.tags,['Tag Team','GX'],
+    'pinned Trevenant & Dusknoir-GX source order is preserved, not normalized');
+  assert.deepEqual(view.ownPublic.bench[0].printed.subtypes,[]);
   assert.doesNotThrow(()=>protocol.validateActorObservation(view,0,{
     requireCanonicalCardTypes:true,requirePrintedTags:true,requireNativeStage:true
   }));
