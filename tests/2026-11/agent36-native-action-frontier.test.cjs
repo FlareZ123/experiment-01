@@ -883,3 +883,17 @@ test('action frontier never reads or emits exact identity for a concealed oppone
   assert.equal(Object.hasOwn(play,'targetPrintingIdentity'),false);
   assert.doesNotThrow(()=>protocol.validateFrontier(built.actionFrontier));
 });
+
+
+test('legacy v1 action frontiers remain accepted without additive printing identity fields',()=>{
+  const state=fixtureState();
+  const native=fakeNative({actions:[{type:'PASS_TURN',clientId:'p0'}]});
+  const built=buildNativeActionFrontier({state,actorSeat:0,native});
+  const legacy=JSON.parse(JSON.stringify(built.actionFrontier));
+  legacy.schema='aichi-action-frontier-v1';
+  for(const item of legacy.items){
+    delete item.actorPrintingIdentity;
+    delete item.targetPrintingIdentity;
+  }
+  assert.doesNotThrow(()=>protocol.validateFrontier(legacy));
+});
