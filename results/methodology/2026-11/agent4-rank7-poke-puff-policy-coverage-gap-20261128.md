@@ -35,6 +35,14 @@ The pinned engine's `ptcg-server/src/game/store/prompts/choose-cards-prompt.ts` 
 
 The existing worker's `selectMany` helper already supports the required `min: 0` contract: when no positive-scored target exists, it selects the prompt's `empty-selection` token if present (lines 551–560). A Poke Puff handler can therefore reuse the existing multi-select machinery; it needs a source-dispatch context and a target scorer for `owner='opponent'`, `zone='hand'`, rather than a new generic prompt implementation.
 
+## Why forced Bench targets threaten the solo-state reachability
+
+The fixed Hood Shield 60 has only one direct Bench-to-hand pickup: Acerola BUS112, which requires the Pokémon to have damage counters. Night Stretcher recovers from the discard pile, not the Bench; Guzma switches but does not remove a Pokémon. The list has no AZ, Scoop Up Net, or other unconditional Bench pickup.
+
+If Poke Puff forces one or more Basics onto the candidate's Bench before the first candidate turn, those cards remain in play unless they are Knocked Out or become damaged and Acerola is used. The opponent can choose multiple Basics up to available Bench slots. Rank 7's source list also has Counter Catcher ×3 and Guzma ×1, with VS Seeker ×3 / Lusamine ×2 recovery; Counter Catcher becomes live after the candidate has taken a Prize. This creates a plausible way to keep the candidate from reaching the certificate's “only Active Trevenant & Dusknoir-GX in play” state, or to reopen gust targets after setup.
+
+This is a **reachability threat**, not a proof that the candidate loses. The candidate may use Acerola after an attack, recover it with VS Seeker, or take a different multi-Pokémon line. The exact test should include the forced-Bench count, opponent's available gust resources, and the candidate's finite pickup / Supporter budget. Do not treat the solo certificate as a matchup guarantee unless this state is shown reachable against an adversarial forced-Bench policy.
+
 ## Recommended policy scope
 
 Add a guarded `captivating-poke-puff` path rather than treating the card as an unconditional play:
