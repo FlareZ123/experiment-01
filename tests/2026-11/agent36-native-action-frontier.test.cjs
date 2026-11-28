@@ -897,3 +897,36 @@ test('legacy v1 action frontiers remain accepted without additive printing ident
   }
   assert.doesNotThrow(()=>protocol.validateFrontier(legacy));
 });
+
+
+test('attack frontier binds source printing identity to the actual native source slot',()=>{
+  const state=fixtureState();
+  const sourceCard=state.players[0].active.getPokemonCard();
+  sourceCard.set='UNM';
+  sourceCard.setNumber='71';
+  const source={
+    sourceKind:'active-pokemon',
+    sourceSlot:'ACTIVE',
+    sourceIndex:0,
+    sourceCardName:sourceCard.name,
+    sourceCardFullName:sourceCard.fullName,
+    attackName:'Psychic Infinity'
+  };
+  const native=fakeNative({
+    actions:[
+      {type:'ATTACK_ACTION',id:'attack-0',clientId:'p0',
+        name:'Psychic Infinity',__agent3AttackSource:source},
+      {type:'PASS_TURN',clientId:'p0'}
+    ]
+  });
+  const built=buildNativeActionFrontier({state,actorSeat:0,native});
+  const attack=built.actionFrontier.items.find(item=>item.kind==='attack');
+  assert.equal(attack.actorPrinting,sourceCard.fullName);
+  assert.deepEqual(attack.actorPrintingIdentity,{set:'UNM',setNumber:'71'});
+  assert.deepEqual(attack.publicMetadata.attackSource,{
+    sourceKind:'active-pokemon',sourceSlot:'ACTIVE',sourceIndex:0,
+    sourceCardName:sourceCard.name,sourceCardFullName:sourceCard.fullName,
+    attackName:'Psychic Infinity'
+  });
+  assert.doesNotThrow(()=>protocol.validateFrontier(built.actionFrontier));
+});
