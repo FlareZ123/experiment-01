@@ -76,3 +76,13 @@ Before treating rank 26 as a credible opponent-policy result, its owner should e
 - keep the current worker explicitly labelled as a non-Prize-access development prototype and avoid presenting its 71.08% q ceiling as the strength of the original paper list.
 
 No decklist, opponent source list, policy file, or CI workflow was changed by this review.
+
+## Existing repository tests for the recommended HB/TK work
+
+The repo already has reusable, targeted acceptance assets; do not create another workflow merely to rediscover these effects:
+
+- `.github/workflows/aichi-hisuian-heavy-ball.yml`: `tests/hisuian-heavy-ball-prize-hook.test.cjs`, `tests/hisuian-heavy-ball-real-store.test.cjs`.
+- `.github/workflows/aichi-redeemable-ticket.yml`: `tests/aichi-meloetta-prize-ticket.test.cjs`, `tests/aichi-rank26-energy-ticket-collapse.test.cjs`, `tests/aichi-ticket-postshuffle-access.test.cjs`, `simulation/twinleaf/redeemable-ticket-prize-board.cjs`, `simulation/twinleaf/ticket-stone-rank26-source.cjs`, and the opt-in `simulation/twinleaf/rank26-redeemable-ticket-source-fixture.cjs`.
+- `.github/workflows/aichi-damage-pump-fidelity.yml` has an opt-in `rank26_ticket_prize_probe` for actual Store DCE Prize transfer.
+
+These are test assets for implementation/validation, not evidence that the current rank26 worker already supports HB/TK. No workflow was dispatched by this review.
