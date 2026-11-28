@@ -121,3 +121,24 @@ The opening profile is therefore asymmetric even though M2 and D2 have identical
 These are not "good hand" or "bad hand" probabilities. A single-Prize Basic can still be a poor Active; a multi-Prize Basic may be the correct opener; and the model does not include retreat, search, board setup, opponent gust or attacks. It only separates the prize classes already present in this fixed 60. The extra Mimikyu's own Copycat utility outside Regidrago and its low HP still need matchup evidence. The result supports evaluating Mimikyu duplication before Dialga duplication, not automatically changing the list.
 
 The generalized program now emits both the six-Prize collapse table and this seven-card opening profile. The expanded Node suite has **6 tests** and passed locally. This section is a fixed-60 candidate-ranking input only; the current candidate remains unchanged and unselected.
+
+
+## Aichi Item-lock exposure changes the Heavy Ball / Gladion comparison
+
+The 29 authenticated opponent lists contain a material Item-lock split:
+
+| Source card / effect | Authenticated lists | Copies | Ranks |
+| --- | ---: | ---: | --- |
+| Budew ASC 16 — Itchy Pollen, one-turn Item lock | **14/29** | 19 | 2, 8, 10, 12, 13, 14, 15, 16, 18, 20, 21, 22, 27, 32 |
+| Vileplume AOR 3 — Irritating Pollen, continuous Item lock | **2/29** | 4 | 2, 15 |
+| Vikavolt V DAA 60 — Paralyzing Bolt, one-turn Item lock | **1/29** | 2 | 22 |
+
+These categories overlap: the two Vileplume lists and the Vikavolt list also contain Budew. All **nine authenticated Regidrago lists** (ranks 10, 12, 13, 14, 18, 20, 21, 27 and 32) contain Budew; the missing Regidrago lists at ranks 23 and 28 remain unknown. The census is based on exact card names/printings in results/aichi-2026/full-decklists.json, not inferred archetype labels.
+
+This makes the equal 0.21949% Prize arithmetic for H2 versus H+Gladion insufficient to choose between them:
+
+- **Continuous Vileplume AOR 3:** Heavy Ball is an Item and cannot be played while Irritating Pollen is active. Gladion is a Supporter and can still retrieve one Prize card, although it consumes the turn's Supporter. The candidate already has Pokémon Ranger STS 104, but its supplied card text is only “Remove all effects of attacks on each player and his or her Pokémon”; it does **not** remove Ability effects, so it does not clear Vileplume's Ability. The candidate's two Stealthy Hoods protect attached Pokémon from effects done to those Pokémon; Vileplume's restriction applies to both players, so Hood does not clear it either. This is a real potential cross-field advantage for Gladion, not a demonstrated matchup result.
+- **One-turn Budew / Vikavolt attack lock:** Pokémon Ranger can remove attack effects, unlike the continuous Vileplume Ability. There is also a timing caveat for the Regidrago counterline: if Budew is the opponent's immediately preceding attack, Copycat cannot copy Apex Dragon; if Apex Dragon is the immediately preceding attack, the earlier one-turn Budew lock has ordinarily expired. This suggests Budew does not automatically lock the exact post-Apex response turn, but this sequence still needs a rules/native regression before it is relied on.
+- **Tempo tradeoff:** H+Gladion's extra recovery remains Supporter-limited; H2 remains Item-lock-sensitive. Gladion can recover any Prize card, whereas Heavy Ball only recovers a Basic Pokémon. The correct slot depends on which cross-field recovery jobs are important and whether the candidate can remove or sequence around Item lock.
+
+This evidence does not establish Gladion as the correct cut or prove that the Counter-ALS is necessary. It does show that a choice based only on the identical H2/H+G Prize percentages would omit two persistent Vileplume opponents and the candidate's actual Ranger/Hood text. No deck change or game result follows.
