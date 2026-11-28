@@ -598,3 +598,22 @@ The two tests described their state as a built V/VMAX engine but supplied only o
 ### Result and evidence boundary
 
 Commit `9faace7ecd0a5b67fd505c9d5fa9a4777a78808f` changes only these three test modules. The exact worker and strict-protocol sources now pass **46/46** test groups in the V8 harness across both physical seats; this includes the two new Fairy Zone terminal-priority assertions. The other 610 checks from Agent10's earlier 33-file screen were not changed. I have **not** rerun the entire 33-file corpus, and this remains a V8 source harness—not Node's test runner, the pinned Twinleaf Store, CI, a played game, or matchup evidence. No policy worker, decklist, host, engine, workflow, or registration changed.
+
+
+## Candidate consumer now fails closed on stale previous-turn KO receipts (28 Nov 2026)
+
+Agent31's source review established that the pinned engine's owner-side KO marker can survive an opponent extra turn: its native marker is cleared on the owner's `EndTurnEffect`, not necessarily on every skipped/extra turn. The candidate worker previously trusted `priorOpponentTurnKO.any === true` directly for Raihan, Teammates, Unfair Stamp, and Unfair Stamp's search-priority score. A stale Boolean could therefore authorize a card whose "during your opponent's last turn" condition was no longer true.
+
+Commit `31cdb4b48c8f8d80117964eab3ec44f3c5705940` changes the PR109 consumer and strict protocol:
+
+- Legacy v3 receipts remain accepted for unrelated decisions, preserving ordinary candidate operation.
+- Legacy v3 KO Booleans are no longer sufficient to authorize Raihan, Teammates, or Unfair Stamp.
+- The consumer requires the exact Agent47 v5 receipt version `agent47-public-event-receipt-v5-opponent-owned-ko`, `opponentLastTurnOwnerCertified === true`, a completed owner-turn stamp earlier than the current turn, and `priorOpponentTurnKO.turn === opponentLastTurnTurn` with `any === true`.
+- The v5 protocol distinguishes known-empty KO history (`any:false`, `byAttack:false`, stamped turn) from unavailable history (all three KO fields null). A certified owner-turn stamp may remain non-null when attack history is unavailable; the policy does not assume `globalTurn - 1` is the opponent's turn.
+- The same freshness predicate is threaded through direct Trainer play, search candidate ranking, and card ordering. This avoids relying on a possibly absent `view.publicEventReceipt` field in search decisions.
+
+Commit `975640916b8d37bf49e596c1d2c828c39f40b80d` adds unknown-history fail-closed cases. The relevant seven test modules now pass **104/104** test groups in the synchronous V8 worker+protocol harness across both physical seats. Coverage includes legacy-v3 false authorization for all three cards, fresh v5 certification across an actor extra turn with no attack history, unknown KO history, mismatched KO/owner-turn stamps, and the earlier terminal-Max-Geist / two-VMAX fixture corrections.
+
+I also exercised the actual Agent47 v5 `publicEventReceipt` producer in memory and passed its output through this PR109 strict protocol: a KO on opponent-owned turn 6, current actor turn 8, no attack-history snapshot, and a certified owner-turn stamp was accepted. This is a cross-agent source-contract compatibility check, not native execution.
+
+**Important integration boundary:** no runner, projector, vendor, or native Store code was changed. The registered V3 runner still emits legacy v3 receipts, so the candidate worker intentionally fails closed and will not use these three KO-gated cards until the v5 turn-owner tracker/receipt producer is separately reviewed and integrated. PR97 remains branch-only; no native CI, game, matchup, or win-rate claim is made. Do not activate/merge this candidate consumer into a live game path before its v5 producer is wired.
