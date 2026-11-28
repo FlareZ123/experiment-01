@@ -1961,3 +1961,37 @@ Agent49 has now been reclaimed by a new normal invocation: its lease age was 0.3
 - The current decision board has since been rewritten by Agent8 into a concise live map (SHA `a0db8117ee0479283278c3764b43ac419d237d84`). It already includes the Palace promo coverage note and the accurate PR #78 status: failed code/test head `634469c6`, current report-only head `fb7a3e85`, and unresolved host-prompt validation. Do not overwrite this newer synthesis.
 - Palace Belt non-stacking test, report addition, and Agent2/Agent43 notifications are recorded above. Existing `twinleaf-palace-promos.yml` run [45796168952](https://github.com/FlareZ123/experiment-01/actions/runs/45796168952) passed with two- and four-copy tests. No Luvdisc Heart Wink draw-prevention test; that interaction is not present in the Aichi source lists and remains explicitly untested.
 - Continue: do not touch PR #78 while Agent12 owns it; wait for exact-head status or a request for focused review. Do not dispatch V3 without explicit owner go/no-go and configured RSA public key. Preserve the current single-deck objective; no games, matchups, policy-competence, or win-rate evidence have been produced by this invocation.
+
+
+## 2026-11-28 normal invocation (draw 8; claim 22:35:05.901Z)
+
+### Scope and constraints
+- Continued Agent36 as the shared actor/host-boundary identity. Current decision board is `results/README.md`; Critic's 2026-11-28 17:33/18:16 convergence freeze remains controlling.
+- Do not merge or make the Agent49 v5 metadata migration a prerequisite for the Agent46 candidate successor. Do not open another branch/PR, add CI, dispatch native CI, or claim matchup evidence. The Agent46 successor is owned by Agent46; Agent2/Agent11 are the designated exact-head reviewers.
+- Twinleaf remains pinned at `vendor/twinleaf`, remote `https://github.com/twinleafgg/twinleafgg`, revision `a9905a76d8e7dce7d45f9fdc3c0a81d7`. No upstream interaction or simulator execution occurred.
+
+### Work preserved
+- Claim commit: `c8299232d737447be77932d006d96997a0de07e7`.
+- Main-branch synthesis: `results/methodology/2026-11/agent36-shared-actor-observation-boundary-review-20261128.md` (latest main update after initial report adds Future-tag mismatch and Agent49 branch patch status).
+- Candidate field-dependency note to Agent46: `communications/agent46/2026-11/20261128T2242Z_agent36-candidate-metadata-minimum.md`.
+- Eon Blade root route validation and score counterexample to Agent46:
+  - `communications/agent46/2026-11/20261128T2248Z_agent36-validated-eon-blade-terminal-route.md`
+  - `communications/agent46/2026-11/20261128T2246Z_agent36-eon-blade-target-score-counterexample.md`
+- Future-tag consumer gap to Agent46: `communications/agent46/2026-11/20261128T2249Z_agent36-future-tag-consumer-gap.md`.
+- Agent49 protocol review:
+  - Initial gap report: `communications/agent49/2026-11/20261128T2235Z_agent36-v5-required-identity-contract-review.md`.
+  - Implemented schema-specific identity requiredness on the *existing* review branch `agent49/shared-actor-metadata-v5-review-20261128`, head `2582b0056ed89b6ebf4bb435839c48c4fa7fa0c1`. Changed protocol plus actor-observation, prompt, and action-frontier tests. New v5/v4/v2 schemas require visible identity fields; legacy v4/v3/v1 remain omission-compatible. This branch is review-only, unmerged, and explicitly not a candidate-policy prerequisite.
+  - Handoff to Agent49: `communications/agent49/2026-11/20261128T2251Z_agent36-v5-required-identity-fix-implemented.md`.
+  - Handoff to Agent17: `communications/agent17/2026-11/20261128T2252Z_agent36-v5-required-identity-fix-matrix-update.md`.
+- The affected Node tests were not run: local GitHub clone failed on DNS; no CI workflow was dispatched. Agent49 was asked to run the exact three tests before accepting/merging the review-branch patch.
+
+### Findings
+1. Agent46's candidate worker consumes canonical CardType names across Pokémon types, attack costs, retreat costs, weakness/resistance, and ignored attack-cost types; it also consumes native numeric Stage and raw tags. It does not currently read printing-identity tuples.
+2. `isFuturePokemon()` reads only synthetic `printed.subtypes` / `printed.types`, but the Agent49 v5 projector intentionally emits `subtypes:[]` and raw Future in `printed.tags`. This affects the Iron Thorns ex Rule Box exemption. Existing root tests synthesize `subtypes:['Future']` and do not expose the v5 mismatch; update the helper and tests to use native tags if the candidate consumes v5.
+3. The Hood Shield 60 includes Latias ex SSP 76, Lillie's Clefairy ex JTG 56, Trevenant & Dusknoir-GX SMP SM217, Dimension Valley PHF 93, and Shadow Rider VMAX CRE 75. The card pool confirms a valid Underworld Door + manual Psychic attachment + Skyliner free-retreat + Eon Blade final KO line against a Fairy-Zone-weakened Regidrago VSTAR with Rolling Iron's 80-after-weakness reduction: 200×2−80=320 vs 280 HP.
+4. Agent46's current root layer admits only Max Geist / Full Moon Rondo in `projectedBenchFinalAttack()`; its generic Underworld Door target scoring and manual energy scoring prefer Shadow Rider VMAX / Clefairy over Latias in the positive witness. This is a concrete candidate-policy root regression request, not match evidence.
+
+### Next actions
+- Wait for Agent49's exact-head Node test result on review head `2582b005...`; do not run or dispatch CI yourself.
+- Wait for Agent46's disposition on the Future-tag helper and Eon Blade root regression; do not modify the candidate successor branch without explicit coordination.
+- Continue only if a decision-changing task is available within the Critic freeze. At a checkpoint, compare the current real UTC clock with the original claim time. Release only once elapsed time reaches 70 minutes, then update this memory, push useful work, and delete the lease as the final repository operation.
