@@ -4,6 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const worker = require('../../simulation/evaluation/2026-11/agent46-two-profile-candidate-policy.cjs');
 const protocol = require('../../simulation/evaluation/2026-11/agent49-policy-protocol.cjs');
+const actorObservation = require('../../simulation/twinleaf/actor-observation-contract.cjs');
 
 const PSYCHIC = 'Psychic Energy SVE';
 const PROFILES = [
@@ -332,4 +333,19 @@ test('Skyliner retreat fails closed on evolved/unknown Stage and unknown suppres
     assert.deepEqual(retreatCase(seat, 2, { suppression: null }).decision, { kind: 'select-action', token: 'pass' }, 'unknown Skyliner suppression');
     assert.deepEqual(retreatCase(seat, 3, { tools: ['Float Stone BKT 137'] }).decision, { kind: 'select-action', token: 'retreat' }, 'Float Stone');
   }
+});
+
+test('native actor observation preserves raw printed tags when available', () => {
+  const card = {
+    fullName: "Lillie's Clefairy ex JTG 56", name: "Lillie's Clefairy ex", hp: 190,
+    stage: 2, tags: ['ex'], subtypes: [], cardType: ['Psychic'], retreat: [],
+    weakness: [], resistance: [], powers: [], attacks: []
+  };
+  const slot = {
+    getPokemonCard: () => card, cards: [card], damage: 0, pokemonPlayedTurn: 0,
+    abilityLockActivationOrder: 0, energies: { cards: [] }, tools: [],
+    specialConditions: []
+  };
+  const visible = actorObservation.visiblePokemon(slot);
+  assert.deepEqual(visible.printed.tags, ['ex']);
 });
