@@ -46,7 +46,7 @@ Notable one-Prize families left at one by the mapping include BREAK, LEGEND, Pri
 
 I also evaluated the worker's printed-name fallback with **no subtypes, no tags, and no Stage value**—only each card's printed name. Across all 12,332 Expanded-legal Pokémon printings, this fallback produced **zero mismatches** against the subtype-derived 1/2/3-Prize classification.
 
-This means the static Prize classifier does not require the new native `printed.tags` channel to distinguish any current Expanded-legal Prize class, provided the actor observation supplies the printed name. It is not a substitute for reviewing or wiring the v5 tag producer for other policy features, and it does not prove that the runtime producer always supplies `printing`.
+This means the static Prize classifier does not require the new native `printed.tags` channel to distinguish any current Expanded-legal Prize class. The current protocol's `validatePokemonSlot` requires a non-empty `slot.printing` string (maximum 256 characters), and the worker reads `slot.printed?.printing ?? slot.printing`; the fallback therefore has a required schema field for every valid slot. This does not prove that the runtime producer's string is correctly populated with the actual printed name. It is not a substitute for reviewing or wiring the v5 tag producer for other policy features.
 
 ## Results: explicit Prize-rule cross-check
 
