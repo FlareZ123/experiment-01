@@ -847,6 +847,43 @@ test('v5 request boundary requires native tags and Stage while preserving explic
     makeRequest(missingTags,'aichi-actor-observation-v4-ability-lock-order'),
     {role:'policy',seat:0},0,new Set()
   ),'legacy v4 requests may omit the additive printed-tags field');
+
+  const missingOwnHandIdentity=JSON.parse(JSON.stringify(view));
+  delete missingOwnHandIdentity.ownHandIdentities;
+  assert.throws(()=>protocol.validateRequest(
+    makeRequest(missingOwnHandIdentity),{role:'policy',seat:0},0,new Set()
+  ),error=>error.code==='MISSING_PRINTING_IDENTITY_ARRAY');
+
+  const missingPokemonIdentity=JSON.parse(JSON.stringify(view));
+  delete missingPokemonIdentity.ownPublic.active.printingIdentity;
+  assert.throws(()=>protocol.validateRequest(
+    makeRequest(missingPokemonIdentity),{role:'policy',seat:0},0,new Set()
+  ),error=>error.code==='MISSING_PRINTING_IDENTITY');
+
+  const missingPublicIdentityArray=JSON.parse(JSON.stringify(view));
+  delete missingPublicIdentityArray.ownPublic.discardIdentities;
+  assert.throws(()=>protocol.validateRequest(
+    makeRequest(missingPublicIdentityArray),{role:'policy',seat:0},0,new Set()
+  ),error=>error.code==='MISSING_PRINTING_IDENTITY_ARRAY');
+
+  const legacyWithoutIdentities=JSON.parse(JSON.stringify(view));
+  delete legacyWithoutIdentities.ownHandIdentities;
+  for(const player of [legacyWithoutIdentities.ownPublic,legacyWithoutIdentities.opponentPublic]){
+    for(const key of ['stadiumIdentities','discardIdentities','lostZoneIdentities',
+      'resolvingSupporterIdentities','publicHandIdentities'])delete player[key];
+    for(const slot of [player.active,...player.bench]){
+      if(!slot||slot.concealed===true)continue;
+      delete slot.printingIdentity;
+      delete slot.evolutionPrintingIdentities;
+      delete slot.energyIdentities;
+      delete slot.toolIdentities;
+    }
+    for(const prize of player.prizeSlots)delete prize.printingIdentity;
+  }
+  assert.doesNotThrow(()=>protocol.validateRequest(
+    makeRequest(legacyWithoutIdentities,'aichi-actor-observation-v4-ability-lock-order'),
+    {role:'policy',seat:0},0,new Set()
+  ),'legacy v4 requests may omit all additive printing identities');
 });
 
 test('v5 actor printing identities are projected relative to physical seat one as well',()=>{
