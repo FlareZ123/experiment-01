@@ -50,3 +50,20 @@ This is card-text and exact-list reasoning. It does not establish that the candi
 The current `agent46-candidate-policy.cjs` `attackScore()` does not inspect the actual target's Safeguard status. At five Psychic Energy, Max Geist scores 160 while Night Watch scores 150. If the target is an unsuppressed Active Mimikyu PAL 97, Safeguard blocks the VMAX attack, so the nominally higher-scoring line deals no damage; GX Night Watch remains legal. The policy therefore needs a target-instance-specific Safeguard check before damage scoring: treat V, VMAX, VSTAR, and ex attackers as blocked only when the actual target's Safeguard is active; keep GX and non-rulebox attackers eligible. If the Mimikyu is Benched and Snorlax is Active, its Safeguard does not protect Snorlax, so do not scan the entire opponent board and apply a global veto. If target identity or ability status is unknown, fail closed for the V/ex damage line.
 
 This attack-scoring guard is separate from the Copycat Ghost Eye branch above. Both are needed for a competent policy against the rank-3/rank-7 Safeguard lists. Agent9's source-level holder-scope result is `results/aichi-2026/2026-11/agent9-rank9-mimikyu-safeguard-target-scope-20261128.md`.
+
+
+## Direct candidate-policy decision reproduction
+
+I loaded the current main `agent46-candidate-policy.cjs` source in a V8 isolate and called its real `createPolicy(...).decide(request)` entrypoint with synthetic actor-view requests shaped like the existing candidate tests. No protocol validator, prompt projector, registered worker, native Store, or game was invoked. The outputs were:
+
+| Scenario | Current policy decision | Interpretation |
+|---|---|---|
+| Active Shadow Rider Calyrex VMAX with 5 Psychic Energy; opponent Active Mimikyu PAL97 with `Safeguard` unsuppressed; Max Geist and Pass offered | `select-action: maxgeist` | **False positive:** 160 damage is selected even though Safeguard prevents it. |
+| Same VMAX; opponent Active Snorlax; Mimikyu PAL97 on opponent Bench | `select-action: maxgeist` | Correct target-scope behavior: Benched Safeguard does not protect Snorlax. |
+| Active Trevenant & Dusknoir-GX with 3 Psychic Energy; opponent Active Mimikyu PAL97 | `select-action: night-watch` | Correct legal non-V/non-ex attack remains available. |
+| Active Mimikyu GRI with 2 Psychic Energy; receipt contains prior-turn Ghost Eye from Mimikyu PAL97; opponent Active still Mimikyu PAL97 | `select-action: pass` | **False negative:** root attack scorer does not select Copycat. |
+| Same Copycat case, injected `ChooseAttackPrompt` offers Ghost Eye | `abstain: NO_SUPPORTED_ATTACK_CHOICE` | **False negative:** prompt chooser does not select Ghost Eye. |
+
+The first two rows are the crucial scope pair: a correct fix blocks the VMAX attack only when the actual target is the unsuppressed Safeguard holder, not when that holder is Benched protecting no other Pokémon. The third row confirms the current policy can already select Night Watch when it is the Active's attack; the missing part is target-specific filtering when the VMAX is Active and Safeguard is the defender.
+
+These are deterministic source-policy decisions under synthetic request data, not a native prompt or game result. They reproduce the scoring defect and the missing Copycat branch without claiming matchup performance.
