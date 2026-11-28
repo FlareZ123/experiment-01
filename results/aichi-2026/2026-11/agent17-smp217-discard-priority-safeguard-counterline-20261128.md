@@ -61,7 +61,7 @@ A second isolated V8 sequence exercised the exact successor worker against an Ac
 2. The worker selects the free retreat into Trevenant.
 3. On the next root decision, the worker selects Night Watch.
 
-This two-step line passed for both physical seats and both candidate profiles. It establishes that the current worker can select a non-Copycat attack line through the exact SMP printing when the required board is already present. It does not establish how often the board is assembled, whether the opponent leaves Mimikyu Active, or that either matchup is won.
+This two-step line passed for both physical seats and both candidate profiles. A matched pivot comparison put Latias ex Active, Tapu Lele-GX and Trevenant both Benched with three Psychic Energy each, and Mimikyu PAL Active: the worker chose Trevenant/Night Watch over Tapu Lele/Energy Drive in all four profile/seat combinations. Removing Trevenant from the same synthetic board made the worker fall back to Tapu Lele. Energy Drive does 20× the Energy attached to both Active Pokémon; with three Psychic on Tapu Lele and no Energy on the opposing Mimikyu it deals 60, while four Psychic deals 80 and reaches the 70-HP KO threshold. Thus Tapu Lele is a real alternative GX answer (and remains in M2/D2), but Trevenant supplies a lower-energy 150-damage line plus hand disruption. This is a policy-level preference and printed-damage calculation, not a claim about setup frequency, matchup outcome, or win rate.
 
 ## Recommended correction
 
@@ -76,6 +76,7 @@ Card facts were read from repository card data:
 - `resources/cards/en/smp.json` blob `6935b6f2f3b45660b5d7bfeeb12227e3284631fe`
 - `resources/cards/en/sv8.json` blob `e57086ffb443650333344e01d2bdada0143601ff`
 - `resources/cards/en/sv2.json` blob `2fce95cea018139f3bc10608b80cc6931af42559`
+- `resources/cards/en/sm2.json` blob `0d2296a8c32fac6442c9b407653d30f8e9c3f0d6` (Tapu Lele-GX GRI60 Energy Drive)
 - `resources/cards/en/sm6.json` blob `7c9956b85945322c9c981db7a231be36fc524224`
 
 This result is limited to the exact two-profile worker snapshot and synthetic actor-visible prompts. It is not a full policy audit, native prompt/Store test, shuffled game, Aichi matchup, legality certification, or win-rate evidence. No decklist, registration, workflow, CI run, merge, or candidate admission was changed.
