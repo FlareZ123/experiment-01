@@ -39,6 +39,9 @@ The 29 available lists in `results/aichi-2026/full-decklists.json` contain 102 u
 
 In total, **88 unique printings / 341 copies** have default `×2` weakness across **all 29 available lists**. The old worker would understate damage whenever a candidate/opponent attack type matched one of these weaknesses. This is static card-field coverage; it does not imply every such Pokémon is attacked in every matchup or quantify changed decisions.
 
+Of particular relevance to the Shadow Rider candidate, **9 distinct Psychic-weak printings / 42 copies** appear across **15 of the 29 lists**: Girafarig LOT 94 (ranks 1, 2, 3, 7), Mr. Mime PLF 47 (rank 2), Wobbuffet PHF 36 (ranks 7, 10, 21), Garbodor LTR 68 (ranks 8, 16), Unown AOR 30 (ranks 9, 17, 26, 30), Garbodor BKP 57 (ranks 11, 16, 22), Trubbish NVI 48 (rank 22), Koffing CEC 76 (rank 31), and Chimecho CIN 43 (rank 31). The prior worker therefore missed default Psychic weakness on a material subset of the field when estimating Shadow Rider damage. No changed game decisions or matchup results are inferred.
+
+
 ## Validation and limits
 
 Five focused JavaScript-logic assertions passed for the expected cases (90→180 for default ×2; 90→110 for +20; and no-change cases). The committed worker/test source was fetched back and checked for the helper, both call sites, and regression. These assertions reproduce the helper logic; they do **not** execute the repository worker module or Node test suite.
