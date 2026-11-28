@@ -31,6 +31,8 @@ For example, Tapu Lele-GX GRI60's Wonder Tag is gated by `PlayPokemonEffect`, an
 
 The existing Target Whistle support is also coarse rather than target-aware: `scoreAction` plays it whenever any candidate Basic is in the candidate's discard and Bench space exists (lines 743–744), while `scoreCardChoice` gives every candidate Basic the same score of 80 (lines 474–477). It can therefore select a Basic that helps the candidate's engine instead of a liability. The target-priority logic below should be shared by both forced-Bench Items, not added only to Poke Puff.
 
+The existing worker's `selectMany` helper already supports the required `min: 0` contract: when no positive-scored target exists, it selects the prompt's `empty-selection` token if present (lines 551–560). A Poke Puff handler can therefore reuse the existing multi-select machinery; it needs a source-dispatch context and a target scorer for `owner='opponent'`, `zone='hand'`, rather than a new generic prompt implementation.
+
 ## Recommended policy scope
 
 Add a guarded `captivating-poke-puff` path rather than treating the card as an unconditional play:
