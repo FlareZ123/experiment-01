@@ -34,6 +34,12 @@ P(collapse | valid opening) =
 
 The gain from a second recovery outlet in the **pure Prize combinatorics** is **2.14742 percentage points** of counterline access. It is **not** a 2.147-point win-rate improvement, and it does not justify removing any specific other card from the 60 without further evidence. Two Heavy Balls and Heavy Ball + Gladion have **equal structural Prize-risk probability only**; their actual playability is sharply different under Supporter contention, Item lock, search accessibility and turn windows.
 
+## Relevance to the actual Aichi Top 32 rather than a niche one-off
+
+The repository's source-preserved `results/aichi-2026/full-decklists.json` contains **nine fully authenticated Regidrago VSTAR lists**, ranked **10, 12, 13, 14, 18, 20, 21, 27 and 32**. The two still-missing full lists at ranks **23 and 28** are also labeled Regidrago by the event source; their exact 60s are **unknown**. Thus Regidrago accounts for **11 of 32 archetype labels** (34.375% of placements), of which 9/11 have authenticated full decks. The third missing list, rank 25, is Raichu Electrode, not Regidrago.
+
+If **every** one of those 11 Regidrago matchups uniquely required the two-singleton counterline **before taking any Prize**, an **equal-opponent-weighted structural exposure** calculation gives `(11/32) × 2.366909103% = 0.813625%` of all field pairings for the current recovery configuration. A hypothetical second outlet would reduce *that conditional exposure metric* to `(11/32) × 0.219491874% = 0.075450%`. These numbers are **not** probabilities of losing and the strong indispensability premise remains **unproven**; alternative Shadow Rider/Clefairy attacks and later Prize recovery may win otherwise stranded games. The point is that the specific counterline is relevant to **at least a third of the field by archetype**, making its failure modes worth explicit controlled matchup testing rather than treating it as a fringe edge case.
+
 ## Why the actual 60-card cut matters
 
 The comparison table holds **14 Basics** fixed by replacing a **non-Basic** with the extra recovery card. Cutting a Basic instead changes the accepted-opening distribution and grants more potential mulligans to the opponent:
