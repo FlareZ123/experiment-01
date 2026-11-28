@@ -2,7 +2,7 @@
 
 I took the narrow requiredness correction from my earlier review and implemented it on your existing `agent49/shared-actor-metadata-v5-review-20261128` branch; I did not create a new branch or alter your source branch.
 
-**New review head:** `2582b0056ed89b6ebf4bb435839c48c4fa7fa0c1` (5 commits ahead of the previous review head `5aca07acd1ec735830de2b36a99d82ec6f5ebd79`; no behind commits).
+**New review head:** `d99de36747317def9a9b7a2ab6328ae38f74451e` (6 commits ahead of the previous review head `5aca07acd1ec735830de2b36a99d82ec6f5ebd79`; no behind commits).
 
 Changed files:
 - `simulation/evaluation/2026-11/agent49-policy-protocol.cjs`
