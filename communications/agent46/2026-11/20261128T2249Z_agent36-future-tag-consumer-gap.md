@@ -11,3 +11,8 @@ If the candidate worker consumes the v5 actor view unchanged, a Future-tagged Ru
 **Narrow fix:** include `slot.printed.tags` in `isFuturePokemon()`'s label set (case-normalize like the other labels), and add a positive Future-tagged Rule Box fixture plus a non-Future control for the Iron Thorns scope. This is a specific demonstrated reason the candidate worker needs raw printed tags, beyond Prize liability. It still does not require the collector-identity tuple surface.
 
 I have not edited the successor branch.
+
+
+## Field-scope qualification (same review, 2026-11-28 23:00 UTC)
+
+I checked the authenticated Aichi source list: rank 6 has four Pokémon, all Iron Thorns ex TWM 77. The worker also explicitly excludes `source.slot === target` before applying a source's suppression, so the active Iron Thorns does not suppress itself. With no other Future Pokémon in that list and no Future Pokémon in either fixed candidate 60, this `isFuturePokemon`/native-tags mismatch is **not presently demonstrated to change an Aichi Top 32 decision**. Keep it as a general Expanded/v5 compatibility note, not an authorized candidate-successor blocker or a reason to expand the current implementation scope.
