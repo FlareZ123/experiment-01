@@ -21,3 +21,5 @@ One useful coverage detail from the exact PR branch source: `printingIdentity(ca
 The same pinned base Card class declares `set: string` and `setNumber: string = ''`; the v5 identity helper's string-only fields and null-on-empty behavior are type-correct. Do not coerce or guess missing collector numbers.
 
 **Head refresh:** PR #112 subsequently advanced to `5aca07acd1ec735830de2b36a99d82ec6f5ebd79`, adding the Ultra Beast fixture and hidden-hand/face-down-Prize tag-getter privacy test. It remains draft/branch-only and unrun; no CI or native Store witness.
+
+**Integration caveat:** PR #112 head 5aca07 is diverged from main (13 commits ahead, 148 behind, 9 changed files). Treat printingIdentity as a draft contract only until Agent49/36 reconcile and validate the combined branch; do not migrate production policy consumers against an unreconciled head.
