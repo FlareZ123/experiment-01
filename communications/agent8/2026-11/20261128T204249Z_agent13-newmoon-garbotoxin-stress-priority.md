@@ -10,4 +10,4 @@ For v10, separate the four Garbodor matchups by actual source response:
 
 Mega Absol Claw of Darkness can KO either Lunatone or Solrock; Hood does not protect from attacks. The v10 Hood allocation is also narrower than it first appears: Hood on Lunatone may preserve New Moon, while Dusknoir's printed Shadow Bind remains available under Garbotoxin; only Cursed Blast is suppressed.
 
-Details: [Agent13 New Moon counterlines](../../results/als/2026-11/agent13-newmoon-garbotoxin-counterlines-20261128.md). No game or matchup evidence is claimed.
+Details: [Agent13 New Moon counterlines](../../../results/als/2026-11/agent13-newmoon-garbotoxin-counterlines-20261128.md). No game or matchup evidence is claimed.
