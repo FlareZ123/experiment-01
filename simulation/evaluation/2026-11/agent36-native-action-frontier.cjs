@@ -18,6 +18,15 @@ function cardPrinting(card) {
     ? card.fullName : null;
 }
 
+function cardPrintingIdentity(card) {
+  if (!card || typeof card !== 'object') return null;
+  return {
+    set: typeof card.set === 'string' && card.set.length > 0 ? card.set : null,
+    setNumber: typeof card.setNumber === 'string' && card.setNumber.length > 0
+      ? card.setNumber : null
+  };
+}
+
 function slotPokemon(slot) {
   return slot?.getPokemonCard?.() ?? null;
 }
@@ -60,35 +69,37 @@ function targetProjection(target, state, actorSeat, native) {
     ? target.index : null;
   let visible = false;
   let printing = null;
+  let targetCard = null;
   let ownerSeat = targetSeat === actorSeat ? 'actor' : 'opponent';
 
   if (zone === 'active') {
     visible = ownerSeat === 'actor' || !(state.phase === 0 || state.phase === 1);
-    if (visible) printing = cardPrinting(slotPokemon(targetPlayer.active));
+    if (visible) targetCard = slotPokemon(targetPlayer.active);
   } else if (zone === 'bench' && index !== null) {
     const slot = targetPlayer.bench[index];
     visible = Boolean(slot) && (ownerSeat === 'actor' || !(state.phase === 0 || state.phase === 1));
-    if (visible) printing = cardPrinting(slotPokemon(slot));
+    if (visible) targetCard = slotPokemon(slot);
   } else if (zone === 'hand') {
     visible = ownerSeat === 'actor' || targetPlayer.hand?.isPublic === true;
-    if (visible && index !== null) printing = cardPrinting(targetPlayer.hand.cards[index]);
+    if (visible && index !== null) targetCard = targetPlayer.hand.cards[index];
   } else if (zone === 'discard') {
     visible = true;
-    if (index !== null) printing = cardPrinting(targetPlayer.discard.cards[index]);
+    if (index !== null) targetCard = targetPlayer.discard.cards[index];
   } else if (zone === 'stadium') {
     visible = true;
-    if (index !== null) printing = cardPrinting(targetPlayer.stadium.cards[index]);
+    if (index !== null) targetCard = targetPlayer.stadium.cards[index];
   } else if (zone === 'lostZone') {
     visible = true;
-    if (index !== null) printing = cardPrinting(targetPlayer.lostzone.cards[index]);
+    if (index !== null) targetCard = targetPlayer.lostzone.cards[index];
   } else if (zone === 'resolvingSupporter') {
     visible = true;
-    if (index !== null) printing = cardPrinting(targetPlayer.supporter.cards[index]);
+    if (index !== null) targetCard = targetPlayer.supporter.cards[index];
   } else if (zone === 'prizes' && index !== null) {
     const prize = targetPlayer.prizes[index];
     visible = prize?.faceUpPrize === true;
-    if (visible && prize.cards.length === 1) printing = cardPrinting(prize.cards[0]);
+    if (visible && prize.cards.length === 1) targetCard = prize.cards[0];
   }
+  if (visible && targetCard) printing = cardPrinting(targetCard);
 
   const result = {
     targetSeat: ownerSeat,
@@ -101,7 +112,10 @@ function targetProjection(target, state, actorSeat, native) {
       (zone === 'prizes' && visible))) {
     result.targetIndex = index;
   }
-  if (printing) result.targetPrinting = printing;
+  if (printing) {
+    result.targetPrinting = printing;
+    result.targetPrintingIdentity = cardPrintingIdentity(targetCard);
+  }
   return result;
 }
 
@@ -140,7 +154,10 @@ function projectNativeAction(action, state, actorSeat, native, token) {
       item.kind = 'play-card';
       item.label = 'Play ' + (card.name || card.fullName);
       const printing = cardPrinting(card);
-      if (printing) item.actorPrinting = printing;
+      if (printing) {
+        item.actorPrinting = printing;
+        item.actorPrintingIdentity = cardPrintingIdentity(card);
+      }
       metadata.cardType = cardType(card, native);
       metadata.handIndex = action.handIndex;
       target = targetProjection(action.target, state, actorSeat, native);
@@ -162,6 +179,13 @@ function projectNativeAction(action, state, actorSeat, native, token) {
       item.kind = 'attack';
       item.label = 'Attack ' + source.attackName;
       item.actorPrinting = source.sourceCardFullName;
+      const sourceCard = source.sourceSlot === 'ACTIVE' ? slotPokemon(player.active)
+        : source.sourceSlot === 'BENCH' ? slotPokemon(player.bench[source.sourceIndex])
+        : source.sourceSlot === 'ACTIVE_TOOL' ?
+          player.active.tools?.[source.sourceIndex] ?? null : null;
+      if (cardPrinting(sourceCard) === source.sourceCardFullName) {
+        item.actorPrintingIdentity = cardPrintingIdentity(sourceCard);
+      }
       item.attackName = source.attackName;
       metadata.attackCostPayable = true;
       metadata.attackSource = {
@@ -180,10 +204,17 @@ function projectNativeAction(action, state, actorSeat, native, token) {
       if (!actorCard || !bench) return null;
       item.kind = 'retreat';
       item.label = 'Retreat to bench ' + (action.benchIndex + 1);
+      const targetCard = slotPokemon(bench);
       const actorName = cardPrinting(actorCard);
-      const targetName = cardPrinting(slotPokemon(bench));
-      if (actorName) item.actorPrinting = actorName;
-      if (targetName) item.targetPrinting = targetName;
+      const targetName = cardPrinting(targetCard);
+      if (actorName) {
+        item.actorPrinting = actorName;
+        item.actorPrintingIdentity = cardPrintingIdentity(actorCard);
+      }
+      if (targetName) {
+        item.targetPrinting = targetName;
+        item.targetPrintingIdentity = cardPrintingIdentity(targetCard);
+      }
       metadata.benchIndex = action.benchIndex;
       metadata.targetSeat = 'actor';
       metadata.targetZone = 'bench';
@@ -198,7 +229,10 @@ function projectNativeAction(action, state, actorSeat, native, token) {
       if (!sourceProjection || typeof action.name !== 'string') return null;
       item.kind = 'use-ability';
       item.label = 'Use ability ' + action.name;
-      if (sourceProjection.targetPrinting) item.actorPrinting = sourceProjection.targetPrinting;
+      if (sourceProjection.targetPrinting) {
+        item.actorPrinting = sourceProjection.targetPrinting;
+        item.actorPrintingIdentity = sourceProjection.targetPrintingIdentity;
+      }
       metadata.abilityName = action.name;
       metadata.sourceZone = sourceProjection.targetZone;
       metadata.sourceSeat = sourceProjection.targetSeat;
@@ -210,9 +244,12 @@ function projectNativeAction(action, state, actorSeat, native, token) {
       const stadium = native.StateUtils?.getStadiumCard?.(state) ??
         player.stadium.cards[0] ?? state.players[1 - actorSeat]?.stadium?.cards?.[0];
       if (!stadium) return null;
+      const stadiumPrinting = cardPrinting(stadium);
+      if (!stadiumPrinting) return null;
       item.kind = 'use-stadium';
       item.label = 'Use stadium effect';
-      item.actorPrinting = cardPrinting(stadium);
+      item.actorPrinting = stadiumPrinting;
+      item.actorPrintingIdentity = cardPrintingIdentity(stadium);
       metadata.stadiumEffectLive = true;
       break;
     }
@@ -230,7 +267,10 @@ function projectNativeAction(action, state, actorSeat, native, token) {
     if (target.targetZone !== undefined) metadata.targetZone = target.targetZone;
     if (target.targetIndex !== undefined) metadata.targetIndex = target.targetIndex;
     if (target.ownerVisible !== undefined) metadata.isOwnerVisible = target.ownerVisible;
-    if (target.targetPrinting) item.targetPrinting = target.targetPrinting;
+    if (target.targetPrinting) {
+      item.targetPrinting = target.targetPrinting;
+      item.targetPrintingIdentity = target.targetPrintingIdentity;
+    }
   }
   if (Object.keys(metadata).length) item.publicMetadata = metadata;
   return item;

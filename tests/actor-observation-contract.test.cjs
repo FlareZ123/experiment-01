@@ -6,8 +6,8 @@ const protocol=require('../simulation/evaluation/2026-11/agent49-policy-protocol
 
 /** @param {string} fullName */
 function card(fullName){
-  const name=fullName.replace(/ (?:BKP|LTR|GRI|TEU|UNM|SIT|CRE|MEE|SVE)$/,'');
-  return {fullName,name,hp:210,
+  const name=fullName.replace(/ (?:BKP|LTR|GRI|TEU|UNM|SIT|CRE|MEE|SVE|PHF|BKT|FCO)$/,'');
+  return {fullName,name,set:null,setNumber:null,tags:[],hp:210,
     attacks:[{name:'Printed Attack',cost:['PSYCHIC','COLORLESS']}],
     powers:[{name:'Printed Ability'}]};
 }
@@ -607,4 +607,178 @@ test('setup masks face-down opposing Pokemon without reading physical names',()=
   state.phase=2;
   assert.throws(()=>actorObservation(state,0),
     /Read forbidden setup Active identity/);
+});
+
+
+test('v5 actor view preserves detached set/collector identity and printed tags without reading concealed cards',()=>{
+  const state=fixture();
+  const ownActive=state.players[0].active.getPokemonCard();
+  ownActive.set='UNM';
+  ownActive.setNumber='71';
+  ownActive.stage=2;
+  ownActive.tags=['GX','Tag Team'];
+  ownActive.subtypes=['Basic']; // synthetic legacy field is not native PokemonCard metadata
+  ownActive.cardType=[5,9,11]; // Psychic, Colorless, Dragon in pinned CardType
+  ownActive.retreat=[5,9];
+  ownActive.weakness=[{type:11,value:2}];
+  ownActive.resistance=[{type:9,value:-30}];
+  ownActive.attacks=[{name:'Psychic Infinity',cost:[5,9],damage:'200',
+    damageCalculation:null,text:null,gxAttack:false,barrage:false}];
+  state.players[0].ignoreAttackCostCardTypes=[5,11];
+  const ownEnergy=state.players[0].active.energies.cards[0];
+  ownEnergy.fullName='Psychic Energy CRE';
+  ownEnergy.set='CRE';
+  ownEnergy.setNumber='232';
+  const ownTool=state.players[0].active.tools[0];
+  ownTool.set='BKT';
+  ownTool.setNumber='137';
+  const ownHand=state.players[0].hand.cards[0];
+  ownHand.set='PHF';
+  ownHand.setNumber='92';
+  const ownDiscard=state.players[0].discard.cards[0];
+  ownDiscard.set='CRE';
+  ownDiscard.setNumber='140';
+  const ownStadium=card('Silent Lab PRC');
+  ownStadium.set='PRC';
+  ownStadium.setNumber='140';
+  state.players[0].stadium.cards=[ownStadium];
+  const ownLost=card('Fog Crystal CRE');
+  ownLost.set='CRE';
+  ownLost.setNumber='140';
+  state.players[0].lostzone.cards=[ownLost];
+  const ownSupporter=card('N NVI');
+  ownSupporter.set='NVI';
+  ownSupporter.setNumber='101';
+  state.players[0].supporter.cards=[ownSupporter];
+  const faceUpPrize=state.players[0].prizes[0];
+  faceUpPrize.faceUpPrize=true;
+  faceUpPrize.cards[0].set='TEU';
+  faceUpPrize.cards[0].setNumber='53';
+
+  const hiddenOpponentHand=state.players[1].hand.cards[0];
+  Object.defineProperties(hiddenOpponentHand,{
+    set:{get(){throw new Error('concealed opponent hand set was read');}},
+    setNumber:{get(){throw new Error('concealed opponent hand number was read');}}
+  });
+  const hiddenOpponentPrize=state.players[1].prizes[0].cards[0];
+  Object.defineProperties(hiddenOpponentPrize,{
+    set:{get(){throw new Error('face-down Prize set was read');}},
+    setNumber:{get(){throw new Error('face-down Prize number was read');}}
+  });
+
+  const view=actorObservation(state,0);
+  assert.deepEqual(view.ownHandIdentities,[{set:'PHF',setNumber:'92'}]);
+  assert.deepEqual(view.ownPublic.active.printingIdentity,{set:'UNM',setNumber:'71'});
+  assert.equal(view.ownPublic.active.printed.stage,2,
+    'native Stage enum remains separate and numeric');
+  assert.deepEqual(view.ownPublic.active.printed.subtypes,[],
+    'the pinned PokemonCard has no subtypes field; synthetic aliases are ignored');
+  assert.deepEqual(view.ownPublic.active.printed.types,['Psychic','Colorless','Dragon']);
+  assert.deepEqual(view.ownPublic.active.printed.retreatCost,['Psychic','Colorless']);
+  assert.deepEqual(view.ownPublic.active.printed.weakness,[{type:'Dragon',value:2}]);
+  assert.deepEqual(view.ownPublic.active.printed.resistance,[{type:'Colorless',value:-30}]);
+  assert.deepEqual(view.ownPublic.active.attacks[0].cost,['Psychic','Colorless']);
+  assert.deepEqual(view.ownPublic.publicTurnRestrictions.ignoreAttackCostCardTypes,
+    ['Psychic','Dragon']);
+  assert.deepEqual(view.ownPublic.active.printed.tags,['GX','Tag Team'],
+    'native Card.tags remains a distinct printed-tag channel');
+  assert.deepEqual(view.ownPublic.active.evolutionPrintingIdentities,
+    [{set:'UNM',setNumber:'71'}]);
+  assert.deepEqual(view.ownPublic.active.energyIdentities,
+    [{set:'CRE',setNumber:'232'}]);
+  assert.deepEqual(view.ownPublic.active.toolIdentities,
+    [{set:'BKT',setNumber:'137'}]);
+  assert.deepEqual(view.ownPublic.discardIdentities,
+    [{set:'CRE',setNumber:'140'}]);
+  assert.deepEqual(view.ownPublic.stadiumIdentities,
+    [{set:'PRC',setNumber:'140'}]);
+  assert.deepEqual(view.ownPublic.lostZoneIdentities,
+    [{set:'CRE',setNumber:'140'}]);
+  assert.deepEqual(view.ownPublic.resolvingSupporterIdentities,
+    [{set:'NVI',setNumber:'101'}]);
+  assert.deepEqual(view.ownPublic.prizeSlots[0],
+    {index:0,printing:'Gengar & Mimikyu-GX TEU',
+      printingIdentity:{set:'TEU',setNumber:'53'}});
+  assert.equal(view.opponentPublic.publicHandIdentities,null);
+  assert.deepEqual(view.opponentPublic.prizeSlots[0],{index:0},
+    'face-down Prize identity remains absent');
+  assert.doesNotThrow(()=>protocol.validateActorObservation(view,0,{requireCanonicalCardTypes:true}));
+
+  const legacyView=JSON.parse(JSON.stringify(view));
+  const stripV5=(value)=>{
+    if(Array.isArray(value)){for(const item of value)stripV5(item);return;}
+    if(!value||typeof value!=='object')return;
+    for(const key of Object.keys(value)){
+      if(key==='tags'||key==='printingIdentity'||key.endsWith('Identities')||
+          key==='evolutionPrintingIdentities'||key==='energyIdentities'||key==='toolIdentities'){
+        delete value[key];
+      }else stripV5(value[key]);
+    }
+  };
+  stripV5(legacyView);
+  legacyView.ownPublic.active.printed.types=[5,9,11];
+  legacyView.ownPublic.active.printed.retreatCost=[5,9];
+  legacyView.ownPublic.active.printed.weakness[0].type=11;
+  legacyView.ownPublic.active.printed.resistance[0].type=9;
+  legacyView.ownPublic.active.attacks[0].cost=[5,9];
+  legacyView.ownPublic.publicTurnRestrictions.ignoreAttackCostCardTypes=[5,11];
+  assert.doesNotThrow(()=>protocol.validateActorObservation(legacyView,0),
+    'v4 observations remain valid when additive v5 metadata is absent');
+
+  const misaligned=JSON.parse(JSON.stringify(view));
+  misaligned.ownHandIdentities.push({set:'PHF',setNumber:'93'});
+  assert.throws(()=>protocol.validateActorObservation(misaligned,0),
+    error=>error.code==='BAD_PRINTING_IDENTITY_ALIGNMENT');
+  const incomplete=JSON.parse(JSON.stringify(view));
+  incomplete.ownHandIdentities[0]={set:null,setNumber:'93'};
+  assert.throws(()=>protocol.validateActorObservation(incomplete,0),
+    error=>error.code==='INCOMPLETE_PRINTING_IDENTITY');
+  const forgedSubtype=JSON.parse(JSON.stringify(view));
+  forgedSubtype.ownPublic.active.printed.tags.push(42);
+  assert.throws(()=>protocol.validateActorObservation(forgedSubtype,0),
+    error=>error.code==='BAD_STRING_ARRAY');
+  const unknownCardType=JSON.parse(JSON.stringify(view));
+  unknownCardType.ownPublic.active.printed.types.push(53);
+  assert.throws(()=>protocol.validateActorObservation(unknownCardType,0,
+    {requireCanonicalCardTypes:true}),error=>error.code==='UNKNOWN_CARD_TYPE');
+});
+
+
+test('v5 actor printing identities are projected relative to physical seat one as well',()=>{
+  const state=fixture();
+  const ownHand=state.players[1].hand.cards[0];
+  ownHand.set='PHF';
+  ownHand.setNumber='92';
+  const ownActive=state.players[1].active.getPokemonCard();
+  ownActive.set='BKP';
+  ownActive.setNumber='57';
+  ownActive.stage=3;
+  ownActive.tags=[];
+  const hiddenOpponentHand=state.players[0].hand.cards[0];
+  Object.defineProperties(hiddenOpponentHand,{
+    set:{get(){throw new Error('seat-one concealed opponent hand set was read');}},
+    setNumber:{get(){throw new Error('seat-one concealed opponent hand number was read');}}
+  });
+  const view=actorObservation(state,1);
+  assert.deepEqual(view.ownHandIdentities,[{set:'PHF',setNumber:'92'}]);
+  assert.deepEqual(view.ownPublic.active.printingIdentity,{set:'BKP',setNumber:'57'});
+  assert.equal(view.ownPublic.active.printed.stage,3);
+  assert.deepEqual(view.ownPublic.active.printed.tags,[]);
+  assert.equal(view.opponentPublic.publicHandIdentities,null);
+  assert.doesNotThrow(()=>protocol.validateActorObservation(view,1,{requireCanonicalCardTypes:true}));
+});
+
+
+test('public opponent hand exposes only its matching public printing identities',()=>{
+  const state=fixture();
+  const visibleCard=card(\"Team Rocket's Handiwork FCO\");
+  state.players[1].hand.cards=[visibleCard];
+  visibleCard.set='FCO';
+  visibleCard.setNumber='112';
+  state.players[1].hand.isPublic=true;
+  const view=actorObservation(state,0);
+  assert.deepEqual(view.opponentPublic.publicHand,[\"Team Rocket's Handiwork FCO\"]);
+  assert.deepEqual(view.opponentPublic.publicHandIdentities,
+    [{set:'FCO',setNumber:'112'}]);
+  assert.doesNotThrow(()=>protocol.validateActorObservation(view,0,{requireCanonicalCardTypes:true}));
 });
