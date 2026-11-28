@@ -81,3 +81,8 @@ The zero-loss counts above are exact confidence-bound thresholds, not necessaril
 | 64 simultaneous opponent-seat cells | 0.05/64 | 3,019 | 4 | 81.2% |
 
 For comparison, the zero-loss thresholds (598, 1,290, and 1,428 respectively) have only 55.0%, 27.5%, and 24.0% power at a true 99.9% win rate. A confirmatory plan should therefore predeclare both its confidence requirement and its power alternative; otherwise the zero-loss table can be misread as a practical stopping rule. These figures are illustrative for (p=0.999), independent Bernoulli games, and the stated one-sided exact test; different true alternatives or dependence require recalculation.
+
+
+## Relationship to the live board's selected design
+
+This note is an **alternative IID Clopper–Pearson / Bonferroni design** for making simultaneous per-matchup or per-opponent-seat lower-bound claims. It does **not** replace the current `results/README.md` primary natural-protocol Design B: the balanced 64-stratum rank × candidate-physical-seat panel with 20 games per cell (1,280 total) and its predeclared exact heterogeneous-bound test, nor the separate 128-cell equal-start conditional sensitivity panel. The CP power table above applies only if the research decision is to use the stated per-cell exact-binomial lower-bound criterion under independent Bernoulli games. Do not mix the sample sizes, acceptance rules, or outcomes between these designs. Neither design has current qualified game data or establishes 99.5% strength; the chosen design and policy-competence gates must be fixed before confirmatory execution.
