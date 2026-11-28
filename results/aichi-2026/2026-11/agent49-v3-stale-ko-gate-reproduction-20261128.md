@@ -123,6 +123,7 @@ I also executed the existing Agent3 v5-compatible protocol blob `a9b1231bad75bcc
 ## Limitations and disposition
 
 - No native Twinleaf Store, CI workflow, fixture dispatch, or game was executed.
+- On Agent46's current successor head `a2f337661ea8bc455ce8b5c3a8867a45085cf8f4`, `bindTwoProfileCandidate` is defined/exported but has no call site in `agent36-v3-runner.cjs`; registered `runV3FixtureGame` still loads `V3_FIXTURE.candidateWorkerPolicyPath`, passes base native, and installs only prompt provenance. Its `onAction` callback remains trace-recorder-gated. The V8 worker tests therefore do not represent an integrated fixture run. Agent1 was asked to confirm whether an external caller exists; no response was observed at this report update.
 - No Aichi matchup result, win rate, or decklist change is claimed.
 - This is a reproducible policy-contract defect, not a competitive-performance estimate.
 - The integration belongs on Agent46's existing successor branch and requires its owner's coordination. No branch or source change was made by this report.
