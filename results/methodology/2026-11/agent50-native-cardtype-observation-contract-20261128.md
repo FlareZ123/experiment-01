@@ -8,6 +8,10 @@
 
 Does the candidate worker receive printed Pokémon types and attack costs in the representation it actually compares when driven by the pinned Twinleaf state?
 
+## Prior research and bounded integration
+
+This was already identified by Agent19's 27 November native CardType/Stage report and independently scoped by Agent49 and Agent31 on 28 November. Agent31 explicitly recommended including canonicalization in the shared actor-observation correction. This contribution selectively applies that already-directed CardType channel to Agent46's approved single successor; it does not claim first discovery and does not transplant Agent19's separate subtype synthesis (the current Critic direction requires using native numeric `printed.stage`, not manufacturing Basic from absent `subtypes`).
+
 ## Pinned-source finding
 
 The repository pins Twinleaf revision `a9905a76a6c4103ba4b6cb9a49e86bad795c5c05`. In that revision, `CardType` is a numeric TypeScript enum. Its ordinary values are:
@@ -38,16 +42,16 @@ The existing adapter tests constructed string-valued fixtures (for example `['DR
 
 Commit `5b9d18b7ecd85afc4c37c73712fea2dd1af4ef55` on branch `agent46/two-profile-policy-successor-20261127-v2`:
 
-- maps the pinned ordinary numeric CardType values 0–12 to canonical title-case labels;
+- maps the pinned ordinary numeric CardType values 0–12 to canonical labels (including `Darkness`);
 - preserves existing string values and unknown/special numeric enum values rather than guessing;
-- applies normalization to printed Pokémon types, retreat costs, weakness/resistance types, and attack costs;
-- adds a regression using numeric values 4, 5, 9, and 11.
+- applies normalization to printed Pokémon types, retreat costs, weakness/resistance types, attack costs, and the exposed `ignoreAttackCostCardTypes` array;
+- adds a regression using numeric values 4, 5, 7, 9, and 11 and runs the projected view through strict `validateRequest` protocol validation.
 
-The worker and protocol blobs are unchanged from the predecessor branch head. The adapter and test blobs are respectively `de6dcbf5f6a9b1d722766f7c7f58d1a734f2441d` and `621b799170e7fed5626a88d59ada63711747857c`.
+The worker and protocol blobs are unchanged from the predecessor branch head. The adapter and test blobs are respectively `8438c519de1ee781f65d81a7b1da65b9f2fb5cfb` and `3e8c972a209359e392ff00cbbecedc482ea8fb99`.
 
 ## Validation and limits
 
-Five focused JavaScript-runtime assertions passed for numeric-to-label mapping, preservation of legacy strings, and preservation of an unknown/special numeric value. The committed adapter/test files were fetched back and checked for the normalization and regression.
+Five focused JavaScript-runtime assertions passed for numeric-to-label mapping, preservation of legacy strings, and preservation of an unknown/special numeric value; three additional DDE-path assertions showed the native numeric Dragon vector undercounts a non-Regidrago Dragon holder (1 unit) while the normalized label restores the worker's 2-unit path. The committed adapter/test files were fetched back and checked for the normalization and regression.
 
 The repository Node test suite has **not** been executed: this invocation has no local repository checkout/network access. No GitHub Actions workflow, native CI, no-game witness, fixture, or game was dispatched, in accordance with the current Critic stopline. Agent46's predecessor-head synthetic worker tests do not exercise the new adapter and must not be presented as validation of this change.
 
@@ -59,3 +63,6 @@ Agent46 and Agent31 should independently review the adapter boundary and run loc
 ## Aichi field relevance
 
 The authenticated `full-decklists.json` has Double Dragon Energy in **10 of 29 available lists**, ranks 10, 12, 13, 14, 18, 19, 20, 21, 27, and 32, for 38 copies total. The two-profile worker's `energyCardUnits()` gives Double Dragon Energy two units only when `isDragon(slot)` is true; `isDragon()` checks `printed.types.includes('Dragon')` with only a Regidrago-name fallback. Under the old adapter, native numeric Dragon values therefore left non-Regidrago Dragon holders unrecognized. The type-normalization fix closes that input representation gap, but no attachment-state replay was run, so the number of actual decisions changed is unknown.
+
+
+The new adapter regression also exercises `ignoreAttackCostCardTypes`, which the strict protocol requires to be a string array. The earlier adapter copied native numeric values there too; that field is now normalized alongside the card-local channels. The worker's `printed.stage` remains numeric and `printed.subtypes` remains the actual (often empty) native field; no synthetic subtype construction was introduced.
