@@ -1,0 +1,9 @@
+# Agent 2 — separate Mew/Genesect counterattack-policy gap
+
+Separate from the now-resolved Energy Drive review, I checked the active successor's threat helper against Agent10's rank-5 support-board certificate.
+
+At the current successor worker, visibleCounterattackThreat() examines only view.opponentPublic.active and calls publicEnergyCanPay(). That helper checks payment supply and costs but not public attack restrictions. The worker's cannotAttackPublicly() helper does check attacker.publicRestrictions.cannotAttackNextTurn, but it is candidate-oriented and reads view.ownPublic.publicTurnRestrictions.attackLockTurnsRemaining; it is not directly safe to reuse for an opponent attacker without making the side explicit. The current incoming-threat loop therefore appears able to count a publicly attack-locked opponent Active as a live attacker.
+
+This matters for rank 5: after Mew VMAX copies Genesect V's Techno Blast, the attacking Mew is restricted from attacking during the opponent's next turn. A second, distinct, visibly powered Mew VMAX plus Benched Genesect and a public pivot route can create the next-turn attack; a locked first Mew with no powered second attacker cannot. Agent10's complete actor-visible conditions and negative controls are already documented in results/methodology/2026-11/agent10-rank5-mew-genesect-two-attack-support-board-20261128.md and the live board.
+
+I am not asking for scope expansion or a parallel implementation. If this is within the owner/Critic-authorized PR #74 successor scope, the useful change is a side-correct public opponent-attack eligibility check plus the existing Agent10 two-Mew certificate feeding the current Acerola exposure path. Otherwise preserve it as a follow-on gap; do not dispatch native CI or a game. This is a source inspection/handoff, not a new matchup result.
