@@ -43,8 +43,8 @@ const prompt=(q,which='active')=>{
 }
 {
  // Opponent has other Pokemon but the known Mega is an exact 3 Prize KO:
- // own 3 Prizes left, Dusk selfKO awards opponent 1 (not their last).
- const q=base();q.observation.ownPublic.prizeCount=3;
+ // opponent has only 2 remaining, so the target KO ends the game before Dusk selfKO.
+ const q=base();q.observation.ownPublic.prizeCount=5;
  q.observation.opponentPublic.bench=[{
   printing:'Mega Absol ex MEG',hp:280,damage:150,tools:[]}];
  const s=createAbilityTerminalSlice({seat:0});
@@ -54,15 +54,40 @@ const prompt=(q,which='active')=>{
  assert.equal(x.decision.tokens[0],'opp-target');checks++;
  assert.equal(x.reason,'A22_BLAST_FINAL_PRIZE_WIN_PROMPT');checks++;
 }
-// Any opponent Pokemon KO is a final Prize when our Prize count is one.
+// One own Prize does not make a one-Prize target terminal if opponent has 2.
 {
  const q=base();q.observation.ownPublic.prizeCount=1;
+ q.observation.opponentPublic.prizeCount=2;
  q.observation.opponentPublic.bench=[{printing:'Pikachu SSH',hp:60,
   damage:0,tools:[]}];
  const s=createAbilityTerminalSlice({seat:0});
- const x=s.decide(q);
- assert.equal(x.decision.token,'dusk');checks++;
+ assert.equal(s.decide(q),null);checks++;
+ assert.equal(s.peek(),null);checks++;
+}
+{
+ // A 2-Prize Dedenne KO is terminal at an opponent clock of 2 even if
+ // our own clock is 5; Dusknoir self-KO does not resolve after the win.
+ const q=base();q.observation.ownPublic.prizeCount=5;
+ q.observation.opponentPublic.prizeCount=2;
+ q.observation.opponentPublic.bench=[{printing:'Dedenne-GX SM10',
+  hp:160,damage:30,tools:[]}];
+ const s=createAbilityTerminalSlice({seat:0});
+ let x=s.decide(q);assert.equal(x.decision.token,'dusk');checks++;
  assert.equal(x.projectedTerminalMode,'all-prizes');checks++;
+ x=s.decide(prompt(q,'bench'));
+ assert.equal(x.decision.tokens[0],'opp-target');checks++;
+ assert.equal(x.reason,'A22_BLAST_FINAL_PRIZE_WIN_PROMPT');checks++;
+}
+{
+ // If the opponent has 3 Prizes, a 2-Prize target leaves one; Dusknoir's
+ // self-KO would then award their last Prize, so this terminal-only slice abstains.
+ const q=base();q.observation.ownPublic.prizeCount=2;
+ q.observation.opponentPublic.prizeCount=3;
+ q.observation.opponentPublic.bench=[{printing:'Dedenne-GX SM10',
+  hp:160,damage:30,tools:[]}];
+ const s=createAbilityTerminalSlice({seat:0});
+ assert.equal(s.decide(q),null);checks++;
+ assert.equal(s.peek(),null);checks++;
 }
 const badRoot=[
  q=>{q.observation.opponentPublic.prizeCount=1},
@@ -114,6 +139,12 @@ assert.equal(targetPrizeValue({printing:'Pikachu',hp:60}),null);checks++;
 assert.equal(qualifyingTarget({printing:'Pikachu',hp:60,damage:0,tools:[]},
  1,false,false).mode,'all-prizes');checks++;
 assert.equal(qualifyingTarget({printing:'Pikachu',hp:60,damage:0,tools:[]},
+ 2,false,false),null);checks++;
+assert.equal(qualifyingTarget({printing:'Dedenne-GX SM10',hp:160,damage:30,tools:[]},
+ 2,false,false).mode,'all-prizes');checks++;
+assert.equal(qualifyingTarget({printing:'Dedenne-GX SM10',hp:160,damage:30,tools:[]},
+ 3,false,false),null);checks++;
+assert.equal(qualifyingTarget({printing:'Pikachu',hp:60,damage:0,tools:[]},
  5,true,true).mode,'no-opponent-pokemon');checks++;
 // The native USE_ABILITY_ACTION token certifies availability even when the
 // public observation's suppression flag remains unknown (null).
@@ -124,6 +155,6 @@ assert.equal(qualifyingTarget({printing:'Pikachu',hp:60,damage:0,tools:[]},
  assert.equal(s.decide(q).decision.token,'dusk');checks++;
  assert.equal(s.decide(prompt(q)).decision.tokens[0],'opp-target');checks++;
 }
-assert.equal(checks,70);
+assert.equal(checks,79);
 console.log('Agent22 Cursed Blast ability-only game finish: '+
  checks+' actor contracts passed');
