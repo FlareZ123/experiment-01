@@ -637,9 +637,9 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
   state.players[0].stadium.cards=[ownStadium];
   const ownLost=card('Fog Crystal CRE');
   ownLost.set='CRE';
-  ownLost.setNumber='125';
+  ownLost.setNumber='140';
   state.players[0].lostzone.cards=[ownLost];
-  const ownSupporter=card('N');
+  const ownSupporter=card('N NVI');
   ownSupporter.set='NVI';
   ownSupporter.setNumber='101';
   state.players[0].supporter.cards=[ownSupporter];
@@ -723,23 +723,23 @@ test('v5 actor view preserves detached set/collector identity and printed tags w
 test('v5 actor printing identities are projected relative to physical seat one as well',()=>{
   const state=fixture();
   const ownHand=state.players[1].hand.cards[0];
-  ownHand.set='FCO';
-  ownHand.setNumber='112';
+  ownHand.set='PHF';
+  ownHand.setNumber='92';
   const ownActive=state.players[1].active.getPokemonCard();
-  ownActive.set='SIT';
-  ownActive.setNumber='62';
+  ownActive.set='BKP';
+  ownActive.setNumber='57';
   ownActive.stage=3;
-  ownActive.tags=['V'];
+  ownActive.tags=[];
   const hiddenOpponentHand=state.players[0].hand.cards[0];
   Object.defineProperties(hiddenOpponentHand,{
     set:{get(){throw new Error('seat-one concealed opponent hand set was read');}},
     setNumber:{get(){throw new Error('seat-one concealed opponent hand number was read');}}
   });
   const view=actorObservation(state,1);
-  assert.deepEqual(view.ownHandIdentities,[{set:'FCO',setNumber:'112'}]);
-  assert.deepEqual(view.ownPublic.active.printingIdentity,{set:'SIT',setNumber:'62'});
+  assert.deepEqual(view.ownHandIdentities,[{set:'PHF',setNumber:'92'}]);
+  assert.deepEqual(view.ownPublic.active.printingIdentity,{set:'BKP',setNumber:'57'});
   assert.equal(view.ownPublic.active.printed.stage,3);
-  assert.deepEqual(view.ownPublic.active.printed.tags,['V']);
+  assert.deepEqual(view.ownPublic.active.printed.tags,[]);
   assert.equal(view.opponentPublic.publicHandIdentities,null);
   assert.doesNotThrow(()=>protocol.validateActorObservation(view,1));
 });
