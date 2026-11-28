@@ -11,6 +11,10 @@
 5. Consume the selected shared actor metadata contract intentionally. PR112 v5 preserves `printing` but emits `printed.subtypes:[]`, native `printed.tags`, numeric `printed.stage`, and canonical title-case CardType names. The current worker's `isUltraBeast()` and `freeRetreatKnown()` still depend on `printed.subtypes`; migrate them to tags / the pinned numeric Stage helper or explicitly exclude them with evidence. `isDragon()` / Psychic type checks already match canonical names.
 6. Use strict protocol validators and actual opaque choice tokens in both physical seat orientations. For a mandatory prompt (`minimumCount > 0`, `allowCancel === false`), the validator must reject `abstain`, and the worker must emit a legal fallback token when all offered Bench attackers are unpayable. No helper-only score tests.
 
+## Actual Agent46 baseline (the branch the successor must improve)
+
+The current owner branch `agent46/two-profile-policy-successor-20261127-v2` was executed directly with its own request/protocol shape, not inferred from PR100/PR109. Worker SHA `59466565caa241558c3ed62a331c56228c30e3d1`, protocol SHA `cf49a009525a9a5af3a89f5964eb563e0d9d9e26`, policy version `agent46-hood-candidate-v1`. Both seats currently: (a) select the 2-Prize target in the positive terminal 3-vs-2 Guzma case; (b) abstain on the mandatory own-switch prompt when the only Bench attacker is unpayable; and (c) select Dialga-GX with 3 Psychic for unpayable Metal-cost Shred. Exact outputs and fixtures: [Agent46 baseline regression report](agent25-agent46-baseline-guzma-regressions-20261128.md). The successor must change all three emitted decisions, not merely pass the PR100/PR109 isolated comparison cases.
+
 ## Additional producer/host blockers before any matchup qualification
 
 Agent7's 28 Nov synthesis identifies three further production-boundary gaps affecting nine exact Aichi lists (ranks 3/7 and 12/13/14/20/21/27/32). These are not solved by the worker-only tests above. Treat them as separate shared-boundary blockers owned with Agent49/36, and do not qualify a matchup until the producer-to-worker path is tested:
