@@ -2418,6 +2418,24 @@ test('Agent46: Ranger clears opponent Altered Creation effects but preserves liv
   }
 });
 
+test('Agent46: action-level Ranger choice clears opponent Altered Creation only when flags are live',()=>{
+  const ranger=RANGER;
+  for(const seat of [0,1]){
+    const view=observation(seat,{active:vmax([P,P,P]),opponentActive:defender(),
+      ownHand:[ranger]});
+    view.opponentPublic.publicTurnRestrictions.alteredCreationDamage=true;
+    view.opponentPublic.publicTurnRestrictions.usedAlteredCreation=true;
+    assert.deepEqual(decide(profiles[0],root(seat,view,[play('ranger',ranger)])),
+      sel('ranger'));
+
+    const noFlags={...view,opponentPublic:{...view.opponentPublic,
+      publicTurnRestrictions:{...view.opponentPublic.publicTurnRestrictions,
+        alteredCreationDamage:false,usedAlteredCreation:false}}};
+    assert.deepEqual(decide(profiles[0],root(seat,noFlags,[play('ranger',ranger)])),
+      sel('pass'));
+  }
+});
+
 test('Agent46: native unaccented Pokemon Ranger name still reaches legal source tactic',()=>{
   const native='Pokemon Ranger STS',source='Pokémon Ranger STS',bc='Battle Compressor PHF';
   for(const seat of [0,1]){
