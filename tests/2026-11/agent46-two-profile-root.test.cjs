@@ -906,10 +906,10 @@ paired('Mandatory KO promotion selects funded counterattacker and rejects wrong 
   // An engine promotion has no Active to replace. Do not mistake a switching
   // or arbitrary target prompt for mandatory replacement.
   view.ownPublic.active=bait;
-  assert.equal(decide(profile,req).kind,'abstain');
+  assert.throws(()=>decide(profile,req),/ABSTAIN_NOT_ALLOWED_FOR_MANDATORY_PROMPT/);
   view.ownPublic.active=null;
   req.prompt.choices[1].publicMetadata.ownerSeat='opponent';
-  assert.equal(decide(profile,req).kind,'abstain');
+  assert.throws(()=>decide(profile,req),/ABSTAIN_NOT_ALLOWED_FOR_MANDATORY_PROMPT/);
   req.prompt.choices[1].publicMetadata.ownerSeat='actor';
   req.prompt.publicMetadata.allowCancel=true;
   assert.equal(decide(profile,req).kind,'abstain');
