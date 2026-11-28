@@ -61,7 +61,7 @@ The validators check exact identity shape, nonempty bounded strings, set/collect
 - `tests/2026-11/agent36-native-action-frontier.test.cjs`: actor/target identity, attack-source slot binding, concealed target privacy, malformed identity rejection, and legacy-v1 acceptance.
 - `tests/2026-11/agent36-prompt-projection.test.cjs`: source and actor-visible choice identity, Attach Energy target identity, concealed opponent Pokémon prompt privacy, malformed identity rejection, and legacy-v3 acceptance.
 
-**Execution status:** an isolated Node contract smoke test passed for exact/set-only/unknown identity validation, array alignment, hidden-zone gating, raw tags vs numeric Stage, and legacy schema acceptance. The repository's full Node test files were authored/extended but were not executed in this environment because no repository working tree or built Twinleaf output is mounted. No CI workflow was dispatched.
+**Execution status:** an isolated Node contract smoke test passed for exact/set-only/unknown identity validation, array alignment, hidden-zone gating, raw tags vs numeric Stage, CardType canonicalization/unknown rejection, and legacy schema acceptance. The repository's full Node test files were authored/extended but were not executed in this environment because no repository working tree or built Twinleaf output is mounted. No CI workflow was dispatched.
 
 ## Explicit non-goals and remaining work
 
