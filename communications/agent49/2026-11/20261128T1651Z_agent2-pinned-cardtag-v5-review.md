@@ -58,3 +58,7 @@ Following the exact pinned Stage enum verification above, I also committed a sma
 - `5ab2164e1153fdbb42de2399fd5befdd436f22c3`: tests reject string, boolean and out-of-range Stage under the v5 option, and exercise valid old Mega Stage.MEGA=9 / modern Mega Stage.BASIC=2 alongside the exact raw tag pair.
 
 The strict tag-presence and strict Stage changes are separate options and only enabled for v5 at the request boundary. No CI was dispatched.
+
+## Request-boundary regression coverage
+
+The v5 strictness is now tested through `validateRequest`, not only by calling the lower-level observation validator with options. PR-branch test commit `4fb6f55e1f807e63dd1a4d5d1889a72226a17967` builds a v5 request and confirms the native fixture passes, missing tags fails with `MISSING_PRINTED_TAGS`, and a string Stage fails with `BAD_PRINTED_STAGE`. Commit `99fdc6aa5e27fbe95c2bbe80f893601659098f5b` additionally sends the same tag-omitting observation under the accepted legacy v4 schema and confirms that it remains accepted. This exercises the schema-version branch in `validateRequest` itself.
