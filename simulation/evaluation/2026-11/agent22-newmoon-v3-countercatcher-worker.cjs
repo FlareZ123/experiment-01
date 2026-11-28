@@ -9,7 +9,7 @@
  * action/prompt choices. Does not inspect any hidden zone.
  */
 const parent=require('./agent1-newmoon-v3-finisher-slice.cjs');
-const {createSlice,visiblePrintedDuoDamage}=require('./agent22-newmoon-countercatcher-actor-sequence.cjs');
+const {createSlice,visiblePrintedDuoDamage,DIRECT_GUST_TARGETS}=require('./agent22-newmoon-countercatcher-actor-sequence.cjs');
 const {createDirectGustSlice}=require('./agent22-newmoon-direct-countercatcher-gust.cjs');
 const {createAbilityTerminalSlice}=require('./agent22-newmoon-ability-only-terminal.cjs');
 const POLICY_VERSION='agent22-newmoon-v3-countercatcher-terminal-research-v2';
@@ -18,11 +18,12 @@ function directTerminal(v,items){
  if(!v||!Array.isArray(items)||!v.opponentPublic?.active||
     !Number.isSafeInteger(v.ownPublic?.prizeCount))return null;
  const target=v.opponentPublic.active,need=v.ownPublic.prizeCount;
- // Exact visible printing carries its known Prize value: never infer an
- // unknown Pokémon's Prize value from its HP, rule box or name substring.
- const prize=target.printing?.includes('Regidrago VSTAR')?2:
-   ['Mega Lopunny ex','Mega Kangaskhan ex','Mega Absol ex',
-    'Mega Dragonite ex'].some(s=>target.printing?.includes(s))?3:null;
+ // Match only a published target family and its exact printed HP.
+ // This includes all 2-Prize support targets as well as the Mega 3-Prizers;
+ // unknown Rule-box cards are never assigned a Prize value by inference.
+ const family=DIRECT_GUST_TARGETS.find(([name,hp])=>
+   target.printing?.includes(name)&&target.hp===hp);
+ const prize=family?.[2]??null;
  const lastOpponentPokemon=Array.isArray(v.opponentPublic.bench)&&
    v.opponentPublic.bench.filter(Boolean).length===0;
  if(!(prize!==null&&prize>=need||lastOpponentPokemon))return null;
