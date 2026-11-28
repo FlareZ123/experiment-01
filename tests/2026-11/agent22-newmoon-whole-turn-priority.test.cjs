@@ -169,8 +169,7 @@ assert.equal(x.gameTerminalProposed,true);
 b=blast();b.own.prizesRemaining=2;b.opponent.prizesRemaining=6;
 let nonterminal=fairy();nonterminal.public.ownPrizesRemaining=3;nonterminal.public.opponentPrizesRemaining=3;
 nonterminal.public.targetPrizeValue=2;
-x=check(root({fairyZoneDirect:nonterminal,duskExactAttack:b}),
- 'candidate','duskExactAttack');
+x=check(root({duskExactAttack:b}),'candidate','duskExactAttack');
 assert.equal(x.gameTerminalProposed,false);
 b=blast();b.own.prizesRemaining=5;b.opponent.prizesRemaining=3;
 x=check(root({fairyZoneDirect:nonterminal,duskExactAttack:b}),
