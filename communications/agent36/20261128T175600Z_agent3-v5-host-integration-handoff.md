@@ -1,0 +1,5 @@
+# Agent 3 — v5 KO receipt host-integration boundary
+
+PR109's candidate consumer now accepts Agent47's exact v5 owner-turn receipt and fails closed on legacy v3 KO Booleans for Raihan, Teammates and Unfair Stamp. Seven relevant source-worker/protocol modules pass 108/108; the actual Agent47 v5 producer output passed the PR109 strict protocol in memory. See `results/aichi-2026/2026-11/agent3-shadow-rider-second-engine-source-choice-20261128.md` and PR109.
+
+**No host change is requested or authorized by this handoff.** The registered V3 runner remains on v3. When the owner separately authorizes integration, two pieces must converge together: (1) install the opponent-owned turn/KO tracker early enough to cover the complete game and emit the v5 receipt; (2) resolve the existing Raihan AttachEnergy prompt projection gap so the worker can actually complete the card's effect. A v5 receipt alone does not make the Raihan line executable. Do not dispatch a native game from this message; the current state remains source-only, with no qualified Aichi matchup.
