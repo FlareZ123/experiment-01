@@ -90,14 +90,21 @@ b=fairy();b.public.totalHp=b.public.remainingHp=370;b.own.gxAlreadyUsed=false;
 b.combat.offers=[offer('Miraculous Duo-GX','Basic',200)];
 x=check(root({fairyZoneDirect:b,duskExactAttack:blast()}),'candidate','fairyZoneDirect');
 assert.equal(x.firstAction.name,'Miraculous Duo-GX');
-const terminal={public:{ownPrizesRemaining:2,opponentPrizesRemaining:3,
+const terminal={public:{ownPrizesRemaining:5,opponentPrizesRemaining:2,
  targets:[{token:'enemy-vstar',remainingHp:100,prizeValue:2,abilityCountersApply:true}]},
  own:{benchedDusknoirReady:true},
  combat:{abilityLegal:true,abilityNotSuppressed:true,reactiveEffectsResolved:true}};
 x=check(root({duskTerminalBlast:terminal,duskExactAttack:blast(),
  guzmaHala:gh()}),'candidate','duskTerminalBlast');
 assert.equal(x.firstAction.targetToken,'enemy-vstar');
-assert.equal(x.entry.projectedOwnPrizesAfterKO,0);
+assert.equal(x.entry.projectedOwnPrizesAfterKO,5);
+assert.equal(x.entry.projectedOpponentPrizesAfterTargetKO,0);
+const wrongPrize=JSON.parse(JSON.stringify(terminal));
+wrongPrize.public.ownPrizesRemaining=2;
+wrongPrize.public.opponentPrizesRemaining=3;
+x=check(root({duskTerminalBlast:wrongPrize,guzmaHala:gh()}),
+ 'candidate','guzmaHala');
+assert.equal(x.gameTerminalProposed,false);
 // Single opposing Active is a separate win condition even with five Prizes
 // remaining: the opponent has no Pokemon to promote after the Ability KO.
 const solo={public:{ownPrizesRemaining:5,opponentPrizesRemaining:3,
@@ -109,7 +116,9 @@ const solo={public:{ownPrizesRemaining:5,opponentPrizesRemaining:3,
 x=check(root({duskTerminalBlast:solo,guzmaHala:gh()}),
  'candidate','duskTerminalBlast');
 assert.equal(x.entry.terminalMode,'no-opponent-pokemon');
-assert.equal(x.entry.projectedOwnPrizesAfterKO,3);
+assert.equal(x.entry.projectedOwnPrizesAfterKO,5);
+assert.equal(x.entry.projectedOpponentPrizesAfterTargetKO,1);
+assert.equal(x.entry.opponentNoPokemonAfterKO,true);
 let ss=JSON.parse(JSON.stringify(solo));ss.public.opponentBenchCount=1;
 check(root({duskTerminalBlast:ss,guzmaHala:gh()}),'candidate','guzmaHala');
 ss=JSON.parse(JSON.stringify(solo));ss.public.opponentPrizesRemaining=1;
@@ -118,7 +127,7 @@ ss=JSON.parse(JSON.stringify(solo));delete ss.public.opponentBenchCount;
 check(root({duskTerminalBlast:ss,guzmaHala:gh()}),'candidate','guzmaHala');
 
 const counter=()=>({public:{ownPrizesRemaining:3,opponentPrizesRemaining:3,
- benchTargets:[{token:'bench-mega',remainingHp:330,prizeValue:3,
+ benchTargets:[{token:'bench-mega',remainingHp:330,prizeValue:2,
  blastCountersApply:true,attackOptions:[{name:'Miraculous Duo-GX',
  sourceToken:'active-mew',damageAfterAllEffects:200,paidAfterSelfKo:true,
  legalAfterGust:true,sourceProvenanceCertified:true,
@@ -129,16 +138,16 @@ const counter=()=>({public:{ownPrizesRemaining:3,opponentPrizesRemaining:3,
  combat:{cursedBlastLegal:true,cursedBlastCountersApply:true,
  reactiveEffectsAccountedFor:true,counterCatcherPostKOAllowed:true,
  allPostGustEffectsCertified:true}});
-// A non-terminal direct Dragon OHKO gains only two of our three remaining
-// Prizes; by contrast Dusk -> Counter Catcher -> 3 Prize gust is a win now.
-b=fairy();b.public.ownPrizesRemaining=3;b.public.targetPrizeValue=2;
+// A non-terminal direct Dragon OHKO gains only two of the opponent's three
+// remaining Prizes; after Dusk self-KO, a 2-Prize gust takes their final two.
+b=fairy();b.public.ownPrizesRemaining=3;b.public.opponentPrizesRemaining=3;b.public.targetPrizeValue=2;
 x=check(root({fairyZoneDirect:b,duskCounterCatcher:counter()}),
  'candidate','duskCounterCatcher');
 assert.equal(x.gameTerminalProposed,true);
 assert.equal(x.entry.targetToken,'bench-mega');
 assert.equal(x.continuation.length,3);
 // If the same paid attack takes our final Prizes, save Dusknoir and GX slot.
-b=fairy();b.public.ownPrizesRemaining=2;b.public.targetPrizeValue=2;
+b=fairy();b.public.ownPrizesRemaining=2;b.public.opponentPrizesRemaining=2;b.public.targetPrizeValue=2;
 x=check(root({fairyZoneDirect:b,duskCounterCatcher:counter()}),
  'candidate','fairyZoneDirect');
 assert.equal(x.gameTerminalProposed,true);
@@ -157,9 +166,13 @@ x=check(root({fairyZoneDirect:b,duskTerminalBlast:terminal}),
 assert.equal(x.gameTerminalProposed,true);
 // Proposed 130 + paid Night Watch taking last two Prizes beats nonterminal
 // Rondo and retains first-action requirement to recheck after the self-KO.
-b=blast();b.own.prizesRemaining=2;
-let nonterminal=fairy();nonterminal.public.ownPrizesRemaining=3;
+b=blast();b.own.prizesRemaining=2;b.opponent.prizesRemaining=6;
+let nonterminal=fairy();nonterminal.public.ownPrizesRemaining=3;nonterminal.public.opponentPrizesRemaining=3;
 nonterminal.public.targetPrizeValue=2;
+x=check(root({fairyZoneDirect:nonterminal,duskExactAttack:b}),
+ 'candidate','duskExactAttack');
+assert.equal(x.gameTerminalProposed,false);
+b=blast();b.own.prizesRemaining=5;b.opponent.prizesRemaining=3;
 x=check(root({fairyZoneDirect:nonterminal,duskExactAttack:b}),
  'candidate','duskExactAttack');
 assert.equal(x.gameTerminalProposed,true);
@@ -172,5 +185,5 @@ assert.equal(x.gameTerminalProposed,false);
 x=check(root({fairyZoneDirect:{unsupported:true},
  duskCounterCatcher:counter()}),'unsupported');
 assert.equal(x.firstUnresolvedBranch,'fairyZoneDirect');
-assert.equal(count,30);
+assert.equal(count,32);
 console.log('Agent22 whole-turn composite: '+count+' synthetic contracts passed');
