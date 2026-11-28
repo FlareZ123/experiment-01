@@ -316,8 +316,11 @@ function boardAbilityStatus(view, abilityName) {
   return false;
 }
 
+// Native Twinleaf Stage.BASIC is numeric 2; PR94 canonicalizes it to 'BASIC'.
+// Metadata v5 intentionally leaves printed.subtypes empty; never infer Basic.
 function isBasicPokemon(slot) {
-  return (slot?.printed?.subtypes ?? []).includes('Basic');
+  const stage=slot?.printed?.stage;
+  return stage===2||stage==='BASIC';
 }
 
 function isFuturePokemon(slot) {
@@ -589,7 +592,8 @@ function effectiveAbilityStatus(slot, abilityName, seat, view) {
   if (stadiumSuppression === null) return null;
 
   const resolution = resolveAbilityLockSources(view);
-  let unknown = resolution.unknown;
+  // A missing/unknown suppression row is not evidence that an Ability is live.
+  let unknown = direct === null || resolution.unknown;
   for (const source of resolution.active) {
     const suppresses = abilityLockSourceSuppressesTarget(source, seat, slot, view);
     if (suppresses === true) return false;
@@ -607,7 +611,8 @@ function fairyZoneHolderStatus(view, holderSeat, holder) {
   if (stadiumSuppression === null) return null;
 
   const resolution = resolveAbilityLockSources(view);
-  let unknown = resolution.unknown;
+  // A missing/unknown suppression row is not evidence that an Ability is live.
+  let unknown = direct === null || resolution.unknown;
   for (const source of resolution.active) {
     const suppresses = abilityLockSourceSuppressesTarget(
       source, holderSeat, holder, view);
@@ -683,18 +688,27 @@ function zeroPrizeTrainerDoll(slot){
     /^Snorlax Doll PAR(?: |$)/.test(printing);
 }
 function prizeLiability(slot) {
-  if (!slot) return 1;
+  if(!slot)return 1;
   if(zeroPrizeTrainerDoll(slot))return 0;
-  const subtypes = slot.printed?.subtypes ?? [];
-  const printing = slot.printing ?? '';
-  if (subtypes.some(value => ['VMAX', 'V-UNION', 'TAG TEAM'].includes(value)) ||
-      hasName(printing, 'VMAX') || hasName(printing, 'V-UNION') ||
-      hasName(printing, ' & ') && hasName(printing, '-GX') ||
-      /^Mega .+ ex(?: |$)/.test(printing) ||
-      (subtypes.includes('MEGA')&&subtypes.includes('ex'))) return 3;
-  if (subtypes.some(value => ['ex', 'EX', 'GX', 'V', 'VSTAR'].includes(value)) ||
-      hasName(printing, '-EX') || hasName(printing, '-GX') || / ex(?: |$)/.test(printing) ||
-      / V(?: |$)/.test(printing) || / VSTAR(?: |$)/.test(printing)) return 2;
+  const subtypes=slot.printed?.subtypes??[],tags=slot.printed?.tags??[];
+  const stage=slot.printed?.stage??null,printing=slot.printing??'';
+  // Native CardTags preserve the old Mega EX / modern Mega ex distinction.
+  const modernMegaEx=tags.includes('Mega ex')&&tags.includes('ex');
+  const printedMegaEx=/^Mega\s+.+\sex(?:\s|$)/i.test(printing);
+  const tagTeam=(tags.includes('Tag Team')&&tags.includes('GX'))||
+    (tags.includes('TAG TEAM')&&tags.includes('GX'))||
+    (subtypes.includes('TAG TEAM')&&subtypes.includes('GX'))||
+    (printing.includes(' & ')&&/-GX(?:\s|$)/i.test(printing));
+  // Static printed award only; dynamic Prize modifiers remain state-dependent.
+  if(subtypes.some(v=>['VMAX','V-UNION','TAG TEAM','Mega Evolution ex','Mega ex'].includes(v))||
+    stage===5||stage===7||stage==='VMAX'||stage==='V-UNION'||
+    tags.includes('VMAX')||tags.includes('V-UNION')||modernMegaEx||printedMegaEx||tagTeam||
+    /\sVMAX(?:\s|$)/i.test(printing)||/\sV-UNION(?:\s|$)/i.test(printing)||
+    (subtypes.includes('MEGA')&&subtypes.includes('ex')))return 3;
+  if(subtypes.some(v=>['ex','EX','GX','V','VSTAR'].includes(v))||
+    stage===6||stage==='VSTAR'||tags.some(v=>['ex','EX','GX','V','VSTAR'].includes(v))||
+    /-(?:EX|GX)(?:\s|$)/i.test(printing)||/\sex(?:\s|$)/i.test(printing)||
+    /\sV(?:STAR)?(?:\s|$)/i.test(printing))return 2;
   return 1;
 }
 
@@ -706,8 +720,9 @@ function parseDamage(value) {
 }
 
 function isUltraBeast(slot) {
-  return Boolean(slot?.printed?.subtypes?.includes('Ultra Beast') ||
-    hasName(slot?.printing, 'Ultra Beast'));
+  const tags=slot?.printed?.tags??[];
+  return Boolean(tags.includes('Ultra Beast')||slot?.printed?.subtypes?.includes('Ultra Beast')||
+    hasName(slot?.printing,'Ultra Beast'));
 }
 
 function dimensionValleyStatus(view) {
@@ -2544,23 +2559,45 @@ function choosePokemonRecipient(view, prompt, receipt=null, profile=null) {
   } else if (effectName === 'Acerola' && actorChoices.length > 0) {
     ranked=actorChoices.map(row=>({...row,score:acerolaTargetScore(view,row.target.slot)}));
   } else if (effectName === 'Guzma' && actorChoices.length > 0) {
-    const target=view.opponentPublic.active;
     ranked=actorChoices.map(row=>{
       const moved=guzmaSwitch(view,'ownPublic',row.target.index);
       const direct=guzmaProjectedFinalAttack(moved);
       const freePivot=direct?null:guzmaFreePivotFinal(view,moved,row.target.index);
       const terminal=!!(direct||freePivot?.final);
       const multiPrize=terminal?null:guzmaFreePivotMultiPrize(view,moved,row.target.index);
-      return {...row,terminal,multiPrize:!!multiPrize,
-        score:terminal?30000:multiPrize?18000:guzmaPivotScore(view,moved,row.target.index,receipt)};
+      const payableAttack=bestAttackForSlot(moved.ownPublic.active,moved,moved.opponentPublic.active);
+      const mandatoryFallback=!terminal&&!multiPrize&&!payableAttack;
+      const pivotScore=guzmaPivotScore(view,moved,row.target.index,receipt);
+      const score=terminal?30000:multiPrize?18000:
+        Number.isFinite(pivotScore)?pivotScore:-1000-prizeLiability(row.target.slot)*100;
+      return {...row,terminal,multiPrize:!!multiPrize,mandatoryFallback,score};
     });
-    if(ranked.some(row=>row.terminal))ranked=ranked.filter(row=>row.terminal);
-    else if(ranked.some(row=>row.multiPrize))ranked=ranked.filter(row=>row.multiPrize);
+    if(ranked.some(row=>row.terminal)){
+      ranked=ranked.filter(row=>row.terminal);
+      setPolicyAuditRule('GUZMA_MANDATORY_OWN_SWITCH_TERMINAL','SCORE_DESC_NATIVE_TARGET_INDEX');
+    }else if(ranked.some(row=>row.multiPrize)){
+      ranked=ranked.filter(row=>row.multiPrize);
+      setPolicyAuditRule('GUZMA_MANDATORY_OWN_SWITCH_MULTI_PRIZE','SCORE_DESC_NATIVE_TARGET_INDEX');
+    }else if(ranked.some(row=>row.mandatoryFallback)){
+      setPolicyAuditRule('GUZMA_MANDATORY_OWN_SWITCH_FALLBACK','SCORE_DESC_NATIVE_TARGET_INDEX');
+    }
   } else if (effectName === 'Guzma' && opponentChoices.length > 0) {
     const plans=guzmaPlans(view,receipt);
     const winning=opponentChoices.filter(row=>plans.some(p=>p.terminal===true&&p.targetIndex===row.target.index));
-    ranked=(winning.length?winning:opponentChoices).map(row=>({...row,
-      score:Math.max(-Infinity,...plans.filter(p=>p.targetIndex===row.target.index&&(!winning.length||p.terminal===true)).map(p=>p.score))}));
+    if(winning.length){
+      setPolicyAuditRule('GUZMA_POST_SWITCH_TERMINAL_TARGET','SCORE_DESC_NATIVE_TARGET_INDEX');
+      ranked=winning.map(row=>({...row,score:Math.max(-Infinity,...plans.filter(p=>p.targetIndex===row.target.index&&p.terminal===true).map(p=>p.score))}));
+    }else{
+      ranked=opponentChoices.map(row=>{
+        const matching=plans.filter(p=>p.targetIndex===row.target.index);
+        const planScore=Math.max(-Infinity,...matching.map(p=>p.score));
+        if(Number.isFinite(planScore))return {...row,score:planScore};
+        const prizes=prizeLiability(row.target.slot),remainingHp=Math.max(0,row.target.slot.hp-row.target.slot.damage);
+        return {...row,score:prizes*1500-Math.min(1000,remainingHp),staticPrizeFallback:true,staticPrizeCount:prizes,remainingHp};
+      });
+      if(ranked.some(row=>row.staticPrizeFallback))
+        setPolicyAuditRule('GUZMA_STATIC_PRIZE_FALLBACK_NO_PAYABLE_POST_SWITCH_ATTACK','SCORE_DESC_NATIVE_TARGET_INDEX');
+    }
   } else {
     ranked = actorChoices.map(row => {
       const slot = row.target.slot;
@@ -2578,7 +2615,15 @@ function choosePokemonRecipient(view, prompt, receipt=null, profile=null) {
     });
   }
 
-  for (const row of ranked) recordPolicyAuditScore(row.choice.token, row.score, 'NO_POKEMON_TARGET_SCORE');
+  for(const row of ranked){
+    if(row.staticPrizeFallback)recordPolicyAuditScore(row.choice.token,row.score,'NO_POST_SWITCH_ATTACK_STATIC_PRIZE_FALLBACK',[
+      {name:'static-prize',score:row.staticPrizeCount*1500},{name:'hp-tiebreak',score:-Math.min(1000,row.remainingHp)}
+    ]);
+    else if(row.mandatoryFallback)recordPolicyAuditScore(row.choice.token,row.score,'MANDATORY_GUZMA_OWN_SWITCH_FALLBACK',[
+      {name:'mandatory-switch',score:row.score}
+    ]);
+    else recordPolicyAuditScore(row.choice.token,row.score,'NO_POKEMON_TARGET_SCORE');
+  }
   ranked.sort((a, b) => b.score - a.score ||
     a.target.index - b.target.index);
   const selected = ranked.filter(row => Number.isFinite(row.score))
@@ -4111,7 +4156,7 @@ function ownRetreatCost(view) {
   if (status===null || status.includes('asleep') || status.includes('paralyzed') ||
       flags.cannotRetreat===true || flags.cannotRetreatNextTurn===true ||
       flags.cannotRetreatWhileActive===true) return null;
-  if (active.printed?.subtypes?.includes('Basic') && skylinerStatus(view)===true) return 0;
+  if (isBasicPokemon(active) && skylinerStatus(view)===true) return 0;
   const tools=toolsEffectiveForRetreat(view,active,'actor');
   if (tools===true && active.tools?.some(p=>hasName(p,'Float Stone'))) return 0;
   if (tools===null && active.tools?.length) return null;
@@ -4119,7 +4164,7 @@ function ownRetreatCost(view) {
   const stadium=[...view.ownPublic.stadium,...view.opponentPublic.stadium];
   if (stadiumAndToolEffectsLive(view)===true) {
     if(stadium.some(p=>hasName(p,'Galar Mine'))) cost+=2;
-    if(active.printed?.subtypes?.includes('Basic') &&
+    if(isBasicPokemon(active) &&
       stadium.some(p=>hasName(p,'Skyarrow Bridge'))) cost--;
   }
   return Math.max(0,cost);
@@ -4900,7 +4945,8 @@ Object.defineProperty(module.exports, '__test', {
     viewAfterRemovingAbilityStadiums, fieldBlowerHoodBlocksFairyZone,
     paleMoonExtraPsychicAvailable, paleMoonRetreatStatus, paleMoonScore,
     publicEnergySupply, publicEnergyCanPay,
-    projectedStadium, usefulCandidateStadium, chooseEnergyPayment, weaknessMultiplier, stealthyHoodTargetScore
+    projectedStadium, usefulCandidateStadium, chooseEnergyPayment, weaknessMultiplier, stealthyHoodTargetScore,
+    isBasicPokemon, isUltraBeast, prizeLiability, ownRetreatCost, effectiveAbilityStatus
   })
 });
 
