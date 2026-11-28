@@ -70,7 +70,7 @@ Current source-level V8 harness totals: 131 actor-sequence + 70 Ability-only ter
 
 ## 28 November 2026 ~21:00 UTC — Prize-clock perspective correction
 
-A second adversarial review found that all three terminal selectors had compared a target's Prize value with **our** remaining Prize count. The win condition is taking all of the opponent's remaining Prize cards, so the correct comparison is against `opponentPublic.prizeCount`. This was not merely a missed opportunity: when we had 2 Prizes remaining and the opponent had 3, a 2-Prize target could be incorrectly labelled terminal; in the reverse 5-to-2 state, a genuine final-2-Prize KO could be missed.
+A second adversarial review found that all three terminal selectors had compared a target's Prize value with **our** remaining Prize count. The win condition is taking all of the opponent's remaining Prize cards, so the correct comparison is against `opponentPublic.prizeCount`. This follows the supplied advanced player's manual §E (Win and Loss: the opponent has taken all Prize cards) and §D (Prize cards are taken during the Knock Out process). This was not merely a missed opportunity: when we had 2 Prizes remaining and the opponent had 3, a 2-Prize target could be incorrectly labelled terminal; in the reverse 5-to-2 state, a genuine final-2-Prize KO could be missed.
 
 Corrected all three paths:
 
