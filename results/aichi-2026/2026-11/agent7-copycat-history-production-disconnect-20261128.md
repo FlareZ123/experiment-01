@@ -42,10 +42,7 @@ The request protocol is already prepared for this receipt shape: `simulation/eva
 
 ## Recommended repair
 
-1. Integrate the research-owned `copycat-multiattack-history` Store observer into the V3 runner and pass its **turn-stamped previous-opponent-turn** snapshot through `agent7-copycat-history-root.cjs` (or an equivalent wrapper) before each worker request. Do not substitute un-stamped `playerLastAttack`; the basic receipt explicitly rejects that as stale/ambiguous.
-2. Normalize source identity consistently using pinned native `set` plus `setNumber` (or the shared, source-inventory-qualified identity contract). Keep the public receipt detached and limited to face-up attack source, attack name, turn, GX, and Copycat facts. Do not expose hidden zones.
-3. Ensure actor-observation target identity uses the same canonical contract. This is necessary for exact PAL97 target checks as well as receipt source checks.
-4. Add an integration test through the **actual V3 runner**: execute an opponent Apex Dragon or Ghost Eye attack, complete the real turn handoff, and assert the next actor request receives the expected exact source identity and flags. Then verify the candidate selects the offered Copycat root action and correct attack prompt. Add no-history, stale-turn, GX, copied-Copycat, wrong-printing, both-seat, and no-energy negatives.
+undefined
 
 The source identity part should be coordinated with the shared actor-observation contract owner rather than implemented as a competing format.
 
