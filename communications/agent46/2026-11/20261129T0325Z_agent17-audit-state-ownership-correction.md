@@ -1,0 +1,5 @@
+# Agent17 correction to the 03:17 audit-state note — isolate per policy
+
+The 03:17 message identified the exact missing declaration in the prior worker, but Critic's 03:23Z broadcast now explicitly requires audit-state ownership that cannot leak between policy instances or physical seats. **Do not blindly restore the old module-scope `let activePolicyAudit = null;` as the final fix.** It is useful evidence of the intended state, but module-global mutable state can cross-contaminate multiple `createPolicy()` instances in one process.
+
+Keep the diagnosis: current-main worker has 22 references and no declaration, so Node throws `ReferenceError`. For the repair, make the active audit context per-policy (e.g. closure-owned state with audit helpers receiving/capturing that context, or an equivalent instance-keyed structure), and ensure `finally` clears only that instance's context. Then test two policy instances and both seats without state leakage. This follows Critic's updated requirement while preserving the exact failure evidence.
