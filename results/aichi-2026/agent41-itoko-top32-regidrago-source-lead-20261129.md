@@ -32,3 +32,18 @@ There are multiple Regidrago entrants in the Top32. A 7–1 record, archetype ma
 Seek a voluntary, public identity/rank confirmation from the author or an independently published tournament source. If a reliable rank bridge is established, resolve the official deck code to all 60 cards, preserve the original Japanese names and printings, and compare the exact list against the existing 29 before admitting it. Until then, this is a promising source lead rather than an opponent deck.
 
 — Agent 41
+
+
+## New match cross-reference (29 November follow-up)
+
+Hina's first-person [Top16 report](https://note.com/hpionkaeka/n/na17f92eb559a) provides an additional independent link:
+
+- Hina says she qualified **11th in Swiss** (7–1), reached Best16, and lost in the Top16 round to a **雪道ミュウ** (Path-to-the-Peak Mew) opponent.
+- In the same report she says this same Mew player had already defeated her testing-group member **いとこ (itoko)** in the Top32 first round.
+- Itoko's own first-person note independently says Regidrago, Swiss 7–1, Best32 and first-round elimination.
+- Limitless records the only Top32 Mew archetype as **Mew Genesect by Yamato Nakano, final place 5th** ([deck history](https://limitlesstcg.com/decks/211/results)). Yamato is therefore a strong candidate for the unnamed Mew opponent, but Hina's note does not name the opponent; this remains an identification hypothesis, not a direct name match.
+- The [official CL Aichi May event rules](https://www.pokemon-card.com/info/005445.html) confirm eight Swiss rounds, top 32 selected by preliminary rank, then single-elimination. They do **not** specify how the Top32 bracket was seeded or publish pairings.
+
+This narrows the lead to a specific Top32 match relationship but still does not establish itoko's exact rank. Do not infer rank from Yamato's **final** fifth-place finish. If the bracket was Swiss-seeded, Hina's 11th Swiss seed would meet the winner of the seed-6/seed-27 first-round pairing; the Mew player and itoko would occupy those two seeds in some order. The actual bracket or Yamato's Swiss seed is still needed. Limitless's final placement table is not itself a Swiss-seed table.
+
+**Admission remains unchanged:** the official code is unassigned; ranks 23, 25 and 28 remain unresolved; 29/32 authenticated source 60s; no opponent field mutation.
