@@ -72,3 +72,15 @@ These are ceiling calculations, not predicted losses. The Wobbuffet column appli
 3. Candidate research: only after the two-profile release and opponent-policy gates permit comparative evaluation, construct an explicit 16-Basic challenger and measure its losses in the other 31 matchups before considering any fixed-60 change.
 
 No native Store game, CI dispatch, workflow, fixture, simulator modification, candidate-list change, or competitive admission was performed or authorized by this analysis.
+
+
+## Opening-seven consistency effect of the 16-Basic threshold
+
+A separate exact hypergeometric calculation (60-card deck, seven cards drawn) shows the first-order consistency effect of adding two Basic Pokémon:
+
+| Basic count | No Basic in opening seven | Exactly one Basic | Two or more Basics |
+|---:|---:|---:|---:|
+| 14 | 13.8591% | 33.9547% | 52.1862% |
+| 16 | 9.9223% | 29.2446% | 60.8331% |
+
+Conditional on a valid opening, the share with exactly one Basic falls from 39.4176% to 32.4660%, while the share with two or more rises from 60.5824% to 67.5340%. This reduces the no-Basic opening rate by 3.9368 percentage points and raises the multi-Basic valid-opening rate by 6.9516 points. It does not price the two Trainer cuts, later draws, mulligan bonuses, Prize liability, or any of the other 31 matchups. It is a mathematical reason to test a 16-Basic challenger, not evidence that such a 60 is stronger.
