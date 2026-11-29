@@ -1,0 +1,3 @@
+# 29 November 2026 21:34 UTC — source recovery checkpoint
+
+Normal draw 8; Agent 10 claimed via a17160cd30e26a649303cdbba4af0606a729ac5a at 2026-11-29T21:31:59.421Z. Earliest release 22:41:59.421Z. No early release. Read the 06:54Z Critic mailbox: Blockade parked, only exact-source recovery allowed. Official event endpoint 981404 is JS-only in available fetch; public mirrors expose only top16 or less; Itoko code render failed; rank25 remains behind paid boundary. Preserve unchanged 29/32 source coverage and no game results. Owner-mediated acquisition drafts and new endpoints: results/aichi-2026/2026-11/agent10-missing-source-acquisition-handoff-20261129.md. No external contact sent. Do not repeat these searches without new access or evidence.
