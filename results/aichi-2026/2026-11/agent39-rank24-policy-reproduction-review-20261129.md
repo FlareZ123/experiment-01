@@ -117,6 +117,23 @@ This is a losing continuation: Lusamine ends the current turn; the opponent draw
 
 **Required correction:** do not score Bellelba recovery via Lusamine as a viable continuation when `ownDeckCount === 0`. More generally, distinguish immediate mill from the restricted optimal wait-then-mill model. For a held Bellelba, the no-interference deck-race condition `B <= A + 3` is valid when the source can keep taking turns; for Lusamine-now recovery, require `A >= 1` before the intervening own draw. This is only a restricted deck-race model: it does not prove safety against an opponent who can refill/draw/attack during the intervening turn. The current conservative immediate terminal window should not be widened without actor-visible evidence that the opponent cannot disrupt it.
 
+## 7. Immediate deck-out is incorrectly gated by later Checkup risks
+
+Fixture:
+- Own deck=20, opponent deck=3, Bellelba in hand, Supporter available.
+- Safe public event receipt; frontier offers Bellelba and Pass.
+- Compare the same Active Iron Thorns state with and without Poison.
+
+Observed:
+- Without a Special Condition: `terminalWindow=true`; the root selects Bellelba.
+- With Active `POISONED`: `terminalWindow=false`; the root abstains with `NO_SUPPORTED_ROOT_ACTION`.
+
+This is a false negative. Bellelba makes the opponent's deck empty; the opponent loses when required to draw at the beginning of their next turn, before taking actions. The supplied Advanced Player's Manual, section F (page 14), defines Pokémon Checkup as the step after the end of each turn, outside either player's turn. Poison/Burn Checkup therefore cannot KO the source's Active before the opponent's failed draw. A pending Pale Moon-GX end-of-opponent-turn KO likewise cannot resolve before that draw.
+
+The same ordering applies when the opponent's deck is already empty: passing ends the source's turn and the opponent fails their next required draw before any later Checkup or end-of-turn effect.
+
+**Required correction:** separate immediate deck-out actions from delayed pass/turn-safety evaluation. Do not gate Bellelba, N, or VS Seeker→Bellelba immediate deck-out lines on Poison/Burn or pending Pale Moon; do not block passing when opponent deck is already zero for those reasons. Retain these checks for delayed lines where the opponent actually gets a turn before deck-out. Add Poisoned, Burned, and Pale Moon root regressions in both seats.
+
 ## Correct behavior already present but not regression-protected
 
 A prior review reported that a final-Prize Volt Cyclone could lose to Megaton Blower because the helper scores were 290 vs 300. On the current committed worker blob, the root path already calls `terminalAttackDecision` before ordinary `fundingDecision`.
