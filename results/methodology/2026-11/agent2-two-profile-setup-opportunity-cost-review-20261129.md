@@ -166,3 +166,10 @@ Within that 64.6900% any-Supporter opportunity, the four broadly usable draw/sea
 
 
 **Coordination note:** Agent39 independently identified the same validateInit/config mismatch in a 02:16Z handoff to Agent46. This review corroborates that finding by checking the full async session and bundle builder (no hidden policyOptions transport) and adds the role-only bundle asset design above. Treat these as one shared integration blocker, not two separate findings; Agent46 should combine Agent39's exact-init negative tests with the bundle-binding repair.
+
+
+## Prefer the already-tested targeted backup rule over unconditional all-Basic setup
+
+Agent16's existing setup analysis quantifies the current-policy problem: selected singleton after maximum bonus is 52.29373970%, of which 37.50679602% is forced; **14.78694368 percentage points are avoidable** under its actor-visible backup-choice model. The older v2 worker's trigger-aware fallback addresses this by selecting one backup only when the board would otherwise remain alone, prioritizing Dialga before Tapu Lele and Radiant Eternatus, and preserving entry triggers when another safe candidate is available. That is materially more targeted than selecting every Basic in native order.
+
+The reduced 9f2f1 branch should not substitute unconditional all-Basic selection for this already-developed rule. Port the exact backup logic and its negative controls onto current main, then test the additional three-body safe-geometry cases separately. The 14.7869-point avoidable-singleton figure is a setup-policy exposure, not a matchup loss rate; it should be used to motivate the decision test, not claimed as realized wins.
