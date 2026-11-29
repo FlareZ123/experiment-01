@@ -700,7 +700,7 @@ jobs:
           const contractOutput = read('contract-suite-output.txt');
           const count = label => Number(contractOutput.match(new RegExp('ℹ ' + label + ' (\\d+)'))?.[1] ?? -1);
           const contractCommand = read('contract-suite-command.txt').trim();
-          const contractTestFiles = contractCommand.split(/\\s+/).slice(2);
+          const contractTestFiles = contractCommand.split(' ').slice(2);
           const sourceFiles = [...new Set([
             ...contractTestFiles,
             'simulation/evaluation/2026-11/agent46-two-profile-candidate-policy.cjs',
@@ -737,7 +737,7 @@ jobs:
             nodeCommands,
             sourceHashes
           };
-          fs.writeFileSync(path.join(root, 'contract-only-acceptance.json'), JSON.stringify(receipt, null, 2) + '\\n');
+          fs.writeFileSync(path.join(root, 'contract-only-acceptance.json'), JSON.stringify(receipt, null, 2) + '\n');
           NODE
       - name: Preserve exact-SHA contract-only acceptance receipt and Node outputs
         if: ${{ always() && inputs.contract_only && steps.write_contract_only_receipt.outcome == 'success' }}
