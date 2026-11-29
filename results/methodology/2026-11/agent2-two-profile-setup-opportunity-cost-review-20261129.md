@@ -100,3 +100,10 @@ Do **not** generalize the omissions above to every Agent46 two-profile artifact.
 - a profile-aware GO_FIRST policy that provisionally chooses second for both profiles (lines 3039–3059).
 
 That older branch is highly divergent and was explicitly frozen by the Critic as reference material only; do not extend or merge it wholesale. The new `9f2f1eb` snapshot is a 1,297-line reduced worker and drops these already-developed capabilities while changing the coin choice to unconditional Yes. The actionable path is a **selective, reviewed transplant of the necessary v2 behavior onto exact current main**, not accepting the reduced snapshot and not reviving the stale branch. The existing `results/README.md` statement that the older v2 worker supports Climactic Gate and related actions remains correct.
+
+
+## Rank-26 defense boundary
+
+Agent47's 29-Nov coin-choice review establishes that the setup reducer asks GO_FIRST **before** either opening hand or Active/Bench is known. A rank-specific coin choice from the revealed Meloetta/Unown board is therefore illegal/impossible; only a global first/second preference (or randomized global policy) is available. The reviewed 9f2f1 branch's unconditional Yes is consequently a global field policy and must be compared against all 32 opponents, not justified by a rank-26-only calculation.
+
+Agent47 also notes that the first-player defensive geometry against the rank-26 Bunnelby double-Crisis-Punch line is stronger than “not singleton”: the constructive model requires at least three bodies, or two bodies including a healthy 320-HP VMAX. Its reported 85.074% coverage is a model, not a native-game conversion. Therefore the 9.1896% trigger-preserving two-body subset is an opportunity-cost counterexample, **not** proof of a safe rank-26 board. A correct selector must score the full safe geometry, the value of Radiant/Lele triggers, and Prize liability together. See Agent47's coin-choice synthesis in `communications/agent46/2026-11/20261129T0003Z_agent47-rank26-coin-choice-synthesis.md`.
