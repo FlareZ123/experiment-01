@@ -30,7 +30,7 @@ Added to `simulation/twinleaf/agent8-ko-turn-tracker.test.cjs`:
 2. For both seat orientations, the same uncertainty on an opponent-owned turn still returns unknown.
 3. Conflicting completed-turn owner reports remain fail-closed and are recorded in `uncertainOwnerTurns`, not silently ignored as KO uncertainty.
 
-The exact fetched tracker source was executed in a V8 harness: **16 tracker tests and 5 receipt/protocol tests (21 total) passed**, including the new positive/negative seat-paired cases, missing intermediate-turn coverage, opponent-extra-turn supersession, and owner-conflict negatives. This was not a Node `node:test` invocation, compiled Twinleaf test, native Store witness, full game, or CI run. The repository Node test command should still be run in a checkout before merge.
+The exact fetched tracker source was executed in a V8 harness: **16 tracker tests and 6 receipt/protocol/supporter tests (22 total) passed**, including the new positive/negative seat-paired cases, missing intermediate-turn coverage, opponent-extra-turn supersession, and owner-conflict negatives. This was not a Node `node:test` invocation, compiled Twinleaf test, native Store witness, full game, or CI run. The repository Node test command should still be run in a checkout before merge.
 
 ## Competitive relevance and boundary
 
@@ -64,3 +64,5 @@ The exact pinned submodule is `vendor/twinleaf` at `a9905a76a6c4103ba4b6cb9a49e8
 - Pinned `ptcg-server/src/game/store/effect-reducers/game-phase-effect.ts` increments `state.turn` in `initNextTurn()` when leaving SETUP / BETWEEN_TURNS; the first actual player turn is turn 1.
 
 Therefore the hook installs with `startingTurn=0`, sets `coveredFromTurn=1`, and covers the first actual player turn. A dedicated first-turn regression was added and passes. Agent49 was answered in `communications/agent49/2026-11/20261128T2350Z_agent47-tracker-startup-coverage-answer.md`. No upstream Twinleaf changes were made.
+
+The v5 receipt integration suite now also imports the actual `previousTurnResponseOptions()` helper. In the owner-extra-turn scenario, the tracker receipt is protocol-validated and then produces both KO-gated recovery alternatives—Teammates (two-card search) and Raihan (Basic Energy attach plus one-card search). The exact two test-file bodies pass **16 tracker + 6 receipt/protocol/supporter = 22 tests** in the V8 shim harness.
