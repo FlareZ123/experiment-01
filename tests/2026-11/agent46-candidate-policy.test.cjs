@@ -111,7 +111,8 @@ function publicPlayer({
 function observation(seat, {
   active = null, bench = [], opponentActive = null, opponentBench = [],
   ownHand = [], ownDiscard = [], globalTurn = 3, ownStadium = [],
-  opponentStadium = [], decisionKind = 'owner-root', promptType = null
+  opponentStadium = [], decisionKind = 'owner-root', promptType = null,
+  opponentHandCount = 5
 } = {}) {
   return {
     actorSeat: seat, globalTurn, phase: 2, decisionKind,
@@ -123,7 +124,7 @@ function observation(seat, {
     }),
     opponentPublic: publicPlayer({
       active: opponentActive, bench: opponentBench,
-      stadium: opponentStadium, handCount: 5
+      stadium: opponentStadium, handCount: opponentHandCount
     }),
     ownTurnResources: {
       supporterPlayedTurn: 0, retreatedTurn: 0, extraTurnActive: false,
@@ -139,11 +140,11 @@ function observation(seat, {
 
 function request(seat, view, {
   prompt = null, actions = [{ token: 'pass', kind: 'pass' }],
-  receipt = null, requestId = 'agent46-test-1'
+  receipt = null, requestId = 'agent46-test-1', sequence = 1
 } = {}) {
   return {
     schema: protocol.REQUEST_SCHEMA, type: 'decision',
-    requestId, sequence: 1, role: 'candidate', seat,
+    requestId, sequence, role: 'candidate', seat,
     observationSchema: protocol.OBSERVATION_SCHEMA,
     observation: view, prompt, publicEventReceipt: receipt,
     actionFrontier: { schema: protocol.FRONTIER_SCHEMA, items: actions }
@@ -1154,6 +1155,86 @@ test('hashed role-bundle profile options initialize the real worker for both pro
         });
         const response = await session.decide(passRequest);
         assert.deepEqual(response.decision, { kind: 'select-action', token: 'pass' });
+
+        // Held-out dominance challenge: a free retreat must not replace a
+        // strictly stronger payable Active attack with a weaker Bench attack.
+        // Regidrago has no hand, Energy, damage, or Weakness, so Night Watch's
+        // hand effect and any defensive/retaliation rationale are absent.
+        const regidrago = pokemon({
+          printing: 'Regidrago VSTAR SIT', name: 'Regidrago VSTAR',
+          hp: 280, types: ['Dragon'], subtypes: ['VSTAR']
+        });
+        const trevenant = pokemon({
+          printing: 'Trevenant & Dusknoir-GX SM217',
+          name: 'Trevenant & Dusknoir-GX', hp: 270,
+          subtypes: ['Basic', 'GX'],
+          energies: Array(3).fill('Psychic Energy SVE'),
+          attacks: [attack('Night Watch', ['Psychic', 'Psychic', 'Colorless'], 150, {
+            text: 'Your opponent reveals their hand. Choose 2 cards you find there and put them on the bottom of their deck.'
+          })]
+        });
+        const shadowRider = (energyCount, withFloatStone = true) => pokemon({
+          printing: 'Shadow Rider Calyrex VMAX CRE',
+          name: 'Shadow Rider Calyrex VMAX', hp: 320,
+          subtypes: ['VMAX'],
+          energies: Array(energyCount).fill('Psychic Energy SVE'),
+          tools: withFloatStone ? ['Float Stone BKT'] : [],
+          attacks: [attack('Max Geist', ['Colorless', 'Colorless', 'Colorless'], '10+', {
+            text: 'This attack does 30 more damage for each Psychic Energy attached to all of your Pokémon.'
+          })],
+          abilities: ['Underworld Door'], suppression: true
+        });
+        const retreatFrontier = [
+          { token: 'retreat-to-trevenant', kind: 'retreat',
+            targetPrinting: trevenant.printing,
+            publicMetadata: { benchIndex: 0 } },
+          { token: 'max-geist', kind: 'attack',
+            actorPrinting: 'Shadow Rider Calyrex VMAX CRE',
+            attackName: 'Max Geist',
+            publicMetadata: { attackCostPayable: true } },
+          { token: 'pass', kind: 'pass' }
+        ];
+        const dominated = await session.decide(request(seat, observation(seat, {
+          active: shadowRider(5), bench: [trevenant],
+          opponentActive: regidrago, opponentHandCount: 0
+        }), {
+          sequence: 2,
+          requestId: 'heldout-dominated-' + profile.profileId + '-' + seat,
+          actions: retreatFrontier
+        }));
+        assert.deepEqual(dominated.decision, { kind: 'select-action', token: 'max-geist' },
+          profile.profileId + ' seat ' + seat + ': preserve 250-damage Max Geist over 150-damage Night Watch');
+        assert.equal(dominated.policyAudit.selectionRuleCode, 'ROOT_ATTACK_SCORE',
+          profile.profileId + ' seat ' + seat + ': dominated retreat must not win root selection');
+        assert.deepEqual(dominated.policyAudit.selectedTokens, ['max-geist']);
+
+        // Negative control 1: the same retreat target is not legal when the
+        // Active has no recognized free-retreat source.
+        const noFreeRetreat = await session.decide(request(seat, observation(seat, {
+          active: shadowRider(5, false), bench: [trevenant],
+          opponentActive: regidrago, opponentHandCount: 0
+        }), {
+          sequence: 3,
+          requestId: 'heldout-no-free-retreat-' + profile.profileId + '-' + seat,
+          actions: retreatFrontier
+        }));
+        assert.deepEqual(noFreeRetreat.decision, { kind: 'select-action', token: 'max-geist' });
+        assert.equal(noFreeRetreat.policyAudit.selectionRuleCode, 'ROOT_ATTACK_SCORE');
+
+        // Positive control: retain a genuinely useful free retreat when the
+        // Active cannot pay Max Geist and the Bench Night Watch is payable.
+        const beneficialRetreat = await session.decide(request(seat, observation(seat, {
+          active: shadowRider(0), bench: [trevenant],
+          opponentActive: regidrago, opponentHandCount: 0
+        }), {
+          sequence: 4,
+          requestId: 'heldout-beneficial-retreat-' + profile.profileId + '-' + seat,
+          actions: retreatFrontier
+        }));
+        assert.deepEqual(beneficialRetreat.decision,
+          { kind: 'select-action', token: 'retreat-to-trevenant' });
+        assert.equal(beneficialRetreat.policyAudit.selectionRuleCode, 'ROOT_RETREAT_ATTACK_IMPROVEMENT');
+
         const receipt = await session.close();
         assert.equal(receipt.processClosed, true);
         assert.equal(receipt.containerRemoved, true);
