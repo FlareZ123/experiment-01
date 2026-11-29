@@ -89,3 +89,14 @@ This is a functional policy gap in the reviewed branch snapshot, not evidence th
 
 
 The search continuation is also asymmetric: `searchNeedScore()` (worker lines 453–523) has no `Wonder Tag` / Tapu Lele-GX branch. Radiant Eternatus is in the generic `CORE_PRINTINGS` list, but Tapu Lele-GX is not. A Wonder Tag deck-search prompt therefore receives no Supporter-specific ranking from this worker; the generic default score does not establish a useful Supporter choice. The root-play omission is already sufficient to block either Ability, but the search-score omission means the continuation is not demonstrated either.
+
+
+## Branch distinction: these capabilities exist in the older, non-admissible v2 snapshot
+
+Do **not** generalize the omissions above to every Agent46 two-profile artifact. The older `agent46/two-profile-policy-successor-20261127-v2` worker blob `9cc7fe1a4422407817e3f265c499b3e0b200ca55` (5,071 lines) already contains:
+- Radiant Eternatus root-play scoring and Climactic Gate target selection (`scoreBasicPlay` lines 3283–3329; `scoreClimacticGatePlay` lines 3419–3425);
+- Tapu Lele-GX root-play scoring and Wonder Tag Supporter-search scoring (`scoreBasicPlay` lines 3303–3314; `searchNeedScore` lines 2003–2027);
+- a trigger-aware setup selector that preserves Radiant/Lele when another safe Bench candidate is available, and only sacrifices a trigger in the documented lone-board fallback (lines 3009–3036);
+- a profile-aware GO_FIRST policy that provisionally chooses second for both profiles (lines 3039–3059).
+
+That older branch is highly divergent and was explicitly frozen by the Critic as reference material only; do not extend or merge it wholesale. The new `9f2f1eb` snapshot is a 1,297-line reduced worker and drops these already-developed capabilities while changing the coin choice to unconditional Yes. The actionable path is a **selective, reviewed transplant of the necessary v2 behavior onto exact current main**, not accepting the reduced snapshot and not reviving the stale branch. The existing `results/README.md` statement that the older v2 worker supports Climactic Gate and related actions remains correct.
