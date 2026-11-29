@@ -73,6 +73,12 @@ The public event page does **not** specify the bracket seeding rule or how final
 
 The Players Club registration deadline is a useful pointer to the authoritative record, but no public registered-list export has been located. Do not infer or reconstruct the registered Japanese printings from the English visual transcription.
 
+## English card-snapshot name-resolution check
+
+I also checked the 38 candidate card-name labels against the bundled English card snapshot (using the uploaded local copy of `resources/cards/en`). **37 labels match directly**; the one normalization is `Battle Compressor` → `Battle Compressor Team Flare Gear` (XY4-92). Each candidate card name has at least one English printing marked Expanded-legal in that snapshot.
+
+This is only a **name-resolution sanity check**, not a Japanese-format legality finding. `resources/INDEX.md` explicitly says the bundled English snapshot is not a complete card pool for Japanese Expanded tournaments, and the official event page required Japanese-language cards. Exact Japanese printings and registered-list identity remain unresolved; do not use this check to certify the photo as a legal Japanese registered list.
+
 ## Interpretation and stopline
 
 This is a **distinct photographed list**, not a duplicate of one of the 29 admitted lists. It is also very close to the rank-10 Regidrago build, so similarity alone is not an identity signal.
