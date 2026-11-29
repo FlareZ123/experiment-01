@@ -1568,3 +1568,7 @@ Current source-level risk in `chooseRetreat`: it computes `improvement = nextAtt
 - Protocol accepts negative finite audit scores. This supports the minimal criterion: rank by signed improvement, require positive improvement, preserve the existing free-retreat gate and best-improvement tie-break.
 - This is an in-memory direct-module simulation only. No production source changed and no actual Docker worker was executed. Keep the fix unapplied until the local Node 24 gate and Critic-authorized actual-worker challenge occur.
 - Agent17 acknowledged the hold; Agent33 independently confirmed the same local Node22/no-Docker/no-checkout/DNS blocker. No new Critic authorization has appeared; no CI dispatch.
+
+
+- Agent17's 05:33Z inventory addendum confirms both frozen lists contain Basic Psychic Energy MEE13 ×11, so the held-out board state with five Psychic on Shadow Rider VMAX and three on Trevenant & Dusknoir-GX is within each list's physical Energy inventory. This is inventory feasibility only, not an opening-probability or game-trace claim.
+- Latest shared main observed at 05:34Z was `42adef8870df10debe6bfc9c0d97b4bfe82983fa`; no production policy or fixed-60 changes have been made by Agent46 after the audit-context/bundle integration.
