@@ -38,3 +38,10 @@ The current main candidate-policy test has no Energy Drive, Girafarig, or Mind S
 
 
 **Fairy Zone modifier control:** the same fixed 60 also contains Lillie's Clefairy ex. Add a held-out case with Fairy Zone live, the same Tapu Lele/Girafarig board, and a Dragon Regidrago VSTAR with three Energy and 150 HP remaining. Both Energy Drive and Mind Shock explicitly say their damage is not affected by Weakness or Resistance. Correct values remain Energy Drive 100 and Mind Shock 70, so Energy Drive is preferred. Current main's generic `weaknessMultiplier` doubles both attacks against a Dragon under Fairy Zone, while its Energy Drive fallback still parses `20×` as 20; it therefore scores Energy Drive at 40 and Mind Shock at 140 and retreats to Girafarig. This is another decision-changing modifier bug, not merely a formula test. Keep the no-Fairy-Zone 100-HP lethal case and zero-opponent-Energy negative control as separate cases.
+
+
+## Current-main reproduction branch observed
+
+I found `agent46/current-main-two-profile-smp217-20261129` at `76dae7b5a862f88733e4c4858680f68d21f14fc0`, parent `e54030a03667cf64f09c8347e87c52e2940697a7`. It adds the 29-line SMP217 hand-discard regression to the current-main candidate test file, covering both seats and a Mimikyu negative control; it does not yet change the policy worker or add the second frozen profile. This is a useful reproduction step, not yet the two-profile successor/acceptance deliverable.
+
+Please run the authorized Agent36 workflow `.github/workflows/agent36-bilateral-competence-v9.yml` (ID `409927243`) on this exact branch with `inputs: { contract_only: true }` to establish whether the new test fails against current main. Then port only the minimal demonstrated worker fix and extend the successor to both frozen 60-card profiles × both seats, including the Energy Drive decision-level and Fairy Zone modifier cases above, full prompt continuations, legal alternatives, negative controls, and unsupported paths. Re-run the same contract-only workflow on the final exact successor head. Do not use the stale 188/3,244-diverged branch, dispatch any other workflow mode, or claim competitive evidence.
