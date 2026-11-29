@@ -296,6 +296,11 @@ test('WANT_TO_DRAW_CARDS selects the maximum mulligan bonus for both physical se
       },
       observation: { phase: 1 }
     });
+    assert.equal(request.observation.phase, 1);
+    assert.equal(request.prompt.promptType, 'SelectPrompt');
+    assert.equal(request.prompt.description, 'WANT_TO_DRAW_CARDS');
+    assert.equal(request.prompt.source.sourceKind, 'engine');
+    assert.equal(request.prompt.source.sourcePrinting, null);
     assert.deepEqual(checkedDecision(request, seat), {
       kind: 'select-choice',
       token: 'draw-6'
@@ -327,6 +332,11 @@ test('WANT_TO_DRAW_CARDS abstains when the public draw label disagrees with its 
     },
     observation: { phase: 1 }
   });
+  assert.equal(request.observation.phase, 1);
+  assert.equal(request.prompt.promptType, 'SelectPrompt');
+  assert.equal(request.prompt.description, 'WANT_TO_DRAW_CARDS');
+  assert.equal(request.prompt.source.sourceKind, 'engine');
+  assert.equal(request.prompt.source.sourcePrinting, null);
   assert.deepEqual(checkedDecision(request), {
     kind: 'abstain',
     reasonCode: 'MULLIGAN_DRAW_LABEL_INDEX_MISMATCH'
