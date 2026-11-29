@@ -3,6 +3,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const {publicEventReceipt}=require('../simulation/twinleaf/agent8-public-event-receipt.cjs');
 const {createKnockoutTurnTracker}=require('../simulation/twinleaf/agent8-ko-turn-tracker.cjs');
+const {previousTurnResponseOptions}=require('../simulation/twinleaf/agent8-ko-supporter-options.cjs');
 const protocol=require('../simulation/evaluation/2026-11/agent49-policy-protocol.cjs');
 function slot(){return {getPokemonCard:()=>null};}
 function player(id){return {id,active:slot(),bench:Array.from({length:5},slot),
@@ -64,4 +65,27 @@ test('v5 receipt preserves a certified opponent KO across uncertain owner extra 
   assert.deepEqual(receipt.priorOpponentTurnKO,{turn:2,any:true,byAttack:true});
   assert.equal(receipt.opponentLastTurnOwnerCertified,true);
   protocol.validatePublicEventReceipt(receipt,view(4));
+});
+
+
+test('owner-extra-turn receipt activates Teammates and Raihan recovery options',()=>{
+  const tracker=createKnockoutTurnTracker(0);
+  tracker.record({turn:2,victimPlayerId:'owner',attackerPlayerId:'opponent',byAttack:true});
+  tracker.completeTurn(2,'opponent');
+  tracker.markUncertain(3);
+  tracker.completeTurn(3,'owner');
+  const snapshot=tracker.snapshotWithTurn('owner','opponent',4);
+  const receipt=publicEventReceipt(state(4),0,null,null,
+    snapshot.events,snapshot.turn,snapshot.turn);
+  const supportView={
+    ...view(4),decisionKind:'owner-root',
+    ownTurnResources:{supporterPlayedTurn:0,supporterPlayLocked:false},
+    ownPublic:{active:null,bench:Array(5).fill(null),deckCount:20,
+      discard:[{printing:'Basic Psychic Energy'}]},
+    ownHand:[{printing:'Teammates PRC 141'},{printing:'Raihan EVS 152'}]
+  };
+  const options=previousTurnResponseOptions(supportView,receipt,
+    value=>String(value?.printing??value).includes('Basic Psychic Energy'));
+  assert.deepEqual(options.map(option=>option.printing),['Teammates PRC','Raihan EVS']);
+  assert.deepEqual(options.map(option=>option.searchMaximum),[2,1]);
 });
