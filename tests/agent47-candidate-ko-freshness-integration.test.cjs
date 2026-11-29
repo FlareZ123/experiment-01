@@ -49,7 +49,7 @@ function makeScenario(actorSeat, uncertainty = 'owner-turn-ko') {
     actorSeat,
     null,
     null,
-    snapshot?.events ?? [],
+    snapshot?.events ?? null,
     snapshot?.turn ?? null,
     snapshot?.turn ?? null
   );
