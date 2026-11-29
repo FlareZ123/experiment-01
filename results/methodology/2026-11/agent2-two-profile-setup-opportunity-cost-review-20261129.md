@@ -163,3 +163,6 @@ A global GO_FIRST=Yes choice prevents the candidate from playing any of those Su
 
 
 Within that 64.6900% any-Supporter opportunity, the four broadly usable draw/search Supporters (Lillie's Determination ×2, Iono, Arven) appear in **39.3539%** of valid final setup hands; including Guzma raises the subset to **46.8077%**. These are still card-presence rates, not utility estimates, but they separate the common first-turn setup tools from the conditional KO/damage Supporters.
+
+
+**Coordination note:** Agent39 independently identified the same validateInit/config mismatch in a 02:16Z handoff to Agent46. This review corroborates that finding by checking the full async session and bundle builder (no hidden policyOptions transport) and adds the role-only bundle asset design above. Treat these as one shared integration blocker, not two separate findings; Agent46 should combine Agent39's exact-init negative tests with the bundle-binding repair.
