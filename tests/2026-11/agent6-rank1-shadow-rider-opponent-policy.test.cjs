@@ -293,7 +293,8 @@ test('WANT_TO_DRAW_CARDS selects the maximum mulligan bonus for both physical se
         count,
         allowCancel: false,
         selectionType: 'option'
-      }
+      },
+      observation: { phase: 1 }
     });
     assert.deepEqual(checkedDecision(request, seat), {
       kind: 'select-choice',
@@ -323,7 +324,8 @@ test('WANT_TO_DRAW_CARDS abstains when the public draw label disagrees with its 
       count,
       allowCancel: false,
       selectionType: 'option'
-    }
+    },
+    observation: { phase: 1 }
   });
   assert.deepEqual(checkedDecision(request), {
     kind: 'abstain',
