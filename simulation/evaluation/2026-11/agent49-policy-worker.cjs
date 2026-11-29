@@ -1,7 +1,7 @@
 'use strict';
 
 const { once } = require('node:events');
-const { randomBytes } = require('node:crypto');
+const { createHash, randomBytes } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
@@ -232,6 +232,50 @@ async function createRestrictedPolicyRuntime(policySource,policyStream) {
   };
 }
 
+
+function loadPolicyOptionsFromBundle() {
+  let manifest;
+  try {
+    manifest = JSON.parse(fs.readFileSync(path.join(__dirname, 'bundle-manifest.json'), 'utf8'));
+  } catch { fail('POLICY_BUNDLE_MANIFEST_INVALID'); }
+  if (!manifest || manifest.schema !== 'agent36-policy-bundle-v1' ||
+      !Array.isArray(manifest.files) || typeof manifest.bundleSha256 !== 'string' ||
+      !/^[a-f0-9]{64}$/.test(manifest.bundleSha256)) fail('POLICY_BUNDLE_MANIFEST_INVALID');
+  const seen = new Set();
+  const files = manifest.files.map(row => {
+    if (!row || typeof row.path !== 'string' ||
+        typeof row.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        !Number.isSafeInteger(row.bytes) || row.bytes < 0 || seen.has(row.path)) {
+      fail('POLICY_BUNDLE_MANIFEST_INVALID');
+    }
+    seen.add(row.path);
+    return row;
+  }).sort((a, b) => a.path.localeCompare(b.path));
+  const expectedBundleSha256 = createHash('sha256').update(JSON.stringify(
+    files.map(file => [file.path, file.sha256, file.bytes])
+  ), 'utf8').digest('hex');
+  if (expectedBundleSha256 !== manifest.bundleSha256) fail('POLICY_BUNDLE_DIGEST_MISMATCH');
+  const optionsRows = files.filter(row => row.path === 'policy-options.json');
+  if (optionsRows.length !== 1) fail('POLICY_OPTIONS_ASSET_MISSING');
+  let bytes;
+  try { bytes = fs.readFileSync(path.join(__dirname, 'policy-options.json')); }
+  catch { fail('POLICY_OPTIONS_ASSET_MISSING'); }
+  const row = optionsRows[0];
+  if (bytes.length !== row.bytes ||
+      createHash('sha256').update(bytes).digest('hex') !== row.sha256) {
+    fail('POLICY_OPTIONS_DIGEST_MISMATCH');
+  }
+  let options;
+  try { options = JSON.parse(bytes.toString('utf8')); }
+  catch { fail('BAD_POLICY_OPTIONS'); }
+  if (!options || typeof options !== 'object' || Array.isArray(options) ||
+      (Object.getPrototypeOf(options) !== Object.prototype &&
+       Object.getPrototypeOf(options) !== null)) fail('BAD_POLICY_OPTIONS');
+  assertBoundedJson(options);
+  assertNoForbiddenFields(options);
+  return { options, bundleSha256: manifest.bundleSha256 };
+}
+
 async function run() {
   const policySource = fs.readFileSync(path.join(__dirname, 'policy.cjs'), 'utf8');
   let initialized = false;
@@ -269,11 +313,13 @@ async function run() {
     if (!initialized) {
       init = validateInit(message);
       if (policyRuntime.policyVersion !== init.policyVersion || !policyRuntime.hasFactory) fail('POLICY_MODULE_MISMATCH');
+      const bundledOptions = loadPolicyOptionsFromBundle();
+      if (bundledOptions.bundleSha256 !== init.bundleSha256) fail('POLICY_BUNDLE_IDENTITY_MISMATCH');
       await policyRuntime.initialize({
         role: init.role,
         seat: init.seat,
         policyVersion: init.policyVersion,
-        config: init.config
+        config: bundledOptions.options
       });
       await policyRuntime.settle();
       if(policyStream.drawCount!==0)fail('POLICY_RANDOM_DRAWS_UNREPLAYABLE');

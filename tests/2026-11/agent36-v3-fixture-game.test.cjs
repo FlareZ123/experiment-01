@@ -527,8 +527,13 @@ test('V3 fixture pins candidate Quick Ball policy and routes owner prompts to ro
   assert.equal(runner.V3_FIXTURE.trialId, 'agent36-v3-fixture-hood-rank1-worker-v1',
     'the fixed trial identifier is not a physical seed and remains part of the frozen fixture identity');
   assert.equal(runner.V3_FIXTURE.policyVersion,
-    'agent34-actor-only-root-slice-v17-agent49-quick-ball-source-bound-v1');
-  assert.deepEqual(runner.V3_FIXTURE_CANDIDATE_POLICY_OPTIONS, { quickBallRoot: true });
+    'agent46-two-profile-v1');
+  assert.deepEqual(runner.V3_FIXTURE_CANDIDATE_POLICY_OPTIONS, {
+    schema: 'agent46-candidate-profile-v1',
+    profileId: 'hood-shield-shadow-rider-v1',
+    deckSha256: runner.V3_FIXTURE.candidateDeckSha256,
+    quickBallRoot: true
+  });
   assert.deepEqual(runner.V3_FIXTURE_OPPONENT_POLICY_OPTIONS, {},
     'rank-1 opponent policy remains unchanged');
 

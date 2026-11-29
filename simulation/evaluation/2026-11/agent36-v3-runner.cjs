@@ -1049,7 +1049,7 @@ const V3_FIXTURE = Object.freeze({
   policySeedBySeat: Object.freeze([0x243f6a88,0x85a308d3]),
   maxActions: null,
   trialId: 'agent36-v3-fixture-hood-rank1-worker-v1',
-  candidateWorkerPolicyPath: 'simulation/evaluation/2026-11/agent46-candidate-policy.cjs',
+  candidateWorkerPolicyPath: 'simulation/evaluation/2026-11/agent46-two-profile-candidate-policy.cjs',
   opponentWorkerPolicyPath: 'simulation/evaluation/2026-11/agent6-rank1-shadow-rider-opponent-policy.cjs',
   hostRoleEntrypointPath: 'simulation/twinleaf/agent44-role-scoped-policy-composition.cjs',
   workerPath: 'simulation/evaluation/2026-11/agent49-policy-worker.cjs',
@@ -1057,8 +1057,8 @@ const V3_FIXTURE = Object.freeze({
   protocolPath: 'simulation/evaluation/2026-11/agent49-policy-protocol.cjs',
   candidateSeat: 0,
   opponentSeat: 1,
-  policyVersion: 'agent34-actor-only-root-slice-v17-agent49-quick-ball-source-bound-v1',
-  candidateProducerId: 'agent36-fixture-candidate-agent34-agent49-quick-ball-v1',
+  policyVersion: 'agent46-two-profile-v1',
+  candidateProducerId: 'agent46-two-profile-candidate-worker-v1',
   opponentProducerId: 'agent36-fixture-rank1-opponent-agent34-baseline',
   entrypoint: 'simulation/twinleaf/agent34-actor-only-root-policy.cjs',
   hookPath: 'simulation/twinleaf/underworld-door-psychic-recipient-hook.cjs',
@@ -1067,7 +1067,12 @@ const V3_FIXTURE = Object.freeze({
   outputDir: 'artifacts/agent36-v3-fixture',
 });
 
-const V3_FIXTURE_CANDIDATE_POLICY_OPTIONS = Object.freeze({ quickBallRoot: true });
+const V3_FIXTURE_CANDIDATE_POLICY_OPTIONS = Object.freeze({
+  schema: 'agent46-candidate-profile-v1',
+  profileId: 'hood-shield-shadow-rider-v1',
+  deckSha256: V3_FIXTURE.candidateDeckSha256,
+  quickBallRoot: true
+});
 const V3_FIXTURE_OPPONENT_POLICY_OPTIONS = Object.freeze({});
 
 const V3_FIXTURE_TEST_PATHS = [
@@ -1983,7 +1988,7 @@ function loadWorkerPolicyModule(repositoryRoot,relativePath,role) {
   };
 }
 
-function buildRoleWorkerBundle({repositoryRoot=ROOT,policyModulePath}={}) {
+function buildRoleWorkerBundle({repositoryRoot=ROOT,policyModulePath,policyOptions={}}={}) {
   const workerFilename=path.resolve(repositoryRoot,V3_FIXTURE.workerPath);
   const protocolFilename=path.resolve(repositoryRoot,V3_FIXTURE.protocolPath);
   const policyFilename=path.resolve(repositoryRoot,policyModulePath);
@@ -1999,6 +2004,7 @@ function buildRoleWorkerBundle({repositoryRoot=ROOT,policyModulePath}={}) {
       {sourcePath:protocolFilename,relativePath:'agent49-policy-protocol.cjs',sha256:protocolSha256},
       {sourcePath:policyFilename,relativePath:'policy.cjs',sha256:policySha256},
     ],
+    policyOptions,
   });
   return {bundle,workerSha256,policySha256,protocolSha256};
 }
@@ -2898,9 +2904,9 @@ async function runV3FixtureGame({
     opponentManifestResult,
     candidatePolicyVersion:candidatePolicy.POLICY_VERSION,
     opponentPolicyVersion:opponentPolicy.POLICY_VERSION,
-    candidateProducerId:'agent46-candidate-worker-policy',
+    candidateProducerId:'agent46-two-profile-candidate-worker-v1',
     opponentProducerId:'agent6-rank1-shadow-rider-opponent-worker',
-    candidatePolicyOptions:{},
+    candidatePolicyOptions:V3_FIXTURE_CANDIDATE_POLICY_OPTIONS,
     opponentPolicyOptions:{},
     challengeSuiteSha256,
     policyConstraintsSha256,
@@ -3010,11 +3016,13 @@ async function runV3FixtureGame({
         };
         try {
           const candidateBundle=buildRoleWorkerBundle({
-            repositoryRoot,policyModulePath:V3_FIXTURE.candidateWorkerPolicyPath
+            repositoryRoot,policyModulePath:V3_FIXTURE.candidateWorkerPolicyPath,
+            policyOptions:identities.candidateIdentity.policyDefinition.policyOptions
           });
           bundles.push({role:'candidate',bundle:candidateBundle.bundle});
           const opponentBundle=buildRoleWorkerBundle({
-            repositoryRoot,policyModulePath:V3_FIXTURE.opponentWorkerPolicyPath
+            repositoryRoot,policyModulePath:V3_FIXTURE.opponentWorkerPolicyPath,
+            policyOptions:identities.opponentIdentity.policyDefinition.policyOptions
           });
           bundles.push({role:'opponent',bundle:opponentBundle.bundle});
           assert.equal(candidateBundle.policySha256,candidatePolicy.policySha256,
@@ -3652,7 +3660,7 @@ async function runV3FixtureGame({
     policy: {
       candidateProfile: 'Agent46 frozen candidate policy in a persistent actor-only Docker worker; no in-process strategic fallback',
       opponentProfile: 'Agent6 rank-1 Shadow Rider opponent policy in a separate persistent actor-only Docker worker; no in-process strategic fallback',
-      candidatePolicyOptions: {},
+      candidatePolicyOptions: V3_FIXTURE_CANDIDATE_POLICY_OPTIONS,
       opponentPolicyOptions: {},
       candidateHoodOptionsApplied: false,
       candidateRecoveryAutonomyApplied: false,

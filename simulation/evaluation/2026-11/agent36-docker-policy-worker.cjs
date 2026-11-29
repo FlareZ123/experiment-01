@@ -166,9 +166,38 @@ function validatePolicyFile(row,sourceRoot){
  * The repository, Twinleaf, decks, physical seed and host process paths are
  * never mounted into the worker container.
  */
+function canonicalPolicyOptionsJson(value, seen = new Set()) {
+  if (value === null || typeof value === 'string' || typeof value === 'boolean') return JSON.stringify(value);
+  if (typeof value === 'number') {
+    assert.ok(Number.isFinite(value), 'Policy options must contain finite numbers');
+    return JSON.stringify(value);
+  }
+  if (Array.isArray(value)) {
+    assert.ok(!seen.has(value), 'Policy options must not contain cycles');
+    seen.add(value);
+    const result = '[' + value.map(item => canonicalPolicyOptionsJson(item, seen)).join(',') + ']';
+    seen.delete(value);
+    return result;
+  }
+  if (value && typeof value === 'object') {
+    const prototype = Object.getPrototypeOf(value);
+    assert.ok(prototype === Object.prototype || prototype === null,
+      'Policy options must contain only plain JSON objects');
+    assert.ok(!seen.has(value), 'Policy options must not contain cycles');
+    seen.add(value);
+    const keys = Object.keys(value).sort();
+    assert.ok(keys.every(key => value[key] !== undefined), 'Policy options must not contain undefined values');
+    const result = '{' + keys.map(key => JSON.stringify(key) + ':' + canonicalPolicyOptionsJson(value[key], seen)).join(',') + '}';
+    seen.delete(value);
+    return result;
+  }
+  throw new TypeError('Policy options must be finite JSON data');
+}
+
 function createPolicyBundle({
   sourceRoot,
   policyFiles,
+  policyOptions = {},
   rootParent=os.tmpdir()
 }={}){
   assert.ok(typeof sourceRoot==='string'&&fs.statSync(sourceRoot).isDirectory(),
@@ -190,6 +219,14 @@ function createPolicyBundle({
       fs.chmodSync(destination,0o444);
       files.push({path:file.relativePath,sha256:row.sha256,bytes:file.bytes.length});
     }
+    assert.ok(policyOptions && typeof policyOptions === 'object' && !Array.isArray(policyOptions),
+      'policyOptions must be a plain JSON object');
+    assert.ok(!seen.has('policy-options.json'), 'policy-options.json is generated from immutable role options');
+    const optionsBytes=Buffer.from(canonicalPolicyOptionsJson(policyOptions)+'\n','utf8');
+    assert.ok(optionsBytes.length<=64*1024,'policy options exceed the 64 KiB bundle limit');
+    fs.writeFileSync(path.join(root,'policy-options.json'),optionsBytes,{mode:0o444});
+    fs.chmodSync(path.join(root,'policy-options.json'),0o444);
+    files.push({path:'policy-options.json',sha256:sha256(optionsBytes),bytes:optionsBytes.length});
     files.sort((a,b)=>a.path.localeCompare(b.path));
     const bundleSha256=sha256(Buffer.from(JSON.stringify(
       files.map(file=>[file.path,file.sha256,file.bytes])
