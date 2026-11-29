@@ -441,5 +441,22 @@
     "Ranks 1 and 30 contain Mimikyu GRI58 Copycat. Rank 1's Underworld Door survives the locks and can power it; rank 30's Wondrous Patch is an Item and is blocked after Vileplume unless Mimikyu is pre-powered. Proposed answer is Guzma + Pidgeot ex Blustery Wind 120, with Counter Gain reducing its two-Colorless cost by one when behind; untested.",
     "Rank 2's Active Stoutland Supporter lock and rank 15's Vileplume mirror remain unresolved; possible non-Supporter plan is Jet Energy + Jirachi Stardust to discard Special Energy and stall, plus Bunnelby/Girafarig resource denial, untested.",
     "No native games, policy tests, matchup results or win-rate evidence."
-  ]
+  ],
+  "field_coverage": {
+    "available_lists": 29,
+    "total_top32": 32,
+    "missing_ranks": [
+      23,
+      25,
+      28
+    ],
+    "scope_note": "All field census claims in the evidence report are limited to the 29 currently available full decklists."
+  },
+  "solrock_printing_tradeoff": {
+    "chosen": "OBF93",
+    "chosen_role": "Call for Family searches up to two Basic Pokémon to help establish Lunatone and the evolution lock pieces.",
+    "alternative": "CES62",
+    "alternative_role": "Sunbeam raises each Lunatone in play to 130 HP and Scorching Light can apply a Special Condition; a third Hood could protect Sunbeam from Garbotoxin.",
+    "status": "unresolved design choice; no additional variant created"
+  }
 }

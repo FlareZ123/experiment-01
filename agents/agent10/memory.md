@@ -1445,3 +1445,9 @@ Rank-5 Mew rules validation: the supplied `advanced-players-rulebook.md` resolve
 - Rank 1 Mewtwo/Shadow Rider Mimikyu GRI58 can be powered by Shadow Rider VMAX Underworld Door even after Vileplume Item lock; rank 30's Wondrous Patch is an Item and is blocked after Vileplume, unless Mimikyu is pre-powered. Wondrous increases Copycat from [P][C] to [P][C][C].
 - Proposed response before Blockade: Guzma the Mimikyu and use Pidgeot ex Blustery Wind (120, 2 Colorless); Counter Gain reduces the cost by 1 Colorless when behind on Prizes. This is a source-derived plan only.
 - Rank 2 Stoutland may be addressed without Supporters by Jet Energy into Jirachi Stardust, discarding Special Energy from Active Stoutland and protecting Jirachi from attack effects; rank 2 has five Special Energy among six Energy cards. Bunnelby/Girafarig can support resource denial. Not tested.
+
+
+### Field coverage and Solrock print tradeoff
+
+- All field counts in the New Moon Exeggutor/Vileplume report are 29/32 only; missing full lists are ranks 23, 25, 28. The 467 non-Fairy Pokémon copies and 81 Stadium copies are not complete Top32 coverage.
+- v1 uses Solrock OBF93 Call for Family to find Basics; the New Moon Lockbreaker proxy uses Solrock CES62 Sunbeam, which raises Lunatone to 130 HP and has Scorching Light. CES62 may be a better defensive choice if a third Hood protects Sunbeam from Garbotoxin; OBF93 is currently chosen for setup. Treat this as an unresolved setup-vs-durability choice, not an excuse for another cosmetic variant.

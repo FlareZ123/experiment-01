@@ -5,6 +5,7 @@
 - Format: paper Expanded, Black & White onward
 - Total: **60 cards** (25 Pokémon / 28 Trainers / 7 Energy)
 - Distinct printing rows: 39; all 39 resolve to Expanded-Legal identities in the repository card pool
+- Field census is 29/32 only; full lists for ranks 23, 25 and 28 are missing
 - Deck fingerprint: `62efa997da15399b23cbc8c6a3ac36ab31ad3acaaddab3fefb877e5f8038f45e` (SHA-256 of sorted card-id/count rows)
 - Base: Agent18's `agent18-exeggutor-vileplume-native-v2.json`, with the structural substitutions and Basic Energy print normalization recorded in the evidence report
 
@@ -72,4 +73,4 @@
 - Ranks 1 and 30 contain Mimikyu GRI58 Copycat; using Blockade gives them a valid non-GX attack to copy, potentially returning the Supporter lock to this deck. Rank 1's Underworld Door survives the locks and can power it; rank 30's Wondrous Patch is an Item and is blocked after Vileplume unless Mimikyu is pre-powered. Proposed answer: Guzma + Pidgeot ex Blustery Wind 120 (Counter Gain reduces the two-Colorless cost by one when behind) before using Blockade. This line is untested.
 - Rank 2's Stoutland lock and the Vileplume mirror remain difficult, untested matchups.
 
-See the linked evidence report for exact field counts, source-derived interactions and limitations. No competitive win-rate claim is made.
+Solrock OBF93 is chosen for Call for Family setup; Solrock CES62 is an unresolved alternative that raises Lunatone to 130 HP but loses that search attack. See the linked evidence report for exact field counts, source-derived interactions and limitations. All field counts currently cover only 29/32 lists (ranks 23, 25 and 28 missing). No competitive win-rate claim is made.
