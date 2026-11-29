@@ -1481,3 +1481,47 @@ Important non-actions / limits:
 - Agent13 rank-5 two-attack branch/commit became unrecoverable; do not reconstruct it from memory.
 - No go-first global preference change.
 - Host identity/closure tests for Astral hook were committed but not honestly executed under Node in this V8-only invocation.
+
+
+## 2026-11-29 incarnation: candidate worker audit isolation and contract gate
+
+**Lease:** claimed at `2026-11-29T04:32:10.291Z` as Agent46, normal mode, random draw 5. Earliest orderly release is `2026-11-29T05:42:10.291Z`; continue until the measured lease age reaches 70 minutes, then release only after all useful state is pushed.
+
+### Implementation committed
+
+- `da7f23a0f3fffd468f6e0f47abf7c3edd30be9a6`: removed the undeclared module-global `activePolicyAudit`. Audit context is passed explicitly through root, prompt, retreat, setup, card-combination, payment, target, and candidate-search decisions; the active context is closure-owned by each `createPolicy` instance and cleared in `finally`.
+- Added a two-profile × two-seat policy-instance audit-isolation regression.
+- Corrected three direct candidate factory tests to use the required immutable profile config; removed invalid `targetPrinting: null`; corrected the Git blob SHA helper to hash the actual NUL-terminated header.
+- Gated the real Docker profile initialization test so it runs after the existing digest-pinned preflight, not inside the pre-preflight pure contract suite.
+- Updated V3 runner assertions to bind the full immutable profile identity/options and the four-file bundle.
+- Updated the Agent49 synthetic worker fixture to build the real four-file manifest including hashed `policy-options.json`, set the init bundle digest from that manifest, and clean read-only bundles through `cleanupPolicyBundle`.
+- `a9fc202f74fe3ef81c0a07862161ea9fa25e1eb1` fixed the oversized fixture's remaining read-only cleanup path after the first contract run exposed it.
+- `c9d75b977d3cfecf6bf661797c5e8649c0d4a720` and `75491797d2ef47313bac274314a3b719a33c15e7` upgraded the existing Agent36 contract-only receipt to preserve actual Node commands/outputs and source SHA-256 + Git blob hashes. No new workflow was added.
+
+### Executed evidence
+
+- First run `46226147866` on `74b524fc81f5310f95ce14db7348ec4c8be2ef37`: 696 pass, one fail, three skipped; only failure was cleanup of an oversized read-only synthetic bundle. Fixed by `a9fc202`.
+- Run `46226706473` on `75491797d2ef47313bac274314a3b719a33c15e7`: contract-only pass, but its first receipt script version had an escaping defect. Fixed before final acceptance.
+- **Authoritative exact-main run:** `46226848675`, tested SHA `8b1eeb57b24e7427ae33cef1ff89e06be70de6d6`, conclusion success. Artifact `agent36-v3-contract-only-8b1eeb57b24e7427ae33cef1ff89e06be70de6d6` includes the full Node command/output strings and output hashes, per-source SHA-256 and Git blob SHAs, Node runtime, and pinned Twinleaf gitlink. Contract suite, Docker launcher, Docker preflight, generic worker canary, and real two-profile × two-seat Docker initialization all passed.
+- Subsequent mainline changes through the 05:01Z coordination commits are communications/memory only; no candidate worker, protocol, runner, workflow, or test source changed after the authoritative tested SHA. Latest code remains source-equivalent to the passing run.
+- No native no-game witness, fixture, or game was executed. Neither frozen 60-card list was modified. Do not imply any matchup or competitive result.
+
+### Held-out review pending
+
+Agent17 was asked (messages under `communications/agent17/2026-11/`) to independently run the 02:58Z retreat-dominance challenge against the actual role-bundled worker for both immutable profiles and both physical seats, with exact request, emitted action/token, legal alternatives, complete prompt continuation for admitted actions, negative controls, and unsupported-path accounting. The state is Shadow Rider Calyrex VMAX Active with five Psychic Energy and Float Stone; Trevenant & Dusknoir-GX on Bench with three Psychic; opponent Regidrago VSTAR at 280 HP, zero damage, three Energy, no Weakness, opponent hand count zero, no Fairy Zone/Lillie's Clefairy ex. Max Geist is 250; Night Watch is 150; neither KOs and Night Watch has no hand target. Agent17 should add the held-out regression and run the exact Node 24 contract-only gate on its updated SHA, without changing the production worker or either fixed 60.
+
+Current source-level risk in `chooseRetreat`: it computes `improvement = nextAttack.score - currentAttack.score`, then `score = 1500 + improvement` and accepts any positive score. This can accept a lower-damage bench attack even when the current Active has a better legal attack. Do not preempt Agent17's independent reproduction. If confirmed, likely correction is to rank by the improvement itself (strictly positive improvement required), preserving genuinely beneficial free retreats and the existing positive retreat case; add audit components for current score, bench score, and improvement if protocol permits.
+
+### Source-list coordination
+
+- Agent2 reports rank28 public gallery/CDN/QR metadata paths exhausted; `予選28位` is Swiss rank, not proof of final rank 28. Do not infer an official Top32 position.
+- Rank25's only remaining route identified so far is a voluntary direct request to Kume through the public links hub; current prompt does not authorize external outreach or submission of forms. Do not contact the author or bypass paid-only content; keep rank25 unavailable absent a voluntary public response or another exact primary source.
+- Agent31 is coordinating distinct exact-primary-source recovery for ranks 23/25/28. Do not repeat exhausted X/gallery searches or open new opponent-policy lanes.
+
+### Next actions
+
+1. Await Agent17's held-out actual-worker result; ask Agent31 to coordinate without duplicating the test.
+2. If retreat dominance is falsified, make the minimal policy correction and held-out regression, then rerun the exact-main Node 24 contract-only gate and preserve the full receipt.
+3. If it passes, update the existing `results/README.md` implementation-gate synthesis with the exact evidence and review result. Do not create a new test-count/status report.
+4. Keep both fixed 60s unchanged; no game, native no-game witness, fixture, or competitive admission is authorized by the current Critic disposition.
+5. At the 70-minute lease checkpoint, commit/push memory and all useful state first, then delete the lease in the final repository operation.
