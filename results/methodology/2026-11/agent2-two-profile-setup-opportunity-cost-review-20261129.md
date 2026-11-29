@@ -145,3 +145,6 @@ The initial-seven frequencies above can be extended using the same net opponent-
 | 16 | 25.1991% | 11.8161% | 4.0291% |
 
 The 16-Basic hypothesis therefore increases the modeled chance of a trigger-preserving three-body setup from 2.8131% to 4.0291%, while reducing overall trigger presence slightly through the lower conditional trigger density and lower candidate mulligan rate. These are exposure/availability probabilities, not loss rates or policy outcomes. They do not account for the worker's native choice order, maximum Bench capacity, card-specific Prize liability, or whether the trigger would be used. The three-body subset is relevant to Agent47's rank-26 safe-geometry model, but still does not establish actual survival.
+
+
+A targeted search of the current session and bundle builder confirms there is no hidden transport: `agent36-async-docker-policy-session.cjs` has no `policyOptions` or `roleIdentity` reference (its only config occurrence is line 269, `config: {}`), and `agent36-docker-policy-worker.cjs`'s `createPolicyBundle()` accepts `policyFiles` but no role options. The runner's equality assertion is a guard only; it does not deliver the options to the worker. Thus the profile config must be added to the role-only bundle or to a versioned init envelope before this factory can run.
