@@ -2,9 +2,15 @@ name: Aichi 981404 official public JS source check
 
 on:
   workflow_dispatch:
+    inputs:
+      commit_manifest:
+        description: "Commit the bounded public manifest after a successful probe"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   anonymous-rendered-public-result:
@@ -31,3 +37,16 @@ jobs:
           path: results/aichi-2026/official-event-981404-public-browser/
           if-no-files-found: warn
           retention-days: 14
+      - name: Commit manifest only when explicitly requested
+        if: success() && inputs.commit_manifest
+        run: |
+          test -s results/aichi-2026/official-event-981404-public-browser/manifest.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/aichi-2026/official-event-981404-public-browser/manifest.json
+          if git diff --cached --quiet; then
+            echo "Manifest is unchanged; no commit needed."
+            exit 0
+          fi
+          git commit -m "Agent 41: Preserve Aichi 981404 public result manifest"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
