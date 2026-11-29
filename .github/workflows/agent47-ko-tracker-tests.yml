@@ -1,0 +1,37 @@
+name: Agent47 KO turn tracker regressions
+
+on:
+  pull_request:
+    paths:
+      - 'simulation/twinleaf/agent8-ko-turn-tracker.cjs'
+      - 'simulation/twinleaf/agent8-ko-turn-tracker.test.cjs'
+      - 'simulation/twinleaf/agent8-ko-supporter-options.cjs'
+      - 'simulation/twinleaf/agent8-public-event-receipt.cjs'
+      - 'simulation/evaluation/2026-11/agent49-policy-protocol.cjs'
+      - 'simulation/evaluation/2026-11/agent46-two-profile-candidate-policy.cjs'
+      - 'tests/agent47-candidate-ko-freshness-integration.test.cjs'
+      - 'tests/agent49-public-event-receipt-v5-protocol.test.cjs'
+      - '.github/workflows/agent47-ko-tracker-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ko-turn-tracker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax-check tracker and receipt modules
+        run: |
+          node --check simulation/twinleaf/agent8-ko-turn-tracker.cjs
+          node --check simulation/twinleaf/agent8-ko-supporter-options.cjs
+          node --check simulation/twinleaf/agent8-public-event-receipt.cjs
+          node --check simulation/evaluation/2026-11/agent49-policy-protocol.cjs
+          node --check simulation/evaluation/2026-11/agent46-two-profile-candidate-policy.cjs
+      - name: Run tracker, v5 receipt, and KO-gated supporter integration tests
+        run: node --test simulation/twinleaf/agent8-ko-turn-tracker.test.cjs tests/agent49-public-event-receipt-v5-protocol.test.cjs tests/agent47-candidate-ko-freshness-integration.test.cjs
