@@ -58,3 +58,20 @@ Find one of:
 - a public, accessible official deck-code resolution for `ySpy2S-Ey5WAe-RX3Rpp` that can be matched against the 29 authenticated lists.
 
 Do not treat another copy of the same note, an archetype-only match, or a guessed alias as new evidence.
+
+
+## Rank-27 alias / same-list hypothesis (new, unconfirmed)
+
+The Limitless rank-27 Yuya Nagatsuma Regidrago list (same `full-decklists.json` rank-27 record) contains:
+
+- 2 Dialga-GX;
+- 1 Noivern ex;
+- 2 Muscle Band;
+- 1 Echoing Horn;
+- the usual Regidrago V / VSTAR core, plus Dragapult ex, Koraidon ex and Kyurem.
+
+This signature is consistent with Itoko's public note title, `やまびこホーンレジドラゴ` (Echoing Horn Regidrago), and its free text explicitly discusses withstanding `Timeless GX (150) + Dominate Echo (140)` even with a Band. The Limitless rank-27 list has the corresponding Dialga-GX / Noivern ex / Muscle Band package and the named Echoing Horn tech.
+
+Combined with the conditional Swiss-seed-27 inference above, a plausible reconciliation is that Itoko is the player/list already represented at **final rank 27 (Yuya Nagatsuma)**, not one of the missing final ranks 23 or 28. This would explain why the handle "Itoko" is absent from the Limitless player-name column without requiring a fourth missing list.
+
+**Do not promote this to an identity or exact-list match.** Echoing Horn is not unique, the Itoko code `ySpy2S-Ey5WAe-RX3Rpp` has not been resolved, and no primary source maps Itoko to Yuya Nagatsuma. The discriminator is a public official resolution of Itoko's deck code or an official player/Swiss-seed bridge. The 29/32 count and missing ranks remain unchanged.
