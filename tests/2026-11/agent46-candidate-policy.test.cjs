@@ -912,7 +912,7 @@ test('candidate decideWithAudit preserves root decisions and covers every native
     ]
   });
   const policy = candidate.createPolicy({
-    role: 'candidate', seat: 0, policyVersion: POLICY_VERSION, config: {}
+    role: 'candidate', seat: 0, policyVersion: POLICY_VERSION, config: DEFAULT_PROFILE_CONFIG
   });
   const plain = policy.decide(req);
   const audited = policy.decideWithAudit(req);
@@ -933,7 +933,7 @@ test('candidate decideWithAudit records actual prompt scores from the decision p
     printings: ['Shadow Rider Calyrex V CRE', 'Psychic Energy SVE']
   });
   const policy = candidate.createPolicy({
-    role: 'candidate', seat: 0, policyVersion: POLICY_VERSION, config: {}
+    role: 'candidate', seat: 0, policyVersion: POLICY_VERSION, config: DEFAULT_PROFILE_CONFIG
   });
   const plain = policy.decide(req);
   const audited = policy.decideWithAudit(req);
@@ -959,7 +959,7 @@ test('candidate rule-selected setup choices carry no fabricated numeric score', 
     publicMetadata: { selectionType: 'confirm' }
   });
   const policy = candidate.createPolicy({
-    role: 'candidate', seat: 0, policyVersion: POLICY_VERSION, config: {}
+    role: 'candidate', seat: 0, policyVersion: POLICY_VERSION, config: DEFAULT_PROFILE_CONFIG
   });
   const audited = policy.decideWithAudit(req);
   assert.deepEqual(audited.decision, { kind: 'select-choice', token: 'yes' });
@@ -970,6 +970,45 @@ test('candidate rule-selected setup choices carry no fabricated numeric score', 
   protocol.validatePolicyAudit(audited.policyAudit, req, audited.decision, POLICY_VERSION);
 });
 
+test('candidate audit contexts remain isolated across policy instances and physical seats', () => {
+  for (const profile of PROFILE_CONFIGS) {
+    const seat0Policy = candidate.createPolicy({
+      role: 'candidate', seat: 0, policyVersion: POLICY_VERSION, config: profile
+    });
+    const seat1Policy = candidate.createPolicy({
+      role: 'candidate', seat: 1, policyVersion: POLICY_VERSION, config: profile
+    });
+    const makeRequest = (seat, label) => request(seat, observation(seat), {
+      requestId: 'audit-isolation-' + profile.profileId + '-' + label,
+      actions: [
+        { token: label + '-pass', kind: 'pass' },
+        { token: label + '-unused', kind: 'use-stadium' }
+      ]
+    });
+    const cases = [
+      { policy: seat0Policy, request: makeRequest(0, 'seat0-first'), label: 'seat0-first' },
+      { policy: seat1Policy, request: makeRequest(1, 'seat1-middle'), label: 'seat1-middle' },
+      { policy: seat0Policy, request: makeRequest(0, 'seat0-last'), label: 'seat0-last' }
+    ];
+    for (const entry of cases) {
+      const result = entry.policy.decideWithAudit(entry.request);
+      assert.deepEqual(result.decision, {
+        kind: 'select-action', token: entry.label + '-pass'
+      });
+      assert.equal(result.policyAudit.selectionRuleCode, 'ROOT_PASS_FALLBACK');
+      assert.deepEqual(
+        result.policyAudit.evaluations.map(row => row.token),
+        [entry.label + '-pass', entry.label + '-unused']
+      );
+      assert.ok(result.policyAudit.evaluations.every(row =>
+        row.token.startsWith(entry.label + '-')),
+      'audit rows must remain bound to the active policy request');
+      protocol.validatePolicyAudit(
+        result.policyAudit, entry.request, result.decision, POLICY_VERSION
+      );
+    }
+  }
+});
 
 function printed60Fingerprint(deck) {
   const rows = deck.cards.map(row => [
@@ -995,7 +1034,7 @@ test('two-profile registry binds the unchanged 60-card sources and printing fing
   for (const source of PROFILE_SOURCES) {
     const raw = fs.readFileSync(path.resolve(__dirname, '../..', source.path));
     const gitBlobSha = crypto.createHash('sha1')
-      .update(`blob ${raw.length}\\0`)
+      .update(`blob ${raw.length}\0`)
       .update(raw)
       .digest('hex');
     assert.equal(gitBlobSha, source.gitBlobSha, source.profileId + ': source list blob changed');
@@ -1036,7 +1075,7 @@ test('SMP217 Trevenant is protected through the complete Mysterious Treasure con
       const root = request(seat, rootView, {
         actions: [
           { token: 'treasure', kind: 'play-card', actorPrinting: treasure,
-            targetPrinting: null, publicMetadata: {} },
+            publicMetadata: {} },
           { token: 'pass', kind: 'pass' }
         ]
       });
@@ -1068,6 +1107,7 @@ test('SMP217 Trevenant is protected through the complete Mysterious Treasure con
 
 
 test('hashed role-bundle profile options initialize the real worker for both profiles and seats', {
+  skip: process.env.AGENT46_DOCKER_PROFILE_INIT !== '1',
   timeout: 180000
 }, async () => {
   preflightDockerPolicySandbox({ pull: false });

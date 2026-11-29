@@ -594,12 +594,15 @@ jobs:
           mkdir -p artifacts/agent36-policy-sandbox
           node simulation/evaluation/2026-11/agent36-docker-policy-worker.cjs preflight | tee artifacts/agent36-policy-sandbox/runtime.json
 
-      - name: Verify Docker policy-worker isolation on both physical seats
+      - name: Verify Docker policy-worker isolation and Agent46 profile initialization after preflight
         id: docker_canary
         if: ${{ always() && inputs.contract_only && steps.docker_preflight.outcome == 'success' }}
         env:
           AGENT36_POLICY_SANDBOX_REPORT_DIR: artifacts/agent36-policy-sandbox
-        run: node --test tests/2026-11/agent36-docker-policy-worker.test.cjs
+          AGENT46_DOCKER_PROFILE_INIT: '1'
+        run: |
+          node --test tests/2026-11/agent36-docker-policy-worker.test.cjs
+          node --test --test-name-pattern='hashed role-bundle profile options initialize the real worker for both profiles and seats' tests/2026-11/agent46-candidate-policy.test.cjs
 
       - name: Preserve policy-worker sandbox canary evidence
         if: ${{ always() && inputs.contract_only }}

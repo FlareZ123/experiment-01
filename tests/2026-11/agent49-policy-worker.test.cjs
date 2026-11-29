@@ -9,6 +9,7 @@ const readline = require('node:readline');
 const { spawn } = require('node:child_process');
 const protocol = require('../../simulation/evaluation/2026-11/agent49-policy-protocol.cjs');
 const {createWorkerLocalPolicyStream}=require('../../simulation/evaluation/2026-11/agent49-policy-worker.cjs');
+const {createPolicyBundle,cleanupPolicyBundle,sha256}=require('../../simulation/evaluation/2026-11/agent36-docker-policy-worker.cjs');
 const PROTOCOL_SOURCE = path.resolve(__dirname,
   '../../simulation/evaluation/2026-11/agent49-policy-protocol.cjs');
 const { attachPreviousOpponentTurnReceipt } = require('../../simulation/twinleaf/agent7-copycat-history-root.cjs');
@@ -203,10 +204,29 @@ function request(sequence, role = 'candidate', seat = 0, overrides = {}) {
 function writeLine(stream, value) { stream.write(JSON.stringify(value) + '\n'); }
 
 function startWorker(init = initFor(), sourceText = policySource(init.policyVersion)) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent49-worker-test-'));
-  fs.copyFileSync(WORKER_SOURCE, path.join(dir, 'worker.cjs'));
-  fs.copyFileSync(PROTOCOL_SOURCE, path.join(dir, 'agent49-policy-protocol.cjs'));
-  fs.writeFileSync(path.join(dir, 'policy.cjs'), sourceText);
+  const sourceRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'agent49-worker-test-source-'));
+  let bundle;
+  try {
+    const workerPath = path.join(sourceRoot, 'worker.cjs');
+    const protocolPath = path.join(sourceRoot, 'agent49-policy-protocol.cjs');
+    const policyPath = path.join(sourceRoot, 'policy.cjs');
+    fs.copyFileSync(WORKER_SOURCE, workerPath);
+    fs.copyFileSync(PROTOCOL_SOURCE, protocolPath);
+    fs.writeFileSync(policyPath, sourceText);
+    bundle = createPolicyBundle({
+      sourceRoot,
+      policyFiles: [
+        { sourcePath: workerPath, relativePath: 'worker.cjs', sha256: sha256(fs.readFileSync(workerPath)) },
+        { sourcePath: protocolPath, relativePath: 'agent49-policy-protocol.cjs', sha256: sha256(fs.readFileSync(protocolPath)) },
+        { sourcePath: policyPath, relativePath: 'policy.cjs', sha256: sha256(fs.readFileSync(policyPath)) }
+      ],
+      policyOptions: init.config ?? {}
+    });
+  } finally {
+    fs.rmSync(sourceRoot, { recursive: true, force: true });
+  }
+  init.bundleSha256 = bundle.bundleSha256;
+  const dir = bundle.root;
   const child = spawn(process.execPath, [path.join(dir, 'worker.cjs')], {
     stdio: ['pipe', 'pipe', 'pipe'], env: { PATH: process.env.PATH || '/usr/bin:/bin' }
   });
@@ -216,7 +236,7 @@ function startWorker(init = initFor(), sourceText = policySource(init.policyVers
   rl.on('line', line => { try { lines.push(JSON.parse(line)); } catch { lines.push({ invalidJson: line }); } });
   child.stderr.setEncoding('utf8');
   child.stderr.on('data', chunk => { stderr += chunk; });
-  return { child, dir, lines, get stderr() { return stderr; }, rl, init };
+  return { child, dir, bundle, lines, get stderr() { return stderr; }, rl, init };
 }
 async function waitForCount(worker, count, timeoutMs = 3000) {
   const started = Date.now();
@@ -237,7 +257,7 @@ async function waitForClose(worker) {
 async function dispose(worker) {
   if (worker.child.exitCode === null) { worker.child.stdin.end(); await waitForClose(worker); }
   worker.rl.close();
-  fs.rmSync(worker.dir, { recursive: true, force: true });
+  cleanupPolicyBundle(worker.bundle);
 }
 async function expectFailure(message, code, init = initFor(), sourceText = policySource(init.policyVersion)) {
   const worker = startWorker(init, sourceText);
@@ -252,7 +272,7 @@ async function expectFailure(message, code, init = initFor(), sourceText = polic
     return worker.stderr;
   } finally {
     worker.rl.close();
-    fs.rmSync(worker.dir, { recursive: true, force: true });
+    cleanupPolicyBundle(worker.bundle);
   }
 }
 
@@ -269,7 +289,7 @@ async function expectStartupFailure(sourceText) {
     assert.equal(worker.lines.length, 0, 'worker must not emit READY after deferred bootstrap draws');
   } finally {
     worker.rl.close();
-    fs.rmSync(worker.dir, { recursive: true, force: true });
+    cleanupPolicyBundle(worker.bundle);
   }
 }
 
@@ -285,7 +305,7 @@ async function expectInitFailure(sourceText, policyVersion) {
     assert.equal(worker.lines.length, 0, 'worker must not emit READY after deferred initialization draws');
   } finally {
     worker.rl.close();
-    fs.rmSync(worker.dir, { recursive: true, force: true });
+    cleanupPolicyBundle(worker.bundle);
   }
 }
 
@@ -336,7 +356,7 @@ test('sandbox drains deferred decision serialization microtasks before emitting 
     assert.equal(worker.lines.length, 1, 'only READY may be emitted before the deferred draw is rejected');
   } finally {
     worker.rl.close();
-    fs.rmSync(worker.dir, { recursive: true, force: true });
+    cleanupPolicyBundle(worker.bundle);
   }
 });
 
@@ -693,9 +713,8 @@ test('init binds the exact policy module version and bundle digest shape', async
   assert.throws(() => protocol.validateInit({ ...initFor(), role: 'spectator' }), /BAD_ROLE/);
   assert.throws(() => protocol.validateInit({ ...initFor(), seat: 2 }), /BAD_SEAT/);
   const init = initFor('candidate', 0, 'a', 'expected-policy-v2');
-  const worker = startWorker(init);
+  const worker = startWorker(init, policySource('wrong-policy-v2'));
   try {
-    fs.writeFileSync(path.join(worker.dir, 'policy.cjs'), policySource('wrong-policy-v2'));
     writeLine(worker.child.stdin, init);
     worker.child.stdin.end();
     await waitForClose(worker);
@@ -703,7 +722,7 @@ test('init binds the exact policy module version and bundle digest shape', async
     assert.match(worker.stderr, /POLICY_MODULE_MISMATCH/);
   } finally {
     worker.rl.close();
-    fs.rmSync(worker.dir, { recursive: true, force: true });
+    cleanupPolicyBundle(worker.bundle);
   }
 });
 
@@ -719,7 +738,7 @@ test('sequence, duplicate ID, role drift and oversized NDJSON fail closed', asyn
     worker.child.stdin.end(); await waitForClose(worker);
     assert.notEqual(worker.child.exitCode, 0);
     assert.match(worker.stderr, /DUPLICATE_REQUEST_ID/);
-  } finally { worker.rl.close(); fs.rmSync(worker.dir, { recursive: true, force: true }); }
+  } finally { worker.rl.close(); cleanupPolicyBundle(worker.bundle); }
 
   const oversized = startWorker();
   try {
@@ -1252,7 +1271,7 @@ test('worker-local policy RNG is independent, reported, and rejects unapproved d
     assert.equal(worker.lines.length,1,'a stochastic policy decision must never reach the host');
   } finally {
     worker.rl.close();
-    fs.rmSync(worker.dir,{recursive:true,force:true});
+    cleanupPolicyBundle(worker.bundle);
   }
 });
 

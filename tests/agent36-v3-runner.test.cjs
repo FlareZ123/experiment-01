@@ -16,7 +16,7 @@ const {
   resolveFixtureSeatAssignment,candidateOpponentRoleSeats,loadWorkerPolicyModule,
   assertTrustedActionSelection,validatePhysicalSeedDisclosureDecision,validateV3DiagnosticMode,
   requireEncryptedFullDiagnosticMode,runV3FixtureGame,runV3FixtureGameBothSeats,normalizeV3FixtureRoleResult,
-  V3_FIXTURE,V3_FIXTURE_TEST_PATHS,V3_FIXTURE_COMMON_BINDINGS,
+  V3_FIXTURE,V3_FIXTURE_TEST_PATHS,V3_FIXTURE_COMMON_BINDINGS,V3_FIXTURE_CANDIDATE_POLICY_OPTIONS,
   V3_FIXTURE_WORKER_COMMON_BINDINGS,V3_FIXTURE_WORKER_PROMPT_CHAIN,
   buildFixtureRoleEntryManifest,buildRoleWorkerBundle,preloadRoleHostModules,
   validatePublicSeedRegistration,validateNoGameWitnessReceipt,validateV3WorkerDecisionTrace,validateV3FullStateTraceJoins,validateV3FullStateTraceRecorderResult,
@@ -877,11 +877,11 @@ test('V3 frozen role identities bind candidate Quick Ball root while leaving ran
     },
   });
 
-  assert.deepEqual(identities.candidateIdentity.policyDefinition.policyOptions, { quickBallRoot: true });
+  assert.deepEqual(identities.candidateIdentity.policyDefinition.policyOptions, V3_FIXTURE_CANDIDATE_POLICY_OPTIONS);
   assert.deepEqual(identities.opponentIdentity.policyDefinition.policyOptions, {},
     'the rank-1 opponent identity must not inherit the candidate-only Quick Ball root');
   assert.equal(identities.candidateIdentity.policyOptionsSha256,
-    evidenceBundleSha256({ quickBallRoot: true }));
+    evidenceBundleSha256(V3_FIXTURE_CANDIDATE_POLICY_OPTIONS));
   assert.equal(identities.opponentIdentity.policyOptionsSha256, evidenceBundleSha256({}));
 });
 
@@ -1329,14 +1329,20 @@ test('compiled Twinleaf worker role manifest binds native runtime sources when b
 test('role worker bundle packages protocol and policy and cleanup removes its root',()=>{
   const repositoryRoot=path.resolve(__dirname,'..');
   const built=buildRoleWorkerBundle({
-    repositoryRoot,policyModulePath:V3_FIXTURE.candidateWorkerPolicyPath
+    repositoryRoot,policyModulePath:V3_FIXTURE.candidateWorkerPolicyPath,
+    policyOptions:V3_FIXTURE_CANDIDATE_POLICY_OPTIONS
   });
   const bundleRoot=built.bundle.root;
   try{
     assert.deepEqual(built.bundle.manifest.files.map(file=>file.path),[
-      'agent49-policy-protocol.cjs','policy.cjs','worker.cjs'
+      'agent49-policy-protocol.cjs','policy-options.json','policy.cjs','worker.cjs'
     ]);
     assert.ok(built.bundle.manifest.files.every(file=>/^[a-f0-9]{64}$/.test(file.sha256)));
+    const optionsBytes=fs.readFileSync(path.join(bundleRoot,'policy-options.json'));
+    assert.deepEqual(JSON.parse(optionsBytes.toString('utf8')),V3_FIXTURE_CANDIDATE_POLICY_OPTIONS);
+    const optionsRow=built.bundle.manifest.files.find(file=>file.path==='policy-options.json');
+    assert.ok(optionsRow,'immutable candidate profile options must be manifested');
+    assert.equal(optionsRow.sha256,createHash('sha256').update(optionsBytes).digest('hex'));
   }finally{
     cleanupPolicyBundle(built.bundle);
   }

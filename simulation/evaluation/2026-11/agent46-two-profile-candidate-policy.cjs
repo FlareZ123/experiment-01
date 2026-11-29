@@ -47,15 +47,15 @@ function createPolicyAuditContext(request) {
   };
 }
 
-function setPolicyAuditRule(selectionRuleCode, tieBreakCode = 'NONE') {
-  if (!activePolicyAudit) return;
-  activePolicyAudit.selectionRuleCode = selectionRuleCode;
-  activePolicyAudit.tieBreakCode = tieBreakCode;
+function setPolicyAuditRule(audit, selectionRuleCode, tieBreakCode = 'NONE') {
+  if (!audit) return;
+  audit.selectionRuleCode = selectionRuleCode;
+  audit.tieBreakCode = tieBreakCode;
 }
 
-function recordPolicyAuditScore(token, score, reasonCode = 'NO_SCORING_BRANCH', components = null) {
-  if (!activePolicyAudit) return;
-  const row = activePolicyAudit.byToken.get(token);
+function recordPolicyAuditScore(audit, token, score, reasonCode = 'NO_SCORING_BRANCH', components = null) {
+  if (!audit) return;
+  const row = audit.byToken.get(token);
   if (!row) return;
   if (Number.isFinite(score)) {
     row.status = 'scored';
@@ -75,36 +75,36 @@ function recordPolicyAuditScore(token, score, reasonCode = 'NO_SCORING_BRANCH', 
   }
 }
 
-function recordPolicyAuditUnscored(token, reasonCode) {
-  if (!activePolicyAudit) return;
-  const row = activePolicyAudit.byToken.get(token);
+function recordPolicyAuditUnscored(audit, token, reasonCode) {
+  if (!audit) return;
+  const row = audit.byToken.get(token);
   if (!row || row.status === 'scored') return;
   row.status = 'not-evaluated';
   row.score = null;
   row.reasonCode = reasonCode;
 }
 
-function recordPolicyAuditRule(token, reasonCode = 'RULE_SELECTED') {
-  if (!activePolicyAudit) return;
-  const row = activePolicyAudit.byToken.get(token);
+function recordPolicyAuditRule(audit, token, reasonCode = 'RULE_SELECTED') {
+  if (!audit) return;
+  const row = audit.byToken.get(token);
   if (!row || row.status === 'scored') return;
   row.status = 'rule-selected';
   row.score = null;
   row.reasonCode = reasonCode;
 }
 
-function finishPolicyAudit(decision) {
+function finishPolicyAudit(audit, decision) {
   const selectedTokens = decision.kind === 'select-action' || decision.kind === 'select-choice'
     ? [decision.token]
     : decision.kind === 'select-choices' ? decision.tokens.slice() : [];
   if (decision.kind === 'abstain') {
-    activePolicyAudit.selectionRuleCode = 'ABSTAIN_POLICY_DECISION';
-    activePolicyAudit.tieBreakCode = 'NONE';
-  } else if (activePolicyAudit.selectionRuleCode === 'POLICY_BRANCH_NOT_SET') {
-    activePolicyAudit.selectionRuleCode = 'POLICY_SELECTED_BY_BRANCH';
+    audit.selectionRuleCode = 'ABSTAIN_POLICY_DECISION';
+    audit.tieBreakCode = 'NONE';
+  } else if (audit.selectionRuleCode === 'POLICY_BRANCH_NOT_SET') {
+    audit.selectionRuleCode = 'POLICY_SELECTED_BY_BRANCH';
   }
   for (const token of selectedTokens) {
-    const row = activePolicyAudit.byToken.get(token);
+    const row = audit.byToken.get(token);
     if (row && row.status === 'not-evaluated') {
       row.status = 'rule-selected';
       row.score = null;
@@ -115,13 +115,13 @@ function finishPolicyAudit(decision) {
   }
   return {
     schema: 'agent6-policy-audit-v1',
-    policyVersion: activePolicyAudit.policyVersion,
-    decisionKind: activePolicyAudit.decisionKind,
+    policyVersion: audit.policyVersion,
+    decisionKind: audit.decisionKind,
     decisionType: decision.kind,
-    selectionRuleCode: activePolicyAudit.selectionRuleCode,
-    tieBreakCode: activePolicyAudit.tieBreakCode,
+    selectionRuleCode: audit.selectionRuleCode,
+    tieBreakCode: audit.tieBreakCode,
     selectedTokens,
-    evaluations: activePolicyAudit.evaluations.map(row => ({
+    evaluations: audit.evaluations.map(row => ({
       token: row.token,
       status: row.status,
       score: row.score,
@@ -558,7 +558,7 @@ function isItem(printing) {
   return hasAnyName(printing, ITEM_NAMES);
 }
 
-function searchCandidates(view, prompt, choices) {
+function searchCandidates(view, prompt, choices, audit) {
   const effectName = prompt.source?.effectName ?? '';
   const sourceZone = prompt.publicMetadata?.sourceZone;
   let rows;
@@ -579,13 +579,13 @@ function searchCandidates(view, prompt, choices) {
     }));
   }
   for (const row of rows) {
-    recordPolicyAuditScore(row.choice.token, row.score, 'NO_SEARCH_CANDIDATE_SCORE');
+    recordPolicyAuditScore(audit, row.choice.token, row.score, 'NO_SEARCH_CANDIDATE_SCORE');
   }
   return rows;
 }
 
-function chooseCardCombination(view, prompt) {
-  setPolicyAuditRule('CARD_COMBINATION_SEARCH_SCORE', 'SCORE_DESC_PRINTING_ASC');
+function chooseCardCombination(view, prompt, audit) {
+  setPolicyAuditRule(audit, 'CARD_COMBINATION_SEARCH_SCORE', 'SCORE_DESC_PRINTING_ASC');
   const metadata = prompt.publicMetadata;
   if (!metadata || metadata.selectionType !== 'card-combination' ||
       metadata.ownerSeat !== 'actor' || metadata.isOwnerVisible !== true ||
@@ -605,7 +605,7 @@ function chooseCardCombination(view, prompt) {
     return abstain('HIDDEN_PRIZE_IDENTITY');
   }
 
-  const ranked = searchCandidates(view, prompt, choices)
+  const ranked = searchCandidates(view, prompt, choices, audit)
     .sort((a, b) => b.score - a.score ||
       String(a.choice.printing).localeCompare(String(b.choice.printing)));
 
@@ -644,8 +644,8 @@ function chooseCardCombination(view, prompt) {
   return { kind: 'select-choices', tokens: selected.map(choice => choice.token) };
 }
 
-function choosePokemonRecipient(view, prompt) {
-  setPolicyAuditRule('POKEMON_TARGET_SCORE', 'SCORE_DESC_NATIVE_TARGET_INDEX');
+function choosePokemonRecipient(view, prompt, audit) {
+  setPolicyAuditRule(audit, 'POKEMON_TARGET_SCORE', 'SCORE_DESC_NATIVE_TARGET_INDEX');
   const metadata = prompt.publicMetadata;
   if (!metadata || metadata.selectionType !== 'pokemon') {
     return abstain('UNSUPPORTED_POKEMON_PROMPT');
@@ -709,7 +709,7 @@ function choosePokemonRecipient(view, prompt) {
     });
   }
 
-  for (const row of ranked) recordPolicyAuditScore(row.choice.token, row.score, 'NO_POKEMON_TARGET_SCORE');
+  for (const row of ranked) recordPolicyAuditScore(audit, row.choice.token, row.score, 'NO_POKEMON_TARGET_SCORE');
   ranked.sort((a, b) => b.score - a.score ||
     a.target.index - b.target.index);
   const selected = ranked.filter(row => Number.isFinite(row.score))
@@ -726,8 +726,8 @@ function choosePokemonRecipient(view, prompt) {
   return { kind: 'select-choices', tokens: selected.map(row => row.choice.token) };
 }
 
-function chooseEnergyPayment(view, prompt) {
-  setPolicyAuditRule('ENERGY_DISCARD_VALUE_ASC', 'SCORE_ASC_PRINTING_ASC');
+function chooseEnergyPayment(view, prompt, audit) {
+  setPolicyAuditRule(audit, 'ENERGY_DISCARD_VALUE_ASC', 'SCORE_ASC_PRINTING_ASC');
   const metadata = prompt.publicMetadata;
   if (!metadata || metadata.selectionType !== 'energy-payment') {
     return abstain('UNTRUSTED_ENERGY_SELECTION');
@@ -744,7 +744,7 @@ function chooseEnergyPayment(view, prompt) {
     choice,
     score: discardValue(view, choice.printing)
   }));
-  for (const row of ranked) recordPolicyAuditScore(row.choice.token, row.score, 'NO_DISCARD_VALUE_SCORE');
+  for (const row of ranked) recordPolicyAuditScore(audit, row.choice.token, row.score, 'NO_DISCARD_VALUE_SCORE');
   ranked.sort((a, b) => a.score - b.score ||
     String(a.choice.printing).localeCompare(String(b.choice.printing)));
   const selected = ranked.slice(0, Math.min(1, maximum));
@@ -752,8 +752,8 @@ function chooseEnergyPayment(view, prompt) {
   return { kind: 'select-choices', tokens: selected.map(row => row.choice.token) };
 }
 
-function chooseAttackPrompt(view, prompt, receipt) {
-  setPolicyAuditRule('ATTACK_CHOICE_SCORE_DESC', 'SCORE_DESC_TOKEN_ASC');
+function chooseAttackPrompt(view, prompt, receipt, audit) {
+  setPolicyAuditRule(audit, 'ATTACK_CHOICE_SCORE_DESC', 'SCORE_DESC_TOKEN_ASC');
   const choices = prompt.choices.filter(choice =>
     choice.kind === 'attack' && isText(choice.publicMetadata?.sourceAttack));
   if (choices.length === 0) return abstain('NO_VISIBLE_ATTACK_CHOICE');
@@ -784,7 +784,7 @@ function chooseAttackPrompt(view, prompt, receipt) {
     else score = parseDamage(attackName);
     return { choice, score };
   });
-  for (const row of ranked) recordPolicyAuditScore(row.choice.token, row.score, 'NO_ATTACK_CHOICE_SCORE');
+  for (const row of ranked) recordPolicyAuditScore(audit, row.choice.token, row.score, 'NO_ATTACK_CHOICE_SCORE');
   ranked.sort((a, b) => b.score - a.score ||
     a.choice.token.localeCompare(b.choice.token));
   if (!Number.isFinite(ranked[0]?.score) || ranked[0].score <= 0) {
@@ -793,8 +793,8 @@ function chooseAttackPrompt(view, prompt, receipt) {
   return { kind: 'select-choice', token: ranked[0].choice.token };
 }
 
-function choosePrizeSlots(prompt) {
-  setPolicyAuditRule('PRIZE_SELECTION_INDEX_ASC', 'SELECTION_INDEX_ASC');
+function choosePrizeSlots(prompt, audit) {
+  setPolicyAuditRule(audit, 'PRIZE_SELECTION_INDEX_ASC', 'SELECTION_INDEX_ASC');
   const metadata = prompt.publicMetadata;
   if (!metadata || metadata.selectionType !== 'prize-slots' ||
       !Number.isSafeInteger(metadata.requiredCount)) {
@@ -815,8 +815,8 @@ function choosePrizeSlots(prompt) {
   return { kind: 'select-choices', tokens: selected.map(choice => choice.token) };
 }
 
-function chooseCardOrder(view, prompt) {
-  setPolicyAuditRule('CARD_ORDER_SEARCH_NEED_SCORE_DESC', 'SCORE_DESC_PRINTING_ASC');
+function chooseCardOrder(view, prompt, audit) {
+  setPolicyAuditRule(audit, 'CARD_ORDER_SEARCH_NEED_SCORE_DESC', 'SCORE_DESC_PRINTING_ASC');
   const metadata = prompt.publicMetadata;
   if (!metadata || metadata.selectionType !== 'card-order') {
     return abstain('UNSUPPORTED_CARD_ORDER');
@@ -828,7 +828,7 @@ function chooseCardOrder(view, prompt) {
   const ranked = choices.map(choice => ({
     choice, score: searchNeedScore(view, choice.printing, prompt.source?.effectName ?? '')
   }));
-  for (const row of ranked) recordPolicyAuditScore(row.choice.token, row.score, 'NO_CARD_ORDER_SCORE');
+  for (const row of ranked) recordPolicyAuditScore(audit, row.choice.token, row.score, 'NO_CARD_ORDER_SCORE');
   ranked.sort((a, b) => b.score - a.score ||
     String(a.choice.printing).localeCompare(String(b.choice.printing)));
   const required = metadata.count;
@@ -838,8 +838,8 @@ function chooseCardOrder(view, prompt) {
   return { kind: 'select-choices', tokens: ranked.map(row => row.choice.token) };
 }
 
-function chooseStartingPokemonSetup(prompt) {
-  setPolicyAuditRule('STARTING_BASICS_NATIVE_ORDER', 'NATIVE_SELECTION_INDEX_ASC');
+function chooseStartingPokemonSetup(prompt, audit) {
+  setPolicyAuditRule(audit, 'STARTING_BASICS_NATIVE_ORDER', 'NATIVE_SELECTION_INDEX_ASC');
   const metadata = prompt.publicMetadata;
   if (!metadata || metadata.selectionType !== 'card-combination' ||
       metadata.sourceZone !== 'hand' || metadata.ownerSeat !== 'actor' ||
@@ -909,8 +909,8 @@ function chooseStartingPokemonSetup(prompt) {
   return { kind: 'select-choices', tokens: selected.map(choice => choice.token) };
 }
 
-function chooseGoFirstSetup(prompt) {
-  setPolicyAuditRule('GO_FIRST_AFFIRMATIVE_DEFAULT', 'UNIQUE_YES_CHOICE');
+function chooseGoFirstSetup(prompt, audit) {
+  setPolicyAuditRule(audit, 'GO_FIRST_AFFIRMATIVE_DEFAULT', 'UNIQUE_YES_CHOICE');
   if (prompt.publicMetadata?.selectionType !== 'confirm' ||
       !Array.isArray(prompt.choices) || prompt.choices.length !== 2) {
     return abstain('BAD_GO_FIRST_SETUP_PROMPT');
@@ -928,8 +928,8 @@ function chooseGoFirstSetup(prompt) {
   return { kind: 'select-choice', token: yes[0].token };
 }
 
-function chooseMulliganDrawSetup(prompt) {
-  setPolicyAuditRule('MULLIGAN_MAX_DRAW_COUNT', 'DRAW_COUNT_DESC_CHOICE_INDEX_ASC');
+function chooseMulliganDrawSetup(prompt, audit) {
+  setPolicyAuditRule(audit, 'MULLIGAN_MAX_DRAW_COUNT', 'DRAW_COUNT_DESC_CHOICE_INDEX_ASC');
   const metadata = prompt.publicMetadata;
   if (!metadata || metadata.selectionType !== 'option' ||
       metadata.allowCancel !== false ||
@@ -951,7 +951,7 @@ function chooseMulliganDrawSetup(prompt) {
     }
     seenIndices.add(index);
     const drawCount = metadata.count - 1 - index;
-    recordPolicyAuditScore(choice.token, drawCount, 'MULLIGAN_DRAW_COUNT');
+    recordPolicyAuditScore(audit, choice.token, drawCount, 'MULLIGAN_DRAW_COUNT');
     if (choice.label !== `Draw ${drawCount} card(s)`) {
       return abstain('MULLIGAN_DRAW_LABEL_INDEX_MISMATCH');
     }
@@ -965,10 +965,10 @@ function chooseMulliganDrawSetup(prompt) {
     : abstain('NO_MULLIGAN_DRAW_OPTION');
 }
 
-function chooseEngineSetupPrompt(view, prompt) {
-  if (prompt.description === 'CHOOSE_STARTING_POKEMONS') setPolicyAuditRule('STARTING_BASICS_NATIVE_ORDER', 'NATIVE_SELECTION_INDEX_ASC');
-  else if (prompt.description === 'GO_FIRST') setPolicyAuditRule('GO_FIRST_AFFIRMATIVE_DEFAULT', 'UNIQUE_YES_CHOICE');
-  else if (prompt.description === 'WANT_TO_DRAW_CARDS') setPolicyAuditRule('MULLIGAN_MAX_DRAW_COUNT', 'DRAW_COUNT_DESC_CHOICE_INDEX_ASC');
+function chooseEngineSetupPrompt(view, prompt, audit) {
+  if (prompt.description === 'CHOOSE_STARTING_POKEMONS') setPolicyAuditRule(audit, 'STARTING_BASICS_NATIVE_ORDER', 'NATIVE_SELECTION_INDEX_ASC');
+  else if (prompt.description === 'GO_FIRST') setPolicyAuditRule(audit, 'GO_FIRST_AFFIRMATIVE_DEFAULT', 'UNIQUE_YES_CHOICE');
+  else if (prompt.description === 'WANT_TO_DRAW_CARDS') setPolicyAuditRule(audit, 'MULLIGAN_MAX_DRAW_COUNT', 'DRAW_COUNT_DESC_CHOICE_INDEX_ASC');
   if (view.phase !== 1) return abstain('UNSUPPORTED_ENGINE_SETUP_PHASE');
   if (prompt.source?.sourceKind !== 'engine' ||
       prompt.source.sourcePrinting !== null ||
@@ -978,47 +978,47 @@ function chooseEngineSetupPrompt(view, prompt) {
 
   if (prompt.promptType === 'ChooseCardsPrompt' &&
       prompt.description === 'CHOOSE_STARTING_POKEMONS') {
-    return chooseStartingPokemonSetup(prompt);
+    return chooseStartingPokemonSetup(prompt, audit);
   }
   if (prompt.promptType === 'ConfirmPrompt' &&
       prompt.description === 'GO_FIRST') {
-    return chooseGoFirstSetup(prompt);
+    return chooseGoFirstSetup(prompt, audit);
   }
   if (prompt.promptType === 'SelectPrompt' &&
       prompt.description === 'WANT_TO_DRAW_CARDS') {
-    return chooseMulliganDrawSetup(prompt);
+    return chooseMulliganDrawSetup(prompt, audit);
   }
   return abstain('UNSUPPORTED_ENGINE_SETUP_PROMPT');
 }
 
-function choosePrompt(view, prompt, receipt) {
+function choosePrompt(view, prompt, receipt, audit) {
   if (!prompt || prompt.actingSeat !== view.actorSeat ||
       prompt.source?.classification !== 'actor-choice') {
     return abstain('UNTRUSTED_PROMPT');
   }
   if (prompt.source.sourceKind === 'engine') {
-    return chooseEngineSetupPrompt(view, prompt);
+    return chooseEngineSetupPrompt(view, prompt, audit);
   }
   if (prompt.source.sourceKind !== 'card-effect') {
     return abstain('UNTRUSTED_PROMPT_SOURCE');
   }
   switch (prompt.promptType) {
     case 'ChooseCardsPrompt':
-      return chooseCardCombination(view, prompt);
+      return chooseCardCombination(view, prompt, audit);
     case 'ChoosePokemonPrompt':
-      return choosePokemonRecipient(view, prompt);
+      return choosePokemonRecipient(view, prompt, audit);
     case 'ChooseEnergyPrompt':
-      return chooseEnergyPayment(view, prompt);
+      return chooseEnergyPayment(view, prompt, audit);
     case 'ChooseAttackPrompt':
-      return chooseAttackPrompt(view, prompt, receipt);
+      return chooseAttackPrompt(view, prompt, receipt, audit);
     case 'ChoosePrizePrompt':
-      return choosePrizeSlots(prompt);
+      return choosePrizeSlots(prompt, audit);
     case 'OrderCardsPrompt':
-      return chooseCardOrder(view, prompt);
+      return chooseCardOrder(view, prompt, audit);
     case 'ConfirmPrompt':
     case 'SelectPrompt':
     case 'SelectOptionPrompt': {
-      setPolicyAuditRule('SINGLE_UNAMBIGUOUS_CHOICE', 'ONLY_CHOICE');
+      setPolicyAuditRule(audit, 'SINGLE_UNAMBIGUOUS_CHOICE', 'ONLY_CHOICE');
       if (prompt.choices.length === 1) {
         return { kind: 'select-choice', token: prompt.choices[0].token };
       }
@@ -1153,7 +1153,7 @@ function freeRetreatKnown(view) {
   return isBasic && skylinerStatus(view) === true;
 }
 
-function chooseRetreat(view, items) {
+function chooseRetreat(view, items, audit) {
   if (!freeRetreatKnown(view) || !view.opponentPublic.active) return null;
   const current = bestAttackForSlot(view.ownPublic.active, view, view.opponentPublic.active);
   const retreats = items.filter(item => item.kind === 'retreat');
@@ -1163,23 +1163,23 @@ function chooseRetreat(view, items) {
     if (!Number.isSafeInteger(index)) continue;
     const target = view.ownPublic.bench[index];
     if (!target || (item.targetPrinting && item.targetPrinting !== target.printing)) {
-      recordPolicyAuditUnscored(item.token, 'RETREAT_TARGET_UNAVAILABLE');
+      recordPolicyAuditUnscored(audit, item.token, 'RETREAT_TARGET_UNAVAILABLE');
       continue;
     }
     const attack = bestAttackForSlot(target, view, view.opponentPublic.active);
     if (!attack) {
-      recordPolicyAuditUnscored(item.token, 'RETREAT_ATTACK_NOT_PAYABLE');
+      recordPolicyAuditUnscored(audit, item.token, 'RETREAT_ATTACK_NOT_PAYABLE');
       continue;
     }
     const improvement = attack.score - (current?.score ?? 0);
     const score = attack.score + improvement;
-    recordPolicyAuditScore(item.token, score, 'RETREAT_SCORE_NOT_FINITE');
+    recordPolicyAuditScore(audit, item.token, score, 'RETREAT_SCORE_NOT_FINITE');
     if (score > (best?.score ?? -Infinity)) best = { item, score };
   }
   return best && best.score > 0 ? best.item : null;
 }
 
-function chooseRoot(view, request) {
+function chooseRoot(view, request, audit) {
   const items = request.actionFrontier.items.filter(item =>
     ['play-card', 'attack', 'retreat', 'use-ability', 'use-stadium', 'pass'].includes(item.kind));
   const pass = items.find(item => item.kind === 'pass');
@@ -1191,7 +1191,7 @@ function chooseRoot(view, request) {
     const energy = scoreEnergyPlay(item, view);
     const trainer = scoreTrainerPlay(item, view, request.publicEventReceipt);
     const score = Math.max(basic, evolution, energy, trainer);
-    recordPolicyAuditScore(item.token, score, 'NO_ELIGIBLE_PLAY_COMPONENT', [
+    recordPolicyAuditScore(audit, item.token, score, 'NO_ELIGIBLE_PLAY_COMPONENT', [
       { name: 'basic-play', score: basic },
       { name: 'evolution-play', score: evolution },
       { name: 'energy-play', score: energy },
@@ -1201,13 +1201,13 @@ function chooseRoot(view, request) {
   }).filter(row => Number.isFinite(row.score)).sort((a, b) =>
     b.score - a.score || a.item.token.localeCompare(b.item.token));
   if (scoredPlays.length > 0) {
-    setPolicyAuditRule('ROOT_PLAY_MAX_COMPONENT_SCORE', 'SCORE_DESC_TOKEN_ASC');
+    setPolicyAuditRule(audit, 'ROOT_PLAY_MAX_COMPONENT_SCORE', 'SCORE_DESC_TOKEN_ASC');
     return { kind: 'select-action', token: scoredPlays[0].item.token };
   }
 
-  const retreat = chooseRetreat(view, items);
+  const retreat = chooseRetreat(view, items, audit);
   if (retreat) {
-    setPolicyAuditRule('ROOT_RETREAT_ATTACK_IMPROVEMENT', 'SCORE_DESC_NATIVE_FRONTIER_ORDER');
+    setPolicyAuditRule(audit, 'ROOT_RETREAT_ATTACK_IMPROVEMENT', 'SCORE_DESC_NATIVE_FRONTIER_ORDER');
     return { kind: 'select-action', token: retreat.token };
   }
 
@@ -1220,12 +1220,12 @@ function chooseRoot(view, request) {
       const score = attackScore(active, attack, view, target, {
         publicEventReceipt: request.publicEventReceipt
       });
-      recordPolicyAuditScore(item.token, score, 'NO_ELIGIBLE_ATTACK_SCORE');
+      recordPolicyAuditScore(audit, item.token, score, 'NO_ELIGIBLE_ATTACK_SCORE');
       return { item, score };
     }).filter(row => Number.isFinite(row.score)).sort((a, b) =>
       b.score - a.score || a.item.token.localeCompare(b.item.token));
     if (scoredAttacks.length > 0 && scoredAttacks[0].score > 0) {
-      setPolicyAuditRule('ROOT_ATTACK_SCORE', 'SCORE_DESC_TOKEN_ASC');
+      setPolicyAuditRule(audit, 'ROOT_ATTACK_SCORE', 'SCORE_DESC_TOKEN_ASC');
       return { kind: 'select-action', token: scoredAttacks[0].item.token };
     }
   }
@@ -1236,19 +1236,19 @@ function chooseRoot(view, request) {
     hasStadiumRemovalTarget(view));
   for (const item of abilities) {
     if (usefulAbility && item.token === usefulAbility.token) {
-      recordPolicyAuditRule(item.token, 'RESETTING_HOLE_STADIUM_REMOVAL');
+      recordPolicyAuditRule(audit, item.token, 'RESETTING_HOLE_STADIUM_REMOVAL');
     } else {
-      recordPolicyAuditUnscored(item.token, 'UNSUPPORTED_ABILITY_BRANCH');
+      recordPolicyAuditUnscored(audit, item.token, 'UNSUPPORTED_ABILITY_BRANCH');
     }
   }
   if (usefulAbility) {
-    setPolicyAuditRule('ROOT_RESETTING_HOLE_RULE', 'FIRST_FRONTIER_MATCH');
+    setPolicyAuditRule(audit, 'ROOT_RESETTING_HOLE_RULE', 'FIRST_FRONTIER_MATCH');
     return { kind: 'select-action', token: usefulAbility.token };
   }
 
   if (pass) {
-    setPolicyAuditRule('ROOT_PASS_FALLBACK', 'FIRST_FRONTIER_MATCH');
-    recordPolicyAuditRule(pass.token, 'PASS_FALLBACK');
+    setPolicyAuditRule(audit, 'ROOT_PASS_FALLBACK', 'FIRST_FRONTIER_MATCH');
+    recordPolicyAuditRule(audit, pass.token, 'PASS_FALLBACK');
     return { kind: 'select-action', token: pass.token };
   }
   return abstain('NO_SUPPORTED_ROOT_ACTION');
@@ -1260,18 +1260,19 @@ function createPolicy({ role, seat, policyVersion, config }) {
     throw new Error('AGENT46_POLICY_INIT_MISMATCH');
   }
 
-  function evaluateRequest(request) {
+  let activeAuditContext = null;
+  function evaluateRequest(request, audit = null) {
     if (!request || request.role !== 'candidate' || request.seat !== seat ||
         !request.observation || request.observation.actorSeat !== seat) {
       return abstain('ROLE_SEAT_OBSERVATION_MISMATCH');
     }
     const view = request.observation;
     if (request.prompt === null && view.decisionKind === 'owner-root') {
-      return chooseRoot(view, request);
+      return chooseRoot(view, request, audit);
     }
     if (request.prompt && view.decisionKind === 'owner-prompt' &&
         request.prompt.actingSeat === seat) {
-      return choosePrompt(view, request.prompt, request.publicEventReceipt);
+      return choosePrompt(view, request.prompt, request.publicEventReceipt, audit);
     }
     return abstain('DECISION_KIND_MISMATCH');
   }
@@ -1281,13 +1282,13 @@ function createPolicy({ role, seat, policyVersion, config }) {
       return evaluateRequest(request);
     },
     decideWithAudit(request) {
-      if (activePolicyAudit !== null) throw new Error('POLICY_AUDIT_REENTRANT');
-      activePolicyAudit = createPolicyAuditContext(request);
+      if (activeAuditContext !== null) throw new Error('POLICY_AUDIT_REENTRANT');
+      activeAuditContext = createPolicyAuditContext(request);
       try {
-        const decision = evaluateRequest(request);
-        return { decision, policyAudit: finishPolicyAudit(decision) };
+        const decision = evaluateRequest(request, activeAuditContext);
+        return { decision, policyAudit: finishPolicyAudit(activeAuditContext, decision) };
       } finally {
-        activePolicyAudit = null;
+        activeAuditContext = null;
       }
     }
   };
