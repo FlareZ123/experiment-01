@@ -694,11 +694,14 @@ test('only exact phase-one native setup constructor/message pairs are allowliste
   const wantToDraw=basePrompt(SelectPrompt,state,{
     message:'WANT_TO_DRAW_CARDS',
     values:['Draw 6 card(s)','Draw 5 card(s)','Draw 4 card(s)','Draw 3 card(s)',
-      'Draw 2 card(s)','Draw 1 card(s)','Draw 0 card(s)']
+      'Draw 2 card(s)','Draw 1 card(s)','Draw 0 card(s)'],
+    options:{allowCancel:false}
   });
   const drawProjection=projectPrompt({prompt:wantToDraw,state,actorSeat:0,native});
   assert.equal(drawProjection.promptProjection.source.effectName,'WANT_TO_DRAW_CARDS');
   assert.equal(drawProjection.promptProjection.publicMetadata.count,7);
+  assert.equal(drawProjection.promptProjection.publicMetadata.allowCancel,false);
+  assert.ok(drawProjection.promptProjection.choices.every(choice=>choice.kind==='option'));
   assert.deepEqual(drawProjection.promptProjection.choices.map(choice=>choice.publicMetadata.choiceIndex),
     [0,1,2,3,4,5,6]);
   assert.deepEqual(drawProjection.promptProjection.choices.map(choice=>choice.label),
