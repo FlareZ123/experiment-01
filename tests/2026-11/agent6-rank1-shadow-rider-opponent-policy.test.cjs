@@ -270,6 +270,67 @@ function paleMoonReceipt(ownPublic, turn = 3) {
   };
 }
 
+test('WANT_TO_DRAW_CARDS selects the maximum mulligan bonus for both physical seats', () => {
+  const count = 7;
+  for (const seat of [0, 1]) {
+    const choices = Array.from({ length: count }, (_, choiceIndex) => {
+      const drawCount = count - 1 - choiceIndex;
+      return {
+        token: `draw-${drawCount}`,
+        kind: 'option',
+        label: `Draw ${drawCount} card(s)`,
+        publicMetadata: { choiceIndex }
+      };
+    });
+    const request = promptRequest({
+      seat,
+      requestId: `agent6-mulligan-draw-seat-${seat}`,
+      promptType: 'SelectPrompt',
+      description: 'WANT_TO_DRAW_CARDS',
+      source: actorChoiceSource(null, 'WANT_TO_DRAW_CARDS'),
+      choices,
+      publicMetadata: {
+        count,
+        allowCancel: false,
+        selectionType: 'option'
+      }
+    });
+    assert.deepEqual(checkedDecision(request, seat), {
+      kind: 'select-choice',
+      token: 'draw-6'
+    });
+  }
+});
+
+test('WANT_TO_DRAW_CARDS abstains when the public draw label disagrees with its choice index', () => {
+  const count = 7;
+  const choices = Array.from({ length: count }, (_, choiceIndex) => {
+    const drawCount = count - 1 - choiceIndex;
+    return {
+      token: `draw-${drawCount}`,
+      kind: 'option',
+      label: `Draw ${drawCount} card(s)`,
+      publicMetadata: { choiceIndex }
+    };
+  });
+  choices[0].label = 'Draw 5 card(s)';
+  const request = promptRequest({
+    promptType: 'SelectPrompt',
+    description: 'WANT_TO_DRAW_CARDS',
+    source: actorChoiceSource(null, 'WANT_TO_DRAW_CARDS'),
+    choices,
+    publicMetadata: {
+      count,
+      allowCancel: false,
+      selectionType: 'option'
+    }
+  });
+  assert.deepEqual(checkedDecision(request), {
+    kind: 'abstain',
+    reasonCode: 'MULLIGAN_DRAW_LABEL_INDEX_MISMATCH'
+  });
+});
+
 test('rank1 response recovers the three discarded Psychic Energy before evolving', () => {
   const latias = pokemon('Latias ex SSP 76', { hp: 210, damage: 40, abilities: ['Skyliner'] });
   const own = player({
