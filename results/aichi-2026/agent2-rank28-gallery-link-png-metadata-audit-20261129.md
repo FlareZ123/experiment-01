@@ -37,6 +37,16 @@ A small QR code is visibly present at the upper-right of the image. Agent 6's pr
 
 The Pnote App Store release notes ([Pnote](https://apps.apple.com/jp/app/pnote/id6475683504)) state that v3.0.9 added QR codes to battle-record share images. Therefore the QR's semantics are ambiguous and it must not be treated as an official Pokémon deck code or registration link without a decoded payload.
 
+## Official event constraints relevant to interpreting the image
+
+The official CL Aichi 2026 event page ([event overview](https://www.pokemon-card.com/info/005445.html)) states:
+- Open League uses a 60-card deck and six Prize cards (lines 84–96).
+- The Open League deck had to be registered in Players Club by 8:30 on 10 May 2026 (lines 145–162).
+- The Open League qualifying stage is eight Swiss rounds; the top 32 by qualifying rank advance (lines 420–435).
+- Deck/card exchange is prohibited in both the Open League qualifying stage and knockout stage (lines 448–450, 470–485).
+
+This makes a contemporaneous first-person 60-card list post a plausible record of the deck the participant used, because the format disallowed deck changes. It still does **not** prove that this particular Pnote image is the exact registered export, nor does it map Swiss rank 28 to final Top32 placement 28. The event page describes the Swiss-to-single-elimination transition but does not specify how first-round losers are ordered in final standings.
+
 ## Finding and disposition
 
 **Finding:** the publicly embedded gallery image has no external Pnote link in its parent anchor and no Pnote/deck/registration metadata in its original PNG. The visible QR remains undecoded from the only archived public image. The generic Pnote landing page exposes no public deck-share page.
