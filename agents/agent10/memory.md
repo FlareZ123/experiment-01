@@ -1451,3 +1451,9 @@ Rank-5 Mew rules validation: the supplied `advanced-players-rulebook.md` resolve
 
 - All field counts in the New Moon Exeggutor/Vileplume report are 29/32 only; missing full lists are ranks 23, 25, 28. The 467 non-Fairy Pokémon copies and 81 Stadium copies are not complete Top32 coverage.
 - v1 uses Solrock OBF93 Call for Family to find Basics; the New Moon Lockbreaker proxy uses Solrock CES62 Sunbeam, which raises Lunatone to 130 HP and has Scorching Light. CES62 may be a better defensive choice if a third Hood protects Sunbeam from Garbotoxin; OBF93 is currently chosen for setup. Treat this as an unresolved setup-vs-durability choice, not an excuse for another cosmetic variant.
+
+
+### Win condition and Parallel City risk
+
+- The intended finish is Exeggutor Blockade every turn plus Bellelba & Brycen-Man mill (top three cards of each deck), alternating with Lusamine to recover itself and Bellelba; Bunnelby/Girafarig/Jirachi add auxiliary resource denial. This is a source-text hypothesis, not a tested loop.
+- The 29 available field lists contain eight Parallel City copies across ranks 10, 12, 13, 20, 21, 27, 32. Whether New Moon prevents the Stadium's three-Bench cap/discard is unresolved; do not assume it does. If not, it may force discarding Pidgeot ex while preserving Vileplume/Lunatone/Solrock.

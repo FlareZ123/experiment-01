@@ -458,5 +458,29 @@
     "alternative": "CES62",
     "alternative_role": "Sunbeam raises each Lunatone in play to 130 HP and Scorching Light can apply a Special Condition; a third Hood could protect Sunbeam from Garbotoxin.",
     "status": "unresolved design choice; no additional variant created"
+  },
+  "parallel_city_risk": {
+    "copies_in_available_field": 8,
+    "lists": [
+      10,
+      12,
+      13,
+      20,
+      21,
+      27,
+      32
+    ],
+    "rules_question": "Does Lunatone New Moon prevent Parallel City's three-Bench restriction/discard effect, or is that effect directed at the player rather than Pokémon in play?",
+    "status": "unresolved; do not assume protected"
+  },
+  "win_condition": {
+    "primary": "controlled deck-out: Exeggutor Blockade each turn plus Bellelba & Brycen-Man mill, with Lusamine recovering itself and Bellelba to repeat every other turn",
+    "auxiliary": [
+      "Bunnelby Burrow mill when able to rotate off Blockade",
+      "Bunnelby Rototiller recycles own resources",
+      "Girafarig Get Lost removes up to two opponent discard cards to the Lost Zone",
+      "Jirachi Stardust discards Special Energy from the opponent's Active Pokémon and protects Jirachi from attack effects"
+    ],
+    "status": "source-text hypothesis; no loop or matchup test"
   }
 }
