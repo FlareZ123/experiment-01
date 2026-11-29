@@ -18,7 +18,7 @@ The public X account identified by the article is [@itoko_pokemon](https://x.com
 
 [Limitless's CL Aichi Open League standings](https://limitlesstcg.com/tournaments/566) identify **23rd as Yuki Ueno (Regidrago)** and **28th as Jo Kato (Regidrago)**. The itoko sources establish Top32 status, Swiss 7–1 and Regidrago, but do **not** establish the author's exact Swiss ordinal or a public identity bridge to either Limitless name.
 
-There are multiple Regidrago entrants in the Top32. A 7–1 record, archetype match, shared deck strategy, or Top32 label is insufficient to assign the code to a particular rank. The deck code has not yet been resolved into a verified card-name/count inventory here, nor compared against the 29 admitted source lists.
+There are multiple Regidrago entrants in the Top32. A 7–1 record, archetype match, shared deck strategy, or Top32 label is insufficient to assign the code to a particular rank. The current 29-entry `full-decklists.json` manifest contains neither the author handle/name nor this deck code. That rules out an already-explicit alias/code entry, but it does **not** rule out a card-for-card duplicate: the official code has not yet been resolved into a verified card-name/count inventory and compared against the 29 admitted source lists.
 
 ## Admission decision
 
