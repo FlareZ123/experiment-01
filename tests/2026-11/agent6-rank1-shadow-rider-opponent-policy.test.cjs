@@ -159,7 +159,7 @@ function observation(options = {}) {
   return {
     actorSeat: options.seat ?? 0,
     globalTurn: options.globalTurn ?? 3,
-    phase: 2,
+    phase: options.phase ?? 2,
     decisionKind: options.prompt ? 'owner-prompt' : 'owner-root',
     pendingPromptType: options.prompt?.promptType ?? null,
     pendingOwnerDeckSearch: false,
