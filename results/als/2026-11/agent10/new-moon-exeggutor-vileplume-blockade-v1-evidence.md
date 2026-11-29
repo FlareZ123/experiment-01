@@ -47,10 +47,10 @@ The list is not designed to win a straightforward damage race. Its intended clos
 
 - Keep Exeggutor active and reapply Blockade each turn.
 - On the same turn, play Bellelba & Brycen-Man to discard the top three cards of each player's deck.
-- On the following turn, Lusamine can recover itself and Bellelba & Brycen-Man from the discard pile; replay Bellelba on the next turn, alternating the Supporter while Blockade continues to lock the opponent's Supporters.
+- On the following turn, Lusamine can recover Bellelba & Brycen-Man and another Supporter/Stadium from the discard pile (not Lusamine itself: a Supporter is not in the discard pile until after its effect resolves). Team Yell's Cheer or Bunnelby Rototiller can later recycle Lusamine into the deck, and Pidgeot ex Quick Search can find it again. This is a multi-turn, draw-dependent recovery chain, not an every-other-turn self-loop.
 - Bunnelby Burrow adds one-card mill when the deck can afford to rotate away from Blockade; Rototiller recycles the candidate's own resources. Girafarig Get Lost can move up to two opponent discard cards to the Lost Zone, attacking recovery resources. Jirachi Stardust can discard Special Energy from the opponent's Active Pokémon and protect Jirachi from attack effects for the next turn.
 
-This is a coherent source-text win-condition hypothesis, not a demonstrated loop. It depends on keeping Exeggutor alive, drawing/recovering the Supporters in sequence, and preventing the opponent from ending the game with attacks or Abilities despite the lock.
+This is a coherent source-text win-condition hypothesis, not a demonstrated loop. Correction: an earlier draft incorrectly said Lusamine could recover itself; it cannot, because it is not in the discard pile while its own effect resolves. It depends on keeping Exeggutor alive, drawing/recovering the Supporters in sequence, and preventing the opponent from ending the game with attacks or Abilities despite the lock.
 
 ## Solrock printing tradeoff
 

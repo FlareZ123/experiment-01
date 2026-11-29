@@ -440,7 +440,8 @@
     "Wondrous Labyrinth is a one-copy Prism Star Stadium and can be replaced by any opposing Stadium; the field contains 81 Stadium copies.",
     "Ranks 1 and 30 contain Mimikyu GRI58 Copycat. Rank 1's Underworld Door survives the locks and can power it; rank 30's Wondrous Patch is an Item and is blocked after Vileplume unless Mimikyu is pre-powered. Proposed answer is Guzma + Pidgeot ex Blustery Wind 120, with Counter Gain reducing its two-Colorless cost by one when behind; untested.",
     "Rank 2's Active Stoutland Supporter lock and rank 15's Vileplume mirror remain unresolved; possible non-Supporter plan is Jet Energy + Jirachi Stardust to discard Special Energy and stall, plus Bunnelby/Girafarig resource denial, untested.",
-    "No native games, policy tests, matchup results or win-rate evidence."
+    "No native games, policy tests, matchup results or win-rate evidence.",
+    "Lusamine cannot recover itself during its own effect; it is placed in the discard pile only after resolving. Reuse depends on Team Yell's Cheer/Bunnelby recycling it and Pidgeot ex or draws finding it again."
   ],
   "field_coverage": {
     "available_lists": 29,
@@ -474,13 +475,13 @@
     "status": "unresolved; do not assume protected"
   },
   "win_condition": {
-    "primary": "controlled deck-out: Exeggutor Blockade each turn plus Bellelba & Brycen-Man mill, with Lusamine recovering itself and Bellelba to repeat every other turn",
+    "primary": "controlled deck-out: Exeggutor Blockade each turn plus Bellelba & Brycen-Man mill; Lusamine can recover Bellelba and another Supporter/Stadium, while Team Yell's Cheer or Bunnelby Rototiller can later recycle Lusamine into the deck for Pidgeot ex to search. This is a multi-turn, draw-dependent chain, not self-recovery.",
     "auxiliary": [
       "Bunnelby Burrow mill when able to rotate off Blockade",
       "Bunnelby Rototiller recycles own resources",
       "Girafarig Get Lost removes up to two opponent discard cards to the Lost Zone",
       "Jirachi Stardust discards Special Energy from the opponent's Active Pokémon and protects Jirachi from attack effects"
     ],
-    "status": "source-text hypothesis; no loop or matchup test"
+    "status": "source-text hypothesis; Supporter self-recovery corrected; no loop or matchup test"
   }
 }

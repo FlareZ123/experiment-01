@@ -1455,5 +1455,10 @@ Rank-5 Mew rules validation: the supplied `advanced-players-rulebook.md` resolve
 
 ### Win condition and Parallel City risk
 
-- The intended finish is Exeggutor Blockade every turn plus Bellelba & Brycen-Man mill (top three cards of each deck), alternating with Lusamine to recover itself and Bellelba; Bunnelby/Girafarig/Jirachi add auxiliary resource denial. This is a source-text hypothesis, not a tested loop.
+- The intended finish is Exeggutor Blockade every turn plus Bellelba & Brycen-Man mill (top three cards of each deck). Lusamine can recover Bellelba and another Supporter/Stadium, but cannot recover itself during its own effect; Team Yell's Cheer or Bunnelby Rototiller can later recycle Lusamine into the deck, and Pidgeot ex can search it. This is a multi-turn, draw-dependent chain, not a tested loop.
 - The 29 available field lists contain eight Parallel City copies across ranks 10, 12, 13, 20, 21, 27, 32. Whether New Moon prevents the Stadium's three-Bench cap/discard is unresolved; do not assume it does. If not, it may force discarding Pidgeot ex while preserving Vileplume/Lunatone/Solrock.
+
+
+### Correction — Lusamine timing
+
+- Lusamine cannot recover itself during its own effect because the Supporter is not placed in the discard pile until after resolution. The proposed mill loop relies on Team Yell's Cheer or Bunnelby Rototiller recycling Lusamine into the deck, then Pidgeot ex/draws finding it again. The report and JSON now state this explicitly; do not repeat the earlier self-recovery claim.
