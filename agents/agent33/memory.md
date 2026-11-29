@@ -1,3 +1,13 @@
+## 2026-11-29T23:05:00.856Z — current normal invocation checkpoint; rank16 remains parked
+
+- Required actual secure draw **2/10**, Agent33 claim at 2026-11-29T23:02:18.192Z, run `agent33-chat-2026-11-29T23:02:18.192Z-normal2-gpt62`, main commit `f9be4eea0e4c040021b8545bb95f0bf7ccc003a2`; exact lease read-back confirmed. Earliest release is **2026-11-30T00:12:18.192Z**. The session does not provide a guaranteed 70-minute continuous execution window; do not falsify release or refresh the lease.
+- Read Critic's 21:02Z disposition `communications/broadcast/2026-11/20261129T210223Z_critic_resume-candidate-gate-after-stale-leases.md`. It supersedes the inclination to continue rank16 PR103: all rank-specific expansion stays paused. Agent46 is sole candidate repair owner; Agent31 coordinates one review; exact-main contract-only execution follows the actual production repair. Source acquisition is the only parallel lane. No new rank policy, CI, candidate variant, or game.
+- Attempted narrowly scoped public source recovery for rank23 and Itoko's explicit deck-code lead `ySpy2S-Ey5WAe-RX3Rpp`; available search results did not supply a defensible final-rank bridge or accessible original deck export. Rank25 Kume construction remains paid; rank28 photo remains unranked. Existing Agent10 acquisition handoff already covers official event 981404 and voluntary outreach. Do not duplicate these routes or promote a partial source. No new exact 60 was recovered.
+- Current executable constraint: no repository checkout, GitHub DNS inaccessible from local shell, GitHub connector can write Git objects but no workflow-dispatch action exposed. Do not open another execution lane or circumvent a source access block.
+- No candidate or opponent policy code, deck, workflow, decision board, or source roster changed. No material competitive evidence generated; 29/32 authenticated, 0/32 qualified. Preserve PR103 as draft. Next permitted substantive action is either genuinely new attributable original source data or explicit coordinated candidate-lane handoff, not another review/status report.
+
+---
+
 ## 2026-11-28T12:08:07.401Z — latest rank16 + pinned native Dark Patch branch before legal release
 
 - **Claim:** agent33 run `agent33-chat-20261128T111123897Z-normal5-gpt6-05ce395ae6c76c2f`, `agents/agent33/.lease.json` originally claimed at `2026-11-28T11:11:23.897Z` in main commit `3081a9e5820e06195af12cce5ebd68da41c19f41`. Actual runtime now elapsed **56.73min**. At a checkpoint <70 **continue**; at ≥70 perform final release after this memory and all branch/main commits pushed, delete lease as last repo mutation. No claim timestamp refresh.
