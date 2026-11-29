@@ -147,14 +147,14 @@ A necessary boundary: do not add an `ownDeckCount + ownHandCount >= ownPrizeCoun
 Fixture:
 - Own Active Iron Thorns has Speed Lightning + DCE (three units), enough for ordinary [L][C][C].
 - Opponent Stadium is Wondrous Labyrinth; opponent Active has no Tools or Special Energy.
-- Megaton Blower is in hand; frontier offers Megaton and Pass, with no replacement Stadium/Faba action.
+- Exact card-pool printing Megaton Blower SV8 182 is in hand; frontier offers Megaton and Pass, with no replacement Stadium/Faba action.
 
 Observed:
 - `fundingScore(Megaton)=0` because the helper only checks opponent Tools/Special Energy.
 - The current `voltCycloneFunded` helper also falsely reports the Active funded under Wondrous.
 - The real root abstains.
 
-Wondrous makes Volt Cyclone [L][C][C][C], so the Active is not actually funded. Megaton Blower discards Stadiums in play; removing Wondrous restores [L][C][C] and makes the attack payable. The same issue applies to Temple of Sinnoh, which removes the Lightning effect from the source's Special Energy.
+Wondrous makes Volt Cyclone [L][C][C][C], so the Active is not actually funded. Megaton Blower discards a Stadium card in play; removing Wondrous restores [L][C][C] and makes the attack payable. The same issue applies to Temple of Sinnoh, which removes the Lightning effect from the source's Special Energy.
 
 **Required correction:** pair the Stadium-aware payment predicate with a Megaton score for harmful opponent Stadium-only states when removing Temple/Wondrous materially restores the Active's attack. Do not score Megaton for arbitrary harmless Stadiums; compare the actual before/after payment and any available Stadium replacement. Include Wondrous/Temple positives and harmless-Stadium negatives.
 
