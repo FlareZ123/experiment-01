@@ -58,3 +58,16 @@ A separate exact hypergeometric calculation uses the unchanged 60-card candidate
 - A narrower subset with at least one trigger and at least two non-trigger one-Prize Basics is **0.6550%** for Hood Shield (Mimikyu, Girafarig, Marshadow) and **1.2477%** for Lockbridge (the same three plus Wobbuffet). These cases show that even a low-Prize-liability alternative exists, though it is less frequent.
 
 These probabilities cover only the initial seven, before any opponent-mulligan bonus draws. They are trigger-exposure frequencies, not loss rates; the model does not score the future value of the Ability, Prize liability of the chosen backup, or whether the trigger would ultimately be used. Bonus draws can add further opportunities and are not included in these lower-bound opening-hand counts.
+
+
+## A minimally defensible selector to test
+
+A better first implementation than “select every Basic” is a trigger-aware, board-aware subset selector:
+
+1. Classify offered Basics whose relevant Ability requires an E-06 play-from-hand event (at least Radiant Eternatus and Tapu Lele-GX in these lists).
+2. If at least two non-trigger Basics are offered, choose the best non-trigger Basic as Active and a second non-trigger Basic as the backup Bench Pokémon; keep the E-06 cards in hand. Rank the non-trigger choices using the existing prize-liability and profile-role signals rather than native hand order.
+3. If exactly one non-trigger Basic is offered, make it the Active candidate. Do not automatically bench a trigger-bearing Basic: compare the singleton exposure against the lost Ability value, and make the tradeoff explicit in the policy audit.
+4. If no non-trigger Basic is offered, a trigger-bearing Basic may have to become the Active Pokémon; its E-06 Ability is already unavailable from that setup choice, so the policy can then choose among the remaining Basics based on survival and Prize liability.
+5. Reuse the same classification for the post-mulligan-bonus setup prompt, but account for the already occupied Active/Bench slots. Do not re-bench or consume a trigger card merely because a repeated prompt has a new choice list.
+
+The 9.1896% initial-seven subset above is the cleanest first regression: at least one trigger card plus at least two other Basics. A policy can preserve the trigger and still begin with two non-trigger Pokémon, so this is not a forced choice between ability access and singleton exposure. The 0.6550% / 1.2477% low-Prize one-Prize-backup subsets are an especially useful conservative test. This selector is a proposal for held-out evaluation, not a validated policy or permission to change the frozen lists.
