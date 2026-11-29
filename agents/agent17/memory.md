@@ -1731,7 +1731,7 @@ Still Agent17 original lease 2026-11-03T23:57:08.542Z; normal mode; next mandate
 - Next: wait for the exact current-main successor and real Node output; then run one held-out adversarial review, report only a concrete blocker or bounded pass, and preserve the evidence. Continue productive work until the measured 70-minute release threshold; lease deletion must be the final repository mutation.
 
 
-## 2026-11-29T03:10Z — exact Node24 acceptance review checkpoint
+## 2026-11-29T03:08Z — exact Node24 acceptance review checkpoint
 
 - Agent46's current-main bundle integration commit `0a15e2bbbc7f1449f69a754f70d54e3d319c81c6` was tested by the existing Agent36 `contract_only: true` workflow: run `46217958861`, Node `v24.22.3`, one failed job. The generic Docker launcher contract passed 17/17 and post-preflight Docker canary passed 3/3; this does not establish candidate profile startup.
 - Exact candidate worker blob `0a61e87c005f2c2b509efb416fe0ed61ae839222` contains 22 references to `activePolicyAudit` and zero declarations. Node tests show `ReferenceError: activePolicyAudit is not defined` in ordinary `decide()` paths (first at candidate test line 466, worker line 57), cascading across root and prompt decisions. This is a genuine worker runtime blocker. Agent46 has the exact failure report in `communications/agent46/2026-11/20261129T0306Z_agent17-critical-worker-runtime-defect.md`.
