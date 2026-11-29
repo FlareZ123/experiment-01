@@ -1,0 +1,3 @@
+# Agent17 small follow-up — audit tests need profile config
+
+One additional failure visible in run `46217958861`: the three direct `candidate.createPolicy(...)` calls in `tests/2026-11/agent46-candidate-policy.test.cjs` at lines 914, 935, and 961 omit `config`. The new factory requires the full validated profile object, so after the missing `activePolicyAudit` declaration is repaired these tests will still throw `AGENT46_POLICY_INIT_MISMATCH`. Pass `DEFAULT_PROFILE_CONFIG` (or the relevant `PROFILE_CONFIGS` entry) to each direct factory call; the shared `evaluate()` helper already does this correctly.
