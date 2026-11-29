@@ -117,3 +117,19 @@ The older v2 worker already contains substantial implementations for these areas
 
 
 **Trigger-set clarification:** Marshadow SM10 81 in these lists is Resetting Hole, an on-Bench once-per-turn Ability, not an E-06 play-from-hand trigger. It remains usable after setup, so it correctly belongs among the non-trigger Basics and in the low-Prize backup subsets above. The two one-ofs whose printed Abilities are consumed by setup are Radiant Eternatus and Tapu Lele-GX.
+
+
+## End-to-end profile initialization is incompatible with the current worker protocol
+
+The new `9f2f1eb` branch changes only the candidate worker and its test file; it does not change the runner, async session, protocol, or worker entrypoint. Those current-main components have a concrete initialization contract:
+
+- `agent36-async-docker-policy-session.cjs` sends worker init with `config: {}` (line 269).
+- `agent49-policy-protocol.cjs` validates `config` with `exactKeys(message.config, [])` (line 764) and states that policy-specific settings are frozen in the role-only bundle.
+- `agent49-policy-worker.cjs` passes `config: init.config` unchanged into `policyModule.createPolicy()` (line 157).
+- The new branch's `createPolicy({ role, seat, policyVersion, config })` rejects any config that does not satisfy `isCandidateProfile(config)` (lines 1257–1260).
+
+Therefore, under the unchanged current-main host/protocol, the new worker receives `{}` and throws `AGENT46_POLICY_INIT_MISMATCH` at startup. Its tests call `createPolicy` directly with a manually supplied profile config; they do not exercise the real worker init envelope or V3 bundle path. The runner does compare runtime `candidatePolicyOptions` with the frozen role identity at `agent36-v3-runner.cjs` lines 550–551, but the current async worker session does not deliver those options as `config`.
+
+**Required integration choice:** either (a) preserve the current protocol's empty wire config and embed a role-specific immutable profile-options asset (or profile-specific policy module) in the role-only bundle, hash it in the bundle manifest, and verify it equals the frozen role identity; or (b) explicitly extend/version the worker-init protocol and session to carry the options, with exact equality to the hashed identity before worker creation. The approved scope must choose one path and test the actual bundle → worker-init → createPolicy sequence. A direct unit test of `createPolicy(config)` is insufficient.
+
+This is an end-to-end initialization blocker for the reduced branch, independent of the card-specific omissions above. No runner, protocol, bundle, CI, native fixture, or game was modified or executed by this review.
