@@ -84,3 +84,17 @@ A separate exact hypergeometric calculation (60-card deck, seven cards drawn) sh
 | 16 | 9.9223% | 29.2446% | 60.8331% |
 
 Conditional on a valid opening, the share with exactly one Basic falls from 39.4176% to 32.4660%, while the share with two or more rises from 60.5824% to 67.5340%. This reduces the no-Basic opening rate by 3.9368 percentage points and raises the multi-Basic valid-opening rate by 6.9516 points. It does not price the two Trainer cuts, later draws, mulligan bonuses, Prize liability, or any of the other 31 matchups. It is a mathematical reason to test a 16-Basic challenger, not evidence that such a 60 is stronger.
+
+
+## Composition sensitivity of a 16-Basic challenger
+
+The post-bonus setup model also distinguishes *which* two Basics are added. For a trigger-preserving three-body setup with at least two one-Prize non-trigger backups, the modeled availability is:
+
+| Candidate structure | One-Prize non-trigger Basics | Trigger + at least 3 other Basics, including at least 2 one-Prize backups |
+|---|---:|---:|
+| 14-Basic Hood Shield | 3 | 0.4120% |
+| 14-Basic Lockbridge | 4 | 0.7476% |
+| 16-Basic, add two multi-Prize non-trigger Basics | 3 / 4 | 0.4517% / 0.8298% |
+| 16-Basic, add two one-Prize non-trigger Basics | 5 / 6 | 1.2664% / 1.7329% |
+
+This is a structural reason to prefer testing one-Prize non-trigger additions (e.g. additional Mimikyu, Girafarig, Marshadow, or Wobbuffet copies) over simply adding two more multi-Prize Basics if the goal is to preserve Radiant/Lele while reaching a three-body board. It does not identify which copies are best, price the two Trainer cuts, or show that the resulting deck is stronger. The percentages are availability frequencies under the same mulligan model, not matchup outcomes.
