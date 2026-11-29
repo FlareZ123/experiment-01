@@ -1122,6 +1122,9 @@ test('hashed role-bundle profile options initialize the real worker for both pro
     try {
       const response = await session.decide(req);
       const audit = response.policyAudit ?? null;
+      const evaluations = audit?.evaluations ?? [];
+      const retreatEvaluation = evaluations.find(row => row.token === 'retreat-to-trevenant') ?? null;
+      const maxGeistEvaluation = evaluations.find(row => row.token === 'max-geist') ?? null;
       heldoutResults.push({
         status: 'ok', label,
         profileId: profile.profileId, deckSha256: profile.deckSha256,
@@ -1134,7 +1137,9 @@ test('hashed role-bundle profile options initialize the real worker for both pro
         decision: response.decision,
         selectedTokens: audit?.selectedTokens ?? null,
         selectionRuleCode: audit?.selectionRuleCode ?? null,
-        evaluations: audit?.evaluations ?? null,
+        evaluations,
+        retreatEvaluation,
+        maxGeistEvaluation,
         policyAudit: audit,
         promptContinuation: 'not-applicable: root action; no follow-up prompt is generated',
         unsupportedPaths: 'none encountered: root-only fixture with no unsupported prompt branch'
@@ -1318,7 +1323,10 @@ test('hashed role-bundle profile options initialize the real worker for both pro
   const failures = heldoutResults.filter(row =>
     row.status !== 'ok' ||
     row.decision?.token !== expectedTokens[row.label] ||
-    row.selectionRuleCode !== expectedRules[row.label]
+    row.selectionRuleCode !== expectedRules[row.label] ||
+    (row.label === 'dominated' &&
+      (!row.retreatEvaluation || row.retreatEvaluation.status !== 'scored' ||
+       !row.maxGeistEvaluation || row.maxGeistEvaluation.status !== 'scored'))
   );
   process.stdout.write('AGENT17_HELDOUT_RETREAT_RESULTS ' +
     JSON.stringify(heldoutResults) + '\n');
