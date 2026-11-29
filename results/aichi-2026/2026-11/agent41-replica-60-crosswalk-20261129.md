@@ -65,6 +65,14 @@ The rank-10 differences are:
 | Professor's Research | 0 | 2 |
 | Carmine | 0 | 1 |
 
+## Official tournament-format boundary
+
+The official [CL2026 Aichi May event page](https://www.pokemon-card.com/info/005445.html) states that the Open League used eight Swiss rounds, advanced the top 32 by preliminary standing, and then used a single-game single-elimination tournament. It also required Open League deck registration through the Players Club by 08:30 on 2026-05-10 and specified Japanese-language cards only.
+
+The public event page does **not** specify the bracket seeding rule or how final places among first-round losers are assigned. Therefore a participant's reported Swiss rank plus “first-round loss” is not, by itself, a rule-based mapping to a Limitless final rank. The repository's observed Swiss/final alignments remain empirical controls, not an official placement rule. This is why the Replica post cannot be promoted to final rank 28 merely because it reports Swiss rank 28.
+
+The Players Club registration deadline is a useful pointer to the authoritative record, but no public registered-list export has been located. Do not infer or reconstruct the registered Japanese printings from the English visual transcription.
+
 ## Interpretation and stopline
 
 This is a **distinct photographed list**, not a duplicate of one of the 29 admitted lists. It is also very close to the rank-10 Regidrago build, so similarity alone is not an identity signal.
