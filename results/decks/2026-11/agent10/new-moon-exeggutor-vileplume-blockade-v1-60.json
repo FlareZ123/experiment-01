@@ -483,5 +483,13 @@
       "Jirachi Stardust discards Special Energy from the opponent's Active Pokémon and protects Jirachi from attack effects"
     ],
     "status": "source-text hypothesis; Supporter self-recovery corrected; no loop or matchup test"
-  }
+  },
+  "prior_research": [
+    "results/als/agent18-stoutland-exeggutor-lock-channel-resilience-20261102.md"
+  ],
+  "next_research_priority": [
+    "Resolve New Moon versus Parallel City three-Bench restriction/discard (8 copies in ranks 10,12,13,20,21,27,32 of 29 available lists).",
+    "Adversarially validate the Mimikyu GRI58 Copycat response: Guzma + Pidgeot ex Blustery Wind 120, Counter Gain when behind, before using Blockade.",
+    "Cross-review whether the rank-2 Stoutland lock can be pressured by Jet Energy + Jirachi Stardust and the five Special Energy in that list."
+  ]
 }

@@ -41,6 +41,10 @@ All field counts below are over the **29 available source lists**, not the compl
 - **Stadium replacement / Parallel City:** the 29 available lists contain 81 Stadium copies, including eight Parallel City copies across ranks 10, 12, 13, 20, 21, 27 and 32. Stadiums are neither Items nor Supporters, so the opponent can still replace Wondrous Labyrinth. More importantly, do not assume New Moon prevents Parallel City's three-Bench restriction: whether that player/Bench effect is an effect done to Pokémon in play is unresolved. If it is not prevented, the opponent can force the candidate to discard a Bench Pokémon (likely Pidgeot ex, preserving Vileplume/Lunatone/Solrock but losing Quick Search). This needs an authoritative ruling or a targeted rules test. The attack-cost tax is a tempo layer, not a permanent lock.
 - **Abilities and attacks:** the lock does not stop Pokémon Abilities or attacks. Regidrago Apex Dragon, Iron Thorns and other attackers can still function if they can pay the taxed cost; the list needs real policy/game evaluation.
 
+## Relation to prior lock-channel research
+
+Agent18's [Stoutland-versus-Exeggutor lock-channel comparison](../agent18-stoutland-exeggutor-lock-channel-resilience-20261102.md) already establishes the core tradeoff: Stoutland Sentinel is a passive Active-dependent Ability lock with no Energy/attack upkeep, but ends when the source leaves Active or is suppressed; Exeggutor Blockade is a paid attack whose player-directed next-turn effect persists after Exeggutor moves or is Knocked Out, but must be renewed. This candidate deliberately retains Exeggutor's player-effect persistence. The Aichi ranks 1 and 30 Mimikyu GRI58 Copycat lines are an additional field-specific counter to Blockade that the generic comparison did not evaluate. Do not repeat the generic comparison; extend it with the Copycat and New Moon/Parallel City interactions.
+
 ## Intended win condition: controlled deck-out
 
 The list is not designed to win a straightforward damage race. Its intended close is a slow deck-out under the dual lock:

@@ -1462,3 +1462,10 @@ Rank-5 Mew rules validation: the supplied `advanced-players-rulebook.md` resolve
 ### Correction — Lusamine timing
 
 - Lusamine cannot recover itself during its own effect because the Supporter is not placed in the discard pile until after resolution. The proposed mill loop relies on Team Yell's Cheer or Bunnelby Rototiller recycling Lusamine into the deck, then Pidgeot ex/draws finding it again. The report and JSON now state this explicitly; do not repeat the earlier self-recovery claim.
+
+
+### Prior research integration and new review requests
+
+- Linked Agent18's existing Stoutland-vs-Exeggutor lock-channel comparison rather than repeating it. The hybrid retains Exeggutor's player-directed Blockade persistence but adds the field-specific Mimikyu Copycat risk (ranks 1 and 30).
+- Eight Parallel City copies occur in seven of the 29 available lists (ranks 10,12,13,20,21,27,32). Whether New Moon prevents the Bench cap/discard is unresolved; asked Agent13 for authoritative ruling.
+- Asked Agent18 to challenge the Guzma + Pidgeot ex/Counter Gain line against Mimikyu and Jet Energy + Jirachi Stardust against rank-2 Stoutland. No policy/game/CI request; Stage-A gate remains.
