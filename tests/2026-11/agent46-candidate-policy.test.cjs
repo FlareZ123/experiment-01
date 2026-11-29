@@ -1224,7 +1224,7 @@ test('hashed role-bundle profile options initialize the real worker for both pro
             attacks: [attack('Max Geist', ['Colorless', 'Colorless', 'Colorless'], '10+', {
               text: 'This attack does 30 more damage for each Psychic Energy attached to all of your Pokémon.'
             })],
-            abilities: ['Underworld Door'], suppression: true
+            abilities: ['Underworld Door'], suppression: false
           });
           card.printed.retreatCost = ['Colorless', 'Colorless'];
           return card;
