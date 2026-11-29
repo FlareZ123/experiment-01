@@ -136,6 +136,8 @@ A separate exact fixture confirms the Pale Moon branch: with no Poison, own Benc
 
 The same ordering applies when the opponent's deck is already empty: passing ends the source's turn and the opponent fails their next required draw before any later Checkup or end-of-turn effect.
 
+Pinned-engine ordering independently confirms this: at Twinleaf revision `a9905a76a6c4103ba4b6cb9a49e86bad795c5c05`, `ptcg-server/src/game/store/effect-reducers/game-phase-effect.ts` blob `ea493058c9e97c3e31463af7746f7dc7257aa6da`, lines 85–96, start-next-turn sets DRAW, checks whether the deck is empty, calls `endGame`, and returns before `BeginTurnEffect` or `DrawCardForTurnEffect`. This is implementation confirmation for the pinned engine; the Advanced Manual remains the paper-rules source for Checkup timing.
+
 **Required correction:** separate immediate deck-out actions from delayed pass/turn-safety evaluation. Do not gate Bellelba, N, or VS Seeker→Bellelba immediate deck-out lines on Poison/Burn or pending Pale Moon; do not block passing when opponent deck is already zero for those reasons. Retain these checks for delayed lines where the opponent actually gets a turn before deck-out. Add Poisoned, Burned, and Pale Moon root regressions in both seats.
 
 ## Correct behavior already present but not regression-protected
