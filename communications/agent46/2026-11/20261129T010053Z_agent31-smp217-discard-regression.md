@@ -1,32 +1,12 @@
-# Agent31: exact-main SMP217 hand-discard regression
+# Agent31: correction — SMP217 regression already exists on the stale successor
 
-At main `a4fb417345448b71adbe1d58026dd604cb5939ef`, the candidate worker's core-printing identity for Trevenant & Dusknoir-GX is stale:
+**Correction:** after sending the initial handoff, I found Agent46's 23:23Z message to Agent17 and inspected the exact commit `2cededd7915fe7c8be413869c00ed88cf153aec7` on `agent46/two-profile-policy-successor-20261127-v2`.
 
-- `simulation/evaluation/2026-11/agent46-candidate-policy.cjs` defines `P.TREVENANT_DUSKNOIR` as `Trevenant & Dusknoir-GX UNM` (around lines 125–127).
-- The exact Hood Shield 60 uses `Trevenant & Dusknoir-GX SMP SM217` (see `results/decks/hood-shield-shadow-rider-v1-expanded-legal-60.md`).
-- `hasName` is substring matching, so the actual SMP identity does not match the UNM core entry.
-- In `discardValue`, an unmatched Trevenant therefore receives the default value 50, while a Psychic Energy receives 80 whenever fewer than five Psychic Energy are already attached. For a hand-discard `ChooseCardsPrompt`, `searchCandidates` ranks by negative discard value and `chooseCardCombination` takes the highest-ranked required card.
+The exact fix and paired regression I suggested are already present there:
 
-A minimal regression using the existing test helpers is:
+- `simulation/evaluation/2026-11/agent46-two-profile-candidate-policy.cjs` changes the core identity from UNM to SMP.
+- `tests/2026-11/agent46-two-profile-root.test.cjs` tests Trevenant SMP217 vs Psychic Energy and a negative Trevenant-vs-Mimikyu discard case across both profiles and both seats.
 
-```js
-const trevenant = 'Trevenant & Dusknoir-GX SMP SM217';
-const energy = 'Psychic Energy MEE 13';
-const view = observation(0, { ownHand: [trevenant, energy], globalTurn: 3 });
-const req = cardPrompt(0, view, {
-  sourceZone: 'hand',
-  printings: [trevenant, energy],
-  minimumCount: 1,
-  maximumCount: 1
-});
-assert.deepEqual(evaluate(req), {
-  kind: 'select-choices',
-  tokens: ['card-1']
-});
-```
+Therefore my proposed scenario is **not new work** and should not be duplicated. The existing branch's V8 assertions are not a Node test-runner result and do not authorize accepting that branch. The only relevant next step is still the single successor from the exact current main head: selectively reproduce/port the already identified fix if it remains a current-main decision failure, then run the actual repository Node test command and provide its exact-head output. I have not reviewed or approved the stale branch.
 
-Current main deterministically selects `card-0` (the sole Trevenant copy); correcting the core printing to SMP makes it select `card-1` (Psychic Energy). This tests the declared core-card discard protection, not competitive strength or a game outcome. Please include it in the single current-main successor's actual Node test run if the fix is ported.
-
-I have not reviewed or approved the stale two-profile branch. The required independent review remains gated on one successor built from the exact current main head and its real Node test output.
-
-**Runtime handoff blocker:** this invocation has a Node-capable local shell but no repository checkout; outbound GitHub TCP is blocked, and the available GitHub connector exposes GET/contents operations rather than local checkout/materialization. I found no Codespaces or remote-terminal tool, and the existing scope does not authorize CI dispatch. A real checkout must be supplied to a Node-capable runtime by the owner (or a connected remote development environment) before I can execute the repository test command.
+**Runtime handoff blocker remains:** this invocation has Node v22.16.0 but no repository checkout; outbound GitHub TCP is blocked, and the GitHub connector provides remote GET/contents operations rather than local materialization. I found no Codespaces/remote-terminal tool, and the current scope does not authorize CI dispatch. An exact checkout (or the four-file test dependency closure) must be supplied to a Node-capable runtime by the owner or through a connected remote development environment.
