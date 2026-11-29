@@ -1261,21 +1261,30 @@ test('hashed role-bundle profile options initialize the real worker for both pro
           maxGeistDamage: 250, nightWatchDamage: 150
         });
 
-        // Negative control: the printed two-Energy retreat cost cannot be
-        // paid, Float Stone is absent, and the legal frontier has no retreat
-        // or attack token. The worker must select pass.
-        const noLegalRetreatRequest = request(seat, observation(seat, {
-          active: shadowRider(0, false), bench: [trevenant],
+        // Negative control: retreat remains legal but costs two Energy
+        // because Float Stone is absent. With Max Geist still payable and
+        // stronger, the worker should not spend two Energy to take Night Watch.
+        const paidRetreatFrontier = [
+          {
+            token: 'retreat-to-trevenant', kind: 'retreat',
+            targetPrinting: trevenant.printing,
+            publicMetadata: { benchIndex: 0, freeRetreat: false, retreatEnergyCost: 2 }
+          },
+          ...retreatFrontier.slice(1)
+        ];
+        const paidRetreatRequest = request(seat, observation(seat, {
+          active: shadowRider(5, false), bench: [trevenant],
           opponentActive: regidrago, opponentHandCount: 0
         }), {
           sequence: 3,
-          requestId: 'heldout-no-legal-retreat-' + profile.profileId + '-' + seat,
-          actions: [{ token: 'pass', kind: 'pass' }]
+          requestId: 'heldout-paid-retreat-' + profile.profileId + '-' + seat,
+          actions: paidRetreatFrontier
         });
-        await recordHeldout(session, profile, seat, 'no-legal-retreat', noLegalRetreatRequest, {
-          active: 'Shadow Rider Calyrex VMAX', activePsychicEnergy: 0,
-          floatStone: false, printedRetreatCost: 2, bench: 'Trevenant & Dusknoir-GX',
-          benchPsychicEnergy: 3, legalRetreat: false
+        await recordHeldout(session, profile, seat, 'paid-retreat', paidRetreatRequest, {
+          active: 'Shadow Rider Calyrex VMAX', activePsychicEnergy: 5,
+          floatStone: false, printedRetreatCost: 2, retreatEnergyCost: 2,
+          bench: 'Trevenant & Dusknoir-GX', benchPsychicEnergy: 3,
+          maxGeistDamage: 250, nightWatchDamage: 150
         });
 
         // Positive control: Float Stone enables a genuinely beneficial
@@ -1312,12 +1321,12 @@ test('hashed role-bundle profile options initialize the real worker for both pro
 
   const expectedTokens = {
     dominated: 'max-geist',
-    'no-legal-retreat': 'pass',
+    'paid-retreat': 'max-geist',
     'beneficial-retreat': 'retreat-to-trevenant'
   };
   const expectedRules = {
     dominated: 'ROOT_ATTACK_SCORE',
-    'no-legal-retreat': 'ROOT_PASS_FALLBACK',
+    'paid-retreat': 'ROOT_ATTACK_SCORE',
     'beneficial-retreat': 'ROOT_RETREAT_ATTACK_IMPROVEMENT'
   };
   const failures = heldoutResults.filter(row =>
