@@ -117,31 +117,31 @@ This is a losing continuation: Lusamine ends the current turn; the opponent draw
 
 **Required correction:** do not score Bellelba recovery via Lusamine as a viable continuation when `ownDeckCount === 0`. More generally, distinguish immediate mill from the restricted optimal wait-then-mill model. For a held Bellelba, the no-interference deck-race condition `B <= A + 3` is valid when the source can keep taking turns. For Lusamine-now→Bellelba recovery, require both `A >= 1` (to survive the intervening own draw) and `B <= A + 3`. This is only a restricted deck-race model: it does not prove safety against an opponent who can refill/draw/attack during the intervening turn. The current conservative immediate terminal window should not be widened without actor-visible evidence that the opponent cannot disrupt it.
 
-## 7. Immediate deck-out is incorrectly gated by later Checkup risks
+## 7. Terminal deck-out safety overblocks nonlethal Poison/Burn
 
 Fixture:
-- Own deck=20, opponent deck=3, Bellelba in hand, Supporter available.
-- Safe public event receipt; frontier offers Bellelba and Pass.
-- Compare the same Active Iron Thorns state with and without Poison.
+- Own deck=20, opponent deck=3, Bellelba in hand, Supporter available, safe public event receipt with no Pale Moon attack.
+- Compare the same Active Iron Thorns with no Special Condition, Poisoned at full HP (230 remaining), and Burned at full HP.
+- Additional cases: Poisoned at 10 HP with no Bench; Poisoned at 10 HP with one Benched Iron Thorns; pending Pale Moon-GX with no Bench and opponent at 2 Prizes.
 
 Observed:
-- Without a Special Condition: `terminalWindow=true`; the root selects Bellelba.
-- With Active `POISONED`: `terminalWindow=false`; the root abstains with `NO_SUPPORTED_ROOT_ACTION`.
+- No Special Condition: `terminalWindow=true`; root selects Bellelba.
+- Full-HP Poisoned: `terminalWindow=false`; root abstains.
+- Full-HP Burned: `terminalWindow=false`; root abstains.
+- Poisoned at 10 HP, no Bench: block is correct; Checkup KO leaves no Pokémon to promote.
+- Poisoned at 10 HP, one Benched Thorns, opponent at 6 Prizes: current code still blocks, although the Active KO only gives 2 Prizes and the source can promote its Bench before the opponent loses on deck-out.
+- Pending Pale Moon-GX, no Bench, opponent at 2 Prizes: block is correct because the delayed KO resolves at the end of the current source turn and gives the opponent its final Prizes.
+- Missing public event receipt: fail-closed is appropriate because the policy cannot rule out a pending Pale Moon effect.
 
-This is a false negative. Bellelba makes the opponent's deck empty; the opponent loses when required to draw at the beginning of their next turn, before taking actions. The supplied Advanced Player's Manual, section F (page 14), defines Pokémon Checkup as the step after the end of each turn, outside either player's turn. Poison/Burn Checkup therefore cannot KO the source's Active before the opponent's failed draw. A pending Pale Moon-GX end-of-opponent-turn KO likewise cannot resolve before that draw.
+The actual defect is `damagingSpecialCondition(active)` returning true for any Poison/Burn without evaluating Checkup damage, remaining HP, prize liability, or whether a Benched Pokémon can be promoted. The supplied Advanced Player's Manual, section F (page 14), places Pokémon Checkup after the end of the current turn. Thus Poison/Burn and a pending Pale Moon effect resolve **before** the opponent's next-turn empty-deck check. The pinned game-phase reducer confirms that, once the opponent's next turn begins, an empty deck ends the game before `BeginTurnEffect` or `DrawCardForTurnEffect`; it does not mean the opponent's deck check precedes the current turn's Checkup.
 
-A second exact root fixture reproduces the same false negative through N: own deck=20, Active POISONED, N in hand, opponent deck=2 + hand=3 + 6 remaining Prizes, and N/Pass offered. The worker reports `nForcesOpponentDeckZero=true` but `terminalWindow=false`, `fundingScore(N)=0`, and abstains. N shuffles the opponent's five cards into deck and makes them draw six, leaving deck empty; they fail the next required draw before the source's Checkup.
+A second exact root fixture reproduces the same Poison false negative through N: own deck=20, Active POISONED at full HP, N in hand, opponent deck=2 + hand=3 + 6 remaining Prizes, and N/Pass offered. The worker reports `nForcesOpponentDeckZero=true` but `terminalWindow=false`, `fundingScore(N)=0`, and abstains. With normal Poison damage, the full-HP Active cannot be Knocked Out at Checkup; N would empty the opponent's deck, and the opponent would then lose at the next-turn deck check.
 
-A separate exact fixture confirms the Pale Moon branch: with no Poison, own Bench empty, opponent at 2 Prizes, `opponentLastTurnAttacks=[{attackName: "Pale Moon-GX"}]`, opponent deck=3, and Bellelba in hand, `terminalEndTurnSafety=false`, the terminal window is false, and the root abstains. Pale Moon-GX's delayed Knock Out is scheduled for the end of the opponent's next turn; the opponent cannot reach that point after Bellelba empties its deck because it loses on the required draw first.
-
-The same ordering applies when the opponent's deck is already empty: passing ends the source's turn and the opponent fails their next required draw before any later Checkup or end-of-turn effect.
-
-Pinned-engine ordering independently confirms this: at Twinleaf revision `a9905a76a6c4103ba4b6cb9a49e86bad795c5c05`, `ptcg-server/src/game/store/effect-reducers/game-phase-effect.ts` blob `ea493058c9e97c3e31463af7746f7dc7257aa6da`, lines 85–96, start-next-turn sets DRAW, checks whether the deck is empty, calls `endGame`, and returns before `BeginTurnEffect` or `DrawCardForTurnEffect`. This is implementation confirmation for the pinned engine; the Advanced Manual remains the paper-rules source for Checkup timing.
+Pinned-engine ordering: at Twinleaf revision `a9905a76a6c4103ba4b6cb9a49e86bad795c5c05`, `ptcg-server/src/game/store/effect-reducers/game-phase-effect.ts` blob `ea493058c9e97c3e31463af7746f7dc7257aa6da`, lines 85–96, start-next-turn sets DRAW, checks whether the deck is empty, calls `endGame`, and returns before `BeginTurnEffect` or `DrawCardForTurnEffect`. This confirms the next-turn deck check under the pinned engine; it occurs after the current turn's Checkup and delayed end-of-turn effects.
 
 A necessary boundary: do not add an `ownDeckCount + ownHandCount >= ownPrizeCount` guard to N. Pinned N FCO implementation `n.ts` blob `bd2a4339e560cdf85b892631ac2fd46b513cde9f` invokes the source player's shuffle/draw with an `afterDraw` callback that unconditionally invokes the opponent's shuffle/draw. Pinned prefab `prefabs.ts` blob `4c25a83ab2f86b24233c56fb97e3b8c761234be8` uses `DRAW_CARDS` (draws up to the available deck count) and then calls `afterDraw`. Even if the source draws fewer than their remaining Prizes and empties their own deck during N, the opponent still gets their N draw; if that empties the opponent deck, the opponent is next to take a turn and loses at the pre-BeginTurn empty-deck check. The `ownDeckCount >= 1` guard is specific to Lusamine-now→Bellelba, which requires surviving the intervening own draw.
 
-**Required correction:** separate immediate deck-out actions from delayed pass/turn-safety evaluation. Do not gate Bellelba, N, or VS Seeker→Bellelba immediate deck-out lines on Poison/Burn or pending Pale Moon; do not block passing when opponent deck is already zero for those reasons. Retain these checks for delayed lines where the opponent actually gets a turn before deck-out. Add Poisoned, Burned, and Pale Moon root regressions in both seats.
-
+**Required correction:** replace the blanket Poison/Burn guard with actual Checkup-risk evaluation. Compute Poison/Burn damage (including applicable modifiers and Burn's coin flip), determine whether it KOs the Active, and whether that KO actually ends the game given the Bench and remaining Prize liability. Allow Bellelba/N/VS Seeker→Bellelba and pass when opponent deck is already zero if Checkup cannot end the game; retain the Pale Moon and missing-receipt safeguards when a pending KO could win. Add full-HP Poison/Burn positives, lethal Checkup negatives, KO-with-Bench positives, and the Pale Moon lethal negative in both seats.
 ## 8. Megaton Blower ignores a harmful Stadium-only removal
 
 Fixture:
