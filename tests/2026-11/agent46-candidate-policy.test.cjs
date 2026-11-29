@@ -1167,10 +1167,10 @@ test('hashed role-bundle profile options initialize the real worker for both pro
         const trevenant = pokemon({
           printing: 'Trevenant & Dusknoir-GX SM217',
           name: 'Trevenant & Dusknoir-GX', hp: 270,
-          subtypes: ['Basic', 'GX'],
+          subtypes: ['Basic', 'TAG TEAM', 'GX'],
           energies: Array(3).fill('Psychic Energy SVE'),
-          attacks: [attack('Night Watch', ['Psychic', 'Psychic', 'Colorless'], 150, {
-            text: 'Your opponent reveals their hand. Choose 2 cards you find there and put them on the bottom of their deck.'
+          attacks: [attack('Night Watch', ['Psychic', 'Psychic', 'Psychic'], 150, {
+            text: "Choose 2 random cards from your opponent's hand. Your opponent reveals those cards and shuffles them into their deck."
           })]
         });
         const shadowRider = (energyCount, withFloatStone = true) => {
