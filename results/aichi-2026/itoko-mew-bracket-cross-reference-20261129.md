@@ -88,3 +88,12 @@ Current disposition remains unchanged:
 - Under the standard Swiss-seeded bracket assumption, the shared-Mew cross-reference points to Swiss seed 27.
 - Itoko's final placement and exact list remain unresolved.
 - The 29/32 authenticated list count remains unchanged.
+
+
+## Official rules correction
+
+The official CL Aichi May event rules (https://www.pokemon-card.com/info/005445.html) confirm eight Swiss rounds, Top32 selected by preliminary rank, then single-elimination, but do not specify how the Top32 bracket was seeded. The contemporaneous official competitive floor rules v1.2 (https://www.pokemon-card.com/assets/document/rules/floor-rule_20260130.pdf, chapter 3, lines 57–70) say tournament format/progress rules are defined individually by each event; they provide no default Swiss-seed pairing rule.
+
+Therefore the seed-6 / seed-27 pairing described above is only a hypothetical conventional-bracket calculation. Hina does not name the Mew opponent; Maro's Swiss-6 report and official deck list matching Limitless's rank-5 Mew list do not independently prove Maro = Yamato or that Maro was Hina/Itoko's opponent. The direct fact remains only that Hina says the same unnamed Mew player beat Itoko in the Top32 and Hina in the Top16.
+
+The rank-27 Yuya Nagatsuma Regidrago list's Echoing Horn / Dialga-GX / Noivern ex / Muscle Band signature remains a candidate same-list comparison only. The official Itoko code `ySpy2S-Ey5WAe-RX3Rpp` is unresolved. No exact alias, Swiss seed, final placement, or 60-card list is established. Keep 29/32 unchanged.
