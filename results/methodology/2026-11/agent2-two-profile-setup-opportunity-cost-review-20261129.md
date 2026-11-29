@@ -47,3 +47,14 @@ The selector should score the value lost by placing each Basic during setup, inc
 ## Scope and limitations
 
 This is a card-text/rulebook deduction plus source inspection. It does not establish that the current branch is strategically wrong in every opening, nor does it measure how often these hands occur or how often preserving the trigger wins a game. The branch is 35 commits behind current main, its Node tests were not run in this review, and no independent held-out test was executed. No code, fixed 60, CI, fixture, native Store game, simulator, or competitive qualification was changed or authorized.
+
+
+## How often the trigger tradeoff is present
+
+A separate exact hypergeometric calculation uses the unchanged 60-card candidate lists (14 Basics, including one Radiant Eternatus, one Tapu Lele-GX, and 12 other Basics) and a seven-card opening hand, conditional on a Basic-valid hand:
+
+- At least one of Radiant Eternatus or Tapu Lele-GX appears in **25.7101%** of valid opening hands (13.5437% for each individual one-of).
+- At least one of those trigger-bearing Basics **and at least two other Basics** appear in **9.1896%** of valid opening hands. In these hands, a policy can choose one non-trigger Basic as Active and another as a backup Bench Pokémon while keeping Radiant/Lele in hand. The all-Basic selector instead consumes the trigger. This is a concrete opportunity-cost subset that does not require accepting a singleton board.
+- A narrower subset with at least one trigger and at least two non-trigger one-Prize Basics is **0.6550%** for Hood Shield (Mimikyu, Girafarig, Marshadow) and **1.2477%** for Lockbridge (the same three plus Wobbuffet). These cases show that even a low-Prize-liability alternative exists, though it is less frequent.
+
+These probabilities cover only the initial seven, before any opponent-mulligan bonus draws. They are trigger-exposure frequencies, not loss rates; the model does not score the future value of the Ability, Prize liability of the chosen backup, or whether the trigger would ultimately be used. Bonus draws can add further opportunities and are not included in these lower-bound opening-hand counts.
