@@ -115,7 +115,7 @@ Observed:
 
 This is a losing continuation: Lusamine ends the current turn; the opponent draws; the source then starts its next turn with an empty deck and loses before it can draw or play the recovered Bellelba.
 
-**Required correction:** do not score Bellelba recovery via Lusamine as a viable continuation when `ownDeckCount === 0`. More generally, distinguish immediate mill from the restricted optimal wait-then-mill model. For a held Bellelba, the no-interference deck-race condition `B <= A + 3` is valid when the source can keep taking turns; for Lusamine-now recovery, require `A >= 1` before the intervening own draw. This is only a restricted deck-race model: it does not prove safety against an opponent who can refill/draw/attack during the intervening turn. The current conservative immediate terminal window should not be widened without actor-visible evidence that the opponent cannot disrupt it.
+**Required correction:** do not score Bellelba recovery via Lusamine as a viable continuation when `ownDeckCount === 0`. More generally, distinguish immediate mill from the restricted optimal wait-then-mill model. For a held Bellelba, the no-interference deck-race condition `B <= A + 3` is valid when the source can keep taking turns. For Lusamine-now→Bellelba recovery, require both `A >= 1` (to survive the intervening own draw) and `B <= A + 3`. This is only a restricted deck-race model: it does not prove safety against an opponent who can refill/draw/attack during the intervening turn. The current conservative immediate terminal window should not be widened without actor-visible evidence that the opponent cannot disrupt it.
 
 ## 7. Immediate deck-out is incorrectly gated by later Checkup risks
 
