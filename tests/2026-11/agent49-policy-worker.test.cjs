@@ -746,7 +746,7 @@ test('sequence, duplicate ID, role drift and oversized NDJSON fail closed', asyn
     oversized.child.stdin.end(); await waitForClose(oversized);
     assert.notEqual(oversized.child.exitCode, 0);
     assert.match(oversized.stderr, /LINE_TOO_LARGE/);
-  } finally { oversized.rl.close(); fs.rmSync(oversized.dir, { recursive: true, force: true }); }
+  } finally { oversized.rl.close(); cleanupPolicyBundle(oversized.bundle); }
 });
 
 test('public prompt and frontier validators enforce actor-relative metadata contracts', () => {
