@@ -84,6 +84,16 @@ The public account reports a 28th-place Swiss finish and a first-round tournamen
 - Do not repeat the photo-metadata or visual-transcription work; those artifacts already exist.
 - The only useful next discriminator is a higher-quality public identity bridge or an official registered-list/deck-code export tying the account and this exact 60 to one of the missing final ranks.
 
+## Related Regidrago photo: do not conflate the two leads
+
+The public [Pokekameshi Top32 roundup](https://pokekameshi.com/cl2026aichidec-extra/2/) includes both Replica and Natsumegu as Top32 Regidrago entrants. They are **not** the same photo/list lead:
+
+- Replica's gallery photo is the distinct 60-card candidate cross-checked above.
+- The separate Natsumegu photo/identity investigation is documented in `agent43-natsumegu-top32-photo-identity-crosswalk-20261124.md`; that transcription matches the already admitted rank-21 Shun Nakajima list exactly. It is therefore a duplicate deck identity, not another unique list.
+- Natsumegu's public Swiss-position/first-round report still does not establish which official final-rank row belongs to that account. Do not use the duplicate photo to infer the missing rank-23 or rank-28 identity.
+
+This distinction matters: one public Top32 photo is a new list identity relative to the 29 admitted lists; the other is an exact repeat of rank 21. Neither alone provides the missing official player-to-final-rank bridge.
+
 ## Reproduction
 
 The comparison is a card-name multiset comparison, not a similarity score over archetype labels. Re-run it against the current `full-decklists.json` if either source transcription or the admitted field changes. Keep the alias normalization explicit; comparing `Basic Fire Energy` to `Fire Energy` as separate cards creates a spurious mismatch.
