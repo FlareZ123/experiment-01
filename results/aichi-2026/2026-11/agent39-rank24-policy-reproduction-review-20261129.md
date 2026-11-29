@@ -140,6 +140,22 @@ Pinned-engine ordering independently confirms this: at Twinleaf revision `a9905a
 
 **Required correction:** separate immediate deck-out actions from delayed pass/turn-safety evaluation. Do not gate Bellelba, N, or VS Seeker→Bellelba immediate deck-out lines on Poison/Burn or pending Pale Moon; do not block passing when opponent deck is already zero for those reasons. Retain these checks for delayed lines where the opponent actually gets a turn before deck-out. Add Poisoned, Burned, and Pale Moon root regressions in both seats.
 
+## 8. Megaton Blower ignores a harmful Stadium-only removal
+
+Fixture:
+- Own Active Iron Thorns has Speed Lightning + DCE (three units), enough for ordinary [L][C][C].
+- Opponent Stadium is Wondrous Labyrinth; opponent Active has no Tools or Special Energy.
+- Megaton Blower is in hand; frontier offers Megaton and Pass, with no replacement Stadium/Faba action.
+
+Observed:
+- `fundingScore(Megaton)=0` because the helper only checks opponent Tools/Special Energy.
+- The current `voltCycloneFunded` helper also falsely reports the Active funded under Wondrous.
+- The real root abstains.
+
+Wondrous makes Volt Cyclone [L][C][C][C], so the Active is not actually funded. Megaton Blower discards Stadiums in play; removing Wondrous restores [L][C][C] and makes the attack payable. The same issue applies to Temple of Sinnoh, which removes the Lightning effect from the source's Special Energy.
+
+**Required correction:** pair the Stadium-aware payment predicate with a Megaton score for harmful opponent Stadium-only states when removing Temple/Wondrous materially restores the Active's attack. Do not score Megaton for arbitrary harmless Stadiums; compare the actual before/after payment and any available Stadium replacement. Include Wondrous/Temple positives and harmless-Stadium negatives.
+
 ## Correct behavior already present but not regression-protected
 
 A prior review reported that a final-Prize Volt Cyclone could lose to Megaton Blower because the helper scores were 290 vs 300. On the current committed worker blob, the root path already calls `terminalAttackDecision` before ordinary `fundingDecision`.
