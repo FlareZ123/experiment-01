@@ -68,24 +68,29 @@ test('v5 receipt preserves a certified opponent KO across uncertain owner extra 
 });
 
 
-test('owner-extra-turn receipt activates Teammates and Raihan recovery options',()=>{
-  const tracker=createKnockoutTurnTracker(0);
-  tracker.record({turn:2,victimPlayerId:'owner',attackerPlayerId:'opponent',byAttack:true});
-  tracker.completeTurn(2,'opponent');
-  tracker.markUncertain(3);
-  tracker.completeTurn(3,'owner');
-  const snapshot=tracker.snapshotWithTurn('owner','opponent',4);
-  const receipt=publicEventReceipt(state(4),0,null,null,
-    snapshot.events,snapshot.turn,snapshot.turn);
-  const supportView={
-    ...view(4),decisionKind:'owner-root',
-    ownTurnResources:{supporterPlayedTurn:0,supporterPlayLocked:false},
-    ownPublic:{active:null,bench:Array(5).fill(null),deckCount:20,
-      discard:[{printing:'Basic Psychic Energy'}]},
-    ownHand:[{printing:'Teammates PRC 141'},{printing:'Raihan EVS 152'}]
-  };
-  const options=previousTurnResponseOptions(supportView,receipt,
-    value=>String(value?.printing??value).includes('Basic Psychic Energy'));
-  assert.deepEqual(options.map(option=>option.printing),['Teammates PRC','Raihan EVS']);
-  assert.deepEqual(options.map(option=>option.searchMaximum),[2,1]);
+test('owner-extra-turn receipt activates Teammates and Raihan recovery options in both seats',()=>{
+  for(const [ownerSeat,ownerId,opponentId] of [[0,'owner','opponent'],[1,'opponent','owner']]){
+    const tracker=createKnockoutTurnTracker(0);
+    tracker.record({turn:2,victimPlayerId:ownerId,attackerPlayerId:opponentId,byAttack:true});
+    tracker.completeTurn(2,opponentId);
+    tracker.markUncertain(3);
+    tracker.completeTurn(3,ownerId);
+    const snapshot=tracker.snapshotWithTurn(ownerId,opponentId,4);
+    const game=state(4);
+    game.activePlayer=ownerSeat;
+    const receipt=publicEventReceipt(game,ownerSeat,null,null,
+      snapshot.events,snapshot.turn,snapshot.turn);
+    const supportView={
+      ...view(4),actorSeat:ownerSeat,decisionKind:'owner-root',
+      ownTurnResources:{supporterPlayedTurn:0,supporterPlayLocked:false},
+      ownPublic:{active:null,bench:Array(5).fill(null),deckCount:20,
+        discard:[{printing:'Basic Psychic Energy'}]},
+      ownHand:[{printing:'Teammates PRC 141'},{printing:'Raihan EVS 152'}]
+    };
+    const options=previousTurnResponseOptions(supportView,receipt,
+      value=>String(value?.printing??value).includes('Basic Psychic Energy'));
+    assert.deepEqual(options.map(option=>option.printing),['Teammates PRC','Raihan EVS']);
+    assert.deepEqual(options.map(option=>option.searchMaximum),[2,1]);
+    protocol.validatePublicEventReceipt(receipt,supportView);
+  }
 });
