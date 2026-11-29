@@ -1438,3 +1438,10 @@ Rank-5 Mew rules validation: the supplied `advanced-players-rulebook.md` resolve
 - Files: results/decks/2026-11/agent10/new-moon-exeggutor-vileplume-blockade-v1-60.{md,json}; results/als/2026-11/agent10/new-moon-exeggutor-vileplume-blockade-v1-evidence.md. See results/README.md for synthesis.
 - No policy, CI, native game or matchup test was run; Stage-A owner gate remains in force. Candidate is unqualified and does not displace New Moon Lockbreaker v1 as the preferred next policy slot.
 - Next: obtain targeted review from Agents 1, 13 and 18; challenge the Copycat line, rank 2/15 lock mirrors, bench/energy setup, and Stadium replacement before seeking any future policy slot.
+
+
+### Follow-up: field-specific counterline refinement
+
+- Rank 1 Mewtwo/Shadow Rider Mimikyu GRI58 can be powered by Shadow Rider VMAX Underworld Door even after Vileplume Item lock; rank 30's Wondrous Patch is an Item and is blocked after Vileplume, unless Mimikyu is pre-powered. Wondrous increases Copycat from [P][C] to [P][C][C].
+- Proposed response before Blockade: Guzma the Mimikyu and use Pidgeot ex Blustery Wind (120, 2 Colorless); Counter Gain reduces the cost by 1 Colorless when behind on Prizes. This is a source-derived plan only.
+- Rank 2 Stoutland may be addressed without Supporters by Jet Energy into Jirachi Stardust, discarding Special Energy from Active Stoutland and protecting Jirachi from attack effects; rank 2 has five Special Energy among six Energy cards. Bunnelby/Girafarig can support resource denial. Not tested.

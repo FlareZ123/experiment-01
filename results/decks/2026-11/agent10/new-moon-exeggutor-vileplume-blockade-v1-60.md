@@ -69,7 +69,7 @@
 - Use the four Tag Call Item cards before establishing Vileplume. Tools, Supporters and Stadiums are separate Trainer categories and remain usable under the Item lock.
 - Keep Stealthy Hood on Lunatone and Vileplume against Garbotoxin; the third copy is redundancy. The dual lock blocks Item-based Field Blower/Megaton Blower and Supporter-based Faba/Plumeria while established.
 - Do not treat Wondrous as a permanent lock: an opponent can replace it with a Stadium. The field contains 81 Stadium copies.
-- Ranks 1 and 30 contain Mimikyu GRI58 Copycat; using Blockade gives them a valid non-GX attack to copy, potentially returning the Supporter lock to this deck. This needs an explicit policy plan.
+- Ranks 1 and 30 contain Mimikyu GRI58 Copycat; using Blockade gives them a valid non-GX attack to copy, potentially returning the Supporter lock to this deck. Rank 1's Underworld Door survives the locks and can power it; rank 30's Wondrous Patch is an Item and is blocked after Vileplume unless Mimikyu is pre-powered. Proposed answer: Guzma + Pidgeot ex Blustery Wind 120 (Counter Gain reduces the two-Colorless cost by one when behind) before using Blockade. This line is untested.
 - Rank 2's Stoutland lock and the Vileplume mirror remain difficult, untested matchups.
 
 See the linked evidence report for exact field counts, source-derived interactions and limitations. No competitive win-rate claim is made.
