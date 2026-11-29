@@ -1114,6 +1114,8 @@ function engineSetupPromptDecision(prompt, observation, choices, metadata) {
     setPolicyAuditRule('ENGINE_MAX_MULLIGAN_DRAW', 'DRAW_COUNT_DESC_CHOICE_INDEX_ASC');
     const count = metadata.count;
     if (metadata.selectionType !== 'option' ||
+        metadata.allowCancel !== false ||
+        choices.some(choice => choice.kind !== 'option') ||
         !Number.isSafeInteger(count) || count < 1) {
       return { kind: 'abstain', reasonCode: 'INVALID_MULLIGAN_DRAW_OPTIONS' };
     }
