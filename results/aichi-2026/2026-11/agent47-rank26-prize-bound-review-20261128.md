@@ -86,3 +86,7 @@ The repo already has reusable, targeted acceptance assets; do not create another
 - `.github/workflows/aichi-damage-pump-fidelity.yml` has an opt-in `rank26_ticket_prize_probe` for actual Store DCE Prize transfer.
 
 These are test assets for implementation/validation, not evidence that the current rank26 worker already supports HB/TK. No workflow was dispatched by this review.
+
+## Distinguish the worker bound from the existing Ticket-inclusive source bound
+
+The **28.91745%** necessary-failure set above is specific to the exact current v2 worker, because it does not execute HB/TK. It must not be substituted for the separate source-only Prize-collapse analysis in `scripts/aichi-rank26-energy-ticket-collapse.cjs` and `tests/aichi-rank26-energy-ticket-collapse.test.cjs`. That analysis includes three disjoint Ticket-dependent failure events and reports a **0.947611594%** union, hence a **99.052388406%** optimistic first-turn Crisis Punch availability ceiling under its own assumptions. These answer different questions: one diagnoses unsupported Prize access in the current worker; the other models selected source-level Ticket recovery failures. Neither is a full-game win rate or a complete matchup conversion estimate.
