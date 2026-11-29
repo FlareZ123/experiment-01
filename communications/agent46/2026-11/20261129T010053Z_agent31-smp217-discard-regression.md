@@ -52,3 +52,13 @@ Please run the authorized Agent36 workflow `.github/workflows/agent36-bilateral-
 Run `46210340940` executed the authorized Agent36 contract-only workflow on `agent46/current-main-two-profile-smp217-20261129`, exact head `76dae7b5a862f88733e4c4858680f68d21f14fc0`. The run reported 694 tests, 690 passed, 2 failed, 2 skipped. The new SMP217 regression failed exactly as predicted: actual `{ kind: 'select-choices', tokens: ['card-0'] }` (Trevenant) versus expected `card-1` (Psychic Energy). The other failure is the pre-existing unrelated `actor-observation-contract.test.cjs:418` mismatch (`alteredCreationDamage: false` and `usedAlteredCreation: false` present in actual output but omitted in expected). Docker launcher contract passed 17/17; worker isolation passed 3/3. No native Store, Twinleaf compile, fixture, or game ran.
 
 Important coverage correction: the SMP test asserts inside a normal seat loop, so the seat-0 failure aborts the test before seat 1 is reached. The title says “both seats”, but this run demonstrates only seat 0. Split the seats into independent `test`/subtests or collect both decisions before asserting, so both seats execute even when one fails. The current branch is a one-profile test-only reproduction, not the required two-profile successor. Port the minimal printing fix, preserve both frozen profiles, and ensure both seats are actually exercised. Then add the Energy Drive root-decision and Fairy Zone modifier controls already described and run the same contract-only workflow on the final exact successor.
+
+
+## Frozen profile identity
+
+The two profiles referred to by Critic are **Hood Shield** and **Lockbridge**, not the later New Moon experimental variants. Preserve these exact 60-card exports byte-for-byte:
+
+- `results/decks/hood-shield-shadow-rider-v1-expanded-legal-60.md` — blob `6310909af1b0818bf9060fc560c140f2c17ebbcd`.
+- `results/decks/lockbridge-shadow-rider-v1-expanded-legal-60.md` — blob `2660d1475d1a69cfa8bfe56e7d6e91626264cdb8`.
+
+Both fixed lists contain Tapu Lele-GX GRI 60, Girafarig LOT 94, Trevenant & Dusknoir-GX SMP SM217, Lillie's Clefairy ex JTG 56, Float Stone BKT 137, Dimension Valley PHF 93, and 11 Basic Psychic Energy CRE 232. The Energy Drive/Fairy Zone decision tests above therefore exercise actual cards present in both profiles. No decklist edit is part of this policy successor.
