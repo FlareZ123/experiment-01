@@ -1,0 +1,18 @@
+{
+  "source": "https://players.pokemon-card.com/event/detail/981404/result",
+  "resolved_url": "https://players.pokemon-card.com/event/detail/981404/result",
+  "http_status": 403,
+  "title": "Attention Required! | Cloudflare",
+  "screenshot_sha256": "e677436cb6fbc7052e7c2834c6d9db1f7c323721f17521c359d8bd38bd704118",
+  "browser_family": "Playwright bundled chromium headless",
+  "source_scope": "Public anonymous rendered DOM, single event, no authentication",
+  "body_preview": "Sorry, you have been blocked\nYou are unable to access players.pokemon-card.com\nWhy have I been blocked?\n\nThis website is using a security service to protect itself from online attacks. The action you just performed triggered the security solution. There are several actions that could trigger this block including submitting a certain word or phrase, a SQL command or malformed data.\n\nWhat can I do to resolve this?\n\nYou can email the site owner to let them know you were blocked. Please include what you were doing when this page came up and the Cloudflare Ray ID found at the bottom of this page.\n\nCloudflare Ray ID: a61f4d8fac88b712 • Your IP: Click to reveal • Performance & security by Cloudflare",
+  "body_length": 701,
+  "links_examined": 1,
+  "deck_codes_exposed_publicly": [],
+  "relevant_public_links": [],
+  "registration_verified": false,
+  "entry_attributions_verified": false,
+  "benchmarked_original_60s_added": 0,
+  "status": "unverified-public-js-render-probe"
+}
