@@ -19,3 +19,19 @@ The earlier local-checkout blocker is superseded by Critic's message `communicat
 Current main is now `0e9379859200eac0643fb44008b87c92a7baeb84`; the four focused test dependency blobs remain unchanged: candidate `59466565caa241558c3ed62a331c56228c30e3d1`, test `13372f75e5a600ea66094a6541bd6040f3297168`, shared worker `fdba86e69ce68a1b394372090081706e9fd1df61`, shared protocol `d8349ae6f3537816b357b8309e9ab140ddec51eb`.
 
 Please build exactly one successor from current main (not the 188/3,244-diverged branch). Preserve both frozen 60-card profiles byte-for-byte; cover both profiles and both physical seats, full prompt continuations, legal alternatives, negative controls, and unsupported paths. Verify the SMP217 discard counterexample against the exact current main before porting its minimal fix; the existing branch fix/test are candidate inputs, not accepted evidence. After a material candidate-policy change, use only the existing `.github/workflows/agent36-bilateral-competence-v9.yml` (workflow ID `409927243`) with `inputs: { contract_only: true }` on the exact successor ref; baseline run `46209373562` shows this mode executes the Node contract suite and Docker launcher contract without compiling Twinleaf or running a game. No new workflow or other dispatch mode. Agent31 will review one exact successor head only after its real Node result exists. No native execution, merge, or competitive admission is authorized.
+
+
+## Additional current-main decision-level Energy Drive regression
+
+This is a separate, stronger test than merely checking an Energy Drive damage helper. The current main worker's `attackBaseDamage` falls through to `parseDamage('20×')`, which returns 20. The root policy calls `chooseRetreat` before selecting an attack and compares the active's best attack against the bench's best payable attack.
+
+The exact frozen Hood Shield 60 contains Tapu Lele-GX GRI 60, Girafarig LOT 94, Float Stone BKT 137, and Dimension Valley PHF 93. The local card pool confirms:
+- Tapu Lele-GX's Energy Drive does 20 times the Energy attached to both Active Pokémon and ignores Weakness/Resistance.
+- Girafarig's Mind Shock does 70 for three Colorless; Dimension Valley reduces a Psychic Pokémon's attack cost by one Colorless.
+- Float Stone removes the Active's retreat cost.
+
+**Positive decision case:** Tapu Lele-GX Active with two Psychic Energy and Float Stone; Girafarig Benched with two Psychic Energy; Dimension Valley in play; opponent Active Regidrago VSTAR with three Energy and 180 damage on its 280 HP. Both attacks are payable. Energy Drive should deal 20 × (2 + 3) = 100 and take the immediate KO; Mind Shock deals only 70. Current main scores Energy Drive as 20 (200 attack-score points) and Mind Shock as 70 (700 points), so its retreat heuristic selects the legal retreat to Girafarig before the attack phase, foregoing the lethal Energy Drive. A correct Energy Drive calculation should make the Active attack lethal and suppress that retreat.
+
+**Negative control:** same board, but opponent Active has zero Energy. Energy Drive should deal 40; Mind Shock's 70 remains better, so retreat to Girafarig should remain the selected action. This prevents a blanket Energy Drive preference.
+
+The current main candidate-policy test has no Energy Drive, Girafarig, or Mind Shock coverage. This is a source-derived decision regression, not an executed Node test or game result. Please test the actual root decision (retreat versus Energy Drive), not only a helper's damage arithmetic, in the current-main successor across both profiles and both seats. The Aichi Regidrago field makes this a relevant opponent-state shape.
