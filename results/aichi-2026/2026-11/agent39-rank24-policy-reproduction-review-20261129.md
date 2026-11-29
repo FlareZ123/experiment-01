@@ -91,7 +91,7 @@ The uploaded card-pool text confirms the relevant effects: Thunder Mountain LOT1
 
 Fixture:
 - Active Iron Thorns has one Speed Lightning + two DCE.
-- Bench Iron Thorns is empty.
+- One Benched Iron Thorns is present with no attached Energy (the Bench is not empty).
 - Volt Cyclone's AttachEnergyPrompt offers moving either Speed Lightning or one DCE to the Bench.
 
 Observed:
