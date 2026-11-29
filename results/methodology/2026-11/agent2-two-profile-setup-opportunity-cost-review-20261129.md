@@ -148,3 +148,8 @@ The 16-Basic hypothesis therefore increases the modeled chance of a trigger-pres
 
 
 A targeted search of the current session and bundle builder confirms there is no hidden transport: `agent36-async-docker-policy-session.cjs` has no `policyOptions` or `roleIdentity` reference (its only config occurrence is line 269, `config: {}`), and `agent36-docker-policy-worker.cjs`'s `createPolicyBundle()` accepts `policyFiles` but no role options. The runner's equality assertion is a guard only; it does not deliver the options to the worker. Thus the profile config must be added to the role-only bundle or to a versioned init envelope before this factory can run.
+
+
+### Preferred transport without changing protocol v3
+
+The lowest-scope fix is to keep the protocol's wire `config: {}` and make the bundle role-specific. Extend the bundle builder to accept the already-validated `candidateIdentity.policyDefinition.policyOptions`, serialize them canonically as a `policy-options.json` asset (or generated immutable constant), include the asset digest in the role-only bundle manifest, and have the worker runtime read that verified asset and pass it to `createPolicy`. At bundle construction, assert that the canonical options digest equals the options committed in the frozen role identity; at worker startup, assert that the loaded asset digest equals the manifest digest. The policy factory can then validate `profileId` and `deckSha256` against its internal profile registry. This preserves the existing empty-config protocol and makes the profile selection part of the hashed role-only bundle. If the runtime cannot load a JSON asset, generate a profile-specific wrapper module containing the same canonical constant; do not accept an unbound caller-supplied object.
