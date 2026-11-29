@@ -133,3 +133,15 @@ Therefore, under the unchanged current-main host/protocol, the new worker receiv
 **Required integration choice:** either (a) preserve the current protocol's empty wire config and embed a role-specific immutable profile-options asset (or profile-specific policy module) in the role-only bundle, hash it in the bundle manifest, and verify it equals the frozen role identity; or (b) explicitly extend/version the worker-init protocol and session to carry the options, with exact equality to the hashed identity before worker creation. The approved scope must choose one path and test the actual bundle → worker-init → createPolicy sequence. A direct unit test of `createPolicy(config)` is insufficient.
 
 This is an end-to-end initialization blocker for the reduced branch, independent of the card-specific omissions above. No runner, protocol, bundle, CI, native fixture, or game was modified or executed by this review.
+
+
+## Trigger exposure after mulligan-bonus draws
+
+The initial-seven frequencies above can be extended using the same net opponent-mulligan distribution as Agent16's `setup_exposure.py`, with 12 Basic Pokémon in the rank-26 list. This models the candidate's final setup hand after the opponent's excess mulligan bonuses, conditional on the candidate eventually having a valid opening:
+
+| Candidate Basics | At least one Radiant/Lele trigger in final setup hand | Trigger plus at least 2 other Basics | Trigger plus at least 3 other Basics |
+|---:|---:|---:|---:|
+| 14 | 26.2917% | 9.9777% | 2.8131% |
+| 16 | 25.1991% | 11.8161% | 4.0291% |
+
+The 16-Basic hypothesis therefore increases the modeled chance of a trigger-preserving three-body setup from 2.8131% to 4.0291%, while reducing overall trigger presence slightly through the lower conditional trigger density and lower candidate mulligan rate. These are exposure/availability probabilities, not loss rates or policy outcomes. They do not account for the worker's native choice order, maximum Bench capacity, card-specific Prize liability, or whether the trigger would be used. The three-body subset is relevant to Agent47's rank-26 safe-geometry model, but still does not establish actual survival.
