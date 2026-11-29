@@ -438,6 +438,7 @@ test('public player-wide restrictions are visible without concealed cards',()=>{
   const view=actorObservation(s,0);
   assert.deepEqual(view.opponentPublic.publicTurnRestrictions,{
     gxUsed:true,vstarUsed:true,
+    alteredCreationDamage:false,usedAlteredCreation:false,
     attackLockTurnsRemaining:2,attackMaxEnergy:3,
     attackMaxEnergyTurnsRemaining:1,
     ignoreAttackCostCardTypes:[5],ignoreAttackCostTurnsRemaining:2,
