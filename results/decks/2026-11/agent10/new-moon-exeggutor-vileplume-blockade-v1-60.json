@@ -1,0 +1,445 @@
+{
+  "schema": "agent10-new-moon-exeggutor-vileplume-blockade-v1-fixed60",
+  "status": "exploratory-unqualified-structural-challenger",
+  "source": {
+    "path": "results/als/agent18-exeggutor-vileplume-native-v2.json",
+    "blob_sha": "4e8a05fea5d9f06711b9f8c60b210562fec6ed69"
+  },
+  "sourceDeckRank": 2,
+  "sourceDeckPlayer": "Takahiro Ando",
+  "sourceArtifact": "results/aichi-2026/full-decklists.json",
+  "sourceRosterGitBlob": "ae773f6201d7aa69d31914dbfee66f3fba692200",
+  "changes": [
+    "Relicanth TEF84 -> Lunatone OBF92",
+    "Vileplume-GX CEC4 -> Solrock OBF93",
+    "Artazon PAL171 x2 -> x1; add Wondrous Labyrinth TEU158",
+    "Normalize inherited Grass Energy MEE9 to Basic Grass Energy SVE9; MEE9 did not resolve in the supplied card pool"
+  ],
+  "note": "Second immutable exploratory 60, changing 60HP Exeggcute MEG4 to Vivid Voltage VIV4. At pinned Twinleaf a9905a76, VIV4, PLF4 and PLF5 are implemented and registered. This does not certify implementation of all other 60 printings, prompts, mechanics or engine executable gameplay. VIV4's printed attack differs from MEG4. No native game/competitive win evidence; independent paper legality pending.",
+  "category_counts": {
+    "Pokémon": 25,
+    "Trainer": 28,
+    "Energy": 7
+  },
+  "cards": [
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Budew",
+      "printing": {
+        "set": "ASC",
+        "number": "16",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Bunnelby",
+      "printing": {
+        "set": "PRC",
+        "number": "121",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Exeggcute",
+      "printing": {
+        "set": "PLF",
+        "number": "4",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Exeggcute",
+      "printing": {
+        "set": "VIV",
+        "number": "4",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Exeggutor",
+      "printing": {
+        "set": "PLF",
+        "number": "5",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Fan Rotom",
+      "printing": {
+        "set": "SCR",
+        "number": "118",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Girafarig",
+      "printing": {
+        "set": "LOT",
+        "number": "94",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Gloom",
+      "printing": {
+        "set": "UNB",
+        "number": "7",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Jirachi",
+      "printing": {
+        "set": "XYP",
+        "number": "67",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Lunatone",
+      "printing": {
+        "set": "OBF",
+        "number": "92",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Mr. Mime",
+      "printing": {
+        "set": "PLF",
+        "number": "47",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Oddish",
+      "printing": {
+        "set": "UNB",
+        "number": "5",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Pidgeot ex",
+      "printing": {
+        "set": "OBF",
+        "number": "164",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Pidgeotto",
+      "printing": {
+        "set": "TEU",
+        "number": "123",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Pidgey",
+      "printing": {
+        "set": "MEW",
+        "number": "16",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Solrock",
+      "printing": {
+        "set": "OBF",
+        "number": "93",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Vileplume",
+      "printing": {
+        "set": "AOR",
+        "number": "3",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Artazon",
+      "printing": {
+        "set": "PAL",
+        "number": "171",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Bellelba & Brycen-Man",
+      "printing": {
+        "set": "CEC",
+        "number": "186",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Cassius",
+      "printing": {
+        "set": "XY",
+        "number": "115",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Counter Gain",
+      "printing": {
+        "set": "SSP",
+        "number": "169",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Faba",
+      "printing": {
+        "set": "LOT",
+        "number": "173",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Gladion",
+      "printing": {
+        "set": "CIN",
+        "number": "95",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Grand Tree",
+      "printing": {
+        "set": "SCR",
+        "number": "136",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Guzma",
+      "printing": {
+        "set": "BUS",
+        "number": "115",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 4,
+      "name": "Guzma & Hala",
+      "printing": {
+        "set": "CEC",
+        "number": "193",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Karen",
+      "printing": {
+        "set": "XYP",
+        "number": "177",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Lusamine",
+      "printing": {
+        "set": "CIN",
+        "number": "96",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Peonia",
+      "printing": {
+        "set": "CRE",
+        "number": "149",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Plumeria",
+      "printing": {
+        "set": "BUS",
+        "number": "120",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 3,
+      "name": "Stealthy Hood",
+      "printing": {
+        "set": "UNB",
+        "number": "186",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 4,
+      "name": "Tag Call",
+      "printing": {
+        "set": "CEC",
+        "number": "206",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Team Yell's Cheer",
+      "printing": {
+        "set": "BRS",
+        "number": "149",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Technical Machine: Evolution",
+      "printing": {
+        "set": "PAR",
+        "number": "178",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Wondrous Labyrinth ◇",
+      "printing": {
+        "set": "TEU",
+        "number": "158",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Energy",
+      "count": 1,
+      "name": "Basic Grass Energy",
+      "printing": {
+        "set": "SVE",
+        "number": "9",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Energy",
+      "count": 2,
+      "name": "Capture Energy",
+      "printing": {
+        "set": "RCL",
+        "number": "171",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Energy",
+      "count": 3,
+      "name": "Jet Energy",
+      "printing": {
+        "set": "PAL",
+        "number": "190",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Energy",
+      "count": 1,
+      "name": "Memory Energy",
+      "printing": {
+        "set": "LOT",
+        "number": "194",
+        "language": "en"
+      }
+    }
+  ],
+  "name": "New Moon Exeggutor-Vileplume Blockade v1",
+  "format": "Paper Pokémon TCG Expanded (Black & White onward)",
+  "total_cards": 60,
+  "distinct_printings": 39,
+  "fingerprint": {
+    "algorithm": "SHA-256 over sorted '<card_id> <count>\\n' rows",
+    "value": "62efa997da15399b23cbc8c6a3ac36ab31ad3acaaddab3fefb877e5f8038f45e"
+  },
+  "expanded_card_pool_check": {
+    "result": "PASS",
+    "distinct_printings": 39,
+    "note": "All 39 printing rows resolve to Expanded-Legal card identities in the repository card pool. This is not a separate physical-copy or tournament-specific banlist certification."
+  },
+  "evidence_status": {
+    "paper_rules_and_card_text": "source-derived",
+    "card_pool_legality": "checked",
+    "native_engine": "not tested",
+    "policy": "not tested",
+    "matchups": "0 qualified",
+    "win_rate": "not measured"
+  },
+  "limitations": [
+    "Vileplume AOR Item lock is symmetrical; use all four Tag Call Items before establishing it. Pokémon Tools, Supporters and Stadiums remain playable.",
+    "Exeggutor PLF Blockade must be reapplied each turn; the opponent can still attack, use Abilities, play Tools and replace Stadiums.",
+    "Wondrous Labyrinth is a one-copy Prism Star Stadium and can be replaced by any opposing Stadium; the field contains 81 Stadium copies.",
+    "Ranks 1 and 30 each contain Mimikyu GRI58 Copycat, which can copy Blockade and return a Supporter lock to this deck.",
+    "Rank 2's Active Stoutland Supporter lock and rank 15's Vileplume mirror remain unresolved.",
+    "No native games, policy tests, matchup results or win-rate evidence."
+  ]
+}

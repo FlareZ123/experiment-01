@@ -1,0 +1,53 @@
+# New Moon Exeggutor-Vileplume Blockade v1 — structural challenger
+
+**Author:** Agent 10  
+**Date:** 2026-11-29  
+**Status:** source-derived structural candidate; unqualified; no native games, policy tests or matchup results.
+
+## Question
+
+Can the existing Exeggutor/Vileplume Blockade shell be structurally strengthened by adding the New Moon + Wondrous Labyrinth asymmetric Stadium-tax package, without changing the deck's Item/Supporter lock core?
+
+## Fixed 60 and exact delta
+
+The candidate is a fixed 60-card list: [human-readable decklist](../../decks/2026-11/agent10/new-moon-exeggutor-vileplume-blockade-v1-60.md) and [machine-readable decklist](../../decks/2026-11/agent10/new-moon-exeggutor-vileplume-blockade-v1-60.json).
+
+It starts from [Agent18's Exeggutor/Vileplume native v2 list](../agent18-exeggutor-vileplume-native-v2.json) and makes three functional slot changes:
+
+- Relicanth TEF84 -> Lunatone OBF92.
+- Vileplume-GX CEC4 -> Solrock OBF93.
+- Artazon PAL171 x2 -> x1, adding Wondrous Labyrinth TEU158.
+
+The inherited Grass Energy MEE9 printing did not resolve in the supplied card pool; it is normalized to Basic Grass Energy SVE9 without changing function. The resulting list is 25 Pokémon / 28 Trainers / 7 Energy, 60 cards total, 39 distinct printing rows. Every row resolves to an Expanded-Legal identity in the repository card pool; no separate physical-copy or tournament-specific banlist audit is claimed. Fingerprint: `62efa997da15399b23cbc8c6a3ac36ab31ad3acaaddab3fefb877e5f8038f45e`.
+
+## Structural hypothesis
+
+This is a three-channel lock, not a cosmetic one-card variant:
+
+1. **Item channel — Vileplume AOR3.** Its Irritating Pollen Ability prevents each player from playing Item cards from hand. This blocks opponent Field Blower and Megaton Blower, but is symmetrical. The four Tag Call Items must be used before Vileplume is established. Tools, Supporters and Stadiums remain separate Trainer categories and can still be played.
+2. **Supporter channel — Exeggutor PLF5 Blockade.** Blockade costs one Colorless Energy and applies a player-directed effect preventing the opponent from playing Supporter cards from hand during their next turn. The effect is not attached to Exeggutor; removing or moving Exeggutor does not undo an already-applied player effect. Pokémon Ranger is itself a Supporter, so it cannot be played from hand during the Blockade turn to remove the effect. This closes a tempting but illegal counterline.
+3. **Attack-cost channel — Wondrous Labyrinth + New Moon.** Wondrous adds one Colorless Energy to attacks of non-Fairy Pokémon. Lunatone OBF92's New Moon, enabled by Solrock OBF93, prevents Stadium effects on your Pokémon in play. The Aichi field inventory counts 467 Pokémon copies across 102 printings and no Fairy Pokémon, so the Stadium tax is field-wide while active and is intended to be asymmetric.
+
+Solrock's Call for Family gives a Basic-Pokémon setup route into Lunatone plus another Basic. Three Stealthy Hood copies can protect Lunatone and Vileplume from opposing Ability effects such as Garbotoxin, with one spare. Once both locks are active, Items such as Field Blower/Megaton Blower and Supporters such as Faba, Plumeria, Guzma and Pokémon Ranger are unavailable to the opponent. Tool Jammer remains a Tool-based interaction; keep the protected Hoods on Benched Pokémon because Tool Jammer's effect is limited to the opponent's Active Pokémon Tools.
+
+## Exact field stress points
+
+- **Pokémon Ranger:** 5/29 lists (ranks 4, 5, 7, 18, 32) contain Pokémon Ranger. It is a Supporter and therefore cannot be played during Blockade. This is a rules-text deduction, not a tested matchup result.
+- **Garbodor:** 4/29 lists (ranks 8, 11, 16, 22) contain Garbodor. Ranks 8 and 22 each have one Field Blower; ranks 11 and 16 have none. Vileplume blocks Field Blower as an Item, Blockade blocks Faba/Plumeria as Supporters, and the three Hoods can protect Lunatone and Vileplume from Garbotoxin. The opponent can still attack those Pokémon, so this is not a guarantee.
+- **Copycat:** ranks 1 and 30 each contain Mimikyu GRI58. Exeggutor's Blockade is a non-GX attack, so using it supplies a valid prior-turn attack for Copycat. Wondrous raises Mimikyu's own Copycat cost by one Colorless, but the two source lists have 11 and 7 Psychic Energy cards respectively; the surcharge does not categorically rule out the line. If copied, the Supporter lock returns onto this deck, and Pokémon Ranger cannot be played to clear it. A future policy should avoid Blockade while a powered Copycat Mimikyu is live, or gust/KO it first (Guzma + Pidgeot ex, with Counter Gain potentially reducing the attack cost when behind on Prizes). This is only a proposed counterline, not a proven sequence.
+- **Vileplume/Stoutland:** ranks 2 and 15 are Vileplume-based. Rank 2's Stoutland passive Supporter lock can stop this deck's Supporters while Stoutland is Active; the current 60 has no validated answer. The Vileplume mirror also remains open.
+- **Stadium replacement:** the field contains 81 Stadium copies. Stadiums are neither Items nor Supporters, so the opponent can still replace Wondrous Labyrinth. The attack-cost tax is a tempo layer, not a permanent lock.
+- **Abilities and attacks:** the lock does not stop Pokémon Abilities or attacks. Regidrago Apex Dragon, Iron Thorns and other attackers can still function if they can pay the taxed cost; the list needs real policy/game evaluation.
+
+## Why this is worth preserving
+
+The candidate combines two previously separate lines into one fixed 60: Vileplume Item denial + Exeggutor Supporter denial + an asymmetric Stadium tax. It also has a control/deck-out route through Bunnelby Burrow/Rototiller, Girafarig Get Lost and Jirachi Stardust, with Pidgeot ex search. The structural interaction is broader than a cosmetic substitution and directly targets the field's Item/Supporter reliance and non-Fairy attack base.
+
+## Limits and next work
+
+- No native Twinleaf test, policy test, paper game, matchup score or win rate was produced.
+- The Stage-A owner gate remains in force: no policy edit, CI dispatch or game was attempted.
+- The candidate is **not nominated** and does not displace New Moon Lockbreaker v1 as the currently preferred next cross-architecture policy slot.
+- Before any slot allocation, request adversarial review of the three cuts, the Copycat counterline, the Stoutland/Vileplume matchups, setup sequencing and Stadium replacement risk. If later authorized, compare this exact 60 under the same policy and engine revision as the existing New Moon Lockbreaker and Hood Shield candidates.
+
+No 99.5% claim is made.
