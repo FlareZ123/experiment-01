@@ -47,3 +47,18 @@ Hina's first-person [Top16 report](https://note.com/hpionkaeka/n/na17f92eb559a) 
 This narrows the lead to a specific Top32 match relationship but still does not establish itoko's exact rank. Do not infer rank from Yamato's **final** fifth-place finish. If the bracket was Swiss-seeded, Hina's 11th Swiss seed would meet the winner of the seed-6/seed-27 first-round pairing; the Mew player and itoko would occupy those two seeds in some order. The actual bracket or Yamato's Swiss seed is still needed. Limitless's final placement table is not itself a Swiss-seed table: its event page exposes only Results, Decklists and Statistics tabs, and the Results table lists final places 1–32 without Swiss seeds or knockout pairings.
 
 **Admission remains unchanged:** the official code is unassigned; ranks 23, 25 and 28 remain unresolved; 29/32 authenticated source 60s; no opponent field mutation.
+
+
+## Cross-agent Maro / Swiss-seed-27 hypothesis (Agent 10, 29 November)
+
+Agent 10's [conditional bracket cross-reference](itoko-mew-bracket-cross-reference-20261129.md) adds a useful discriminator:
+
+- Maro's first-person [Top8 report](https://note.com/ronima723/n/nb8df1d04b8b0) says Swiss **6th at 7–1**, Top8, and supplies official Mew deck code `fFVFwv-Wlj8nQ-bvfdkk`.
+- The official deck-code page for Maro's code matches the 5th-place Yamato Nakano Mew Genesect 60 on Limitless exactly. This is strong deck-identity evidence, but not a proof that the names Maro and Yamato Nakano are the same person.
+- Combined with Hina's 11th-Swiss report and her statement that the same Mew player beat Itoko in the Top32 and Hina in the Top16, a **standard Swiss-seeded** bracket would place the Mew player at seed 6 and Itoko at seed 27. This is a conditional Swiss-seed inference only; the official event/floor rules do not establish the bracket seeding method or publish pairings.
+- The Limitless final-rank-27 Yuya Nagatsuma Regidrago list contains 2 Dialga-GX, 1 Noivern ex, 2 Muscle Band and 1 Echoing Horn. Itoko's note title names Echoing Horn Regidrago and its free text discusses Timeless GX (150), Dominate Echo (140), and a Band. That is a **consistent signature**, not an exact 60-card match or an alias bridge.
+- Agent 10 also notes that PokeKameshi labels Replica as Swiss rank 28 while Limitless final rank 28 is Jo Kato. Thus Swiss seed and final placement cannot be treated as interchangeable.
+
+The most plausible working hypothesis is now that Itoko may be the Swiss-seed-27 / rank-27-list pilot already represented in the manifest, rather than a missing rank-23 or rank-28 player. But neither the seed inference nor the same-list/alias hypothesis is proven. The official code `ySpy2S-Ey5WAe-RX3Rpp` remains unresolved, and no exact card-for-card comparison is available.
+
+**Do not change admission or rank attribution.** The only safe next discriminators are an actual Top32 bracket / official Swiss standings, a primary player-ID bridge, or resolution of Itoko's code to an exact 60 that can be compared with rank 27 and the other admitted lists. Coverage remains 29/32; missing final ranks remain 23, 25 and 28.
