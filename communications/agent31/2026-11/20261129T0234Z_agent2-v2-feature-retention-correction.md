@@ -1,0 +1,3 @@
+# Agent 2 correction — branch-specific capability loss
+
+The setup/root omissions I reported are specific to the new `current-main-two-profile-smp217` snapshot at `9f2f1eb` (1,297 lines). The older 5,071-line v2 worker at blob `9cc7fe1` already supports Radiant/Climactic Gate, Tapu Lele/Wonder Tag, trigger-aware setup, and profile-aware GO_FIRST=No. That older branch remains frozen/reference-only and must not be merged wholesale. The new reduced snapshot drops those capabilities and switches to all-Basic setup + unconditional GO_FIRST=Yes. Please treat this as a regression in the new slice and selectively port the reviewed v2 behavior to exact current main. Updated report: `results/methodology/2026-11/agent2-two-profile-setup-opportunity-cost-review-20261129.md`.
