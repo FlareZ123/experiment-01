@@ -4,12 +4,31 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const protocol = require('../../simulation/evaluation/2026-11/agent49-policy-worker.cjs');
-const candidate = require('../../simulation/evaluation/2026-11/agent46-candidate-policy.cjs');
+const candidate = require('../../simulation/evaluation/2026-11/agent46-two-profile-candidate-policy.cjs');
 
 const POLICY_VERSION = candidate.POLICY_VERSION;
+const PROFILE_SOURCES = Object.freeze([
+  Object.freeze({
+    profileId: 'hood-shield-shadow-rider-v1',
+    path: 'results/aichi-2026/candidate-hood-shadow-rider.json',
+    gitBlobSha: '24ace2d6feb9ce5d9056bcf271827cfe31b7357b'
+  }),
+  Object.freeze({
+    profileId: 'lockbridge-shadow-rider-v1',
+    path: 'results/aichi-2026/2026-11/agent31-lockbridge-shadow-rider-v1.json',
+    gitBlobSha: '32557af137c70010970cde8dc5eaa1105935b59d'
+  })
+]);
+const PROFILE_CONFIGS = Object.freeze(PROFILE_SOURCES.map(source => Object.freeze({
+  schema: candidate.PROFILE_SCHEMA,
+  profileId: source.profileId,
+  deckSha256: candidate.PROFILE_DECKS[source.profileId]
+})));
+const DEFAULT_PROFILE_CONFIG = PROFILE_CONFIGS[0];
 const POLICY_SOURCE = fs.readFileSync(path.resolve(__dirname,
-  '../../simulation/evaluation/2026-11/agent46-candidate-policy.cjs'), 'utf8');
+  '../../simulation/evaluation/2026-11/agent46-two-profile-candidate-policy.cjs'), 'utf8');
 
 function publicRestrictions() {
   return {
@@ -122,18 +141,18 @@ function request(seat, view, {
   };
 }
 
-function init(seat, role = 'candidate') {
+function init(seat, role = 'candidate', config = DEFAULT_PROFILE_CONFIG) {
   return {
     schema: protocol.INIT_SCHEMA, type: 'init', role, seat,
-    policyVersion: POLICY_VERSION, bundleSha256: 'a'.repeat(64), config: {}
+    policyVersion: POLICY_VERSION, bundleSha256: 'a'.repeat(64), config
   };
 }
 
-function evaluate(req) {
-  const initialized = init(req.seat);
+function evaluate(req, config = DEFAULT_PROFILE_CONFIG) {
+  const initialized = init(req.seat, 'candidate', config);
   const validated = protocol.validateRequest(req, initialized, 1, new Set());
   const policy = candidate.createPolicy({
-    role: 'candidate', seat: req.seat, policyVersion: POLICY_VERSION, config: {}
+    role: 'candidate', seat: req.seat, policyVersion: POLICY_VERSION, config
   });
   const decision = policy.decide(req);
   protocol.validateDecision(decision, validated.prompt, validated.actionTokens);
@@ -940,4 +959,88 @@ test('candidate rule-selected setup choices carry no fabricated numeric score', 
   assert.equal(selected.score, null);
   assert.equal(selected.reasonCode, 'SELECTED_BY_POLICY_RULE');
   protocol.validatePolicyAudit(audited.policyAudit, req, audited.decision, POLICY_VERSION);
+});
+
+test('two-profile registry binds the unchanged 60-card sources and printing fingerprints', () => {
+  assert.deepEqual(candidate.PROFILE_DECKS, {
+    'hood-shield-shadow-rider-v1': '1cc3d2080b40c7a9e0c61297439ba5d1ae34f9211ba9b24fcffffb2786a3e924',
+    'lockbridge-shadow-rider-v1': '011cb8481b473c8566935d6835fc9a2a5762e4f09349f23c8284ec19b0cac642'
+  });
+
+  const requiredPrintings = [
+    ['Trevenant & Dusknoir-GX', 'SMP', '217'],
+    ['Mysterious Treasure', 'FLI', '113'],
+    ['Psychic Energy', 'MEE', '13'],
+    ['Mimikyu', 'GRI', '58']
+  ];
+  for (const source of PROFILE_SOURCES) {
+    const raw = fs.readFileSync(path.resolve(__dirname, '../..', source.path));
+    const gitBlobSha = crypto.createHash('sha1')
+      .update(`blob ${raw.length}\\0`)
+      .update(raw)
+      .digest('hex');
+    assert.equal(gitBlobSha, source.gitBlobSha, source.profileId + ': source list blob changed');
+
+    const deck = JSON.parse(raw.toString('utf8'));
+    assert.equal(deck.cards.reduce((sum, card) => sum + card.count, 0), 60,
+      source.profileId + ': candidate profile is not exactly 60 cards');
+    for (const [name, set, number] of requiredPrintings) {
+      assert.ok(deck.cards.some(card =>
+        card.name === name && card.printing?.set === set && card.printing?.number === number),
+      source.profileId + ': missing fixed printing ' + name + ' ' + set + ' ' + number);
+    }
+  }
+
+  assert.throws(() => candidate.createPolicy({
+    role: 'candidate', seat: 0, policyVersion: POLICY_VERSION,
+    config: { schema: candidate.PROFILE_SCHEMA, profileId: 'hood-shield-shadow-rider-v1',
+      deckSha256: '0'.repeat(64) }
+  }), /AGENT46_POLICY_INIT_MISMATCH/);
+  assert.throws(() => candidate.createPolicy({
+    role: 'candidate', seat: 0, policyVersion: POLICY_VERSION,
+    config: { schema: candidate.PROFILE_SCHEMA, profileId: 'unknown-profile',
+      deckSha256: '0'.repeat(64) }
+  }), /AGENT46_POLICY_INIT_MISMATCH/);
+});
+
+test('SMP217 Trevenant is protected through the complete Mysterious Treasure continuation for both profiles and seats', () => {
+  const treasure = 'Mysterious Treasure FLI 113';
+  const trev = 'Trevenant & Dusknoir-GX SMP 217';
+  const psychic = 'Psychic Energy MEE 13';
+  const mimikyu = 'Mimikyu GRI 58';
+
+  for (const profile of PROFILE_CONFIGS) {
+    for (const seat of [0, 1]) {
+      const rootView = observation(seat, { ownHand: [treasure, trev, psychic] });
+      const root = request(seat, rootView, {
+        actions: [
+          { token: 'treasure', kind: 'play-card', actorPrinting: treasure,
+            targetPrinting: null, publicMetadata: {} },
+          { token: 'pass', kind: 'pass' }
+        ]
+      });
+      assert.deepEqual(evaluate(root, profile), { kind: 'select-action', token: 'treasure' },
+        profile.profileId + ' seat ' + seat + ': select the legal Mysterious Treasure root');
+
+      const promptView = observation(seat, { ownHand: [trev, psychic] });
+      const prompt = cardPrompt(seat, promptView, {
+        sourcePrinting: treasure,
+        effectName: 'Mysterious Treasure',
+        sourceZone: 'hand',
+        printings: [trev, psychic]
+      });
+      assert.deepEqual(evaluate(prompt, profile), { kind: 'select-choices', tokens: ['card-1'] },
+        profile.profileId + ' seat ' + seat + ': preserve SMP217 Trevenant and discard Psychic Energy');
+
+      const negativeView = observation(seat, { ownHand: [trev, mimikyu] });
+      const negativePrompt = cardPrompt(seat, negativeView, {
+        sourcePrinting: treasure,
+        effectName: 'Mysterious Treasure',
+        sourceZone: 'hand',
+        printings: [trev, mimikyu]
+      });
+      assert.deepEqual(evaluate(negativePrompt, profile), { kind: 'select-choices', tokens: ['card-1'] },
+        profile.profileId + ' seat ' + seat + ': expendable Mimikyu remains a legal discard');
+    }
+  }
 });
