@@ -95,6 +95,123 @@ def access_probability(target_count: int, opponent_basics: int,
     return 1 - no_target_opening * no_target_after_mulligans
 
 
+def joint_trigger_supporter_probability(trigger_basics: int, supporter_count: int,
+                                        opponent_basics: int):
+    """Return P(trigger), P(Supporter), P(both) by first turn.
+
+    The trigger cards are a subset of the candidate's 14 Basics; Supporters
+    are a disjoint subset of the 46 non-Basics. The first-turn draw is included.
+    """
+    total_sevens = comb(N, OPENING)
+    candidate_mulligan = Fraction(
+        comb(N - CANDIDATE_BASICS, OPENING), total_sevens
+    )
+    opponent_mulligan = Fraction(
+        comb(N - opponent_basics, OPENING), total_sevens
+    )
+    valid_hands = total_sevens - comb(N - CANDIDATE_BASICS, OPENING)
+    other_nonbasics = 46 - supporter_count
+
+    def p_net_mulligans(k: int) -> Fraction:
+        if k == 0:
+            return (1 - opponent_mulligan) / (
+                1 - candidate_mulligan * opponent_mulligan
+            )
+        return (
+            (1 - candidate_mulligan)
+            * (1 - opponent_mulligan)
+            * opponent_mulligan**k
+            / (1 - candidate_mulligan * opponent_mulligan)
+        )
+
+    tail = (
+        (1 - candidate_mulligan)
+        * opponent_mulligan**47
+        / (1 - candidate_mulligan * opponent_mulligan)
+    )
+    no_trigger = Fraction(0)
+    no_supporter = Fraction(0)
+    no_both = Fraction(0)
+
+    for basics in range(1, OPENING + 1):
+        for triggers in range(0, min(trigger_basics, basics) + 1):
+            for supporters in range(0, min(supporter_count, OPENING - basics) + 1):
+                other = OPENING - basics - supporters
+                if not 0 <= other <= other_nonbasics:
+                    continue
+                ways = (
+                    comb(trigger_basics, triggers)
+                    * comb(CANDIDATE_BASICS - trigger_basics, basics - triggers)
+                    * comb(supporter_count, supporters)
+                    * comb(other_nonbasics, other)
+                )
+                hand_probability = Fraction(ways, valid_hands)
+
+                if triggers == 0:
+                    for k in range(47):
+                        selected = k + 1
+                        no_trigger += (
+                            hand_probability
+                            * p_net_mulligans(k)
+                            * Fraction(
+                                comb(53 - trigger_basics, selected),
+                                comb(53, selected),
+                            )
+                        )
+                    no_trigger += (
+                        hand_probability
+                        * tail
+                        * Fraction(
+                            comb(53 - trigger_basics, 47), comb(53, 47)
+                        )
+                    )
+
+                if supporters == 0:
+                    for k in range(47):
+                        selected = k + 1
+                        no_supporter += (
+                            hand_probability
+                            * p_net_mulligans(k)
+                            * Fraction(
+                                comb(53 - supporter_count, selected),
+                                comb(53, selected),
+                            )
+                        )
+                    no_supporter += (
+                        hand_probability
+                        * tail
+                        * Fraction(
+                            comb(53 - supporter_count, 47), comb(53, 47)
+                        )
+                    )
+
+                if triggers == 0 and supporters == 0:
+                    for k in range(47):
+                        selected = k + 1
+                        no_both += (
+                            hand_probability
+                            * p_net_mulligans(k)
+                            * Fraction(
+                                comb(53 - trigger_basics - supporter_count, selected),
+                                comb(53, selected),
+                            )
+                        )
+                    no_both += (
+                        hand_probability
+                        * tail
+                        * Fraction(
+                            comb(53 - trigger_basics - supporter_count, 47),
+                            comb(53, 47),
+                        )
+                    )
+
+    p_trigger = 1 - no_trigger
+    p_supporter = 1 - no_supporter
+    p_both = 1 - no_trigger - no_supporter + no_both
+    assert p_supporter == access_probability(supporter_count, opponent_basics, True)
+    return p_trigger, p_supporter, p_both
+
+
 def pct(value: Fraction) -> str:
     return f"{float(value) * 100:.4f}%"
 
@@ -133,6 +250,34 @@ def main() -> None:
             f"range={pct(low[2][count])} (rank {low[0]}) to "
             f"{pct(high[2][count])} (rank {high[0]})"
         )
+
+    print("\nJoint first-turn trigger + five broad Supporters:")
+    print("rank,trigger_present,broad_supporter_present,both_present,broad_supporter_given_trigger")
+    joint_rows = []
+    for rank, basics in sorted(OPPONENT_BASIC_COUNTS.items()):
+        trigger, supporter, both = joint_trigger_supporter_probability(2, 5, basics)
+        joint_rows.append((rank, trigger, supporter, both))
+        print(
+            f"{rank},{pct(trigger)},{pct(supporter)},{pct(both)},"
+            f"{pct(both / trigger)}"
+        )
+    mean_trigger = sum((row[1] for row in joint_rows), Fraction(0)) / len(joint_rows)
+    mean_supporter = sum((row[2] for row in joint_rows), Fraction(0)) / len(joint_rows)
+    mean_both = sum((row[3] for row in joint_rows), Fraction(0)) / len(joint_rows)
+    mean_conditional = sum((row[3] / row[1] for row in joint_rows), Fraction(0)) / len(joint_rows)
+    print(
+        f"29-list means: trigger={pct(mean_trigger)}, "
+        f"supporter={pct(mean_supporter)}, both={pct(mean_both)}, "
+        f"supporter_given_trigger={pct(mean_conditional)}"
+    )
+    rank26 = joint_trigger_supporter_probability(2, 5, 12)
+    assert abs(float(rank26[0]) - 0.2908385005) < 1e-9
+    assert abs(float(rank26[2]) - 0.1433868216) < 1e-9
+    print(
+        "rank 26: trigger="
+        f"{pct(rank26[0])}, supporter={pct(rank26[1])}, both={pct(rank26[2])}, "
+        f"supporter_given_trigger={pct(rank26[2] / rank26[0])}"
+    )
 
     print("\nRank 26, before vs after candidate's first-turn draw:")
     for count in (4, 5, 8):
