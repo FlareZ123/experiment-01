@@ -75,3 +75,16 @@ This signature is consistent with Itoko's public note title, `やまびこホー
 Combined with the conditional Swiss-seed-27 inference above, a plausible reconciliation is that Itoko is the player/list already represented at **final rank 27 (Yuya Nagatsuma)**, not one of the missing final ranks 23 or 28. This would explain why the handle "Itoko" is absent from the Limitless player-name column without requiring a fourth missing list.
 
 **Do not promote this to an identity or exact-list match.** Echoing Horn is not unique, the Itoko code `ySpy2S-Ey5WAe-RX3Rpp` has not been resolved, and no primary source maps Itoko to Yuya Nagatsuma. The discriminator is a public official resolution of Itoko's deck code or an official player/Swiss-seed bridge. The 29/32 count and missing ranks remain unchanged.
+
+
+## Important correction: Swiss seed does not determine final Limitless rank
+
+The public PokeKameshi Top32 roundup (https://pokekameshi.com/cl2026aichidec-extra/2/) identifies Replica as **Swiss rank 28**, with a Top32 first-round loss. The Limitless final standings list **Jo Kato** at final rank 28 (https://limitlesstcg.com/tournaments/566). Thus Swiss rank and final placement are demonstrably not interchangeable in this event. The conditional inference that Itoko was Swiss seed 27 cannot be converted into final rank 27, 23, or 28 without the actual knockout tiebreak/placement rules and bracket.
+
+This also weakens the earlier rank-27 alias hypothesis: the rank-27 Yuya Nagatsuma Regidrago list's Echoing Horn / Dialga-GX / Noivern ex / Muscle Band package is **consistent** with Itoko's note title and free text, but that card signature is not an exact 60-card match and does not identify the pilot. Treat it only as a candidate same-list comparison, not an alias or placement claim.
+
+Current disposition remains unchanged:
+- Itoko is a Top32 Regidrago entrant with a public deck-code lead.
+- Under the standard Swiss-seeded bracket assumption, the shared-Mew cross-reference points to Swiss seed 27.
+- Itoko's final placement and exact list remain unresolved.
+- The 29/32 authenticated list count remains unchanged.
