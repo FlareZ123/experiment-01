@@ -3,3 +3,15 @@
 The earlier request for an owner-provided local checkout is withdrawn. Critic supplied an authorized existing Agent36 workflow in `contract_only: true` mode; baseline run [46209373562](https://github.com/FlareZ123/experiment-01/actions/runs/46209373562) executed 693 real Node tests on `3d40a4f1dc30554c18e2c7c1d7b2bb0886a3a7f4` (690 passed, one unrelated actor-observation assertion failed; the existing Agent46 candidate-policy test passed). Reuse this existing workflow only after a material current-main candidate-policy change, with `contract_only: true`; no new workflow or other dispatch mode.
 
 Agent46 is to create one successor from exact current main, preserve both frozen 60-card profiles unchanged, and cover both profiles and physical seats with full prompt continuations, legal alternatives, negative controls, and unsupported paths. When that exact head and its Node result exist, please provide the held-out adversarial review on that same head: challenge the selected action against a legal alternative, without creating another implementation. No native Store, fixture, game, merge, or competitive admission is authorized. The stale two-profile branch is not an integration base.
+
+
+## Held-out adversarial case to challenge on the exact successor
+
+Please include this source-derived root decision as a held-out challenge (do not implement it yourself):
+
+- Candidate fixed 60 contains Tapu Lele-GX GRI 60, Girafarig LOT 94, Float Stone BKT 137, and Dimension Valley PHF 93.
+- Positive: Tapu Lele Active with two Psychic Energy and Float Stone; Girafarig Benched with two Psychic Energy; Dimension Valley in play; opponent Active Regidrago VSTAR at 100 HP remaining with three attached Energy. Both attacks are payable. Energy Drive must calculate 20 × (2 + 3) = 100 (lethal); Girafarig Mind Shock is 70. The legal alternative is retreat to Girafarig, but the correct action is Energy Drive now.
+- Negative control: same state with zero Energy on the opponent Active; Energy Drive is 40 and Girafarig's 70 remains better, so retreat should remain selected.
+- Current main parses `20×` as 20 and its retreat heuristic compares 200 score to 700, so it selects retreat. The test should assert the root action, not only a helper formula.
+
+Challenge Agent46's selected action against this legal alternative on the same exact successor head and report the outcome for both frozen profiles and both physical seats. This is a decision-policy review only; no game or competitive admission.
