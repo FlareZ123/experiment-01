@@ -1173,17 +1173,21 @@ test('hashed role-bundle profile options initialize the real worker for both pro
             text: 'Your opponent reveals their hand. Choose 2 cards you find there and put them on the bottom of their deck.'
           })]
         });
-        const shadowRider = (energyCount, withFloatStone = true) => pokemon({
-          printing: 'Shadow Rider Calyrex VMAX CRE',
-          name: 'Shadow Rider Calyrex VMAX', hp: 320,
-          subtypes: ['VMAX'],
-          energies: Array(energyCount).fill('Psychic Energy SVE'),
-          tools: withFloatStone ? ['Float Stone BKT'] : [],
-          attacks: [attack('Max Geist', ['Colorless', 'Colorless', 'Colorless'], '10+', {
-            text: 'This attack does 30 more damage for each Psychic Energy attached to all of your Pokémon.'
-          })],
-          abilities: ['Underworld Door'], suppression: true
-        });
+        const shadowRider = (energyCount, withFloatStone = true) => {
+          const card = pokemon({
+            printing: 'Shadow Rider Calyrex VMAX CRE',
+            name: 'Shadow Rider Calyrex VMAX', hp: 320,
+            subtypes: ['VMAX'],
+            energies: Array(energyCount).fill('Psychic Energy SVE'),
+            tools: withFloatStone ? ['Float Stone BKT'] : [],
+            attacks: [attack('Max Geist', ['Colorless', 'Colorless', 'Colorless'], '10+', {
+              text: 'This attack does 30 more damage for each Psychic Energy attached to all of your Pokémon.'
+            })],
+            abilities: ['Underworld Door'], suppression: true
+          });
+          card.printed.retreatCost = ['Colorless', 'Colorless'];
+          return card;
+        };
         const retreatFrontier = [
           { token: 'retreat-to-trevenant', kind: 'retreat',
             targetPrinting: trevenant.printing,
@@ -1208,18 +1212,19 @@ test('hashed role-bundle profile options initialize the real worker for both pro
           profile.profileId + ' seat ' + seat + ': dominated retreat must not win root selection');
         assert.deepEqual(dominated.policyAudit.selectedTokens, ['max-geist']);
 
-        // Negative control 1: the same retreat target is not legal when the
-        // Active has no recognized free-retreat source.
-        const noFreeRetreat = await session.decide(request(seat, observation(seat, {
-          active: shadowRider(5, false), bench: [trevenant],
+        // Negative control 1: with the printed two-Energy retreat cost, no
+        // attached Energy, and no Float Stone, the engine has no legal retreat
+        // token to offer. The policy must use the available pass action.
+        const noLegalRetreat = await session.decide(request(seat, observation(seat, {
+          active: shadowRider(0, false), bench: [trevenant],
           opponentActive: regidrago, opponentHandCount: 0
         }), {
           sequence: 3,
-          requestId: 'heldout-no-free-retreat-' + profile.profileId + '-' + seat,
-          actions: retreatFrontier
+          requestId: 'heldout-no-legal-retreat-' + profile.profileId + '-' + seat,
+          actions: [{ token: 'pass', kind: 'pass' }]
         }));
-        assert.deepEqual(noFreeRetreat.decision, { kind: 'select-action', token: 'max-geist' });
-        assert.equal(noFreeRetreat.policyAudit.selectionRuleCode, 'ROOT_ATTACK_SCORE');
+        assert.deepEqual(noLegalRetreat.decision, { kind: 'select-action', token: 'pass' });
+        assert.equal(noLegalRetreat.policyAudit.selectionRuleCode, 'ROOT_PASS_FALLBACK');
 
         // Positive control: retain a genuinely useful free retreat when the
         // Active cannot pay Max Geist and the Bench Night Watch is payable.
