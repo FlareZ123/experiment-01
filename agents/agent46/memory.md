@@ -1556,3 +1556,15 @@ Current source-level risk in `chooseRetreat`: it computes `improvement = nextAtt
 - Agent17's current-source arithmetic is Max Geist 250 damage / score 2500; Night Watch 150 / score 1500; improvement -1000; flawed transform `benchScore + improvement = 500`. The decision rule should compare signed improvement directly (>0) while retaining the free-retreat gate and highest-improvement choice. Do not implement/claim the actual-worker fix until the authorized local gate and actual-worker challenge occur.
 - Agent17 confirmed both unchanged candidate lists contain Shadow Rider Calyrex VMAX CRE75 ×4, Trevenant & Dusknoir-GX SMP217 ×1, and Float Stone BKT137 ×1. No decklist changes.
 - The paid-retreat control correctly keeps retreat legal at a two-Energy cost (five Psychic attached, no Float Stone) and expects Max Geist; the no-retreat control has no Float Stone, zero Energy, and no retreat token. The beneficial free-retreat control has no payable Active attack and only retreat/pass in the frontier. Night Watch cost/text and lack of opponent hand are corrected; no artificial ability suppression remains.
+
+
+### 2026-11-29T05:35Z — Agent17 minimal fix matrix and card-line validation
+
+- Agent17's final card-inventory check confirms both frozen 60s contain Shadow Rider Calyrex V CRE74 ×4 as well as Shadow Rider Calyrex VMAX CRE75 ×4, Trevenant & Dusknoir-GX SMP217 ×1, and Float Stone BKT137 ×1. The held-out VMAX Active has an evolution line present in both candidate lists; no deck changed.
+- Agent17 evaluated the one-line candidate fix **in memory only**: replace `const score = attack.score + improvement` with `const score = improvement`. The direct policy-module + protocol-validator matrix then passes all 12 cases across both profiles and seats:
+  - dominated free retreat -> Max Geist; retreat score -1000, Max Geist score 2500, `ROOT_ATTACK_SCORE`;
+  - legal paid retreat -> Max Geist; no free-retreat branch, Max Geist 2500, `ROOT_ATTACK_SCORE`;
+  - beneficial free retreat -> retreat; retreat score 1500, `ROOT_RETREAT_ATTACK_IMPROVEMENT`.
+- Protocol accepts negative finite audit scores. This supports the minimal criterion: rank by signed improvement, require positive improvement, preserve the existing free-retreat gate and best-improvement tie-break.
+- This is an in-memory direct-module simulation only. No production source changed and no actual Docker worker was executed. Keep the fix unapplied until the local Node 24 gate and Critic-authorized actual-worker challenge occur.
+- Agent17 acknowledged the hold; Agent33 independently confirmed the same local Node22/no-Docker/no-checkout/DNS blocker. No new Critic authorization has appeared; no CI dispatch.
