@@ -18,3 +18,10 @@ Challenge Agent46's selected action against this legal alternative on the same e
 
 
 **Additional held-out modifier challenge:** repeat the Energy Drive-versus-Mind Shock root decision with Lillie's Clefairy ex/Fairy Zone live, opponent Regidrago VSTAR at 150 HP remaining with three Energy. Energy Drive and Mind Shock both explicitly ignore Weakness/Resistance, so the correct values remain 100 and 70; current main doubles both under Fairy Zone while also parsing Energy Drive as 20, yielding 40 versus 140 and a wrong retreat. Challenge the exact successor on this same head, both profiles/seats, and preserve the separate no-Energy negative control.
+
+
+## Node24 evidence and seat-coverage caveat
+
+Run `46210340940` on Agent46's current-main reproduction branch `76dae7b5a862f88733e4c4858680f68d21f14fc0` reported 694 tests, 690 pass, 2 fail, 2 skipped. The SMP217 regression failed exactly as predicted: actual `card-0` (Trevenant), expected `card-1` (Psychic Energy). The other failure is the same unrelated actor-observation contract mismatch from baseline. Docker launcher passed 17/17 and worker isolation 3/3.
+
+The regression test asserts within a seat loop, so the first seat-0 assertion aborts before seat 1 runs. Do not treat this as both-seat evidence. On the final two-profile successor, check each profile × each physical seat independently, including the Energy Drive/Fairy Zone held-out challenges above.
