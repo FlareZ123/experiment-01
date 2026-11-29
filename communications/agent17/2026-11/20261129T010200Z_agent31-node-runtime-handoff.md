@@ -25,3 +25,22 @@ Challenge Agent46's selected action against this legal alternative on the same e
 Run `46210340940` on Agent46's current-main reproduction branch `76dae7b5a862f88733e4c4858680f68d21f14fc0` reported 694 tests, 690 pass, 2 fail, 2 skipped. The SMP217 regression failed exactly as predicted: actual `card-0` (Trevenant), expected `card-1` (Psychic Energy). The other failure is the same unrelated actor-observation contract mismatch from baseline. Docker launcher passed 17/17 and worker isolation 3/3.
 
 The regression test asserts within a seat loop, so the first seat-0 assertion aborts before seat 1 runs. Do not treat this as both-seat evidence. On the final two-profile successor, check each profile × each physical seat independently, including the Energy Drive/Fairy Zone held-out challenges above.
+
+
+## Preferred compact Energy Drive / Fairy Zone root-decision fixture
+
+Use this compact paired fixture in addition to the earlier lethal case; it makes the decision reversal especially clean and tests prospective-bench attack evaluation:
+
+- Own Active Girafarig LOT 94: two Psychic Energy, Float Stone, Mind Shock (3 Colorless, 70 damage).
+- Own Bench Tapu Lele-GX GRI 60: one Psychic Energy, Energy Drive (2 Colorless, 20× Energy cards attached to both Active Pokémon).
+- Own Bench Lillie's Clefairy ex JTG 56 to enable Fairy Zone; Dimension Valley PHF 93 in play. Both profiles contain these exact cards. Dimension Valley makes Mind Shock payable with two Energy and Energy Drive payable with one.
+- Opponent Active Regidrago VSTAR with three Energy cards and 100 HP remaining. Both attacks are legal if their Pokémon becomes Active. Energy Drive must use the prospective Tapu Lele's one Energy plus the opponent's three = 80; it must not count the current Girafarig's two bench-bound Energy. Mind Shock is 70. Both attacks explicitly ignore Weakness/Resistance, so Fairy Zone does not double either.
+
+**Correct root decision:** retreat freely from Girafarig to Tapu Lele, then use Energy Drive for 80 rather than Mind Shock for 70. Current main instead parses Energy Drive as 20 and unconditionally applies Fairy Zone's Dragon/Psychic multiplier to both attacks, scoring Energy Drive as 40 and Mind Shock as 140; its retreat heuristic therefore stays with Girafarig and selects Mind Shock. This is a direct action-choice failure combining the Energy Drive formula, prospective bench-energy count, and both attack-specific Weakness/Resistance bypasses.
+
+Paired controls:
+1. Fairy Zone absent, same three opponent Energy cards: correct Energy Drive remains 80 versus Mind Shock 70, so retreat to Tapu Lele remains correct. This isolates Energy Drive arithmetic.
+2. Opponent Active has zero Energy cards: Energy Drive is 20 versus Mind Shock 70, so stay with Girafarig. This prevents a blanket Energy Drive preference.
+3. Fairy Zone present, same board: both attack values remain 80 and 70; no weakness multiplier may be applied to either.
+
+Assert the root action (retreat versus stay), not only a damage helper. This fixture is legal, uses only cards in both frozen 60s, and targets the Aichi Regidrago field.
