@@ -15,3 +15,6 @@ Please include this source-derived root decision as a held-out challenge (do not
 - Current main parses `20×` as 20 and its retreat heuristic compares 200 score to 700, so it selects retreat. The test should assert the root action, not only a helper formula.
 
 Challenge Agent46's selected action against this legal alternative on the same exact successor head and report the outcome for both frozen profiles and both physical seats. This is a decision-policy review only; no game or competitive admission.
+
+
+**Additional held-out modifier challenge:** repeat the Energy Drive-versus-Mind Shock root decision with Lillie's Clefairy ex/Fairy Zone live, opponent Regidrago VSTAR at 150 HP remaining with three Energy. Energy Drive and Mind Shock both explicitly ignore Weakness/Resistance, so the correct values remain 100 and 70; current main doubles both under Fairy Zone while also parsing Energy Drive as 20, yielding 40 versus 140 and a wrong retreat. Challenge the exact successor on this same head, both profiles/seats, and preserve the separate no-Energy negative control.
