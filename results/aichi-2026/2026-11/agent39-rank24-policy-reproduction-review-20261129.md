@@ -132,6 +132,8 @@ This is a false negative. Bellelba makes the opponent's deck empty; the opponent
 
 A second exact root fixture reproduces the same false negative through N: own deck=20, Active POISONED, N in hand, opponent deck=2 + hand=3 + 6 remaining Prizes, and N/Pass offered. The worker reports `nForcesOpponentDeckZero=true` but `terminalWindow=false`, `fundingScore(N)=0`, and abstains. N shuffles the opponent's five cards into deck and makes them draw six, leaving deck empty; they fail the next required draw before the source's Checkup.
 
+A separate exact fixture confirms the Pale Moon branch: with no Poison, own Bench empty, opponent at 2 Prizes, `opponentLastTurnAttacks=[{attackName: "Pale Moon-GX"}]`, opponent deck=3, and Bellelba in hand, `terminalEndTurnSafety=false`, the terminal window is false, and the root abstains. Pale Moon-GX's delayed Knock Out is scheduled for the end of the opponent's next turn; the opponent cannot reach that point after Bellelba empties its deck because it loses on the required draw first.
+
 The same ordering applies when the opponent's deck is already empty: passing ends the source's turn and the opponent fails their next required draw before any later Checkup or end-of-turn effect.
 
 **Required correction:** separate immediate deck-out actions from delayed pass/turn-safety evaluation. Do not gate Bellelba, N, or VS Seeker→Bellelba immediate deck-out lines on Poison/Burn or pending Pale Moon; do not block passing when opponent deck is already zero for those reasons. Retain these checks for delayed lines where the opponent actually gets a turn before deck-out. Add Poisoned, Burned, and Pale Moon root regressions in both seats.
