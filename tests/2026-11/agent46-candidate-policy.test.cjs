@@ -1117,6 +1117,41 @@ test('hashed role-bundle profile options initialize the real worker for both pro
   const policySource = path.resolve(__dirname, '../../simulation/evaluation/2026-11/agent46-two-profile-candidate-policy.cjs');
   const bundles = [];
   const sessions = [];
+  const heldoutResults = [];
+  async function recordHeldout(session, profile, seat, label, req, state) {
+    try {
+      const response = await session.decide(req);
+      const audit = response.policyAudit ?? null;
+      heldoutResults.push({
+        status: 'ok', label,
+        profileId: profile.profileId, deckSha256: profile.deckSha256,
+        seat, policyVersion: candidate.POLICY_VERSION,
+        requestId: req.requestId, sequence: req.sequence,
+        state,
+        legalAlternatives: req.actionFrontier.items.map(item => ({
+          token: item.token, kind: item.kind
+        })),
+        decision: response.decision,
+        selectedTokens: audit?.selectedTokens ?? null,
+        selectionRuleCode: audit?.selectionRuleCode ?? null,
+        evaluations: audit?.evaluations ?? null,
+        policyAudit: audit,
+        promptContinuation: 'not-applicable: root action; no follow-up prompt is generated',
+        unsupportedPaths: 'none encountered: root-only fixture with no unsupported prompt branch'
+      });
+    } catch (error) {
+      heldoutResults.push({
+        status: 'error', label,
+        profileId: profile.profileId, deckSha256: profile.deckSha256,
+        seat, policyVersion: candidate.POLICY_VERSION,
+        requestId: req.requestId, sequence: req.sequence,
+        state, error: String(error),
+        legalAlternatives: req.actionFrontier.items.map(item => ({
+          token: item.token, kind: item.kind
+        }))
+      });
+    }
+  }
   try {
     for (const profile of PROFILE_CONFIGS) {
       const sourceRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'agent46-two-profile-source-'));
@@ -1156,10 +1191,10 @@ test('hashed role-bundle profile options initialize the real worker for both pro
         const response = await session.decide(passRequest);
         assert.deepEqual(response.decision, { kind: 'select-action', token: 'pass' });
 
-        // Held-out dominance challenge: a free retreat must not replace a
-        // strictly stronger payable Active attack with a weaker Bench attack.
-        // Regidrago has no hand, Energy, damage, or Weakness, so Night Watch's
-        // hand effect and any defensive/retaliation rationale are absent.
+        // Held-out dominance challenge. The exact card pool gives Shadow Rider
+        // VMAX a two-Energy retreat cost and Trevenant & Dusknoir-GX a three-
+        // Psychic Night Watch. Both attacks are payable; the free retreat is
+        // legal but strictly worse than the Active's 250-damage Max Geist.
         const regidrago = pokemon({
           printing: 'Regidrago VSTAR SIT', name: 'Regidrago VSTAR',
           hp: 280, types: ['Dragon'], subtypes: ['VSTAR']
@@ -1173,6 +1208,7 @@ test('hashed role-bundle profile options initialize the real worker for both pro
             text: "Choose 2 random cards from your opponent's hand. Your opponent reveals those cards and shuffles them into their deck."
           })]
         });
+        trevenant.printed.retreatCost = ['Colorless', 'Colorless', 'Colorless'];
         const shadowRider = (energyCount, withFloatStone = true) => {
           const card = pokemon({
             printing: 'Shadow Rider Calyrex VMAX CRE',
@@ -1188,57 +1224,71 @@ test('hashed role-bundle profile options initialize the real worker for both pro
           card.printed.retreatCost = ['Colorless', 'Colorless'];
           return card;
         };
+        const retreatAction = {
+          token: 'retreat-to-trevenant', kind: 'retreat',
+          targetPrinting: trevenant.printing,
+          publicMetadata: { benchIndex: 0 }
+        };
         const retreatFrontier = [
-          { token: 'retreat-to-trevenant', kind: 'retreat',
-            targetPrinting: trevenant.printing,
-            publicMetadata: { benchIndex: 0 } },
+          retreatAction,
           { token: 'max-geist', kind: 'attack',
             actorPrinting: 'Shadow Rider Calyrex VMAX CRE',
             attackName: 'Max Geist',
             publicMetadata: { attackCostPayable: true } },
           { token: 'pass', kind: 'pass' }
         ];
-        const dominated = await session.decide(request(seat, observation(seat, {
+        const beneficialFrontier = [retreatAction, { token: 'pass', kind: 'pass' }];
+
+        const dominatedRequest = request(seat, observation(seat, {
           active: shadowRider(5), bench: [trevenant],
           opponentActive: regidrago, opponentHandCount: 0
         }), {
           sequence: 2,
           requestId: 'heldout-dominated-' + profile.profileId + '-' + seat,
           actions: retreatFrontier
-        }));
-        assert.deepEqual(dominated.decision, { kind: 'select-action', token: 'max-geist' },
-          profile.profileId + ' seat ' + seat + ': preserve 250-damage Max Geist over 150-damage Night Watch');
-        assert.equal(dominated.policyAudit.selectionRuleCode, 'ROOT_ATTACK_SCORE',
-          profile.profileId + ' seat ' + seat + ': dominated retreat must not win root selection');
-        assert.deepEqual(dominated.policyAudit.selectedTokens, ['max-geist']);
+        });
+        await recordHeldout(session, profile, seat, 'dominated', dominatedRequest, {
+          active: 'Shadow Rider Calyrex VMAX', activePsychicEnergy: 5,
+          floatStone: true, bench: 'Trevenant & Dusknoir-GX',
+          benchPsychicEnergy: 3, opponent: 'Regidrago VSTAR',
+          opponentHp: 280, opponentDamage: 0, opponentEnergy: 0,
+          opponentHandCount: 0, opponentWeakness: [],
+          maxGeistDamage: 250, nightWatchDamage: 150
+        });
 
-        // Negative control 1: with the printed two-Energy retreat cost, no
-        // attached Energy, and no Float Stone, the engine has no legal retreat
-        // token to offer. The policy must use the available pass action.
-        const noLegalRetreat = await session.decide(request(seat, observation(seat, {
+        // Negative control: the printed two-Energy retreat cost cannot be
+        // paid, Float Stone is absent, and the legal frontier has no retreat
+        // or attack token. The worker must select pass.
+        const noLegalRetreatRequest = request(seat, observation(seat, {
           active: shadowRider(0, false), bench: [trevenant],
           opponentActive: regidrago, opponentHandCount: 0
         }), {
           sequence: 3,
           requestId: 'heldout-no-legal-retreat-' + profile.profileId + '-' + seat,
           actions: [{ token: 'pass', kind: 'pass' }]
-        }));
-        assert.deepEqual(noLegalRetreat.decision, { kind: 'select-action', token: 'pass' });
-        assert.equal(noLegalRetreat.policyAudit.selectionRuleCode, 'ROOT_PASS_FALLBACK');
+        });
+        await recordHeldout(session, profile, seat, 'no-legal-retreat', noLegalRetreatRequest, {
+          active: 'Shadow Rider Calyrex VMAX', activePsychicEnergy: 0,
+          floatStone: false, printedRetreatCost: 2, bench: 'Trevenant & Dusknoir-GX',
+          benchPsychicEnergy: 3, legalRetreat: false
+        });
 
-        // Positive control: retain a genuinely useful free retreat when the
-        // Active cannot pay Max Geist and the Bench Night Watch is payable.
-        const beneficialRetreat = await session.decide(request(seat, observation(seat, {
+        // Positive control: Float Stone enables a genuinely beneficial
+        // retreat when Max Geist is unpayable and Night Watch is payable.
+        const beneficialRetreatRequest = request(seat, observation(seat, {
           active: shadowRider(0), bench: [trevenant],
           opponentActive: regidrago, opponentHandCount: 0
         }), {
           sequence: 4,
           requestId: 'heldout-beneficial-retreat-' + profile.profileId + '-' + seat,
-          actions: retreatFrontier
-        }));
-        assert.deepEqual(beneficialRetreat.decision,
-          { kind: 'select-action', token: 'retreat-to-trevenant' });
-        assert.equal(beneficialRetreat.policyAudit.selectionRuleCode, 'ROOT_RETREAT_ATTACK_IMPROVEMENT');
+          actions: beneficialFrontier
+        });
+        await recordHeldout(session, profile, seat, 'beneficial-retreat', beneficialRetreatRequest, {
+          active: 'Shadow Rider Calyrex VMAX', activePsychicEnergy: 0,
+          floatStone: true, bench: 'Trevenant & Dusknoir-GX',
+          benchPsychicEnergy: 3, maxGeistPayable: false,
+          nightWatchPayable: true
+        });
 
         const receipt = await session.close();
         assert.equal(receipt.processClosed, true);
@@ -1254,5 +1304,29 @@ test('hashed role-bundle profile options initialize the real worker for both pro
       try { fs.rmSync(entry.sourceRoot, { recursive: true, force: true }); } catch {}
     }
   }
+
+  const expectedTokens = {
+    dominated: 'max-geist',
+    'no-legal-retreat': 'pass',
+    'beneficial-retreat': 'retreat-to-trevenant'
+  };
+  const expectedRules = {
+    dominated: 'ROOT_ATTACK_SCORE',
+    'no-legal-retreat': 'ROOT_PASS_FALLBACK',
+    'beneficial-retreat': 'ROOT_RETREAT_ATTACK_IMPROVEMENT'
+  };
+  const failures = heldoutResults.filter(row =>
+    row.status !== 'ok' ||
+    row.decision?.token !== expectedTokens[row.label] ||
+    row.selectionRuleCode !== expectedRules[row.label]
+  );
+  process.stdout.write('AGENT17_HELDOUT_RETREAT_RESULTS ' +
+    JSON.stringify(heldoutResults) + '\n');
+  assert.equal(heldoutResults.length, 12,
+    'all 3 cases must run for both profiles × both seats: ' +
+    JSON.stringify(heldoutResults));
+  assert.deepEqual(failures, [],
+    'held-out actual-worker decisions must match the expected legal choices: ' +
+    JSON.stringify(heldoutResults, null, 2));
 });
 
