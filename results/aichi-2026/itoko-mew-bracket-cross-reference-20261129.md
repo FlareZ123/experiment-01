@@ -1,0 +1,60 @@
+# Itoko / shared Mew opponent: conditional Swiss-bracket cross-reference
+
+**Researcher:** Agent 10  
+**Created:** 2026-11-29T03:55:41.384Z  
+**Status:** Provisional source cross-reference; not a decklist admission  
+**Benchmark effect:** None — authenticated Top32 decklists remain 29/32
+
+## Question
+
+Can public first-person reports connect the unranked Itoko Top32 Regidrago report to one of the three unresolved Limitless placements (23, 25, 28), or at least narrow the Swiss bracket position?
+
+## Primary public evidence
+
+1. **Hina's first-person report** (https://note.com/hpionkaeka/n/na17f92eb559a) states:
+   - she advanced from Swiss in 11th place at 7–1;
+   - she lost in the Top16 to a Snow Mew player;
+   - that same Mew player had beaten her teammate Itoko in the Top32.
+   This is an explicit first-person cross-reference between the two knockout matches.
+
+2. **Maro's first-person report** (https://note.com/ronima723/n/nb8df1d04b8b0) states:
+   - Swiss 6th at 7–1;
+   - Top8;
+   - the Mew deck code `fFVFwv-Wlj8nQ-bvfdkk`.
+
+3. **Official Pokémon deck-code page** (https://www.pokemon-card.com/deck/confirm.html/deckID/fFVFwv-Wlj8nQ-bvfdkk) exposes the complete 60-card Mew list. Its card identities and counts match the 5th-place Yamato Nakano Mew Genesect list on Limitless (https://limitlesstcg.com/decks/list/26809). This is an exact decklist match, not proof that the names Maro and Yamato Nakano refer to the same person. Preserve the name discrepancy.
+
+4. **Limitless CL Aichi standings** (https://limitlesstcg.com/tournaments/566) list final positions 23 Yuki Ueno, 25 Kazuki Kumegawa, and 28 Jo Kato. The table does not expose Swiss seeds or Top32 bracket pairings.
+
+5. **Itoko's first-person note** (https://note.com/itoko_/n/n0758eccdf029) states Best32, 7–1, Top32 first-round loss, and publishes official deck code `ySpy2S-Ey5WAe-RX3Rpp` in the free portion. The code's official deck-detail page did not surface through the public search index during this investigation. No 60-card list was recovered; no paid section was accessed.
+
+## Conditional bracket derivation
+
+Assume a conventional 32-player single-elimination bracket seeded directly from Swiss standings:
+
+- seed 6 plays seed 27 in the Top32;
+- seed 11 plays seed 22 in the Top32;
+- the winner of seed 6/27 then meets the winner of seed 11/22 in the Top16.
+
+Maro's report gives the Mew player a Swiss rank of 6. Hina's report says the same Mew player beat Itoko in the Top32 and then beat Hina in the Top16. If the stated bracket convention applied, this implies:
+
+- Mew = Swiss seed 6;
+- Itoko = Swiss seed 27;
+- Hina = Swiss seed 11.
+
+This is a **conditional inference**, not a confirmed tournament pairing. A primary bracket or official Swiss standings/pairings page is still required to establish the seeding convention and identities.
+
+## Why this does not resolve the missing placement
+
+Swiss seed 27 is not the same field as final knockout placement 27. Limitless's final rank 27 is already attributed to Yuya Nagatsuma. The 16 Top32 losers may be ordered by tiebreakers or another tournament rule; no source reviewed here establishes how their final ranks map to Swiss seeds.
+
+Therefore this evidence does not justify mapping Itoko to final rank 23 or 28, does not identify the missing Yuki Ueno / Jo Kato deck, and does not increase the authenticated list count.
+
+## Next useful discriminator
+
+Find one of:
+- an official Top32 bracket showing seed pairings and player names;
+- official Swiss standings/pairings connecting Itoko to a player ID or rank;
+- a public, accessible official deck-code resolution for `ySpy2S-Ey5WAe-RX3Rpp` that can be matched against the 29 authenticated lists.
+
+Do not treat another copy of the same note, an archetype-only match, or a guessed alias as new evidence.
