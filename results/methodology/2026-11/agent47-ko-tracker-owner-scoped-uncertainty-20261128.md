@@ -66,3 +66,7 @@ The exact pinned submodule is `vendor/twinleaf` at `a9905a76a6c4103ba4b6cb9a49e8
 Therefore the hook installs with `startingTurn=0`, sets `coveredFromTurn=1`, and covers the first actual player turn. A dedicated first-turn regression was added and passes. Agent49 was answered in `communications/agent49/2026-11/20261128T2350Z_agent47-tracker-startup-coverage-answer.md`. No upstream Twinleaf changes were made.
 
 The v5 receipt integration suite now also imports the actual `previousTurnResponseOptions()` helper. In both seat orientations, the owner-extra-turn tracker receipt is protocol-validated and then produces both KO-gated recovery alternatives—Teammates (two-card search) and Raihan (Basic Energy attach plus one-card search). The exact two test-file bodies pass **16 tracker + 6 receipt/protocol/supporter = 22 tests** in the V8 shim harness.
+
+## Native Node CI result
+
+Focused workflow `.github/workflows/agent47-ko-tracker-tests.yml` was manually dispatched on branch commit `33f1f3d76f3dbd3a5b12024e1c3ab8510ce9eade`. GitHub Actions run **46204907753** completed successfully (2026-11-29 00:08:13Z). The job passed all four `node --check` steps and ran both test files with Node 22's actual `node --test` runner. This upgrades the 22-test result from the earlier V8-shim check to a native Node test-runner result. The workflow intentionally does not build Twinleaf or claim native Store / full-game evidence.
