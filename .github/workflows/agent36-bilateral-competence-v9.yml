@@ -578,31 +578,88 @@ jobs:
       - name: Verify pure policy, prompt, worker, and action-frontier contracts
         id: contract_suite
         if: ${{ inputs.contract_only }}
-        run: node --test tests/agent24-early-perfection-recipient.test.cjs tests/agent30-known-perfection-options.test.cjs tests/agent24-v8-bilateral-perfection-root-native.test.cjs tests/agent24-v8-perfection-paired-native.test.cjs tests/agent34-actor-only-root-policy.test.cjs tests/agent41-natural-evolution-root-options.test.cjs tests/agent41-live-garbotoxin-ability-window.test.cjs tests/agent41-newmoon-blower-opportunity.test.cjs tests/agent41-bilateral-v2-development.test.cjs tests/agent10-owner-prompt-metadata-observer.test.cjs tests/agent10-owner-prompt-zone-audit.test.cjs tests/2026-11/agent41-v2-unknown-prompt-falsepass-repro.test.cjs tests/2026-11/agent36-v8-snap-trap-vertical-slice-v2.test.cjs tests/2026-11/agent36-snap-trap-owner-prompt-evidence-v1.test.cjs tests/2026-11/agent36-v8-snap-trap-vertical-slice-v1.test.cjs tests/agent10-owner-prompt-zone-audit-v2.test.cjs tests/agent36-issue25-public-prompt-zone-audit-v3.test.cjs tests/agent36-issue25-public-prompt-zone-audit-v6.test.cjs tests/agent49-actor-potential-knockout.test.cjs tests/agent45-bilateral-competence-gate.test.cjs tests/2026-11/agent45-independent-competitive-admission.test.cjs tests/2026-11/agent43-independent-outcome-competence-v2.test.cjs tests/native-accepted-target-store-observer.test.cjs tests/agent45-rank14-source-pass-opportunity.test.cjs tests/2026-11/agent15-owner-cursed-blast-after-pass.test.cjs tests/2026-11/agent36-live-paper-root-receipts.test.cjs tests/2026-11/agent2-retreat-funding-bridge.test.cjs tests/2026-11/agent2-retreat-funding-actor-integration.test.cjs tests/2026-11/agent36-v8-native-paper-root-capture.test.cjs tests/2026-11/agent36-fresh-rank5-native-paper-packet.test.cjs tests/2026-11/agent36-perfection-prize-receipts.test.cjs tests/2026-11/agent36-rank5-candidate-seat-summary.test.cjs tests/2026-11/agent45-agent44-v2-bundle-builder.test.cjs tests/agent36-v3-runner.test.cjs tests/2026-11/agent49-owner-quick-ball-prompt-continuation.test.cjs tests/2026-11/agent49-native-fixture-game.test.cjs tests/2026-11/agent49-policy-worker.test.cjs tests/actor-observation-contract.test.cjs tests/2026-11/agent36-actor-view-boundary.test.cjs tests/2026-11/agent36-native-action-frontier.test.cjs tests/2026-11/agent36-docker-policy-bundle-integrity.test.cjs tests/2026-11/agent36-prompt-provenance.test.cjs tests/2026-11/agent36-prompt-projection.test.cjs tests/2026-11/agent3-known-cap-free-action-enumerator.test.cjs tests/2026-11/agent46-candidate-policy.test.cjs tests/2026-11/agent6-rank1-shadow-rider-opponent-policy.test.cjs tests/2026-11/agent2-v3-sanitized-diagnostic.test.cjs tests/2026-11/agent1-private-diagnostic-envelope.test.cjs tests/2026-11/agent45/full-state-trace.test.cjs
+        shell: bash
+        env:
+          AGENT36_ACCEPTANCE_DIR: artifacts/agent36-v3-acceptance
+          AGENT36_CONTRACT_TEST_FILES: >-
+            tests/agent24-early-perfection-recipient.test.cjs tests/agent30-known-perfection-options.test.cjs
+            tests/agent24-v8-bilateral-perfection-root-native.test.cjs tests/agent24-v8-perfection-paired-native.test.cjs
+            tests/agent34-actor-only-root-policy.test.cjs tests/agent41-natural-evolution-root-options.test.cjs
+            tests/agent41-live-garbotoxin-ability-window.test.cjs tests/agent41-newmoon-blower-opportunity.test.cjs
+            tests/agent41-bilateral-v2-development.test.cjs tests/agent10-owner-prompt-metadata-observer.test.cjs
+            tests/agent10-owner-prompt-zone-audit.test.cjs tests/2026-11/agent41-v2-unknown-prompt-falsepass-repro.test.cjs
+            tests/2026-11/agent36-v8-snap-trap-vertical-slice-v2.test.cjs
+            tests/2026-11/agent36-snap-trap-owner-prompt-evidence-v1.test.cjs
+            tests/2026-11/agent36-v8-snap-trap-vertical-slice-v1.test.cjs tests/agent10-owner-prompt-zone-audit-v2.test.cjs
+            tests/agent36-issue25-public-prompt-zone-audit-v3.test.cjs
+            tests/agent36-issue25-public-prompt-zone-audit-v6.test.cjs tests/agent49-actor-potential-knockout.test.cjs
+            tests/agent45-bilateral-competence-gate.test.cjs tests/2026-11/agent45-independent-competitive-admission.test.cjs
+            tests/2026-11/agent43-independent-outcome-competence-v2.test.cjs
+            tests/native-accepted-target-store-observer.test.cjs tests/agent45-rank14-source-pass-opportunity.test.cjs
+            tests/2026-11/agent15-owner-cursed-blast-after-pass.test.cjs tests/2026-11/agent36-live-paper-root-receipts.test.cjs
+            tests/2026-11/agent2-retreat-funding-bridge.test.cjs tests/2026-11/agent2-retreat-funding-actor-integration.test.cjs
+            tests/2026-11/agent36-v8-native-paper-root-capture.test.cjs
+            tests/2026-11/agent36-fresh-rank5-native-paper-packet.test.cjs
+            tests/2026-11/agent36-perfection-prize-receipts.test.cjs tests/2026-11/agent36-rank5-candidate-seat-summary.test.cjs
+            tests/2026-11/agent45-agent44-v2-bundle-builder.test.cjs tests/agent36-v3-runner.test.cjs
+            tests/2026-11/agent49-owner-quick-ball-prompt-continuation.test.cjs
+            tests/2026-11/agent49-native-fixture-game.test.cjs tests/2026-11/agent49-policy-worker.test.cjs
+            tests/actor-observation-contract.test.cjs tests/2026-11/agent36-actor-view-boundary.test.cjs
+            tests/2026-11/agent36-native-action-frontier.test.cjs tests/2026-11/agent36-docker-policy-bundle-integrity.test.cjs
+            tests/2026-11/agent36-prompt-provenance.test.cjs tests/2026-11/agent36-prompt-projection.test.cjs
+            tests/2026-11/agent3-known-cap-free-action-enumerator.test.cjs tests/2026-11/agent46-candidate-policy.test.cjs
+            tests/2026-11/agent6-rank1-shadow-rider-opponent-policy.test.cjs
+            tests/2026-11/agent2-v3-sanitized-diagnostic.test.cjs tests/2026-11/agent1-private-diagnostic-envelope.test.cjs
+            tests/2026-11/agent45/full-state-trace.test.cjs
+        run: |
+          set -euo pipefail
+          mkdir -p "$AGENT36_ACCEPTANCE_DIR"
+          printf '%s\n' "node --test $AGENT36_CONTRACT_TEST_FILES" > "$AGENT36_ACCEPTANCE_DIR/contract-suite-command.txt"
+          node --test $AGENT36_CONTRACT_TEST_FILES 2>&1 | tee "$AGENT36_ACCEPTANCE_DIR/contract-suite-output.txt"
 
       - name: Verify Docker launcher contract without a daemon
         id: docker_launcher_contract
         if: ${{ always() && inputs.contract_only }}
-        run: node --test tests/2026-11/agent35-docker-policy-worker-launcher-contract.test.cjs
+        shell: bash
+        env:
+          AGENT36_ACCEPTANCE_DIR: artifacts/agent36-v3-acceptance
+          AGENT36_DOCKER_LAUNCHER_TEST: tests/2026-11/agent35-docker-policy-worker-launcher-contract.test.cjs
+        run: |
+          set -euo pipefail
+          mkdir -p "$AGENT36_ACCEPTANCE_DIR"
+          printf '%s\n' "node --test $AGENT36_DOCKER_LAUNCHER_TEST" > "$AGENT36_ACCEPTANCE_DIR/docker-launcher-command.txt"
+          node --test "$AGENT36_DOCKER_LAUNCHER_TEST" 2>&1 | tee "$AGENT36_ACCEPTANCE_DIR/docker-launcher-output.txt"
 
       - name: Preflight digest-pinned Docker policy-worker runtime
         id: docker_preflight
         if: ${{ always() && inputs.contract_only && steps.docker_launcher_contract.outcome == 'success' }}
         shell: bash
+        env:
+          AGENT36_ACCEPTANCE_DIR: artifacts/agent36-v3-acceptance
         run: |
           set -euo pipefail
-          mkdir -p artifacts/agent36-policy-sandbox
-          node simulation/evaluation/2026-11/agent36-docker-policy-worker.cjs preflight | tee artifacts/agent36-policy-sandbox/runtime.json
+          mkdir -p artifacts/agent36-policy-sandbox "$AGENT36_ACCEPTANCE_DIR"
+          printf '%s\n' 'node simulation/evaluation/2026-11/agent36-docker-policy-worker.cjs preflight' > "$AGENT36_ACCEPTANCE_DIR/docker-preflight-command.txt"
+          node simulation/evaluation/2026-11/agent36-docker-policy-worker.cjs preflight | tee "$AGENT36_ACCEPTANCE_DIR/docker-preflight-output.txt" | tee artifacts/agent36-policy-sandbox/runtime.json
 
       - name: Verify Docker policy-worker isolation and Agent46 profile initialization after preflight
         id: docker_canary
         if: ${{ always() && inputs.contract_only && steps.docker_preflight.outcome == 'success' }}
+        shell: bash
         env:
           AGENT36_POLICY_SANDBOX_REPORT_DIR: artifacts/agent36-policy-sandbox
+          AGENT36_ACCEPTANCE_DIR: artifacts/agent36-v3-acceptance
+          AGENT36_DOCKER_POLICY_TEST: tests/2026-11/agent36-docker-policy-worker.test.cjs
+          AGENT46_PROFILE_TEST_PATTERN: 'hashed role-bundle profile options initialize the real worker for both profiles and seats'
+          AGENT46_PROFILE_TEST_FILE: tests/2026-11/agent46-candidate-policy.test.cjs
           AGENT46_DOCKER_PROFILE_INIT: '1'
         run: |
-          node --test tests/2026-11/agent36-docker-policy-worker.test.cjs
-          node --test --test-name-pattern='hashed role-bundle profile options initialize the real worker for both profiles and seats' tests/2026-11/agent46-candidate-policy.test.cjs
+          set -euo pipefail
+          mkdir -p "$AGENT36_ACCEPTANCE_DIR"
+          printf '%s\n' "node --test $AGENT36_DOCKER_POLICY_TEST" > "$AGENT36_ACCEPTANCE_DIR/docker-policy-canary-command.txt"
+          node --test "$AGENT36_DOCKER_POLICY_TEST" 2>&1 | tee "$AGENT36_ACCEPTANCE_DIR/docker-policy-canary-output.txt"
+          printf '%s\n' "node --test --test-name-pattern='$AGENT46_PROFILE_TEST_PATTERN' $AGENT46_PROFILE_TEST_FILE" > "$AGENT36_ACCEPTANCE_DIR/agent46-profile-init-command.txt"
+          node --test --test-name-pattern="$AGENT46_PROFILE_TEST_PATTERN" "$AGENT46_PROFILE_TEST_FILE" 2>&1 | tee "$AGENT36_ACCEPTANCE_DIR/agent46-profile-init-output.txt"
 
       - name: Preserve policy-worker sandbox canary evidence
         if: ${{ always() && inputs.contract_only }}
@@ -618,26 +675,76 @@ jobs:
         run: |
           node - <<'NODE'
           const fs = require('node:fs');
-          fs.mkdirSync('artifacts/agent36-v3-acceptance', { recursive: true });
+          const path = require('node:path');
+          const crypto = require('node:crypto');
+          const { execFileSync } = require('node:child_process');
+          const root = 'artifacts/agent36-v3-acceptance';
+          const read = name => fs.readFileSync(path.join(root, name), 'utf8');
+          const hash = value => crypto.createHash('sha256').update(value).digest('hex');
+          const commandOutputPairs = [
+            ['contractSuite', 'contract-suite-command.txt', 'contract-suite-output.txt'],
+            ['dockerLauncher', 'docker-launcher-command.txt', 'docker-launcher-output.txt'],
+            ['dockerPreflight', 'docker-preflight-command.txt', 'docker-preflight-output.txt'],
+            ['dockerPolicyCanary', 'docker-policy-canary-command.txt', 'docker-policy-canary-output.txt'],
+            ['agent46ProfileInitialization', 'agent46-profile-init-command.txt', 'agent46-profile-init-output.txt']
+          ];
+          const nodeCommands = commandOutputPairs.map(([name, commandFile, outputFile]) => {
+            const command = read(commandFile).trim();
+            const output = read(outputFile);
+            return {
+              name, command, commandFile, outputFile, output,
+              outputBytes: Buffer.byteLength(output),
+              outputSha256: hash(output)
+            };
+          });
+          const contractOutput = read('contract-suite-output.txt');
+          const count = label => Number(contractOutput.match(new RegExp('ℹ ' + label + ' (\\d+)'))?.[1] ?? -1);
+          const contractCommand = read('contract-suite-command.txt').trim();
+          const contractTestFiles = contractCommand.split(/\\s+/).slice(2);
+          const sourceFiles = [...new Set([
+            ...contractTestFiles,
+            'simulation/evaluation/2026-11/agent46-two-profile-candidate-policy.cjs',
+            'simulation/evaluation/2026-11/agent49-policy-worker.cjs',
+            'simulation/evaluation/2026-11/agent49-policy-protocol.cjs',
+            'simulation/evaluation/2026-11/agent36-docker-policy-worker.cjs',
+            'simulation/evaluation/2026-11/agent36-v3-runner.cjs',
+            'tests/2026-11/agent35-docker-policy-worker-launcher-contract.test.cjs',
+            'tests/2026-11/agent36-docker-policy-worker.test.cjs',
+            'tests/2026-11/agent46-candidate-policy.test.cjs',
+            'tests/2026-11/agent49-policy-worker.test.cjs',
+            'tests/agent36-v3-runner.test.cjs',
+            '.github/workflows/agent36-bilateral-competence-v9.yml'
+          ])].sort();
+          const sourceHashes = Object.fromEntries(sourceFiles.map(file => {
+            const bytes = fs.readFileSync(file);
+            const gitBlobSha = execFileSync('git', ['rev-parse', 'HEAD:' + file], { encoding: 'utf8' }).trim();
+            return [file, { sha256: hash(bytes), gitBlobSha }];
+          }));
+          const twinleafGitlinkSha = execFileSync('git', ['rev-parse', 'HEAD:vendor/twinleaf'], { encoding: 'utf8' }).trim();
           const receipt = {
-            schema: 'agent36-v3-contract-only-acceptance-v1',
+            schema: 'agent36-v3-contract-only-acceptance-v2',
             researchRevisionSha: process.env.GITHUB_SHA,
             workflowRunId: Number(process.env.GITHUB_RUN_ID),
+            nodeRuntime: process.version,
             contractSuitePassed: true,
+            contractSuiteSummary: { pass: count('pass'), fail: count('fail'), skipped: count('skipped') },
             dockerLauncherContractPassed: true,
             dockerPreflightPassed: true,
             dockerCanaryPassed: true,
-            fixtureExecuted: false
+            fixtureExecuted: false,
+            twinleafGitlinkSha,
+            contractTestFiles,
+            nodeCommands,
+            sourceHashes
           };
-          fs.writeFileSync('artifacts/agent36-v3-acceptance/contract-only-acceptance.json', JSON.stringify(receipt, null, 2) + '\n');
+          fs.writeFileSync(path.join(root, 'contract-only-acceptance.json'), JSON.stringify(receipt, null, 2) + '\\n');
           NODE
-
-      - name: Preserve exact-SHA contract-only acceptance receipt
+      - name: Preserve exact-SHA contract-only acceptance receipt and Node outputs
         if: ${{ always() && inputs.contract_only && steps.write_contract_only_receipt.outcome == 'success' }}
         uses: actions/upload-artifact@v4
         with:
           name: agent36-v3-contract-only-${{ github.sha }}
-          path: artifacts/agent36-v3-acceptance/contract-only-acceptance.json
+          path: artifacts/agent36-v3-acceptance/
           if-no-files-found: error
           retention-days: 30
 
