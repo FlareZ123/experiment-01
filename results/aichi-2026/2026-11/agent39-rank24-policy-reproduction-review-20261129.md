@@ -156,6 +156,22 @@ Wondrous makes Volt Cyclone [L][C][C][C], so the Active is not actually funded. 
 
 **Required correction:** pair the Stadium-aware payment predicate with a Megaton score for harmful opponent Stadium-only states when removing Temple/Wondrous materially restores the Active's attack. Do not score Megaton for arbitrary harmless Stadiums; compare the actual before/after payment and any available Stadium replacement. Include Wondrous/Temple positives and harmless-Stadium negatives.
 
+## 9. Faba can discard the source's beneficial Thunder Mountain
+
+Fixture:
+- Own Stadium is Thunder Mountain; opponent has no Stadium, Tools, or Special Energy.
+- Own Active Iron Thorns has Speed Lightning + DCE, a funded Volt Cyclone package under Thunder Mountain.
+- Faba is in hand; frontier offers Faba and Pass.
+
+Observed:
+- `fundingScore(Faba)=240` because `stadiumVisible` counts either player's Stadium.
+- Root selects Faba.
+- Its SelectOption prompt chooses Stadium; its ChooseCards prompt selects the only Stadium token, the actor-owned Thunder Mountain.
+
+Faba LOT208 can put an opponent's Pokémon Tool or Special Energy, or any Stadium in play, into the Lost Zone. In this fixture it removes the source's beneficial Thunder Mountain, which had reduced Volt Cyclone to [C][C]. (Faba does not shuffle a card from the opponent's discard pile; the initial interpretation was corrected in the communication handoff.)
+
+**Required correction:** do not treat any visible Stadium as a useful Faba target. Score opponent Tool/Special Energy targets, or a specific Stadium whose removal benefits the source (e.g. harmful Temple/Wondrous). Do not score an own beneficial Thunder Mountain. In the prompt, prefer opponent targets where legal and choose a Stadium only when its identity/owner makes removal useful. Add own Thunder Mountain-only negative, opponent Wondrous positive, and own Wondrous positive only when it blocks the source's attack.
+
 ## Correct behavior already present but not regression-protected
 
 A prior review reported that a final-Prize Volt Cyclone could lose to Megaton Blower because the helper scores were 290 vs 300. On the current committed worker blob, the root path already calls `terminalAttackDecision` before ordinary `fundingDecision`.
