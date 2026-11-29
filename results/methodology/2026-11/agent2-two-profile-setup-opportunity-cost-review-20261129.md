@@ -71,3 +71,18 @@ A better first implementation than “select every Basic” is a trigger-aware, 
 5. Reuse the same classification for the post-mulligan-bonus setup prompt, but account for the already occupied Active/Bench slots. Do not re-bench or consume a trigger card merely because a repeated prompt has a new choice list.
 
 The 9.1896% initial-seven subset above is the cleanest first regression: at least one trigger card plus at least two other Basics. A policy can preserve the trigger and still begin with two non-trigger Pokémon, so this is not a forced choice between ability access and singleton exposure. The 0.6550% / 1.2477% low-Prize one-Prize-backup subsets are an especially useful conservative test. This selector is a proposal for held-out evaluation, not a validated policy or permission to change the frozen lists.
+
+
+## More fundamental blocker: neither Ability is reachable from the root policy
+
+The same branch also lacks a way to play either trigger-bearing Basic from hand:
+
+- `scoreBasicPlay()` (worker lines 1032–1049) assigns scores to Shadow Rider Calyrex V, Mimikyu, Lillie's Clefairy ex, Latias ex, Girafarig, and Marshadow. It has no Radiant Eternatus or Tapu Lele-GX branch, so either card's `play-card` frontier item receives `-Infinity`.
+- `chooseRoot()` (lines 1182–1205) selects a `play-card` only when one of the four play-scoring components returns a finite score. It therefore cannot choose either missing Basic-play action. The only explicitly scored root Ability is Resetting Hole (lines 1233–1246); there is no Climactic Gate or Wonder Tag path.
+- Radiant Eternatus appears in `CORE_PRINTINGS`, which can affect search priority, but that does not make its Basic-play action selectable. Tapu Lele-GX is absent from that core list as well.
+
+So preserving Radiant/Lele in hand is necessary but not sufficient: this branch cannot exploit their printed Abilities even if they are preserved. Conversely, benching them during setup also prevents the E-06 triggers. In the reviewed snapshot both paths leave the deck's two one-of setup engines unused.
+
+**Concrete fix sequence:** add actor-visible root play scoring for Radiant Eternatus and Tapu Lele-GX under profile- and board-appropriate conditions; handle the resulting Climactic Gate / Wonder Tag prompts and follow-up state; then make setup selection preserve them whenever a non-trigger Basic can provide the Active and backup bodies. Add a both-profile/both-seat regression that starts with Shadow Rider V, Dialga-GX, Radiant Eternatus, and Tapu Lele-GX available, confirms a trigger-preserving setup, then demonstrates the relevant in-turn Ability path. The branch's existing setup test should not continue to assert “all legal Basics” as an unconditional policy invariant.
+
+This is a functional policy gap in the reviewed branch snapshot, not evidence that either Ability should always be used or that the current 60 should be changed.
