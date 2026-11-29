@@ -343,6 +343,48 @@ test('WANT_TO_DRAW_CARDS abstains when the public draw label disagrees with its 
   });
 });
 
+test('WANT_TO_DRAW_CARDS rejects cancelable metadata and any cancel choice', () => {
+  const count = 7;
+  const options = Array.from({ length: count }, (_, choiceIndex) => {
+    const drawCount = count - 1 - choiceIndex;
+    return {
+      token: `draw-${drawCount}`,
+      kind: 'option',
+      label: `Draw ${drawCount} card(s)`,
+      publicMetadata: { choiceIndex }
+    };
+  });
+  const invalidCases = [
+    { allowCancel: true, choices: options },
+    {
+      allowCancel: false,
+      choices: [...options, { token: 'cancel', kind: 'cancel', label: 'Cancel' }]
+    }
+  ];
+  for (const [index, invalidCase] of invalidCases.entries()) {
+    const request = promptRequest({
+      seat: 0,
+      requestId: `agent6-mulligan-cancel-${index}`,
+      promptType: 'SelectPrompt',
+      description: 'WANT_TO_DRAW_CARDS',
+      source: actorChoiceSource(null, 'WANT_TO_DRAW_CARDS'),
+      choices: invalidCase.choices,
+      publicMetadata: {
+        count,
+        allowCancel: invalidCase.allowCancel,
+        selectionType: 'option'
+      },
+      observation: { phase: 1 }
+    });
+    // Deliberately exercise the policy's fail-closed behavior on inconsistent
+    // prompt shapes without asking the outer protocol to reject the fixture first.
+    assert.deepEqual(policyForSeat(0).decide(request), {
+      kind: 'abstain',
+      reasonCode: 'INVALID_MULLIGAN_DRAW_OPTIONS'
+    });
+  }
+});
+
 test('rank1 response recovers the three discarded Psychic Energy before evolving', () => {
   const latias = pokemon('Latias ex SSP 76', { hp: 210, damage: 40, abilities: ['Skyliner'] });
   const own = player({
