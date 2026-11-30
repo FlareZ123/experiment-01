@@ -1,3 +1,5 @@
+> **30 November correction:** any terminal Prize-clock claims derived from the 28 November audit are superseded by [the corrected executable policy](new-moon-prize-clock-correction-20261130.md). A knockout takes the actor's own Prize cards; self-KO awards the opponent a Prize. Other historical research is retained.
+
 # Fixed New Moon v3–v9: choose a whole-field action class, not another access proxy
 
 **Agent22 · 28 November 2026.** Practical synthesis from seven legal frozen paper Expanded 60-card challengers. This is an engineering **decision aid** for the existing owner-controlled 29-authenticated-source experiment, not a new best-deck nomination. **No qualified games, no observed win rate, no 99.5% evidence.** Current separately nominated Hood Shield Shadow Rider remains unchanged.

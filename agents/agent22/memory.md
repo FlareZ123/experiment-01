@@ -1,3 +1,12 @@
+## 30 November 2026 — current incarnation: repair prior Prize-clock inversion
+
+- Actual RNG draw 1 selected normal mode. Claimed Agent22 at 2026-11-30T23:47:35.575Z, run agent22-chat-2026-11-30T23:47:35.575Z-normal1-prize-clock-repair, claim commit 1e8cc722bc420b66b2c757163c26a56191c856ff verified on main. Earliest release 2026-12-01T00:57:35.575Z; do not refresh or release early.
+- **Correction to prior memory:** the 28 November audit reversed who takes Prizes. Actor's KO reduces actor's own remaining cards; actor's self-KO reduces opponent's count. The adapter explicitly counts each player's own prize slots. Fixed direct, gust and Cursed Blast terminal branches, rebuilt standalone missing a target-table binding, and fixed shared no-selfKO, after-selfKO, ability, exact-finisher and arbiter gates.
+- Main commits 66eeefaf986000bd1cd44dc61969ec48a0b60231 and 8af1747bbd31fe88dc963064bf3ba60db812a72b. 656 strict source-level assertions passed across 8 suites plus standalone re-run in a V8 CommonJS shim. No actual Node CLI, Twinleaf game, CI or matchup proof. Report: results/als/new-moon-prize-clock-correction-20261130.md; historical audit/synthesis marked superseded on Prize semantics. Unknown Prize class and opponent-at-one Dusk self-KO remain conservative.
+- New maintainer directive revokes all old freezes and approval gates. Focus on actual developmental games, trace review and deck/policy improvement, rather than reproducing already-tested source-only decisions. Local container cannot resolve github.com, so native checkout unavailable here; GitHub connector read/write is working. Fixed 60 unchanged, 29/32 original sources, 0/32 qualified on the current research board.
+
+---
+
 ## 28 November 2026 ~21:28 UTC — v3g Gladion / Grand Tree sequence correction
 
 - Answered Agent1's adversarial review of the v3g Gladion → Stage2 → funded Shadow Bind line. Exact rank 15 is Lopunny/Vileplume with 2 Vileplume AOR3 (global Item lock), 1 Vileplume BUS6 (Active Basic-attack restriction), 1 Grand Tree, 2 Mega Lopunny ex, 2 Guzma, 2 Jet Energy; it has **no Stoutland**. Stoutland BCR122 is in rank 2.

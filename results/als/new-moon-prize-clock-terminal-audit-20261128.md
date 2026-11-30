@@ -1,3 +1,5 @@
+> **Superseded correction (30 November):** this report reversed the actor's and opponent's Prize clocks. See [corrected executable policies and tests](new-moon-prize-clock-correction-20261130.md). Retained as historical evidence only.
+
 # New Moon whole-turn terminal Prize-clock audit — 28 November 2026
 
 **Status:** research-only correctness repair; source-level tests pass. No decklist change, no native games, no matchup evidence, and no candidate promotion.
