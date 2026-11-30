@@ -90,20 +90,20 @@ b=fairy();b.public.totalHp=b.public.remainingHp=370;b.own.gxAlreadyUsed=false;
 b.combat.offers=[offer('Miraculous Duo-GX','Basic',200)];
 x=check(root({fairyZoneDirect:b,duskExactAttack:blast()}),'candidate','fairyZoneDirect');
 assert.equal(x.firstAction.name,'Miraculous Duo-GX');
-const terminal={public:{ownPrizesRemaining:5,opponentPrizesRemaining:2,
+const terminal={public:{ownPrizesRemaining:2,opponentPrizesRemaining:5,
  targets:[{token:'enemy-vstar',remainingHp:100,prizeValue:2,abilityCountersApply:true}]},
  own:{benchedDusknoirReady:true},
  combat:{abilityLegal:true,abilityNotSuppressed:true,reactiveEffectsResolved:true}};
 x=check(root({duskTerminalBlast:terminal,duskExactAttack:blast(),
  guzmaHala:gh()}),'candidate','duskTerminalBlast');
 assert.equal(x.firstAction.targetToken,'enemy-vstar');
-assert.equal(x.entry.projectedOwnPrizesAfterKO,5);
-assert.equal(x.entry.projectedOpponentPrizesAfterTargetKO,0);
-assert.equal(x.entry.duskSelfKoResolves,false);
+assert.equal(x.entry.projectedOwnPrizesAfterKO,0);
+assert.equal(x.entry.projectedOpponentPrizesAfterTargetKO,5);
+assert.equal(x.entry.duskSelfKoResolves,null);
 assert.equal(x.entry.projectedOpponentPrizesAfterDuskSelfKO,null);
 const wrongPrize=JSON.parse(JSON.stringify(terminal));
-wrongPrize.public.ownPrizesRemaining=2;
-wrongPrize.public.opponentPrizesRemaining=3;
+wrongPrize.public.ownPrizesRemaining=3;
+wrongPrize.public.opponentPrizesRemaining=2;
 x=check(root({duskTerminalBlast:wrongPrize,guzmaHala:gh()}),
  'candidate','guzmaHala');
 assert.equal(x.gameTerminalProposed,false);
@@ -118,8 +118,8 @@ const solo={public:{ownPrizesRemaining:5,opponentPrizesRemaining:3,
 x=check(root({duskTerminalBlast:solo,guzmaHala:gh()}),
  'candidate','duskTerminalBlast');
 assert.equal(x.entry.terminalMode,'no-opponent-pokemon');
-assert.equal(x.entry.projectedOwnPrizesAfterKO,5);
-assert.equal(x.entry.projectedOpponentPrizesAfterTargetKO,1);
+assert.equal(x.entry.projectedOwnPrizesAfterKO,3);
+assert.equal(x.entry.projectedOpponentPrizesAfterTargetKO,3);
 assert.equal(x.entry.opponentNoPokemonAfterKO,true);
 let ss=JSON.parse(JSON.stringify(solo));ss.public.opponentBenchCount=1;
 check(root({duskTerminalBlast:ss,guzmaHala:gh()}),'candidate','guzmaHala');
@@ -129,7 +129,7 @@ ss=JSON.parse(JSON.stringify(solo));delete ss.public.opponentBenchCount;
 check(root({duskTerminalBlast:ss,guzmaHala:gh()}),'candidate','guzmaHala');
 
 const counter=()=>({public:{ownPrizesRemaining:3,opponentPrizesRemaining:3,
- benchTargets:[{token:'bench-mega',remainingHp:330,prizeValue:2,
+ benchTargets:[{token:'bench-mega',remainingHp:330,prizeValue:3,
  blastCountersApply:true,attackOptions:[{name:'Miraculous Duo-GX',
  sourceToken:'active-mew',damageAfterAllEffects:200,paidAfterSelfKo:true,
  legalAfterGust:true,sourceProvenanceCertified:true,
@@ -140,8 +140,8 @@ const counter=()=>({public:{ownPrizesRemaining:3,opponentPrizesRemaining:3,
  combat:{cursedBlastLegal:true,cursedBlastCountersApply:true,
  reactiveEffectsAccountedFor:true,counterCatcherPostKOAllowed:true,
  allPostGustEffectsCertified:true}});
-// A non-terminal direct Dragon OHKO gains only two of the opponent's three
-// remaining Prizes; after Dusk self-KO, a 2-Prize gust takes their final two.
+// A non-terminal direct Dragon OHKO takes two of our three remaining Prizes;
+// after Dusk self-KO, a 3-Prize gust takes our final three.
 b=fairy();b.public.ownPrizesRemaining=3;b.public.opponentPrizesRemaining=3;b.public.targetPrizeValue=2;
 x=check(root({fairyZoneDirect:b,duskCounterCatcher:counter()}),
  'candidate','duskCounterCatcher');
@@ -172,11 +172,11 @@ b=blast();b.own.prizesRemaining=2;b.opponent.prizesRemaining=6;
 let nonterminal=fairy();nonterminal.public.ownPrizesRemaining=3;nonterminal.public.opponentPrizesRemaining=3;
 nonterminal.public.targetPrizeValue=2;
 x=check(root({duskExactAttack:b}),'candidate','duskExactAttack');
-assert.equal(x.gameTerminalProposed,false);
+assert.equal(x.gameTerminalProposed,true);
 b=blast();b.own.prizesRemaining=5;b.opponent.prizesRemaining=3;
 x=check(root({fairyZoneDirect:nonterminal,duskExactAttack:b}),
- 'candidate','duskExactAttack');
-assert.equal(x.gameTerminalProposed,true);
+ 'candidate','fairyZoneDirect');
+assert.equal(x.gameTerminalProposed,false);
 // Item-lock prevents the Counter Catcher continuation; direct attack stays.
 let locked=counter();locked.own.itemPlayLocked=true;
 x=check(root({fairyZoneDirect:nonterminal,duskCounterCatcher:locked}),

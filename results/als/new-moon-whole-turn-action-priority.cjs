@@ -40,7 +40,7 @@ const branches=Object.freeze([
 function isTerminal(branch,result){
  return result.status==='terminal-candidate'||
   result.terminalAfterAttack===true||
-  result.projected?.opponentPrizesAfterTargetKO===0;
+  result.projected?.ownPrizesAfterAttack===0;
 }
 function compareNewMoonTurn(view){
  if(!view||typeof view!=='object'||

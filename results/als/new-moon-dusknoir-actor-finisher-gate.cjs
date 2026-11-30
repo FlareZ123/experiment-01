@@ -61,8 +61,8 @@ function analyzeDusknoirFinisher(view) {
     (b.name === 'Night Watch' ? -1 : 1));
   const attack = finishers[0];
   const opponentPrizesAfterSelfKO = opponent.prizesRemaining - 1;
-  const opponentPrizesAfterTargetKO = Math.max(0,
-    opponentPrizesAfterSelfKO-opponent.active.prizeValue);
+  const ownPrizesAfterAttack = Math.max(0,
+    own.prizesRemaining-opponent.active.prizeValue);
   const aceTrainerCanFollow = own.aceTrainerInHand && !own.supporterUsed &&
     !own.supporterLocked && own.prizesRemaining > opponentPrizesAfterSelfKO;
   return {
@@ -75,14 +75,14 @@ function analyzeDusknoirFinisher(view) {
       ...(aceTrainerCanFollow ? [{kind:'play-supporter',name:'Ace Trainer'}] : []),
       {kind:'attack', name:attack.name, source:attack.source ?? null}
     ],
-    terminalAfterAttack:opponentPrizesAfterTargetKO===0,
+    terminalAfterAttack:ownPrizesAfterAttack===0,
     projected: {
       targetRemainingHp: rem, blastCounters:13, blastAmount:130,
       attackDamage:attack.projectedDamage,
       targetPrizeValue:opponent.active.prizeValue,
       opponentPrizesAfterSelfKO,
-      opponentPrizesAfterTargetKO,
-      ownPrizesAfterAttack:own.prizesRemaining,
+      opponentPrizesAfterTargetKO:opponentPrizesAfterSelfKO,
+      ownPrizesAfterAttack,
       aceTrainerCanFollow,
       conditionalHandAfterAceAndNightWatchIfThreeDrawn:
         aceTrainerCanFollow && attack.name === 'Night Watch' ? 1 : null

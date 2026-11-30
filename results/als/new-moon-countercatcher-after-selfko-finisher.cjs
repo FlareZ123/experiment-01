@@ -64,7 +64,7 @@ function counterCatcherAfterSelfKo(v){
   // A target KOed on the Bench by the 13 counters cannot subsequently
   // be switched to Active. Other damage-counter-prevention effects are fatal.
   if(!target.blastCountersApply||target.remainingHp<=130||
-     target.prizeValue<p.opponentPrizesRemaining-1)continue;
+     target.prizeValue<p.ownPrizesRemaining)continue;
   for(const attack of target.attackOptions) {
    if(!attack.legalAfterGust||!attack.paidAfterSelfKo||
       !attack.sourceProvenanceCertified||!attack.attackEffectsCertified||
@@ -95,10 +95,9 @@ function counterCatcherAfterSelfKo(v){
     condition:'Reobserve paid source and damage after opponent promotion'}
   ],
   initialPrizes:{own:p.ownPrizesRemaining,opponent:p.opponentPrizesRemaining},
-  projectedPrizes:{ownAfterTargetKO:p.ownPrizesRemaining,
+  projectedPrizes:{ownAfterTargetKO:Math.max(0,p.ownPrizesRemaining-target.prizeValue),
     opponentAfterSelfKO:p.opponentPrizesRemaining-1,
-    opponentAfterTargetKO:Math.max(0,
-      p.opponentPrizesRemaining-1-target.prizeValue)},
+    opponentAfterTargetKO:p.opponentPrizesRemaining-1},
   proposedDamage:{blastCounters:13,blastAmount:130,
     attackAfterAllEffects:attack.damageAfterAllEffects,
     total:130+attack.damageAfterAllEffects,targetRemainingHp:target.remainingHp},

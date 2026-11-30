@@ -43,15 +43,15 @@ function terminalCursedBlast(view){
    p.opponentActiveTargetToken===x.token;
  const winners=p.targets.filter(x=>x.remainingHp>0&&x.remainingHp<=130&&
    x.abilityCountersApply&&
-   (x.prizeValue>=p.opponentPrizesRemaining||noBenchActive(x)));
+   (x.prizeValue>=p.ownPrizesRemaining||noBenchActive(x)));
  if(!winners.length)
    return {status:'blocked',reason:'NO_CERTIFIED_ABILITY_ONLY_TERMINAL_KO'};
- winners.sort((a,b)=>Number(b.prizeValue>=p.opponentPrizesRemaining)-
-   Number(a.prizeValue>=p.opponentPrizesRemaining)||
+ winners.sort((a,b)=>Number(b.prizeValue>=p.ownPrizesRemaining)-
+   Number(a.prizeValue>=p.ownPrizesRemaining)||
    b.prizeValue-a.prizeValue||a.remainingHp-b.remainingHp||
    a.token.localeCompare(b.token));
  const target=winners[0];
- const allPrizesWin=target.prizeValue>=p.opponentPrizesRemaining;
+ const allPrizesWin=target.prizeValue>=p.ownPrizesRemaining;
  const lastPokemonWin=noBenchActive(target);
  return {
   status:'terminal-candidate',
@@ -63,11 +63,11 @@ function terminalCursedBlast(view){
     ability:'Cursed Blast',targetToken:target.token},
   targetRemainingHp:target.remainingHp,
   prizesTakenFromTarget:target.prizeValue,
-  projectedOwnPrizesAfterKO:p.ownPrizesRemaining,
-  projectedOpponentPrizesAfterTargetKO:
-    Math.max(0,p.opponentPrizesRemaining-target.prizeValue),
-  duskSelfKoResolves:false,
+  projectedOwnPrizesAfterKO:Math.max(0,p.ownPrizesRemaining-target.prizeValue),
+  projectedOpponentPrizesAfterTargetKO:p.opponentPrizesRemaining,
+  duskSelfKoResolves:null,
   projectedOpponentPrizesAfterDuskSelfKO:null,
+  projectedOpponentPrizesAfterDuskSelfKOIfResolved:p.opponentPrizesRemaining-1,
   revalidateNativeEffectOrder:true,
   evidence:'conditional actor-visible terminal Prize hypothesis, not a native game'
  };
