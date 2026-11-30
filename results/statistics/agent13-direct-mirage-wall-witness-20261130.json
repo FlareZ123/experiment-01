@@ -1,0 +1,155 @@
+{
+  "schema": "agent13-direct-mirage-resource-witness-v1",
+  "fixed_manifest": "results/decks/2026-11/agent13/direct-mirage-wall-v1-60.json",
+  "method": "No opponent actions; independent shuffled 60-card deals, 7-card hand and six prizes then first natural draw, conditional valid hand; turn 1 going second. Each route fixed in advance, not best-of union. No actual game, win rate or legality certification. Conservative fixed search policy; second-turn cards drawn after searches; limited to manual/GT/TM setup routes.",
+  "results": {
+    "PAIR_ONLY": {
+      "attempts": 100000,
+      "valid": 86250,
+      "first": 55071,
+      "second": 50048,
+      "firstReasons": {
+        "mulligan": 13750,
+        "no_tm": 19752,
+        "witness": 55071,
+        "no_energy": 2191,
+        "stage1_not_in_deck": 2639,
+        "no_bench_pair": 6597
+      },
+      "secondReasons": {
+        "direct_witness": 50048,
+        "no_retreat_energy": 5023
+      },
+      "firstGivenValid": 63.850434782608694,
+      "secondGivenValid": 58.026666666666664
+    },
+    "TM_TREE": {
+      "attempts": 100000,
+      "valid": 86100,
+      "first": 40770,
+      "second": 19926,
+      "firstReasons": {
+        "mulligan": 13900,
+        "no_tm": 19840,
+        "witness": 40770,
+        "no_energy": 2088,
+        "no_bench_pair": 21537,
+        "stage1_not_in_deck": 1865
+      },
+      "secondReasons": {
+        "no_grand_tree": 14931,
+        "direct_witness": 19926,
+        "no_retreat_energy": 3811,
+        "grand_tree_stage_missing": 2102
+      },
+      "firstGivenValid": 47.35191637630662,
+      "secondGivenValid": 23.142857142857142
+    },
+    "TM_MANUAL": {
+      "attempts": 100000,
+      "valid": 86079,
+      "first": 38867,
+      "second": 10825,
+      "firstReasons": {
+        "mulligan": 13921,
+        "no_tm": 19804,
+        "witness": 38867,
+        "no_energy": 2210,
+        "no_bench_pair": 21760,
+        "stage1_not_in_deck": 3438
+      },
+      "secondReasons": {
+        "direct_witness": 10825,
+        "no_manual_search": 26257,
+        "no_retreat_energy": 1445,
+        "no_manual_payment": 306,
+        "manual_evolution_not_in_deck": 34
+      },
+      "firstGivenValid": 45.15270855841727,
+      "secondGivenValid": 12.575657245088813
+    },
+    "MANUAL_TREE": {
+      "attempts": 100000,
+      "valid": 86162,
+      "first": 53173,
+      "second": 7206,
+      "firstReasons": {
+        "mulligan": 13838,
+        "witness": 53173,
+        "no_bench_pair": 32989
+      },
+      "secondReasons": {
+        "no_manual_search": 34492,
+        "no_retreat_energy": 2475,
+        "direct_witness": 7206,
+        "no_grand_tree": 8166,
+        "grand_tree_stage_missing": 691,
+        "manual_evolution_not_in_deck": 71,
+        "no_manual_payment": 72
+      },
+      "firstGivenValid": 61.7128200366751,
+      "secondGivenValid": 8.363315614772173
+    }
+  },
+  "corrected_adaptive_base": {
+    "ZZ": {
+      "attempts": 25000,
+      "valid": 19350,
+      "firstWitness": 5002,
+      "firstPayload": 796,
+      "secondWitness": 360,
+      "reasons": {
+        "no_tm": 8399,
+        "mulligan": 5650,
+        "no_bench_pair": 4896,
+        "witness": 5002,
+        "no_energy": 935,
+        "stage1_not_in_deck": 118
+      },
+      "secondReasons": {
+        "payloads_not_discarded": 4063,
+        "no_grand_tree": 466,
+        "no_retreat_energy": 75,
+        "wall_vileplume": 360,
+        "grand_tree_stage_missing": 38
+      },
+      "validPct": 77.4,
+      "firstGivenValid": 25.850129198966407,
+      "firstPayloadGivenValid": 4.113695090439276,
+      "secondGivenValid": 1.8604651162790697
+    },
+    "ZO": {
+      "attempts": 25000,
+      "valid": 19535,
+      "firstWitness": 4768,
+      "firstPayload": 797,
+      "secondWitness": 117,
+      "reasons": {
+        "no_tm": 8639,
+        "mulligan": 5465,
+        "no_bench_pair": 4960,
+        "witness": 4768,
+        "no_energy": 979,
+        "stage1_not_in_deck": 189
+      },
+      "secondReasons": {
+        "payloads_not_discarded": 3807,
+        "no_vileplume": 524,
+        "no_second_zoroark": 289,
+        "wall_vileplume": 117,
+        "no_retreat_energy": 31
+      },
+      "validPct": 78.14,
+      "firstGivenValid": 24.407473765037114,
+      "firstPayloadGivenValid": 4.079856667519836,
+      "secondGivenValid": 0.5989250063987714
+    },
+    "reason": "Prior script incorrectly assumed retreat <=1 for every adaptive Basic; Dwebble and PRC121 Bunnelby require 2; corrected for DCE, Jet, or second attachment. Supersedes base ZZ/ZO resource percentages only."
+  },
+  "tests": {
+    "dwebble_one_energy_no_second": true,
+    "dwebble_dce": true,
+    "dwebble_jet": true,
+    "active_mimikyu": true
+  }
+}
