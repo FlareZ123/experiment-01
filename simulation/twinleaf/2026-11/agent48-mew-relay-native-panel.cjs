@@ -18,7 +18,9 @@ const files = {
   direct: 'results/aichi-2026/2026-11/agent48-direct-horror-lockbridge-control-v1.json',
   relay: 'results/aichi-2026/2026-11/agent48-mew-relay-lockbridge-v1.json',
   wall1: 'results/aichi-2026/2026-11/agent48-safeguard-1-lockbridge-v1.json',
-  wall2: 'results/aichi-2026/2026-11/agent48-safeguard-2-lockbridge-v1.json'
+  wall2: 'results/aichi-2026/2026-11/agent48-safeguard-2-lockbridge-v1.json',
+  wallgate:'results/aichi-2026/2026-11/agent48-wallgate-lockbridge-v1.json',
+  wallrecycle:'results/aichi-2026/2026-11/agent48-wallgate-recycle-lockbridge-v1.json'
 };
 const read = file => JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
 const git = args => cp.execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
