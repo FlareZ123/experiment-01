@@ -450,8 +450,178 @@ function slotForPokemonChoice(view, choice) {
   return { slot, index, ownerSeat: metadata.ownerSeat };
 }
 
+
+function isBasicShadowRiderVPrinting(printing) {
+  return hasName(printing,'Shadow Rider Calyrex V') && !hasName(printing,'Shadow Rider Calyrex VMAX');
+}
+// Actor-visible geometry only; unknown stadium suppression/order fails closed.
+function entryBenchOpen(view) {
+  const own=view.ownPublic, opp=view.opponentPublic;
+  const stadiums=[...own.stadium,...opp.stadium];
+  let capacity=5;
+  const sky=stadiums.some(p=>hasName(p,'Sky Field'));
+  const parallel=stadiums.some(p=>hasName(p,'Parallel City'));
+  if(sky||parallel){
+    const a=own.publicTurnRestrictions?.stadiumAndToolHaveNoEffectTurnsRemaining;
+    const b=opp.publicTurnRestrictions?.stadiumAndToolHaveNoEffectTurnsRemaining;
+    if(!Number.isInteger(a)||!Number.isInteger(b))return null;
+    if(a===0&&b===0){
+      if(sky&&parallel)return null;
+      if(sky)capacity=8;
+      if(parallel){
+        const ownP=own.stadium.some(p=>hasName(p,'Parallel City'));
+        const oppP=opp.stadium.some(p=>hasName(p,'Parallel City'));
+        if(ownP===oppP)return null;
+        const direction=(ownP?own:opp).stadiumDirection;
+        if(!['up','down'].includes(direction))return null;
+        if((ownP&&direction==='down')||(oppP&&direction==='up'))capacity=3;
+      }
+    }
+  }
+  return Math.max(0,capacity-countBench(own));
+}
+function maySuppress(slot,printing,ability) {
+  return hasName(slot?.printing,printing)&&
+    (!Array.isArray(slot.abilities)||abilityStatus(slot,ability)!==false);
+}
+function entryAbilityBlocked(view,radiant) {
+  const own=view.ownPublic,opp=view.opponentPublic;
+  if(view.ownTurnResources?.abilityPokemonPlayLocked===true||
+     view.ownTurnResources?.pokemonPlayLocked===true||
+     own.publicTurnRestrictions?.abilityPokemonPlayLocked===true||
+     own.publicTurnRestrictions?.pokemonPlayLocked===true)return true;
+  const stadiums=[...own.stadium,...opp.stadium];
+  const a=own.publicTurnRestrictions?.stadiumAndToolHaveNoEffectTurnsRemaining;
+  const b=opp.publicTurnRestrictions?.stadiumAndToolHaveNoEffectTurnsRemaining;
+  if(stadiums.some(p=>hasAnyName(p,['Path to the Peak','Silent Lab']))&&!(a>0||b>0))return true;
+  if(maySuppress(opp.active,'Iron Thorns ex','Initialization')||
+     maySuppress(opp.active,'Galarian Weezing','Neutralizing Gas'))return true;
+  for(const active of [own.active,opp.active]){
+    if(maySuppress(active,'Klefki','Mischievous Lock'))return true;
+    if(radiant&&maySuppress(active,'Wobbuffet','Bide Barricade'))return true;
+  }
+  return allBoard(view).some(slot=>maySuppress(slot,'Alolan Muk','Power of Alchemy')||
+    (maySuppress(slot,'Garbodor','Garbotoxin')&&(!Array.isArray(slot.tools)||slot.tools.length>0)));
+}
+function entrySupporterAvailable(view) {
+  return view.globalTurn>1&&view.ownTurnResources?.supporterPlayedTurn===0&&
+    view.ownTurnResources?.supporterPlayLocked!==true&&view.ownPublic.publicTurnRestrictions?.supporterPlayLocked!==true;
+}
+// Rank only supported root paths, not unimplemented Supporter continuations.
+function entrySupporterNeed(view,printing) {
+  if(hasName(printing,'Guzma'))return canGuzmaForAttack(view)?105:-5;
+  if(hasName(printing,'Arven')){
+    if(!boardHas(view,'Shadow Rider Calyrex V')||
+       (hasAbilityLockThreat(view)&&!ownBoard(view).some(s=>s.tools.some(t=>hasName(t,'Stealthy Hood')))))return 100;
+    return -5;
+  }
+  if(hasName(printing,"Lillie's Determination"))return view.ownPublic.deckCount>0&&
+    (view.ownPublic.handCount<=3||view.ownPublic.deckCount<=10)?90:-5;
+  return -5;
+}
+function knownShadowRiderVmaxCount(view) {
+  const revealedPrizePrintings = Array.isArray(view.ownPublic.prizeSlots)
+    ? view.ownPublic.prizeSlots.filter(slot => isText(slot?.printing))
+      .map(slot => slot.printing)
+    : [];
+  const visiblePrintings = [
+    ...ownBoard(view).map(slot => slot.printing),
+    ...view.ownHand,
+    ...view.ownPublic.discard,
+    ...(Array.isArray(view.ownPublic.lostZone) ? view.ownPublic.lostZone : []),
+    ...revealedPrizePrintings
+  ];
+  return visiblePrintings.filter(printing =>
+    hasName(printing, 'Shadow Rider Calyrex VMAX')).length;
+}
+
+// A terminal Gate line must offer at least 0.75 expected VMAX targets.
+const MIN_EXPECTED_CLIMACTIC_GATE_TARGETS = 0.75;
+
+function binomialCoefficient(n, k) {
+  if (!Number.isSafeInteger(n) || !Number.isSafeInteger(k) ||
+      n < 0 || k < 0 || k > n) return 0;
+  const count = Math.min(k, n - k);
+  let result = 1;
+  for (let index = 1; index <= count; index += 1) {
+    result = result * (n - count + index) / index;
+  }
+  return result;
+}
+
+// Expected number of VMAX cards Climactic Gate can place, capped at two.
+// The four-copy population is partitioned only across the actor's known zones,
+// deck and prizes; malformed/incomplete counts fail closed.
+function expectedClimacticGateTargets(view, maxTargets = 2) {
+  if (!Number.isSafeInteger(maxTargets) || maxTargets < 0 || maxTargets > 2) {
+    return null;
+  }
+  if (maxTargets === 0) return 0;
+  const deck = view.ownPublic.deckCount;
+  const prizeCount = view.ownPublic.prizeCount;
+  const revealedPrizeSlots = Array.isArray(view.ownPublic.prizeSlots)
+    ? view.ownPublic.prizeSlots.filter(slot => isText(slot?.printing))
+    : [];
+  const prizes = prizeCount - revealedPrizeSlots.length;
+  if (!Number.isSafeInteger(deck) || !Number.isSafeInteger(prizeCount) ||
+      deck < 0 || prizeCount < 0 || prizes < 0) return null;
+  const remaining = 4 - knownShadowRiderVmaxCount(view);
+  const hidden = deck + prizes;
+  if (remaining < 0 || remaining > hidden || hidden === 0) return null;
+  if (remaining === 0 || deck === 0) return 0;
+  const denominator = binomialCoefficient(hidden, remaining);
+  if (denominator <= 0) return null;
+  const probabilityZero = binomialCoefficient(prizes, remaining) / denominator;
+  if (maxTargets === 1) {
+    const expected = 1 - probabilityZero;
+    return Number.isFinite(expected) ? Math.max(0, Math.min(1, expected)) : null;
+  }
+  const probabilityOne = deck *
+    binomialCoefficient(prizes, remaining - 1) / denominator;
+  const expected = 2 - 2 * probabilityZero - probabilityOne;
+  return Number.isFinite(expected) ? Math.max(0, Math.min(2, expected)) : null;
+}
+
+function entryGateUseful(view) {
+  const open=entryBenchOpen(view);
+  if(!Number.isSafeInteger(open)||open<2||entryAbilityBlocked(view,true))return false;
+  const expected=expectedClimacticGateTargets(view,Math.min(2,open-1));
+  if(expected===null||expected<MIN_EXPECTED_CLIMACTIC_GATE_TARGETS)return false;
+  // Gate ends the turn; preserve a visible KO and don't replace an available
+  // attack after opening. The opening preference is provisional, not game evidence.
+  const target=view.opponentPublic.active;
+  const attacks=target?ownBoard(view).map(slot=>bestAttackForSlot(slot,view,target)).filter(Boolean):[];
+  if(attacks.some(a=>a.damage>=Math.max(1,target.hp-target.damage)))return false;
+  return view.globalTurn<=2||!attacks.some(a=>a.score>0);
+}
+function scoreClimacticGatePlay(item,view) {
+  const m=item.publicMetadata??{};
+  return m.targetSeat==='actor'&&m.targetZone==='bench'&&m.isOwnerVisible===true&&
+    hasName(item.actorPrinting,'Radiant Eternatus')&&!boardHas(view,'Radiant Eternatus')&&entryGateUseful(view)
+    ?(entryBenchOpen(view)>=3?1800:850):-Infinity;
+}
+function scoreWonderTagPlay(item,view) {
+  const m=item.publicMetadata??{};
+  if(m.targetSeat!=='actor'||m.targetZone!=='bench'||m.isOwnerVisible!==true||
+     !hasName(item.actorPrinting,'Tapu Lele-GX')||boardHas(view,'Tapu Lele-GX')||
+     entryAbilityBlocked(view,false)||!(entryBenchOpen(view)>0)||!entrySupporterAvailable(view)||
+     !(view.ownPublic.deckCount>0))return -Infinity;
+  // Evaluate after the Bench placement; don't consume another slot if a useful
+  // Supporter is already held or if it crowds out a held Radiant Gate.
+  const post={...view,ownPublic:{...view.ownPublic,handCount:Math.max(0,view.ownPublic.handCount-1)}};
+  if(view.ownHand.some(p=>entrySupporterNeed(post,p)>0))return -Infinity;
+  if(handHas(view,'Radiant Eternatus')&&entryGateUseful(view)&&entryBenchOpen(view)<=3)return -Infinity;
+  const available=["Lillie's Determination","Arven","Guzma"].some(p=>
+    entrySupporterNeed(post,p)>0&&!handHas(view,p)&&!discardHas(view,p));
+  return available?720:-Infinity;
+}
+
 function searchNeedScore(view, printing, effectName = '') {
   if (!isText(printing)) return -Infinity;
+  if(effectName==='Climactic Gate')return hasName(printing,'Shadow Rider Calyrex VMAX')?100:-5;
+  if(effectName==='Wonder Tag')return entrySupporterNeed(view,printing);
+  if(hasName(printing,'Radiant Eternatus')&&!handHas(view,'Radiant Eternatus')&&
+     !boardHas(view,'Radiant Eternatus')&&entryGateUseful(view))return 120;
   const regidrago = opponentHasRegidrago(view);
   const dragon = opponentHasDragon(view);
   const board = ownBoard(view);
@@ -526,6 +696,8 @@ function searchNeedScore(view, printing, effectName = '') {
 function discardValue(view, printing) {
   if (!isText(printing)) return 1000;
   const duplicates = view.ownHand.filter(item => item === printing).length;
+  if (hasName(printing,'Tapu Lele-GX') && !boardHas(view,'Tapu Lele-GX') &&
+      !entryAbilityBlocked(view,false)) return 700;
   if (hasName(printing, 'Battle VIP Pass') && view.globalTurn > 1) return 1;
   if (hasName(printing, 'Psychic Energy')) {
     return psychicEnergyCount(view) >= 5 ? 2 : 80;
@@ -561,6 +733,9 @@ function isItem(printing) {
 function searchCandidates(view, prompt, choices, audit) {
   const effectName = prompt.source?.effectName ?? '';
   const sourceZone = prompt.publicMetadata?.sourceZone;
+  const sourcePrinting = prompt.source?.sourcePrinting ?? '';
+  const scoringEffectName = sourceZone==='deck'&&hasName(sourcePrinting,'Tapu Lele-GX')?'Wonder Tag':
+    sourceZone==='deck'&&hasName(sourcePrinting,'Radiant Eternatus')?'Climactic Gate':effectName;
   let rows;
   if (sourceZone === 'deck' && effectName === 'Battle Compressor') {
     rows = choices.map(choice => ({
@@ -575,7 +750,7 @@ function searchCandidates(view, prompt, choices, audit) {
     }));
   } else {
     rows = choices.map(choice => ({
-      choice, score: searchNeedScore(view, choice.printing, effectName)
+      choice, score: searchNeedScore(view, choice.printing, scoringEffectName)
     }));
   }
   for (const row of rows) {
@@ -838,8 +1013,28 @@ function chooseCardOrder(view, prompt, audit) {
   return { kind: 'select-choices', tokens: ranked.map(row => row.choice.token) };
 }
 
-function chooseStartingPokemonSetup(prompt, audit) {
-  setPolicyAuditRule(audit, 'STARTING_BASICS_NATIVE_ORDER', 'NATIVE_SELECTION_INDEX_ASC');
+function openingActiveScore(printing, {lockbridge, radiantAvailable, pivotAvailable}) {
+  if (isBasicShadowRiderVPrinting(printing)) return 100;
+  if (hasName(printing, 'Wobbuffet')) {
+    if (!lockbridge) return -1000;
+    return radiantAvailable && !pivotAvailable ? 65 : 115;
+  }
+  if (hasName(printing, 'Latias ex')) return 75;
+  if (hasName(printing, 'Girafarig')) return 70;
+  if (hasName(printing, 'Mimikyu')) return 68;
+  if (hasName(printing, "Lillie's Clefairy ex")) return 55;
+  if (hasName(printing, 'Trevenant & Dusknoir-GX')) return 35;
+  if (hasName(printing, 'Marshadow')) return 30;
+  if (hasName(printing, 'Tapu Lele-GX')) return 15;
+  if (hasName(printing, 'Radiant Eternatus')) return 5;
+  if (hasName(printing, 'Dialga-GX')) return -20; // no Metal in either profile
+  return -1000;
+}
+function isSetupTrigger(printing) {
+  return hasAnyName(printing, ['Radiant Eternatus', 'Tapu Lele-GX']);
+}
+function chooseStartingPokemonSetup(view, prompt, profile, audit) {
+  setPolicyAuditRule(audit, 'STRATEGIC_STARTING_BASICS', 'SCORE_DESC_NATIVE_INDEX_ASC');
   const metadata = prompt.publicMetadata;
   if (!metadata || metadata.selectionType !== 'card-combination' ||
       metadata.sourceZone !== 'hand' || metadata.ownerSeat !== 'actor' ||
@@ -891,26 +1086,108 @@ function chooseStartingPokemonSetup(prompt, audit) {
     previousIndex = index;
   }
 
-  const selected = cardChoices.slice(0, metadata.maximumCount);
-  if (selected.length < metadata.minimumCount ||
-      (metadata.minimumCount === 0 && cardChoices.length > 0 && selected.length === 0)) {
-    return abstain('INSUFFICIENT_STARTING_POKEMON_CHOICES');
+  if (!Array.isArray(view.ownPublic?.bench) || !Array.isArray(view.ownHand)) {
+    return abstain('MISSING_PUBLIC_BENCH_FOR_SETUP');
   }
-  if (metadata.minimumCount === 0 && cardChoices.length === 0) {
-    const empty = emptyChoices[0];
-    return empty
-      ? { kind: 'select-choice', token: empty.token }
-      : abstain('NO_STARTING_POKEMON_CHOICE');
+  const initial = metadata.minimumCount === 1;
+  if (!initial && !view.ownPublic.active) {
+    return abstain('MISSING_ACTIVE_FOR_EXTRA_BENCH');
   }
-
-  // The native prompt has already filtered non-Basics through blocked indices.
-  // Preserve its order and let the pinned reducer's callback place cards only
-  // while Bench slots remain; do not impose a second capacity cap here.
-  return { kind: 'select-choices', tokens: selected.map(choice => choice.token) };
+  const visible = [...view.ownHand, ...cardChoices.map(choice => choice.printing)];
+  const bench = view.ownPublic.bench.filter(Boolean);
+  const lockbridge = profile.profileId === 'lockbridge-shadow-rider-v1';
+  const hand=view.ownHand.length?view.ownHand:cardChoices.map(c=>c.printing);
+  const hasV=visible.some(isBasicShadowRiderVPrinting);
+  const payment=hand.some(p=>!hasAnyName(p,['Radiant Eternatus','Latias ex','Float Stone','Mysterious Treasure','Quick Ball','Forest Seal Stone','Wobbuffet'])&&!isBasicShadowRiderVPrinting(p));
+  const radiantAvailable = visible.some(p => hasName(p, 'Radiant Eternatus')) ||
+    (payment&&hand.some(p=>hasAnyName(p,['Mysterious Treasure','Quick Ball']))) ||
+    (hasV&&hand.some(p=>hasAnyName(p,['Forest Seal Stone','Arven','Tapu Lele-GX'])));
+  const pivotAvailable = visible.some(p => hasAnyName(p, ['Latias ex', 'Float Stone'])) ||
+    bench.some(slot => hasName(slot.printing, 'Latias ex'));
+const directRadiant = visible.some(p=>hasName(p,'Radiant Eternatus')) ||
+  (payment&&hand.some(p=>hasAnyName(p,['Mysterious Treasure','Quick Ball']))) ||
+  (hasV&&hand.some(p=>hasAnyName(p,['Forest Seal Stone','Arven'])));
+const leleOnlyGate = hasV && visible.some(p=>hasName(p,'Tapu Lele-GX')) && !directRadiant &&
+  !hand.some(p=>hasName(p,'Sky Field'));
+const heldFloat = hand.some(p=>hasName(p,'Float Stone'));
+  const context = {lockbridge,radiantAvailable,pivotAvailable:pivotAvailable&&!(leleOnlyGate&&!heldFloat&&hasV)};
+  const nativeIndex = row => row.choice.publicMetadata.selectionIndex;
+  const ranked = cardChoices.map(choice => ({
+    choice, score: openingActiveScore(choice.printing, context)
+  })).sort((a,b) => b.score-a.score || nativeIndex(a)-nativeIndex(b));
+  if (ranked.some(row => row.score === -1000)) {
+    return abstain('UNTRUSTED_STARTING_POKEMON_CHOICE');
+  }
+  const selected = [];
+  if (initial) {
+    if (!ranked.length) return abstain('INSUFFICIENT_STARTING_POKEMON_CHOICES');
+    for (const row of ranked) recordPolicyAuditScore(audit, row.choice.token, row.score, 'STARTER_SCORE');
+    selected.push(ranked.shift().choice);
+  }
+  const activePrinting = initial ? selected[0].printing : view.ownPublic.active.printing;
+  // Keep three empty Bench slots for Radiant + two VMAX unless its trigger is already spent.
+  const radiantSpent = [activePrinting, ...bench.map(slot => slot.printing)]
+    .some(p => hasName(p, 'Radiant Eternatus'));
+  const benchLimit = radiantSpent ? 4 : leleOnlyGate ? 1 : 2;
+  const room = Math.max(0, Math.min(5-bench.length, benchLimit-bench.length,
+    metadata.maximumCount-selected.length));
+  const benchScore = printing => {
+    if (isBasicShadowRiderVPrinting(printing)) return 100;
+    if (hasName(printing, 'Latias ex') &&
+        !hasName(activePrinting,'Latias ex') &&
+        !bench.some(slot => hasName(slot.printing,'Latias ex'))) {
+      return hasName(activePrinting,'Wobbuffet') ? 120 : 80;
+    }
+    // Bench a one-Prize alternative to prevent an exposed lone starter, but never
+    // populate surplus slots with low-value targets merely because they are legal.
+    if (hasAnyName(printing,['Girafarig','Mimikyu','Marshadow','Wobbuffet'])) return 30;
+    if (hasName(printing,"Lillie's Clefairy ex")) return 20;
+    if (hasName(printing,'Trevenant & Dusknoir-GX')) return 10;
+    if (isSetupTrigger(printing)) return -100;
+    return -200;
+  };
+  const candidates = ranked.map(row=>({choice:row.choice,score:benchScore(row.choice.printing)}))
+    .sort((a,b)=>b.score-a.score||nativeIndex(a)-nativeIndex(b));
+  let placed=0;
+  for (const row of candidates) {
+    if (!initial) recordPolicyAuditScore(audit, row.choice.token,row.score,'OPTIONAL_BENCH_SCORE');
+    if (placed>=room || row.score<=0) continue;
+    if (row.score<80 && bench.length+placed>0) continue;
+    selected.push(row.choice);
+    placed++;
+  }
+  // If the sole starter is a fragile single-Prize body and there is literally no
+  // other safe Bench candidate, give up Wonder Tag rather than risk a lone-board
+  // loss. Radiant is retained instead; its setup payoff is the shared engine.
+  // On the first player's setup, no opposing turn intervenes before they can
+  // play an entry-trigger Basic from hand. Preserve Wonder Tag in that case;
+  // keep lone-board insurance when going second or turn orientation is unknown.
+  if (room>0 && bench.length+placed===0 &&
+      view.turnSeat!==view.actorSeat &&
+      hasAnyName(activePrinting,['Girafarig','Mimikyu','Marshadow'])) {
+    const lele=candidates.find(row=>hasName(row.choice.printing,'Tapu Lele-GX'));
+    if (lele) selected.push(lele.choice);
+  }
+  // Rank-26 donk exposure makes an otherwise lone Shadow Rider V too costly
+  // when a legal backup Basic is already in the setup hand. This fallback is
+  // deliberately below every positive-score Bench choice: only sacrifice an
+  // entry trigger when the alternative is entering play with exactly one body.
+  if(room>0&&bench.length+placed===0&&isBasicShadowRiderVPrinting(activePrinting)){
+    const backup=['Dialga-GX','Tapu Lele-GX','Radiant Eternatus']
+      .map(name=>candidates.find(row=>hasName(row.choice.printing,name)))
+      .find(Boolean);
+    if(backup && (view.turnSeat!==view.actorSeat ||
+        !isSetupTrigger(backup.choice.printing))) selected.push(backup.choice);
+  }
+  setPolicyAuditRule(audit, initial ? 'STRATEGIC_INITIAL_ACTIVE_AND_BENCH' :
+    'POST_BONUS_RETAIN_TRIGGERS_AND_RESERVE_BENCH', 'SCORE_DESC_NATIVE_INDEX_ASC');
+  if (selected.length < metadata.minimumCount) return abstain('INSUFFICIENT_STARTING_POKEMON_CHOICES');
+  if (selected.length===0) return {kind:'select-choice',token:emptyChoices[0].token};
+  return {kind:'select-choices',tokens:selected.map(choice=>choice.token)};
 }
 
 function chooseGoFirstSetup(prompt, audit) {
-  setPolicyAuditRule(audit, 'GO_FIRST_AFFIRMATIVE_DEFAULT', 'UNIQUE_YES_CHOICE');
+  setPolicyAuditRule(audit, 'PREDEAL_SECOND_DEFAULT', 'UNIQUE_NO_CHOICE');
   if (prompt.publicMetadata?.selectionType !== 'confirm' ||
       !Array.isArray(prompt.choices) || prompt.choices.length !== 2) {
     return abstain('BAD_GO_FIRST_SETUP_PROMPT');
@@ -924,8 +1201,8 @@ function chooseGoFirstSetup(prompt, audit) {
       yes[0].token === no[0].token) {
     return abstain('BAD_GO_FIRST_CONFIRM_CHOICES');
   }
-  // The first integration policy uses the deterministic affirmative choice.
-  return { kind: 'select-choice', token: yes[0].token };
+  // Reviewed pre-deal provisional second preference: immediate Supporter access.
+  return { kind: 'select-choice', token: no[0].token };
 }
 
 function chooseMulliganDrawSetup(prompt, audit) {
@@ -965,9 +1242,9 @@ function chooseMulliganDrawSetup(prompt, audit) {
     : abstain('NO_MULLIGAN_DRAW_OPTION');
 }
 
-function chooseEngineSetupPrompt(view, prompt, audit) {
+function chooseEngineSetupPrompt(view, prompt, audit, profile) {
   if (prompt.description === 'CHOOSE_STARTING_POKEMONS') setPolicyAuditRule(audit, 'STARTING_BASICS_NATIVE_ORDER', 'NATIVE_SELECTION_INDEX_ASC');
-  else if (prompt.description === 'GO_FIRST') setPolicyAuditRule(audit, 'GO_FIRST_AFFIRMATIVE_DEFAULT', 'UNIQUE_YES_CHOICE');
+  else if (prompt.description === 'GO_FIRST') setPolicyAuditRule(audit, 'PREDEAL_SECOND_DEFAULT', 'UNIQUE_NO_CHOICE');
   else if (prompt.description === 'WANT_TO_DRAW_CARDS') setPolicyAuditRule(audit, 'MULLIGAN_MAX_DRAW_COUNT', 'DRAW_COUNT_DESC_CHOICE_INDEX_ASC');
   if (view.phase !== 1) return abstain('UNSUPPORTED_ENGINE_SETUP_PHASE');
   if (prompt.source?.sourceKind !== 'engine' ||
@@ -978,7 +1255,7 @@ function chooseEngineSetupPrompt(view, prompt, audit) {
 
   if (prompt.promptType === 'ChooseCardsPrompt' &&
       prompt.description === 'CHOOSE_STARTING_POKEMONS') {
-    return chooseStartingPokemonSetup(prompt, audit);
+    return chooseStartingPokemonSetup(view, prompt, profile, audit);
   }
   if (prompt.promptType === 'ConfirmPrompt' &&
       prompt.description === 'GO_FIRST') {
@@ -991,13 +1268,13 @@ function chooseEngineSetupPrompt(view, prompt, audit) {
   return abstain('UNSUPPORTED_ENGINE_SETUP_PROMPT');
 }
 
-function choosePrompt(view, prompt, receipt, audit) {
+function choosePrompt(view, prompt, receipt, audit, profile) {
   if (!prompt || prompt.actingSeat !== view.actorSeat ||
       prompt.source?.classification !== 'actor-choice') {
     return abstain('UNTRUSTED_PROMPT');
   }
   if (prompt.source.sourceKind === 'engine') {
-    return chooseEngineSetupPrompt(view, prompt, audit);
+    return chooseEngineSetupPrompt(view, prompt, audit, profile);
   }
   if (prompt.source.sourceKind !== 'card-effect') {
     return abstain('UNTRUSTED_PROMPT_SOURCE');
@@ -1033,6 +1310,8 @@ function scoreBasicPlay(item, view) {
   const metadata = item.publicMetadata ?? {};
   if (metadata.targetSeat !== 'actor' || metadata.targetZone !== 'bench') return -Infinity;
   const printing = item.actorPrinting ?? '';
+  if(hasName(printing,'Tapu Lele-GX'))return scoreWonderTagPlay(item,view);
+  if(hasName(printing,'Radiant Eternatus'))return -Infinity; // terminal root below
   if (hasName(printing, 'Shadow Rider Calyrex V') &&
       !hasName(printing, 'VMAX') &&
       !boardHas(view, 'Shadow Rider Calyrex V')) return 1000;
@@ -1113,10 +1392,12 @@ function scoreTrainerPlay(item, view, receipt) {
   if (hasName(name, 'Fog Crystal') &&
       (!boardHas(view, 'Shadow Rider Calyrex V') || psychicEnergyCount(view) < 3)) return 820;
   if (hasName(name, 'Mysterious Treasure') && hasDiscardableHand(view, 1) &&
-      (opponentHasRegidrago(view) || !boardHas(view, 'Shadow Rider Calyrex V'))) return 800;
+      (opponentHasRegidrago(view) || !boardHas(view, 'Shadow Rider Calyrex V') ||
+        (!handHas(view,'Radiant Eternatus') && !boardHas(view,'Radiant Eternatus') && entryGateUseful(view)))) return 800;
   if (hasName(name, 'Quick Ball') && hasDiscardableHand(view, 1) &&
       (!boardHas(view, 'Shadow Rider Calyrex V') ||
-       (opponentHasRegidrago(view) && !boardHas(view, 'Mimikyu')))) return 790;
+       (opponentHasRegidrago(view) && !boardHas(view, 'Mimikyu')) ||
+        (!handHas(view,'Radiant Eternatus') && !boardHas(view,'Radiant Eternatus') && entryGateUseful(view)))) return 790;
   if (hasName(name, 'Ultra Ball') && hasDiscardableHand(view, 2) &&
       boardHas(view, 'Shadow Rider Calyrex V') &&
       !boardHas(view, 'Shadow Rider Calyrex VMAX')) return 780;
@@ -1172,7 +1453,7 @@ function chooseRetreat(view, items, audit) {
       continue;
     }
     const improvement = attack.score - (current?.score ?? 0);
-    const score = attack.score + improvement;
+    const score = improvement;
     recordPolicyAuditScore(audit, item.token, score, 'RETREAT_SCORE_NOT_FINITE');
     if (score > (best?.score ?? -Infinity)) best = { item, score };
   }
@@ -1203,6 +1484,14 @@ function chooseRoot(view, request, audit) {
   if (scoredPlays.length > 0) {
     setPolicyAuditRule(audit, 'ROOT_PLAY_MAX_COMPONENT_SCORE', 'SCORE_DESC_TOKEN_ASC');
     return { kind: 'select-action', token: scoredPlays[0].item.token };
+  }
+
+  const gate=plays.map(item=>({item,score:scoreClimacticGatePlay(item,view)}))
+    .filter(row=>Number.isFinite(row.score)).sort((a,b)=>b.score-a.score||a.item.token.localeCompare(b.item.token))[0];
+  if(gate){
+    recordPolicyAuditScore(audit, gate.item.token,gate.score,'CLIMACTIC_GATE_TERMINAL_SETUP');
+    setPolicyAuditRule(audit, 'ROOT_CLIMACTIC_GATE_TERMINAL_SETUP','SCORE_DESC_TOKEN_ASC');
+    return {kind:'select-action',token:gate.item.token};
   }
 
   const retreat = chooseRetreat(view, items, audit);
@@ -1272,7 +1561,7 @@ function createPolicy({ role, seat, policyVersion, config }) {
     }
     if (request.prompt && view.decisionKind === 'owner-prompt' &&
         request.prompt.actingSeat === seat) {
-      return choosePrompt(view, request.prompt, request.publicEventReceipt, audit);
+      return choosePrompt(view, request.prompt, request.publicEventReceipt, audit, config);
     }
     return abstain('DECISION_KIND_MISMATCH');
   }

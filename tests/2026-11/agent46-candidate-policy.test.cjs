@@ -555,119 +555,63 @@ function drawOption(token, choiceIndex, drawCount) {
   };
 }
 
-test('phase-one starting-Pokémon prompts select all legal Basics in native order for both seats', () => {
-  for (const seat of [0, 1]) {
-    const initial = engineSetupRequest(seat, {
-      promptType: 'ChooseCardsPrompt',
-      description: 'CHOOSE_STARTING_POKEMONS',
-      choices: [
-        setupBasicChoice('basic-0', 0, 'Shadow Rider Calyrex V CRE'),
-        setupBasicChoice('basic-2', 2, 'Mimikyu GRI'),
-        setupBasicChoice('basic-4', 4, 'Latias ex SSP')
-      ],
-      publicMetadata: startingPokemonMetadata(1, 6)
-    });
-    assert.deepEqual(evaluate(initial), {
-      kind: 'select-choices',
-      tokens: ['basic-0', 'basic-2', 'basic-4']
-    });
-
-    const optionalBench = engineSetupRequest(seat, {
-      promptType: 'ChooseCardsPrompt',
-      description: 'CHOOSE_STARTING_POKEMONS',
-      choices: [
-        setupBasicChoice('new-basic-1', 1, 'Lillie\'s Clefairy ex JTG'),
-        setupBasicChoice('new-basic-3', 3, 'Mimikyu GRI'),
-        setupBasicChoice('new-basic-5', 5, 'Latias ex SSP'),
-        { token: 'empty', kind: 'empty-selection', label: 'Choose no items' }
-      ],
-      publicMetadata: startingPokemonMetadata(0, 2),
-      active: pokemon({ printing: 'Active Basic', name: 'Active Basic' })
-    });
-    assert.deepEqual(evaluate(optionalBench), {
-      kind: 'select-choices',
-      tokens: ['new-basic-1', 'new-basic-3']
-    });
-
-    // The engine sets the repeated prompt's maximum to newBasics.length, not
-    // to the five empty Bench slots. Its callback places only those that fit.
-    const wideOptionalBench = engineSetupRequest(seat, {
-      promptType: 'ChooseCardsPrompt',
-      description: 'CHOOSE_STARTING_POKEMONS',
-      choices: [
-        setupBasicChoice('wide-0', 0, 'Basic 0'),
-        setupBasicChoice('wide-1', 1, 'Basic 1'),
-        setupBasicChoice('wide-2', 2, 'Basic 2'),
-        setupBasicChoice('wide-3', 3, 'Basic 3'),
-        setupBasicChoice('wide-4', 4, 'Basic 4'),
-        setupBasicChoice('wide-5', 5, 'Basic 5'),
-        setupBasicChoice('wide-6', 6, 'Basic 6'),
-        { token: 'wide-empty', kind: 'empty-selection', label: 'Choose no items' }
-      ],
-      publicMetadata: startingPokemonMetadata(0, 12),
-      active: pokemon({ printing: 'Active Basic', name: 'Active Basic' }),
-      bench: [
-        pokemon({ printing: 'Bench 1', name: 'Bench 1' }),
-        pokemon({ printing: 'Bench 2', name: 'Bench 2' }),
-        pokemon({ printing: 'Bench 3', name: 'Bench 3' })
-      ]
-    });
-    assert.deepEqual(evaluate(wideOptionalBench), {
-      kind: 'select-choices',
-      tokens: ['wide-0', 'wide-1', 'wide-2', 'wide-3', 'wide-4', 'wide-5', 'wide-6']
-    });
-
-    const noOptionalBasics = engineSetupRequest(seat, {
-      promptType: 'ChooseCardsPrompt',
-      description: 'CHOOSE_STARTING_POKEMONS',
-      choices: [
-        { token: 'empty-only', kind: 'empty-selection', label: 'Choose no items' }
-      ],
-      publicMetadata: startingPokemonMetadata(0, 0),
-      active: pokemon({ printing: 'Active Basic', name: 'Active Basic' })
-    });
-    assert.deepEqual(evaluate(noOptionalBasics), {
-      kind: 'select-choice',
-      token: 'empty-only'
-    });
-
-    const fullBench = engineSetupRequest(seat, {
-      promptType: 'ChooseCardsPrompt',
-      description: 'CHOOSE_STARTING_POKEMONS',
-      choices: [
-        setupBasicChoice('unplaceable-0', 0, 'New Basic A'),
-        setupBasicChoice('unplaceable-1', 1, 'New Basic B'),
-        { token: 'full-bench-empty', kind: 'empty-selection', label: 'Choose no items' }
-      ],
-      publicMetadata: startingPokemonMetadata(0, 2),
-      active: pokemon({ printing: 'Active Basic', name: 'Active Basic' }),
-      bench: [
-        pokemon({ printing: 'Bench 1', name: 'Bench 1' }),
-        pokemon({ printing: 'Bench 2', name: 'Bench 2' }),
-        pokemon({ printing: 'Bench 3', name: 'Bench 3' }),
-        pokemon({ printing: 'Bench 4', name: 'Bench 4' }),
-        pokemon({ printing: 'Bench 5', name: 'Bench 5' })
-      ]
-    });
-    assert.deepEqual(evaluate(fullBench), {
-      kind: 'select-choices',
-      tokens: ['unplaceable-0', 'unplaceable-1']
-    });
+test('trigger-aware setup preserves Radiant and Lele with a safe backup, both profiles and seats', () => {
+  for(const profile of PROFILE_CONFIGS)for(const seat of [0,1]){
+    const active=pokemon({printing:'Shadow Rider Calyrex V CRE',name:'Shadow Rider Calyrex V',subtypes:['Basic','V']});
+    const mk=(choices,min,max,extras={})=>engineSetupRequest(seat,{promptType:'ChooseCardsPrompt',
+      description:'CHOOSE_STARTING_POKEMONS',choices,publicMetadata:startingPokemonMetadata(min,max),...extras});
+    const radiant=setupBasicChoice('radiant',0,'Radiant Eternatus CRZ');
+    const lele=setupBasicChoice('lele',1,'Tapu Lele-GX GRI');
+    const v=setupBasicChoice('v',2,active.printing);
+    const dialga=setupBasicChoice('dialga',3,'Dialga-GX UPR');
+    const latias=setupBasicChoice('latias',4,'Latias ex SSP');
+    const empty={token:'empty',kind:'empty-selection',label:'Choose no items'};
+    assert.deepEqual(evaluate(mk([radiant,lele,v,dialga],1,6),profile),{kind:'select-choices',tokens:['v','dialga']});
+    assert.deepEqual(evaluate(mk([radiant,lele,v,latias],1,6),profile),{kind:'select-choices',tokens:['v','latias']});
+    assert.deepEqual(evaluate(mk([radiant,lele,latias,empty],0,3,{active}),profile),{kind:'select-choices',tokens:['latias']});
+    assert.deepEqual(evaluate(mk([radiant,lele,empty],0,2,{active,bench:[pokemon({printing:'Latias ex SSP',name:'Latias ex'})]}),profile),{kind:'select-choice',token:'empty'});
+    assert.deepEqual(evaluate(mk([radiant,lele,v],1,6),profile),{kind:'select-choices',tokens:['v','lele']});
+    assert.deepEqual(evaluate(mk([radiant,lele,empty],0,2,{active,bench:Array(5).fill(pokemon({printing:'Mimikyu GRI',name:'Mimikyu'}))}),profile),{kind:'select-choice',token:'empty'});
+    assert.deepEqual(evaluate(mk([empty],0,0,{active}),profile),{kind:'select-choice',token:'empty'});
   }
 });
 
-test('phase-one GO_FIRST prompt deterministically selects Yes for either physical seat', () => {
-  for (const seat of [0, 1]) {
-    const req = engineSetupRequest(seat, {
-      promptType: 'ConfirmPrompt',
-      description: 'GO_FIRST',
-      choices: [
-        { token: 'yes', kind: 'confirm', label: 'Yes' },
-        { token: 'no', kind: 'confirm', label: 'No' }
-      ],
-      publicMetadata: { selectionType: 'confirm' }
-    });
-    assert.deepEqual(evaluate(req), { kind: 'select-choice', token: 'yes' });
+test('phase-one GO_FIRST provisionally selects second for both profiles and seats', () => {
+  for(const profile of PROFILE_CONFIGS)for(const seat of [0,1]){
+    const req=engineSetupRequest(seat,{promptType:'ConfirmPrompt',description:'GO_FIRST',
+      choices:[{token:'yes',kind:'confirm',label:'Yes'},{token:'no',kind:'confirm',label:'No'}],
+      publicMetadata:{selectionType:'confirm'}});
+    assert.deepEqual(evaluate(req,profile),{kind:'select-choice',token:'no'});
+  }
+});
+
+test('entry engines root and source-bound continuation, both frozen profiles and seats', () => {
+  for(const profile of PROFILE_CONFIGS)for(const seat of [0,1]){
+    const active=pokemon({printing:'Shadow Rider Calyrex V CRE',name:'Shadow Rider Calyrex V',subtypes:['Basic','V']});
+    const foe=pokemon({printing:'Regidrago V SIT',name:'Regidrago V',types:['Dragon'],subtypes:['Basic','V']});
+    const radiant='Radiant Eternatus CRZ 105',lele='Tapu Lele-GX GRI 60';
+    const root=(view,printing)=>request(seat,view,{actions:[
+      {token:'entry',kind:'play-card',actorPrinting:printing,publicMetadata:{targetSeat:'actor',targetZone:'bench',targetIndex:0,isOwnerVisible:true}},
+      {token:'pass',kind:'pass'}]});
+    let view=observation(seat,{active,opponentActive:foe,ownHand:[radiant],globalTurn:2});
+    assert.deepEqual(evaluate(root(view,radiant),profile),{kind:'select-action',token:'entry'});
+    const locked={...view,opponentPublic:{...view.opponentPublic,stadium:['Silent Lab PRC']}};
+    assert.deepEqual(evaluate(root(locked,radiant),profile),{kind:'select-action',token:'pass'});
+    const benchFull={...view,ownPublic:{...view.ownPublic,bench:Array(4).fill(pokemon({printing:'Mimikyu GRI',name:'Mimikyu'}))}};
+    assert.deepEqual(evaluate(root(benchFull,radiant),profile),{kind:'select-action',token:'pass'});
+    const gate=cardPrompt(seat,view,{sourcePrinting:radiant,effectName:'Climactic Gate',
+      printings:['Shadow Rider Calyrex VMAX CRE 75','Shadow Rider Calyrex VMAX CRE 75'],minimumCount:1,maximumCount:2});
+    assert.deepEqual(evaluate(gate,profile),{kind:'select-choices',tokens:['card-0','card-1']});
+    view=observation(seat,{active,opponentActive:foe,ownHand:[lele],globalTurn:2});
+    assert.deepEqual(evaluate(root(view,lele),profile),{kind:'select-action',token:'entry'});
+    const used={...view,ownTurnResources:{...view.ownTurnResources,supporterPlayedTurn:1}};
+    assert.deepEqual(evaluate(root(used,lele),profile),{kind:'select-action',token:'pass'});
+    assert.deepEqual(evaluate(root({...view,globalTurn:1},lele),profile),{kind:'select-action',token:'pass'});
+    const held=observation(seat,{active,opponentActive:foe,ownHand:[lele,"Lillie's Determination MEG"],globalTurn:2});
+    assert.deepEqual(evaluate(root(held,lele),profile),{kind:'select-action',token:'pass'});
+    const wonder=cardPrompt(seat,view,{sourcePrinting:lele,effectName:'Wonder Tag',
+      printings:['Acerola BUS',"Lillie's Determination MEG",'Guzma BUS']});
+    assert.deepEqual(evaluate(wonder,profile),{kind:'select-choices',tokens:['card-1']});
   }
 });
 
@@ -963,8 +907,8 @@ test('candidate rule-selected setup choices carry no fabricated numeric score', 
     role: 'candidate', seat: 0, policyVersion: POLICY_VERSION, config: DEFAULT_PROFILE_CONFIG
   });
   const audited = policy.decideWithAudit(req);
-  assert.deepEqual(audited.decision, { kind: 'select-choice', token: 'yes' });
-  const selected = audited.policyAudit.evaluations.find(row => row.token === 'yes');
+  assert.deepEqual(audited.decision, { kind: 'select-choice', token: 'no' });
+  const selected = audited.policyAudit.evaluations.find(row => row.token === 'no');
   assert.equal(selected.status, 'rule-selected');
   assert.equal(selected.score, null);
   assert.equal(selected.reasonCode, 'SELECTED_BY_POLICY_RULE');
