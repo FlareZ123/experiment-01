@@ -6,7 +6,7 @@ function makeCandidate(base,relay){
  function add(name,set,number,category){c.cards.push({name,count:1,category,printing:{set,number,language:"en"}})}
  remove("VS Seeker");remove("Quick Ball");add("Gengar & Mimikyu-GX","TEU","53","Pokémon");add("Tag Call","CEC","206","Trainer");
  if(relay){remove("Shadow Rider Calyrex V");add("Mew","FCO","29","Pokémon")}
- const e=c.cards.find(x=>x.name==="Psychic Energy");e.name="Basic Psychic Energy";e.printing={set:"CRE",number:"232",language:"en"};
+ const e=c.cards.find(x=>x.name==="Psychic Energy");e.name="Psychic Energy";e.printing={set:"CRE",number:"232",language:"en"};
  c.category_counts=Object.fromEntries(["Pokémon","Trainer","Energy"].map(k=>[k,c.cards.filter(x=>x.category===k).reduce((a,x)=>a+x.count,0)]));
  c.label=relay?"agent48-mew-relay-lockbridge-v1":"agent48-direct-horror-lockbridge-control-v1";
  c.player="Agent 48 development candidate";c.archetype=relay?"Shadow Rider / Memories of Dawn / Horror House":"Shadow Rider / Horror House control";
@@ -77,7 +77,7 @@ function screen(decks, trials=10000, seed=48301126) {
  check(!fixture([E,C],[],[G],M,G,true,false),"Tag Call cannot search prizes");
  check(fixture([E,V],[],[],M,V,true,false),"Mew Shadow Mist");
  check(!fixture([E],[],[],M,V,true,false),"Mew needs a source");
- const results={seed,trials,fixtureCount:12,setupPriority:["Mew","Shadow Rider V","Gengar & Mimikyu-GX","Latias ex","Trevenant & Dusknoir-GX","other Basic"],scope:"Optimistic restricted T1 going-second attack existence with deck/prize oracle for search choices; no supporter, FSS, opposing disruption, extra mulligan cards, or game outcomes.",decks:{}};
+ const results={seed,trials,fixtureCount:12,setupPriority:["Mew","Gengar & Mimikyu-GX","Shadow Rider V","Latias ex","Trevenant & Dusknoir-GX","other Basic"],scope:"Optimistic restricted T1 going-second attack existence with deck/prize oracle for search choices; no supporter, FSS, opposing disruption, extra mulligan cards, or game outcomes.",decks:{}};
  for(const [label,deck] of Object.entries(decks)){
   const slots=toSlots(deck);if(slots.length!==60)throw Error(label+" not 60");
   const rand=rng(seed);
