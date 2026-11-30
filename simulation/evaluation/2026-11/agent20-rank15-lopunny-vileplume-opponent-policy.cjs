@@ -148,7 +148,11 @@ function applyTypedWeaknessResistance(base,target,attackerType) {
     const val=String(row?.value??'');
     const mul=/^[x×*]([2-9])$/.exec(val);
     const plus=/^\+([1-9]\d*)$/.exec(val);
-    if(mul)damage*=Number(mul[1]);
+    // Native actor projection emits explicit null for ordinary omitted x2;
+    // its typed successor emits numeric 2. Missing/unknown values still fail.
+    if(row&&typeof row==='object'&&Object.prototype.hasOwnProperty.call(row,'value')&&
+       (row.value===null||row.value===2))damage*=2;
+    else if(mul)damage*=Number(mul[1]);
     else if(plus)damage+=Number(plus[1]);
     else return null;
   }
@@ -1328,6 +1332,45 @@ function bunnelbyAttritionAction(items,o) {
   if(burrow&&Number.isSafeInteger(oppDeck)&&oppDeck>0)return burrow;
   return rototiller&&meaningfulDiscard?rototiller:null;
 }
+// A second Barrage attack is a mandatory offered-choice prompt, not
+// another root AttackAction. Require trusted host source provenance.
+function barrageSource(request) {
+  const p=request.prompt,s=p?.source,active=request.observation?.ownPublic?.active;
+  return s?.sourceKind==='card-effect'&&
+    ['Barrage','Omega Barrage','Ω Barrage'].includes(s.effectName)&&
+    has(active,P.bunnelby)&&s.sourcePrinting===txt(active);
+}
+function omegaBarrageAttackPrompt(request) {
+  const p=request.prompt,o=request.observation,own=o.ownPublic,active=own.active;
+  if(!barrageSource(request)||p.promptType!=='ChooseAttackPrompt'||
+     p.publicMetadata?.selectionType!=='attack'||
+     attachedEnergyUnits(active,o)<1)
+    return abstain('UNSUPPORTED_BARRAGE_ATTACK_SOURCE');
+  const tool=arr(active.tools).find(c=>has(c,P.tmEvolution));
+  // Current projector uses collection-level "mixed" for board+tool.
+  // Require the actual visible actor-owned printing and exact attack name.
+  const find=(printing,name,zone)=>arr(p.choices).find(c=>{
+    const m=c.publicMetadata??{};
+    return c.kind==='attack'&&typeof c.token==='string'&&c.token.length>0&&
+      txt(c)===printing&&m.sourceAttack===name&&m.ownerSeat==='actor'&&
+      m.isOwnerVisible===true&&[zone,'mixed'].includes(m.sourceZone)&&
+      Number.isSafeInteger(m.choiceIndex)&&m.choiceIndex>=0;
+  });
+  const burrow=find(txt(active),'Burrow','board');
+  const roto=find(txt(active),'Rototiller','board');
+  const evo=tool&&!toolEffectsSuppressed(o)&&
+    !arr(o.opponentPublic?.active?.tools).some(c=>/^Tool Jammer(?: |$)/i.test(txt(c)))?
+    find(txt(tool),'Evolution','tool'):null;
+  const theirDeck=o.opponentPublic?.deckCount,ourDeck=own.deckCount;
+  const canRecover=arr(own.discard).length>0;
+  const choice=(theirDeck===1&&burrow)||
+    (Number.isSafeInteger(ourDeck)&&ourDeck<=1&&canRecover&&roto)||
+    (evo&&k1EvoTarget(o)&&evo)||
+    (Number.isSafeInteger(theirDeck)&&theirDeck>0&&burrow)||
+    (canRecover&&roto);
+  if(choice)return {kind:'select-choice',token:choice.token};
+  return abstain('NO_SUPPORTED_BARRAGE_ATTACK');
+}
 function omegaBarragePrompt(request) {
   const p=request.prompt,m=p.publicMetadata??{},o=request.observation;
   if(p.promptType!=='ConfirmPrompt'||m.selectionType!=='confirm'||
@@ -1581,6 +1624,10 @@ function createPolicy({role,seat,policyVersion,config}) {
         !Array.isArray(request.observation?.ownHand))
       return abstain('ROLE_SEAT_OBSERVATION_MISMATCH');
     if(request.prompt!==null){
+      if(request.prompt?.promptType==='ChooseAttackPrompt'&&barrageSource(request))
+        return omegaBarrageAttackPrompt(request);
+      if(request.prompt?.promptType==='ConfirmPrompt'&&barrageSource(request))
+        return omegaBarragePrompt(request);
       if(has(request.prompt?.source?.sourcePrinting,P.poffin))return poffinPrompt(request);
       if(has(request.prompt?.source?.sourcePrinting,P.fan))return fanCallPrompt(request);
       if(has(request.prompt?.source?.sourcePrinting,P.pidgeot))return quickSearchPrompt(request);
