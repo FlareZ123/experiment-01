@@ -5,13 +5,16 @@ const zlib = require('node:zlib');
 const cp = require('node:child_process');
 const {resolveManifest} = require('../resolve-field.cjs');
 const {runMatch} = require('../headless.cjs');
-const {installOpeningPressurePolicy}=require('./agent48-opening-pressure-policy.cjs');
+const pressureV1=require('./agent48-opening-pressure-policy.cjs');
+const pressureV2=require('./agent48-opening-pressure-v2.cjs');
 
 const root = path.resolve(__dirname, '../../..');
 const files = {
   lockbridge: 'results/aichi-2026/2026-11/agent31-lockbridge-shadow-rider-v1.json',
   direct: 'results/aichi-2026/2026-11/agent48-direct-horror-lockbridge-control-v1.json',
-  relay: 'results/aichi-2026/2026-11/agent48-mew-relay-lockbridge-v1.json'
+  relay: 'results/aichi-2026/2026-11/agent48-mew-relay-lockbridge-v1.json',
+  wall1: 'results/aichi-2026/2026-11/agent48-safeguard-1-lockbridge-v1.json',
+  wall2: 'results/aichi-2026/2026-11/agent48-safeguard-2-lockbridge-v1.json'
 };
 const read = file => JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
 const git = args => cp.execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
@@ -24,10 +27,13 @@ function resolveOne(deck, label) {
   return resolved;
 }
 
-function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/agent48-mew-relay',arms=Object.keys(files),pressurePolicy=false}={}) {
+function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/agent48-mew-relay',arms=Object.keys(files),pressurePolicy=false,captureTrace=true}={}) {
   if(![0,1].includes(seat)||!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff||
      !Number.isSafeInteger(maxActions)||maxActions<1||maxActions>1200)
     throw new Error('Invalid bounded panel parameters');
+  if(![false,true,'v1','v2'].includes(pressurePolicy))throw new Error('Unknown policy');
+  const policyName=pressurePolicy===true?'v1':pressurePolicy;
+  const pressure=policyName==='v2'?pressureV2:pressureV1;
   fs.mkdirSync(outDir,{recursive:true});
   const field=read('results/aichi-2026/full-decklists.json');
   const source=field.decks.find(d=>d.rank===rank);
@@ -38,7 +44,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
   if(pin!==actualPin)throw new Error('Submodule does not match research gitlink');
   const outcomes=[];
   const metadata={evidenceClass:'developmental generic-bot games, not competitive inference',
-    researchSha:git(['rev-parse','HEAD']),twinleafGitlink:pin,rank,seed,candidateSeat:seat,maxActions,arms,pressurePolicy};
+    researchSha:git(['rev-parse','HEAD']),twinleafGitlink:pin,rank,seed,candidateSeat:seat,maxActions,arms,pressurePolicy,captureTrace};
   for(const arm of arms) {
     if(!files[arm])throw new Error('Unknown arm '+arm);
     const label=arm+'-rank'+rank+'-seed'+seed+'-seat'+seat;
@@ -71,14 +77,14 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
         visiblePlayLockBasicBenchFallback:true,
         captureStartingBoard:true,
         captureDecisionTrace:true,
-        captureFullStateTrace:true,
+        captureFullStateTrace:captureTrace,
         fullStateTraceLimits:{maxSteps:maxActions,maxDepth:64,maxNodes:50000},
         capturePublicAttackTransitions:true,
         captureFinalPublicBoard:true,
         captureHorrorHouseRootResolution:true,
         capturePoltergeistEffectTrace:true,
         ...(pressurePolicy?{onRootAgentsCreated:agents=>{
-          pressureAudit=installOpeningPressurePolicy(agents[seat],seat,candidate.cardIds);
+          pressureAudit=pressure.installOpeningPressurePolicy(agents[seat],seat,candidate.cardIds);
         }}:{})
       };
       const game=runMatch(opts);
@@ -90,7 +96,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
         fs.writeFileSync(path.join(outDir,label+'.trace.json.gz'),zlib.gzipSync(JSON.stringify(fullStateTrace)));
       record={...record,finished:game.finished,endReason:game.endReason,
         winnerRaw:game.winner,turns:game.turns,actions:game.actions,firstTurnSlot:game.firstTurnSlot,
-        policy:game.policy+(pressurePolicy?'+Agent48OpeningPressure-v1@seat'+seat:''),pressureAudit,deckHashes:game.deckHashes,
+        policy:game.policy+(pressurePolicy?'+Agent48OpeningPressure-'+policyName+'@seat'+seat:''),pressureAudit,deckHashes:game.deckHashes,
         resolvedCandidateMods:candidate.modifications,resolvedOpponentMods:opponent.modifications,
         traceComplete:fullStateTrace?.complete??false,traceSteps:fullStateTrace?.stepCount??null,
         traceErrors:[game.fullStateTraceCaptureError,game.fullStateTracePublicBoardError,game.fullStateTraceHumanSummaryError].filter(Boolean),
@@ -115,8 +121,8 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
   return {...metadata,outcomes};
 }
 if(require.main===module){
-  const [rank,seed,seat,cap,arms,pressure]=process.argv.slice(2);
+  const [rank,seed,seat,cap,arms,pressure,trace]=process.argv.slice(2);
   runPanel({rank:Number(rank||6),seed:Number(seed||20261130),seat:Number(seat||0),
-    maxActions:Number(cap||450),arms:arms?arms.split(','):Object.keys(files),pressurePolicy:pressure==='true'});
+    maxActions:Number(cap||450),arms:arms?arms.split(','):Object.keys(files),pressurePolicy:pressure==='true'?'v1':pressure==='v2'?'v2':pressure==='v1'?'v1':false,captureTrace:trace!=='false'});
 }
 module.exports={runPanel};
