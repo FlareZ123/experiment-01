@@ -786,7 +786,8 @@ test('pinned five-item exact-print canPlay tri-state rejects only false and dele
     {name:'VS Seeker',fullName:'VS Seeker PHF 109',set:'PHF',number:'109'},
     {name:'Unfair Stamp',fullName:'Unfair Stamp TWM 165',set:'TWM',number:'165'},
     {name:'Field Blower',fullName:'Field Blower GRI 125',set:'GRI',number:'125'},
-    {name:'Night Stretcher',fullName:'Night Stretcher SFA 61',set:'SFA',number:'61'}
+    {name:'Night Stretcher',fullName:'Night Stretcher SFA 61',set:'SFA',number:'61'},
+    {name:'Night Stretcher',fullName:'Night Stretcher ASC',set:'ASC',number:'196'}
   ];
   for(const printing of printings){
     for(const predicateResult of [false,true,undefined]){

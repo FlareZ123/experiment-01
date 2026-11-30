@@ -269,7 +269,8 @@ const ITEM_CAN_PLAY_PREFLIGHT_PRINTS=Object.freeze({
 });
 
 function isScopedItemCanPlayPreflightPrinting(card){
-  const specification=ITEM_CAN_PLAY_PREFLIGHT_PRINTS[card?.name];
+  const specifications=card?.name==='Night Stretcher'?[ITEM_CAN_PLAY_PREFLIGHT_PRINTS[card.name],{number:'196',setAliases:['asc','ascended heroes']}]:[ITEM_CAN_PLAY_PREFLIGHT_PRINTS[card?.name]];
+  const specification=specifications.find(spec=>spec&&[card.number,card.setNumber].some(n=>String(n)===spec.number));
   if(!specification)return false;
   const numbers=[card.number,card.setNumber].filter(value=>value!==undefined&&value!==null)
     .map(value=>String(value));
