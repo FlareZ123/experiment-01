@@ -601,6 +601,27 @@ function scoreWonderTagPlay(item,view) {
   return available?720:-Infinity;
 }
 
+
+/* Two independent Shadow Rider lines give repeatable draw/acceleration and
+ * resilience to an attacker KO. Count actual Basics separately from VMAX;
+ * never let an already evolved Pokemon masquerade as an evolution target.
+ * This is a conservative two-line development target, not a proven optimum. */
+function shadowRiderDevelopment(view) {
+  const board = ownBoard(view);
+  const basics = board.filter(slot => isBasicShadowRiderVPrinting(slot.printing)).length;
+  const vmax = board.filter(slot => hasName(slot.printing, 'Shadow Rider Calyrex VMAX')).length;
+  const heldBasics = view.ownHand.filter(isBasicShadowRiderVPrinting).length;
+  const heldVmax = view.ownHand.filter(p => hasName(p, 'Shadow Rider Calyrex VMAX')).length;
+  const open = entryBenchOpen(view);
+  const reserveGate = handHas(view,'Radiant Eternatus') &&
+    !boardHas(view,'Radiant Eternatus') && entryGateUseful(view) && open <= 3;
+  const canBench = Number.isSafeInteger(open) && open > 0 && !reserveGate;
+  return { basics, vmax, heldBasics, heldVmax, canBench,
+    needBasic: canBench && basics + vmax + heldBasics < 2,
+    needVmax: basics > heldVmax && vmax + heldVmax < 2,
+    playBasic: canBench && basics + vmax < 2 };
+}
+
 function searchNeedScore(view, printing, effectName = '') {
   if (!isText(printing)) return -Infinity;
   if(effectName==='Climactic Gate')return hasName(printing,'Shadow Rider Calyrex VMAX')?100:-5;
@@ -610,8 +631,7 @@ function searchNeedScore(view, printing, effectName = '') {
   const regidrago = opponentHasRegidrago(view);
   const dragon = opponentHasDragon(view);
   const board = ownBoard(view);
-  const hasShadowV = board.some(slot => hasName(slot.printing, 'Shadow Rider Calyrex V'));
-  const hasShadowVmax = board.some(slot => hasName(slot.printing, 'Shadow Rider Calyrex VMAX'));
+  const development = shadowRiderDevelopment(view);
   const hasMimikyu = board.some(slot => hasName(slot.printing, 'Mimikyu'));
   const hasClefairy = board.some(slot => hasName(slot.printing, "Lillie's Clefairy ex"));
   const hasLatias = board.some(slot => hasName(slot.printing, 'Latias ex'));
@@ -626,11 +646,11 @@ function searchNeedScore(view, printing, effectName = '') {
     return -5;
   }
   if (hasName(printing, 'Shadow Rider Calyrex VMAX')) {
-    if (hasShadowV && !hasShadowVmax && !handHas(view, 'Shadow Rider Calyrex VMAX')) return 94;
+    if (development.needVmax) return development.vmax === 0 ? 94 : 93;
     return -5;
   }
   if (hasName(printing, 'Shadow Rider Calyrex V')) {
-    if (!hasShadowV && !hasShadowVmax && !handHas(view, 'Shadow Rider Calyrex V')) return 100;
+    if (development.needBasic) return development.basics + development.vmax === 0 ? 100 : 91;
     return -5;
   }
   if (hasName(printing, "Lillie's Clefairy ex")) {
@@ -645,7 +665,7 @@ function searchNeedScore(view, printing, effectName = '') {
     return psychicEnergyCount(view) < 5 ? 45 : 5;
   }
   if (hasName(printing, 'Fog Crystal')) {
-    return (!hasShadowV && !hasShadowVmax) || psychicEnergyCount(view) < 3 ? 60 : 10;
+    return development.needBasic || psychicEnergyCount(view) < 3 ? 60 : 10;
   }
   if (hasName(printing, 'Stealthy Hood')) {
     const lock = allBoard(view).some(slot =>
@@ -1422,9 +1442,10 @@ function scoreBasicPlay(item, view) {
   const printing = item.actorPrinting ?? '';
   if(hasName(printing,'Tapu Lele-GX'))return scoreWonderTagPlay(item,view);
   if(hasName(printing,'Radiant Eternatus'))return -Infinity; // terminal root below
-  if (hasName(printing, 'Shadow Rider Calyrex V') &&
-      !hasName(printing, 'VMAX') &&
-      !boardHas(view, 'Shadow Rider Calyrex V')) return 1000;
+  if (isBasicShadowRiderVPrinting(printing)) {
+    const development = shadowRiderDevelopment(view);
+    if (development.playBasic) return development.basics + development.vmax === 0 ? 1000 : 940;
+  }
   if (hasName(printing, 'Mimikyu') && opponentHasRegidrago(view) &&
       !boardHas(view, 'Mimikyu')) return 950;
   if (hasName(printing, "Lillie's Clefairy ex") && opponentHasDragon(view) &&
@@ -1439,7 +1460,7 @@ function scoreBasicPlay(item, view) {
 
 function scoreEvolutionPlay(item) {
   if (hasName(item.actorPrinting, 'Shadow Rider Calyrex VMAX') &&
-      hasName(item.targetPrinting, 'Shadow Rider Calyrex V')) return 970;
+      isBasicShadowRiderVPrinting(item.targetPrinting)) return 970;
   return -Infinity;
 }
 
@@ -1494,25 +1515,25 @@ function canGuzmaForAttack(view) {
 function scoreTrainerPlay(item, view, receipt) {
   const name = item.actorPrinting ?? '';
   const supporterUsed = view.ownTurnResources.supporterPlayedTurn > 0;
+  const development = shadowRiderDevelopment(view);
   if (hasName(name, 'Unfair Stamp') && receipt?.priorOpponentTurnKO?.any === true) return 980;
   if (hasName(name, 'Field Blower') && hasStadiumRemovalTarget(view)) return 950;
   if (hasName(name, 'Battle Compressor') && opponentHasRegidrago(view) &&
       !discardHas(view, 'Dialga-GX') && !handHas(view, 'Dialga-GX') &&
       !boardHas(view, 'Dialga-GX') && (boardHas(view, 'Mimikyu') || handHas(view, 'Mimikyu'))) return 860;
   if (hasName(name, 'Fog Crystal') &&
-      (!boardHas(view, 'Shadow Rider Calyrex V') || psychicEnergyCount(view) < 3)) return 820;
+      (development.needBasic || psychicEnergyCount(view) < 3)) return 820;
   if (hasName(name, 'Mysterious Treasure') && hasDiscardableHand(view, 1) &&
-      (opponentHasRegidrago(view) || !boardHas(view, 'Shadow Rider Calyrex V') ||
+      (opponentHasRegidrago(view) || development.needBasic || development.needVmax ||
         (!handHas(view,'Radiant Eternatus') && !boardHas(view,'Radiant Eternatus') && entryGateUseful(view)))) return 800;
   if (hasName(name, 'Quick Ball') && hasDiscardableHand(view, 1) &&
-      (!boardHas(view, 'Shadow Rider Calyrex V') ||
+      (development.needBasic ||
        (opponentHasRegidrago(view) && !boardHas(view, 'Mimikyu')) ||
         (!handHas(view,'Radiant Eternatus') && !boardHas(view,'Radiant Eternatus') && entryGateUseful(view)))) return 790;
   if (hasName(name, 'Ultra Ball') && hasDiscardableHand(view, 2) &&
-      boardHas(view, 'Shadow Rider Calyrex V') &&
-      !boardHas(view, 'Shadow Rider Calyrex VMAX')) return 780;
+      (development.needVmax || development.needBasic)) return 780;
   if (hasName(name, 'Arven') && !supporterUsed &&
-      (!boardHas(view, 'Shadow Rider Calyrex V') ||
+      (development.needBasic || development.needVmax ||
        (hasAbilityLockThreat(view) && !ownBoard(view).some(slot =>
          slot.tools.some(tool => hasName(tool, 'Stealthy Hood')))))) return 760;
   if (hasName(name, 'Guzma') && !supporterUsed && canGuzmaForAttack(view)) return 750;

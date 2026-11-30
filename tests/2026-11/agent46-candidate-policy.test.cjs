@@ -1427,3 +1427,43 @@ test('Underworld Door native legal pair can use dynamically typed recipient; can
       {kind:'abstain',reasonCode:'UNSUPPORTED_PROMPT_TYPE'});
   }
 });
+
+test('Shadow Rider development plays a second Basic but not a third, in both workers', () => {
+  for (const seat of [0,1]) {
+    const f=underworldFixture();
+    const neutral=pokemon({printing:'Snorlax PGO',name:'Snorlax',hp:150,types:['Colorless']});
+    const p={token:'basic',kind:'play-card',actorPrinting:f.bench.printing,
+      publicMetadata:{cardType:'pokemon',handIndex:0,targetSeat:'actor',targetZone:'bench',targetIndex:0,isOwnerVisible:true}};
+    const v=observation(seat,{active:f.active,opponentActive:neutral,ownHand:[f.bench.printing]});
+    underworldDecisions(request(seat,v,{actions:[p,f.max,f.pass]}),{kind:'select-action',token:'basic'});
+    const two=observation(seat,{active:f.active,bench:[f.bench],opponentActive:neutral,ownHand:[f.bench.printing]});
+    underworldDecisions(request(seat,two,{actions:[p,f.max,f.pass]}),{kind:'select-action',token:'max-geist'});
+  }
+});
+
+test('Shadow Rider development searches a missing second Basic and a second VMAX, but not redundant evolution', () => {
+  for (const seat of [0,1]) {
+    const f=underworldFixture();
+    const neutral=pokemon({printing:'Snorlax PGO',name:'Snorlax',hp:150,types:['Colorless']});
+    const v=observation(seat,{active:f.active,opponentActive:neutral});
+    underworldDecisions(cardPrompt(seat,v,{sourcePrinting:'Fog Crystal CRE',effectName:'Fog Crystal',
+      printings:[f.bench.printing,'Psychic Energy SVE']}),{kind:'select-choices',tokens:['card-0']});
+    const two=observation(seat,{active:f.active,bench:[f.bench],opponentActive:neutral});
+    underworldDecisions(cardPrompt(seat,two,{printings:[f.active.printing,'Psychic Energy SVE']}),{kind:'select-choices',tokens:['card-0']});
+    const held=observation(seat,{active:f.active,bench:[f.bench],opponentActive:neutral,ownHand:[f.active.printing]});
+    underworldDecisions(cardPrompt(seat,held,{printings:[f.active.printing,'Psychic Energy SVE']}),{kind:'select-choices',tokens:['card-1']});
+    const evolved=observation(seat,{active:f.active,bench:[f.active],opponentActive:neutral});
+    underworldDecisions(cardPrompt(seat,evolved,{printings:[f.active.printing,'Psychic Energy SVE']}),{kind:'select-choices',tokens:['card-1']});
+  }
+});
+
+test('Shadow Rider development starts a search root for a needed second VMAX', () => {
+  for (const seat of [0,1]) {
+    const f=underworldFixture();
+    const neutral=pokemon({printing:'Snorlax PGO',name:'Snorlax',hp:150,types:['Colorless']});
+    const v=observation(seat,{active:f.active,bench:[f.bench],opponentActive:neutral,
+      ownHand:['Mysterious Treasure FLI','Psychic Energy SVE']});
+    const treasure={token:'treasure',kind:'play-card',actorPrinting:'Mysterious Treasure FLI',publicMetadata:{handIndex:0}};
+    underworldDecisions(request(seat,v,{actions:[treasure,f.max,f.pass]}),{kind:'select-action',token:'treasure'});
+  }
+});
