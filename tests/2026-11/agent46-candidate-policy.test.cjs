@@ -1291,3 +1291,139 @@ test('hashed role-bundle profile options initialize the real worker for both pro
     JSON.stringify(heldoutResults, null, 2));
 });
 
+
+
+// Both executable candidate modules must use the deck's central draw and
+// acceleration engine, in both seats and with both immutable profile configs.
+const underworldLegacy = require('../../simulation/evaluation/2026-11/agent46-candidate-policy.cjs');
+
+function underworldDecisions(req, expected) {
+  const implementations = [
+    { module: underworldLegacy, config: {} },
+    ...PROFILE_CONFIGS.map(config => ({ module: candidate, config }))
+  ];
+  for (const { module, config } of implementations) {
+    const policyVersion = module.POLICY_VERSION;
+    const initialized = { ...init(req.seat, 'candidate', config), policyVersion };
+    const validated = protocol.validateRequest(req, initialized, 1, new Set());
+    const policy = module.createPolicy({ role: 'candidate', seat: req.seat, policyVersion, config });
+    const direct = policy.decide(req);
+    const audited = policy.decideWithAudit(req);
+    assert.deepEqual(direct, expected, policyVersion);
+    assert.deepEqual(audited.decision, direct);
+    protocol.validateDecision(direct, validated.prompt, validated.actionTokens);
+    protocol.validatePolicyAudit(audited.policyAudit, req, direct, policyVersion);
+  }
+}
+
+function underworldFixture(energyCount = 3, suppression = false) {
+  const active = pokemon({
+    printing: 'Shadow Rider Calyrex VMAX CRE', name: 'Shadow Rider Calyrex VMAX',
+    hp: 320, subtypes: ['VMAX'], energies: Array(energyCount).fill('Psychic Energy SVE'),
+    abilities: ['Underworld Door'], suppression,
+    attacks: [attack('Max Geist', ['Colorless','Colorless','Colorless'], '10+')]
+  });
+  const bench = pokemon({
+    printing: 'Shadow Rider Calyrex V CRE', name: 'Shadow Rider Calyrex V',
+    attacks: [attack('Shadow Mist',['Psychic'],10)]
+  });
+  const opponent = pokemon({
+    printing: 'Regidrago VSTAR SIT', name: 'Regidrago VSTAR', hp: 280, types: ['Dragon']
+  });
+  const door = { token: 'door', kind: 'use-ability', actorPrinting: active.printing,
+    publicMetadata: { abilityName: 'Underworld Door', sourceZone: 'active', sourceSeat: 'actor' } };
+  const max = { token: 'max-geist', kind: 'attack', actorPrinting: active.printing,
+    attackName: 'Max Geist', publicMetadata: { attackCostPayable: true } };
+  const attachBench = { token: 'attach-bench', kind: 'play-card', actorPrinting: 'Psychic Energy SVE',
+    targetPrinting: bench.printing, publicMetadata: { cardType: 'energy', handIndex:0, targetSeat: 'actor',
+      targetZone: 'bench', targetIndex: 0, isOwnerVisible:true } };
+  const attachActive = { token: 'attach-active', kind: 'play-card', actorPrinting: 'Psychic Energy SVE',
+    targetPrinting: active.printing, publicMetadata: { cardType: 'energy', handIndex:0, targetSeat: 'actor',
+      targetZone: 'active', isOwnerVisible:true } };
+  return { active, bench, opponent, door, max, attachBench, attachActive, pass: { token: 'pass', kind: 'pass' } };
+}
+
+test('Underworld Door root precedes manual Bench attachment and ordinary attack in both candidate workers', () => {
+  for (const seat of [0,1]) {
+    const f = underworldFixture();
+    const view = observation(seat, { active:f.active, bench:[f.bench], opponentActive:f.opponent,
+      ownHand:['Psychic Energy SVE'] });
+    underworldDecisions(request(seat,view,{actions:[f.attachBench,f.max,f.door,f.pass]}),
+      { kind:'select-action', token:'door' });
+  }
+});
+
+test('Underworld Door root reserves the last held Psychic for estimated immediate Active KO', () => {
+  for (const seat of [0,1]) {
+    const f = underworldFixture(2);
+    f.opponent.damage = 180; // 100 HP remains; Max Geist reaches 100 after the manual attachment.
+    const view = observation(seat,{active:f.active,bench:[f.bench],opponentActive:f.opponent,
+      ownHand:['Psychic Energy SVE']});
+    underworldDecisions(request(seat,view,{actions:[f.door,f.attachActive,f.pass]}),
+      {kind:'select-action',token:'attach-active'});
+    const two=observation(seat,{active:f.active,bench:[f.bench],opponentActive:f.opponent,
+      ownHand:['Psychic Energy SVE','Psychic Energy SVE']});
+    underworldDecisions(request(seat,two,{actions:[f.door,f.attachActive,f.pass]}),
+      {kind:'select-action',token:'door'});
+  }
+});
+
+test('Underworld Door root does not spend the last two deck cards or use a suppressed source', () => {
+  for (const seat of [0,1]) {
+    for (const reason of ['deck','suppression','no-energy','no-psychic-bench']) {
+      const f = underworldFixture(3,reason==='suppression');
+      if(reason==='no-psychic-bench') f.bench.printed.types=['Dragon'];
+      const view=observation(seat,{active:f.active,bench:[f.bench],opponentActive:f.opponent,
+        ownHand:reason==='no-energy'?[]:['Psychic Energy SVE']});
+      if(reason==='deck')view.ownPublic.deckCount=2;
+      underworldDecisions(request(seat,view,{actions:[f.door,f.max,f.pass]}),
+        {kind:'select-action',token:'max-geist'});
+    }
+  }
+});
+
+function underworldPromptRequest(seat,view,indices,{cancel=false,source='Underworld Door'}={}) {
+  const energyPrinting='Psychic Energy SVE';
+  const choices=indices.map(index=>({
+    token:'attach-bench-'+index,kind:'energy',printing:energyPrinting,
+    label:'Attach '+energyPrinting+' to Bench '+(index+1)+': '+view.ownPublic.bench[index].printing,
+    publicMetadata:{sourceZone:'hand',ownerSeat:'actor',isOwnerVisible:true,
+      energyType:'BASIC',zone:'bench',benchIndex:index,choiceIndex:index,selectedCount:1}
+  }));
+  if(cancel)choices.push({token:'cancel',kind:'cancel',label:'Cancel selection'});
+  const prompt={schema:protocol.PROMPT_SCHEMA,actingSeat:seat,promptType:'AttachEnergyPrompt',description:null,
+    source:{classification:'actor-choice',sourceKind:'card-effect',
+      sourcePrinting:'Shadow Rider Calyrex VMAX CRE',effectName:source},
+    choices,publicMetadata:{selectionType:'energy-attachment',count:choices.length,
+      minimumCount:1,maximumCount:1,allowCancel:cancel,sourceZone:'hand',ownerSeat:'actor',
+      isOwnerVisible:true,energyType:'BASIC',zone:'bench'}};
+  return request(seat,{...view,decisionKind:'owner-prompt',pendingPromptType:'AttachEnergyPrompt'},
+    {prompt,actions:[]});
+}
+
+test('Underworld Door native energy pair funds an unfunded same-print VMAX by exact Bench index', () => {
+  for(const seat of [0,1]){
+    const f=underworldFixture();
+    const funded=underworldFixture(3).active;
+    const unfunded=underworldFixture(2).active;
+    const view=observation(seat,{active:f.active,bench:[funded,unfunded],opponentActive:f.opponent,
+      ownHand:['Psychic Energy SVE']});
+    underworldDecisions(underworldPromptRequest(seat,view,[0,1]),
+      {kind:'select-choice',token:'attach-bench-1'});
+  }
+});
+
+test('Underworld Door native legal pair can use dynamically typed recipient; cancel only when no pair', () => {
+  for(const seat of [0,1]){
+    const f=underworldFixture();
+    f.bench.printed.types=['Dragon']; // The host's dynamic type evaluator admitted this pair.
+    const view=observation(seat,{active:f.active,bench:[f.bench],opponentActive:f.opponent,
+      ownHand:['Psychic Energy SVE']});
+    underworldDecisions(underworldPromptRequest(seat,view,[0],{cancel:true}),
+      {kind:'select-choice',token:'attach-bench-0'});
+    underworldDecisions(underworldPromptRequest(seat,view,[],{cancel:true}),
+      {kind:'select-choice',token:'cancel'});
+    underworldDecisions(underworldPromptRequest(seat,view,[0],{source:'Unrelated ability'}),
+      {kind:'abstain',reasonCode:'UNSUPPORTED_PROMPT_TYPE'});
+  }
+});

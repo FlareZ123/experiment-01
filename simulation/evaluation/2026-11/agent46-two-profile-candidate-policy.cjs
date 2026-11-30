@@ -1280,6 +1280,8 @@ function choosePrompt(view, prompt, receipt, audit, profile) {
     return abstain('UNTRUSTED_PROMPT_SOURCE');
   }
   switch (prompt.promptType) {
+    case 'AttachEnergyPrompt':
+      return chooseUnderworldAttachment(view, prompt, audit);
     case 'ChooseCardsPrompt':
       return chooseCardCombination(view, prompt, audit);
     case 'ChoosePokemonPrompt':
@@ -1304,6 +1306,129 @@ function choosePrompt(view, prompt, receipt, audit, profile) {
     default:
       return abstain('UNSUPPORTED_PROMPT_TYPE');
   }
+}
+
+
+function isHeldBasicPsychic(printing) {
+  return typeof printing === 'string' && /^(?:Basic )?Psychic Energy(?:\s|$)/i.test(printing);
+}
+
+// Actor-visible heuristic; the native frontier supplies the actual source
+// and the prompt supplies legal Energy/Bench assignments.
+function chooseUnderworldRoot(view, items) {
+  const held = view.ownHand.filter(isHeldBasicPsychic);
+  if (!held.length || !Number.isSafeInteger(view.ownPublic.deckCount) ||
+      view.ownPublic.deckCount <= 2 ||
+      !view.ownPublic.bench.some(slot => slot?.printed?.types?.includes('Psychic'))) return null;
+  const door = items.find(item => {
+    const m = item.publicMetadata ?? {};
+    if (item.kind !== 'use-ability' || m.abilityName !== 'Underworld Door' ||
+        m.sourceSeat !== 'actor' ||
+        !hasName(item.actorPrinting, 'Shadow Rider Calyrex VMAX')) return false;
+    const source = m.sourceZone === 'active' ? view.ownPublic.active :
+      m.sourceZone === 'bench' && Number.isSafeInteger(m.sourceIndex) ?
+        view.ownPublic.bench[m.sourceIndex] : null;
+    return source?.printing === item.actorPrinting &&
+      abilityStatus(source, 'Underworld Door') !== false;
+  });
+  if (!door) return null;
+
+  // Preserve the last held Psychic for an immediately available, estimated
+  // Active knockout instead of spending it on a Benched target first.
+  // Limit this exception to attacks payable entirely by Psychic Energy.
+  const active = view.ownPublic.active;
+  const target = view.opponentPublic.active;
+  if (held.length === 1 && active && target &&
+      (active.energies ?? []).every(isHeldBasicPsychic)) {
+    const attach = items.find(item => item.kind === 'play-card' &&
+      isHeldBasicPsychic(item.actorPrinting) &&
+      item.publicMetadata?.targetSeat === 'actor' &&
+      item.publicMetadata?.targetZone === 'active' &&
+      item.publicMetadata?.isOwnerVisible === true &&
+      (!item.targetPrinting || item.targetPrinting === active.printing));
+    const remaining = Math.max(0, target.hp - target.damage);
+    const already = bestAttackForSlot(active, view, target);
+    if (attach && remaining > 0 && !(already?.damage >= remaining)) {
+      const funded = { ...active, energies: [...active.energies, held[0]] };
+      const after = { ...view, ownPublic: { ...view.ownPublic, active: funded } };
+      const lethal = funded.attacks.some(attack => !attack.gxAttack &&
+        Array.isArray(attack.cost) && attack.cost.length > 0 &&
+        attack.cost.every(type => type === 'Psychic' || type === 'Colorless') &&
+        !canPayAttack(active, attack, view) &&
+        canPayAttack(funded, attack, after) &&
+        estimatedDamage(funded, attack, after, target) >= remaining);
+      if (lethal) return { item: attach, rule: 'ROOT_UNDERWORLD_RESERVE_ACTIVE_KO' };
+    }
+  }
+  return { item: door, rule: 'ROOT_UNDERWORLD_ACCELERATE_DRAW' };
+}
+
+// Score future attack funding, not merely the identity of the card. The
+// native projection has already evaluated dynamic types and legal recipients;
+// use its exact Bench index (including Sky Field slots), not printing alone.
+function underworldRecipientScore(view, slot) {
+  const count = slotEnergyCount(slot);
+  const name = slot.printing;
+  let priority = 100;
+  let attackName = '';
+  let fallbackCost = 1;
+  if (hasName(name, 'Shadow Rider Calyrex VMAX')) {
+    priority = 500; attackName = 'Max Geist'; fallbackCost = 3;
+  } else if (hasName(name, 'Mimikyu') && opponentHasRegidrago(view) &&
+      discardHas(view, 'Dialga-GX') && !view.ownPublic.publicTurnRestrictions.gxUsed) {
+    priority = 590; attackName = 'Copycat'; fallbackCost = 2;
+  } else if (hasName(name, "Lillie's Clefairy ex") && opponentHasDragon(view)) {
+    priority = 530; attackName = 'Full Moon Rondo'; fallbackCost = 2;
+  } else if (hasName(name, 'Trevenant & Dusknoir-GX')) {
+    priority = 430; attackName = 'Night Watch'; fallbackCost = 3;
+  } else if (hasName(name, 'Latias ex')) {
+    priority = 380; attackName = 'Eon Blade'; fallbackCost = 2;
+  } else if (hasName(name, 'Girafarig') && opponentHasRegidrago(view)) {
+    priority = 300; attackName = 'Get Lost'; fallbackCost = 1;
+  } else if (hasName(name, 'Shadow Rider Calyrex V')) {
+    priority = 280; attackName = 'Shadow Mist'; fallbackCost = 1;
+  } else {
+    return 20 - count;
+  }
+  const attack = (slot.attacks ?? []).find(row => row.name === attackName);
+  const required = attack ? effectiveAttackCost(slot, attack, view) : fallbackCost;
+  const deficit = required - count;
+  return deficit > 0 ?
+    priority + (deficit === 1 ? 150 : 0) - 10 * deficit :
+    30 + priority / 20 - 3 * count;
+}
+
+function chooseUnderworldAttachment(view, prompt, audit) {
+  const m = prompt.publicMetadata ?? {};
+  if (prompt.source?.effectName !== 'Underworld Door' ||
+      !hasName(prompt.source?.sourcePrinting, 'Shadow Rider Calyrex VMAX') ||
+      m.selectionType !== 'energy-attachment' ||
+      m.minimumCount !== 1 || m.maximumCount !== 1 ||
+      m.sourceZone !== 'hand' || m.ownerSeat !== 'actor' ||
+      m.isOwnerVisible !== true || m.energyType !== 'BASIC' || m.zone !== 'bench') {
+    return abstain('UNSUPPORTED_PROMPT_TYPE');
+  }
+  setPolicyAuditRule(audit, 'UNDERWORLD_ATTACH_BENCH_SCORE', 'SCORE_DESC_NATIVE_CHOICE_ORDER');
+  const rows = prompt.choices.map((choice, index) => {
+    const c = choice.publicMetadata ?? {};
+    const slot = Number.isSafeInteger(c.benchIndex) && c.benchIndex >= 0 ?
+      view.ownPublic.bench[c.benchIndex] : null;
+    const eligible = choice.kind === 'energy' && isHeldBasicPsychic(choice.printing) &&
+      c.sourceZone === 'hand' && c.ownerSeat === 'actor' && c.isOwnerVisible === true &&
+      c.energyType === 'BASIC' && c.zone === 'bench' && c.selectedCount === 1 && slot;
+    const score = eligible ? underworldRecipientScore(view, slot) : -Infinity;
+    recordPolicyAuditScore(audit, choice.token, score, 'UNDERWORLD_INELIGIBLE_PAIR');
+    return { choice, index, score };
+  }).filter(row => Number.isFinite(row.score))
+    .sort((a, b) => b.score - a.score || a.index - b.index);
+  if (rows.length) return { kind: 'select-choice', token: rows[0].choice.token };
+  const cancel = m.allowCancel === true && prompt.choices.find(choice => choice.kind === 'cancel');
+  if (cancel) {
+    setPolicyAuditRule(audit, 'UNDERWORLD_NO_ASSIGNMENT_CANCEL', 'FIRST_FRONTIER_MATCH');
+    recordPolicyAuditRule(audit, cancel.token, 'UNDERWORLD_NO_ASSIGNMENT_CANCEL');
+    return { kind: 'select-choice', token: cancel.token };
+  }
+  return abstain('NO_VISIBLE_ENERGY_CHOICE');
 }
 
 function scoreBasicPlay(item, view) {
@@ -1464,6 +1589,12 @@ function chooseRoot(view, request, audit) {
   const items = request.actionFrontier.items.filter(item =>
     ['play-card', 'attack', 'retreat', 'use-ability', 'use-stadium', 'pass'].includes(item.kind));
   const pass = items.find(item => item.kind === 'pass');
+  const underworld = chooseUnderworldRoot(view, items);
+  if (underworld) {
+    setPolicyAuditRule(audit, underworld.rule, 'FIRST_FRONTIER_MATCH');
+    recordPolicyAuditRule(audit, underworld.item.token, underworld.rule);
+    return { kind: 'select-action', token: underworld.item.token };
+  }
 
   const plays = items.filter(item => item.kind === 'play-card');
   const scoredPlays = plays.map(item => {
