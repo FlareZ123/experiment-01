@@ -306,7 +306,10 @@ jobs:
           const fs = require('node:fs');
           const assert = require('node:assert/strict');
           const receipt = JSON.parse(fs.readFileSync('artifacts/prior-contract-only/contract-only-acceptance.json', 'utf8'));
-          assert.equal(receipt.schema, 'agent36-v3-contract-only-acceptance-v1');
+          assert.equal(receipt.schema, 'agent36-v3-contract-only-acceptance-v2');
+          assert.equal(receipt.contractSuiteSummary.fail, 0, 'v2 receipt reports failing contract tests');
+          assert.ok(receipt.contractSuiteSummary.pass > 0, 'v2 receipt must report executed contract tests');
+          assert.equal(receipt.twinleafGitlinkSha, process.env.AGENT36_TWINLEAF_COMMIT_SHA, 'v2 receipt engine pin differs from compiled submodule');
           assert.equal(receipt.researchRevisionSha, process.env.GITHUB_SHA, 'contract-only receipt must bind this exact research SHA');
           assert.equal(receipt.workflowRunId, Number(process.env.PRIOR_CONTRACT_ONLY_RUN_ID));
           for (const key of ['contractSuitePassed','dockerLauncherContractPassed','dockerPreflightPassed','dockerCanaryPassed'])
@@ -914,7 +917,10 @@ jobs:
           }
           verifyRuntimeReceipt(directory + '/docker-policy-runtime.json');
           verifyRuntimeReceipt('artifacts/agent36-policy-sandbox/runtime.json');
-          assert.equal(contract.schema, 'agent36-v3-contract-only-acceptance-v1');
+          assert.equal(contract.schema, 'agent36-v3-contract-only-acceptance-v2');
+          assert.equal(contract.contractSuiteSummary.fail, 0, 'v2 receipt reports failing contract tests');
+          assert.ok(contract.contractSuiteSummary.pass > 0, 'v2 receipt must report executed contract tests');
+          assert.equal(contract.twinleafGitlinkSha, process.env.AGENT36_TWINLEAF_COMMIT_SHA, 'v2 receipt engine pin differs from compiled submodule');
           assert.equal(contract.researchRevisionSha, process.env.GITHUB_SHA);
           assert.ok(Number.isSafeInteger(contract.workflowRunId));
           for (const key of ['contractSuitePassed','dockerLauncherContractPassed','dockerPreflightPassed','dockerCanaryPassed'])
