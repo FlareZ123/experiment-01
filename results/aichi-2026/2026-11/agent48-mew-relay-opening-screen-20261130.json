@@ -1,0 +1,112 @@
+{
+  "seed": 48301126,
+  "trials": 10000,
+  "fixtureCount": 12,
+  "setupPriority": [
+    "Mew",
+    "Shadow Rider V",
+    "Gengar & Mimikyu-GX",
+    "Latias ex",
+    "Trevenant & Dusknoir-GX",
+    "other Basic"
+  ],
+  "scope": "Optimistic restricted T1 going-second attack existence with deck/prize oracle for search choices; no supporter, FSS, opposing disruption, extra mulligan cards, or game outcomes.",
+  "decks": {
+    "lockbridge": {
+      "mulligans": 1634,
+      "naturalV": 4626,
+      "activeMew": 0,
+      "activeGengar": 0,
+      "activeV": 4626,
+      "unlocked": {
+        "horrorDirect": 0,
+        "horrorCopy": 0,
+        "horrorEither": 0,
+        "horrorCopyOnly": 0,
+        "mistDirect": 6363,
+        "mistCopy": 0,
+        "mistEither": 6363,
+        "mistCopyOnly": 0,
+        "eitherAttack": 6363,
+        "singlePrizeAttack": 0
+      },
+      "thorns": {
+        "horrorDirect": 0,
+        "horrorCopy": 0,
+        "horrorEither": 0,
+        "horrorCopyOnly": 0,
+        "mistDirect": 4611,
+        "mistCopy": 0,
+        "mistEither": 4611,
+        "mistCopyOnly": 0,
+        "eitherAttack": 4611,
+        "singlePrizeAttack": 0
+      },
+      "basicCount": 14
+    },
+    "direct": {
+      "mulligans": 1370,
+      "naturalV": 4522,
+      "activeMew": 0,
+      "activeGengar": 1363,
+      "activeV": 4041,
+      "unlocked": {
+        "horrorDirect": 4022,
+        "horrorCopy": 0,
+        "horrorEither": 4022,
+        "horrorCopyOnly": 0,
+        "mistDirect": 5913,
+        "mistCopy": 0,
+        "mistEither": 5913,
+        "mistCopyOnly": 0,
+        "eitherAttack": 6792,
+        "singlePrizeAttack": 0
+      },
+      "thorns": {
+        "horrorDirect": 1787,
+        "horrorCopy": 0,
+        "horrorEither": 1787,
+        "horrorCopyOnly": 0,
+        "mistDirect": 4106,
+        "mistCopy": 0,
+        "mistEither": 4106,
+        "mistCopyOnly": 0,
+        "eitherAttack": 5241,
+        "singlePrizeAttack": 0
+      },
+      "basicCount": 15
+    },
+    "relay": {
+      "mulligans": 1369,
+      "naturalV": 3579,
+      "activeMew": 1332,
+      "activeGengar": 1206,
+      "activeV": 2857,
+      "unlocked": {
+        "horrorDirect": 4251,
+        "horrorCopy": 1785,
+        "horrorEither": 4251,
+        "horrorCopyOnly": 0,
+        "mistDirect": 5656,
+        "mistCopy": 2202,
+        "mistEither": 5656,
+        "mistCopyOnly": 0,
+        "eitherAttack": 6539,
+        "singlePrizeAttack": 2570
+      },
+      "thorns": {
+        "horrorDirect": 2343,
+        "horrorCopy": 983,
+        "horrorEither": 2343,
+        "horrorCopyOnly": 0,
+        "mistDirect": 3932,
+        "mistCopy": 1176,
+        "mistEither": 3932,
+        "mistCopyOnly": 0,
+        "eitherAttack": 5012,
+        "singlePrizeAttack": 1300
+      },
+      "basicCount": 15
+    }
+  }
+}
