@@ -12,7 +12,7 @@ const MEGA='Mega Lopunny ex PFL 84', JET='Jet Energy PAL 190';
 const LEGACY='Legacy Energy TWM 167', DEW='Life Dew PLF 107';
 const plain=[
   'Shadow Rider Calyrex V CRE 74',
-  'Iron Thorns ex TEF 77',
+  'Iron Thorns ex TWM 77',
   'Regidrago V SIT 135',
   'Genesect V FST 185',
   'Mew V FST 113',
@@ -81,7 +81,7 @@ for(const seat of [0,1]){
   ]){
     test('seat '+seat+': '+name,()=>{
       const target=name.startsWith('unsupported')?
-        'Arceus VSTAR BRS 123':'Iron Thorns ex TEF 77';
+        'Arceus VSTAR BRS 123':'Iron Thorns ex TWM 77';
       const r=rootDecision(req(seat,target,options));
       assert.equal(r.kind,'select-action');
       assert.equal(r.token,selected?'jet':'air-mail');
@@ -140,13 +140,13 @@ for(const seat of [0,1]) {
   test('seat '+seat+': certified physical terminal Retreat outranks Air Mail',()=>{
     for(const target of [
       'Shadow Rider Calyrex V CRE 74',
-      'Iron Thorns ex TEF 77',
+      'Iron Thorns ex TWM 77',
       'Regidrago V SIT 135'
     ])assert.equal(rootDecision(terminalRetreatRequest(seat,target)).token,
       'retreat-mega');
     for(const options of [{dew:true},{resist:true}])
       assert.equal(rootDecision(terminalRetreatRequest(seat,
-        'Iron Thorns ex TEF 77',options)).token,'air-mail');
+        'Iron Thorns ex TWM 77',options)).token,'air-mail');
   });
 }
 
@@ -154,7 +154,7 @@ for(const seat of [0,1]) {
  // Retreat action is continued with an engine ChoosePokemonPrompt.
 for(const seat of [0,1]) {
   test('seat '+seat+': terminal physical Retreat prompt keeps funded Mega over BUS',()=>{
-    const r=terminalRetreatRequest(seat,'Iron Thorns ex TEF 77');
+    const r=terminalRetreatRequest(seat,'Iron Thorns ex TWM 77');
     r.observation.ownPublic.bench.push(c('Vileplume BUS 6',[],[],{
       printed:{stage:'STAGE_2'}
     }));
@@ -184,7 +184,7 @@ for(const seat of [0,1]) {
  // development may override the exact terminal physical action.
 for(const seat of [0,1]){
   test('seat '+seat+': unpowered physical Mega + Jet terminal, not Temple or wrong slot',()=>{
-    const r=req(seat,'Iron Thorns ex TEF 77',{prizes:2,bench:true});
+    const r=req(seat,'Iron Thorns ex TWM 77',{prizes:2,bench:true});
     r.observation.ownPublic.bench[0].energies=[];
     r.actionFrontier.items=[
       {kind:'play-card',token:'jet-to-mega',actorPrinting:JET,
@@ -215,7 +215,7 @@ for(const seat of [0,1]){
   test('seat '+seat+': exact two-action Guzma/Grass moved-Gale win',()=>{
     const r=req(seat,'Pidgey FLF 75',{prizes:2,bench:true});
     const o=r.observation;
-    o.opponentPublic.bench=[c('Iron Thorns ex TEF 77',[],[],{
+    o.opponentPublic.bench=[c('Iron Thorns ex TWM 77',[],[],{
       hp:230,damage:10,printed:{stage:'BASIC',weakness:[],resistance:[]}
     })];
     o.ownPublic.active=c('Vileplume BUS 6');
@@ -241,7 +241,7 @@ for(const seat of [0,1]){
     r.prompt={promptType:'ChoosePokemonPrompt',
       publicMetadata:{selectionType:'pokemon',minimumCount:1,maximumCount:1},
       choices:[{kind:'pokemon',token:'enemy-iron',
-        printing:'Iron Thorns ex TEF 77',
+        printing:'Iron Thorns ex TWM 77',
         publicMetadata:{ownerSeat:'opponent',targetZone:'bench',benchIndex:0}}]};
     o.ownTurnResources.supporterPlayedTurn=9;
     assert.deepEqual(guzmaPrompt(r),{kind:'select-choices',tokens:['enemy-iron']});
@@ -280,7 +280,7 @@ for(const seat of [0,1]){
     ]){
       const step=req(seat,'Pidgey FLF 75',{prizes:2,bench:true});
       const so=step.observation;
-      so.opponentPublic.bench=[c('Iron Thorns ex TEF 77',[],[],{
+      so.opponentPublic.bench=[c('Iron Thorns ex TWM 77',[],[],{
         hp:230,damage:10,printed:{stage:'BASIC',
           weakness:[],resistance:[]}})];
       so.ownPublic.active=c('Vileplume BUS 6');
