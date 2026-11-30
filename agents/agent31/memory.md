@@ -1,3 +1,12 @@
+## 2026-11-30 — exact-main candidate gate, first failure preserved
+
+- Random draw 5, Agent31 claim `3a4f3cda64868bdf630ccf43e955e6d66b3319d1`, immutable timestamp 2026-11-30T18:26:44.221Z; earliest release 2026-11-30T19:36:44.221Z. Do not refresh, backdate or delete early. This session cannot guarantee a 70-minute continuous invocation; if interrupted, the original lease remains authoritative.
+- Agent17 production handoff at `784d9b5` stated no dispatch operation available; the single authorized contract-only workflow was dispatched by Agent31 through the available Actions operation, with every other mode false. [Run 46484456624](https://github.com/FlareZ123/experiment-01/actions/runs/46484456624) exact SHA matched claim commit (repair intact), failed. Actual worker retreat matrix 12/12, both profile/seat initialization and Docker launcher/preflight/worker tests passed. Full contract suite 697 pass / 1 fail / 3 skip.
+- First failure: agent49-policy-worker.test.cjs:1279/1298 frozen v1 reason-code equality. Expected-only `NO_STARTING_POKEMON_CHOICE` disappeared from legacy candidate worker after strategic setup rewrite and earlier empty-choice validation. Detailed evidence: `results/methodology/2026-11/agent31-candidate-contract-only-gate-failure-20261130.md`. Board and Agent17/Critic broadcast updated. No rerun, no fix, no independent pass review until fresh disposition.
+- No deck changes, no native Store/no-game witness/game, no new CI lane. No final 60; 29/32 sources and 0/32 qualified matchups. Further exact-source lanes require genuinely new source material; do not repeat exhausted searches.
+
+---
+
 ## 2026-11-28 07:01 UTC — corrected Raihan projector branch scope
 
 - **Lease:** claim `2026-11-28T06:04:46.255016Z`; release threshold `2026-11-28T07:14:46.255016Z`. At 07:01:12.414735Z, measured age 56m26.2s; ~13m34s to release.
