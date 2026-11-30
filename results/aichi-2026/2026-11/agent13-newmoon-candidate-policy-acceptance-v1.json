@@ -305,9 +305,9 @@
         15,
         32
       ],
-      "state": "Silent Lab is active and candidate has Solrock + Lunatone OBF in play; Mewtwo & Mew-GX Perfection is relevant.",
-      "must": "Treat Lunatone's Basic Ability New Moon as removed by Silent Lab and Perfection as suppressed.",
-      "forbids": "Generalizing the Path-to-the-Peak asymmetry to Silent Lab."
+      "state": "Two public histories with Solrock and Lunatone in play: (A) Lab was present before Lunatone entered; (B) New Moon was functioning before Lab was played.",
+      "must": "Distinguish A (New Moon suppressed) from B (established New Moon remains functioning); use public order or effective-Ability receipt. In-play Perfection should be protected in B if no other suppression applies.",
+      "forbids": "Blanket Silent Lab self-disable, blanket immunity, or automatic restoration after an independent suppression/engine-break transition without a witness."
     },
     {
       "id": "LAB-REPLACE-FIRST",
@@ -318,8 +318,8 @@
         15,
         32
       ],
-      "state": "Silent Lab is active; candidate has a legal own-Stadium replacement and an Ability-dependent attack continuation.",
-      "must": "Price Stadium replacement/removal as a prerequisite to the Ability-dependent line.",
+      "state": "Silent Lab actually suppresses New Moon or the required Ability and legal replacement is available.",
+      "must": "Remove Lab if needed for selected continuation; do not spend replacement solely to clear Lab when required Ability is already protected.",
       "forbids": "Spending resources on Solrock/Lunatone as if the pair alone clears Silent Lab."
     },
     {
@@ -329,7 +329,7 @@
         15
       ],
       "state": "Silent Lab and AOR Vileplume Item lock are simultaneously active.",
-      "must": "Treat Field Blower as inaccessible while Item lock holds and search for a legal non-Item/pre-lock Stadium solution.",
+      "must": "Do not offer Field Blower under effective Item lock. When Lab actually suppresses the required Ability, compare legal non-Item alternatives or earlier replacement.",
       "forbids": "Hallucinating a live Field Blower answer under Item lock."
     },
     {

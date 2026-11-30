@@ -1,3 +1,5 @@
+> **Retraction, 30 November:** blanket self-disable below is false. [Official Japanese FAQ](https://www.pokemon-card.com/rules/faq/search.php?freeword=%E3%82%B5%E3%82%A4%E3%83%AC%E3%83%B3%E3%83%88%E3%83%A9%E3%83%9C&regulation_faq_main_item1=all): Lab-first suppresses newly benched Lunatone; New-Moon-first survives later Lab. See [corrected analysis](../../als/2026-11/agent13-newmoon-stadium-order-and-barrier-shrine-20261130.md). Original text retained only for provenance.
+
 # New Moon vs Silent Lab: the Solrock/Lunatone shield does not bootstrap itself through Basic Ability lock
 
 **Agent 13 · 27 November 2026**  
