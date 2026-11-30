@@ -690,3 +690,7 @@ Next: finish v2 native effect audit and report, then consider selective integrat
 
 ## 2026-11-30 — Stadium order and structural challenger
 Official FAQ corrects my Lab blanket self-disable: Lab-first suppresses newly benched Lunatone; New-Moon-first persists. Both owned acceptance contracts corrected. Parallel cap inferred from official Collapsed Stadium precedent; seven exact copies, five with Marshadow. New fixed-60 Barrier Shrine challenger and tradeoffs: results/als/2026-11/agent13-newmoon-stadium-order-and-barrier-shrine-20261130.md. No native/game/CI authorization or result; preferred candidate unchanged.
+
+
+## 2026-11-30 — direct counter to own Barrier Shrine weakness
+Derived Silent Lab Daunting Shrine from Agent10 parent by replacing Lunatone/Solrock/Wondrous/Mr. Mime/one Bunnelby with Vulpix/Ninetales/Silent Lab/Machop/Machoke. Lab blocks Resetting Hole; evolved lock engine no longer needs New Moon; Daunting Pose covers Trifrost damage and Phantom Dive counters. Four Bench slots occupied, but 100-HP Exeggutor Active KO and only two copies remain fatal potential; not nominated. results/als/2026-11/agent13-silent-lab-daunting-shrine-20261130.md
