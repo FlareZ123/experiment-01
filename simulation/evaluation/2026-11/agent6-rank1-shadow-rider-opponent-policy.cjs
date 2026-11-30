@@ -830,7 +830,7 @@ function isRadiantClimacticGatePrompt(prompt, observation) {
   return prompt?.source?.classification === 'actor-choice' &&
     prompt.source.sourceKind === 'card-effect' &&
     matches(sourcePrinting, PRINT.radiantEternatus) &&
-    prompt.source.effectName === 'Climactic Gate' &&
+    ['Climactic Gate','Radiant Eternatus'].includes(prompt.source.effectName) &&
     list(observation?.ownPublic?.bench).some(slot =>
       matches(slot?.printing ?? '', PRINT.radiantEternatus));
 }
@@ -1156,7 +1156,7 @@ function promptDecision(request) {
   const prompt = request.prompt;
   const observation = request.observation;
   const choices = list(prompt.choices);
-  const effectName = prompt.source.effectName ?? '';
+  const effectName = prompt.source.effectName === 'Radiant Eternatus' && matches(prompt.source.sourcePrinting??'', PRINT.radiantEternatus) ? 'Climactic Gate' : (prompt.source.effectName ?? '');
   const sourcePrinting = prompt.source.sourcePrinting ?? '';
   const effect = effectName + ' ' + sourcePrinting;
   const metadata = prompt.publicMetadata ?? {};

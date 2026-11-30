@@ -1284,6 +1284,22 @@ function choosePrompt(view, prompt, receipt) {
   if (prompt.source.sourceKind !== 'card-effect') {
     return abstain('UNTRUSTED_PROMPT_SOURCE');
   }
+  if (prompt.promptType === 'ConfirmPrompt' &&
+      hasName(prompt.source?.sourcePrinting,'Radiant Eternatus') &&
+      ['Radiant Eternatus','Climactic Gate'].includes(prompt.source?.effectName) &&
+      boardHas(view,'Radiant Eternatus') &&
+      prompt.publicMetadata?.selectionType==='confirm') {
+    const yes=prompt.choices.find(c=>c.kind==='confirm'&&c.label==='Yes');
+    const no=prompt.choices.find(c=>c.kind==='confirm'&&c.label==='No');
+    if(yes&&no&&prompt.choices.length===2){
+      const open=entryBenchOpen(view);
+      const expected=Number.isSafeInteger(open)&&open>0?
+        expectedClimacticGateTargets(view,Math.min(2,open)):null;
+      const accept=expected!==null&&expected>=MIN_EXPECTED_CLIMACTIC_GATE_TARGETS;
+      setPolicyAuditRule('CLIMACTIC_GATE_NATIVE_CONFIRM','EXPECTED_VMAX_THRESHOLD');
+      return {kind:'select-choice',token:accept?yes.token:no.token};
+    }
+  }
   switch (prompt.promptType) {
     case 'AttachEnergyPrompt':
       return chooseUnderworldAttachment(view, prompt);
@@ -1313,6 +1329,27 @@ function choosePrompt(view, prompt, receipt) {
   }
 }
 
+
+// Interpret the pinned Twinleaf CardType and Stage enums without changing the
+// wire observation or its audit hash. String-based fixtures remain supported.
+const NATIVE_CARD_TYPES = ['Any','Grass','Fire','Water','Lightning','Psychic','Fighting','Darkness','Metal','Colorless','Fairy','Dragon','None'];
+function normalizeNativeObservation(view) {
+  const type = value => Number.isInteger(value) ? (NATIVE_CARD_TYPES[value] ?? value) : value;
+  const slot = value => {
+    if (!value) return value;
+    const p=value.printed ?? {};
+    const subtypes=[...(p.subtypes ?? [])];
+    if(p.stage===2&&!subtypes.includes('Basic'))subtypes.push('Basic');
+    return {...value,printed:{...p,subtypes,types:(p.types??[]).map(type),
+      weakness:(p.weakness??[]).map(w=>({...w,type:type(w.type),value:w.value===null&&Number.isInteger(w.type)?2:w.value})),
+      resistance:(p.resistance??[]).map(w=>({...w,type:type(w.type)})),
+      retreatCost:(p.retreatCost??[]).map(type)},
+      attacks:(value.attacks??[]).map(a=>({...a,cost:(a.cost??[]).map(type),
+        gxAttack:a.gxAttack===true||/-GX$/i.test(a.name??'')}))};
+  };
+  const player=p=>({...p,active:slot(p.active),bench:p.bench.map(slot)});
+  return {...view,ownPublic:player(view.ownPublic),opponentPublic:player(view.opponentPublic)};
+}
 
 function isHeldBasicPsychic(printing) {
   return typeof printing === 'string' && /^(?:Basic )?Psychic Energy(?:\s|$)/i.test(printing);
@@ -1479,6 +1516,16 @@ function scoreEnergyPlay(item, view) {
   if (opponentHasDragon(view) && hasName(target.printing, "Lillie's Clefairy ex") &&
       count < 2) return 840;
   if (hasName(target.printing, 'Shadow Rider Calyrex V') && count < 3) return 600;
+  // Fund a useful Psychic/Colorless attack on other starters; never strand
+  // an opening Trevenant solely because the preferred V line is unavailable.
+  const payable=(target.attacks??[]).filter(a=>!a.gxAttack&&a.cost.length>0&&
+    a.cost.every(t=>t==='Psychic'||t==='Colorless')&&
+    effectiveAttackCost(target,a,view)>count);
+  if(payable.length){
+    const deficit=Math.min(...payable.map(a=>effectiveAttackCost(target,a,view)-count));
+    return (metadata.targetZone==='active'?690:480)+Math.max(0,3-deficit)*20;
+  }
+  if(hasName(target.printing,'Shadow Rider Calyrex VMAX'))return 400-count;
   return -Infinity;
 }
 
@@ -1693,7 +1740,7 @@ function createPolicy({ role, seat, policyVersion, config }) {
         !request.observation || request.observation.actorSeat !== seat) {
       return abstain('ROLE_SEAT_OBSERVATION_MISMATCH');
     }
-    const view = request.observation;
+    const view = normalizeNativeObservation(request.observation);
     if (request.prompt === null && view.decisionKind === 'owner-root') {
       return chooseRoot(view, request);
     }

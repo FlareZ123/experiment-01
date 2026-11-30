@@ -1467,3 +1467,41 @@ test('Shadow Rider development starts a search root for a needed second VMAX', (
     underworldDecisions(request(seat,v,{actions:[treasure,f.max,f.pass]}),{kind:'select-action',token:'treasure'});
   }
 });
+
+test('native enum observation enables Underworld Door and numeric attack-cost funding',()=>{
+  for(const seat of [0,1]){
+    const f=underworldFixture(2);
+    f.active.printed.types=[5];f.active.printed.stage=5;f.active.attacks[0].cost=[9,9,9];
+    f.bench.printed.types=[5];f.bench.printed.stage=2;f.bench.attacks[0].cost=[5];
+    f.opponent.printed.types=[11];
+    f.opponent.damage=180;
+    const v=observation(seat,{active:f.active,bench:[f.bench],opponentActive:f.opponent,ownHand:['Psychic Energy SVE']});
+    underworldDecisions(request(seat,v,{actions:[f.door,f.attachActive,f.pass]}),{kind:'select-action',token:'attach-active'});
+    v.ownHand.push('Psychic Energy SVE');v.ownPublic.handCount++;
+    underworldDecisions(request(seat,v,{actions:[f.door,f.attachActive,f.pass]}),{kind:'select-action',token:'door'});
+  }
+});
+test('native Radiant Eternatus source confirmation uses post-placement open slots',()=>{
+  for(const seat of [0,1]){
+    const f=underworldFixture();
+    const radiant=pokemon({printing:'Radiant Eternatus CRZ',name:'Radiant Eternatus',types:[11],abilities:['Climactic Gate']});
+    const v=observation(seat,{active:f.bench,bench:[radiant],opponentActive:f.opponent,ownHand:[]});
+    const prompt={schema:protocol.PROMPT_SCHEMA,actingSeat:seat,promptType:'ConfirmPrompt',description:'WANT_TO_USE_ABILITY',
+      source:{classification:'actor-choice',sourceKind:'card-effect',sourcePrinting:radiant.printing,effectName:'Radiant Eternatus'},
+      choices:[{token:'yes',kind:'confirm',label:'Yes'},{token:'no',kind:'confirm',label:'No'}],
+      publicMetadata:{selectionType:'confirm'}};
+    underworldDecisions(request(seat,{...v,decisionKind:'owner-prompt',pendingPromptType:'ConfirmPrompt'},{prompt,actions:[]}),{kind:'select-choice',token:'yes'});
+    v.ownPublic.deckCount=0;
+    underworldDecisions(request(seat,{...v,decisionKind:'owner-prompt',pendingPromptType:'ConfirmPrompt'},{prompt,actions:[]}),{kind:'select-choice',token:'no'});
+  }
+});
+test('native Trevenant opening can manually fund Night Watch rather than pass',()=>{
+  for(const seat of [0,1]){
+    const f=underworldFixture();
+    const trev=pokemon({printing:'Trevenant & Dusknoir-GX SMP',name:'Trevenant & Dusknoir-GX',
+      hp:270,types:[5],attacks:[attack('Night Watch',[5,5,5],150),attack('Pale Moon-GX',[5,9],0)]});
+    const v=observation(seat,{active:trev,opponentActive:f.opponent,ownHand:['Psychic Energy SVE']});
+    const attach={...f.attachActive,targetPrinting:trev.printing};
+    underworldDecisions(request(seat,v,{actions:[attach,f.pass]}),{kind:'select-action',token:attach.token});
+  }
+});
