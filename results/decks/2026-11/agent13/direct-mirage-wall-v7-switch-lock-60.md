@@ -1,0 +1,55 @@
+# Direct Mirage Wall v7 — switch-lock Second Bite (60)
+
+Paper-only tactical challenger; not nominated, no game evidence.
+
+## Pokémon (23)
+
+- 3 Mimikyu (PAL 97)
+- 2 Machop (MEW 66)
+- 2 Machoke (GRI 64)
+- 2 Oddish (UNB 5)
+- 2 Gloom (UNB 7)
+- 2 Vileplume (AOR 3)
+- 1 Poochyena (TEF 105)
+- 1 Mightyena (ASR 96)
+- 1 Budew (ASC 16)
+- 1 Bunnelby (PRC 121)
+- 1 Girafarig (LOT 94)
+- 2 Rattata (EVO 66)
+- 2 Raticate (MEW 20)
+- 1 Wobbuffet (PHF 36)
+
+## Trainer (29)
+
+- 4 Guzma & Hala (CEC 193)
+- 2 Tag Call (CEC 206)
+- 3 Buddy-Buddy Poffin (TEF 144)
+- 2 Ultra Ball (SVI 196)
+- 2 Technical Machine: Evolution (PAR 178)
+- 1 Grand Tree (SCR 136)
+- 1 Artazon (PAL 171)
+- 1 Temple of Sinnoh (ASR 155)
+- 2 Stealthy Hood (UNB 186)
+- 1 Gladion (CIN 95)
+- 1 Guzma (BUS 115)
+- 1 Faba (LOT 173)
+- 1 Team Yell's Cheer (BRS 149)
+- 1 Counter Gain (SSP 169)
+- 1 Bravery Charm (PAL 173)
+- 1 Dimension Valley (PHF 93)
+- 1 Mallow & Lana (CEC 198)
+- 1 Counter Catcher (PAR 160)
+- 1 Float Stone (BKT 137)
+- 1 Teammates (PRC 141)
+
+## Energy (8)
+
+- 2 Basic Psychic Energy (SVE 5)
+- 1 Capture Energy (RCL 171)
+- 1 Jet Energy (PAL 190)
+- 1 Mist Energy (TEF 161)
+- 1 Blend Energy GrassFirePsychicDarkness (DRX 117)
+- 1 Counter Energy (CIN 100)
+- 1 Double Colorless Energy (EVO 90)
+
+Parent: results/decks/2026-11/agent13/direct-mirage-wall-v6-second-bite-60.json
