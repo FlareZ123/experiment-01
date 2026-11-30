@@ -1,0 +1,371 @@
+{
+  "schema": "agent13-direct-mirage-energy-v1",
+  "scope": "100k fixed-route deals each; zero opposition; conditional valid opening. Improved G&H and attachment priorities, Dimension Valley may make T1 TM Evolution free for Active Mimikyu. Attack-ready counts include a feasible turn-two G&H search using actual remaining cards and available supporter. Behind readiness is a hypothetical one-prize-lead conditional energy test on same no-opposition board, not a simulated post-KO state. No guarantee of survival or actual opponent. Compare variants only under same revised policy. No GX/EX in Mimikyu itself, so Counter Energy can provide 2 rainbow if behind. Results not win rates.",
+  "results": {
+    "PAIR_ONLY": {
+      "v2": {
+        "attempts": 100000,
+        "valid": 86193,
+        "first": 51638,
+        "second": 47976,
+        "firstReasons": {
+          "witness": 51638,
+          "mulligan": 13807,
+          "no_tm": 23002,
+          "stage1_not_in_deck": 2486,
+          "no_bench_pair": 6665,
+          "no_energy": 2402
+        },
+        "secondReasons": {
+          "direct_witness": 47976,
+          "no_retreat_energy": 3662
+        },
+        "readiness": {
+          "ghost": 6212,
+          "behind": 6212,
+          "wallMist": 2422,
+          "charmInHand": 3240,
+          "girafarigInHand": 4564,
+          "recoveryInHand": 3203
+        },
+        "firstGivenValid": 59.90973744967689,
+        "secondGivenValid": 55.66113257457102
+      },
+      "v3": {
+        "attempts": 100000,
+        "valid": 86004,
+        "first": 51463,
+        "second": 47488,
+        "firstReasons": {
+          "mulligan": 13996,
+          "no_tm": 22933,
+          "witness": 51463,
+          "no_bench_pair": 6703,
+          "stage1_not_in_deck": 2403,
+          "no_energy": 2502
+        },
+        "secondReasons": {
+          "direct_witness": 47488,
+          "no_retreat_energy": 3975
+        },
+        "readiness": {
+          "ghost": 21192,
+          "behind": 26207,
+          "wallMist": 864,
+          "charmInHand": 3121,
+          "girafarigInHand": 4690,
+          "recoveryInHand": 3045
+        },
+        "firstGivenValid": 59.83791451560393,
+        "secondGivenValid": 55.21603646342031
+      },
+      "v4": {
+        "attempts": 100000,
+        "valid": 86140,
+        "first": 51461,
+        "second": 48293,
+        "firstReasons": {
+          "mulligan": 13860,
+          "no_bench_pair": 7550,
+          "witness": 51461,
+          "no_tm": 23164,
+          "no_energy": 1650,
+          "stage1_not_in_deck": 2315
+        },
+        "secondReasons": {
+          "direct_witness": 48293,
+          "no_retreat_energy": 3168
+        },
+        "readiness": {
+          "ghost": 24192,
+          "behind": 27684,
+          "wallMist": 502,
+          "charmInHand": 3116,
+          "girafarigInHand": 4630,
+          "recoveryInHand": 3195
+        },
+        "firstGivenValid": 59.74111910842814,
+        "secondGivenValid": 56.06338518690504
+      }
+    },
+    "TM_TREE": {
+      "v2": {
+        "attempts": 100000,
+        "valid": 86249,
+        "first": 38155,
+        "second": 18730,
+        "firstReasons": {
+          "no_bench_pair": 20763,
+          "no_tm": 23274,
+          "witness": 38155,
+          "no_energy": 2436,
+          "mulligan": 13751,
+          "stage1_not_in_deck": 1621
+        },
+        "secondReasons": {
+          "no_grand_tree": 14916,
+          "direct_witness": 18730,
+          "no_retreat_energy": 2592,
+          "grand_tree_stage_missing": 1917
+        },
+        "readiness": {
+          "ghost": 1813,
+          "behind": 1813,
+          "wallMist": 1082,
+          "charmInHand": 871,
+          "girafarigInHand": 1588,
+          "recoveryInHand": 976
+        },
+        "firstGivenValid": 44.23819406601816,
+        "secondGivenValid": 21.716193810942734
+      },
+      "v3": {
+        "attempts": 100000,
+        "valid": 86067,
+        "first": 38030,
+        "second": 18191,
+        "firstReasons": {
+          "mulligan": 13933,
+          "no_tm": 23262,
+          "witness": 38030,
+          "no_bench_pair": 20838,
+          "stage1_not_in_deck": 1553,
+          "no_energy": 2384
+        },
+        "secondReasons": {
+          "no_grand_tree": 15040,
+          "direct_witness": 18191,
+          "no_retreat_energy": 2877,
+          "grand_tree_stage_missing": 1922
+        },
+        "readiness": {
+          "ghost": 5112,
+          "behind": 7128,
+          "wallMist": 238,
+          "charmInHand": 914,
+          "girafarigInHand": 1451,
+          "recoveryInHand": 888
+        },
+        "firstGivenValid": 44.186505861712384,
+        "secondGivenValid": 21.135859272427297
+      },
+      "v4": {
+        "attempts": 100000,
+        "valid": 86196,
+        "first": 37550,
+        "second": 18194,
+        "firstReasons": {
+          "mulligan": 13804,
+          "no_bench_pair": 22120,
+          "witness": 37550,
+          "no_tm": 23232,
+          "no_energy": 1681,
+          "stage1_not_in_deck": 1613
+        },
+        "secondReasons": {
+          "no_grand_tree": 15253,
+          "direct_witness": 18194,
+          "no_retreat_energy": 2189,
+          "grand_tree_stage_missing": 1914
+        },
+        "readiness": {
+          "ghost": 6121,
+          "behind": 7762,
+          "wallMist": 116,
+          "charmInHand": 889,
+          "girafarigInHand": 1374,
+          "recoveryInHand": 885
+        },
+        "firstGivenValid": 43.5635064272124,
+        "secondGivenValid": 21.107708014293006
+      }
+    },
+    "TM_MANUAL": {
+      "v2": {
+        "attempts": 100000,
+        "valid": 86237,
+        "first": 36074,
+        "second": 10486,
+        "firstReasons": {
+          "no_bench_pair": 21015,
+          "no_tm": 23531,
+          "witness": 36074,
+          "no_energy": 2393,
+          "mulligan": 13763,
+          "stage1_not_in_deck": 3224
+        },
+        "secondReasons": {
+          "no_manual_search": 24328,
+          "direct_witness": 10486,
+          "no_retreat_energy": 1000,
+          "no_manual_payment": 219,
+          "manual_evolution_not_in_deck": 41
+        },
+        "readiness": {
+          "ghost": 1139,
+          "behind": 1139,
+          "wallMist": 489,
+          "charmInHand": 383,
+          "girafarigInHand": 626,
+          "recoveryInHand": 443
+        },
+        "firstGivenValid": 41.83123253359927,
+        "secondGivenValid": 12.159513897746907
+      },
+      "v3": {
+        "attempts": 100000,
+        "valid": 86132,
+        "first": 35970,
+        "second": 10422,
+        "firstReasons": {
+          "mulligan": 13868,
+          "no_tm": 23355,
+          "witness": 35970,
+          "no_bench_pair": 21161,
+          "stage1_not_in_deck": 3244,
+          "no_energy": 2402
+        },
+        "secondReasons": {
+          "no_manual_search": 24177,
+          "direct_witness": 10422,
+          "no_manual_payment": 225,
+          "no_retreat_energy": 1098,
+          "manual_evolution_not_in_deck": 48
+        },
+        "readiness": {
+          "ghost": 3697,
+          "behind": 4460,
+          "wallMist": 155,
+          "charmInHand": 431,
+          "girafarigInHand": 675,
+          "recoveryInHand": 389
+        },
+        "firstGivenValid": 41.76148237588817,
+        "secondGivenValid": 12.100032508243162
+      },
+      "v4": {
+        "attempts": 100000,
+        "valid": 86153,
+        "first": 35698,
+        "second": 9194,
+        "firstReasons": {
+          "mulligan": 13847,
+          "no_bench_pair": 22147,
+          "witness": 35698,
+          "no_tm": 23363,
+          "no_energy": 1737,
+          "stage1_not_in_deck": 3208
+        },
+        "secondReasons": {
+          "no_manual_search": 25601,
+          "direct_witness": 9194,
+          "no_retreat_energy": 782,
+          "no_manual_payment": 98,
+          "manual_evolution_not_in_deck": 23
+        },
+        "readiness": {
+          "ghost": 3838,
+          "behind": 4307,
+          "wallMist": 76,
+          "charmInHand": 338,
+          "girafarigInHand": 589,
+          "recoveryInHand": 400
+        },
+        "firstGivenValid": 41.43558552807215,
+        "secondGivenValid": 10.671711954313837
+      }
+    },
+    "MANUAL_TREE": {
+      "v2": {
+        "attempts": 100000,
+        "valid": 86094,
+        "first": 51217,
+        "second": 6552,
+        "firstReasons": {
+          "no_bench_pair": 34877,
+          "witness": 51217,
+          "mulligan": 13906
+        },
+        "secondReasons": {
+          "no_manual_search": 33313,
+          "no_grand_tree": 8528,
+          "direct_witness": 6552,
+          "no_retreat_energy": 2057,
+          "grand_tree_stage_missing": 623,
+          "manual_evolution_not_in_deck": 63,
+          "no_manual_payment": 81
+        },
+        "readiness": {
+          "ghost": 449,
+          "behind": 449,
+          "wallMist": 385,
+          "charmInHand": 270,
+          "girafarigInHand": 365,
+          "recoveryInHand": 261
+        },
+        "firstGivenValid": 59.48962761632634,
+        "secondGivenValid": 7.610286431110182
+      },
+      "v3": {
+        "attempts": 100000,
+        "valid": 86052,
+        "first": 51202,
+        "second": 6525,
+        "firstReasons": {
+          "mulligan": 13948,
+          "no_bench_pair": 34850,
+          "witness": 51202
+        },
+        "secondReasons": {
+          "no_manual_search": 33249,
+          "direct_witness": 6525,
+          "no_grand_tree": 8495,
+          "no_retreat_energy": 2151,
+          "grand_tree_stage_missing": 649,
+          "no_manual_payment": 76,
+          "manual_evolution_not_in_deck": 57
+        },
+        "readiness": {
+          "ghost": 1423,
+          "behind": 2020,
+          "wallMist": 106,
+          "charmInHand": 236,
+          "girafarigInHand": 347,
+          "recoveryInHand": 220
+        },
+        "firstGivenValid": 59.50123181332218,
+        "secondGivenValid": 7.582624459629061
+      },
+      "v4": {
+        "attempts": 100000,
+        "valid": 85982,
+        "first": 49622,
+        "second": 5695,
+        "firstReasons": {
+          "mulligan": 14018,
+          "no_bench_pair": 36360,
+          "witness": 49622
+        },
+        "secondReasons": {
+          "no_manual_search": 34604,
+          "no_grand_tree": 7304,
+          "direct_witness": 5695,
+          "no_retreat_energy": 1441,
+          "grand_tree_stage_missing": 506,
+          "no_manual_payment": 32,
+          "manual_evolution_not_in_deck": 40
+        },
+        "readiness": {
+          "ghost": 1615,
+          "behind": 2052,
+          "wallMist": 39,
+          "charmInHand": 229,
+          "girafarigInHand": 331,
+          "recoveryInHand": 228
+        },
+        "firstGivenValid": 57.71207927240585,
+        "secondGivenValid": 6.623479332883627
+      }
+    }
+  }
+}
