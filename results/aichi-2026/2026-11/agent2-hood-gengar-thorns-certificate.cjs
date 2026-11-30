@@ -40,13 +40,13 @@ function fromDeck(deck){
  if(total!==60||basics!==4||lab!==1||speed!==4||supporters!==(deck.rank===24?24:21))throw Error('source composition '+deck.rank);
  return {rank:deck.rank,basics,supporters,speed,capture,mail,search,lab};
 }
-function classify(seen,bpr,lpr){
+function classify(seen,bpr,lpr,hasBasicSearch=false){
  const [b,s,sp,ca,mail,search,lab]=seen;
  const floor=s>=5;
  // Direct backup enablers: Speed draw, Capture, deck Basic search; Mail
  // counts only when it can fetch Nest/Heavy. End-turn draw/search cannot
  // make a backup before Horror House's following-turn hand lock.
- const noEnabler=sp+ca+search+(search?mail:0)===0;
+ const noEnabler=sp+ca+search+(hasBasicSearch?mail:0)===0;
  const terminal=floor&&b===1&&(noEnabler||bpr===3);
  // No way to place Labyrinth on first turn: either prized, or absent
  // from seen cards with neither pre-end draw nor Trainer's Mail access.
@@ -66,7 +66,7 @@ function source(c){
    for(let bp=0;bp<=rb;bp++)for(let lp=0;lp<=rl;lp++){
     const weight=w*BigInt(left)*C(rb,bp)*C(rl,lp)*C(others,6-bp-lp);
     if(!weight)continue;mass+=weight;
-    const a=classify(z,bp,lp);
+    const a=classify(z,bp,lp,c.search>0);
     if(a.floor){floor+=weight;if(a.noLab)floorNoLab+=weight;}
     if(a.terminal){terminal+=weight;if(a.noLab)terminalNoLab+=weight;if(bp===3)terminalAllPrized+=weight;else terminalNoEnabler+=weight;}
    }
@@ -98,7 +98,8 @@ function selfTest(){
  if(!classify([1,5,1,0,0,0,0,1],3,1).terminal)throw Error('all other Basics prized');
  if(classify([1,5,0,0,1,0,0,1],0,0).noLab)throw Error('Mail finds Labyrinth');
  if(!classify([1,5,0,0,1,0,0,1],0,0).terminal)throw Error('Mail no Basic tutor');
- if(classify([1,5,0,0,1,1,0,0],0,0).terminal)throw Error('Mail/Basic tutor');
+ if(classify([1,5,0,0,1,1,0,0],0,0,true).terminal)throw Error('Mail/Basic tutor');
+ if(classify([1,5,0,0,1,0,0,1],0,0,true).terminal)throw Error('Mail can find unseen Basic tutor');
  if(classify([2,5,0,0,0,0,0,1],2,0).terminal)throw Error('backup seen');
  if(classify([1,4,0,0,0,0,0,3],0,0).floor)throw Error('damage threshold');
  return true;

@@ -108,20 +108,20 @@
           "probability": 0.05951666020276655
         },
         "terminal": {
-          "fraction": "16724534/318886425",
-          "probability": 0.05244667909585678
+          "fraction": "12149558/318886425",
+          "probability": 0.03809995361201092
         },
         "terminalNoLab": {
-          "fraction": "306881/8423415",
-          "probability": 0.03643189846398402
+          "fraction": "7070599/202927725",
+          "probability": 0.03484294223472914
         },
         "terminalAllPrized": {
           "fraction": "5086/63777285",
           "probability": 0.00007974626075725863
         },
         "terminalNoEnabler": {
-          "fraction": "1855456/35431825",
-          "probability": 0.052366932835099515
+          "fraction": "237728/6252675",
+          "probability": 0.038020207351253665
         }
       },
       "guaranteedKOEvent": {
@@ -129,8 +129,8 @@
         "probability": 0.005141980517089954
       },
       "guaranteedTerminalEvent": {
-        "fraction": "781458398194604657/260074226980467256500",
-        "probability": 0.003004751402196019
+        "fraction": "127736731482452365043/48633880445347376965500",
+        "probability": 0.002626496802491368
       }
     },
     {
@@ -306,20 +306,20 @@
           "probability": 0.05951666020276655
         },
         "terminal": {
-          "fraction": "16724534/318886425",
-          "probability": 0.05244667909585678
+          "fraction": "12149558/318886425",
+          "probability": 0.03809995361201092
         },
         "terminalNoLab": {
-          "fraction": "306881/8423415",
-          "probability": 0.03643189846398402
+          "fraction": "7070599/202927725",
+          "probability": 0.03484294223472914
         },
         "terminalAllPrized": {
           "fraction": "5086/63777285",
           "probability": 0.00007974626075725863
         },
         "terminalNoEnabler": {
-          "fraction": "1855456/35431825",
-          "probability": 0.052366932835099515
+          "fraction": "237728/6252675",
+          "probability": 0.038020207351253665
         }
       },
       "guaranteedKOEvent": {
@@ -327,8 +327,8 @@
         "probability": 0.005071916304401169
       },
       "guaranteedTerminalEvent": {
-        "fraction": "781458398194604657/263666931366818962125",
-        "probability": 0.0029638089014182188
+        "fraction": "127736731482452365043/49305716165595145917375",
+        "probability": 0.002590708368446442
       }
     },
     {
