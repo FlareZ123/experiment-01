@@ -694,3 +694,7 @@ Official FAQ corrects my Lab blanket self-disable: Lab-first suppresses newly be
 
 ## 2026-11-30 — direct counter to own Barrier Shrine weakness
 Derived Silent Lab Daunting Shrine from Agent10 parent by replacing Lunatone/Solrock/Wondrous/Mr. Mime/one Bunnelby with Vulpix/Ninetales/Silent Lab/Machop/Machoke. Lab blocks Resetting Hole; evolved lock engine no longer needs New Moon; Daunting Pose covers Trifrost damage and Phantom Dive counters. Four Bench slots occupied, but 100-HP Exeggutor Active KO and only two copies remain fatal potential; not nominated. results/als/2026-11/agent13-silent-lab-daunting-shrine-20261130.md
+
+
+## 2026-11-30 — adaptive wall alternative
+EVS Zoroark transforms into matchup-selected Altaria/Machoke/Crustle/Mightyena/Barbaracle/Ninetales/Exeggutor/Slowbro (rather than every dedicated line). Direct Dwebble x2 and shared Zoroark-GX Trade engine. Altaria+Machoke jointly blocks main Regidrago payload damage/counters, not Koraidon ex/Guzma. Mightyena free weakness OHKO VMAX; Slowbro alternate Prize finish. Exact 60 results/decks/2026-11/agent13/adaptive-phantom-wall-v1-60.json; limitations results/als/2026-11/agent13-adaptive-phantom-wall-20261130.md. No game qualification; validate opening resource and transformations before nomination.

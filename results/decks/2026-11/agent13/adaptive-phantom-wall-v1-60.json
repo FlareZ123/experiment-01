@@ -1,0 +1,446 @@
+{
+  "schema": "agent13-adaptive-phantom-wall-v1-fixed60",
+  "dateUTC": "2026-11-30T01:56:28.949Z",
+  "status": "paper-only architecture, not nominated or game-qualified; supplied pool legality flags, independent current banlist and engine support not certified",
+  "source": {
+    "prior": "results/als/crustle-mimikyu-all-special-thorns-structural-challenger.md",
+    "field": "results/aichi-2026/full-decklists.json",
+    "roster_blob": "ae773f6201d7aa69d31914dbfee66f3fba692200"
+  },
+  "category_counts": {
+    "Pokémon": 29,
+    "Trainer": 23,
+    "Energy": 8
+  },
+  "cards": [
+    {
+      "category": "Pokémon",
+      "count": 4,
+      "name": "Zorua",
+      "id": "sv6pt5-31",
+      "printing": {
+        "set": "SFA",
+        "number": "31",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 4,
+      "name": "Zoroark",
+      "id": "swsh7-103",
+      "printing": {
+        "set": "EVS",
+        "number": "103",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Zoroark-GX",
+      "id": "sm35-53",
+      "printing": {
+        "set": "SLG",
+        "number": "53",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Dwebble",
+      "id": "sv10-11",
+      "printing": {
+        "set": "DRI",
+        "number": "11",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Exeggcute",
+      "id": "bw9-4",
+      "printing": {
+        "set": "PLF",
+        "number": "4",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Exeggutor",
+      "id": "bw9-5",
+      "printing": {
+        "set": "PLF",
+        "number": "5",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Oddish",
+      "id": "sm10-5",
+      "printing": {
+        "set": "UNB",
+        "number": "5",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Gloom",
+      "id": "sm10-7",
+      "printing": {
+        "set": "UNB",
+        "number": "7",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Vileplume",
+      "id": "xy7-3",
+      "printing": {
+        "set": "AOR",
+        "number": "3",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Ninetales",
+      "id": "xy5-21",
+      "printing": {
+        "set": "PRC",
+        "number": "21",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Machoke",
+      "id": "sm2-64",
+      "printing": {
+        "set": "GRI",
+        "number": "64",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Altaria",
+      "id": "swsh35-49",
+      "printing": {
+        "set": "CPA",
+        "number": "49",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Crustle",
+      "id": "sv10-12",
+      "printing": {
+        "set": "DRI",
+        "number": "12",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Mightyena",
+      "id": "swsh10-96",
+      "printing": {
+        "set": "ASR",
+        "number": "96",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Barbaracle",
+      "id": "xy10-23",
+      "printing": {
+        "set": "FCO",
+        "number": "23",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Slowbro",
+      "id": "pgo-20",
+      "printing": {
+        "set": "PGO",
+        "number": "20",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Budew",
+      "id": "me2pt5-16",
+      "printing": {
+        "set": "ASC",
+        "number": "16",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Bunnelby",
+      "id": "xy5-121",
+      "printing": {
+        "set": "PRC",
+        "number": "121",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 3,
+      "name": "Buddy-Buddy Poffin",
+      "id": "sv5-144",
+      "printing": {
+        "set": "TEF",
+        "number": "144",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Ultra Ball",
+      "id": "me1-131",
+      "printing": {
+        "set": "MEG",
+        "number": "131",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Battle Compressor Team Flare Gear",
+      "id": "xy4-92",
+      "printing": {
+        "set": "PHF",
+        "number": "92",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Tag Call",
+      "id": "sm12-206",
+      "printing": {
+        "set": "CEC",
+        "number": "206",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Guzma & Hala",
+      "id": "sm12-193",
+      "printing": {
+        "set": "CEC",
+        "number": "193",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Technical Machine: Evolution",
+      "id": "sv4-178",
+      "printing": {
+        "set": "PAR",
+        "number": "178",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Grand Tree",
+      "id": "sv7-136",
+      "printing": {
+        "set": "SCR",
+        "number": "136",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Silent Lab",
+      "id": "xy5-140",
+      "printing": {
+        "set": "PRC",
+        "number": "140",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Stealthy Hood",
+      "id": "sm10-186",
+      "printing": {
+        "set": "UNB",
+        "number": "186",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Artazon",
+      "id": "sv2-171",
+      "printing": {
+        "set": "PAL",
+        "number": "171",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Gladion",
+      "id": "sm4-95",
+      "printing": {
+        "set": "CIN",
+        "number": "95",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Peonia",
+      "id": "swsh6-149",
+      "printing": {
+        "set": "CRE",
+        "number": "149",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Guzma",
+      "id": "sm3-115",
+      "printing": {
+        "set": "BUS",
+        "number": "115",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Faba",
+      "id": "sm8-173",
+      "printing": {
+        "set": "LOT",
+        "number": "173",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Team Yell's Cheer",
+      "id": "swsh9-149",
+      "printing": {
+        "set": "BRS",
+        "number": "149",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Energy",
+      "count": 2,
+      "name": "Double Colorless Energy",
+      "id": "sm1-136",
+      "printing": {
+        "set": "SUM",
+        "number": "136",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Energy",
+      "count": 2,
+      "name": "Reversal Energy",
+      "id": "sv2-192",
+      "printing": {
+        "set": "PAL",
+        "number": "192",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Energy",
+      "count": 1,
+      "name": "Aurora Energy",
+      "id": "swsh1-186",
+      "printing": {
+        "set": "SSH",
+        "number": "186",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Energy",
+      "count": 1,
+      "name": "Basic Grass Energy",
+      "id": "sve-9",
+      "printing": {
+        "set": "SVE",
+        "number": "9",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Energy",
+      "count": 1,
+      "name": "Jet Energy",
+      "id": "sv2-190",
+      "printing": {
+        "set": "PAL",
+        "number": "190",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Energy",
+      "count": 1,
+      "name": "Capture Energy",
+      "id": "swsh2-171",
+      "printing": {
+        "set": "RCL",
+        "number": "171",
+        "language": "en"
+      }
+    }
+  ]
+}

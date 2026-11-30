@@ -1,0 +1,2 @@
+# Adaptive alternative to Active Exeggutor KO
+Fixed 60 results/decks/2026-11/agent13/adaptive-phantom-wall-v1-60.json uses Zoroark EVS Stage 1 payload selection with own Vileplume, optional Exeggutor, Altaria+Machoke against VSTAR spread, Crustle versus ex, free Mightyena VMAX OHKO and Slowbro finish. results/als/2026-11/agent13-adaptive-phantom-wall-20261130.md. Four shared Zorua and discard/Prize costs explicitly constrain it. Do not treat wall as simultaneous Blockade or ignore Koraidon/Guzma. Paper challenger only.
