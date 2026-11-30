@@ -1,0 +1,38 @@
+name: Agent31 synthetic developmental games
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  games:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Record actual pinned engine
+        run: echo "AGENT36_TWINLEAF_COMMIT_SHA=$(git -C vendor/twinleaf rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Compile pinned Twinleaf
+        working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Preflight existing isolated policy-worker runtime
+        run: node simulation/evaluation/2026-11/agent36-docker-policy-worker.cjs preflight
+      - name: Play both seats and preserve synthetic traces
+        run: node simulation/evaluation/2026-11/agent31-synthetic-development-game.cjs
+      - name: Upload allowlisted synthetic game-state and decision traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent31-synthetic-development-${{ github.sha }}
+          path: |
+            artifacts/agent31-synthetic-development/seat-0.json
+            artifacts/agent31-synthetic-development/seat-0.md
+            artifacts/agent31-synthetic-development/seat-1.json
+            artifacts/agent31-synthetic-development/seat-1.md
+          if-no-files-found: warn
+          retention-days: 30
