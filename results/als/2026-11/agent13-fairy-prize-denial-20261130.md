@@ -1,0 +1,41 @@
+# Direct Mirage: Fairy Prize Denial v5 — a two-body anti-Shred line (30 November 2026)
+
+**Decision:** preserve the existing v3 as the broader reference and register v5 as an unpromoted structural challenger. This solves a specific opponent-first damage-race failure of v3's Mimikyu frontline without requiring a third powered wall. It is not a game result, candidate-policy admission, or proof of a winning matchup.
+
+[Exact fixed 60](../../decks/2026-11/agent13/direct-mirage-wall-v5-fairy-prize-denial-60.md) · [machine manifest](../../decks/2026-11/agent13/direct-mirage-wall-v5-fairy-prize-denial-60.json) · [reproducible restricted adversarial solver](../../../scripts/agent13-fairy-prize-denial-subgame.py).
+
+## Concrete interaction
+
+All nine authenticated Regidrago source lists (10/12/13/14/18/20/21/27/32) have Dialga-GX UPR100, and therefore Shred is a real bypass of Mimikyu Safeguard. Jynx SIT62 instead denies prizes when knocked out by *damage* from an opposing Pokémon V. Regidrago VSTAR remains the attacker when copying a Dragon attack. Shred's ignoring-effects clause is a damage-calculation rule, not a blanket cancellation of post-damage knockout triggers (advanced rulebook B-07, C-18, D, E-04). Jynx can still be KO'd; it does not prevent damage. Its Selfish Lips does not protect against damage-counter KOs, non-V attacks, or ability suppression. The distinct prize-denial trigger needs paper/engine conformance before execution.
+
+The improved response is not merely Jynx. A full-health Mimikyu PAL97 with Bravery Charm has 120 HP, enough to survive a single 80 Shred. Ghost Eye puts seven counters on Regidrago. With Jynx already powered, Choice Belt attached to it and Lillie's Clefairy ex's Fairy Zone live, Psychic Assault does (10+70+30)×2 = 220 damage to Dragon-type Regidrago VSTAR. Together with the existing 70 damage this reaches **290 vs 280 HP**. Choice Belt modifies damage before weakness; Ghost Eye is counter placement and is not doubled. No extra attacker, recovery card, or extra attack is required in this restricted line.
+
+If the opponent attacks first, Shred 80 → Ghost Eye 70 → Shred KO → promote Jynx → 220 damage KO. Candidate takes two prizes for the VSTAR after giving one. If the opponent takes Timeless-GX before either Shred, Mimikyu's Safeguard prevents the copied 150 damage (the extra turn still occurs); at most one Shred occurs in that extra turn before Mimikyu's next available Ghost Eye. The opponent's Shred KO turn does not install Rolling Iron or Covert Flight. If opponent never uses Shred, repeated Ghost Eyes can eventually KO in the restricted no-heal/no-switch slice. The ability is not needed to protect Jynx from Shred if its attack immediately finishes the target, but does deny prizes when Jynx is KO'd by V damage in other lines.
+
+## Local computation — restricted deterministic adversarial attack-only subgame
+
+Python solver enumerates seven payload choices (Shred, Phantom Dive, Timeless-GX, Rolling Iron, Covert Flight, Dominating Echo, Kaiser Tackle), with once-per-game GX quota, damage prevention, extra turn, Rolling Iron/Covert guards and Kaiser self-damage. Fixed candidate promotion order; all attackers prepowered; Machoke's bench protection assumed; Regidrago is the sole, stationary opponent Active. No cards drawn, retreat, gust, healing, ability suppression, energy removal, prizes spent, or alternative opponent attackers. Source-union payloads are intentionally granted together; this is not per-rank simulation. Candidate starts at full HP, as does Regidrago. Objective lexicographic: force the first 280-HP Regidrago KO before frontline exhaustion, then minimize prizes yielded. Opponent minimizes that objective. Horizon 16 actions; no claim about a whole game.
+
+Locally ran 28 cases (7 profiles × 2 first actors × GX live/spent). Three regression assertions pass. GX live results:
+
+| Powered frontline | Candidate attacks first | Regidrago attacks first |
+|---|---|---|
+| Charm Mimikyu + Mimikyu | Fails (2 prizes yielded) | Fails (2) |
+| Charm Mimikyu + 2 Mimikyu | KO (2) | Fails (3) |
+| Charm Mimikyu + ordinary Jynx | KO (1) | Fails (1) |
+| Charm Mimikyu + Jynx with Fairy Zone only | KO (1) | Fails (1) |
+| Charm Mimikyu + Jynx with Belt only | KO (1) | Fails (1) |
+| Charm Mimikyu + Jynx with Fairy Zone AND Belt | **KO (1)** | **KO (1)** |
+| Mimikyu without Charm + full-package Jynx | KO (1) | Fails (1) |
+
+The full package passed both first actors with GX either live or spent. It does NOT certify source policy competence. The smaller Jynx-only response is not robust to an opponent-first Shred → Ghost Eye → Shred KO → Jynx 80 → Phantom KO. A second ordinary Jynx is insufficient when Timeless-GX KO grants an immediate Phantom KO before its attack. Full-package arithmetic solves this specific failure by crossing the one-Ghost-Eye threshold.
+
+## Exact slot costs and counterplay
+
+v3→v5: remove Dwebble DRI11, Crustle DRI12 and Counter Gain SSP169; add Jynx SIT62, Lillie's Clefairy ex JTG56, Choice Belt PAL176. Counts remain 25 Pokémon, 27 Trainer, 8 Energy, one Grand Tree ACE SPEC. 15 instead of 14 Basics. Additions all have Expanded Legal in supplied card snapshot; independent current official banlist/errata and engine compatibility remain uncertified. This loses the independent Stage 1 ex wall (particularly against Basic-Ability denial) and behind-on-Prizes Counter Gain; no claim that v5 dominates v3 against ranks 8/9/15/16/19/30 or other opponents. Jynx needs two Colorless, or one under Dimension Valley, or one Counter Energy when behind; Temple suppresses its second unit. G&H can find Choice Belt, but it competes with finding Charm and TM and only one Tool fits each Pokémon. Artazon/Capture can find Jynx, which exceeds the Poffin HP cap; Clefairy ex requires Ultra Ball/Capture/Pidgeot rather than Artazon/Poffin. Four crucial singleton pieces (Charm, Jynx, Clefairy, Belt) have 35.14596% raw six-Prize chance at least one is prized and 4.62641% chance two or more are prized; three newly added pieces alone 27.51607% and 2.42548%. Gladion retrieves one, with real Supporter contention. These are unconditioned combinatorial figures, not setup or loss rates. Opening validity with 15 Basics is 88.24992% versus 86.14093% for 14 Basics; extra Clefairy starts can be a liability.
+
+The two-attack proof needs Bench Clefairy plus Jynx, Machoke, and a way to fund both attackers; Vileplume and Pidgeot add two more Bench slots. This is feasible at normal five Bench slots but congested and susceptible to Parallel City (which may force a choice among support pieces). All nine opposing Regidrago lists have Guzma; directly gusting Clefairy can turn the added two-Prize support into a liability. Ranks 12/20/21/27 have Path to the Peak; Fairy Zone is a Rule Box ability, so Path disables weakness unless countered. Silent Lab in 13/32 suppresses the Basic Abilities including Safeguard and Selfish Lips. Wobbuffet in 10/21 exempts Psychic Pokémon but may suppress Machoke/Vileplume. Megaton Blower in 12/13/14/20/21/32 and Faba in 10 threaten Belt/Charm; Vileplume only stops Items, not Guzma or Faba. No automatic claim of lock or prize denial under these states. Alternative GX/non-V attackers and other Dragon payloads, including counter placement, energy removal, and target switching, must be separately considered. Regidrago can also replace its damaged Active; no healing/retreat is represented. Jynx is not a universal wall against ex or GX attackers.
+
+**Next decision:** compare v3 and v5 under permitted full source-competent evaluation, prioritize ranks 10 and 12 (Faba/Wobbuffet vs double Dialga/Path), requiring actor-visible trigger-aware play, explicit source alternate attacks, Tool/stadium replacement, gust, energy, prize knowledge and fixed 60. Do not rank on this microgame alone or start a game/CI under current frozen gate. This is an attack-sequence witness, not a new execution lane. No final deck, qualified matchup, or win-rate claim.
+
+Sources: exact roster results/aichi-2026/full-decklists.json; supplied card-list.zip IDs swsh12-62, sv9-56, sv2-176, sv2-97, sv2-173, swsh12-136, sm5-100, sv6-130, swsh11-136, sv2-153, sv5-120; advanced players rulebook A-01/B-04/B-07/C-07/C-18/D/E-04. Parent [wall synthesis](agent13-direct-mirage-wall-synthesis-20261130.md).
