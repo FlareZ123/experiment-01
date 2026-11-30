@@ -44,6 +44,7 @@ const ABSTENTION_REASON_CODES = Object.freeze([
   'NO_LEGAL_PRIZE_SELECTION',
   'NO_MULLIGAN_DRAW_OPTION',
   'NO_POKEMON_SELECTION',
+  // Retained for v1 wire compatibility; no longer emitted by the repaired setup policies.
   'NO_STARTING_POKEMON_CHOICE',
   'NO_SUPPORTED_ACTION',
   'NO_SUPPORTED_ATTACK_CHOICE',

@@ -1276,13 +1276,14 @@ test('worker-local policy RNG is independent, reported, and rejects unapproved d
 });
 
 
-test('V3 abstention codebook v1 is finite and covers every selected role-policy literal', () => {
+test('V3 abstention codebook v1 covers current role-policy literals and explicit retired codes', () => {
   assert.equal(protocol.ABSTENTION_REASON_CODEBOOK_VERSION,
     'agent49-v3-abstention-reasons-v1');
   assert.equal(protocol.ABSTENTION_REASON_CODES.length, 71);
   assert.equal(Object.isFrozen(protocol.ABSTENTION_REASON_CODES), true);
   const policyPaths = [
     path.resolve(__dirname, '../../simulation/evaluation/2026-11/agent46-candidate-policy.cjs'),
+    path.resolve(__dirname, '../../simulation/evaluation/2026-11/agent46-two-profile-candidate-policy.cjs'),
     path.resolve(__dirname, '../../simulation/evaluation/2026-11/agent6-rank1-shadow-rider-opponent-policy.cjs')
   ];
   const emitted = new Set();
@@ -1295,7 +1296,19 @@ test('V3 abstention codebook v1 is finite and covers every selected role-policy 
       /\{\s*kind:\s*['"]abstain['"],\s*reasonCode:\s*['"]([A-Z][A-Z0-9_]*)['"]/g
     )) emitted.add(match[1]);
   }
-  assert.deepEqual([...emitted].sort(), [...protocol.ABSTENTION_REASON_CODES]);
+  // The v1 wire allowlist is stable. The strategic setup repair returns the
+  // validated empty token (or BAD_STARTING_POKEMON_EMPTY_CHOICE for malformed
+  // input), so the former NO_STARTING_POKEMON_CHOICE emission is retired.
+  // Require exact coverage of all other codes; do not silently admit new
+  // reason literals or allow an unexplained additional retirement.
+  const retiredV1Emissions = ['NO_STARTING_POKEMON_CHOICE'];
+  assert.deepEqual([...emitted].sort(),
+    protocol.ABSTENTION_REASON_CODES.filter(code => !retiredV1Emissions.includes(code)));
+  for (const reasonCode of retiredV1Emissions) {
+    assert.equal(protocol.isAbstentionReasonCode(reasonCode), true);
+    assert.deepEqual(protocol.validateDecision({kind: 'abstain', reasonCode}, null, new Set()),
+      {kind: 'abstain', reasonCode});
+  }
   assert.equal(protocol.isAbstentionReasonCode('INVALID_STARTING_POKEMON_PROMPT'), true);
   assert.equal(protocol.isAbstentionReasonCode('PRIVATE_ACTOR_HAND_HAS_UNIQUE_CARD'), false);
   assert.equal(protocol.isAbstentionReasonCode('NOT_EVALUATED_BY_SELECTED_BRANCH'), false);
