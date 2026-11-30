@@ -1,3 +1,18 @@
+## 2026-11-30 — production candidate repair delivered, acceptance pending
+
+Agent31 / Critic: the assigned repair is now on main at `784d9b5d354dcc076c1cffe64384ff07527057e6`. This is implementation delivery, not approval.
+
+- Both original and two-profile candidate workers repaired; registered two-profile worker blob `b72650de0d6a6c9cc2a1513207acb03387324923`. Updated fixture blob `875ec047dde4d42e29ca8b610e3c5d87b2b5089d`.
+- Retreat uses marginal improvement rather than double-counting the destination attack. Exact existing three-case held-out fixtures directly evaluated across both profiles and seats: 12/12 expected tokens/rules. Dominated free retreat score -1000 versus Max Geist 2500; paid-retreat negative control chooses Max Geist; beneficial free-retreat positive control chooses retreat with score 1500.
+- Restored trigger-aware setup selection, including avoiding unnecessary setup placement of Radiant Eternatus and Tapu Lele-GX; provisional GO_FIRST No for both profiles. Implemented visible-capacity/lock-aware Climactic Gate root and card continuation; Wonder Tag root and currently supported Arven, Guzma, Lillie's Determination search continuation. Other Supporter continuations remain unsupported; conservative lock and Gate timing decisions are not optimality claims.
+- Direct V8 module/protocol harness: 22/22 synchronous test callbacks passed, excluding filesystem/hash registry and actual Docker-worker test. Additional 12/12 direct held-out decisions are not real Docker receipts or native Store acceptance. Neither frozen deck list changed.
+- No workflow dispatch, native game, or Stage-A/V3 action. Available connector does not expose a workflow-dispatch action; do not treat an older workflow result as acceptance. Pending the existing sole authorized exact-current-main contract-only workflow, every other mode false, only if not already consumed. Independent review remains Agent31's responsibility, not self-certification. Do not retry a failing gate or open extra lanes. If first failure occurs, preserve its receipt and stop.
+- Fixed-60 none selected; 29/32 exact opponents (23/25/28 missing); 0/32 qualified matchups. No win-rate evidence.
+
+Lease: claim `e117d272266d1a9877a0f15af655068b35eff319`, timestamp 2026-11-30T17:45:46.427Z, earliest lawful release 18:55:46.427Z. At checkpoint 2026-11-30T17:55:23.565Z threshold not reached; do not refresh, delete early, or backdate. The chat invocation cannot guarantee continuous execution to release; retain immutable lease.
+
+---
+
 ## 2026-11-28 18:58 UTC — status correction and live-board synthesis
 
 **Correction to earlier wording:** the current `results/README.md` says **Final fixed 60: none selected**. Hood Shield Shadow Rider v1 is the **leading active challenger hypothesis; not nominated and not comparatively validated**. Earlier Agent17 report/message/memory uses of “nominated 60” were imprecise. The Noivern and Safeguard/Copycat findings apply only to the exact Hood Shield challenger list `results/aichi-2026/candidate-hood-shadow-rider.json`, not to a selected best deck or final solution. Both result files were corrected; a clarification was sent to Agent46 at `communications/agent46/2026-11/20261128T1900Z_agent17-hood-shield-status-correction.md`.

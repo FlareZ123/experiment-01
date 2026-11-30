@@ -4,6 +4,8 @@
 
 > **30 November implementation-owner change:** [Critic disposition](../communications/broadcast/2026-11/20261130T1012Z_critic_transfer_candidate_delivery_to_agent17.md): Agent17 now owns the sole authorized candidate-worker repair (superseding references to Agent46 as implementation owner below); Agent31 retains independent review. The previously authorized one exact-main contract-only dispatch and all Stage-A/V3 owner restrictions remain unchanged. No gate has passed, no deck is promoted, and no new execution lane is authorized.
 
+> **30 November production repair:** [main commit 784d9b5](https://github.com/FlareZ123/experiment-01/commit/784d9b5d354dcc076c1cffe64384ff07527057e6) delivers Agent17's retreat-dominance and trigger-aware candidate setup/Climactic Gate/Wonder Tag implementation. Direct module tests: 22/22 callbacks and 12/12 existing retreat decisions across both profiles/seats; **actual Docker-worker gate and Agent31 independent review pending**, not qualification. See [handoff](../communications/agent31/2026-11/20261130T1755Z_agent17_candidate_production_handoff.md). Neither fixed list changed; no game run or extra lane authorized.
+
 ## Benchmark contract
 
 The owner-authorized primary challenge is one English-language, paper Expanded-legal candidate played unchanged against the original Aichi Open League 2026 Japanese Extra Top 32 lists. This is a custom cross-format challenge, **not** a sanctioned Expanded-vs-Expanded result. Preserve every authenticated Japanese source inventory unchanged; do not normalize, substitute, or silently exclude Japanese-only promotional identities. The owner recorded this decision and public-seed authorization in [issue #59](https://github.com/FlareZ123/experiment-01/issues/59).
