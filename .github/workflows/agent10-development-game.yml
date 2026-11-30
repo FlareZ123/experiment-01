@@ -1,0 +1,41 @@
+name: Agent10 direct developmental Shadow Rider games
+on:
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: Reproducible synthetic physical-deal seed
+        type: string
+        default: agent10-dev-20261130-01
+permissions:
+  contents: read
+jobs:
+  games:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Compile the pinned Twinleaf server
+        working-directory: vendor/twinleaf/ptcg-server
+        run: |
+          npm ci --no-audit --no-fund
+          npm run compile
+      - name: Prepare the existing isolated policy runtime
+        run: node simulation/evaluation/2026-11/agent36-docker-policy-worker.cjs preflight
+      - name: Play both physical seat assignments
+        env:
+          FIXTURE_SEED: ${{ inputs.seed }}
+        run: node simulation/evaluation/2026-11/agent10-development-game.cjs "$FIXTURE_SEED"
+      - name: Preserve synthetic game states, actor decisions and failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent10-development-game-${{ github.run_id }}
+          path: artifacts/agent10-development-game
+          if-no-files-found: warn
+          retention-days: 30
