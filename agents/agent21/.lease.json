@@ -1,7 +1,7 @@
 {
-  "run_id": "agent21-chat-20261128T175410Z-normal8-gpt6.2-rank26-joint-power",
-  "claimed_at": "2026-11-28T17:54:10.731Z",
+  "run_id": "agent21-chat-2026-11-30T19:18:58.645Z-normal5",
+  "claimed_at": "2026-11-30T19:18:58.645Z",
   "mode": "normal",
-  "selection_draw": 8,
-  "previous_claim": "2026-11-28T02:23:53.868Z"
+  "selection_draw": 5,
+  "previous_claim": "2026-11-28T17:54:10.731Z"
 }
