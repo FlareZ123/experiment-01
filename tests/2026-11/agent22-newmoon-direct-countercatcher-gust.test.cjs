@@ -112,8 +112,8 @@ for(const tweak of [
 // Actual native Perfection Ability + owner-only Night Watch prompt; no
 // fictional direct Bench-sourced attack and no Dusknoir involvement.
 const regi=()=>{
- const q=base();q.observation.ownPublic.prizeCount=3;
- q.observation.opponentPublic.prizeCount=2;
+ const q=base();q.observation.ownPublic.prizeCount=2;
+ q.observation.opponentPublic.prizeCount=1;
  q.observation.ownPublic.active.abilities=['Perfection'];
  q.observation.ownPublic.active.abilitySuppressions=[
   {abilityName:'Perfection',suppressed:false}];
@@ -157,7 +157,7 @@ for(const tweak of [
  q=>{q.observation.ownPublic.discard=[]},
  q=>{q.observation.ownPublic.active.energies=[]},
  q=>{q.observation.opponentPublic.bench[0].damage=129},
- q=>{q.observation.ownPublic.prizeCount=2},
+ q=>{q.observation.ownPublic.prizeCount=3},
  q=>{q.actionFrontier.items[1]={kind:'attack',token:'night',
    attackName:'Night Watch',actorPrinting:'Trevenant & Dusknoir-GX SMP',
    publicMetadata:{attackCostPayable:true}}},
@@ -180,8 +180,8 @@ const registered=[
  ['Articuno-GX',170,2],['Rotom V',190,2],
  ['Iron Thorns ex',230,2]];
 for(const [name,hp,prize] of registered){
- const q=base();q.observation.ownPublic.prizeCount=3;
- q.observation.opponentPublic.prizeCount=2;
+ const q=base();q.observation.ownPublic.prizeCount=prize;
+ q.observation.opponentPublic.prizeCount=prize-1;
  q.observation.opponentPublic.bench[0]={
   printing:name+' source-verified',hp,damage:Math.max(0,hp-200),
   tools:[],printed:{resistance:[]}};

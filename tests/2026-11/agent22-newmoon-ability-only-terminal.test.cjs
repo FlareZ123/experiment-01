@@ -43,8 +43,8 @@ const prompt=(q,which='active')=>{
 }
 {
  // Opponent has other Pokemon but the known Mega is an exact 3 Prize KO:
- // opponent has only 2 remaining, so the target KO ends the game before Dusk selfKO.
- const q=base();q.observation.ownPublic.prizeCount=5;
+ // We have three remaining; opponent has two and cannot win from self-KO alone.
+ const q=base();q.observation.ownPublic.prizeCount=3;
  q.observation.opponentPublic.bench=[{
   printing:'Mega Absol ex MEG',hp:280,damage:150,tools:[]}];
  const s=createAbilityTerminalSlice({seat:0});
@@ -54,7 +54,7 @@ const prompt=(q,which='active')=>{
  assert.equal(x.decision.tokens[0],'opp-target');checks++;
  assert.equal(x.reason,'A22_BLAST_FINAL_PRIZE_WIN_PROMPT');checks++;
 }
-// One own Prize does not make a one-Prize target terminal if opponent has 2.
+// Unknown printed Prize value is not a certified win, even with one own Prize.
 {
  const q=base();q.observation.ownPublic.prizeCount=1;
  q.observation.opponentPublic.prizeCount=2;
@@ -65,10 +65,9 @@ const prompt=(q,which='active')=>{
  assert.equal(s.peek(),null);checks++;
 }
 {
- // A 2-Prize Dedenne KO is terminal at an opponent clock of 2 even if
- // our own clock is 5; Dusknoir self-KO does not resolve after the win.
- const q=base();q.observation.ownPublic.prizeCount=5;
- q.observation.opponentPublic.prizeCount=2;
+ // A 2-Prize Dedenne KO is terminal at own clock 2, opponent clock 5.
+ const q=base();q.observation.ownPublic.prizeCount=2;
+ q.observation.opponentPublic.prizeCount=5;
  q.observation.opponentPublic.bench=[{printing:'Dedenne-GX SM10',
   hp:160,damage:30,tools:[]}];
  const s=createAbilityTerminalSlice({seat:0});
@@ -79,10 +78,9 @@ const prompt=(q,which='active')=>{
  assert.equal(x.reason,'A22_BLAST_FINAL_PRIZE_WIN_PROMPT');checks++;
 }
 {
- // If the opponent has 3 Prizes, a 2-Prize target leaves one; Dusknoir's
- // self-KO would then award their last Prize, so this terminal-only slice abstains.
- const q=base();q.observation.ownPublic.prizeCount=2;
- q.observation.opponentPublic.prizeCount=3;
+ // Own clock 3: a 2-Prize target leaves one own Prize. Not a game win.
+ const q=base();q.observation.ownPublic.prizeCount=3;
+ q.observation.opponentPublic.prizeCount=2;
  q.observation.opponentPublic.bench=[{printing:'Dedenne-GX SM10',
   hp:160,damage:30,tools:[]}];
  const s=createAbilityTerminalSlice({seat:0});
@@ -137,7 +135,7 @@ assert.equal(targetPrizeValue({printing:'Regidrago VSTAR SIT',hp:280}),2);checks
 assert.equal(targetPrizeValue({printing:'Mega Absol ex MEG',hp:280}),3);checks++;
 assert.equal(targetPrizeValue({printing:'Pikachu',hp:60}),null);checks++;
 assert.equal(qualifyingTarget({printing:'Pikachu',hp:60,damage:0,tools:[]},
- 1,false,false).mode,'all-prizes');checks++;
+ 1,false,false),null);checks++;
 assert.equal(qualifyingTarget({printing:'Pikachu',hp:60,damage:0,tools:[]},
  2,false,false),null);checks++;
 assert.equal(qualifyingTarget({printing:'Dedenne-GX SM10',hp:160,damage:30,tools:[]},

@@ -48,7 +48,7 @@ const abilityStandalone=replaceOnce(ability,abilitySeqNeed,
 const ownStandalone=replaceOnce(
  replaceOnce(
    replaceOnce(own,v3Need,'const parent='+scoped('v3 parent',v3Standalone)+';'),
-  seqNeed,'const {createSlice,visiblePrintedDuoDamage}='+scoped('countercatcher sequence',seq)+';'),
+  seqNeed,'const {createSlice,visiblePrintedDuoDamage,DIRECT_GUST_TARGETS}='+scoped('countercatcher sequence',seq)+';'),
  directNeed,'const {createDirectGustSlice}='+scoped('direct gust',directStandalone)+';');
 const completeStandalone=replaceOnce(ownStandalone,
  abilityNeed,'const {createAbilityTerminalSlice}='+scoped('ability-only terminal',abilityStandalone)+';');

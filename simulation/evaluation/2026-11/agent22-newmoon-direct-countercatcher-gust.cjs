@@ -24,7 +24,7 @@ function targetPrizesAndHp(t){
 }
 function choosePotentialFinish(own,opp,items,t){
  const current=targetPrizesAndHp(t);
- if(!current||!int(opp?.prizeCount)||current.prize<opp.prizeCount)return null;
+ if(!current||!int(own?.prizeCount)||own.prizeCount<1||current.prize<own.prizeCount)return null;
  // A terminal paid printed attack is better than Ability-powered copied
  // damage, especially when gusting Iron Thorns ex into Active turns off
  // Mewtwo's Perfection ability. GX conservation has no value after a win.
@@ -59,13 +59,15 @@ function createDirectGustSlice({seat}){
    reset();return null;
   }
   const own=v.ownPublic,opp=v.opponentPublic;
-  if(!int(own.prizeCount)||!int(opp.prizeCount)||
+  if(!int(own.prizeCount)||own.prizeCount<1||own.prizeCount>6||
+     !int(opp.prizeCount)||opp.prizeCount<1||opp.prizeCount>6||
      !Array.isArray(own.bench)||!Array.isArray(opp.bench)){
    reset();return null;
   }
   if(state&&state.turn!==v.globalTurn){reset();return null;}
   if(v.decisionKind==='owner-prompt'){
-   if(!state||req.actionFrontier!==null){reset();return null;}
+   if(!state||req.actionFrontier!==null||own.prizeCount!==state.ownPrizes||
+      opp.prizeCount!==state.opponentPrizes){reset();return null;}
    if(state.phase==='gust-target'){
     const t=opp.bench[state.index];
     if(t?.printing!==state.printing||t.hp!==state.hp||

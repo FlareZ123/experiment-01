@@ -113,13 +113,13 @@ resistance.observation.opponentPublic.active.printed.resistance=[{type:'Psychic'
 check(supportedDirectTerminal(resistance.observation,resistance.actionFrontier.items),false);
 
 // Every exact published Aichi target family is a valid direct terminal when
-// a paid printed 200-GX attack takes the opponent's final two Prizes while we
-// still have five. The opponent has a Bench Pokemon, so this tests Prize-value
+// a paid printed 200-GX attack takes our final two Prizes while the opponent
+// still has five. The opponent has a Bench Pokemon, so this tests Prize-value
 // mapping, not the separate "last Pokemon" terminal condition.
 for(const [name,hp,prizes] of DIRECT_GUST_TARGETS){
  const q=base();
- q.observation.ownPublic.prizeCount=5;
- q.observation.opponentPublic.prizeCount=2;
+ q.observation.ownPublic.prizeCount=2;
+ q.observation.opponentPublic.prizeCount=5;
  q.observation.ownPublic.active.attacks=[{
   name:'Miraculous Duo-GX',damage:200}];
  q.observation.ownPublic.active.tools=[];
@@ -151,8 +151,8 @@ for(const [name,hp,prizes] of DIRECT_GUST_TARGETS){
  delete q.actionFrontier.items[1].publicMetadata.damageAfterResistance;
  check(supportedDirectTerminal(q.observation,q.actionFrontier.items),false);
  const twoPrize=clone(q);
- twoPrize.observation.ownPublic.prizeCount=2;
- twoPrize.observation.opponentPublic.prizeCount=3;
+ twoPrize.observation.ownPublic.prizeCount=3;
+ twoPrize.observation.opponentPublic.prizeCount=2;
  twoPrize.observation.opponentPublic.active={
   printing:'Dedenne-GX source',hp:160,damage:0,tools:[],
   printed:{resistance:[]}};

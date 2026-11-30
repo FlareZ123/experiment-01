@@ -2143,7 +2143,7 @@ function targetPrizesAndHp(t){
 }
 function choosePotentialFinish(own,opp,items,t){
  const current=targetPrizesAndHp(t);
- if(!current||!int(opp?.prizeCount)||current.prize<opp.prizeCount)return null;
+ if(!current||!int(own?.prizeCount)||own.prizeCount<1||current.prize<own.prizeCount)return null;
  // A terminal paid printed attack is better than Ability-powered copied
  // damage, especially when gusting Iron Thorns ex into Active turns off
  // Mewtwo's Perfection ability. GX conservation has no value after a win.
@@ -2178,13 +2178,15 @@ function createDirectGustSlice({seat}){
    reset();return null;
   }
   const own=v.ownPublic,opp=v.opponentPublic;
-  if(!int(own.prizeCount)||!int(opp.prizeCount)||
+  if(!int(own.prizeCount)||own.prizeCount<1||own.prizeCount>6||
+     !int(opp.prizeCount)||opp.prizeCount<1||opp.prizeCount>6||
      !Array.isArray(own.bench)||!Array.isArray(opp.bench)){
    reset();return null;
   }
   if(state&&state.turn!==v.globalTurn){reset();return null;}
   if(v.decisionKind==='owner-prompt'){
-   if(!state||req.actionFrontier!==null){reset();return null;}
+   if(!state||req.actionFrontier!==null||own.prizeCount!==state.ownPrizes||
+      opp.prizeCount!==state.opponentPrizes){reset();return null;}
    if(state.phase==='gust-target'){
     const t=opp.bench[state.index];
     if(t?.printing!==state.printing||t.hp!==state.hp||
@@ -2646,14 +2648,14 @@ function targetPrizeValue(t){
  const pair=DIRECT_GUST_TARGETS.find(([name,hp])=>has(t.printing,name)&&t.hp===hp);
  return pair?pair[2]:null;
 }
-function qualifyingTarget(t,opponentPrizes,opponentBenchEmpty,active){
+function qualifyingTarget(t,ownPrizes,opponentBenchEmpty,active){
  if(!t||typeof t.printing!=='string'||!int(t.hp)||
     !int(t.damage)||t.damage>=t.hp||t.hp-t.damage>130||
     !Array.isArray(t.tools)||t.tools.length!==0)return null;
  if(opponentBenchEmpty&&active)
    return {mode:'no-opponent-pokemon',prizes:targetPrizeValue(t)};
  const prize=targetPrizeValue(t);
- if(opponentPrizes===1||prize!==null&&prize>=opponentPrizes)
+ if(prize!==null&&prize>=ownPrizes)
    return {mode:'all-prizes',prizes:prize};
  return null;
 }
@@ -2689,7 +2691,7 @@ function createAbilityTerminalSlice({seat}){
    if(!t||t.printing!==pending.printing||t.hp!==pending.hp||
       t.damage!==pending.damage||!Array.isArray(t.tools)||t.tools.length||
       // State may alter between root and prompt; no speculative KO.
-      !qualifyingTarget(t,opp.prizeCount,
+      !qualifyingTarget(t,own.prizeCount,
         opp.bench.filter(Boolean).length===0,pending.zone==='active')){
      reset();return null;
    }
@@ -2713,7 +2715,7 @@ function createAbilityTerminalSlice({seat}){
   const benchEmpty=opp.bench.filter(Boolean).length===0;
   const targets=[];
   const collect=(t,zone,index)=>{
-   const d=qualifyingTarget(t,opp.prizeCount,benchEmpty,zone==='active');
+   const d=qualifyingTarget(t,own.prizeCount,benchEmpty,zone==='active');
    if(d)targets.push({target:t,zone,index,mode:d.mode});
   };
   collect(opp.active,'active',0);
@@ -2745,9 +2747,9 @@ const POLICY_VERSION='agent22-newmoon-v3-countercatcher-terminal-research-v2';
 const DECK_PATH=parent.DECK_PATH,DECK_SHA=parent.DECK_SHA;
 function directTerminal(v,items){
  if(!v||!Array.isArray(items)||!v.opponentPublic?.active||
-    !Number.isSafeInteger(v.opponentPublic?.prizeCount)||
-    v.opponentPublic.prizeCount<1||v.opponentPublic.prizeCount>6)return null;
- const target=v.opponentPublic.active,need=v.opponentPublic.prizeCount;
+    !Number.isSafeInteger(v.ownPublic?.prizeCount)||
+    v.ownPublic.prizeCount<1||v.ownPublic.prizeCount>6)return null;
+ const target=v.opponentPublic.active,need=v.ownPublic.prizeCount;
  // Match only a published target family and its exact printed HP.
  // This includes all 2-Prize support targets as well as the Mega 3-Prizers;
  // unknown Rule-box cards are never assigned a Prize value by inference.

@@ -16,9 +16,9 @@ const POLICY_VERSION='agent22-newmoon-v3-countercatcher-terminal-research-v2';
 const DECK_PATH=parent.DECK_PATH,DECK_SHA=parent.DECK_SHA;
 function directTerminal(v,items){
  if(!v||!Array.isArray(items)||!v.opponentPublic?.active||
-    !Number.isSafeInteger(v.opponentPublic?.prizeCount)||
-    v.opponentPublic.prizeCount<1||v.opponentPublic.prizeCount>6)return null;
- const target=v.opponentPublic.active,need=v.opponentPublic.prizeCount;
+    !Number.isSafeInteger(v.ownPublic?.prizeCount)||
+    v.ownPublic.prizeCount<1||v.ownPublic.prizeCount>6)return null;
+ const target=v.opponentPublic.active,need=v.ownPublic.prizeCount;
  // Match only a published target family and its exact printed HP.
  // This includes all 2-Prize support targets as well as the Mega 3-Prizers;
  // unknown Rule-box cards are never assigned a Prize value by inference.
