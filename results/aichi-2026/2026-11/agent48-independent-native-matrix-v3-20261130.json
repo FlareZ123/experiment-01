@@ -1,0 +1,5404 @@
+{
+  "evidenceClass": "developmental native policy comparison only",
+  "run": 46516929969,
+  "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+  "artifacts": [
+    {
+      "job": 142194941881,
+      "rank": 1,
+      "artifactId": 15425328359
+    },
+    {
+      "job": 142194942411,
+      "rank": 8,
+      "artifactId": 15424408460
+    },
+    {
+      "job": 142194942438,
+      "rank": 29,
+      "artifactId": 15424379280
+    },
+    {
+      "job": 142194942539,
+      "rank": 6,
+      "artifactId": 15424674577
+    },
+    {
+      "job": 142194942545,
+      "rank": 10,
+      "artifactId": 15425868295
+    },
+    {
+      "job": 142194942560,
+      "rank": 24,
+      "artifactId": 15424899061
+    },
+    {
+      "job": 142194942586,
+      "rank": 26,
+      "artifactId": 15424919154
+    },
+    {
+      "job": 142194942622,
+      "rank": 2,
+      "artifactId": 15426147398
+    }
+  ],
+  "summary": {
+    "direct": {
+      "wins": 11,
+      "losses": 5,
+      "unresolved": 0,
+      "rank": {
+        "1": {
+          "wins": 1,
+          "losses": 1,
+          "unresolved": 0
+        },
+        "2": {
+          "wins": 2,
+          "losses": 0,
+          "unresolved": 0
+        },
+        "6": {
+          "wins": 1,
+          "losses": 1,
+          "unresolved": 0
+        },
+        "8": {
+          "wins": 2,
+          "losses": 0,
+          "unresolved": 0
+        },
+        "10": {
+          "wins": 1,
+          "losses": 1,
+          "unresolved": 0
+        },
+        "24": {
+          "wins": 1,
+          "losses": 1,
+          "unresolved": 0
+        },
+        "26": {
+          "wins": 2,
+          "losses": 0,
+          "unresolved": 0
+        },
+        "29": {
+          "wins": 1,
+          "losses": 1,
+          "unresolved": 0
+        }
+      },
+      "thorns": {
+        "wins": 3,
+        "losses": 3
+      },
+      "others": {
+        "wins": 8,
+        "losses": 2
+      }
+    },
+    "lockbridge": {
+      "wins": 8,
+      "losses": 8,
+      "unresolved": 0,
+      "rank": {
+        "1": {
+          "wins": 1,
+          "losses": 1,
+          "unresolved": 0
+        },
+        "2": {
+          "wins": 2,
+          "losses": 0,
+          "unresolved": 0
+        },
+        "6": {
+          "wins": 1,
+          "losses": 1,
+          "unresolved": 0
+        },
+        "8": {
+          "wins": 0,
+          "losses": 2,
+          "unresolved": 0
+        },
+        "10": {
+          "wins": 0,
+          "losses": 2,
+          "unresolved": 0
+        },
+        "24": {
+          "wins": 1,
+          "losses": 1,
+          "unresolved": 0
+        },
+        "26": {
+          "wins": 2,
+          "losses": 0,
+          "unresolved": 0
+        },
+        "29": {
+          "wins": 1,
+          "losses": 1,
+          "unresolved": 0
+        }
+      },
+      "thorns": {
+        "wins": 3,
+        "losses": 3
+      },
+      "others": {
+        "wins": 5,
+        "losses": 5
+      }
+    },
+    "relay": {
+      "wins": 9,
+      "losses": 7,
+      "unresolved": 0,
+      "rank": {
+        "1": {
+          "wins": 1,
+          "losses": 1,
+          "unresolved": 0
+        },
+        "2": {
+          "wins": 2,
+          "losses": 0,
+          "unresolved": 0
+        },
+        "6": {
+          "wins": 1,
+          "losses": 1,
+          "unresolved": 0
+        },
+        "8": {
+          "wins": 2,
+          "losses": 0,
+          "unresolved": 0
+        },
+        "10": {
+          "wins": 1,
+          "losses": 1,
+          "unresolved": 0
+        },
+        "24": {
+          "wins": 0,
+          "losses": 2,
+          "unresolved": 0
+        },
+        "26": {
+          "wins": 2,
+          "losses": 0,
+          "unresolved": 0
+        },
+        "29": {
+          "wins": 0,
+          "losses": 2,
+          "unresolved": 0
+        }
+      },
+      "thorns": {
+        "wins": 1,
+        "losses": 5
+      },
+      "others": {
+        "wins": 8,
+        "losses": 2
+      }
+    },
+    "wall1": {
+      "wins": 8,
+      "losses": 8,
+      "unresolved": 0,
+      "rank": {
+        "1": {
+          "wins": 1,
+          "losses": 1,
+          "unresolved": 0
+        },
+        "2": {
+          "wins": 2,
+          "losses": 0,
+          "unresolved": 0
+        },
+        "6": {
+          "wins": 0,
+          "losses": 2,
+          "unresolved": 0
+        },
+        "8": {
+          "wins": 1,
+          "losses": 1,
+          "unresolved": 0
+        },
+        "10": {
+          "wins": 1,
+          "losses": 1,
+          "unresolved": 0
+        },
+        "24": {
+          "wins": 0,
+          "losses": 2,
+          "unresolved": 0
+        },
+        "26": {
+          "wins": 2,
+          "losses": 0,
+          "unresolved": 0
+        },
+        "29": {
+          "wins": 1,
+          "losses": 1,
+          "unresolved": 0
+        }
+      },
+      "thorns": {
+        "wins": 1,
+        "losses": 5
+      },
+      "others": {
+        "wins": 7,
+        "losses": 3
+      }
+    },
+    "wall2": {
+      "wins": 8,
+      "losses": 8,
+      "unresolved": 0,
+      "rank": {
+        "1": {
+          "wins": 0,
+          "losses": 2,
+          "unresolved": 0
+        },
+        "2": {
+          "wins": 0,
+          "losses": 2,
+          "unresolved": 0
+        },
+        "6": {
+          "wins": 2,
+          "losses": 0,
+          "unresolved": 0
+        },
+        "8": {
+          "wins": 1,
+          "losses": 1,
+          "unresolved": 0
+        },
+        "10": {
+          "wins": 0,
+          "losses": 2,
+          "unresolved": 0
+        },
+        "24": {
+          "wins": 1,
+          "losses": 1,
+          "unresolved": 0
+        },
+        "26": {
+          "wins": 2,
+          "losses": 0,
+          "unresolved": 0
+        },
+        "29": {
+          "wins": 2,
+          "losses": 0,
+          "unresolved": 0
+        }
+      },
+      "thorns": {
+        "wins": 5,
+        "losses": 1
+      },
+      "others": {
+        "wins": 3,
+        "losses": 7
+      }
+    }
+  },
+  "rows": [
+    {
+      "rank": 1,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "direct",
+      "status": "loss",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 15,
+      "actions": 156,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          2,
+          "Gengar & Mimikyu-GX",
+          "Horror House-GX"
+        ],
+        [
+          4,
+          "Gengar & Mimikyu-GX",
+          "Poltergeist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          7,
+          "Trevenant & Dusknoir-GX",
+          "Pale Moon-GX"
+        ],
+        [
+          9,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          11,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          13,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          15,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 1,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "lockbridge",
+      "status": "loss",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 31,
+      "actions": 336,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          12,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          18,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          24,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          26,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          28,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          13,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          15,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          17,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          29,
+          "Trevenant & Dusknoir-GX",
+          "Pale Moon-GX"
+        ],
+        [
+          31,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 1,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "relay",
+      "status": "win",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 26,
+      "actions": 260,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          20,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          22,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          24,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          26,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          17,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          19,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          21,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 1,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "wall1",
+      "status": "loss",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 27,
+      "actions": 219,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          14,
+          "Latias ex",
+          "Eon Blade"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          15,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          17,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          19,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          21,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          23,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          25,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          27,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 1,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "wall2",
+      "status": "loss",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 22,
+      "actions": 235,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          16,
+          "Latias ex",
+          "Eon Blade"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          15,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          17,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          19,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          21,
+          "Trevenant & Dusknoir-GX",
+          "Pale Moon-GX"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 1,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "direct",
+      "status": "win",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 38,
+      "actions": 286,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          11,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          13,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          15,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          6,
+          "Mimikyu",
+          "Filch"
+        ],
+        [
+          12,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          16,
+          "Latias ex",
+          "Eon Blade"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 1,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "lockbridge",
+      "status": "win",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 23,
+      "actions": 237,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          13,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          15,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          17,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          19,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          21,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          23,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          10,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          12,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 1,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "relay",
+      "status": "loss",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 20,
+      "actions": 215,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          13,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          15,
+          "Trevenant & Dusknoir-GX",
+          "Pale Moon-GX"
+        ],
+        [
+          17,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          19,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          14,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          16,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          18,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          20,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 1,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "wall1",
+      "status": "win",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 44,
+      "actions": 316,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          11,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          10,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          12,
+          "Tapu Lele-GX",
+          "Energy Drive"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 1,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "wall2",
+      "status": "loss",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 24,
+      "actions": 196,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          13,
+          "Tapu Lele-GX",
+          "Energy Drive"
+        ],
+        [
+          15,
+          "Tapu Lele-GX",
+          "Energy Drive"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          8,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          12,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          16,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          20,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          24,
+          "Latias ex",
+          "Eon Blade"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 2,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "direct",
+      "status": "win",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 10,
+      "actions": 106,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          2,
+          "Gengar & Mimikyu-GX",
+          "Horror House-GX"
+        ],
+        [
+          4,
+          "Gengar & Mimikyu-GX",
+          "Poltergeist"
+        ],
+        [
+          6,
+          "Gengar & Mimikyu-GX",
+          "Poltergeist"
+        ],
+        [
+          8,
+          "Gengar & Mimikyu-GX",
+          "Poltergeist"
+        ],
+        [
+          10,
+          "Gengar & Mimikyu-GX",
+          "Poltergeist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          3,
+          "Pidgey",
+          "Call For Family"
+        ],
+        [
+          5,
+          "Budew",
+          "Itchy Pollen"
+        ],
+        [
+          9,
+          "Bunnelby",
+          "Burrow"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 2,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "lockbridge",
+      "status": "win",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 8,
+      "actions": 139,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          6,
+          "Trevenant & Dusknoir-GX",
+          "Pale Moon-GX"
+        ],
+        [
+          8,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          3,
+          "Pidgeot ex",
+          "Blustery Wind"
+        ],
+        [
+          5,
+          "Pidgeot ex",
+          "Blustery Wind"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 2,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "relay",
+      "status": "win",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 10,
+      "actions": 163,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          8,
+          "Trevenant & Dusknoir-GX",
+          "Pale Moon-GX"
+        ],
+        [
+          10,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          3,
+          "Pidgeot ex",
+          "Blustery Wind"
+        ],
+        [
+          5,
+          "Pidgeot ex",
+          "Blustery Wind"
+        ],
+        [
+          7,
+          "Pidgeot ex",
+          "Blustery Wind"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 2,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "wall1",
+      "status": "win",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 14,
+      "actions": 159,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          4,
+          "Trevenant & Dusknoir-GX",
+          "Pale Moon-GX"
+        ],
+        [
+          10,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          12,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          14,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          3,
+          "Pidgeot ex",
+          "Blustery Wind"
+        ],
+        [
+          7,
+          "Budew",
+          "Itchy Pollen"
+        ],
+        [
+          9,
+          "Budew",
+          "Itchy Pollen"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 2,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "wall2",
+      "status": "loss",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 17,
+      "actions": 236,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [],
+      "opponentAttacks": [
+        [
+          3,
+          "Pidgeot ex",
+          "Blustery Wind"
+        ],
+        [
+          5,
+          "Pidgeot ex",
+          "Blustery Wind"
+        ],
+        [
+          7,
+          "Pidgeot ex",
+          "Blustery Wind"
+        ],
+        [
+          9,
+          "Pidgeot ex",
+          "Blustery Wind"
+        ],
+        [
+          11,
+          "Pidgeot ex",
+          "Blustery Wind"
+        ],
+        [
+          13,
+          "Pidgeot ex",
+          "Blustery Wind"
+        ],
+        [
+          15,
+          "Pidgeot ex",
+          "Blustery Wind"
+        ],
+        [
+          17,
+          "Pidgeot ex",
+          "Blustery Wind"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 2,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "direct",
+      "status": "win",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 43,
+      "actions": 332,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          23,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          25,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          37,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          39,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          41,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          43,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          2,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          4,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          6,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          8,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          10,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          12,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          14,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          16,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          18,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          20,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          22,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          26,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          28,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          30,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          32,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          34,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          36,
+          "Gloom",
+          "Drool"
+        ],
+        [
+          38,
+          "Fan Rotom",
+          "Assault Landing"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 2,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "lockbridge",
+      "status": "win",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 45,
+      "actions": 332,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          25,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          29,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          33,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          37,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          41,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          45,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          2,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          4,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          6,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          8,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          10,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          12,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          14,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          16,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          18,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          20,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          22,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          24,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          26,
+          "Girafarig",
+          "Get Lost"
+        ],
+        [
+          28,
+          "Bunnelby",
+          "Burrow"
+        ],
+        [
+          30,
+          "Girafarig",
+          "Get Lost"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 2,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "relay",
+      "status": "win",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 13,
+      "actions": 138,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          3,
+          "Trevenant & Dusknoir-GX",
+          "Pale Moon-GX"
+        ],
+        [
+          5,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          7,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          9,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          11,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          13,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          2,
+          "Oddish",
+          "Stun Spore"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 2,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "wall1",
+      "status": "win",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 17,
+      "actions": 181,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          7,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          9,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          11,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          13,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          15,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          17,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          2,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          4,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          6,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          16,
+          "Jirachi",
+          "Stardust"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 2,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "wall2",
+      "status": "loss",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 47,
+      "actions": 298,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [],
+      "opponentAttacks": [
+        [
+          2,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          4,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          6,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          8,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          10,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          12,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          14,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          16,
+          "Oddish",
+          "Stun Spore"
+        ],
+        [
+          18,
+          "Oddish",
+          "Seed Bomb"
+        ],
+        [
+          20,
+          "Gloom",
+          "Drool"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 6,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "direct",
+      "status": "win",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 36,
+      "actions": 254,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          2,
+          "Gengar & Mimikyu-GX",
+          "Horror House-GX"
+        ],
+        [
+          4,
+          "Gengar & Mimikyu-GX",
+          "Poltergeist"
+        ],
+        [
+          34,
+          "Gengar & Mimikyu-GX",
+          "Poltergeist"
+        ],
+        [
+          36,
+          "Gengar & Mimikyu-GX",
+          "Poltergeist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          17,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          21,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          23,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          25,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          29,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          31,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          35,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 6,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "lockbridge",
+      "status": "win",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 26,
+      "actions": 239,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          12,
+          "Girafarig",
+          "Get Lost"
+        ],
+        [
+          20,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          22,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          24,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          26,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          13,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          17,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          19,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          23,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 6,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "relay",
+      "status": "win",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 24,
+      "actions": 210,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          20,
+          "Trevenant & Dusknoir-GX",
+          "Pale Moon-GX"
+        ],
+        [
+          22,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          24,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "opponentAttacks": [],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 6,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "wall1",
+      "status": "loss",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 56,
+      "actions": 384,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          12,
+          "Mimikyu",
+          "Ghost Eye"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          7,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          29,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          35,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          37,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          39,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          41,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 2,
+      "opponentGusts": 2
+    },
+    {
+      "rank": 6,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "wall2",
+      "status": "win",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 38,
+      "actions": 253,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          2,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          8,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          10,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          12,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          14,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          16,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          18,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          30,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          32,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          34,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          36,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          38,
+          "Mimikyu",
+          "Ghost Eye"
+        ]
+      ],
+      "opponentAttacks": [],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 6,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "direct",
+      "status": "loss",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 36,
+      "actions": 294,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          3,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          5,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          25,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          27,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          12,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          22,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          24,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          26,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          28,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          30,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          34,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          36,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 6,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "lockbridge",
+      "status": "loss",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 37,
+      "actions": 289,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          3,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          5,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          13,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          15,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          24,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          26,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          28,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          30,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 6,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "relay",
+      "status": "loss",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 55,
+      "actions": 369,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          3,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          5,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          23,
+          "Trevenant & Dusknoir-GX",
+          "Pale Moon-GX"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          20,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          38,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          50,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 6,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "wall1",
+      "status": "loss",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 57,
+      "actions": 376,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          3,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          5,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          9,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          11,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          13,
+          "Mimikyu",
+          "Ghost Eye"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          34,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          36,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          38,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          40,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          42,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          44,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          46,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          48,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 3,
+      "opponentGusts": 2
+    },
+    {
+      "rank": 6,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "wall2",
+      "status": "win",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 46,
+      "actions": 358,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          3,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          5,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          27,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          29,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          31,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          37,
+          "Mimikyu",
+          "Ghost Eye"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          22,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          26,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          28,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          30,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          36,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          42,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          44,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 3,
+      "opponentGusts": 5
+    },
+    {
+      "rank": 8,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "direct",
+      "status": "win",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 20,
+      "actions": 119,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          2,
+          "Gengar & Mimikyu-GX",
+          "Horror House-GX"
+        ],
+        [
+          4,
+          "Gengar & Mimikyu-GX",
+          "Poltergeist"
+        ],
+        [
+          8,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          12,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          16,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          20,
+          "Latias ex",
+          "Eon Blade"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          3,
+          "Budew",
+          "Itchy Pollen"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 8,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "lockbridge",
+      "status": "loss",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 39,
+      "actions": 269,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          32,
+          "Latias ex",
+          "Eon Blade"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          31,
+          "Mega Absol ex",
+          "Terminal Period"
+        ],
+        [
+          33,
+          "Mega Absol ex",
+          "Terminal Period"
+        ],
+        [
+          35,
+          "Mega Absol ex",
+          "Claw of Darkness"
+        ],
+        [
+          37,
+          "Mega Absol ex",
+          "Claw of Darkness"
+        ],
+        [
+          39,
+          "Mega Absol ex",
+          "Claw of Darkness"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 8,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "relay",
+      "status": "win",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 36,
+      "actions": 235,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          28,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          30,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          32,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          34,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          36,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          35,
+          "Mega Absol ex",
+          "Terminal Period"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 8,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "wall1",
+      "status": "loss",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 43,
+      "actions": 268,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          32,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          36,
+          "Latias ex",
+          "Eon Blade"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          29,
+          "Mega Absol ex",
+          "Terminal Period"
+        ],
+        [
+          31,
+          "Mega Absol ex",
+          "Terminal Period"
+        ],
+        [
+          33,
+          "Mega Absol ex",
+          "Terminal Period"
+        ],
+        [
+          37,
+          "Mega Absol ex",
+          "Terminal Period"
+        ],
+        [
+          39,
+          "Mega Absol ex",
+          "Claw of Darkness"
+        ],
+        [
+          41,
+          "Mega Absol ex",
+          "Claw of Darkness"
+        ],
+        [
+          43,
+          "Mega Absol ex",
+          "Claw of Darkness"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 8,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "wall2",
+      "status": "win",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 28,
+      "actions": 185,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          12,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          16,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          20,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          24,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          28,
+          "Latias ex",
+          "Eon Blade"
+        ]
+      ],
+      "opponentAttacks": [],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 8,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "direct",
+      "status": "win",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 27,
+      "actions": 192,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          15,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          19,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          23,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          27,
+          "Latias ex",
+          "Eon Blade"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          22,
+          "Dedenne-GX",
+          "Static Shock"
+        ],
+        [
+          24,
+          "Dedenne-GX",
+          "Static Shock"
+        ],
+        [
+          26,
+          "Dedenne-GX",
+          "Static Shock"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 8,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "lockbridge",
+      "status": "loss",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 30,
+      "actions": 189,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          25,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          24,
+          "Mega Absol ex",
+          "Terminal Period"
+        ],
+        [
+          26,
+          "Mega Absol ex",
+          "Claw of Darkness"
+        ],
+        [
+          28,
+          "Mega Absol ex",
+          "Claw of Darkness"
+        ],
+        [
+          30,
+          "Mega Absol ex",
+          "Claw of Darkness"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 8,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "relay",
+      "status": "win",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 9,
+      "actions": 109,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          3,
+          "Trevenant & Dusknoir-GX",
+          "Pale Moon-GX"
+        ],
+        [
+          5,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          7,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          9,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "opponentAttacks": [],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 8,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "wall1",
+      "status": "win",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 17,
+      "actions": 179,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          7,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          9,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          11,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          13,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          15,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          17,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "opponentAttacks": [],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 8,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "wall2",
+      "status": "loss",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 20,
+      "actions": 178,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          17,
+          "Latias ex",
+          "Eon Blade"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          12,
+          "Mega Absol ex",
+          "Terminal Period"
+        ],
+        [
+          14,
+          "Mega Absol ex",
+          "Terminal Period"
+        ],
+        [
+          16,
+          "Mega Absol ex",
+          "Claw of Darkness"
+        ],
+        [
+          18,
+          "Mega Absol ex",
+          "Claw of Darkness"
+        ],
+        [
+          20,
+          "Mega Absol ex",
+          "Claw of Darkness"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 10,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "direct",
+      "status": "loss",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 17,
+      "actions": 165,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          2,
+          "Gengar & Mimikyu-GX",
+          "Horror House-GX"
+        ],
+        [
+          4,
+          "Gengar & Mimikyu-GX",
+          "Poltergeist"
+        ],
+        [
+          12,
+          "Gengar & Mimikyu-GX",
+          "Poltergeist"
+        ],
+        [
+          16,
+          "Gengar & Mimikyu-GX",
+          "Poltergeist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          5,
+          "Budew",
+          "Itchy Pollen"
+        ],
+        [
+          9,
+          "Koraidon ex",
+          "Kaiser Tackle"
+        ],
+        [
+          11,
+          "Koraidon ex",
+          "Kaiser Tackle"
+        ],
+        [
+          17,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 10,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "lockbridge",
+      "status": "loss",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 17,
+      "actions": 164,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          10,
+          "Latias ex",
+          "Eon Blade"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          11,
+          "Koraidon ex",
+          "Retribution Strike"
+        ],
+        [
+          13,
+          "Koraidon ex",
+          "Retribution Strike"
+        ],
+        [
+          15,
+          "Koraidon ex",
+          "Retribution Strike"
+        ],
+        [
+          17,
+          "Koraidon ex",
+          "Retribution Strike"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 10,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "relay",
+      "status": "loss",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 19,
+      "actions": 204,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          4,
+          "Gengar & Mimikyu-GX",
+          "Horror House-GX"
+        ],
+        [
+          6,
+          "Gengar & Mimikyu-GX",
+          "Poltergeist"
+        ],
+        [
+          8,
+          "Gengar & Mimikyu-GX",
+          "Poltergeist"
+        ],
+        [
+          10,
+          "Gengar & Mimikyu-GX",
+          "Poltergeist"
+        ],
+        [
+          16,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          9,
+          "Budew",
+          "Itchy Pollen"
+        ],
+        [
+          11,
+          "Regidrago V",
+          "Celestial Roar"
+        ],
+        [
+          13,
+          "Regidrago V",
+          "Dragon Laser"
+        ],
+        [
+          15,
+          "Regidrago V",
+          "Dragon Laser"
+        ],
+        [
+          17,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          19,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 10,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "wall1",
+      "status": "loss",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 27,
+      "actions": 272,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          8,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          12,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          14,
+          "Latias ex",
+          "Eon Blade"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          11,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          13,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          15,
+          "Koraidon ex",
+          "Retribution Strike"
+        ],
+        [
+          17,
+          "Koraidon ex",
+          "Retribution Strike"
+        ],
+        [
+          19,
+          "Regidrago V",
+          "Celestial Roar"
+        ],
+        [
+          21,
+          "Koraidon ex",
+          "Retribution Strike"
+        ],
+        [
+          23,
+          "Koraidon ex",
+          "Retribution Strike"
+        ],
+        [
+          25,
+          "Koraidon ex",
+          "Retribution Strike"
+        ],
+        [
+          27,
+          "Koraidon ex",
+          "Kaiser Tackle"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 10,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "wall2",
+      "status": "loss",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 17,
+      "actions": 171,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [],
+      "opponentAttacks": [
+        [
+          11,
+          "Koraidon ex",
+          "Kaiser Tackle"
+        ],
+        [
+          13,
+          "Koraidon ex",
+          "Kaiser Tackle"
+        ],
+        [
+          15,
+          "Koraidon ex",
+          "Retribution Strike"
+        ],
+        [
+          17,
+          "Koraidon ex",
+          "Retribution Strike"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "direct",
+      "status": "win",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 23,
+      "actions": 208,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          15,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          17,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          19,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          21,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          23,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ]
+      ],
+      "opponentAttacks": [],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "lockbridge",
+      "status": "loss",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 24,
+      "actions": 216,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          7,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          9,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          11,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          13,
+          "Wobbuffet",
+          "Psychic Assault"
+        ],
+        [
+          15,
+          "Wobbuffet",
+          "Psychic Assault"
+        ],
+        [
+          17,
+          "Wobbuffet",
+          "Psychic Assault"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          8,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          10,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          18,
+          "Budew",
+          "Itchy Pollen"
+        ],
+        [
+          20,
+          "Budew",
+          "Itchy Pollen"
+        ],
+        [
+          22,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          24,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "relay",
+      "status": "win",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 17,
+      "actions": 169,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          7,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          9,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          11,
+          "Trevenant & Dusknoir-GX",
+          "Pale Moon-GX"
+        ],
+        [
+          13,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          15,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          17,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          8,
+          "Budew",
+          "Itchy Pollen"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "wall1",
+      "status": "win",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 15,
+      "actions": 138,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          11,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          13,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          15,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ]
+      ],
+      "opponentAttacks": [],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "wall2",
+      "status": "loss",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 24,
+      "actions": 218,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [],
+      "opponentAttacks": [
+        [
+          8,
+          "Koraidon ex",
+          "Retribution Strike"
+        ],
+        [
+          10,
+          "Koraidon ex",
+          "Retribution Strike"
+        ],
+        [
+          12,
+          "Koraidon ex",
+          "Retribution Strike"
+        ],
+        [
+          14,
+          "Koraidon ex",
+          "Retribution Strike"
+        ],
+        [
+          16,
+          "Koraidon ex",
+          "Retribution Strike"
+        ],
+        [
+          18,
+          "Koraidon ex",
+          "Retribution Strike"
+        ],
+        [
+          20,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          22,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          24,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 24,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "direct",
+      "status": "loss",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 27,
+      "actions": 225,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          2,
+          "Gengar & Mimikyu-GX",
+          "Horror House-GX"
+        ],
+        [
+          4,
+          "Gengar & Mimikyu-GX",
+          "Poltergeist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          13,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          15,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          23,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          25,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          27,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 24,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "lockbridge",
+      "status": "win",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 20,
+      "actions": 225,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          10,
+          "Trevenant & Dusknoir-GX",
+          "Pale Moon-GX"
+        ],
+        [
+          14,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          16,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          18,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          20,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          3,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 24,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "relay",
+      "status": "loss",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 29,
+      "actions": 263,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          24,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          26,
+          "Trevenant & Dusknoir-GX",
+          "Pale Moon-GX"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          3,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          13,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          15,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          21,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          23,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          25,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          29,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 24,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "wall1",
+      "status": "loss",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 66,
+      "actions": 382,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          20,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          22,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          24,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          26,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          28,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          30,
+          "Mimikyu",
+          "Ghost Eye"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          11,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          27,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          29,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          53,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          55,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 1
+    },
+    {
+      "rank": 24,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "wall2",
+      "status": "win",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 26,
+      "actions": 184,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          2,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          4,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          6,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          8,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          10,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          12,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          14,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          16,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          20,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          22,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          24,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          26,
+          "Mimikyu",
+          "Ghost Eye"
+        ]
+      ],
+      "opponentAttacks": [],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 24,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "direct",
+      "status": "win",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 47,
+      "actions": 333,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          3,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          5,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          17,
+          "Trevenant & Dusknoir-GX",
+          "Pale Moon-GX"
+        ],
+        [
+          19,
+          "Marshadow",
+          "Red Knuckles"
+        ],
+        [
+          21,
+          "Marshadow",
+          "Red Knuckles"
+        ],
+        [
+          23,
+          "Marshadow",
+          "Red Knuckles"
+        ],
+        [
+          25,
+          "Marshadow",
+          "Red Knuckles"
+        ],
+        [
+          27,
+          "Marshadow",
+          "Red Knuckles"
+        ],
+        [
+          29,
+          "Marshadow",
+          "Red Knuckles"
+        ],
+        [
+          31,
+          "Marshadow",
+          "Red Knuckles"
+        ],
+        [
+          33,
+          "Marshadow",
+          "Red Knuckles"
+        ],
+        [
+          35,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          37,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          39,
+          "Marshadow",
+          "Red Knuckles"
+        ],
+        [
+          41,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          47,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          16,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 24,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "lockbridge",
+      "status": "loss",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 30,
+      "actions": 241,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          3,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          5,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          10,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          12,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          20,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          22,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          24,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          26,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          28,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          30,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 24,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "relay",
+      "status": "loss",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 46,
+      "actions": 302,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          3,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          5,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          43,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          45,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          38,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          40,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          42,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          44,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          46,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 24,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "wall1",
+      "status": "loss",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 39,
+      "actions": 301,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          3,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          5,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          21,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          23,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          25,
+          "Mimikyu",
+          "Ghost Eye"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          18,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          22,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          24,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          26,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          32,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          34,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 2,
+      "opponentGusts": 3
+    },
+    {
+      "rank": 24,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "wall2",
+      "status": "loss",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 51,
+      "actions": 354,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          3,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          5,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          11,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          13,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          15,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          37,
+          "Mimikyu",
+          "Ghost Eye"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          14,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          16,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          18,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          20,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          36,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 3,
+      "opponentGusts": 2
+    },
+    {
+      "rank": 26,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "direct",
+      "status": "win",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 18,
+      "actions": 150,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          2,
+          "Gengar & Mimikyu-GX",
+          "Horror House-GX"
+        ],
+        [
+          4,
+          "Gengar & Mimikyu-GX",
+          "Poltergeist"
+        ],
+        [
+          6,
+          "Gengar & Mimikyu-GX",
+          "Poltergeist"
+        ],
+        [
+          8,
+          "Gengar & Mimikyu-GX",
+          "Poltergeist"
+        ],
+        [
+          14,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          18,
+          "Latias ex",
+          "Eon Blade"
+        ]
+      ],
+      "opponentAttacks": [],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 26,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "lockbridge",
+      "status": "win",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 24,
+      "actions": 193,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          8,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          12,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          16,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          20,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          24,
+          "Latias ex",
+          "Eon Blade"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          9,
+          "Unown",
+          "Hidden Power"
+        ],
+        [
+          11,
+          "Unown",
+          "Hidden Power"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 26,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "relay",
+      "status": "win",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 32,
+      "actions": 220,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          24,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          26,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          28,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          30,
+          "Trevenant & Dusknoir-GX",
+          "Pale Moon-GX"
+        ],
+        [
+          32,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "opponentAttacks": [],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 26,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "wall1",
+      "status": "win",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 26,
+      "actions": 173,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          10,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          14,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          18,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          22,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          26,
+          "Latias ex",
+          "Eon Blade"
+        ]
+      ],
+      "opponentAttacks": [],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 26,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "wall2",
+      "status": "win",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 22,
+      "actions": 182,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          10,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          14,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          18,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          22,
+          "Latias ex",
+          "Eon Blade"
+        ]
+      ],
+      "opponentAttacks": [],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 26,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "direct",
+      "status": "win",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 29,
+      "actions": 194,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          17,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          21,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          25,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          29,
+          "Latias ex",
+          "Eon Blade"
+        ]
+      ],
+      "opponentAttacks": [],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 26,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "lockbridge",
+      "status": "win",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 35,
+      "actions": 200,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          25,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          29,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          33,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          35,
+          "Latias ex",
+          "Eon Blade"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          28,
+          "Bunnelby",
+          "Burrow"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 26,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "relay",
+      "status": "win",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 13,
+      "actions": 126,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          3,
+          "Trevenant & Dusknoir-GX",
+          "Pale Moon-GX"
+        ],
+        [
+          5,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          7,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          9,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          11,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          13,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "opponentAttacks": [],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 26,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "wall1",
+      "status": "win",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 17,
+      "actions": 172,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          7,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          9,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          11,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          13,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          15,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          17,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "opponentAttacks": [],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 26,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "wall2",
+      "status": "win",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 31,
+      "actions": 201,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": false,
+      "candidateAttacks": [
+        [
+          19,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          23,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          27,
+          "Latias ex",
+          "Eon Blade"
+        ],
+        [
+          31,
+          "Latias ex",
+          "Eon Blade"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          28,
+          "Unown",
+          "Hidden Power"
+        ],
+        [
+          30,
+          "Unown",
+          "Hidden Power"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 29,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "direct",
+      "status": "win",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 6,
+      "actions": 60,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          2,
+          "Gengar & Mimikyu-GX",
+          "Horror House-GX"
+        ],
+        [
+          4,
+          "Gengar & Mimikyu-GX",
+          "Poltergeist"
+        ],
+        [
+          6,
+          "Gengar & Mimikyu-GX",
+          "Poltergeist"
+        ]
+      ],
+      "opponentAttacks": [],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 29,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "lockbridge",
+      "status": "win",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 14,
+      "actions": 180,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          10,
+          "Trevenant & Dusknoir-GX",
+          "Pale Moon-GX"
+        ],
+        [
+          12,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ],
+        [
+          14,
+          "Trevenant & Dusknoir-GX",
+          "Night Watch"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          5,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          9,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 29,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "relay",
+      "status": "loss",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 33,
+      "actions": 288,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [],
+      "opponentAttacks": [
+        [
+          5,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          7,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          11,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          15,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          21,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          29,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          31,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          33,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 29,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "wall1",
+      "status": "loss",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 27,
+      "actions": 276,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          12,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          14,
+          "Trevenant & Dusknoir-GX",
+          "Pale Moon-GX"
+        ],
+        [
+          18,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          20,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          22,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          24,
+          "Mimikyu",
+          "Ghost Eye"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          11,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          13,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          17,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          19,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          25,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          27,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 3,
+      "opponentGusts": 4
+    },
+    {
+      "rank": 29,
+      "seed": 580314927,
+      "seat": 0,
+      "arm": "wall2",
+      "status": "win",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 35,
+      "actions": 241,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          2,
+          "Mimikyu",
+          "Ghost Eye"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          25,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          27,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          29,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 2,
+      "opponentGusts": 3
+    },
+    {
+      "rank": 29,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "direct",
+      "status": "loss",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 22,
+      "actions": 183,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          3,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          5,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          10,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          12,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          14,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          16,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          18,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          22,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 29,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "lockbridge",
+      "status": "loss",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 28,
+      "actions": 253,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          3,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          5,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          17,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          12,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          14,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          16,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          18,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          22,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          24,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          26,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          28,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 29,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "relay",
+      "status": "loss",
+      "winnerRaw": 0,
+      "endReason": "engine-game-end",
+      "turns": 44,
+      "actions": 310,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          3,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          5,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          27,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          22,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          24,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          30,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          32,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          36,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          38,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          44,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    },
+    {
+      "rank": 29,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "wall1",
+      "status": "win",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 39,
+      "actions": 313,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          3,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          5,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          9,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          11,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          19,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          21,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          23,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          25,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          27,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          29,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          31,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          33,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          35,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          37,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          39,
+          "Mimikyu",
+          "Ghost Eye"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          18,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          20,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          24,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          26,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateWallPromotions": 2,
+      "opponentGusts": 3
+    },
+    {
+      "rank": 29,
+      "seed": 1937752019,
+      "seat": 1,
+      "arm": "wall2",
+      "status": "win",
+      "winnerRaw": 1,
+      "endReason": "engine-game-end",
+      "turns": 48,
+      "actions": 332,
+      "firstTurnSlot": 1,
+      "error": null,
+      "researchSha": "780df882540b237bde889a0b17c1e2b6669a9f6b",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "pressurePolicy": "v3",
+      "explicitThornsOpponent": true,
+      "candidateAttacks": [
+        [
+          3,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          5,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          13,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          15,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          17,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          19,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          21,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          23,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          25,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          27,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          29,
+          "Mimikyu",
+          "Ghost Eye"
+        ]
+      ],
+      "opponentAttacks": [],
+      "candidateWallPromotions": 0,
+      "opponentGusts": 0
+    }
+  ]
+}
