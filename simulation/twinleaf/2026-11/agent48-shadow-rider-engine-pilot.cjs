@@ -23,7 +23,8 @@ function installEnginePilot(ai,seat,deckIds) {
   const {GameMessage}=engine('game/game-message');
   const {SuperType,Stage,CardType}=engine('game/store/card/card-types');
   const original=ai.decodeNextAction.bind(ai),id=seat===0?101:202,audit=[];
-  let turn=-1,pending=null,failed=new Set(),attempts=0,prizes=null;
+  let turn=-1,pending=null,failed=new Set(),attempts=0,prizes=null,doorAttempts=new Set();
+  const doorUsed=(p,s)=>{const c=pokemon(s);return !c||doorAttempts.has(c)||p.marker?.hasMarker?.('UNDERWORLD_DOOR_MARKER',c)===true;};
   const target=(slot,index=0)=>({player:PlayerType.BOTTOM_PLAYER,slot,index});
   const board={player:PlayerType.ANY,slot:SlotType.BOARD,index:0};
   const action=(p,c,t)=>new PlayCardAction(p.id,p.hand.cards.indexOf(c),t);
@@ -155,8 +156,9 @@ function installEnginePilot(ai,seat,deckIds) {
     // decide whether the particular VMAX may use its once-per-turn ability.
     if(p.deck.cards.length>2&&p.hand.cards.some(isP)&&p.bench.some(s=>pokemon(s)?.cardType?.includes(CardType.PSYCHIC))){
       for(const x of maxs){
+        if(doorUsed(p,x.s))continue;
         const a=emit(state,new UseAbilityAction(id,'Underworld Door',x.t),'activate-underworld-door');
-        if(a){pending={kind:'door'};return a;}
+        if(a){doorAttempts.add(pokemon(x.s));pending={kind:'door'};return a;}
       }
     }
     if(!p.hand.cards.some(isP)&&maxs.length&&p.bench.some(s=>pokemon(s)?.cardType?.includes(CardType.PSYCHIC))&&state.turn<=12){
@@ -203,6 +205,17 @@ function installEnginePilot(ai,seat,deckIds) {
   }
   // Preserve a denial-active Shadow Rider from generic EvolveTactic.
   for(const tactic of ai.tactics??[]){
+    if(tactic.constructor.name==='UseAbilityTactic'){
+      const old=tactic.useTactic.bind(tactic);
+      tactic.useTactic=function(state,p){const a=old(state,p);
+        if(a?.name==='Underworld Door'){
+          const slot=a.target?.slot===SlotType.ACTIVE?p.active:p.bench[a.target?.index];
+          if(doorUsed(p,slot))return undefined;
+        }
+        return a;
+      };
+      continue;
+    }
     if(tactic.constructor.name!=='EvolveTactic')continue;
     const old=tactic.useTactic.bind(tactic);
     tactic.useTactic=function(state,p){
@@ -216,7 +229,7 @@ function installEnginePilot(ai,seat,deckIds) {
     const prompt=state.prompts.find(x=>x.playerId===id&&x.result===undefined);
     if(prompt)return choose(state,p,prompt)||original(state);
     if(state.prompts.some(x=>x.result===undefined)||state.phase!==GamePhase.PLAYER_TURN||state.players[state.activePlayer]?.id!==id)return original(state);
-    if(turn!==state.turn){turn=state.turn;pending=null;attempts=0;
+    if(turn!==state.turn){turn=state.turn;pending=null;attempts=0;doorAttempts=new Set();
       const n=p.prizes?.cards?.length??null;if(prizes!==n){failed=new Set();prizes=n;}}
     const a=plan(state,p);if(a)return a;
     const fallback=original(state);
