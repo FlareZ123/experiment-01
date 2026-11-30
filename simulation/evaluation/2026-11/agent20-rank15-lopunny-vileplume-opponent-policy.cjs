@@ -61,7 +61,7 @@ const P = Object.freeze({
   artazon:/^Artazon PAL(?: 171)?\b/i,
   pathPeak:/^Path to the Peak CRE(?: 148)?\b/i,
   silentLab:/^Silent Lab PRC(?: 140)?\b/i,
-  thorns:/^Iron Thorns ex TEF(?: 77)?\b/i,
+  thorns:/^Iron Thorns ex TWM(?: 77)?\b/i,
   galarianWeezing:/^Galarian Weezing RCL(?: 113)?\b/i,
   wobbuffet:/^Wobbuffet PHF(?: 36)?\b/i,
   klefki:/^Klefki SVI(?: 96)?\b/i,
@@ -496,7 +496,7 @@ function retreatActionTargets(item,target,own) {
 // an explicit current-stationary movement receipt, and a native offered move.
 // Constrain a predicted Gale winner to known plain V/ex printings: an
 // unmodeled defender (e.g. Arceus VSTAR) must not receive a false win.
-const TERMINAL_GALE_CERTIFIED_TARGET=/^(?:Shadow Rider Calyrex V CRE(?: 74)?|Iron Thorns ex TEF(?: 77)?|Regidrago V SIT(?: 135)?|Genesect V FST(?: 185)?|Mew V FST(?: 113)?|Lugia V SIT(?: 138)?|Crobat V DAA(?: 104)?)\b/i;
+const TERMINAL_GALE_CERTIFIED_TARGET=/^(?:Shadow Rider Calyrex V CRE(?: 74)?|Iron Thorns ex TWM(?: 77)?|Regidrago V SIT(?: 135)?|Genesect V FST(?: 185)?|Mew V FST(?: 113)?|Lugia V SIT(?: 138)?|Crobat V DAA(?: 104)?)\b/i;
 function terminalGalePromotionTarget(request,{jetTarget=null}={}) {
   const o=request?.observation,own=o?.ownPublic,op=o?.opponentPublic?.active;
   if(!own||!has(op,TERMINAL_GALE_CERTIFIED_TARGET)||
