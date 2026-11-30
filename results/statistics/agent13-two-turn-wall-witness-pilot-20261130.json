@@ -1,0 +1,512 @@
+{
+  "scope": "bounded two-turn TM resource witness under no opposing interaction; not game simulation; greedy fixed route and allocation sensitivity; independent review pending",
+  "sourceDeck": "results/decks/2026-11/agent13/adaptive-phantom-wall-v1-60.json",
+  "sourceBlob": "9b6ee919ef856309621d06c213e121dc2eec1c0d",
+  "sourcePilot": "scripts/agent13-opening-resource-witness.cjs",
+  "seed": "0x13c0ffee",
+  "results": [
+    {
+      "label": "base",
+      "route": "ZZ",
+      "changes": [],
+      "box": false,
+      "attempts": 25000,
+      "valid": 19350,
+      "firstWitness": 5002,
+      "firstPayload": 796,
+      "secondWitness": 435,
+      "reasons": {
+        "no_tm": 8399,
+        "mulligan": 5650,
+        "no_bench_pair": 4896,
+        "witness": 5002,
+        "no_energy": 935,
+        "stage1_not_in_deck": 118
+      },
+      "secondReasons": {
+        "payloads_not_discarded": 4063,
+        "no_grand_tree": 466,
+        "wall_vileplume": 435,
+        "grand_tree_stage_missing": 38
+      },
+      "validPct": 77.4,
+      "firstGivenValid": 25.850129198966407,
+      "firstPayloadGivenValid": 4.113695090439276,
+      "secondGivenValid": 2.248062015503876
+    },
+    {
+      "label": "base",
+      "route": "ZO",
+      "changes": [],
+      "box": false,
+      "attempts": 25000,
+      "valid": 19535,
+      "firstWitness": 4768,
+      "firstPayload": 797,
+      "secondWitness": 148,
+      "reasons": {
+        "no_tm": 8639,
+        "mulligan": 5465,
+        "no_bench_pair": 4960,
+        "witness": 4768,
+        "no_energy": 979,
+        "stage1_not_in_deck": 189
+      },
+      "secondReasons": {
+        "payloads_not_discarded": 3807,
+        "no_vileplume": 524,
+        "no_second_zoroark": 289,
+        "wall_vileplume": 148
+      },
+      "validPct": 78.14,
+      "firstGivenValid": 24.407473765037114,
+      "firstPayloadGivenValid": 4.079856667519836,
+      "secondGivenValid": 0.7576145380087024
+    },
+    {
+      "label": "base-box",
+      "route": "ZO",
+      "changes": [],
+      "box": true,
+      "attempts": 25000,
+      "valid": 19542,
+      "firstWitness": 4955,
+      "firstPayload": 1092,
+      "secondWitness": 75,
+      "reasons": {
+        "witness": 4955,
+        "no_tm": 7574,
+        "mulligan": 5458,
+        "no_bench_pair": 5774,
+        "no_energy": 1045,
+        "stage1_not_in_deck": 194
+      },
+      "secondReasons": {
+        "payloads_not_discarded": 3687,
+        "no_second_zoroark": 860,
+        "no_vileplume": 333,
+        "wall_vileplume": 75
+      },
+      "validPct": 78.168,
+      "firstGivenValid": 25.35564425340293,
+      "firstPayloadGivenValid": 5.587964384402825,
+      "secondGivenValid": 0.38378876266502915
+    },
+    {
+      "label": "GX+Slowbro->GH+Compressor",
+      "route": "ZZ",
+      "changes": [
+        [
+          "Zoroark-GX",
+          -1
+        ],
+        [
+          "Slowbro",
+          -1
+        ],
+        [
+          "Guzma & Hala",
+          1
+        ],
+        [
+          "Battle Compressor Team Flare Gear",
+          1
+        ]
+      ],
+      "box": false,
+      "attempts": 25000,
+      "valid": 19308,
+      "firstWitness": 5858,
+      "firstPayload": 1338,
+      "secondWitness": 815,
+      "reasons": {
+        "no_tm": 7379,
+        "no_bench_pair": 5144,
+        "witness": 5858,
+        "mulligan": 5692,
+        "no_energy": 792,
+        "stage1_not_in_deck": 135
+      },
+      "secondReasons": {
+        "payloads_not_discarded": 4283,
+        "no_grand_tree": 697,
+        "grand_tree_stage_missing": 63,
+        "wall_vileplume": 815
+      },
+      "validPct": 77.232,
+      "firstGivenValid": 30.339755541744356,
+      "firstPayloadGivenValid": 6.9297700435052825,
+      "secondGivenValid": 4.221048270147089
+    },
+    {
+      "label": "GX+Slowbro->GH+Compressor",
+      "route": "ZO",
+      "changes": [
+        [
+          "Zoroark-GX",
+          -1
+        ],
+        [
+          "Slowbro",
+          -1
+        ],
+        [
+          "Guzma & Hala",
+          1
+        ],
+        [
+          "Battle Compressor Team Flare Gear",
+          1
+        ]
+      ],
+      "box": false,
+      "attempts": 25000,
+      "valid": 19359,
+      "firstWitness": 5606,
+      "firstPayload": 1305,
+      "secondWitness": 264,
+      "reasons": {
+        "no_tm": 7321,
+        "no_bench_pair": 5300,
+        "witness": 5606,
+        "mulligan": 5641,
+        "no_energy": 896,
+        "stage1_not_in_deck": 236
+      },
+      "secondReasons": {
+        "payloads_not_discarded": 4072,
+        "no_second_zoroark": 389,
+        "no_vileplume": 881,
+        "wall_vileplume": 264
+      },
+      "validPct": 77.436,
+      "firstGivenValid": 28.95810734025518,
+      "firstPayloadGivenValid": 6.741050674105067,
+      "secondGivenValid": 1.363706803037347
+    },
+    {
+      "label": "GX+Slowbro+Barbaracle->2Compressor+GH",
+      "route": "ZZ",
+      "changes": [
+        [
+          "Zoroark-GX",
+          -1
+        ],
+        [
+          "Slowbro",
+          -1
+        ],
+        [
+          "Barbaracle",
+          -1
+        ],
+        [
+          "Battle Compressor Team Flare Gear",
+          2
+        ],
+        [
+          "Guzma & Hala",
+          1
+        ]
+      ],
+      "box": false,
+      "attempts": 25000,
+      "valid": 19427,
+      "firstWitness": 5947,
+      "firstPayload": 1787,
+      "secondWitness": 1030,
+      "reasons": {
+        "no_tm": 7268,
+        "no_bench_pair": 5232,
+        "witness": 5947,
+        "mulligan": 5573,
+        "no_energy": 848,
+        "stage1_not_in_deck": 132
+      },
+      "secondReasons": {
+        "payloads_not_discarded": 3892,
+        "no_grand_tree": 941,
+        "wall_vileplume": 1030,
+        "grand_tree_stage_missing": 84
+      },
+      "validPct": 77.708,
+      "firstGivenValid": 30.612034796932104,
+      "firstPayloadGivenValid": 9.198538117053586,
+      "secondGivenValid": 5.3018994183353065
+    },
+    {
+      "label": "GX+Slowbro+Barbaracle->2Compressor+GH",
+      "route": "ZO",
+      "changes": [
+        [
+          "Zoroark-GX",
+          -1
+        ],
+        [
+          "Slowbro",
+          -1
+        ],
+        [
+          "Barbaracle",
+          -1
+        ],
+        [
+          "Battle Compressor Team Flare Gear",
+          2
+        ],
+        [
+          "Guzma & Hala",
+          1
+        ]
+      ],
+      "box": false,
+      "attempts": 25000,
+      "valid": 19382,
+      "firstWitness": 5625,
+      "firstPayload": 1614,
+      "secondWitness": 331,
+      "reasons": {
+        "no_tm": 7409,
+        "no_bench_pair": 5290,
+        "witness": 5625,
+        "mulligan": 5618,
+        "no_energy": 838,
+        "stage1_not_in_deck": 220
+      },
+      "secondReasons": {
+        "payloads_not_discarded": 3720,
+        "no_second_zoroark": 506,
+        "no_vileplume": 1068,
+        "wall_vileplume": 331
+      },
+      "validPct": 77.528,
+      "firstGivenValid": 29.02177277886699,
+      "firstPayloadGivenValid": 8.327314002682902,
+      "secondGivenValid": 1.7077700959653286
+    },
+    {
+      "label": "GX+Slowbro+Barbaracle->2Compressor+GH-box",
+      "route": "ZO",
+      "changes": [
+        [
+          "Zoroark-GX",
+          -1
+        ],
+        [
+          "Slowbro",
+          -1
+        ],
+        [
+          "Barbaracle",
+          -1
+        ],
+        [
+          "Battle Compressor Team Flare Gear",
+          2
+        ],
+        [
+          "Guzma & Hala",
+          1
+        ]
+      ],
+      "box": true,
+      "attempts": 25000,
+      "valid": 19421,
+      "firstWitness": 5771,
+      "firstPayload": 1924,
+      "secondWitness": 173,
+      "reasons": {
+        "no_bench_pair": 6039,
+        "witness": 5771,
+        "mulligan": 5579,
+        "no_tm": 6457,
+        "no_energy": 936,
+        "stage1_not_in_deck": 218
+      },
+      "secondReasons": {
+        "payloads_not_discarded": 3580,
+        "no_second_zoroark": 1292,
+        "no_vileplume": 726,
+        "wall_vileplume": 173
+      },
+      "validPct": 77.684,
+      "firstGivenValid": 29.715256680912415,
+      "firstPayloadGivenValid": 9.906801915452345,
+      "secondGivenValid": 0.8907883219195716
+    },
+    {
+      "label": "GX+Slowbro+Barbaracle+Faba->2Compressor+GH+Tag",
+      "route": "ZZ",
+      "changes": [
+        [
+          "Zoroark-GX",
+          -1
+        ],
+        [
+          "Slowbro",
+          -1
+        ],
+        [
+          "Barbaracle",
+          -1
+        ],
+        [
+          "Faba",
+          -1
+        ],
+        [
+          "Battle Compressor Team Flare Gear",
+          2
+        ],
+        [
+          "Guzma & Hala",
+          1
+        ],
+        [
+          "Tag Call",
+          1
+        ]
+      ],
+      "box": false,
+      "attempts": 25000,
+      "valid": 19405,
+      "firstWitness": 6661,
+      "firstPayload": 2065,
+      "secondWitness": 1234,
+      "reasons": {
+        "no_bench_pair": 5569,
+        "witness": 6661,
+        "mulligan": 5595,
+        "no_tm": 6224,
+        "no_energy": 763,
+        "stage1_not_in_deck": 188
+      },
+      "secondReasons": {
+        "payloads_not_discarded": 4271,
+        "no_grand_tree": 1031,
+        "wall_vileplume": 1234,
+        "grand_tree_stage_missing": 125
+      },
+      "validPct": 77.62,
+      "firstGivenValid": 34.32620458644679,
+      "firstPayloadGivenValid": 10.641587219788715,
+      "secondGivenValid": 6.359185776861634
+    },
+    {
+      "label": "GX+Slowbro+Barbaracle+Faba->2Compressor+GH+Tag",
+      "route": "ZO",
+      "changes": [
+        [
+          "Zoroark-GX",
+          -1
+        ],
+        [
+          "Slowbro",
+          -1
+        ],
+        [
+          "Barbaracle",
+          -1
+        ],
+        [
+          "Faba",
+          -1
+        ],
+        [
+          "Battle Compressor Team Flare Gear",
+          2
+        ],
+        [
+          "Guzma & Hala",
+          1
+        ],
+        [
+          "Tag Call",
+          1
+        ]
+      ],
+      "box": false,
+      "attempts": 25000,
+      "valid": 19576,
+      "firstWitness": 6305,
+      "firstPayload": 1855,
+      "secondWitness": 421,
+      "reasons": {
+        "no_bench_pair": 5688,
+        "witness": 6305,
+        "mulligan": 5424,
+        "no_tm": 6543,
+        "no_energy": 780,
+        "stage1_not_in_deck": 260
+      },
+      "secondReasons": {
+        "payloads_not_discarded": 4141,
+        "no_second_zoroark": 484,
+        "no_vileplume": 1259,
+        "wall_vileplume": 421
+      },
+      "validPct": 78.304,
+      "firstGivenValid": 32.20780547609318,
+      "firstPayloadGivenValid": 9.475888843481814,
+      "secondGivenValid": 2.1505925623212097
+    },
+    {
+      "label": "GX+Slowbro+Barbaracle+Faba->2Compressor+GH+Tag-box",
+      "route": "ZO",
+      "changes": [
+        [
+          "Zoroark-GX",
+          -1
+        ],
+        [
+          "Slowbro",
+          -1
+        ],
+        [
+          "Barbaracle",
+          -1
+        ],
+        [
+          "Faba",
+          -1
+        ],
+        [
+          "Battle Compressor Team Flare Gear",
+          2
+        ],
+        [
+          "Guzma & Hala",
+          1
+        ],
+        [
+          "Tag Call",
+          1
+        ]
+      ],
+      "box": true,
+      "attempts": 25000,
+      "valid": 19489,
+      "firstWitness": 6425,
+      "firstPayload": 2268,
+      "secondWitness": 212,
+      "reasons": {
+        "no_bench_pair": 6403,
+        "witness": 6425,
+        "mulligan": 5511,
+        "no_tm": 5599,
+        "no_energy": 811,
+        "stage1_not_in_deck": 251
+      },
+      "secondReasons": {
+        "payloads_not_discarded": 3873,
+        "no_second_zoroark": 1551,
+        "no_vileplume": 789,
+        "wall_vileplume": 212
+      },
+      "validPct": 77.956,
+      "firstGivenValid": 32.96731489558212,
+      "firstPayloadGivenValid": 11.637333880650623,
+      "secondGivenValid": 1.087793114064344
+    }
+  ]
+}
