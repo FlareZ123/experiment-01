@@ -24,11 +24,12 @@ function observation(seat,{active='Pidgey FLF 75',bench=[],stadium=[],
 }
 for(const seat of [0,1]){
   for(const [name,op,blocked] of [
-    ['Iron Thorns ex Initialization','Iron Thorns ex TEF 77',true],
+    ['Iron Thorns ex Initialization','Iron Thorns ex TWM 77',true],
     ['Galarian Weezing Neutralizing Gas','Galarian Weezing RCL 113',true],
     ['Wobbuffet Bide Barricade','Wobbuffet PHF 36',true],
     ['Klefki Mischievous Lock','Klefki SVI 96',true],
     ['nonblocking Pidgey','Pidgey FLF 75',false],
+    ['non-source invented TEF printing','Iron Thorns ex TEF 77',false],
     ['Flutter Mane only disables opposing Active Abilities',
       'Flutter Mane TEF 78',false]
   ]){
@@ -46,7 +47,7 @@ for(const seat of [0,1]){
     });
   }
   for(const [name,active,ability,suppressed,allowed] of [
-    ['Thorns known suppressed','Iron Thorns ex TEF 77','Initialization',true,true],
+    ['Thorns known suppressed','Iron Thorns ex TWM 77','Initialization',true,true],
     ['Klefki known suppressed','Klefki SVI 96','Mischievous Lock',true,true],
     ['Klefki explicitly live','Klefki SVI 96','Mischievous Lock',false,false]
   ]){
