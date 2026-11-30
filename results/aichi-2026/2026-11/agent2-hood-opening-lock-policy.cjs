@@ -7,7 +7,7 @@
 const BASE={V:4,MAX:4,CLE:2,LELE:1,TD:1,LAT:1,DIA:1,MIM:1,GIR:1,MAR:1,RAD:1,
  LILLIE:2,IONO:1,TEAM:1,RAI:1,ACER:1,GUZ:1,MT:4,FOG:4,VS:2,QB:1,HB:1,BC:1,
  FB:1,NS:1,STAMP:1,FLOAT:1,FSS:1,SKY:1,DIM:1,E:11,RANGER:1,HOOD:2,ARVEN:1};
-const BASIC=new Set(['V','CLE','LELE','TD','LAT','DIA','MIM','GIR','MAR','RAD','G','W']);
+const BASIC=new Set(['V','CLE','LELE','TD','LAT','DIA','MIM','GIR','MAR','RAD','G','W','K']);
 const PSY=new Set(['V','CLE','LELE','TD','LAT','MIM','GIR','MAR','G']);
 const DRAGON=new Set(['DIA','RAD']);
 const LOCKS={
@@ -17,7 +17,7 @@ const LOCKS={
 };
 function makeDeck(v){
  const deck=Object.entries(BASE).flatMap(([k,n])=>Array(n).fill(k));
- if(v!=='base')deck[deck.indexOf('IONO')]=v;
+ if(v!=='base')deck[deck.indexOf(v.endsWith('_TD')?'TD':'IONO')]=v.split('_')[0];
  if(deck.length!==60)throw Error('deck length');return deck;
 }
 function rng(seed){
@@ -33,16 +33,17 @@ function solve(v,target,seed,lockName='clear',opt={}){
  const flags=LOCKS[lockName];if(!flags)throw Error(lockName);
  const {hand:h,prizes:p,deck:d,r}=opening(v,seed);
  const init=h.slice(),discard=[],bench=[],trace=[],tools=new Map();
- const adaptive=target==='auto', specialist=v==='base'?null:v;
+ const adaptive=target==='auto', added=v==='base'?null:v.split('_')[0], specialist=['G','W'].includes(added)?added:null;
  if(adaptive)target=specialist&&init.includes(specialist)?specialist:'V';
  let fallbackUsed=false;
  const strategy=opt.strategy||'target';
- const priority=[target,'V','LAT','CLE','MIM','GIR','MAR','DIA','TD','W','G','LELE','RAD'];
+ const priority=[...(opt.kPriority&&added==='K'?['K']:[]),target,'V','LAT','CLE','MIM','GIR','MAR','DIA','TD','K','W','G','LELE','RAD'];
  let active=priority.find(c=>h.includes(c)),support=false,star=false,known=false,energy=false,switched=false;
  const take=(a,c)=>{let i=a.indexOf(c);if(i<0)throw Error('missing '+c);a.splice(i,1);};
  take(h,active);trace.push('start:'+active);
- if(opt.backup){const backup=['V','LAT','CLE','MIM','GIR','MAR','DIA','TD','G','W','LELE','RAD'].find(c=>h.includes(c));if(backup){take(h,backup);bench.push(backup);trace.push('setup_backup:'+backup);}}
+ if(opt.backup){const backup=['V','LAT','CLE','MIM','GIR','MAR','DIA','TD','K','G','W','LELE','RAD'].find(c=>h.includes(c));if(backup){take(h,backup);bench.push(backup);trace.push('setup_backup:'+backup);}}
  const setupBodies=1+bench.length;h.push(d.shift());
+ if(active==='K'&&!flags.box){h.push(...d.splice(0,2));trace.push('RunErrand');}
  const has=c=>h.includes(c), inplay=c=>active===c||bench.includes(c);
  const possible=c=>!known||d.includes(c);
  const room=()=>bench.length<5;
@@ -51,7 +52,7 @@ function solve(v,target,seed,lockName='clear',opt={}){
  function search(c){known=true;const ok=d.includes(c);if(ok){take(d,c);h.push(c);trace.push('get:'+c);}shuffle(d,r);return ok;}
  function seekMulti(items){known=true;for(const c of items)if(c&&d.includes(c)){take(d,c);h.push(c);trace.push('get:'+c);}shuffle(d,r);}
  function cost(exclude){
-  const protectedCards=new Set([target,specialist,'E','V','MAX','LAT','LELE','FLOAT','FSS','FOG','QB','MT','HB','BC','NS','ARVEN','GUZ','LILLIE','IONO']);
+  const protectedCards=new Set([target,added,'E','V','MAX','LAT','LELE','FLOAT','FSS','FOG','QB','MT','HB','BC','NS','ARVEN','GUZ','LILLIE','IONO']);
   let c=h.find(x=>x!==exclude&&!protectedCards.has(x));
   if(c)return c;
   return h.find(x=>x!==exclude&&h.filter(y=>y===x).length>1)||null;
@@ -168,29 +169,35 @@ function solve(v,target,seed,lockName='clear',opt={}){
  }
  if(success&&active!=='V'&&!bench.includes('V')&&has('V')&&room())put('V');
  const ready=success&&inplay('V')&&has('MAX');
+ const nextE=success&&has('E');
+ // Conditional next-turn resource snapshot: no opponent hand/board disruption,
+ // attacker survives, and normal draw occurs. No speculative draw beyond one.
+ const nextDrawE=success&&(nextE||d[0]==='E');
+ const nextFogE=success&&(nextDrawE||(!flags.item&&(has('FOG')||d[0]==='FOG')&&d.slice(1).includes('E')));
  const total=h.length+p.length+d.length+discard.length+bench.length+1+tools.size+Number(energy);
  if(total!==60)throw Error('conservation '+total+' '+JSON.stringify(trace));
  if(success&&(active!==target||!energy))throw Error('attack certificate');
- return {success,ready,active,switched,star,support,initialTarget:init.includes(target),setupBodies,attack:success?target:null,fallbackUsed,trace};
+ return {success,ready,active,switched,star,support,initialTarget:init.includes(target),setupBodies,attack:success?target:null,fallbackUsed,nextE,nextDrawE,nextFogE,runErrand:trace.includes('RunErrand'),trace};
 }
-function run({start=1000000,trials=10000,locks=Object.keys(LOCKS),strategy='target',draw=true,oppBench=true,backup=true,policy='direct-first'}={}){
+function run({start=1000000,trials=10000,locks=Object.keys(LOCKS),strategy='target',draw=true,oppBench=true,backup=true,policy='direct-first',pairs=[['base','V'],['W','W'],['G','G'],['W','auto'],['G','auto'],['W_TD','auto'],['G_TD','auto'],['K','V'],['K_TD','V'],['K','V','k-priority']]}={}){
  const rows=[];
  for(const lock of locks){
-  const vals={};for(const [v,t] of [['base','V'],['W','W'],['G','G'],['W','V'],['G','V'],['W','auto'],['G','auto']]){
-   const key=v+'_'+t;let n=0,ready=0,star=0,support=0,initial=0,switched=0,two=0,attackCounts={},fallbacks=0;
-   for(let i=0;i<trials;i++){const s=solve(v,t,start+i,lock,{strategy,draw,oppBench,backup,policy});two+=Number(s.setupBodies>=2);fallbacks+=Number(s.fallbackUsed);if(s.success){attackCounts[s.attack]=(attackCounts[s.attack]||0)+1;n++;ready+=Number(s.ready);star+=Number(s.star);support+=Number(s.support);initial+=Number(s.initialTarget);switched+=Number(s.switched);}}
-   vals[key]={n,ready,star,support,initial,switched,two,attackCounts,fallbacks};
+  const vals={};for(const [v,t,k] of pairs){
+   const key=v+'_'+t+(k?'_'+k:'');let n=0,ready=0,star=0,support=0,initial=0,switched=0,two=0,attackCounts={},fallbacks=0,runErrand=0,byAttack={};
+   for(let i=0;i<trials;i++){const s=solve(v,t,start+i,lock,{strategy,draw,oppBench,backup,policy,kPriority:k==='k-priority'});runErrand+=Number(s.runErrand);two+=Number(s.setupBodies>=2);fallbacks+=Number(s.fallbackUsed);if(s.success){attackCounts[s.attack]=(attackCounts[s.attack]||0)+1;const q=byAttack[s.attack]||(byAttack[s.attack]={n:0,ready:0,nextE:0,nextDrawE:0,nextFogE:0,readyAndNextE:0,readyAndNextDrawE:0});q.n++;q.ready+=Number(s.ready);q.nextE+=Number(s.nextE);q.nextDrawE+=Number(s.nextDrawE);q.nextFogE+=Number(s.nextFogE);q.readyAndNextE+=Number(s.ready&&s.nextE);q.readyAndNextDrawE+=Number(s.ready&&s.nextDrawE);n++;ready+=Number(s.ready);star+=Number(s.star);support+=Number(s.support);initial+=Number(s.initialTarget);switched+=Number(s.switched);}}
+   vals[key]={n,ready,star,support,initial,switched,two,attackCounts,fallbacks,runErrand,byAttack};
   }rows.push({lock,vals});
  }return {start,trials,strategy,draw,oppBench,backup,policy,rows};
 }
 function selfTest(){
- for(const v of ['base','G','W'])if(makeDeck(v).filter(c=>BASIC.has(c)).length!==(v==='base'?14:15))throw Error('basic count');
+ for(const v of ['base','G','W','G_TD','W_TD','K','K_TD'])if(makeDeck(v).filter(c=>BASIC.has(c)).length!==(v==='base'||v.endsWith('_TD')?14:15))throw Error('basic count');
  for(const v of ['G','W'])for(let i=1;i<=500;i++){
   const a=solve(v,v,i,'clear'),b=solve(v,v,i,'garb_item',{draw:false,oppBench:false});
   if(b.success&&b.trace.some(t=>['FOG','MT','QB','BC','NS','FSS','WonderTag'].includes(t)||t.startsWith('HB:')))throw Error('disabled path');
   if(a.success&&!a.trace.includes('attach:E'))throw Error('attack');
   const c=solve(v,'auto',i,'clear',{backup:true,policy:'specialist-first'});
   if(c.success&&(c.attack!==c.active||!['V',v].includes(c.attack)))throw Error('adaptive attack');
+  const k=solve('K_TD','V',i,'clear',{backup:true,kPriority:true});if(k.success&&k.attack!=='V')throw Error('K mist');
  }
  return true;
 }
