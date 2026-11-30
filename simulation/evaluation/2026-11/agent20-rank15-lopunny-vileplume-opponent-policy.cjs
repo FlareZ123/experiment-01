@@ -52,6 +52,7 @@ const P = Object.freeze({
   n:/^N FCO(?: 105)?\b/i,
   regidrago:/^Regidrago VSTAR SIT(?: 136)?\b/i,
   eldegoss:/^Eldegoss V RCL(?: 19)?\b/i,
+  tatsugiri:/^Tatsugiri TWM(?: 131)?\b/i,
   tmEvolution:/^Technical Machine: Evolution PAR(?: 178)?\b/i,
   jet:/^Jet Energy PAL(?: 190)?\b/i,
   capture:/^Capture Energy RCL(?: 171)?\b/i,
@@ -820,6 +821,58 @@ function nOpportunity(o) {
     Number.isSafeInteger(opponentHand)&&opponentHand>=5&&
     Number.isSafeInteger(ownPrize)&&ownPrize>=3&&ownRemaining.length<=5;
 }
+// Rank15's opening policy can deliberately lead Tatsugiri when no useful
+// Supporter is in hand. Complete that decision with the actual free
+// Active-only Attract Customers search rather than stranding the opener.
+function tatsugiriCanSearch(o) {
+  const own=o?.ownPublic,active=own?.active,op=o?.opponentPublic;
+  if(!has(active,P.tatsugiri)||!Number.isSafeInteger(own.deckCount)||
+     own.deckCount<=1||arr(active.abilitySuppressions).some(x=>
+       x.abilityName==='Attract Customers'&&x.suppressed===true))return false;
+  if(!stadiumAndToolEffectsMuted(o)&&[...arr(own.stadium),...arr(op?.stadium)]
+      .some(x=>has(x,P.silentLab)))return false;
+  if(hasLiveLockAbility(op?.active,P.galarianWeezing,'Neutralizing Gas')||
+     hasLiveLockAbility(op?.active,P.wobbuffet,'Bide Barricade')||
+     hasLiveLockAbility(op?.active,P.klefki,'Mischievous Lock')||
+     hasLiveLockAbility(op?.active,/^Flutter Mane TEF(?: 78)?\b/i,'Midnight Fluttering'))
+    return false;
+  return !slots(op).some(x=>hasLiveLockAbility(x,P.alolanMuk,'Power of Alchemy')||
+     (hasLiveLockAbility(x,P.garbotoxinGarbodor,'Garbotoxin')&&arr(x.tools).length>0));
+}
+function tatsugiriSupporterPriority(card,o) {
+  const supported=[P.guzmaHala,P.guzma,P.karen,P.n].find(p=>has(card,p));
+  if(!supported)return -1;
+  const hand=arr(o.ownHand),next=hypotheticalNextSupporter(o);
+  const already=hand.some(c=>has(c,supported));
+  const gust=has(card,P.guzma)?guzmaOpportunity(next):null;
+  let score=has(card,P.guzmaHala)?65:has(card,P.karen)?50:has(card,P.guzma)?55:45;
+  if(gust?.terminal)score=240;
+  else if(has(card,P.karen)&&karenOpportunity(next))score=180;
+  else if(has(card,P.guzmaHala)&&(ghLineFeasible(next,P.guzmaHala)||
+           ghStadiumOnlyLine(next)))score=170;
+  else if(gust)score=150;
+  else if(has(card,P.n)&&nOpportunity(next))score=140;
+  if(already)score-=100;
+  return score;
+}
+function attractCustomersPrompt(request) {
+  const p=request.prompt,m=p.publicMetadata??{},o=request.observation;
+  if(p.promptType!=='ChooseCardsPrompt'||m.selectionType!=='card-combination'||
+     p.source?.sourceKind!=='card-effect'||p.source?.effectName!=='Attract Customers'||
+     !has(o.ownPublic?.active,P.tatsugiri)||
+     p.source.sourcePrinting!==txt(o.ownPublic.active)||
+     !actorCardZone(p,'deck')||m.minimumCount!==0||
+     !Number.isSafeInteger(m.maximumCount)||m.maximumCount<0||m.maximumCount>1)
+    return abstain('UNSUPPORTED_ATTRACT_CUSTOMERS_SOURCE');
+  const cards=arr(p.choices).filter(x=>x.kind==='card'&&typeof x.token==='string');
+  if(cards.length>6)return abstain('UNSUPPORTED_ATTRACT_CUSTOMERS_SOURCE');
+  const ranked=cards.map((c,i)=>({c,i,score:tatsugiriSupporterPriority(c,o)}))
+    .filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.i-b.i);
+  const empty=arr(p.choices).find(c=>c.kind==='empty-selection'&&typeof c.token==='string');
+  if(m.maximumCount===1&&ranked.length&&o.ownPublic.deckCount>1)
+    return {kind:'select-choices',tokens:[ranked[0].c.token]};
+  return empty?{kind:'select-choice',token:empty.token}:abstain('NO_LEGAL_CARD_SET');
+}
 function xtransceiverPrompt(request) {
   const p=request.prompt,m=p.publicMetadata??{},o=request.observation;
   if(p.promptType!=='ChooseCardsPrompt'||m.selectionType!=='card-combination'||
@@ -1445,6 +1498,10 @@ function rootDecision(request) {
   if(afterGuzmaPayment)return take(afterGuzmaPayment);
   const karen=items.find(x=>x.kind==='play-card'&&has(ownPrinting(x),P.karen));
   if(karen&&karenOpportunity(o))return take(karen);
+  const attract=items.find(x=>x.kind==='use-ability'&&
+    x.publicMetadata?.abilityName==='Attract Customers'&&
+    (!ownPrinting(x)||ownPrinting(x)===txt(o.ownPublic.active)));
+  if(attract&&tatsugiriCanSearch(o))return take(attract);
   // First-turn Fan Call is a free actor-owned search for the source's
   // low-HP Colorless setup basics; only trigger when a useful slot is missing.
   const fanCall=items.find(x=>x.kind==='use-ability'&&
@@ -1628,6 +1685,7 @@ function createPolicy({role,seat,policyVersion,config}) {
         return omegaBarrageAttackPrompt(request);
       if(request.prompt?.promptType==='ConfirmPrompt'&&barrageSource(request))
         return omegaBarragePrompt(request);
+      if(has(request.prompt?.source?.sourcePrinting,P.tatsugiri))return attractCustomersPrompt(request);
       if(has(request.prompt?.source?.sourcePrinting,P.poffin))return poffinPrompt(request);
       if(has(request.prompt?.source?.sourcePrinting,P.fan))return fanCallPrompt(request);
       if(has(request.prompt?.source?.sourcePrinting,P.pidgeot))return quickSearchPrompt(request);
