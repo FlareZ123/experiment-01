@@ -1,0 +1,63 @@
+name: Agent48 Mew Relay native development panel
+
+on:
+  workflow_dispatch:
+    inputs:
+      rank:
+        description: Authenticated opponent rank
+        required: true
+        default: '6'
+      seed:
+        description: Reproducible game seed
+        required: true
+        default: '20261130'
+      seat:
+        description: Candidate physical seat (0 or 1)
+        required: true
+        default: '0'
+      max_actions:
+        description: Bounded game action limit (1–1200)
+        required: true
+        default: '450'
+      arms:
+        description: Comma-separated lockbridge,direct,relay
+        required: true
+        default: 'lockbridge,direct,relay'
+
+permissions:
+  contents: read
+
+jobs:
+  development:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Initialize exact pinned Twinleaf
+        run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Compile pinned engine
+        working-directory: vendor/twinleaf/ptcg-server
+        run: |
+          npm ci --no-audit --no-fund
+          npm run compile
+      - name: Play bounded synthetic source games and save complete diagnostic traces
+        env:
+          RANK: ${{ inputs.rank }}
+          SEED: ${{ inputs.seed }}
+          SEAT: ${{ inputs.seat }}
+          MAX_ACTIONS: ${{ inputs.max_actions }}
+          ARMS: ${{ inputs.arms }}
+        run: node simulation/twinleaf/2026-11/agent48-mew-relay-native-panel.cjs "$RANK" "$SEED" "$SEAT" "$MAX_ACTIONS" "$ARMS"
+      - name: Preserve synthetic game states and action traces, including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent48-mew-relay-native-panel
+          path: artifacts/agent48-mew-relay/
+          if-no-files-found: warn
+          retention-days: 30
