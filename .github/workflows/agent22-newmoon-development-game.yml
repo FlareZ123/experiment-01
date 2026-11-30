@@ -1,0 +1,47 @@
+name: Agent22 New Moon v3 developmental games
+on:
+  push:
+    branches: [main]
+    paths:
+      - simulation/evaluation/2026-11/agent22-newmoon-development-game.cjs
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: Synthetic reproducible physical-deal seed
+        type: string
+        default: agent22-newmoon-20261130-01
+permissions:
+  contents: read
+jobs:
+  games:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Compile pinned engine
+        working-directory: vendor/twinleaf/ptcg-server
+        run: |
+          npm ci --no-audit --no-fund
+          npm run compile
+      - name: Regression of standalone worker
+        run: node --test tests/2026-11/agent22-newmoon-standalone-version.test.cjs tests/2026-11/agent22-newmoon-v3-countercatcher-worker.test.cjs
+      - name: Prepare existing isolated policy runtime
+        run: node simulation/evaluation/2026-11/agent36-docker-policy-worker.cjs preflight
+      - name: Play both physical seat assignments
+        env:
+          FIXTURE_SEED: ${{ inputs.seed || 'agent22-newmoon-20261130-01' }}
+        run: node simulation/evaluation/2026-11/agent22-newmoon-development-game.cjs "$FIXTURE_SEED"
+      - name: Preserve synthetic game trace and failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent22-newmoon-development-game-${{ github.run_id }}
+          path: artifacts/agent22-newmoon-development-game
+          if-no-files-found: warn
+          retention-days: 30

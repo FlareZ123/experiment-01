@@ -24,14 +24,14 @@ function jsonFile(filename,value) {
 function git(...args){return execFileSync('git',args,{cwd:ROOT,encoding:'utf8'}).trim();}
 function read(p){return JSON.parse(fs.readFileSync(path.join(ROOT,p),'utf8'));}
 
-async function play({candidateSeat,seed,native,candidateDeck,opponentDeck,revision,enginePin}){
-  const dir=path.join(OUT,'candidate-seat-'+candidateSeat);
+async function play({candidateSeat,seed,native,candidateDeck,opponentDeck,revision,enginePin,experiment={}}){
+  const dir=path.join(experiment.outDir??OUT,'candidate-seat-'+candidateSeat);
   fs.mkdirSync(dir,{recursive:true});
-  const roleOptions={
+  const roleOptions=experiment.roleOptions??{
     candidate:runner.V3_FIXTURE_CANDIDATE_POLICY_OPTIONS,
     opponent:runner.V3_FIXTURE_OPPONENT_POLICY_OPTIONS
   };
-  const roles={
+  const roles=experiment.roles??{
     candidate:runner.V3_FIXTURE.candidateWorkerPolicyPath,
     opponent:runner.V3_FIXTURE.opponentWorkerPolicyPath
   };
@@ -51,8 +51,8 @@ async function play({candidateSeat,seed,native,candidateDeck,opponentDeck,revisi
   const provenanceContext={current:null};
   const bundles=[],sessions=[];
   const bindings={revision,enginePin,seed,candidateSeat,opponentSeat:1-candidateSeat,
-    candidateDeckSha256:runner.V3_FIXTURE.candidateDeckSha256,
-    opponentDeckSha256:runner.V3_FIXTURE.opponentDeckSha256,
+    candidateDeckSha256:experiment.candidateDeckSha256??runner.V3_FIXTURE.candidateDeckSha256,
+    opponentDeckSha256:experiment.opponentDeckSha256??runner.V3_FIXTURE.opponentDeckSha256,
     policies,roleOptions,fixtureOnly:true,competitiveGameQualified:false};
   // Keep the summary compact: detailed native trace and actor packets are
   // separate artifacts, including the first failed action/prompt if any.
@@ -81,7 +81,7 @@ async function play({candidateSeat,seed,native,candidateDeck,opponentDeck,revisi
     });
     result=await nativeGame.runNativeFixtureGameAsync({
       ...registered,candidateSeat,originalSourceSeat:1-candidateSeat,seed,native,
-      trialId:'agent10-development-'+seed+'-seat-'+candidateSeat,
+      trialId:(experiment.trialPrefix??'agent10-development')+'-'+seed+'-seat-'+candidateSeat,
       botOptionsBySeat:native.botOptionsBySeat,maxActions:1200,
       diagnosticSnapshot:diagnostic.snapshotFullGameState,
       requireFullStateDiagnostics:true,
