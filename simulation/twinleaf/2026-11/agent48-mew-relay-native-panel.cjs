@@ -1,0 +1,117 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const zlib = require('node:zlib');
+const cp = require('node:child_process');
+const {resolveManifest} = require('../resolve-field.cjs');
+const {runMatch} = require('../headless.cjs');
+
+const root = path.resolve(__dirname, '../../..');
+const files = {
+  lockbridge: 'results/aichi-2026/2026-11/agent31-lockbridge-shadow-rider-v1.json',
+  direct: 'results/aichi-2026/2026-11/agent48-direct-horror-lockbridge-control-v1.json',
+  relay: 'results/aichi-2026/2026-11/agent48-mew-relay-lockbridge-v1.json'
+};
+const read = file => JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
+const git = args => cp.execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
+
+function resolveOne(deck, label) {
+  const resolved = resolveManifest({source:label,decks:[deck]},
+    {allowEquivalentBasicEnergies:true,allowJapanesePromoHooks:true}).decks[0];
+  if (!resolved?.playableUnderEngine || resolved.cardIds.length!==60)
+    throw new Error('Unresolved '+label+': '+JSON.stringify(resolved));
+  return resolved;
+}
+
+function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/agent48-mew-relay',arms=Object.keys(files)}={}) {
+  if(![0,1].includes(seat)||!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff||
+     !Number.isSafeInteger(maxActions)||maxActions<1||maxActions>1200)
+    throw new Error('Invalid bounded panel parameters');
+  fs.mkdirSync(outDir,{recursive:true});
+  const field=read('results/aichi-2026/full-decklists.json');
+  const source=field.decks.find(d=>d.rank===rank);
+  if(!source)throw new Error('No authenticated source list for rank '+rank);
+  const opponent=resolveOne(source,'Aichi original rank '+rank);
+  const pin=git(['rev-parse','HEAD:vendor/twinleaf']);
+  const actualPin=git(['-C','vendor/twinleaf','rev-parse','HEAD']);
+  if(pin!==actualPin)throw new Error('Submodule does not match research gitlink');
+  const outcomes=[];
+  const metadata={evidenceClass:'developmental generic-bot games, not competitive inference',
+    researchSha:git(['rev-parse','HEAD']),twinleafGitlink:pin,rank,seed,candidateSeat:seat,maxActions,arms};
+  for(const arm of arms) {
+    if(!files[arm])throw new Error('Unknown arm '+arm);
+    const label=arm+'-rank'+rank+'-seed'+seed+'-seat'+seat;
+    let record={label,arm,rank,seed,candidateSeat:seat,sourceFile:files[arm]};
+    try {
+      const candidate=resolveOne(read(files[arm]),arm);
+      const opts={
+        deckA:seat===0?candidate.cardIds:opponent.cardIds,
+        deckB:seat===0?opponent.cardIds:candidate.cardIds,
+        seed,maxActions,label,
+        strictPromptValidation:true,
+        supporterDecisionCorrection:true,
+        forestSealSearchCorrection:true,
+        battleCompressorPositiveSelectionCorrection:true,
+        grandTreeFirstTurnCorrection:true,
+        doubleDragonRecovery:true,
+        isolatePolicyRandomness:true,
+        isolatePhysicalShuffleRandomness:true,
+        leleEntryAbilityLockCorrection:true,
+        radiantGateLockCorrection:true,
+        entryDrawLockCorrection:true,
+        mimikyuApexCopycatCompatibility:true,
+        mimikyuDeclaredHistoryCorrection:true,
+        regidragoDeclaredHistoryCorrection:true,
+        passClearsLastAttackCorrection:true,
+        snorlaxRetreatStartCorrection:true,
+        hisuianHeavyBallPrizeShuffleCorrection:true,
+        enforceVisiblePlayLockBothSeats:true,
+        visiblePlayLockBasicBenchFallback:true,
+        captureStartingBoard:true,
+        captureDecisionTrace:true,
+        captureFullStateTrace:true,
+        fullStateTraceLimits:{maxSteps:maxActions,maxDepth:64,maxNodes:50000},
+        capturePublicAttackTransitions:true,
+        captureFinalPublicBoard:true,
+        captureHorrorHouseRootResolution:true,
+        capturePoltergeistEffectTrace:true
+      };
+      const game=runMatch(opts);
+      const {fullStateTrace,fullStateTraceText,...rest}=game;
+      fs.writeFileSync(path.join(outDir,label+'.game.json'),JSON.stringify(rest,null,2)+'\n');
+      if(typeof fullStateTraceText==='string')
+        fs.writeFileSync(path.join(outDir,label+'.trace.txt'),fullStateTraceText);
+      if(fullStateTrace)
+        fs.writeFileSync(path.join(outDir,label+'.trace.json.gz'),zlib.gzipSync(JSON.stringify(fullStateTrace)));
+      record={...record,finished:game.finished,endReason:game.endReason,
+        winnerRaw:game.winner,turns:game.turns,actions:game.actions,firstTurnSlot:game.firstTurnSlot,
+        policy:game.policy,deckHashes:game.deckHashes,
+        resolvedCandidateMods:candidate.modifications,resolvedOpponentMods:opponent.modifications,
+        traceComplete:fullStateTrace?.complete??false,traceSteps:fullStateTrace?.stepCount??null,
+        traceErrors:[game.fullStateTraceCaptureError,game.fullStateTracePublicBoardError,game.fullStateTraceHumanSummaryError].filter(Boolean),
+        candidateAttacks:(game.attackTrace||[]).filter(row=>row.seat===seat),
+        opponentAttacks:(game.attackTrace||[]).filter(row=>row.seat!==seat),
+        horrorHouseRootTrace:game.horrorHouseRootTrace??null,
+        finalPublicBoard:game.finalPublicBoard??null};
+    } catch(error) {
+      record={...record,finished:false,endReason:'exception',error:String(error?.message||error)};
+      fs.writeFileSync(path.join(outDir,label+'.error.txt'),String(error?.stack||error)+'\n');
+      if(error?.fullStateTrace)fs.writeFileSync(path.join(outDir,label+'.abort.trace.json.gz'),zlib.gzipSync(JSON.stringify(error.fullStateTrace)));
+      if(typeof error?.fullStateTraceText==='string')fs.writeFileSync(path.join(outDir,label+'.abort.trace.txt'),error.fullStateTraceText);
+    }
+    outcomes.push(record);
+    fs.writeFileSync(path.join(outDir,'summary.json'),JSON.stringify({...metadata,outcomes},null,2)+'\n');
+    console.log(JSON.stringify({arm,finished:record.finished,endReason:record.endReason,
+      winnerRaw:record.winnerRaw,turns:record.turns,actions:record.actions,firstTurnSlot:record.firstTurnSlot,
+      traceComplete:record.traceComplete,traceSteps:record.traceSteps,traceErrors:record.traceErrors,
+      candidateAttacks:record.candidateAttacks?.map(a=>[a.turn,a.activePokemon,a.attack]),
+      opponentAttacks:record.opponentAttacks?.map(a=>[a.turn,a.activePokemon,a.attack]),error:record.error}));
+  }
+  return {...metadata,outcomes};
+}
+if(require.main===module){
+  const [rank,seed,seat,cap,arms]=process.argv.slice(2);
+  runPanel({rank:Number(rank||6),seed:Number(seed||20261130),seat:Number(seat||0),
+    maxActions:Number(cap||450),arms:arms?arms.split(','):Object.keys(files)});
+}
+module.exports={runPanel};
