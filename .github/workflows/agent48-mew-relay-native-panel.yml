@@ -19,6 +19,12 @@ on:
         description: Bounded game action limit (1–1200)
         required: true
         default: '450'
+      pressure_policy:
+        description: Enable candidate-only actor-visible opening pressure policy
+        required: true
+        default: 'false'
+        type: choice
+        options: ['false', 'true']
       arms:
         description: Comma-separated lockbridge,direct,relay
         required: true
@@ -52,7 +58,8 @@ jobs:
           SEAT: ${{ inputs.seat }}
           MAX_ACTIONS: ${{ inputs.max_actions }}
           ARMS: ${{ inputs.arms }}
-        run: node simulation/twinleaf/2026-11/agent48-mew-relay-native-panel.cjs "$RANK" "$SEED" "$SEAT" "$MAX_ACTIONS" "$ARMS"
+          PRESSURE: ${{ inputs.pressure_policy }}
+        run: node simulation/twinleaf/2026-11/agent48-mew-relay-native-panel.cjs "$RANK" "$SEED" "$SEAT" "$MAX_ACTIONS" "$ARMS" "$PRESSURE"
       - name: Preserve synthetic game states and action traces, including failures
         if: always()
         uses: actions/upload-artifact@v4
