@@ -1,0 +1,119 @@
+{
+  "scope": "pilot fixed constructive resource policy; not native game or win rate; subject to independent fixture review",
+  "seed": "0x13c0ffee",
+  "inputs": [
+    {
+      "path": "results/decks/2026-11/agent10/new-moon-exeggutor-vileplume-blockade-v1-60.json",
+      "blob": "936465f1db82a71473e3b31f5fc354616d2c0c36"
+    },
+    {
+      "path": "results/decks/2026-11/agent13/new-moon-blockade-barrier-shrine-v1-60.json",
+      "blob": "e471cd47ab3d65f577a56a65dd591bef6031b039"
+    },
+    {
+      "path": "results/decks/2026-11/agent13/silent-lab-blockade-daunting-shrine-v1-60.json",
+      "blob": "12c6ea73dd92fb9a83a3916617b50d3c16b3fd5f"
+    },
+    {
+      "path": "results/decks/2026-11/agent13/adaptive-phantom-wall-v1-60.json",
+      "blob": "9b6ee919ef856309621d06c213e121dc2eec1c0d"
+    }
+  ],
+  "outputs": [
+    {
+      "label": "parent-EG",
+      "attempts": 25000,
+      "valid": 22051,
+      "witness": 12573,
+      "witnessPayload": 12573,
+      "reasons": {
+        "witness": 12573,
+        "no_bench_pair": 2463,
+        "mulligan": 2949,
+        "no_energy": 612,
+        "no_tm": 5159,
+        "stage1_not_in_deck": 1244
+      },
+      "supporterWitness": 12246,
+      "validPct": 88.204,
+      "witnessGivenValid": 57.01782232098318,
+      "payloadGivenValid": 57.01782232098318
+    },
+    {
+      "label": "wondrous-shrine-EG",
+      "attempts": 25000,
+      "valid": 22570,
+      "witness": 13056,
+      "witnessPayload": 13056,
+      "reasons": {
+        "witness": 13056,
+        "no_bench_pair": 2391,
+        "mulligan": 2430,
+        "no_tm": 5198,
+        "no_energy": 636,
+        "stage1_not_in_deck": 1289
+      },
+      "supporterWitness": 12734,
+      "validPct": 90.28,
+      "witnessGivenValid": 57.846699158174566,
+      "payloadGivenValid": 57.846699158174566
+    },
+    {
+      "label": "daunting-shrine-EG",
+      "attempts": 25000,
+      "valid": 21004,
+      "witness": 11888,
+      "witnessPayload": 11888,
+      "reasons": {
+        "witness": 11888,
+        "no_tm": 4905,
+        "stage1_not_in_deck": 1162,
+        "no_bench_pair": 2391,
+        "mulligan": 3996,
+        "no_energy": 658
+      },
+      "supporterWitness": 11602,
+      "validPct": 84.016,
+      "witnessGivenValid": 56.59874309655304,
+      "payloadGivenValid": 56.59874309655304
+    },
+    {
+      "label": "adaptive-ZO",
+      "attempts": 25000,
+      "valid": 19475,
+      "witness": 7850,
+      "witnessPayload": 1361,
+      "reasons": {
+        "no_tm": 8507,
+        "mulligan": 5525,
+        "no_bench_pair": 1784,
+        "witness": 7850,
+        "stage1_not_in_deck": 379,
+        "no_energy": 955
+      },
+      "supporterWitness": 6730,
+      "validPct": 77.9,
+      "witnessGivenValid": 40.30808729139923,
+      "payloadGivenValid": 6.988446726572529
+    },
+    {
+      "label": "adaptive-ZZ",
+      "attempts": 25000,
+      "valid": 19475,
+      "witness": 8001,
+      "witnessPayload": 1402,
+      "reasons": {
+        "no_tm": 8486,
+        "mulligan": 5525,
+        "no_bench_pair": 1803,
+        "witness": 8001,
+        "no_energy": 949,
+        "stage1_not_in_deck": 236
+      },
+      "supporterWitness": 6900,
+      "validPct": 77.9,
+      "witnessGivenValid": 41.08344030808729,
+      "payloadGivenValid": 7.198973042362002
+    }
+  ]
+}
