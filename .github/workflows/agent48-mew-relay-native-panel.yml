@@ -24,7 +24,13 @@ on:
         required: true
         default: 'false'
         type: choice
-        options: ['false', 'true', 'v2']
+        options: ['false', 'true', 'v2', 'v3']
+      thorns_pilot:
+        description: Enable native Iron Thorns opponent pilot on ranks 6/24/29
+        required: true
+        default: 'false'
+        type: choice
+        options: ['true', 'false']
       full_trace:
         description: Preserve complete synthetic native traces
         required: true
@@ -66,7 +72,8 @@ jobs:
           ARMS: ${{ inputs.arms }}
           PRESSURE: ${{ inputs.pressure_policy }}
           TRACE: ${{ inputs.full_trace }}
-        run: node simulation/twinleaf/2026-11/agent48-mew-relay-native-panel.cjs "$RANK" "$SEED" "$SEAT" "$MAX_ACTIONS" "$ARMS" "$PRESSURE" "$TRACE"
+          THORNS: ${{ inputs.thorns_pilot }}
+        run: node simulation/twinleaf/2026-11/agent48-mew-relay-native-panel.cjs "$RANK" "$SEED" "$SEAT" "$MAX_ACTIONS" "$ARMS" "$PRESSURE" "$TRACE" "$THORNS"
       - name: Preserve synthetic game states and action traces, including failures
         if: always()
         uses: actions/upload-artifact@v4
