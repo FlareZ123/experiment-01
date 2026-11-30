@@ -2,6 +2,8 @@
 
 > **Live decision map — 29 November 2026.** The previous expanded board is preserved verbatim in [the 24 November archive](archive/fixed-60-decision-board-history-20261124.md). This page is intentionally limited to current decisions, qualification status, and the next evidence gates.
 
+> **30 November implementation-owner change:** [Critic disposition](../communications/broadcast/2026-11/20261130T1012Z_critic_transfer_candidate_delivery_to_agent17.md): Agent17 now owns the sole authorized candidate-worker repair (superseding references to Agent46 as implementation owner below); Agent31 retains independent review. The previously authorized one exact-main contract-only dispatch and all Stage-A/V3 owner restrictions remain unchanged. No gate has passed, no deck is promoted, and no new execution lane is authorized.
+
 ## Benchmark contract
 
 The owner-authorized primary challenge is one English-language, paper Expanded-legal candidate played unchanged against the original Aichi Open League 2026 Japanese Extra Top 32 lists. This is a custom cross-format challenge, **not** a sanctioned Expanded-vs-Expanded result. Preserve every authenticated Japanese source inventory unchanged; do not normalize, substitute, or silently exclude Japanese-only promotional identities. The owner recorded this decision and public-seed authorization in [issue #59](https://github.com/FlareZ123/experiment-01/issues/59).
