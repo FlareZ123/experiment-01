@@ -33,11 +33,16 @@ function solve(v,target,seed,lockName='clear',opt={}){
  const flags=LOCKS[lockName];if(!flags)throw Error(lockName);
  const {hand:h,prizes:p,deck:d,r}=opening(v,seed);
  const init=h.slice(),discard=[],bench=[],trace=[],tools=new Map();
+ const adaptive=target==='auto', specialist=v==='base'?null:v;
+ if(adaptive)target=specialist&&init.includes(specialist)?specialist:'V';
+ let fallbackUsed=false;
  const strategy=opt.strategy||'target';
  const priority=[target,'V','LAT','CLE','MIM','GIR','MAR','DIA','TD','W','G','LELE','RAD'];
  let active=priority.find(c=>h.includes(c)),support=false,star=false,known=false,energy=false,switched=false;
  const take=(a,c)=>{let i=a.indexOf(c);if(i<0)throw Error('missing '+c);a.splice(i,1);};
- take(h,active);h.push(d.shift());trace.push('start:'+active);
+ take(h,active);trace.push('start:'+active);
+ if(opt.backup){const backup=['V','LAT','CLE','MIM','GIR','MAR','DIA','TD','G','W','LELE','RAD'].find(c=>h.includes(c));if(backup){take(h,backup);bench.push(backup);trace.push('setup_backup:'+backup);}}
+ const setupBodies=1+bench.length;h.push(d.shift());
  const has=c=>h.includes(c), inplay=c=>active===c||bench.includes(c);
  const possible=c=>!known||d.includes(c);
  const room=()=>bench.length<5;
@@ -46,7 +51,7 @@ function solve(v,target,seed,lockName='clear',opt={}){
  function search(c){known=true;const ok=d.includes(c);if(ok){take(d,c);h.push(c);trace.push('get:'+c);}shuffle(d,r);return ok;}
  function seekMulti(items){known=true;for(const c of items)if(c&&d.includes(c)){take(d,c);h.push(c);trace.push('get:'+c);}shuffle(d,r);}
  function cost(exclude){
-  const protectedCards=new Set([target,'E','V','MAX','LAT','LELE','FLOAT','FSS','FOG','QB','MT','HB','BC','NS','ARVEN','GUZ','LILLIE','IONO']);
+  const protectedCards=new Set([target,specialist,'E','V','MAX','LAT','LELE','FLOAT','FSS','FOG','QB','MT','HB','BC','NS','ARVEN','GUZ','LILLIE','IONO']);
   let c=h.find(x=>x!==exclude&&!protectedCards.has(x));
   if(c)return c;
   return h.find(x=>x!==exclude&&h.filter(y=>y===x).length>1)||null;
@@ -134,7 +139,12 @@ function solve(v,target,seed,lockName='clear',opt={}){
   const old=active;take(bench,target);bench.push(old);active=target;switched=true;return true;
  }
  let success=false;
- for(let i=0;i<50;i++){
+ if(adaptive&&specialist){
+  if(opt.policy==='specialist-first')target=specialist;
+  else if(inplay(specialist)||(has(specialist)&&(active===specialist||(!flags.box&&(inplay('LAT')||has('LAT')))||(!flags.tools&&has('FLOAT'))||(!support&&has('GUZ')&&opt.oppBench!==false))))target=specialist;
+  else target='V';
+ }
+ for(let i=0;i<80;i++){
   if(targetReady()&&has('E')&&(free()||(!support&&has('GUZ')&&opt.oppBench!==false))){
    if(!move())throw Error('move');take(h,'E');energy=true;trace.push('attach:E');success=true;break;
   }
@@ -153,6 +163,7 @@ function solve(v,target,seed,lockName='clear',opt={}){
   if(chooseArven())continue;
   if(drawSupport())continue;
   if(!support&&!flags.box&&!inplay('LELE')&&room()&&fetch('LELE'))continue;
+  if(adaptive&&specialist&&!fallbackUsed){target=target===specialist?'V':specialist;fallbackUsed=true;trace.push('fallback:'+target);continue;}
   break;
  }
  if(success&&active!=='V'&&!bench.includes('V')&&has('V')&&room())put('V');
@@ -160,17 +171,17 @@ function solve(v,target,seed,lockName='clear',opt={}){
  const total=h.length+p.length+d.length+discard.length+bench.length+1+tools.size+Number(energy);
  if(total!==60)throw Error('conservation '+total+' '+JSON.stringify(trace));
  if(success&&(active!==target||!energy))throw Error('attack certificate');
- return {success,ready,active,switched,star,support,initialTarget:init.includes(target),trace};
+ return {success,ready,active,switched,star,support,initialTarget:init.includes(target),setupBodies,attack:success?target:null,fallbackUsed,trace};
 }
-function run({start=1000000,trials=10000,locks=Object.keys(LOCKS),strategy='target',draw=true,oppBench=true}={}){
+function run({start=1000000,trials=10000,locks=Object.keys(LOCKS),strategy='target',draw=true,oppBench=true,backup=true,policy='direct-first'}={}){
  const rows=[];
  for(const lock of locks){
-  const vals={};for(const [v,t] of [['base','V'],['W','W'],['G','G'],['W','V'],['G','V']]){
-   const key=v+'_'+t;let n=0,ready=0,star=0,support=0,initial=0,switched=0;
-   for(let i=0;i<trials;i++){const s=solve(v,t,start+i,lock,{strategy,draw,oppBench});if(s.success){n++;ready+=Number(s.ready);star+=Number(s.star);support+=Number(s.support);initial+=Number(s.initialTarget);switched+=Number(s.switched);}}
-   vals[key]={n,ready,star,support,initial,switched};
+  const vals={};for(const [v,t] of [['base','V'],['W','W'],['G','G'],['W','V'],['G','V'],['W','auto'],['G','auto']]){
+   const key=v+'_'+t;let n=0,ready=0,star=0,support=0,initial=0,switched=0,two=0,attackCounts={},fallbacks=0;
+   for(let i=0;i<trials;i++){const s=solve(v,t,start+i,lock,{strategy,draw,oppBench,backup,policy});two+=Number(s.setupBodies>=2);fallbacks+=Number(s.fallbackUsed);if(s.success){attackCounts[s.attack]=(attackCounts[s.attack]||0)+1;n++;ready+=Number(s.ready);star+=Number(s.star);support+=Number(s.support);initial+=Number(s.initialTarget);switched+=Number(s.switched);}}
+   vals[key]={n,ready,star,support,initial,switched,two,attackCounts,fallbacks};
   }rows.push({lock,vals});
- }return {start,trials,strategy,draw,oppBench,rows};
+ }return {start,trials,strategy,draw,oppBench,backup,policy,rows};
 }
 function selfTest(){
  for(const v of ['base','G','W'])if(makeDeck(v).filter(c=>BASIC.has(c)).length!==(v==='base'?14:15))throw Error('basic count');
@@ -178,6 +189,8 @@ function selfTest(){
   const a=solve(v,v,i,'clear'),b=solve(v,v,i,'garb_item',{draw:false,oppBench:false});
   if(b.success&&b.trace.some(t=>['FOG','MT','QB','BC','NS','FSS','WonderTag'].includes(t)||t.startsWith('HB:')))throw Error('disabled path');
   if(a.success&&!a.trace.includes('attach:E'))throw Error('attack');
+  const c=solve(v,'auto',i,'clear',{backup:true,policy:'specialist-first'});
+  if(c.success&&(c.attack!==c.active||!['V',v].includes(c.attack)))throw Error('adaptive attack');
  }
  return true;
 }
