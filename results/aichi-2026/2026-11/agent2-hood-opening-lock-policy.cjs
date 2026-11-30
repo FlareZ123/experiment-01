@@ -17,7 +17,7 @@ const LOCKS={
 };
 function makeDeck(v){
  const deck=Object.entries(BASE).flatMap(([k,n])=>Array(n).fill(k));
- if(v!=='base')deck[deck.indexOf(v.endsWith('_TD')?'TD':'IONO')]=v.split('_')[0];
+ if(v!=='base')for(const mod of v.split('+')){const [a,cut='IONO']=mod.split('_');const i=deck.indexOf(cut);if(i<0)throw Error('missing cut '+cut);deck[i]=a;}
  if(deck.length!==60)throw Error('deck length');return deck;
 }
 function rng(seed){
@@ -33,11 +33,12 @@ function solve(v,target,seed,lockName='clear',opt={}){
  const flags=LOCKS[lockName];if(!flags)throw Error(lockName);
  const {hand:h,prizes:p,deck:d,r}=opening(v,seed);
  const init=h.slice(),discard=[],bench=[],trace=[],tools=new Map();
- const adaptive=target==='auto', added=v==='base'?null:v.split('_')[0], specialist=['G','W'].includes(added)?added:null;
+ const adaptive=target==='auto', added=v==='base'?[]:v.split('+').map(x=>x.split('_')[0]), specialist=added.find(x=>['G','W'].includes(x))||null;
  if(adaptive)target=specialist&&init.includes(specialist)?specialist:'V';
  let fallbackUsed=false;
  const strategy=opt.strategy||'target';
- const priority=[...(opt.kPriority&&added==='K'?['K']:[]),target,'V','LAT','CLE','MIM','GIR','MAR','DIA','TD','K','W','G','LELE','RAD'];
+ const kFirst=added.includes('K')&&(!specialist||!init.includes(specialist))&&(opt.kPriority===true||opt.kPriority==='safe'&&(init.includes('FLOAT')||init.includes('LAT')));
+ const priority=[...(kFirst?['K']:[]),target,'V','LAT','CLE','MIM','GIR','MAR','DIA','TD','K','W','G','LELE','RAD'];
  let active=priority.find(c=>h.includes(c)),support=false,star=false,known=false,energy=false,switched=false;
  const take=(a,c)=>{let i=a.indexOf(c);if(i<0)throw Error('missing '+c);a.splice(i,1);};
  take(h,active);trace.push('start:'+active);
@@ -52,7 +53,7 @@ function solve(v,target,seed,lockName='clear',opt={}){
  function search(c){known=true;const ok=d.includes(c);if(ok){take(d,c);h.push(c);trace.push('get:'+c);}shuffle(d,r);return ok;}
  function seekMulti(items){known=true;for(const c of items)if(c&&d.includes(c)){take(d,c);h.push(c);trace.push('get:'+c);}shuffle(d,r);}
  function cost(exclude){
-  const protectedCards=new Set([target,added,'E','V','MAX','LAT','LELE','FLOAT','FSS','FOG','QB','MT','HB','BC','NS','ARVEN','GUZ','LILLIE','IONO']);
+  const protectedCards=new Set([target,...added,'E','V','MAX','LAT','LELE','FLOAT','FSS','FOG','QB','MT','HB','BC','NS','ARVEN','GUZ','LILLIE','IONO']);
   let c=h.find(x=>x!==exclude&&!protectedCards.has(x));
   if(c)return c;
   return h.find(x=>x!==exclude&&h.filter(y=>y===x).length>1)||null;
@@ -174,23 +175,32 @@ function solve(v,target,seed,lockName='clear',opt={}){
  // attacker survives, and normal draw occurs. No speculative draw beyond one.
  const nextDrawE=success&&(nextE||d[0]==='E');
  const nextFogE=success&&(nextDrawE||(!flags.item&&(has('FOG')||d[0]==='FOG')&&d.slice(1).includes('E')));
+ const afterDraw=success&&d.length?[...h,d[0]]:h;
+ const nextCleDirect=success&&!flags.box&&(inplay('CLE')||(room()&&afterDraw.includes('CLE')));
+ const missingE=afterDraw.includes('E')?0:1;
+ const missingCle=inplay('CLE')||afterDraw.includes('CLE')?0:1;
+ // Both needs share the one next draw and the actual number of Fogs; do not
+ // multiply marginal access. Clefairy must have a bench slot if not in play.
+ const nextDragonDirect=success&&target==='G'&&nextDrawE&&nextCleDirect;
+ const nextDragonFog=success&&target==='G'&&!flags.box&&(inplay('CLE')||room())&&(!flags.item||missingE+missingCle===0)&&afterDraw.filter(c=>c==='FOG').length>=missingE+missingCle&&(!missingE||d.slice(1).includes('E'))&&(!missingCle||d.slice(1).includes('CLE'));
+ const readyDraw=success&&inplay('V')&&afterDraw.includes('MAX');
  const total=h.length+p.length+d.length+discard.length+bench.length+1+tools.size+Number(energy);
  if(total!==60)throw Error('conservation '+total+' '+JSON.stringify(trace));
  if(success&&(active!==target||!energy))throw Error('attack certificate');
- return {success,ready,active,switched,star,support,initialTarget:init.includes(target),setupBodies,attack:success?target:null,fallbackUsed,nextE,nextDrawE,nextFogE,runErrand:trace.includes('RunErrand'),trace};
+ return {success,ready,active,switched,star,support,initialTarget:init.includes(target),setupBodies,attack:success?target:null,fallbackUsed,nextE,nextDrawE,nextFogE,nextDragonDirect,nextDragonFog,readyDraw,runErrand:trace.includes('RunErrand'),trace};
 }
 function run({start=1000000,trials=10000,locks=Object.keys(LOCKS),strategy='target',draw=true,oppBench=true,backup=true,policy='direct-first',pairs=[['base','V'],['W','W'],['G','G'],['W','auto'],['G','auto'],['W_TD','auto'],['G_TD','auto'],['K','V'],['K_TD','V'],['K','V','k-priority']]}={}){
  const rows=[];
  for(const lock of locks){
   const vals={};for(const [v,t,k] of pairs){
    const key=v+'_'+t+(k?'_'+k:'');let n=0,ready=0,star=0,support=0,initial=0,switched=0,two=0,attackCounts={},fallbacks=0,runErrand=0,byAttack={};
-   for(let i=0;i<trials;i++){const s=solve(v,t,start+i,lock,{strategy,draw,oppBench,backup,policy,kPriority:k==='k-priority'});runErrand+=Number(s.runErrand);two+=Number(s.setupBodies>=2);fallbacks+=Number(s.fallbackUsed);if(s.success){attackCounts[s.attack]=(attackCounts[s.attack]||0)+1;const q=byAttack[s.attack]||(byAttack[s.attack]={n:0,ready:0,nextE:0,nextDrawE:0,nextFogE:0,readyAndNextE:0,readyAndNextDrawE:0});q.n++;q.ready+=Number(s.ready);q.nextE+=Number(s.nextE);q.nextDrawE+=Number(s.nextDrawE);q.nextFogE+=Number(s.nextFogE);q.readyAndNextE+=Number(s.ready&&s.nextE);q.readyAndNextDrawE+=Number(s.ready&&s.nextDrawE);n++;ready+=Number(s.ready);star+=Number(s.star);support+=Number(s.support);initial+=Number(s.initialTarget);switched+=Number(s.switched);}}
+   for(let i=0;i<trials;i++){const s=solve(v,t,start+i,lock,{strategy,draw,oppBench,backup,policy,kPriority:k==='k-priority'?true:k==='k-safe'?'safe':false});runErrand+=Number(s.runErrand);two+=Number(s.setupBodies>=2);fallbacks+=Number(s.fallbackUsed);if(s.success){attackCounts[s.attack]=(attackCounts[s.attack]||0)+1;const q=byAttack[s.attack]||(byAttack[s.attack]={n:0,ready:0,nextE:0,nextDrawE:0,nextFogE:0,readyAndNextE:0,readyAndNextDrawE:0,nextDragonDirect:0,nextDragonFog:0,readyDraw:0,dragonAndReadyDraw:0});q.n++;q.ready+=Number(s.ready);q.nextE+=Number(s.nextE);q.nextDrawE+=Number(s.nextDrawE);q.nextFogE+=Number(s.nextFogE);q.readyAndNextE+=Number(s.ready&&s.nextE);q.readyAndNextDrawE+=Number(s.ready&&s.nextDrawE);q.nextDragonDirect+=Number(s.nextDragonDirect);q.nextDragonFog+=Number(s.nextDragonFog);q.readyDraw+=Number(s.readyDraw);q.dragonAndReadyDraw+=Number(s.nextDragonDirect&&s.readyDraw);n++;ready+=Number(s.ready);star+=Number(s.star);support+=Number(s.support);initial+=Number(s.initialTarget);switched+=Number(s.switched);}}
    vals[key]={n,ready,star,support,initial,switched,two,attackCounts,fallbacks,runErrand,byAttack};
   }rows.push({lock,vals});
  }return {start,trials,strategy,draw,oppBench,backup,policy,rows};
 }
 function selfTest(){
- for(const v of ['base','G','W','G_TD','W_TD','K','K_TD'])if(makeDeck(v).filter(c=>BASIC.has(c)).length!==(v==='base'||v.endsWith('_TD')?14:15))throw Error('basic count');
+ for(const v of ['base','G','W','G_TD','W_TD','K','K_TD','K_TEAM','G_TD+K_TEAM'])if(makeDeck(v).filter(c=>BASIC.has(c)).length!==(v==='base'||v==='G_TD'||v==='W_TD'||v==='K_TD'?14:15))throw Error('basic count');
  for(const v of ['G','W'])for(let i=1;i<=500;i++){
   const a=solve(v,v,i,'clear'),b=solve(v,v,i,'garb_item',{draw:false,oppBench:false});
   if(b.success&&b.trace.some(t=>['FOG','MT','QB','BC','NS','FSS','WonderTag'].includes(t)||t.startsWith('HB:')))throw Error('disabled path');
@@ -198,6 +208,7 @@ function selfTest(){
   const c=solve(v,'auto',i,'clear',{backup:true,policy:'specialist-first'});
   if(c.success&&(c.attack!==c.active||!['V',v].includes(c.attack)))throw Error('adaptive attack');
   const k=solve('K_TD','V',i,'clear',{backup:true,kPriority:true});if(k.success&&k.attack!=='V')throw Error('K mist');
+  const j=solve('G_TD+K_TEAM','auto',i,'clear',{backup:true,policy:'specialist-first',kPriority:'safe'});if(j.nextDragonDirect&&!j.nextDragonFog)throw Error('direct subset');
  }
  return true;
 }
