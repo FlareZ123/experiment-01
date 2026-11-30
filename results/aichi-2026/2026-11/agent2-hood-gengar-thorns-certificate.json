@@ -1,0 +1,401 @@
+{
+  "sourceBlob": "ae773f6201d7aa69d31914dbfee66f3fba692200",
+  "rows": [
+    {
+      "basics": 14,
+      "rank": 6,
+      "counts": {
+        "rank": 6,
+        "basics": 4,
+        "supporters": 21,
+        "speed": 4,
+        "capture": 2,
+        "mail": 3,
+        "search": 0,
+        "lab": 1
+      },
+      "candidate": {
+        "energy": {
+          "fraction": "62663713/801461760",
+          "probability": 0.07818677836856495
+        },
+        "clear": {
+          "fraction": "192337103/8816079360",
+          "probability": 0.02181662563890532
+        },
+        "stadium": {
+          "fraction": "13377833/881607936",
+          "probability": 0.015174356370585122
+        }
+      },
+      "noSourceBonus": {
+        "fraction": "1117269312/1189081591",
+        "probability": 0.9396069373678496
+      },
+      "source": {
+        "floor": {
+          "fraction": "1030693/19469868",
+          "probability": 0.052937852480561244
+        },
+        "floorNoLab": {
+          "fraction": "3736464/105461785",
+          "probability": 0.03542955393747602
+        },
+        "terminal": {
+          "fraction": "43140089/1265541420",
+          "probability": 0.03408824738426973
+        },
+        "terminalNoLab": {
+          "fraction": "19667888/738232495",
+          "probability": 0.026641861653624446
+        },
+        "terminalAllPrized": {
+          "fraction": "19/434148",
+          "probability": 0.000043763877755972616
+        },
+        "terminalNoEnabler": {
+          "fraction": "12008/352715",
+          "probability": 0.034044483506513755
+        }
+      },
+      "guaranteedKOEvent": {
+        "fraction": "17589008632145753663/5938761630249356921760",
+        "probability": 0.0029617300250872718
+      },
+      "guaranteedTerminalEvent": {
+        "fraction": "814456356568736364283/386019505966208199914400",
+        "probability": 0.002109883941046319
+      }
+    },
+    {
+      "basics": 14,
+      "rank": 24,
+      "counts": {
+        "rank": 24,
+        "basics": 4,
+        "supporters": 24,
+        "speed": 4,
+        "capture": 1,
+        "mail": 4,
+        "search": 3,
+        "lab": 1
+      },
+      "candidate": {
+        "energy": {
+          "fraction": "62663713/801461760",
+          "probability": 0.07818677836856495
+        },
+        "clear": {
+          "fraction": "192337103/8816079360",
+          "probability": 0.02181662563890532
+        },
+        "stadium": {
+          "fraction": "13377833/881607936",
+          "probability": 0.015174356370585122
+        }
+      },
+      "noSourceBonus": {
+        "fraction": "1117269312/1189081591",
+        "probability": 0.9396069373678496
+      },
+      "source": {
+        "floor": {
+          "fraction": "5602/57717",
+          "probability": 0.09705979174246755
+        },
+        "floorNoLab": {
+          "fraction": "223283/3751605",
+          "probability": 0.05951666020276655
+        },
+        "terminal": {
+          "fraction": "16724534/318886425",
+          "probability": 0.05244667909585678
+        },
+        "terminalNoLab": {
+          "fraction": "306881/8423415",
+          "probability": 0.03643189846398402
+        },
+        "terminalAllPrized": {
+          "fraction": "5086/63777285",
+          "probability": 0.00007974626075725863
+        },
+        "terminalNoEnabler": {
+          "fraction": "1855456/35431825",
+          "probability": 0.052366932835099515
+        }
+      },
+      "guaranteedKOEvent": {
+        "fraction": "45262346736734533/8802512297800430220",
+        "probability": 0.005141980517089954
+      },
+      "guaranteedTerminalEvent": {
+        "fraction": "781458398194604657/260074226980467256500",
+        "probability": 0.003004751402196019
+      }
+    },
+    {
+      "basics": 14,
+      "rank": 29,
+      "counts": {
+        "rank": 29,
+        "basics": 4,
+        "supporters": 21,
+        "speed": 4,
+        "capture": 2,
+        "mail": 2,
+        "search": 0,
+        "lab": 1
+      },
+      "candidate": {
+        "energy": {
+          "fraction": "62663713/801461760",
+          "probability": 0.07818677836856495
+        },
+        "clear": {
+          "fraction": "192337103/8816079360",
+          "probability": 0.02181662563890532
+        },
+        "stadium": {
+          "fraction": "13377833/881607936",
+          "probability": 0.015174356370585122
+        }
+      },
+      "noSourceBonus": {
+        "fraction": "1117269312/1189081591",
+        "probability": 0.9396069373678496
+      },
+      "source": {
+        "floor": {
+          "fraction": "1030693/19469868",
+          "probability": 0.052937852480561244
+        },
+        "floorNoLab": {
+          "fraction": "94570847/2531082840",
+          "probability": 0.03736378972092434
+        },
+        "terminal": {
+          "fraction": "43140089/1265541420",
+          "probability": 0.03408824738426973
+        },
+        "terminalNoLab": {
+          "fraction": "2511225763/88587899400",
+          "probability": 0.028347277449949332
+        },
+        "terminalAllPrized": {
+          "fraction": "19/434148",
+          "probability": 0.000043763877755972616
+        },
+        "terminalNoEnabler": {
+          "fraction": "12008/352715",
+          "probability": 0.034044483506513755
+        }
+      },
+      "guaranteedKOEvent": {
+        "fraction": "3639484956420702613/1187752326049871384352",
+        "probability": 0.0030641783447603096
+      },
+      "guaranteedTerminalEvent": {
+        "fraction": "849324992499344314897/386019505966208199914400",
+        "probability": 0.002200212630119509
+      }
+    },
+    {
+      "basics": 15,
+      "rank": 6,
+      "counts": {
+        "rank": 6,
+        "basics": 4,
+        "supporters": 21,
+        "speed": 4,
+        "capture": 2,
+        "mail": 3,
+        "search": 0,
+        "lab": 1
+      },
+      "candidate": {
+        "energy": {
+          "fraction": "62663713/821083950",
+          "probability": 0.07631827780825579
+        },
+        "clear": {
+          "fraction": "192337103/9031923450",
+          "probability": 0.021295253891904942
+        },
+        "stadium": {
+          "fraction": "13377833/903192345",
+          "probability": 0.014811720974008034
+        }
+      },
+      "noSourceBonus": {
+        "fraction": "16787810145/17680780223",
+        "probability": 0.9494948714515221
+      },
+      "source": {
+        "floor": {
+          "fraction": "1030693/19469868",
+          "probability": 0.052937852480561244
+        },
+        "floorNoLab": {
+          "fraction": "3736464/105461785",
+          "probability": 0.03542955393747602
+        },
+        "terminal": {
+          "fraction": "43140089/1265541420",
+          "probability": 0.03408824738426973
+        },
+        "terminalNoLab": {
+          "fraction": "19667888/738232495",
+          "probability": 0.026641861653624446
+        },
+        "terminalAllPrized": {
+          "fraction": "19/434148",
+          "probability": 0.000043763877755972616
+        },
+        "terminalNoEnabler": {
+          "fraction": "12008/352715",
+          "probability": 0.034044483506513755
+        }
+      },
+      "guaranteedKOEvent": {
+        "fraction": "17589008632145753663/6020800574308571664360",
+        "probability": 0.002921373730131508
+      },
+      "guaranteedTerminalEvent": {
+        "fraction": "814456356568736364283/391352037330057158183400",
+        "probability": 0.0020811348322733857
+      }
+    },
+    {
+      "basics": 15,
+      "rank": 24,
+      "counts": {
+        "rank": 24,
+        "basics": 4,
+        "supporters": 24,
+        "speed": 4,
+        "capture": 1,
+        "mail": 4,
+        "search": 3,
+        "lab": 1
+      },
+      "candidate": {
+        "energy": {
+          "fraction": "62663713/821083950",
+          "probability": 0.07631827780825579
+        },
+        "clear": {
+          "fraction": "192337103/9031923450",
+          "probability": 0.021295253891904942
+        },
+        "stadium": {
+          "fraction": "13377833/903192345",
+          "probability": 0.014811720974008034
+        }
+      },
+      "noSourceBonus": {
+        "fraction": "16787810145/17680780223",
+        "probability": 0.9494948714515221
+      },
+      "source": {
+        "floor": {
+          "fraction": "5602/57717",
+          "probability": 0.09705979174246755
+        },
+        "floorNoLab": {
+          "fraction": "223283/3751605",
+          "probability": 0.05951666020276655
+        },
+        "terminal": {
+          "fraction": "16724534/318886425",
+          "probability": 0.05244667909585678
+        },
+        "terminalNoLab": {
+          "fraction": "306881/8423415",
+          "probability": 0.03643189846398402
+        },
+        "terminalAllPrized": {
+          "fraction": "5086/63777285",
+          "probability": 0.00007974626075725863
+        },
+        "terminalNoEnabler": {
+          "fraction": "1855456/35431825",
+          "probability": 0.052366932835099515
+        }
+      },
+      "guaranteedKOEvent": {
+        "fraction": "45262346736734533/8924111523184641795",
+        "probability": 0.005071916304401169
+      },
+      "guaranteedTerminalEvent": {
+        "fraction": "781458398194604657/263666931366818962125",
+        "probability": 0.0029638089014182188
+      }
+    },
+    {
+      "basics": 15,
+      "rank": 29,
+      "counts": {
+        "rank": 29,
+        "basics": 4,
+        "supporters": 21,
+        "speed": 4,
+        "capture": 2,
+        "mail": 2,
+        "search": 0,
+        "lab": 1
+      },
+      "candidate": {
+        "energy": {
+          "fraction": "62663713/821083950",
+          "probability": 0.07631827780825579
+        },
+        "clear": {
+          "fraction": "192337103/9031923450",
+          "probability": 0.021295253891904942
+        },
+        "stadium": {
+          "fraction": "13377833/903192345",
+          "probability": 0.014811720974008034
+        }
+      },
+      "noSourceBonus": {
+        "fraction": "16787810145/17680780223",
+        "probability": 0.9494948714515221
+      },
+      "source": {
+        "floor": {
+          "fraction": "1030693/19469868",
+          "probability": 0.052937852480561244
+        },
+        "floorNoLab": {
+          "fraction": "94570847/2531082840",
+          "probability": 0.03736378972092434
+        },
+        "terminal": {
+          "fraction": "43140089/1265541420",
+          "probability": 0.03408824738426973
+        },
+        "terminalNoLab": {
+          "fraction": "2511225763/88587899400",
+          "probability": 0.028347277449949332
+        },
+        "terminalAllPrized": {
+          "fraction": "19/434148",
+          "probability": 0.000043763877755972616
+        },
+        "terminalNoEnabler": {
+          "fraction": "12008/352715",
+          "probability": 0.034044483506513755
+        }
+      },
+      "guaranteedKOEvent": {
+        "fraction": "3639484956420702613/1204160114861714332872",
+        "probability": 0.0030224260972459304
+      },
+      "guaranteedTerminalEvent": {
+        "fraction": "849324992499344314897/391352037330057158183400",
+        "probability": 0.0021702327098991015
+      }
+    }
+  ]
+}
