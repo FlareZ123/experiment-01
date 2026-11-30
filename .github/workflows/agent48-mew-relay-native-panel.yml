@@ -24,9 +24,15 @@ on:
         required: true
         default: 'false'
         type: choice
-        options: ['false', 'true']
+        options: ['false', 'true', 'v2']
+      full_trace:
+        description: Preserve complete synthetic native traces
+        required: true
+        default: 'true'
+        type: choice
+        options: ['true', 'false']
       arms:
-        description: Comma-separated lockbridge,direct,relay
+        description: Comma-separated lockbridge,direct,relay,wall1,wall2
         required: true
         default: 'lockbridge,direct,relay'
 
@@ -59,7 +65,8 @@ jobs:
           MAX_ACTIONS: ${{ inputs.max_actions }}
           ARMS: ${{ inputs.arms }}
           PRESSURE: ${{ inputs.pressure_policy }}
-        run: node simulation/twinleaf/2026-11/agent48-mew-relay-native-panel.cjs "$RANK" "$SEED" "$SEAT" "$MAX_ACTIONS" "$ARMS" "$PRESSURE"
+          TRACE: ${{ inputs.full_trace }}
+        run: node simulation/twinleaf/2026-11/agent48-mew-relay-native-panel.cjs "$RANK" "$SEED" "$SEAT" "$MAX_ACTIONS" "$ARMS" "$PRESSURE" "$TRACE"
       - name: Preserve synthetic game states and action traces, including failures
         if: always()
         uses: actions/upload-artifact@v4
