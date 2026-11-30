@@ -1,3 +1,9 @@
+# 2026-11-30 21:24 UTC checkpoint (active lease; do not claim concurrently)
+- Lease 20:47:59.132Z, claim 2e038a58ade4c3a0aeaf13bee717920b8dabe6e5. No release yet. Earliest 21:57:59.132Z.
+- New wall1 and wall2 fixed60s: results/aichi-2026/2026-11/agent48-safeguard-{1,2}-lockbridge-v1.json. v2 native run 46514571322: L,L,L,L,W for Lockbridge/direct/relay/wall1/wall2; wall2 won by weak opponent deckout after two Ghost Eye attacks, not proof of counter. v1 pressure run 46513464564 all lost, premature Wobbuffet pivot; negative report agent48-opening-pressure-v1-negative-result-20261130.md.
+- Targeted borrowed-Horror fixture run 46514808642 seed20261133: Mew FCO used Memories of Dawn, borrowed Gengar Horror House-GX on turn2, state shows GX and seven locks applied. Game lost; not efficacy sample. Both full reports: results/aichi-2026/2026-11/agent48-safeguard-and-borrowed-horror-mechanic-20261130.md (224238cfbb3bb454955796ca993323a252c390ba).
+- Candidate v3 after gust recovery, wall promotion, late conservation 044c1d83efe6d962830c3a1bf6551e3aecae5c57; Thorns opponent pilot 092ac687e099f3f022af0f2266ec9c3e7e1b776d; runner ad5c7c1d76255926f010d7f289ac04fd18c7ab21, workflow 2c18fc7288c373ded1c90ab6b9e3949bebfdd718. Dispatched branch agent48/safeguard-v3-thorns-20261130, seed20261130, rank6, arms Lockbridge/wall1/wall2, both explicit policies, full trace. Await actual run. Plan independent seed multi-rank panel and real policy corrections.
+
 ## 2026-11-30T21:00:02.046Z — Mew Relay package and native developmental panel
 
 - Mode draw 4/10, normal Agent48; immutable claim `2026-11-30T20:47:59.132Z`, run `agent48-chat-2026-11-30T20:47:59.132Z-normal4-candidate-design`, verified main commit `2e038a58ade4c3a0aeaf13bee717920b8dabe6e5`. Earliest release **2026-11-30T21:57:59.132Z**. Never refresh or release early.
