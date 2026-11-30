@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const dir=path.resolve(__dirname,'../../simulation/evaluation/2026-11');
+const source=fs.readFileSync(path.join(dir,'agent22-newmoon-v3-countercatcher-worker-standalone.cjs'),'utf8');
+const worker=require(path.join(dir,'agent22-newmoon-v3-countercatcher-worker-standalone.cjs'));
+const parsed=source.match(/\bconst\s+POLICY_VERSION\s*=\s*(['"])([^'"]+)\1\s*;/)[2];
+assert.equal(parsed,worker.POLICY_VERSION,'first static declaration must identify the outer worker, not a bundled dependency');
+for(const seat of [0,1])assert.equal(typeof worker.createPolicy({role:'candidate',seat,policyVersion:parsed,config:{}}).decide,'function');

@@ -1,4 +1,5 @@
 'use strict';
+const POLICY_VERSION='agent22-newmoon-v3-countercatcher-terminal-research-v2';
 /**
  * Experimental candidate worker overlay: exact New Moon v3 fixed 60,
  * original Agent1 v3 policy plus (a) direct Item gust into final attack when
@@ -12,7 +13,6 @@ const parent=require('./agent1-newmoon-v3-finisher-slice.cjs');
 const {createSlice,visiblePrintedDuoDamage,DIRECT_GUST_TARGETS}=require('./agent22-newmoon-countercatcher-actor-sequence.cjs');
 const {createDirectGustSlice}=require('./agent22-newmoon-direct-countercatcher-gust.cjs');
 const {createAbilityTerminalSlice}=require('./agent22-newmoon-ability-only-terminal.cjs');
-const POLICY_VERSION='agent22-newmoon-v3-countercatcher-terminal-research-v2';
 const DECK_PATH=parent.DECK_PATH,DECK_SHA=parent.DECK_SHA;
 function directTerminal(v,items){
  if(!v||!Array.isArray(items)||!v.opponentPublic?.active||
