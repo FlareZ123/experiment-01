@@ -529,7 +529,7 @@ module.exports={planJointKnownTurn,verifyPostPowerProjection};
 
 return module.exports;})();
 (function rank26(module){
-  const POLICY_VERSION='agent21-rank26-native-development-v7';
+  const POLICY_VERSION='agent21-rank26-native-development-v8';
   const VERSION=POLICY_VERSION;
   const SOURCE_RANK=26, SOURCE_LIST_BLOB_SHA1='ae773f6201d7aa69d31914dbfee66f3fba692200';
   const ENGINE_PIN='a9905a76a6c4103ba4b6cb9a49e86bad795c5c05';
@@ -1246,8 +1246,8 @@ return module.exports;})();
       const yes=arr(p.choices).find(c=>c.kind==='confirm'&&c.label==='Yes');
       const no=arr(p.choices).find(c=>c.kind==='confirm'&&c.label==='No');
       if(!yes||!no)return abstain('AMBIGUOUS_SIMPLE_PROMPT');
-      if(effect==='Dark Asset'&&sk==='C')return chooseChoice(hand(o).length<6?yes.token:no.token);
-      if(effect==='Dedechange'&&sk==='D')return chooseChoice(context.intent?.type!=='donor-entry'&&resetValue(o,hand(o),6)>0?yes.token:no.token);
+      if(sk==='C'&&p.description==='WANT_TO_USE_ABILITY'&&['Dark Asset','Crobat V'].includes(effect))return chooseChoice(hand(o).length<6?yes.token:no.token);
+      if(sk==='D'&&p.description==='WANT_TO_USE_ABILITY'&&['Dedechange','Dedenne-GX','Dedenne GX'].includes(effect))return chooseChoice(context.intent?.type!=='donor-entry'&&resetValue(o,hand(o),6)>0?yes.token:no.token);
       if(effect==='Squawk and Seize'&&sk==='S')return chooseChoice(resetValue(o,hand(o),6)>0?yes.token:no.token);
       return abstain('UNSUPPORTED_CONFIRMATION_SOURCE');
     }
