@@ -1,0 +1,140 @@
+{
+  "description": "Paired development; staged risks conceding prizes and is NOT a recommended full-game policy",
+  "variants": [
+    {
+      "label": "enhanced-safe",
+      "seed": 379699238,
+      "trials": 12000,
+      "singletons": 4051,
+      "wins": 58,
+      "rate": 0.01431745248086892,
+      "byTarget": {
+        "Copycat": {
+          "n": 271,
+          "w": 1
+        },
+        "Dialga": {
+          "n": 253,
+          "w": 8
+        },
+        "TD": {
+          "n": 278,
+          "w": 6
+        },
+        "Lele": {
+          "n": 258,
+          "w": 8
+        },
+        "Gira": {
+          "n": 269,
+          "w": 3
+        },
+        "V": {
+          "n": 1124,
+          "w": 16
+        },
+        "Marshadow": {
+          "n": 281,
+          "w": 4
+        },
+        "Safe": {
+          "n": 514,
+          "w": 4
+        },
+        "Latias": {
+          "n": 245,
+          "w": 4
+        },
+        "Clefairy": {
+          "n": 268,
+          "w": 4
+        },
+        "Wob": {
+          "n": 290,
+          "w": 0
+        }
+      },
+      "failures": {
+        "unsupported-start-E": 424,
+        "power+tm+mobility+pumps+donors": 282,
+        "meloetta+power+tm+mobility+pumps+donors": 249,
+        "power+mobility+pumps": 236,
+        "power+mobility+pumps+donors": 224,
+        "pumps": 205,
+        "power+tm+mobility+pumps+eggs+donors": 199,
+        "meloetta+power+tm+mobility+pumps+eggs+donors": 190,
+        "unsupported-start-M": 171,
+        "unsupported-start-K": 154
+      },
+      "maxSteps": 62
+    },
+    {
+      "label": "staged-gamble",
+      "seed": 379699238,
+      "trials": 12000,
+      "singletons": 4051,
+      "wins": 105,
+      "rate": 0.02591952604295236,
+      "failedAfterDonation": 174,
+      "byTarget": {
+        "Copycat": {
+          "n": 271,
+          "w": 6
+        },
+        "Dialga": {
+          "n": 253,
+          "w": 11
+        },
+        "TD": {
+          "n": 278,
+          "w": 9
+        },
+        "Lele": {
+          "n": 258,
+          "w": 9
+        },
+        "Gira": {
+          "n": 269,
+          "w": 5
+        },
+        "V": {
+          "n": 1124,
+          "w": 35
+        },
+        "Marshadow": {
+          "n": 281,
+          "w": 8
+        },
+        "Safe": {
+          "n": 514,
+          "w": 7
+        },
+        "Latias": {
+          "n": 245,
+          "w": 4
+        },
+        "Clefairy": {
+          "n": 268,
+          "w": 8
+        },
+        "Wob": {
+          "n": 290,
+          "w": 3
+        }
+      },
+      "failures": {
+        "unsupported-start-E": 424,
+        "power+mobility+pumps": 388,
+        "power+tm+mobility+pumps": 376,
+        "power+tm+mobility+pumps+eggs": 213,
+        "meloetta+power+tm+mobility+pumps+donors": 205,
+        "unsupported-start-M": 171,
+        "power+mobility+pumps+eggs": 158,
+        "unsupported-start-K": 154,
+        "meloetta+power+tm+mobility+pumps+eggs+donors": 150,
+        "pumps": 143
+      },
+      "maxSteps": 62
+    }
+  ]
+}
