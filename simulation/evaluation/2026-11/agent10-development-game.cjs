@@ -131,6 +131,15 @@ async function play({candidateSeat,seed,native,candidateDeck,opponentDeck,revisi
   if(failure)jsonFile(path.join(dir,'failure.json'),failure);
   jsonFile(path.join(dir,'worker-audit.json'),audit);
   const failed=result?.failedWorkerDecision?.workerDecisionTrace;
+  if(failed){
+    const choices=failed.promptProjection?.choices??failed.actionFrontier?.items??[];
+    jsonFile(path.join(dir,'failed-decision-compact.json'),{
+      role:failed.role,promptType:failed.promptProjection?.promptType,source:failed.promptProjection?.source,
+      promptMetadata:failed.promptProjection?.publicMetadata,decision:failed.decision,
+      choices:choices.map(x=>({kind:x.kind,token:x.token,printing:x.printing,actorPrinting:x.actorPrinting,targetPrinting:x.targetPrinting,attackName:x.attackName,label:x.label,publicMetadata:x.publicMetadata})),
+      audit:failed.policyAudit??null
+    });
+  }
   const summary={fixtureOnly:true,competitiveGameQualified:false,
     revision,enginePin,seed,candidateSeat,finished:result?.finished===true,
     winnerSeat:result?.winnerSeat??null,turns:result?.turns??null,

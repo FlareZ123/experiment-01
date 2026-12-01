@@ -1784,7 +1784,7 @@ function chooseRoot(view, request, audit) {
     return { kind: 'select-action', token: scoredPlays[0].item.token };
   }
 
-  const seal=items.find(item=>item.kind==='use-ability'&&
+  const seal=view.ownTurnResources.vstarUsed===false&&items.find(item=>item.kind==='use-ability'&&
     item.publicMetadata?.abilityName==='Star Alchemy'&&item.publicMetadata?.sourceSeat==='actor');
   const development=shadowRiderDevelopment(view);
   if(seal&&(needsEngineFuel(view)||development.needBasic||development.needVmax||
