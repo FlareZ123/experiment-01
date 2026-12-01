@@ -529,7 +529,7 @@ module.exports={planJointKnownTurn,verifyPostPowerProjection};
 
 return module.exports;})();
 (function rank26(module){
-  const POLICY_VERSION='agent21-rank26-native-development-v10';
+  const POLICY_VERSION='agent21-rank26-native-development-v11';
   const VERSION=POLICY_VERSION;
   const SOURCE_RANK=26, SOURCE_LIST_BLOB_SHA1='ae773f6201d7aa69d31914dbfee66f3fba692200';
   const ENGINE_PIN='a9905a76a6c4103ba4b6cb9a49e86bad795c5c05';
@@ -821,6 +821,16 @@ return module.exports;})();
     if(k==='IONO'&&hand(o).length<=3&&Number(o.globalTurn)>1)return 95;
     return 0;
   }
+  function rototillerValue(o,k){
+    if(k==='TM'&&opp(o).prizeCount===1&&!has(hand(o),'TM')&&!board(o).some(x=>has(x.p.tools,'TM')))return 300;
+    if(k==='L'&&!board(o).some(x=>kind(x.p)==='B'&&energy(x.p)>0)&&!has(hand(o),'L'))return 240;
+    if(k==='RC'&&has(discard(o),'B')&&!has(hand(o),'RC')&&!find(o,'B'))return 200;
+    if(k==='B'&&!find(o,'B')&&!has(hand(o),'B'))return 180;
+    if(k==='DM'&&!has(hand(o),'DM'))return 130;
+    if(k==='IONO'&&!has(hand(o),'IONO')&&hand(o).length<=3)return 110;
+    if(k==='DCE'&&opp(o).prizeCount===1&&!has(hand(o),'DCE')&&!board(o).some(x=>has(x.p.energies,'DCE')))return 100;
+    return 0;
+  }
   function scoreAttack(a,o){
     const name=a.attackName, m=meta(a), active=own(o).active, rem=publicRemaining(opp(o).active);
     if(m.attackCostPayable!==true)return 0;
@@ -833,8 +843,8 @@ return module.exports;})();
     }
     if(name==='Echoed Voice'&&kind(active)==='M')return 400;
     if(name==='Hidden Power'&&kind(active)==='U')return rem!==null&&rem<=10?600:45;
-    if(name==='Rototiller'&&kind(active)==='B'&&discard(o).some(c=>['DCE','L','TM','DP','RC','R'].includes(kind(c))))return 55;
-    if(name==='Burrow'&&kind(active)==='B')return opp(o).deckCount<=2?500:40;
+    if(name==='Rototiller'&&kind(active)==='B')return own(o).deckCount<=2&&discard(o).length?550:discard(o).some(c=>rototillerValue(o,kind(c))>=200)&&opp(o).deckCount>3?55:0;
+    if(name==='Burrow'&&kind(active)==='B')return opp(o).deckCount<=3?500:40;
     return 0;
   }
   function scoreRoot(a,o){
@@ -1209,6 +1219,7 @@ return module.exports;})();
         return abstain('UNSUPPORTED_PROMPT_TYPE');
       }
       if((sk==='QB'||sk==='DM')&&z==='hand')return pick(p,c=>visible(c,'hand')?discardValue(o,kind(c)):0,{want:sk==='QB'?1:2});
+      if(sk==='B'&&effect==='Rototiller'&&z==='discard')return pick(p,c=>visible(c,'discard')?Math.max(1,rototillerValue(o,kind(c))):0,{want:1});
       if(sk==='HB'&&z==='prizes')return pick(p,c=>visible(c,'prizes')?basicScore(o,kind(c)):0,{want:1,allowEmpty:true});
       if(sk==='QB'&&z==='deck')return pick(p,c=>visible(c,'deck')?basicScore(o,kind(c)):0,{want:1,allowEmpty:true});
       if(sk==='VIP'&&z==='deck')return pick(p,c=>visible(c,'deck')?basicScore(o,kind(c),true):0,{want:Math.min(2,benchRoom(o)),allowEmpty:true});
