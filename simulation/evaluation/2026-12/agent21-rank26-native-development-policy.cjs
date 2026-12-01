@@ -529,11 +529,11 @@ module.exports={planJointKnownTurn,verifyPostPowerProjection};
 
 return module.exports;})();
 (function rank26(module){
-  const POLICY_VERSION='agent21-rank26-native-development-v8';
+  const POLICY_VERSION='agent21-rank26-native-development-v9';
   const VERSION=POLICY_VERSION;
   const SOURCE_RANK=26, SOURCE_LIST_BLOB_SHA1='ae773f6201d7aa69d31914dbfee66f3fba692200';
   const ENGINE_PIN='a9905a76a6c4103ba4b6cb9a49e86bad795c5c05';
-  const PROTOCOL_BLOB='73096bffbc1249d16a7818aa6410edfecc1b80a7';
+  const PROTOCOL_BLOB='1f618412a952392f36d9079a662d5e10a9e3d2ad';
   // Name matching is limited to the exact rank26 roster, including native Koko name aliases.
   const P={M:/^Meloetta ex\b/i,K:/^Tapu Koko (?:[◇♢♦]|Prism Star)(?:\s|$)/i,U:/^Unown\b/i,E:/^Exeggcute\b/i,B:/^Bunnelby\b/i,S:/^Squawkabilly ex\b/i,C:/^Crobat V\b/i,D:/^Dedenne[- ]GX\b/i,L:/^(?:Basic )?Lightning Energy\b/i,DCE:/^Double Colorless Energy\b/i,TM:/^Technical Machine: Crisis Punch\b/i,R:/^Risky Ruins\b/i, QB:/^Quick Ball\b/i,VIP:/^Battle VIP Pass\b/i,BC:/^Battle Compressor\b/i,DP:/^Damage Pump\b/i,MAIL:/^Trainers' Mail\b/i,PAD:/^Order Pad\b/i,HB:/^Hisuian Heavy Ball\b/i,BI:/^Bicycle\b/i,RC:/^Rescue Carrier\b/i,TK:/^Redeemable Ticket\b/i,COL:/^Canceling Cologne\b/i,NAV:/^Stadium Nav\b/i,ROPE:/^Escape Rope\b/i,DM:/^Dowsing Machine\b/i,CC:/^Counter Catcher\b/i,RED:/^Special Red Card\b/i,FSS:/^Forest Seal Stone\b/i,FLOAT:/^Float Stone\b/i,CAR:/^Carmine\b/i,IONO:/^Iono\b/i};
   const BASIC=new Set(['M','K','U','E','B','S','C','D']);
@@ -900,7 +900,8 @@ return module.exports;})();
     if(k==='QB'&&room>0&&h.some(x=>discardValue(o,kind(x))>0)&&(
       (!find(o,'M')&&!has(h,'M')&&available(o,'M')!==false)||
       (!find(o,'K')&&!has(h,'K')&&available(o,'K')!==false)||
-      (h.length<=3&&['C','D','S','E','U'].some(k=>available(o,k)!==false&&basicScore(o,k)>0))))return 570;
+      (h.length<=3&&['C','D','S','E','U'].some(k=>available(o,k)!==false&&basicScore(o,k)>0))||
+      (room>=2&&h.length<=5&&!find(o,'C')&&!has(h,'C')&&available(o,'C')!==false&&(!has(h,'DCE')||!has(h,'TM')))))return 570;
     if(k==='VIP'&&Number(o.globalTurn)<=2&&room>0&&(
       (!find(o,'M')&&!has(h,'M')&&available(o,'M')!==false)||
       (!find(o,'K')&&!has(h,'K')&&available(o,'K')!==false)))return 600;
@@ -1140,8 +1141,9 @@ return module.exports;})();
     auditRule('RANK26_ROOT_SCORE','SCORE_DESC_NATIVE_ORDER');
     const ranked=rows.map((a,i)=>{const s=scoreRoot(a,o);auditScore(a.token,s);return {a,i,s};}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||a.i-b.i);
     if(ranked.length)return chooseAction(ranked[0].a.token);
-    // Do not mislabel a blocked archetype-critical action as a deliberate pass.
-    if(rows.some(a=>kind(a.actorPrinting)==='DP'||meta(a).abilityName==='Dance of the Ancients'))return abstain('NO_SUPPORTED_ROOT_ACTION');
+    // Only a failed certified joint action is an abstention (above). Legal availability of
+    // a resource is not a reason to burn it without an advancing line.
+    auditRule('RANK26_NO_POSITIVE_LEGAL_ACTION_PASS');
     const pass=rows.find(a=>a.kind==='pass');
     return pass?chooseAction(pass.token):abstain('NO_SUPPORTED_ROOT_ACTION');
   }
