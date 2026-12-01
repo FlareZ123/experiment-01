@@ -681,7 +681,7 @@ function shadowRiderDevelopment(view) {
 function searchNeedScore(view, printing, effectName = '') {
   if (!isText(printing)) return -Infinity;
   if(effectName==='Climactic Gate')return hasName(printing,'Shadow Rider Calyrex VMAX')?100:-5;
-  if(effectName==='Wonder Tag')return entrySupporterNeed(view,printing);
+  if(effectName==='Wonder Tag')return Math.max(1,entrySupporterNeed(view,printing))+(view.ownHand.includes(printing)?0:0.1);
   if(hasName(printing,'Radiant Eternatus')&&!handHas(view,'Radiant Eternatus')&&
      !boardHas(view,'Radiant Eternatus')&&entryGateUseful(view))return 120;
   const regidrago = opponentHasRegidrago(view);
@@ -1339,6 +1339,20 @@ function choosePrompt(view, prompt, receipt, audit, profile) {
   }
   if (prompt.source.sourceKind !== 'card-effect') {
     return abstain('UNTRUSTED_PROMPT_SOURCE');
+  }
+  // Wonder Tag is a free search after the bench action has already
+  // resolved. The native provenance names the entering Pokemon.
+  if (prompt.promptType === 'ConfirmPrompt' &&
+      hasName(prompt.source?.sourcePrinting,'Tapu Lele-GX') &&
+      ['Tapu Lele-GX','Wonder Tag'].includes(prompt.source?.effectName) &&
+      boardHas(view,'Tapu Lele-GX') &&
+      prompt.publicMetadata?.selectionType==='confirm') {
+    const yes=prompt.choices.find(c=>c.kind==='confirm'&&c.label==='Yes');
+    const no=prompt.choices.find(c=>c.kind==='confirm'&&c.label==='No');
+    if(yes&&no&&prompt.choices.length===2){
+      setPolicyAuditRule(audit, 'WONDER_TAG_NATIVE_CONFIRM','NONEMPTY_DECK');
+      return {kind:'select-choice',token:view.ownPublic.deckCount>0?yes.token:no.token};
+    }
   }
   if (prompt.promptType === 'ConfirmPrompt' &&
       hasName(prompt.source?.sourcePrinting,'Radiant Eternatus') &&

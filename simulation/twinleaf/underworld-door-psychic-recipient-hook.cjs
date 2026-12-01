@@ -78,9 +78,24 @@ function installUnderworldDoorPsychicRecipientHook(){
         prompt.options?.max===1;
       if(!isUnderworldDoorPrompt)
         return before.call(store,current,prompt,then);
-      const originalValidate=prompt.validate.bind(prompt);
-      prompt.validate=result=>
-        originalValidate(result)&&recipientsPsychic(result);
+      // The decision runner validates on a cloned Store. Bind to the prompt
+      // receiver and persist only the public target-index snapshot; never
+      // close over live card identities in the cloned validator.
+      const originalValidate=prompt.validate;
+      prompt.underworldPsychicRecipientIndexes=owner.bench
+        .map((slot,index)=>isPsychicSlot(slot)?index:null)
+        .filter(index=>index!==null);
+      prompt.validate=function(result){
+        if(!originalValidate.call(this,result))return false;
+        if(result===null)return true;
+        if(!Array.isArray(result)||result.length!==1)return false;
+        return result.every(({to,card})=>
+          card instanceof EnergyCard&&this.cardList.cards.includes(card)&&
+          card.energyType===EnergyType.BASIC&&
+          card.provides.includes(CardType.PSYCHIC)&&
+          to?.player===PlayerType.BOTTOM_PLAYER&&to.slot===SlotType.BENCH&&
+          this.underworldPsychicRecipientIndexes.includes(to.index));
+      };
       return before.call(store,current,prompt,transfers=>{
         if(!recipientsPsychic(transfers))
           throw new GameError(GameMessage.INVALID_PROMPT_RESULT);

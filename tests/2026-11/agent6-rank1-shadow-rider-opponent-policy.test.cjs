@@ -2442,7 +2442,7 @@ test('Climactic Gate confirmation is source-bound and probability-conditioned', 
   const auditedYes = policy.decideWithAudit(yes);
   assert.deepEqual(auditedYes.decision, { kind: 'select-choice', token: 'yes' },
     JSON.stringify(auditedYes.policyAudit));
-  assert.equal(auditedYes.policyAudit.tieBreakCode, 'EXPECTED_FETCH_1.989_MIN_0_75');
+  assert.equal(auditedYes.policyAudit.tieBreakCode, 'EXPECTED_FETCH_1_989_MIN_0_75');
   assert.deepEqual(checkedDecision(yes), { kind: 'select-choice', token: 'yes' });
 
   const noKnownTargets = confirm(

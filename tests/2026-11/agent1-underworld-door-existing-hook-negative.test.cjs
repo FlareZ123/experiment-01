@@ -402,3 +402,32 @@ test('hook exposes exact runtime ownership receipt and enforces one install/rest
   assert.equal(ShadowRiderCalyrexVMAX.prototype.reduceEffect,original);
   assert.throws(()=>restore(),/lost reducer ownership/);
 });
+
+for(const seat of [0,1])test('Underworld prompt validates cloned owner energy without accepting live references, seat '+seat,()=>{
+  const {x,energy,psychic}=stagedSource(seat);
+  const {UseAbilityAction}=native('game/store/actions/game-actions');
+  const {ResolvePromptAction}=native('game/store/actions/resolve-prompt-action');
+  const {PlayerType,SlotType}=native('game/store/actions/play-card-action');
+  const {cloneNativeValidationGraph}=require('../../simulation/evaluation/2026-11/agent36-prompt-projection.cjs');
+  const restore=installUnderworldDoorPsychicRecipientHook();
+  try{
+    x.store.dispatch(new UseAbilityAction(x.owner.id,'Underworld Door',{
+      player:PlayerType.BOTTOM_PLAYER,slot:SlotType.BENCH,index:0
+    }));
+    const wait=x.state.prompts.find(p=>p.result===undefined);
+    x.store.dispatch(new ResolvePromptAction(wait.id,null));
+    const pending=x.state.prompts.find(p=>p.result===undefined);
+    assert.equal(pending.constructor.name,'AttachEnergyPrompt');
+    const clone=cloneNativeValidationGraph(x.state);
+    const cloned=clone.prompts.find(p=>p.id===pending.id);
+    const to={player:PlayerType.BOTTOM_PLAYER,slot:SlotType.BENCH,index:0};
+    const valid=cloned.decode([{index:0,to}],clone);
+    assert.notEqual(valid[0].card,energy);
+    assert.equal(cloned.validate(valid),true);
+    assert.equal(cloned.validate([{card:energy,to}]),false);
+    assert.equal(cloned.validate([{card:valid[0].card,to:{...to,index:1}}]),false);
+    assert.equal(x.owner.hand.cards.includes(energy),true);
+    x.store.dispatch(new ResolvePromptAction(pending.id,[{card:energy,to}]));
+    assert.ok(psychic.energies.cards.includes(energy));
+  }finally{restore();}
+});
