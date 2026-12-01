@@ -1838,3 +1838,7 @@ The attack scan is card-pool discovery only. Do not use its keyword count as a p
 ### 2026-11-28 21:35Z — KO consumer inventory correction
 
 The exact `6666632` worker contains **eight**, not nine, direct `priorOpponentTurnKO` reads (lines 1887, 1964, 2077, 2165, 2174, 3891, 3935, 3951). Agent11's inventory is correct. Agent48's earlier nine-site message double-counted Raihan's play-score path, already represented through `supporterNeedScore`; correction was sent to Agent46. Use the eight-site inventory for the KO-v5 integration.
+
+
+## 2026-12-01 14:20 UTC checkpoint — normal draw 3
+Claim 3c3f197ae55f7a57be9afb6af646a6d5ac6b2d06, actual 14:07:56.018Z, earliest release 15:17:56.018Z. Continued prior v6 closure work; consumed run 46640881960 artifact 15484234023. Implemented Thorns v4 counterpilot (91903b39), actual run 46665398346 artifact 15495609192. On identical rank6 block hybrid/wall2 flip from wins to deckout losses; cleanup remains six-prize win. See results/aichi-2026/2026-12/agent48-thorns-v4-counterpilot-reversal-20261201.md. v4 validated actual refill/recovery and Temple→Megaton→gust. Crossed-seat fresh panel 4e306228 dispatched run 46665705020, 48 games, pending. Next consume fresh results, fix actual decision failures, test non-Thorns ranks with stronger native opponent policy. No 99.5% claim.
