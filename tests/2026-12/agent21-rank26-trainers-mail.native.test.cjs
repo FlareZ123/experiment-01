@@ -263,6 +263,11 @@ for(const seat of [0,1]){
       let id=1;for(const player of state.players)for(const list of [player.active,...player.bench,player.hand,player.deck,player.discard,...player.prizes])for(const physical of list.cards)physical.id=id++;
       state.activePlayer=seat;state.phase=GamePhase.PLAYER_TURN;state.turn=1;
       store.dispatch(new PlayCardAction(owner.id,0,{player:PlayerType.BOTTOM_PLAYER,slot:SlotType.ACTIVE,index:0}));
+      for(let i=0;i<5;i++){
+        const wait=state.prompts.find(p=>p.constructor.name==='WaitPrompt'&&p.result===undefined);
+        if(!wait)break;
+        store.dispatch(new ResolvePromptAction(wait.id,null));
+      }
       assert.ok(owner.active.tools.includes(tm),'native Tool attachment');
       const {AttackAction}=engine('game/store/actions/game-actions');
       // Native Store, not a synthetic projected attack: a real first-turn attack.
