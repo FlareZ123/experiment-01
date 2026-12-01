@@ -1,0 +1,31 @@
+name: Agent16 Diancie fixed 60 screen
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screen:
+    strategy:
+      fail-fast: false
+      matrix:
+        rank: [6, 9, 10, 26]
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+        working-directory: vendor/twinleaf/ptcg-server
+      - run: npm run build
+        working-directory: vendor/twinleaf/ptcg-server
+      - run: node --test tests/2026-12/agent16-diancie-pilot.test.cjs
+      - run: node simulation/twinleaf/2026-12/agent16-diancie-screen.cjs ${{ matrix.rank }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent16-diancie-rank-${{ matrix.rank }}
+          path: artifacts/agent16-diancie/
