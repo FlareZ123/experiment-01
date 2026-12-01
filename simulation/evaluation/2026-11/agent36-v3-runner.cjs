@@ -2490,7 +2490,7 @@ function createV3WorkerDecisionResolver({
       assert.ok(request.decisionKind==='owner-root'||request.decisionKind==='owner-prompt',
         'native worker request has an unsupported decision kind');
       const receipt=request.state.activePlayer===actorSeat?
-        eventReceipt(request.state,actorSeat,null,null):null;
+        eventReceipt(request.state,actorSeat,null,null,observation):null;
       bindTraceInputs(decisionTrace,receipt,null,emptyFrontier);
       if(request.prompt){
         const activeProvenanceHook=provenanceContext?.current??provenanceHook;

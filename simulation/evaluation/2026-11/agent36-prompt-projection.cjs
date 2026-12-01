@@ -279,6 +279,17 @@ function makeSource(prompt, state, actorSeat, provenance) {
       });
     }
     if(effectName==='Copycat') {
+      // Only the tracked, ordinary Mimikyu -> Apex Dragon choice is enabled.
+      // Other copied prompts retain the previous fail-closed behavior.
+      if(sourcePrinting==='Mimikyu GRI'&&prompt?.constructor?.name==='ChooseAttackPrompt'&&
+        provenance.copiedSourcePrinting==='Regidrago VSTAR SIT'&&
+        provenance.copiedAttackName==='Apex Dragon') {
+        return {
+          classification:'actor-choice',sourceKind:'card-effect',sourcePrinting,effectName,
+          copiedSourcePrinting:provenance.copiedSourcePrinting,
+          copiedAttackName:provenance.copiedAttackName
+        };
+      }
       throw Object.assign(new Error('Copycat prompt requires copied-source and copied-attack provenance'), {
         code:'UNSUPPORTED_COPYCAT_PROMPT'
       });

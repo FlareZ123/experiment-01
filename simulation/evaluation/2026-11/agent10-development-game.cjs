@@ -53,14 +53,19 @@ async function play({candidateSeat,seed,native,candidateDeck,opponentDeck,revisi
   const bindings={revision,enginePin,seed,candidateSeat,opponentSeat:1-candidateSeat,
     candidateDeckSha256:experiment.candidateDeckSha256??runner.V3_FIXTURE.candidateDeckSha256,
     opponentDeckSha256:experiment.opponentDeckSha256??runner.V3_FIXTURE.opponentDeckSha256,
-    policies,roleOptions,fixtureOnly:true,competitiveGameQualified:false};
+    policies,roleOptions,copycatLiveHistory:experiment.copycatLiveHistory===true,
+    fixtureOnly:true,competitiveGameQualified:false};
   // Keep the summary compact: detailed native trace and actor packets are
   // separate artifacts, including the first failed action/prompt if any.
   jsonFile(path.join(dir,'bindings.json'),bindings);
-  let result=null, failure=null, restoreHook=null;
+  let result=null, failure=null, restoreHook=null, copycatAdapter=null;
   try {
     restoreHook=installUnderworldDoorPsychicRecipientHook();
     assert.equal(restoreHook.isInstalled,true);
+    if(experiment.copycatLiveHistory===true){
+      copycatAdapter=require('../../twinleaf/agent17-live-copycat-development.cjs')
+        .installLiveCopycatDevelopmentAdapter();
+    }
     const sessionsBySeat={};
     for(const role of ['candidate','opponent']){
       const built=runner.buildRoleWorkerBundle({repositoryRoot:ROOT,
@@ -77,7 +82,8 @@ async function play({candidateSeat,seed,native,candidateDeck,opponentDeck,revisi
     }
     const resolver=runner.createV3WorkerDecisionResolver({
       sessionsBySeat,candidateSeat,opponentSeat:1-candidateSeat,native,
-      workerAudit:audit,provenanceContext
+      workerAudit:audit,provenanceContext,
+      ...(copycatAdapter?{eventReceipt:copycatAdapter.eventReceipt}:{})
     });
     result=await nativeGame.runNativeFixtureGameAsync({
       ...registered,candidateSeat,originalSourceSeat:1-candidateSeat,seed,native,
@@ -86,7 +92,7 @@ async function play({candidateSeat,seed,native,candidateDeck,opponentDeck,revisi
       diagnosticSnapshot:diagnostic.snapshotFullGameState,
       requireFullStateDiagnostics:true,
       onStoreCreated(store){
-        const hook=installPromptProvenanceHook(store);
+        const hook=copycatAdapter?copycatAdapter.onStoreCreated(store):installPromptProvenanceHook(store);
         provenanceContext.current=hook;
         return hook;
       },
@@ -117,6 +123,7 @@ async function play({candidateSeat,seed,native,candidateDeck,opponentDeck,revisi
     for(const bundle of bundles.reverse()){
       try {launcher.cleanupPolicyBundle(bundle);}catch(e){cleanup.push(String(e.message));}
     }
+    if(copycatAdapter){try{copycatAdapter.restore();}catch(e){cleanup.push(String(e.message));}}
     if(restoreHook){try{restoreHook();}catch(e){cleanup.push(String(e.message));}}
     if(cleanup.length)failure={...(failure??{}),cleanup};
   }
