@@ -74,3 +74,27 @@ for(const seat of [0,1]){
     run(fresh(),req,{kind:'abstain',reasonCode:'ROLE_SEAT_BINDING_MISMATCH'});
   });
 }
+
+for(const seat of [0,1]){
+  const fresh=()=>createPolicy({role:'opponent',seat,policyVersion:POLICY_VERSION,config:{}});
+  const bunnel=slot('Bunnelby PRC',60);
+  const energyAction=(printing,zone='active',index=0)=>({kind:'play-card',token:'energy:'+zone,actorPrinting:printing,
+    publicMetadata:{targetSeat:'actor',targetZone:zone,targetIndex:index,isOwnerVisible:true}});
+  const pass={kind:'pass',token:'pass:0'};
+  const board={active:bunnel,bench:[slot('Meloetta ex BLK',200)],discard:['Lightning Energy MEE'],prizeCount:6};
+  test('seat '+seat+' Bunnelby fallback uses one Lightning while the other is reserved in discard',()=>{
+    const req=request(seat,{phase:2,globalTurn:2,ownHand:['Lightning Energy MEE'],ownPublic:board,
+      opponentPublic:{prizeCount:6,active:slot('Shadow Rider Calyrex V CRE',210),bench:[unown()]}},null,[pass,energyAction('Lightning Energy MEE')]);
+    run(fresh(),req,{kind:'select-action',token:'energy:active'});
+  });
+  test('seat '+seat+' Bunnelby does not consume sole remaining Lightning before Meloetta is funded',()=>{
+    const req=request(seat,{phase:2,globalTurn:2,ownHand:['Lightning Energy MEE'],ownPublic:{...board,discard:[]},
+      opponentPublic:{prizeCount:6,active:slot('Shadow Rider Calyrex V CRE',210),bench:[unown()]}},null,[pass,energyAction('Lightning Energy MEE')]);
+    run(fresh(),req,{kind:'select-action',token:'pass:0'});
+  });
+  test('seat '+seat+' preserve DCE for Meloetta rather than stranding it on Bunnelby',()=>{
+    const req=request(seat,{phase:2,globalTurn:2,ownHand:['Double Colorless Energy SUM'],ownPublic:board,
+      opponentPublic:{prizeCount:6,active:slot('Shadow Rider Calyrex V CRE',210),bench:[unown()]}},null,[pass,energyAction('Double Colorless Energy SUM'),energyAction('Double Colorless Energy SUM','bench',0)]);
+    run(fresh(),req,{kind:'select-action',token:'energy:bench'});
+  });
+}
