@@ -80,3 +80,57 @@ for(const seat of [0,1]){
     }
   });
 }
+
+for(const seat of [0,1]){
+  test('native Heavy Ball inspects only own face-down Prizes and chooses Meloetta, seat '+seat,()=>{
+    const manager=initializeCards();
+    const card=name=>{const c=manager.getCardByName(name);assert.ok(c,name);return c;};
+    const adapter=installLiveCopycatDevelopmentAdapter();
+    let hook;
+    try{
+      const store=new Store({onStateChange(){}});
+      hook=adapter.onStoreCreated(store);
+      const state=store.state,owner=new Player(),opponent=new Player();
+      owner.id=101+seat;opponent.id=202-seat;
+      owner.active.cards.push(card('Bunnelby PRC'));
+      opponent.active.cards.push(card('Shadow Rider Calyrex V CRE'));
+      state.players=seat===0?[owner,opponent]:[opponent,owner];
+      for(const player of state.players){
+        player.prizes=Array.from({length:6},()=>CardList.fromList(['Psychic Energy SVE']));
+        player.deck=CardList.fromList(Array(12).fill('Psychic Energy SVE'));
+        for(const prize of player.prizes){prize.isSecret=true;prize.faceUpPrize=false;}
+      }
+      owner.prizes[1].cards=[card('Meloetta ex SV11B')];
+      owner.prizes[4].cards=[card('Tapu Koko Prism Star TEU')];
+      opponent.prizes[0].cards=[card('Squawkabilly ex PAL')];
+      owner.hand.cards.push(card('Hisuian Heavy Ball ASR'));
+      let id=1;
+      for(const player of state.players)for(const list of [player.active,player.hand,player.deck,...player.prizes])
+        for(const physical of list.cards)physical.id=id++;
+      const ball=owner.hand.cards[0],meloetta=owner.prizes[1].cards[0];
+      state.activePlayer=seat;state.phase=GamePhase.PLAYER_TURN;state.turn=1;
+      store.dispatch(new PlayCardAction(owner.id,0,{player:PlayerType.ANY,slot:SlotType.BOARD,index:0}));
+      const prompt=state.prompts.find(p=>p.constructor.name==='ChooseCardsPrompt'&&p.result===undefined);
+      assert.ok(prompt);
+      const provenance=hook.getPromptProvenance(prompt);
+      assert.ok(provenance.heavyBallPrizes);
+      const args={prompt,state,actorSeat:seat,native:{Store,ResolvePromptAction},store};
+      const fail=prov=>assert.throws(()=>projection.projectPrompt({...args,provenanceHook:{getPromptProvenance:()=>prov}}),
+        e=>e.code==='PROMPT_CHOICE_NOT_ACTOR_VISIBLE');
+      const {heavyBallPrizes,...withoutReceipt}=provenance;
+      fail(withoutReceipt);
+      fail({...provenance,heavyBallPrizes:{...heavyBallPrizes,ownerId:opponent.id}});
+      const projected=projection.projectPrompt({...args,provenanceHook:hook});
+      const choices=projected.promptProjection.choices;
+      assert.deepEqual(choices.filter(x=>x.kind==='card').map(x=>x.printing),['Meloetta ex SV11B','Tapu Koko Prism Star TEU']);
+      assert.ok(choices.some(x=>x.kind==='empty-selection'));
+      assert.ok(!JSON.stringify(projected.promptProjection).includes('Squawkabilly ex PAL'));
+      const selected=choices.find(x=>x.printing==='Meloetta ex SV11B');
+      projection.dispatchPromptChoice({store,prompt,state,actorSeat:seat,projection:projected,
+        decision:{kind:'select-choices',tokens:[selected.token]},native:{Store,ResolvePromptAction}});
+      assert.ok(owner.hand.cards.includes(meloetta));
+      assert.ok(owner.prizes.some(p=>p.cards.includes(ball)));
+      assert.ok(owner.prizes.every(p=>p.isSecret===true));
+    }finally{hook?.restore();adapter.restore();}
+  });
+}
