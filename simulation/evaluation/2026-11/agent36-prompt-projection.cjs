@@ -409,9 +409,25 @@ function trainersMailTopDeckVisibility(prompt,state,actorSeat,source,provenance)
   return {sourceZone:'deck',ownerSeat:'actor',isOwnerVisible:true};
 }
 
+function heavyBallPrizeVisibility(prompt,state,actorSeat,source,provenance){
+  const actor=state.players[actorSeat],receipt=provenance?.heavyBallPrizes;
+  const cards=cardListCards(prompt.cards),prizes=actor.prizes.filter(p=>p.cards.length>0);
+  if(!receipt||source?.sourceKind!=='card-effect'||source.sourcePrinting!=='Hisuian Heavy Ball ASR'||
+    source.effectName!=='Hisuian Heavy Ball'||prompt.constructor?.name!=='ChooseCardsPrompt'||
+    prompt.message!=='CHOOSE_CARD_TO_HAND'||prompt.playerId!==actor.id||prompt.getPerspectivePlayerId?.()!==actor.id||
+    receipt.ownerId!==actor.id||cards.length<1||cards.length>6||cards.length!==receipt.cards.length||
+    prizes.length!==cards.length||new Set(cards).size!==cards.length||
+    !prizes.every((p,i)=>p.cards.length===1&&p.cards[0]===cards[i]&&cards[i]===receipt.cards[i]&&
+      p.isSecret===false&&p.faceUpPrize!==true)||
+    prompt.filter?.superType!==1||prompt.filter?.stage!==2||prompt.options?.min!==0||
+    prompt.options?.max!==1||prompt.options?.allowCancel!==false)return null;
+  return {sourceZone:'prizes',ownerSeat:'actor',isOwnerVisible:true};
+}
+
 function projectChooseCards(prompt, state, actorSeat, choices, choiceByToken, source, provenance) {
   const cards = cardListCards(prompt.cards);
   const visibility = trainersMailTopDeckVisibility(prompt,state,actorSeat,source,provenance)
+    ?? heavyBallPrizeVisibility(prompt,state,actorSeat,source,provenance)
     ?? cardCollectionVisibility(state, actorSeat, cards);
   const min = Math.max(0, Number.isSafeInteger(prompt.options?.min) ? prompt.options.min : 0);
   const requestedMax = Number.isSafeInteger(prompt.options?.max) ? prompt.options.max : cards.length;
