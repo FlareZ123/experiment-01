@@ -529,7 +529,7 @@ module.exports={planJointKnownTurn,verifyPostPowerProjection};
 
 return module.exports;})();
 (function rank26(module){
-  const POLICY_VERSION='agent21-rank26-native-development-v3';
+  const POLICY_VERSION='agent21-rank26-native-development-v4';
   const VERSION=POLICY_VERSION;
   const SOURCE_RANK=26, SOURCE_LIST_BLOB_SHA1='ae773f6201d7aa69d31914dbfee66f3fba692200';
   const ENGINE_PIN='a9905a76a6c4103ba4b6cb9a49e86bad795c5c05';
@@ -844,8 +844,18 @@ return module.exports;})();
     if(k==='L'||k==='DCE'){
       const t=target(a,o);
       if(!t||!['M','B'].includes(kind(t))||energy(t)>=3)return 0;
-      if(k==='DCE'&&!has(t.energies,'DCE'))return 690;
+      // Keep the sole DCE for Meloetta while that route is still possible.
+      // An active Bunnelby needs only one Colorless for Burrow/Rototiller:
+      // on later turns use Lightning if a separate Lightning is already
+      // visible for Meloetta, or Meloetta has already been lost.
+      const melo=find(o,'M'),meloLost=has(discard(o),'M')||has(own(o).lostZone,'M');
+      if(k==='DCE'&&!has(t.energies,'DCE')){
+        if(kind(t)==='B'&&(melo||has(h,'M')||!meloLost))return 0;
+        return 690;
+      }
       if(k==='L'&&has(t.energies,'DCE'))return 710;
+      if(k==='L'&&kind(t)==='B'&&t===active&&energy(t)===0&&Number(o.globalTurn)>1&&
+        (meloLost||has(melo?.p?.energies,'L')||has(discard(o),'L')||n(h,'L')>=2))return 240;
       return 0;
     }
     if(k==='TM'){
