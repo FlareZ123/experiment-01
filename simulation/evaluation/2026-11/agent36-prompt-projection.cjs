@@ -383,9 +383,36 @@ function addCancelChoice(choices, choiceByToken, prompt, state) {
   }, prompt, state);
 }
 
-function projectChooseCards(prompt, state, actorSeat, choices, choiceByToken) {
+// A native top-deck look effect may hold its cards outside every persistent
+// player zone. Admit only the exact physical collection captured before the
+// pinned Trainers' Mail reducer removed it. All other detached lists retain
+// the ordinary fail-closed visibility rule.
+function trainersMailTopDeckVisibility(prompt,state,actorSeat,source,provenance){
+  const receipt=provenance?.detachedTopDeck,actor=state.players[actorSeat];
+  const cards=cardListCards(prompt.cards);
+  if(!receipt || source?.sourceKind!=='card-effect' ||
+     source.sourcePrinting!=="Trainers' Mail ROS" || source.effectName!=="Trainers' Mail" ||
+     prompt.constructor?.name!=='ChooseCardsPrompt' || prompt.message!=='CHOOSE_CARD_TO_HAND' ||
+     prompt.playerId!==actor.id || prompt.getPerspectivePlayerId?.()!==actor.id ||
+     receipt.ownerId!==actor.id || !Array.isArray(receipt.cards) ||
+     cards.length<1 || cards.length>4 || cards.length!==receipt.cards.length ||
+     cards.length!==Math.min(4,receipt.deckCountBefore) ||
+     actor.deck.cards.length!==receipt.deckCountBefore-cards.length ||
+     new Set(cards).size!==cards.length ||
+     !cards.every((card,i)=>card===receipt.cards[i] && locateCard(state,actorSeat,card)===null) ||
+     prompt.options?.min!==0 || prompt.options?.max!==1 || prompt.options?.allowCancel!==false ||
+     !Array.isArray(prompt.options?.blocked))return null;
+  // SuperType.TRAINER=2 on the pinned engine; Trainers' Mail itself is excluded.
+  const expectedBlocked=cards.flatMap((card,i)=>card.superType!==2||card.name==="Trainers' Mail"?[i]:[]);
+  if(expectedBlocked.length===cards.length ||
+     JSON.stringify(expectedBlocked)!==JSON.stringify(prompt.options.blocked))return null;
+  return {sourceZone:'deck',ownerSeat:'actor',isOwnerVisible:true};
+}
+
+function projectChooseCards(prompt, state, actorSeat, choices, choiceByToken, source, provenance) {
   const cards = cardListCards(prompt.cards);
-  const visibility = cardCollectionVisibility(state, actorSeat, cards);
+  const visibility = trainersMailTopDeckVisibility(prompt,state,actorSeat,source,provenance)
+    ?? cardCollectionVisibility(state, actorSeat, cards);
   const min = Math.max(0, Number.isSafeInteger(prompt.options?.min) ? prompt.options.min : 0);
   const requestedMax = Number.isSafeInteger(prompt.options?.max) ? prompt.options.max : cards.length;
   const blocked = new Set(prompt.options?.blocked ?? []);
@@ -938,7 +965,7 @@ function projectPrompt({ prompt, state, actorSeat, native, store, provenanceHook
   switch (type) {
     case 'ChooseCardsPrompt':
     case 'NightWatchPrompt':
-      publicMetadata = projectChooseCards(prompt, state, actorSeat, choices, choiceByToken);
+      publicMetadata = projectChooseCards(prompt, state, actorSeat, choices, choiceByToken, source, provenance);
       break;
     case 'ChoosePokemonPrompt':
       publicMetadata = projectChoosePokemon(prompt, state, actorSeat, native, choices, choiceByToken);
