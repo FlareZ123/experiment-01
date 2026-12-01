@@ -1343,6 +1343,36 @@ function choosePrompt(view, prompt, receipt) {
   if (prompt.source.sourceKind === 'engine') {
     // A native KO prize selection occurs in ATTACK=3, not SETUP=1.
     // The host exposes only opaque own-Prize slot indices, never identities.
+    if (prompt.promptType === 'ChoosePokemonPrompt' &&
+        prompt.description === 'CHOOSE_NEW_ACTIVE_POKEMON') {
+      const m = prompt.publicMetadata;
+      if (view.phase !== 3 || view.ownPublic.active !== null ||
+          prompt.source.effectName !== 'CHOOSE_NEW_ACTIVE_POKEMON' ||
+          prompt.source.sourcePrinting !== null || m?.selectionType !== 'pokemon' ||
+          m.minimumCount !== 1 || m.maximumCount !== 1 || m.allowCancel !== false ||
+          m.targetZone !== 'bench' || !prompt.choices.every(c=>c.kind==='pokemon' &&
+            c.publicMetadata?.ownerSeat==='actor' && c.publicMetadata?.targetZone==='bench' &&
+            c.publicMetadata?.isOwnerVisible===true)) return abstain('UNSUPPORTED_POKEMON_PROMPT');
+      setPolicyAuditRule('POKEMON_TARGET_SCORE','SCORE_DESC_NATIVE_TARGET_INDEX');
+      // Forced promotion occurs during the opponent's attack: choose a
+      // funded attacker that can survive, rather than a random empty engine.
+      const ranked=prompt.choices.map(choice=>{
+        const target=slotForPokemonChoice(view,choice);
+        if(!target)return null;
+        const slot=target.slot;
+        const remaining=slot.hp-slot.damage;
+        const after={...view,ownPublic:{...view.ownPublic,active:slot,
+          bench:view.ownPublic.bench.map((b,j)=>j===target.index?null:b)}};
+        const attack=bestAttackForSlot(slot,after,view.opponentPublic.active,
+          {publicEventReceipt:receipt});
+        const score=Math.max(0,attack?.score??0)+remaining*3-
+          prizeLiability(slot)*150+slotEnergyCount(slot)*100;
+        recordPolicyAuditScore(choice.token,score,'NO_POKEMON_TARGET_SCORE');
+        return {choice,index:target.index,score};
+      }).filter(Boolean).sort((a,b)=>b.score-a.score||a.index-b.index);
+      return ranked.length?{kind:'select-choices',tokens:[ranked[0].choice.token]}:
+        abstain('NO_VISIBLE_POKEMON_TARGET');
+    }
     if (prompt.promptType === 'ChoosePrizePrompt') {
       const m = prompt.publicMetadata;
       const n = m?.requiredCount;

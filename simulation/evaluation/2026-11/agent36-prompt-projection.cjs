@@ -318,7 +318,18 @@ function makeSource(prompt, state, actorSeat, provenance) {
     prompt.options?.useOpponentPrizes===false&&
     prompt.options?.destination===owner.hand&&
     Number.isSafeInteger(prompt.options?.count)&&prompt.options.count>=1&&prompt.options.count<=6;
-  if(engineSetupPrompt||enginePrizePrompt) {
+  // Mandatory promotion after a knockout: the physical actor has no
+  // Active Pokemon, and the native prompt permits exactly one own Bench slot.
+  // Pinned native enums: BOTTOM_PLAYER=2, BENCH=2.
+  const enginePromotionPrompt=state.phase===3&&
+    promptType==='ChoosePokemonPrompt'&&message==='CHOOSE_NEW_ACTIVE_POKEMON'&&
+    prompt.playerId===owner.id&&prompt.getPerspectivePlayerId?.()===owner.id&&
+    prompt.playerType===2&&Array.isArray(prompt.slots)&&
+    prompt.slots.length===1&&prompt.slots[0]===2&&
+    owner.active?.cards?.length===0&&
+    owner.bench?.some(slot=>slot.cards?.length>0)&&
+    prompt.options?.min===1&&prompt.options?.max===1&&prompt.options?.allowCancel===false;
+  if(engineSetupPrompt||enginePrizePrompt||enginePromotionPrompt) {
     return {
       classification:'actor-choice',
       sourceKind:'engine',

@@ -1683,3 +1683,25 @@ test('native legal retreat advances a funded VMAX despite unknown Skyliner suppr
     underworldDecisions(make(120),{kind:'select-action',token:'pass'});
   }
 });
+
+
+test('forced engine promotion chooses the powered VMAX over an unfunded Bench',()=>{
+  for(const seat of [0,1]){
+    const vmax=energy=>pokemon({printing:'Shadow Rider Calyrex VMAX CRE',name:'Shadow Rider Calyrex VMAX',
+      hp:320,subtypes:['VMAX'],energies:Array(energy).fill('Psychic Energy SVE'),
+      attacks:[attack('Max Geist',['Colorless','Colorless','Colorless'],'10+')]});
+    const opponent=pokemon({printing:'Latias ex SSP',name:'Latias ex',hp:210,damage:150});
+    const choices=[0,1].map(benchIndex=>({token:'bench-'+benchIndex,kind:'pokemon',
+      printing:'Shadow Rider Calyrex VMAX CRE',label:'Your bench '+(benchIndex+1),
+      publicMetadata:{selectionIndex:benchIndex,selectedCount:1,selectionType:'pokemon',
+        ownerSeat:'actor',targetZone:'bench',benchIndex,isOwnerVisible:true}}));
+    const req=request(seat,{...observation(seat,{active:null,bench:[vmax(0),vmax(3)],
+      opponentActive:opponent,decisionKind:'owner-prompt',promptType:'ChoosePokemonPrompt'}),phase:3},{
+      prompt:{actingSeat:seat,promptType:'ChoosePokemonPrompt',description:'CHOOSE_NEW_ACTIVE_POKEMON',
+        source:{classification:'actor-choice',sourceKind:'engine',sourcePrinting:null,
+          effectName:'CHOOSE_NEW_ACTIVE_POKEMON'},choices,
+        publicMetadata:{minimumCount:1,maximumCount:1,allowCancel:false,isSecret:false,
+          selectionType:'pokemon',targetZone:'bench'}},actions:[]});
+    underworldDecisions(req,{kind:'select-choices',tokens:['bench-1']});
+  }
+});
