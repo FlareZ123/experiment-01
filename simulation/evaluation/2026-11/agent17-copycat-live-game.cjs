@@ -15,8 +15,8 @@ const git=(...args)=>execFileSync('git',args,{cwd:ROOT,encoding:'utf8'}).trim();
 const read=relative=>JSON.parse(fs.readFileSync(path.join(ROOT,relative),'utf8'));
 const OPPONENTS={
   1:{path:runner.V3_FIXTURE.opponentWorkerPolicyPath,options:runner.V3_FIXTURE_OPPONENT_POLICY_OPTIONS},
-  3:{path:'simulation/evaluation/2026-11/agent17-rank3-snorlax-stall-opponent-policy.cjs',options:{}},
-  10:{path:'simulation/evaluation/2026-11/agent43-rank10-regidrago-opponent-policy.cjs',
+  3:{path:'simulation/evaluation/2026-11/agent17-rank3-native-development-policy.cjs',options:{}},
+  10:{path:'simulation/evaluation/2026-11/agent17-rank10-native-development-policy.cjs',
     options:{phantomDiveAllocation:'complete-choice-token-v1'}}
 };
 async function main(){
