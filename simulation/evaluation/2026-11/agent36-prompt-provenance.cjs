@@ -64,6 +64,19 @@ function installPromptProvenanceHook(store) {
         });
       }
     }
+    // Heavy Ball is an explicit inspection of the actor's face-down Prizes.
+    // Scope the receipt to this exact reducer invocation and original physical
+    // Prize cards, never a generic visibility override.
+    if(card?.fullName==='Hisuian Heavy Ball ASR'&&effect?.constructor?.name==='TrainerEffect'&&
+       effect.trainerCard===card&&state?.players?.includes(effect.player)){
+      const prizes=effect.player.prizes.filter(p=>p.cards.length>0);
+      if(prizes.length>0&&prizes.length<=6&&prizes.every(p=>p.cards.length===1&&p.isSecret===true&&p.faceUpPrize!==true)){
+        const cards=prizes.map(p=>p.cards[0]);
+        if(new Set(cards).size===cards.length)current.heavyBallPrizes=Object.freeze({
+          ownerId:effect.player.id,cards:Object.freeze(cards)
+        });
+      }
+    }
     stack.push(current);
     try {
       return originalCallReduceEffect.call(this, card, storeLike, state, effect);
@@ -112,7 +125,12 @@ function installPromptProvenanceHook(store) {
              Array.isArray(prompt.cards?.cards) &&
              prompt.cards.cards.length===current.detachedTopDeck.cards.length &&
              prompt.cards.cards.every((card,i)=>card===current.detachedTopDeck.cards[i])
-               ? {detachedTopDeck:current.detachedTopDeck} : {})
+               ? {detachedTopDeck:current.detachedTopDeck} : {}),
+          ...(current.heavyBallPrizes&&prompt.constructor?.name==='ChooseCardsPrompt'&&
+             prompt.playerId===current.heavyBallPrizes.ownerId&&prompt.message==='CHOOSE_CARD_TO_HAND'&&
+             Array.isArray(prompt.cards?.cards)&&prompt.cards.cards.length===current.heavyBallPrizes.cards.length&&
+             prompt.cards.cards.every((card,i)=>card===current.heavyBallPrizes.cards[i])
+               ? {heavyBallPrizes:current.heavyBallPrizes}: {})
         }));
       }
     }
