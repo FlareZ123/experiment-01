@@ -49,6 +49,21 @@ function installPromptProvenanceHook(store) {
 
   function callReduceEffectHook(card, storeLike, state, effect) {
     const current = describeEffect(card, effect);
+    // Pinned Trainers' Mail removes at most the top four physical cards from
+    // the actor's deck into a temporary CardList before creating its prompt.
+    // Capture only that exact collection on the trusted native reducer stack;
+    // never infer visibility from an arbitrary detached CardList.
+    if(card?.fullName==="Trainers' Mail ROS" &&
+       effect?.constructor?.name==='TrainerEffect' && effect.trainerCard===card &&
+       state?.players?.includes(effect.player) && Array.isArray(effect.player.deck?.cards)) {
+      const cards=effect.player.deck.cards.slice(0,4);
+      if(cards.length && new Set(cards).size===cards.length) {
+        current.detachedTopDeck=Object.freeze({
+          ownerId:effect.player.id,cards:Object.freeze(cards),
+          deckCountBefore:effect.player.deck.cards.length
+        });
+      }
+    }
     stack.push(current);
     try {
       return originalCallReduceEffect.call(this, card, storeLike, state, effect);
@@ -89,7 +104,15 @@ function installPromptProvenanceHook(store) {
           sourceKind: 'card-effect',
           sourceCard,
           effectName,
-          effectType: current?.effectType ?? null
+          effectType: current?.effectType ?? null,
+          ...(current.detachedTopDeck &&
+             prompt.constructor?.name==='ChooseCardsPrompt' &&
+             prompt.playerId===current.detachedTopDeck.ownerId &&
+             prompt.message==='CHOOSE_CARD_TO_HAND' &&
+             Array.isArray(prompt.cards?.cards) &&
+             prompt.cards.cards.length===current.detachedTopDeck.cards.length &&
+             prompt.cards.cards.every((card,i)=>card===current.detachedTopDeck.cards[i])
+               ? {detachedTopDeck:current.detachedTopDeck} : {})
         }));
       }
     }
