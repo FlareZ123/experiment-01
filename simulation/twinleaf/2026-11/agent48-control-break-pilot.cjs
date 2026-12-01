@@ -21,7 +21,7 @@ function lostScore(c,{control=false,drago=false,usedGX=false}={}){
   return 0;
 }
 function bestLost(cs,ctx){return cs.map((c,i)=>({c,i,score:lostScore(c,ctx)})).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,2);}
-function installControlBreakPilot(ai,seat,deckIds){
+function installControlBreakPilot(ai,seat,deckIds,{deferDenial=false}={}){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,RetreatAction,UseAbilityAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -129,7 +129,7 @@ function installControlBreakPilot(ai,seat,deckIds){
     }
     // Against Drago or control Special Energy, preserve a powered
     // Shadow Mist attacker while there is no immediate Prize KO.
-    if(a===V&&s.turn>=2&&pEnergy(p.active)>0&&ctx.drago&&own(o).some(x=>dragoNames.has(name(x))&&energy(x)<2)){
+    if(!deferDenial&&a===V&&s.turn>=2&&pEnergy(p.active)>0&&ctx.drago&&own(o).some(x=>dragoNames.has(name(x))&&energy(x)<2)){
       const x=emit(s,new AttackAction(id,'Shadow Mist'),'control-deny-dde');if(x)return x;
     }
   }

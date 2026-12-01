@@ -38,7 +38,7 @@ function attackEstimate({attacker,energy,psychic,fieldPsychic,benchCount,targetH
   const ready=energy>=Math.max(required,cost)&&psychic>=required;
   return {a,damage,ko,ready,cost:Math.max(required,cost),required,missing:Math.max(0,cost-energy,required-psychic),score:(ko?1000*targetPrizes:0)+Math.min(damage,targetHP)+bonus};
 }
-function installPrizeTempoPilot(ai,seat,deckIds){
+function installPrizeTempoPilot(ai,seat,deckIds,{singleDoorPath=false}={}){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,RetreatAction,UseAbilityAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -114,7 +114,7 @@ function installPrizeTempoPilot(ai,seat,deckIds){
     }
   }
   function pivot(s,p,row){
-    if(row.x===p.active)return;
+    if(row.x===p.active||p.retreatedTurn===s.turn)return;
     const i=row.t.index;
     const a=emit(s,new RetreatAction(id,i),'tempo-pivot',{to:row.n,attack:row.est.a,score:row.est.score});if(a)return a;
     if(!cards(p.active.tools).length){const x=play(s,p,name(other(s,p).active)==='Snorlax PGO'?'Stealthy Hood':'Float Stone','tempo-mobility-tool',tgt(SlotType.ACTIVE));if(x)return x;}
@@ -143,7 +143,7 @@ function installPrizeTempoPilot(ai,seat,deckIds){
     // If no attacker is ready yet, improve the best one-turn target.
     const funding=rows.filter(x=>!x.est.ready&&x.est.missing===1&&x.est.score>=80).sort((a,b)=>b.est.score-a.est.score||Number(b.x===p.active)-Number(a.x===p.active))[0];
     if(funding&&(!best||funding.est.score>best.est.score+75)){
-      if(funding.x!==p.active&&cards(p.hand).some(c=>c.name==='Psychic Energy')){
+      if(!singleDoorPath&&funding.x!==p.active&&cards(p.hand).some(c=>c.name==='Psychic Energy')){
         for(const [i,x] of own(p).entries())if(name(x)===MAX&&!doorTried.has(pokemon(x))){
           doorTried.add(pokemon(x));const t=x===p.active?tgt(SlotType.ACTIVE):tgt(SlotType.BENCH,p.bench.indexOf(x));
           const q=emit(s,new UseAbilityAction(id,'Underworld Door',t),'tempo-accelerate-attack-target',{recipient:funding.n});

@@ -10,7 +10,7 @@ const V='Shadow Rider Calyrex V CRE',VMAX='Shadow Rider Calyrex VMAX CRE',WALL='
   CLEF="Lillie's Clefairy ex JTG";
 const pokemon=s=>s?.getPokemonCard?.(),name=c=>c?.fullName;
 const isP=c=>c?.name==='Psychic Energy',nP=s=>(s?.energies?.cards??[]).filter(isP).length;
-function installEnginePilot(ai,seat,deckIds) {
+function installEnginePilot(ai,seat,deckIds,{tempo=false}={}) {
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,UseAbilityAction,RetreatAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -95,7 +95,8 @@ function installEnginePilot(ai,seat,deckIds) {
         for(const e of p.hand.cards.filter(isP)){
           const value=[{to,card:e}];if(!prompt.validate(value,state))continue;
           const need=stadium(state)==='Dimension Valley'?2:3;
-          const score=name(c)===VMAX?100+(nP(s)<need?40:0)+(nP(s)===need-1?40:0):name(c)===V?75+(nP(s)===0?30:0):name(c)===CLEF?50:20;
+          const clefUrgent=tempo&&name(c)===CLEF&&[other(state,p).active,...other(state,p).bench].some(x=>/^Regidrago V/.test(pokemon(x)?.name??''))&&nP(s)<(stadium(state)==='Dimension Valley'?1:2);
+          const score=clefUrgent?230:name(c)===VMAX?100+(nP(s)<need?40:0)+(nP(s)===need-1?40:0):name(c)===V?75+(nP(s)===0?30:0):name(c)===CLEF?50:20;
           options.push({score,value,recipient:name(c)});
         }
       }
@@ -140,7 +141,7 @@ function installEnginePilot(ai,seat,deckIds) {
     if(state.turn<=2&&[MEW,G].includes(active))return undefined;
     const rows=own(p),vs=rows.filter(x=>name(pokemon(x.s))===V),maxs=rows.filter(x=>name(pokemon(x.s))===VMAX);
     // Never evolve the only active denial attacker into a shut-off VMAX.
-    const preserve=locked&&active===V&&nP(p.active)>0;
+    const preserve=(locked||tempo&&rows.some(x=>x.s!==p.active&&name(pokemon(x.s))===VMAX)&&[other(state,p).active,...other(state,p).bench].some(x=>/^Regidrago V/.test(pokemon(x)?.name??'')&&(x.energies?.cards??[]).length<2))&&active===V&&nP(p.active)>0;
     const evolve=hand(p,VMAX);
     if(evolve)for(const x of vs){
       if(preserve&&x.s===p.active)continue;
