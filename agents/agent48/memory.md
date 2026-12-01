@@ -1842,3 +1842,7 @@ The exact `6666632` worker contains **eight**, not nine, direct `priorOpponentTu
 
 ## 2026-12-01 14:20 UTC checkpoint — normal draw 3
 Claim 3c3f197ae55f7a57be9afb6af646a6d5ac6b2d06, actual 14:07:56.018Z, earliest release 15:17:56.018Z. Continued prior v6 closure work; consumed run 46640881960 artifact 15484234023. Implemented Thorns v4 counterpilot (91903b39), actual run 46665398346 artifact 15495609192. On identical rank6 block hybrid/wall2 flip from wins to deckout losses; cleanup remains six-prize win. See results/aichi-2026/2026-12/agent48-thorns-v4-counterpilot-reversal-20261201.md. v4 validated actual refill/recovery and Temple→Megaton→gust. Crossed-seat fresh panel 4e306228 dispatched run 46665705020, 48 games, pending. Next consume fresh results, fix actual decision failures, test non-Thorns ranks with stronger native opponent policy. No 99.5% claim.
+
+
+### 14:29 UTC fresh panel result
+results/aichi-2026/2026-12/agent48-crossed-thorns-v4-20261201.md: all 48 terminal+complete. Wall2 12/12, hybrid 11/12, cleanup 9/12, direct 5/12. Prior single-seed cleanup preference overturned. Cleanup losses all prizes, repeated native gusts; in one loss Cyclone+VS prized, in another Penny removed Gengar then forced bench re-exposed it. Next use wall2 as comparator; Cassius shuffle-to-deck and recovery package, broader non-Thorns comparison. Archive IDs in result.
