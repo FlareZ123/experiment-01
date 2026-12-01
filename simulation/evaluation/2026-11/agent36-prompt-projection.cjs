@@ -297,7 +297,17 @@ function makeSource(prompt, state, actorSeat, provenance) {
     (promptType==='ConfirmPrompt'&&message==='GO_FIRST')||
     (promptType==='SelectPrompt'&&message==='WANT_TO_DRAW_CARDS')
   );
-  if(engineSetupPrompt) {
+  // Prize-taking after an attack is a core native rule transition, not a
+  // card-effect prompt. The source is recognized only for the engine phase,
+  // exact message, physical actor, own Prize destination and bounded count.
+  const owner=state.players[actorSeat];
+  const enginePrizePrompt=state.phase===3&&
+    promptType==='ChoosePrizePrompt'&&message==='CHOOSE_PRIZE_CARD'&&
+    prompt.playerId===owner.id&&prompt.getPerspectivePlayerId?.()===owner.id&&
+    prompt.options?.useOpponentPrizes===false&&
+    prompt.options?.destination===owner.hand&&
+    Number.isSafeInteger(prompt.options?.count)&&prompt.options.count>=1&&prompt.options.count<=6;
+  if(engineSetupPrompt||enginePrizePrompt) {
     return {
       classification:'actor-choice',
       sourceKind:'engine',
@@ -357,7 +367,15 @@ function projectChooseCards(prompt, state, actorSeat, choices, choiceByToken) {
   const min = Math.max(0, Number.isSafeInteger(prompt.options?.min) ? prompt.options.min : 0);
   const requestedMax = Number.isSafeInteger(prompt.options?.max) ? prompt.options.max : cards.length;
   const blocked = new Set(prompt.options?.blocked ?? []);
-  const indices = cards.map((_, index) => index).filter(index => !blocked.has(index));
+  // Native ChooseCardsPrompt can expose a whole collection with a typed
+  // filter (e.g. Wonder Tag's Supporter-only filter). Project each legal
+  // component by invoking its actual validator on a detached graph.
+  // Relax ONLY the minimum cardinality to one for this membership probe;
+  // the original combination remains fully validated at dispatch.
+  const probe=cloneNativeValidationGraph({prompt,state});
+  if(probe.prompt.options&&min>1)probe.prompt.options.min=1;
+  const indices = cards.map((_, index) => index).filter(index =>
+    !blocked.has(index)&&validateRawPromptResult(probe.prompt,[index],probe.state).valid);
   const max = Math.min(indices.length, requestedMax);
   for (const index of indices) {
     const name = printing(cards[index]) ?? ('Card ' + (index + 1));
