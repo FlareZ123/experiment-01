@@ -22,6 +22,9 @@ const OPPONENTS={
 };
 async function main(){
   const rank=Number(process.argv[2]??10),seed=process.argv[3]??'agent17-live-copycat-20261201-01';
+  const candidatePolicy=process.argv[4]??'original';
+  const candidatePaths={original:runner.V3_FIXTURE.candidateWorkerPolicyPath,fuel:'simulation/evaluation/2026-12/agent21-hood-shield-opening-fuel-policy.cjs'};
+  assert.ok(Object.hasOwn(candidatePaths,candidatePolicy));
   assert.ok(OPPONENTS[rank]);
   assert.match(seed,/^[a-zA-Z0-9._-]{1,100}$/);
   const revision=git('rev-parse','HEAD'),enginePin=git('-C','vendor/twinleaf','rev-parse','HEAD');
@@ -45,7 +48,7 @@ async function main(){
   const opponentDeck={fullNames:mapped.cardIds,total:mapped.deckSize,
     sourceCards:opponent.cards,modifications:mapped.modifications,
     researchJapanesePromo:mapped.modifications.some(m=>m.reason==='research-only-japanese-promo-implementation')};
-  const dir=path.join(OUT,'rank-'+rank);
+  const dir=path.join(OUT,'rank-'+rank,candidatePolicy);
   fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(path.join(dir,'resolved-decks.json'),JSON.stringify({candidateDeck,opponentDeck},null,2)+'\n');
   const outcomes=[];
@@ -54,7 +57,7 @@ async function main(){
       experiment:{outDir:dir,trialPrefix:'agent17-live-copycat-rank-'+rank,
         copycatLiveHistory:true,candidateDeckSha256:runner.printed60Fingerprint(candidate),
         opponentDeckSha256:runner.printed60Fingerprint(opponent),
-        roles:{candidate:runner.V3_FIXTURE.candidateWorkerPolicyPath,opponent:OPPONENTS[rank].path},
+        roles:{candidate:candidatePaths[candidatePolicy],opponent:OPPONENTS[rank].path},
         roleOptions:{candidate:runner.V3_FIXTURE_CANDIDATE_POLICY_OPTIONS,opponent:OPPONENTS[rank].options}}}));
   }
   fs.writeFileSync(path.join(dir,'summary.json'),JSON.stringify(outcomes,null,2)+'\n');
