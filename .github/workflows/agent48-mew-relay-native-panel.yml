@@ -24,7 +24,7 @@ on:
         required: true
         default: 'false'
         type: choice
-        options: ['false', 'true', 'v2', 'v3', 'v4', 'v5']
+        options: ['false', 'true', 'v2', 'v3', 'v4', 'v5', 'v6']
       thorns_pilot:
         description: Enable native Iron Thorns opponent pilot on ranks 6/24/29 (v2 adds mill loop; v3 adds backup access)
         required: true
@@ -38,7 +38,7 @@ on:
         type: choice
         options: ['true', 'false']
       arms:
-        description: Comma-separated candidate arms (lockbridge,direct,relay,wall1,wall2,wallgate,wallrecycle,hybrid,endurance)
+        description: Comma-separated candidate arms (lockbridge,direct,relay,wall1,wall2,wallgate,wallrecycle,hybrid,endurance,cleanup)
         required: true
         default: 'lockbridge,direct,relay'
 
