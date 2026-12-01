@@ -17,7 +17,8 @@ const OPPONENTS={
   1:{path:runner.V3_FIXTURE.opponentWorkerPolicyPath,options:runner.V3_FIXTURE_OPPONENT_POLICY_OPTIONS},
   3:{path:'simulation/evaluation/2026-11/agent17-rank3-native-development-policy.cjs',options:{}},
   10:{path:'simulation/evaluation/2026-11/agent17-rank10-native-development-policy.cjs',
-    options:{phantomDiveAllocation:'complete-choice-token-v1'}}
+    options:{phantomDiveAllocation:'complete-choice-token-v1'}},
+  26:{path:'simulation/evaluation/2026-12/agent21-rank26-native-development-policy.cjs',options:{}}
 };
 async function main(){
   const rank=Number(process.argv[2]??10),seed=process.argv[3]??'agent17-live-copycat-20261201-01';
