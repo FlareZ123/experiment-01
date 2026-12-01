@@ -155,3 +155,24 @@ for(const seat of [0,1]){
     run(fresh(),ruins,{kind:'select-choices',tokens:['koko','egg']});
   });
 }
+
+for(const seat of [0,1]){
+  const fresh=()=>createPolicy({role:'opponent',seat,policyVersion:POLICY_VERSION,config:{}});
+  const pass={kind:'pass',token:'pass:0'};
+  const play=(token,actorPrinting,publicMetadata={})=>({kind:'play-card',token,actorPrinting,publicMetadata});
+  const sourceBoard={active:slot('Bunnelby PRC',60),bench:[slot('Tapu Koko Prism Star TEU',130),slot('Exeggcute PLF',30),slot('Exeggcute PLF',30),slot('Meloetta ex BLK',200),null],discard:['Lightning Energy MEE'],stadium:['Risky Ruins MEG'],deckCount:40,prizeCount:6};
+  const foe={prizeCount:6,active:slot('Shadow Rider Calyrex V CRE',210),bench:[unown()]};
+  test('seat '+seat+' actual stranded root uses final bench slot for Crobat access',()=>{
+    const req=request(seat,{phase:2,globalTurn:1,ownHand:['Rescue Carrier EVS','Damage Pump LOR','Quick Ball FST','Battle VIP Pass FST','Battle Compressor PHF'],ownPublic:sourceBoard,opponentPublic:foe},null,[pass,play('ball','Quick Ball FST')]);
+    run(fresh(),req,{kind:'select-action',token:'ball'});
+  });
+  test('seat '+seat+' later Iono recycles stranded combo without wasting DCE',()=>{
+    const req=request(seat,{phase:2,globalTurn:9,ownHand:['Iono PAL','Damage Pump LOR','Quick Ball FST','Battle VIP Pass FST','Battle Compressor PHF'],ownPublic:sourceBoard,opponentPublic:foe},null,[pass,play('reset','Iono PAL')]);
+    run(fresh(),req,{kind:'select-action',token:'reset'});
+  });
+  test('seat '+seat+' no premature Crisis Punch Tool after first-turn win is unavailable',()=>{
+    const ownPublic={...sourceBoard,active:slot('Bunnelby PRC',60,['Double Colorless Energy SUM'])};
+    const req=request(seat,{phase:2,globalTurn:5,ownHand:['Technical Machine: Crisis Punch PAF'],ownPublic,opponentPublic:foe},null,[pass,play('tm','Technical Machine: Crisis Punch PAF',{targetSeat:'actor',targetZone:'active',targetIndex:0})]);
+    run(fresh(),req,{kind:'select-action',token:'pass:0'});
+  });
+}
