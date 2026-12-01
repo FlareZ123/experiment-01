@@ -180,7 +180,7 @@ function chooseStage2BusEscape(view,items) {
  }
  if(!d.length&&!base.length&&
    own.bench.filter(Boolean).length<5&&
-   view.ownTurnResources?.energyPlayedTurn===0&&
+   view.ownTurnResources?.energyPlayedTurn!==view.globalTurn&&
    active.printed?.types?.includes('Psychic')===true) {
    const tpe=items.find(i=>i.kind==='play-card'&&
     i.publicMetadata?.cardType==='energy'&&
@@ -206,7 +206,7 @@ function chooseStage2BusEscape(view,items) {
    (!i.targetPrinting||i.targetPrinting===x.s.printing));
   if(evo)return select(evo,'V3_EVOLVE_DUSCLOPS_TO_HOODED_BUS_SHADOW_BIND_ATTACKER');
  }
- if(view.ownTurnResources?.energyPlayedTurn===0){
+ if(view.ownTurnResources?.energyPlayedTurn!==view.globalTurn){
  const energy=items.find(i=>i.kind==='play-card'&&
   i.publicMetadata?.cardType==='energy'&&
   i.publicMetadata?.targetSeat==='actor'&&
@@ -359,7 +359,7 @@ function chooseMidgameRefill(view,items){
  if(!view||!Array.isArray(view.ownHand)||!Array.isArray(items)||
   !Number.isSafeInteger(view.globalTurn)||view.globalTurn<3||
   view.ownHand.length>3||
-  view.ownTurnResources?.supporterPlayedTurn!==0)return null;
+  view.ownTurnResources?.supporterPlayedTurn===view.globalTurn)return null;
  const protectedCard=view.ownHand.some(x=>
   has(x,'Secret Box')||has(x,'Dusknoir')||
   (has(x,'Forest Seal Stone')&&
@@ -630,7 +630,7 @@ function createPolicy({role,seat,policyVersion,config}) {
          own.prizeCount>pending.targetPrizeValue&&
          own.prizeCount>opp.prizeCount&&
          opp.handCount>3&&
-         v.ownTurnResources?.supporterPlayedTurn===0){
+         v.ownTurnResources?.supporterPlayedTurn!==v.globalTurn){
        const ace=items.find(x=>x.kind==='play-card'&&has(x.actorPrinting,'Ace Trainer'));
        if(ace){pending.phase='ace';
          return select(ace,'V3_ACE_TRAINER_ONLY_AFTER_CONFIRMED_BLAST');}

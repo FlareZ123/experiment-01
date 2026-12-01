@@ -73,6 +73,98 @@ function findFog(v,p){
  if(!c)c=choose(basicEnergy);
  return c?choices([c],'A22_FOG_CRYSTAL_VISIBLE_MISSING_RESOURCE'):null;
 }
+
+function chooseOptional(p,selected,reason){
+ const min=p.publicMetadata?.minimumCount??0,max=p.publicMetadata?.maximumCount??0;
+ if(selected.length>=min&&selected.length>0&&selected.length<=max)return choices(selected,reason);
+ if(min===0){const empty=p.choices.find(x=>x.kind==='empty-selection');if(empty)return {decision:{kind:'select-choice',token:empty.token},reason:'A22_DECLINE_OPTIONAL_SEARCH'};}
+ return null;
+}
+function hasPair(v){return boardHas(v,'Solrock')&&boardHas(v,'Lunatone');}
+function isTrev(p){return has(p,'Trevenant & Dusknoir-GX');}
+function usefulDonor(v,name){return slots(v.ownPublic).some(s=>mewtwo(s.printing))||v.ownHand.some(mewtwo);}
+function reserveBasic(v){return !v.ownPublic.discard.some(basicEnergy);}
+function compressorTargets(v,cs){
+ const result=[],own=v.ownPublic;
+ if(usefulDonor(v)&&!donor(v,'Gengar & Mimikyu-GX')&&!handHas(v,'Gengar & Mimikyu-GX')&&!gengar(own.active.printing)){const c=cs.find(x=>gengar(x.printing));if(c)result.push(c);}
+ if(usefulDonor(v)&&!donor(v,'Trevenant & Dusknoir-GX')&&!handHas(v,'Trevenant & Dusknoir-GX')&&!isTrev(own.active.printing)){const c=cs.find(x=>isTrev(x.printing));if(c)result.push(c);}
+ // Preserve the last Basic Psychic in the deck for Fog Crystal unless a
+ // manual attachment is already funded; unknown Prize cards are not assumed.
+ const basics=cs.filter(x=>basicEnergy(x.printing));
+ if(reserveBasic(v)&& (basics.length>1||v.ownHand.some(energy))&&
+   (handHas(v,'Powerglass')||own.active.tools?.some(x=>has(x,'Powerglass'))||handHas(v,'Adventure Bag'))&&basics.length)result.push(basics[0]);
+ return result;
+}
+function usefulCompressor(v){const own=v.ownPublic;return usefulDonor(v)&&(!donor(v,'Trevenant & Dusknoir-GX')&&!handHas(v,'Trevenant & Dusknoir-GX')||!donor(v,'Gengar & Mimikyu-GX')&&!handHas(v,'Gengar & Mimikyu-GX')&&!gengar(own.active.printing))||reserveBasic(v)&&v.ownHand.some(energy)&&(handHas(v,'Powerglass')||handHas(v,'Adventure Bag')||own.active.tools?.some(x=>has(x,'Powerglass')));}
+function toolTargets(v,cs){
+ const own=v.ownPublic,held=v.ownHand,chosen=[];
+ if(attacker(own.active.printing)&&own.active.tools?.length===0&&!held.some(x=>has(x,'Powerglass'))){const c=cs.find(x=>has(x.printing,'Powerglass'));if(c)chosen.push(c);}
+ if(!v.ownTurnResources.vstarUsed&&!held.some(x=>has(x,'Forest Seal Stone'))&&boardHas(v,'Galarian Articuno V')){const c=cs.find(x=>has(x.printing,'Forest Seal Stone'));if(c)chosen.push(c);}
+ return chosen;
+}
+function resourcePrompt(v,p){
+ const cs=deckCards(p),src=p?.source?.sourcePrinting,m=p?.publicMetadata;
+ if(cs&&has(src,'Battle Compressor'))return chooseOptional(p,compressorTargets(v,cs).slice(0,m.maximumCount),'A22_COMPRESSOR_DONORS_AND_GLASS_FUEL');
+ if(cs&&has(src,'Adventure Bag'))return chooseOptional(p,toolTargets(v,cs).slice(0,m.maximumCount),'A22_BAG_REAL_ATTACKER_TOOLS');
+ if(p?.promptType==='ChooseAttackPrompt'&&m?.selectionType==='attack'&&mewtwo(v.ownPublic.active?.printing)&&has(src,'Mewtwo & Mew-GX')&&v.ownPublic.active.abilitySuppressions?.find(x=>x.abilityName==='Perfection')?.suppressed!==true){
+  const n=pEnergy(v,v.ownPublic.active),gx=v.ownPublic.publicTurnRestrictions?.gxUsed===false;
+  const eligible=p.choices.filter(x=>x.kind==='attack'&&x.publicMetadata?.ownerSeat==='actor'&&x.publicMetadata?.isOwnerVisible===true&&(v.ownPublic.discard.includes(x.printing)||v.ownPublic.bench.some(b=>b?.printing===x.printing)));
+  const get=(name)=>eligible.find(x=>x.publicMetadata.sourceAttack===name);
+  let c=null;
+  if(gx&&n>=1&&v.globalTurn<=2&&v.opponentPublic.handCount>=3)c=get('Horror House-GX');
+  if(!c&&n>=3)c=get('Night Watch');
+  if(!c&&n>=2&&v.opponentPublic.handCount>0)c=get('Poltergeist');
+  if(!c&&gx&&n>=1&&v.globalTurn<=4)c=get('Horror House-GX');
+  if(c)return {decision:{kind:'select-choice',token:c.token},reason:'A22_PERFECTION_REAL_DONOR_ATTACK'};
+ }
+ if(p?.promptType==='ConfirmPrompt'&&p.source?.classification==='actor-choice'&&has(src,'Powerglass')){
+  const yes=p.choices.find(x=>x.kind==='confirm'&&x.label==='Yes');if(yes)return {decision:{kind:'select-choice',token:yes.token},reason:'A22_CONFIRM_POWERGLASS'};
+ }
+ return null;
+}
+function engineRecovery(v,p){
+ const m=p?.publicMetadata;
+ if(!p||p.actingSeat!==v.actorSeat||!Array.isArray(p.choices))return null;
+ if(p.promptType==='ChoosePrizePrompt'&&m?.selectionType==='prize-slots'&&m.ownerSeat==='actor'&&m.isOwnerVisible===false){
+  const cs=p.choices.filter(x=>x.kind==='prize'&&x.publicMetadata?.ownerSeat==='actor').slice(0,m.requiredCount);
+  if(cs.length===m.requiredCount&&cs.length>0)return choices(cs,'A22_TAKE_OWN_PRIZES_FIXED_ORDER');
+ }
+ if(p.promptType==='ChoosePokemonPrompt'&&m?.selectionType==='pokemon'&&p.source?.sourceKind==='engine'&&m.minimumCount===1&&m.maximumCount===1&&!v.ownPublic?.active){
+  const cs=p.choices.filter(x=>x.kind==='pokemon'&&x.publicMetadata?.ownerSeat==='actor'&&x.publicMetadata?.targetZone==='bench');
+  const rank=c=>{const b=v.ownPublic.bench[c.publicMetadata.benchIndex];if(!b)return -1;return 30*pEnergy(v,b)+(attacker(b.printing)?50:0)+(has(b.printing,'Latias ex')?10:0);};
+  cs.sort((a,b)=>rank(b)-rank(a));return choices(cs.slice(0,1),'A22_PROMOTE_FUNDED_ATTACKER');
+ }
+ return null;
+}
+function engineSetupRoot(v,items){
+ const own=v.ownPublic,active=own.active;
+ const evolve=items.find(x=>x.kind==='play-card'&&x.publicMetadata?.cardType==='pokemon'&&has(x.actorPrinting,'Dusclops')&&has(x.targetPrinting,'Duskull'));
+ if(evolve)return action(evolve,'A22_EVOLVE_CURSED_BLAST_BASE');
+ // Prioritize the existing one-of pair, rather than add multiple competing
+ // three-Prize attackers to the bench.
+ if(openBench(own)>0){
+  for(const name of ['Solrock','Lunatone']){
+   if(!boardHas(v,name)&&(handHas(v,'Path to the Peak')||boardHas(v,name==='Solrock'?'Lunatone':'Solrock'))){
+    const b=benchPlay(items,name);if(b)return action(b,'A22_BUILD_NEW_MOON_PAIR');
+   }
+  }
+  if(mewtwo(active.printing)&&!donor(v,'Trevenant & Dusknoir-GX')&&pEnergy(v,active)>=2){
+   const b=benchPlay(items,'Trevenant & Dusknoir-GX');if(b)return action(b,'A22_BENCH_NIGHT_WATCH_DONOR');
+  }
+ }
+ const comp=item(items,'Battle Compressor');
+ if(comp&&usefulCompressor(v))return action(comp,'A22_COMPRESSOR_TO_ENABLE_CORE_ATTACK_LINE');
+ const bag=item(items,'Adventure Bag');
+ if(bag&&attacker(active.printing)&&active.tools?.length===0&&!handHas(v,'Powerglass')&&(reserveBasic(v)===false||handHas(v,'Battle Compressor')))return action(bag,'A22_BAG_FOR_POWERGLASS');
+ const glass=items.find(x=>x.kind==='play-card'&&has(x.actorPrinting,'Powerglass')&&x.publicMetadata?.targetZone==='active'&&x.targetPrinting===active.printing);
+ if(glass&&attacker(active.printing)&&pEnergy(v,active)<(gengar(active.printing)?2:3)&&!reserveBasic(v))return action(glass,'A22_ATTACH_GLASS_BEFORE_ATTACK');
+ const path=item(items,'Path to the Peak');
+ if(path&&(hasPair(v)||gengar(active.printing)||isTrev(active.printing))&&!own.stadium?.some(x=>has(x,'Path to the Peak'))&&!v.opponentPublic.stadium?.some(x=>has(x,'Path to the Peak')))return action(path,'A22_PATH_WITHOUT_SELF_LOCKING_ATTACKER');
+ const ace=item(items,'Ace Trainer');
+ if(ace&&own.prizeCount>v.opponentPublic.prizeCount&&v.ownTurnResources.supporterPlayedTurn!==v.globalTurn&&(v.opponentPublic.handCount>3||v.ownHand.length<=4))return action(ace,'A22_ACE_FROM_ACTUAL_PRIZE_DEFICIT');
+ return null;
+}
+
 function preRoot(v,items){
  const own=v.ownPublic,active=own.active;
  
@@ -86,7 +178,7 @@ function preRoot(v,items){
  }
  const draw=items.find(x=>x.kind==='use-ability'&&x.publicMetadata?.abilityName==='Farewell Letter'&&x.publicMetadata.sourceZone==='bench'&&x.publicMetadata.sourceSeat==='actor');
  if(draw&&own.deckCount>1&&(v.ownHand.length<=5||openBench(own)<2))return action(draw,'A22_FAREWELL_LETTER_DRAW_AND_FREE_BENCH');
- return null;
+ return engineSetupRoot(v,items);
 }
 function fallbackRoot(v,items){
  const own=v.ownPublic,active=own.active,early=v.globalTurn<=4;
@@ -132,9 +224,11 @@ function fallbackRoot(v,items){
  return action(items.find(x=>x.kind==='pass'),'A22_DEV_PASS_NO_SUPPORTED_PRODUCTIVE_ACTION');
 }
 function openingDecision(request,stage){
- const v=request?.observation;if(!native(v))return null;
- if(v.decisionKind==='owner-prompt')return stage==='before'?(findBenchSearch(v,request.prompt)??findFog(v,request.prompt)):null;
+ const v=request?.observation;
+ if(stage==='before'&&v?.decisionKind==='owner-prompt'){const recovery=engineRecovery(v,request.prompt);if(recovery)return recovery;}
+ if(!native(v))return null;
+ if(v.decisionKind==='owner-prompt')return stage==='before'?(resourcePrompt(v,request.prompt)??findBenchSearch(v,request.prompt)??findFog(v,request.prompt)):null;
  if(v.decisionKind!=='owner-root'||request.prompt!==null||!Array.isArray(request.actionFrontier?.items))return null;
  return stage==='before'?preRoot(v,request.actionFrontier.items):fallbackRoot(v,request.actionFrontier.items);
 }
-module.exports={openingDecision,findBenchSearch,findFog};
+module.exports={openingDecision,findBenchSearch,findFog,compressorTargets,resourcePrompt,engineSetupRoot};

@@ -179,7 +179,7 @@ function chooseRoot(view,frontier) {
         Number.isSafeInteger(p.own.prizeCount) &&
         p.opp.prizeCount < p.own.prizeCount &&
         Number.isSafeInteger(p.opp.handCount) && p.opp.handCount>3 &&
-        view.ownTurnResources?.supporterPlayedTurn===0) {
+        view.ownTurnResources?.supporterPlayedTurn!==view.globalTurn) {
       const ace=items.find(x=>cardAction(x,'Ace Trainer'));
       if (ace) return choose(ace,'ACE_TRAINER_POST_CURSE_PRE_ATTACK');
     }
@@ -227,7 +227,7 @@ function chooseLockedBoardSetup(view,items,p) {
   // evolution and ordinary retreat actions from the native frontier.
   if(!p || p.activeDus || !Array.isArray(items) ||
      !p.active || !Array.isArray(p.own.bench))return null;
-  const own=p.own,used=view.ownTurnResources?.energyPlayedTurn===0;
+  const own=p.own,used=view.ownTurnResources?.energyPlayedTurn!==view.globalTurn;
   const bench=own.bench.map((s,i)=>({s,i})).filter(x=>!!x.s);
   const haveRoom=bench.length<5;
   const next=(x,reason)=>x?{decision:{kind:'select-action',token:x.token},reason}:null;
@@ -426,7 +426,7 @@ function chooseEarlyResourceAction(view,items) {
         has(x,'Tool Jammer') || has(x,'Forest Seal Stone') ||
         has(x,'Secret Box'));
       if(!protectedHand && requiresPsychic &&
-         view.ownTurnResources?.supporterPlayedTurn===0) {
+         view.ownTurnResources?.supporterPlayedTurn!==view.globalTurn) {
         const lillie=items.find(x=>cardAction(x,"Lillie's Determination"));
         if(lillie)return {decision:{kind:'select-action',token:lillie.token},
           reason:'LILLIE_DRAW_TO_FIND_MISSING_PSYCHIC'};
@@ -482,7 +482,7 @@ function chooseFogCrystalSearch(view,prompt) {
 function chooseActivePsychicAttachment(view,items,lockedDusclops=false) {
   const own=view?.ownPublic,active=own?.active;
   if (!active || !Array.isArray(items) ||
-      view.ownTurnResources?.energyPlayedTurn!==0) return null;
+      view.ownTurnResources?.energyPlayedTurn===view.globalTurn) return null;
   const opening=(has(active.printing,'Gengar & Mimikyu-GX') ||
      has(active.printing,'Mewtwo & Mew-GX')) &&
      Number.isSafeInteger(view.globalTurn) && view.globalTurn<=4 &&
