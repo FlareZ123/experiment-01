@@ -928,29 +928,18 @@ function choosePokemonRecipient(view, prompt, audit) {
 
   let ranked;
   if (effectName === 'Guzma' && actorChoices.length > 0) {
+    // The gust has already resolved. Own switch is mandatory even if none
+    // of the eligible Pokemon can attack. Never abstain just for no damage.
     const target = view.opponentPublic.active;
-    ranked = actorChoices.map(row => {
-      const attack = bestAttackForSlot(row.target.slot, view, target);
-      if (!attack) return { ...row, score: -Infinity };
-      const liability = prizeLiability(row.target.slot);
-      const lethal = attack.damage !== null &&
-        attack.damage >= Math.max(0, target.hp - target.damage);
-      return {
-        ...row,
-        score: attack.score + (lethal ? 100000 : 0) - liability * 2000
-      };
-    });
+    ranked = actorChoices.map(row => ({
+      ...row, score: guzmaPair(view,row.target.index,target,null).score
+    }));
   } else if (effectName === 'Guzma' && opponentChoices.length > 0) {
-    const attacker = view.ownPublic.active;
-    ranked = opponentChoices.map(row => {
-      const attack = bestAttackForSlot(attacker, view, row.target.slot);
-      const liability = prizeLiability(row.target.slot);
-      return {
-        ...row,
-        score: (attack?.score ?? -1000) + liability * 1200 -
-          Math.max(0, row.target.slot.hp - row.target.slot.damage)
-      };
-    });
+    // Gust and own switch form one coupled decision. Score the best legal
+    // incoming own attacker for every prospective opponent target.
+    ranked = opponentChoices.map(row => ({
+      ...row, score: guzmaTargetPlan(view,row.target.slot,row.target.index).score
+    }));
   } else {
     ranked = actorChoices.map(row => {
       const slot = row.target.slot;
@@ -1696,14 +1685,46 @@ function hasStadiumRemovalTarget(view) {
     hasName(name, 'Wondrous Labyrinth'));
 }
 
+function guzmaPair(view, ownIndex, target, opponentIndex) {
+  const active=view.ownPublic.active;
+  const incoming=ownIndex===null?active:view.ownPublic.bench[ownIndex];
+  if(!incoming||!target)return {score:-Infinity,prizes:0,attack:null};
+  const own=ownIndex===null?view.ownPublic:{...view.ownPublic,active:incoming,
+    bench:view.ownPublic.bench.map((slot,i)=>i===ownIndex?active:slot)};
+  const opp=opponentIndex===null?view.opponentPublic:{...view.opponentPublic,active:target,
+    bench:view.opponentPublic.bench.map((slot,i)=>i===opponentIndex?view.opponentPublic.active:slot)};
+  const after={...view,ownPublic:own,opponentPublic:opp};
+  const attack=bestAttackForSlot(incoming,after,target);
+  const remaining=Math.max(0,target.hp-target.damage);
+  const lethal=attack?.damage!==null && Number.isFinite(attack?.damage) &&
+    attack.damage>=remaining;
+  const prizes=lethal?Math.min(view.ownPublic.prizeCount,prizeLiability(target)):0;
+  // Preserve the existing preference for a lower-liability attacker if
+  // both can score the same KO. If forced to switch without an attack,
+  // choose a durable low-liability pivot rather than abort the game.
+  const score=attack ? attack.score+(lethal?100000+prizes*10000:0)-
+    prizeLiability(incoming)*2000 : -5000-prizeLiability(incoming)*100+
+    Math.max(0,incoming.hp-incoming.damage)+slotEnergyCount(incoming)*100;
+  return {score,prizes,attack};
+}
+
+function guzmaTargetPlan(view,target,opponentIndex) {
+  const incoming=view.ownPublic.bench.flatMap((slot,i)=>slot?[i]:[]);
+  if(incoming.length===0)incoming.push(null);
+  return incoming.map(i=>guzmaPair(view,i,target,opponentIndex))
+    .sort((a,b)=>b.prizes-a.prizes||b.score-a.score)[0];
+}
+
 function canGuzmaForAttack(view) {
   const active = view.ownPublic.active;
-  if (!active || !view.opponentPublic.active) return false;
-  return view.opponentPublic.bench.some(slot => {
-    if (!slot) return false;
-    const attack = bestAttackForSlot(active, view, slot);
-    return attack && attack.damage >= Math.max(0, slot.hp - slot.damage);
-  });
+  const currentTarget=view.opponentPublic.active;
+  if (!active || !currentTarget) return false;
+  const baseline=guzmaPair(view,null,currentTarget,null);
+  // Only spend this scarce Supporter for a higher immediate Prize count
+  // than the direct active attack. Unknown retreat-back paths are not
+  // counted as legal attacks after the forced switch.
+  return view.opponentPublic.bench.some((slot,i)=>slot &&
+    guzmaTargetPlan(view,slot,i).prizes>baseline.prizes);
 }
 
 function scoreTrainerPlay(item, view, receipt) {

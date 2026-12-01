@@ -1705,3 +1705,32 @@ test('forced engine promotion chooses the powered VMAX over an unfunded Bench',(
     underworldDecisions(req,{kind:'select-choices',tokens:['bench-1']});
   }
 });
+
+
+test('Guzma considers mandatory incoming attacker and never aborts an unfunded forced switch',()=>{
+  const vmax=energy=>pokemon({printing:'Shadow Rider Calyrex VMAX CRE',name:'Shadow Rider Calyrex VMAX',
+    hp:320,subtypes:['VMAX'],energies:Array(energy).fill('Psychic Energy SVE'),
+    attacks:[attack('Max Geist',['Colorless','Colorless','Colorless'],'10+')]});
+  const latias=pokemon({printing:'Latias ex SSP',name:'Latias ex',hp:210,
+    energies:['Psychic Energy SVE'],attacks:[attack('Eon Blade',['Psychic','Psychic','Colorless'],200)]});
+  const damaged=pokemon({printing:'Shadow Rider Calyrex V CRE',name:'Shadow Rider Calyrex V',
+    hp:210,damage:150,subtypes:['Basic','V']});
+  const tank=pokemon({printing:'Trevenant & Dusknoir-GX SMP',name:'Trevenant & Dusknoir-GX',hp:270});
+  for(const seat of [0,1]){
+    const active=vmax(3);
+    const mk=bench=>observation(seat,{active,bench,opponentActive:tank,
+      opponentBench:[damaged],ownHand:['Guzma BUS']});
+    const guzma={token:'guzma',kind:'play-card',actorPrinting:'Guzma BUS',
+      publicMetadata:{cardType:'supporter',handIndex:0,isOwnerVisible:true}};
+    const max={token:'max',kind:'attack',actorPrinting:active.printing,attackName:'Max Geist',
+      publicMetadata:{attackCostPayable:true}};
+    const actions=[guzma,max,{token:'pass',kind:'pass'}];
+    underworldDecisions(request(seat,mk([latias,vmax(0)]),{actions}),{kind:'select-action',token:'max'});
+    underworldDecisions(request(seat,mk([latias,vmax(3)]),{actions}),{kind:'select-action',token:'guzma'});
+    const forced=pokemonPrompt(seat,mk([latias,vmax(0)]),[
+      {token:'latias',index:0,printing:latias.printing},
+      {token:'vmax',index:1,printing:active.printing}
+    ]);
+    underworldDecisions(forced,{kind:'select-choices',tokens:['latias']});
+  }
+});
