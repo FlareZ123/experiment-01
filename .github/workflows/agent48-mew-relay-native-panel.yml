@@ -24,7 +24,7 @@ on:
         required: true
         default: 'false'
         type: choice
-        options: ['false', 'true', 'v2', 'v3', 'v4', 'v5', 'v6']
+        options: ['false', 'true', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7']
       thorns_pilot:
         description: Enable native Iron Thorns opponent pilot on ranks 6/24/29 (v2 mill; v3 backup; v4 gust conversion and deck race)
         required: true
