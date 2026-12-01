@@ -529,11 +529,11 @@ module.exports={planJointKnownTurn,verifyPostPowerProjection};
 
 return module.exports;})();
 (function rank26(module){
-  const POLICY_VERSION='agent21-rank26-native-development-v5';
+  const POLICY_VERSION='agent21-rank26-native-development-v6';
   const VERSION=POLICY_VERSION;
   const SOURCE_RANK=26, SOURCE_LIST_BLOB_SHA1='ae773f6201d7aa69d31914dbfee66f3fba692200';
   const ENGINE_PIN='a9905a76a6c4103ba4b6cb9a49e86bad795c5c05';
-  const PROTOCOL_BLOB='cb00d214f0a982c171d6559d2ceab097aa2e68d4';
+  const PROTOCOL_BLOB='73096bffbc1249d16a7818aa6410edfecc1b80a7';
   // Name matching is limited to the exact rank26 roster, including native Koko name aliases.
   const P={M:/^Meloetta ex\b/i,K:/^Tapu Koko (?:[◇♢♦]|Prism Star)(?:\s|$)/i,U:/^Unown\b/i,E:/^Exeggcute\b/i,B:/^Bunnelby\b/i,S:/^Squawkabilly ex\b/i,C:/^Crobat V\b/i,D:/^Dedenne[- ]GX\b/i,L:/^(?:Basic )?Lightning Energy\b/i,DCE:/^Double Colorless Energy\b/i,TM:/^Technical Machine: Crisis Punch\b/i,R:/^Risky Ruins\b/i, QB:/^Quick Ball\b/i,VIP:/^Battle VIP Pass\b/i,BC:/^Battle Compressor\b/i,DP:/^Damage Pump\b/i,MAIL:/^Trainers' Mail\b/i,PAD:/^Order Pad\b/i,HB:/^Hisuian Heavy Ball\b/i,BI:/^Bicycle\b/i,RC:/^Rescue Carrier\b/i,TK:/^Redeemable Ticket\b/i,COL:/^Canceling Cologne\b/i,NAV:/^Stadium Nav\b/i,ROPE:/^Escape Rope\b/i,DM:/^Dowsing Machine\b/i,CC:/^Counter Catcher\b/i,RED:/^Special Red Card\b/i,FSS:/^Forest Seal Stone\b/i,FLOAT:/^Float Stone\b/i,CAR:/^Carmine\b/i,IONO:/^Iono\b/i};
   const BASIC=new Set(['M','K','U','E','B','S','C','D']);
@@ -726,7 +726,7 @@ return module.exports;})();
     return 220+Math.min(360,Math.round(value/3))-penalty;
   }
   const setupPriority={U:100,B:90,E:80,M:70,C:60,D:50,S:40,K:30};
-  // Squawk's first-turn ability does not require bench entry. Starting it
+  // Squawk's first-turn ability works without bench entry. Starting it
   // preserves Unown's bench draw and Ruins placement, and costs only one
   // retreat rather than Bunnelby's two. Never infer the opponent's hidden setup.
   const sourceStarterScore=(k,o)=>o.turnSeat===o.actorSeat&&k==='S'?120:setupPriority[k];
