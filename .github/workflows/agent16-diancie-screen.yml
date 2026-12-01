@@ -13,14 +13,15 @@ jobs:
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
+      - run: git submodule update --init --depth=1 vendor/twinleaf
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-      - run: npm ci
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: npm ci --no-audit --no-fund
         working-directory: vendor/twinleaf/ptcg-server
-      - run: npm run build
+      - run: npm run compile
         working-directory: vendor/twinleaf/ptcg-server
       - run: node --test tests/2026-12/agent16-diancie-pilot.test.cjs
       - run: node simulation/twinleaf/2026-12/agent16-diancie-screen.cjs ${{ matrix.rank }}
