@@ -148,6 +148,8 @@ for(const seat of [0,1]){
       owner.id=101+seat;opponent.id=202-seat;
       owner.active.cards.push(card('Meloetta ex SV11B'));
       opponent.active.cards.push(card('Shadow Rider Calyrex V CRE'));
+      owner.bench=Array.from({length:5},()=>new owner.active.constructor());
+      opponent.bench=Array.from({length:5},()=>new opponent.active.constructor());
       owner.bench[0].cards.push(card('Bunnelby PRC'));
       owner.bench[1].cards.push(card('Unown AOR'));
       owner.active.damage=20;owner.bench[0].damage=50;owner.bench[1].damage=50;
