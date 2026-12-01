@@ -1341,6 +1341,32 @@ function choosePrompt(view, prompt, receipt) {
     return abstain('UNTRUSTED_PROMPT');
   }
   if (prompt.source.sourceKind === 'engine') {
+    // A native KO prize selection occurs in ATTACK=3, not SETUP=1.
+    // The host exposes only opaque own-Prize slot indices, never identities.
+    if (prompt.promptType === 'ChoosePrizePrompt') {
+      const m = prompt.publicMetadata;
+      const n = m?.requiredCount;
+      if (view.phase !== 3 || prompt.description !== 'CHOOSE_PRIZE_CARD' ||
+          prompt.source.effectName !== 'CHOOSE_PRIZE_CARD' ||
+          prompt.source.sourcePrinting !== null ||
+          m?.selectionType !== 'prize-slots' || m.ownerSeat !== 'actor' ||
+          m.sourceZone !== 'prizes' || m.isOwnerVisible !== false ||
+          m.allowCancel !== false ||
+          !Number.isSafeInteger(m.count) || m.count < 1 || m.count > 6 ||
+          !Number.isSafeInteger(n) || n < 1 || n > m.count ||
+          prompt.choices.length < n ||
+          !prompt.choices.every(c => c.kind === 'prize' &&
+            c.publicMetadata?.ownerSeat === 'actor' &&
+            c.publicMetadata?.sourceZone === 'prizes' &&
+            c.publicMetadata?.isOwnerVisible === false &&
+            Number.isSafeInteger(c.publicMetadata?.selectionIndex) &&
+            c.publicMetadata.selectionIndex >= 0 &&
+            c.publicMetadata.selectionIndex < m.count) ||
+          new Set(prompt.choices.map(c => c.publicMetadata.selectionIndex)).size !== prompt.choices.length) {
+        return abstain('UNSUPPORTED_PRIZE_SELECTION');
+      }
+      return choosePrizeSlots(prompt);
+    }
     return chooseEngineSetupPrompt(view, prompt);
   }
   if (prompt.source.sourceKind !== 'card-effect') {

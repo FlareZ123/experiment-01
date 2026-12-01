@@ -1637,3 +1637,28 @@ for(const config of PROFILE_CONFIGS)for(const seat of [0,1])test('Wonder Tag acc
   const future=cardPrompt(seat,base,{sourcePrinting:'Tapu Lele-GX GRI',effectName:'Tapu Lele-GX',printings:['Iono PAL','Guzma BUS'],minimumCount:0});
   assert.deepEqual(evaluate(future,config).tokens,['card-1']);
 });
+
+
+// Native developmental run 46558266529 stopped at this ordinary engine
+// transition in both seats. Cover single and multi-Prize KOs, opaque slots,
+// noncanonical frontier order, and rejection outside the attack phase.
+test('native engine KO prize selection continues both candidate workers', () => {
+  for (const seat of [0,1]) for (const requiredCount of [1,2,3]) {
+    const choices = [2,0,1].map(selectionIndex => ({
+      kind:'prize', token:'prize-'+selectionIndex,
+      label:'Your Prize slot '+(selectionIndex+1),
+      publicMetadata:{selectionIndex, selectedCount:1, sourceZone:'prizes',
+        ownerSeat:'actor', isOwnerVisible:false, requiredCount}
+    }));
+    const publicMetadata={count:3, requiredCount, allowCancel:false, isSecret:false,
+      sourceZone:'prizes', ownerSeat:'actor', isOwnerVisible:false, selectionType:'prize-slots'};
+    const make = extra => engineSetupRequest(seat,{
+      promptType:'ChoosePrizePrompt', description:'CHOOSE_PRIZE_CARD',
+      choices, publicMetadata, phase:3, ...extra
+    });
+    underworldDecisions(make({}),{kind:'select-choices',
+      tokens:Array.from({length:requiredCount},(_,i)=>'prize-'+i)});
+    underworldDecisions(make({phase:1}),{kind:'abstain',reasonCode:'UNSUPPORTED_PRIZE_SELECTION'});
+    underworldDecisions(make({effectName:'NOT_CHOOSE_PRIZE_CARD'}),{kind:'abstain',reasonCode:'UNSUPPORTED_PRIZE_SELECTION'});
+  }
+});

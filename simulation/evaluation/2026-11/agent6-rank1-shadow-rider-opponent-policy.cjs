@@ -1437,11 +1437,37 @@ function promptDecision(request) {
   }
 
   if (prompt.promptType === 'ChoosePrizePrompt') {
-    setPolicyAuditRule('CHOOSE_PRIZE_LOWEST_CHOICE_INDEX', 'CHOICE_INDEX_ASC');
-    const choice = choices.filter(row => row.kind === 'prize')
-      .sort((a, b) =>
-        (a.publicMetadata?.choiceIndex ?? 0) - (b.publicMetadata?.choiceIndex ?? 0))[0];
-    return choice ? { kind: 'select-choice', token: choice.token } :
+    setPolicyAuditRule('CHOOSE_PRIZE_LOWEST_CHOICE_INDEX', 'SELECTION_INDEX_ASC');
+    const n = metadata.requiredCount;
+    const valid = metadata.selectionType === 'prize-slots' &&
+      Number.isSafeInteger(n) && n >= 0 &&
+      Number.isSafeInteger(metadata.count) && metadata.count >= n && metadata.count <= 6;
+    if (!valid) return { kind: 'abstain', reasonCode: 'NO_VISIBLE_PRIZE_SLOT' };
+    if (prompt.source.sourceKind === 'engine' &&
+        (observation.phase !== 3 || prompt.description !== 'CHOOSE_PRIZE_CARD' ||
+         prompt.source.effectName !== 'CHOOSE_PRIZE_CARD' ||
+         prompt.source.sourcePrinting !== null || metadata.ownerSeat !== 'actor' ||
+         metadata.sourceZone !== 'prizes' || metadata.isOwnerVisible !== false ||
+         metadata.allowCancel !== false || n < 1)) {
+      return { kind: 'abstain', reasonCode: 'NO_VISIBLE_PRIZE_SLOT' };
+    }
+    if (n === 0) {
+      const empty = choices.find(c => c.kind === 'empty-selection');
+      return empty ? { kind: 'select-choice', token: empty.token } :
+        { kind: 'abstain', reasonCode: 'NO_VISIBLE_PRIZE_SLOT' };
+    }
+    const selected = choices.filter(row => row.kind === 'prize' &&
+      row.publicMetadata?.ownerSeat === metadata.ownerSeat &&
+      row.publicMetadata?.sourceZone === 'prizes' &&
+      row.publicMetadata?.isOwnerVisible === false &&
+      Number.isSafeInteger(row.publicMetadata?.selectionIndex) &&
+      row.publicMetadata.selectionIndex >= 0 &&
+      row.publicMetadata.selectionIndex < metadata.count)
+      .sort((a,b) => a.publicMetadata.selectionIndex - b.publicMetadata.selectionIndex)
+      .slice(0,n);
+    return selected.length === n &&
+      new Set(selected.map(c => c.publicMetadata.selectionIndex)).size === n ?
+      { kind: 'select-choices', tokens: selected.map(c => c.token) } :
       { kind: 'abstain', reasonCode: 'NO_VISIBLE_PRIZE_SLOT' };
   }
 

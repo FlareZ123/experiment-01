@@ -2924,3 +2924,23 @@ test('a live Wobbuffet lock declines an already-open Radiant confirmation', () =
     kind: 'select-choice', token: 'no'
   });
 });
+
+
+test('rank1 native KO takes the exact opaque Prize count via multi-selection', () => {
+  for (const seat of [0,1]) for (const requiredCount of [1,2,3]) {
+    const choices=[2,0,1].map(selectionIndex => ({
+      kind:'prize', token:'prize-'+selectionIndex,
+      label:'Your Prize slot '+(selectionIndex+1),
+      publicMetadata:{selectionIndex, selectedCount:1, sourceZone:'prizes',
+        ownerSeat:'actor', isOwnerVisible:false, requiredCount}
+    }));
+    const make=phase=>promptRequest({seat, promptType:'ChoosePrizePrompt',
+      description:'CHOOSE_PRIZE_CARD', source:actorChoiceSource(null,'CHOOSE_PRIZE_CARD'),
+      choices, publicMetadata:{count:3,requiredCount,allowCancel:false,isSecret:false,
+        sourceZone:'prizes',ownerSeat:'actor',isOwnerVisible:false,selectionType:'prize-slots'},
+      observation:{phase,ownPublic:player({prizeCount:3})}});
+    assert.deepEqual(checkedDecision(make(3),seat),{kind:'select-choices',
+      tokens:Array.from({length:requiredCount},(_,i)=>'prize-'+i)});
+    assert.deepEqual(checkedDecision(make(1),seat),{kind:'abstain',reasonCode:'NO_VISIBLE_PRIZE_SLOT'});
+  }
+});
