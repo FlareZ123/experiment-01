@@ -11,6 +11,7 @@ const pressureV3=require('./agent48-opening-pressure-v3.cjs');
 const {installThornsPilot}=require('./agent48-native-thorns-pilot.cjs');
 const {installThornsPilot:installThornsPilotV2}=require('./agent48-native-thorns-pilot-v2.cjs');
 const {installThornsPilot:installThornsPilotV3}=require('./agent48-native-thorns-pilot-v3.cjs');
+const {installThornsPilot:installThornsPilotV4}=require('./agent48-native-thorns-pilot-v4.cjs');
 const {installEnginePilot}=require('./agent48-shadow-rider-engine-pilot.cjs');
 const {installWallEndurancePilot}=require('./agent48-wall-endurance-pilot.cjs');
 const {installWallClosurePilot}=require('./agent48-wall-closure-pilot.cjs');
@@ -100,7 +101,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
           if(['v4','v5','v6'].includes(policyName))engineAudit=installEnginePilot(agents[seat],seat,candidate.cardIds);
           if(['v5','v6'].includes(policyName))enduranceAudit=installWallEndurancePilot(agents[seat],seat);
           if(policyName==='v6')closureAudit=installWallClosurePilot(agents[seat],seat,candidate.cardIds);
-          if(thornsPilot&&[6,24,29].includes(rank))thornsAudit=(thornsPilot==='v3'?installThornsPilotV3:thornsPilot==='v2'?installThornsPilotV2:installThornsPilot)(agents[1-seat],1-seat);
+          if(thornsPilot&&[6,24,29].includes(rank))thornsAudit=(thornsPilot==='v4'?installThornsPilotV4:thornsPilot==='v3'?installThornsPilotV3:thornsPilot==='v2'?installThornsPilotV2:installThornsPilot)(agents[1-seat],1-seat);
         }}:{})
       };
       const game=runMatch(opts);
@@ -139,6 +140,6 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
 if(require.main===module){
   const [rank,seed,seat,cap,arms,pressure,trace,thorns]=process.argv.slice(2);
   runPanel({rank:Number(rank||6),seed:Number(seed||20261130),seat:Number(seat||0),
-    maxActions:Number(cap||450),arms:arms?arms.split(','):Object.keys(files),pressurePolicy:pressure==='true'?'v1':['v1','v2','v3','v4','v5','v6'].includes(pressure)?pressure:false,captureTrace:trace!=='false',thornsPilot:['v2','v3'].includes(thorns)?thorns:thorns==='true'});
+    maxActions:Number(cap||450),arms:arms?arms.split(','):Object.keys(files),pressurePolicy:pressure==='true'?'v1':['v1','v2','v3','v4','v5','v6'].includes(pressure)?pressure:false,captureTrace:trace!=='false',thornsPilot:['v2','v3','v4'].includes(thorns)?thorns:thorns==='true'});
 }
 module.exports={runPanel};

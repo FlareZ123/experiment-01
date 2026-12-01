@@ -26,11 +26,11 @@ on:
         type: choice
         options: ['false', 'true', 'v2', 'v3', 'v4', 'v5', 'v6']
       thorns_pilot:
-        description: Enable native Iron Thorns opponent pilot on ranks 6/24/29 (v2 adds mill loop; v3 adds backup access)
+        description: Enable native Iron Thorns opponent pilot on ranks 6/24/29 (v2 mill; v3 backup; v4 gust conversion and deck race)
         required: true
         default: 'false'
         type: choice
-        options: ['true', 'false', 'v2', 'v3']
+        options: ['true', 'false', 'v2', 'v3', 'v4']
       full_trace:
         description: Preserve complete synthetic native traces
         required: true
@@ -63,6 +63,8 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npm run compile
+      - name: Thorns v4 pure tactical regressions
+        run: node --test tests/agent48-thorns-v4.test.cjs
       - name: Play bounded synthetic source games and save complete diagnostic traces
         env:
           RANK: ${{ inputs.rank }}
