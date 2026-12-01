@@ -529,7 +529,7 @@ module.exports={planJointKnownTurn,verifyPostPowerProjection};
 
 return module.exports;})();
 (function rank26(module){
-  const POLICY_VERSION='agent21-rank26-native-development-v9';
+  const POLICY_VERSION='agent21-rank26-native-development-v10';
   const VERSION=POLICY_VERSION;
   const SOURCE_RANK=26, SOURCE_LIST_BLOB_SHA1='ae773f6201d7aa69d31914dbfee66f3fba692200';
   const ENGINE_PIN='a9905a76a6c4103ba4b6cb9a49e86bad795c5c05';
@@ -712,6 +712,7 @@ return module.exports;})();
     // Permanent loss of a sole physical key is not compensated by a speculative draw.
     if((has(h,'M')&&!m)||(has(h,'DCE')&&!board(o).some(x=>has(x.p.energies,'DCE')))||
       (has(h,'K')&&!k&&!(m&&has(m.p.energies,'L'))))return -Infinity;
+    if(recoveryMode(o)&&h.length<=5&&!has(h,'DCE')&&!has(h,'M')&&!has(h,'K')&&own(o).deckCount>=6)return 360+20*Math.max(0,6-h.length);
     const inv=acquisitionInventory(o);
     if(!inv)return h.length<=3&&!h.some(x=>['TM','DP','RC'].includes(kind(x)))?350:-Infinity;
     const needPumps=Math.max(0,Math.ceil((opp(o).prizeCount-1)/2));
@@ -765,7 +766,16 @@ return module.exports;})();
   }
   function needLightning(o){return !has(discard(o),'L')&&!board(o).some(x=>kind(x.p)==='M'&&has(x.p.energies,'L'));}
   function needEgg(o){return countBoard(o,'E')+n(hand(o),'E')<2;}
+  // Once an opponent has established another Pokemon, the certified first-turn
+  // singleton KO is unavailable. Convert stranded setup pieces into actual draws.
+  const recoveryMode=o=>slots(opp(o)).length>1&&opp(o).prizeCount>1;
+  const drawRoom=o=>benchRoom(o)>=(recoveryMode(o)?1:2);
   function discardValue(o,k){
+    if(recoveryMode(o)){
+      if(k==='VIP'&&find(o,'M')&&find(o,'K'))return 125;
+      if(k==='BC'&&has(discard(o),'L')&&countBoard(o,'E')>=2)return 95;
+      if(k==='DP'&&n(hand(o),'DP')>1)return 70;
+    }
     if(k==='E')return 120;
     if(k==='L'&&needLightning(o))return 115;
     if(k==='VIP'&&Number(o.globalTurn)>2)return 105;
@@ -787,8 +797,8 @@ return module.exports;})();
     if(k==='E'&&needEgg(o)&&(!fromDeckDirect||ruins(o)))return 180;
     if(k==='B'&&!find(o,'B')&&!has(hand(o),'B')&&!find(o,'M'))return 140;
     if(k==='U'&&countBoard(o,'U')+n(hand(o),'U')<2)return 100;
-    if(!fromDeckDirect&&k==='C'&&!find(o,'C')&&!has(hand(o),'C')&&hand(o).length<=4)return 165;
-    if(!fromDeckDirect&&k==='D'&&!find(o,'D')&&!has(hand(o),'D')&&hand(o).length<=3)return 145;
+    if(!fromDeckDirect&&k==='C'&&!find(o,'C')&&!has(hand(o),'C')&&hand(o).length<=(recoveryMode(o)?5:4))return 165;
+    if(!fromDeckDirect&&k==='D'&&!find(o,'D')&&!has(hand(o),'D')&&hand(o).length<=(recoveryMode(o)?5:3))return 145;
     if(!fromDeckDirect&&k==='S'&&!find(o,'S')&&!has(hand(o),'S')&&Number(o.globalTurn)<=2&&hand(o).length<=3)return 140;
     return 0;
   }
@@ -834,7 +844,7 @@ return module.exports;})();
       const ab=m.abilityName, s=source(a,o);
       if(ab==='Dance of the Ancients')return s&&kind(s)==='K'&&m.sourceZone==='bench'&&g?.zone==='bench'&&g.index!==m.sourceIndex&&!has(g.p.energies,'L')&&has(discard(o),'L')&&(has(g.p.energies,'DCE')||has(h,'DCE'))&&!lockLive(o)?1500:0;
       if(ab==='Propagation'&&k==='E'&&needEgg(o)&&room>0&&!lockLive(o))return 560;
-      if(ab==='Farewell Letter'&&s&&kind(s)==='U'&&m.sourceZone==='bench'&&energy(s)===0&&!arr(s.tools).length&&own(o).deckCount>0&&s.damage===0&&(h.length<=5||room===0))return 350;
+      if(ab==='Farewell Letter'&&s&&kind(s)==='U'&&m.sourceZone==='bench'&&energy(s)===0&&!arr(s.tools).length&&own(o).deckCount>0&&(s.damage===0||recoveryMode(o))&&(h.length<=5||room===0||recoveryMode(o)))return 350;
       if(ab==='Squawk and Seize'&&s&&kind(s)==='S'&&Number(o.globalTurn)<=2)return Math.max(0,resetValue(o,h,6));
       if(ab==='Star Alchemy'&&h.length<=5&&!own(o).publicTurnRestrictions?.vstarUsed&&!o.ownTurnResources?.vstarUsed)return 470;
       return 0;
@@ -851,9 +861,9 @@ return module.exports;})();
       if(room<=0)return 0;
       if(k==='M'&&!find(o,'M'))return 620;
       if(k==='K'&&!find(o,'K')&&!has(own(o).lostZone,'K')&&find(o,'M')&&find(o,'M').zone==='bench'&&has(discard(o),'L'))return 250;
-      if(k==='C'&&!find(o,'C')&&h.length<=5&&room>=2)return 530;
-      if(k==='D'&&!find(o,'D')&&room>=2)return Math.max(0,resetValue(o,h.filter((x,i)=>i!==m.handIndex),6));
-      if(k==='S'&&!find(o,'S')&&Number(o.globalTurn)<=2&&room>=2)return Math.max(0,resetValue(o,h.filter((x,i)=>i!==m.handIndex),6)-25);
+      if(k==='C'&&!find(o,'C')&&h.length<=6&&drawRoom(o))return 530;
+      if(k==='D'&&!find(o,'D')&&drawRoom(o))return Math.max(0,resetValue(o,h.filter((x,i)=>i!==m.handIndex),6));
+      if(k==='S'&&!find(o,'S')&&Number(o.globalTurn)<=2&&drawRoom(o))return Math.max(0,resetValue(o,h.filter((x,i)=>i!==m.handIndex),6)-25);
       if(k==='E'&&ruins(o)&&countBoard(o,'E')<2&&room>=2)return 190;
       if(k==='U'&&room>=2&&h.length<=5&&(!ruins(o)||countBoard(o,'U')<1))return 220;
       if(k==='B'&&!find(o,'B')&&!find(o,'M')&&room>=2)return 160;
@@ -867,6 +877,7 @@ return module.exports;})();
       // on later turns use Lightning if a separate Lightning is already
       // visible for Meloetta, or Meloetta has already been lost.
       const melo=find(o,'M'),meloLost=has(discard(o),'M')||has(own(o).lostZone,'M');
+      if(k==='DCE'&&kind(t)==='B'&&t===active&&energy(t)===0&&Number(o.globalTurn)>2&&recoveryMode(o))return 700;
       if(k==='DCE'&&!has(t.energies,'DCE')){
         if(kind(t)==='B'&&(melo||has(h,'M')||!meloLost))return 0;
         return 690;
@@ -878,6 +889,7 @@ return module.exports;})();
     }
     if(k==='TM'){
       const t=target(a,o);
+      if(recoveryMode(o))return 0; // the Tool expires at turn end; do not burn it without a legal attack
       return t&&['M','B'].includes(kind(t))&&!arr(t.tools).length&&
         (energy(t)>=2||opp(o).prizeCount===1)&&toolLive(o)?640:0;
     }
@@ -901,12 +913,12 @@ return module.exports;})();
       (!find(o,'M')&&!has(h,'M')&&available(o,'M')!==false)||
       (!find(o,'K')&&!has(h,'K')&&available(o,'K')!==false)||
       (h.length<=3&&['C','D','S','E','U'].some(k=>available(o,k)!==false&&basicScore(o,k)>0))||
-      (room>=2&&h.length<=5&&!find(o,'C')&&!has(h,'C')&&available(o,'C')!==false&&(!has(h,'DCE')||!has(h,'TM')))))return 570;
+      (drawRoom(o)&&h.length<=(recoveryMode(o)?6:5)&&!find(o,'C')&&!has(h,'C')&&available(o,'C')!==false&&(!has(h,'DCE')||!has(h,'TM')))))return 570;
     if(k==='VIP'&&Number(o.globalTurn)<=2&&room>0&&(
       (!find(o,'M')&&!has(h,'M')&&available(o,'M')!==false)||
       (!find(o,'K')&&!has(h,'K')&&available(o,'K')!==false)))return 600;
     if(k==='BI')return h.length<=4?400+Math.min(120,Math.round((expectedDrawValue(o,5-h.length)??0)/5)):0;
-    if(k==='MAIL'||k==='PAD')return h.length<=6?390:0;
+    if(k==='MAIL'||k==='PAD')return h.length<=6||recoveryMode(o)?390:0;
     if(k==='NAV')return !ruins(o)&&!has(h,'R')?480:0;
     if(k==='RC')return room>0&&has(discard(o),'E')&&needEgg(o)||room>=2&&has(discard(o),'U')&&h.length<=4?310:0;
     if(k==='DM')return h.filter(x=>discardValue(o,kind(x))>0).length>=2&&discard(o).some(x=>trainerScore(o,kind(x))>=175)?300:0;
@@ -914,7 +926,7 @@ return module.exports;})();
     if(k==='CC')return opp(o).prizeCount<own(o).prizeCount&&slots(opp(o)).length>1&&readyTarget(o)?.zone==='active'&&opp(o).prizeCount===1?1400:0;
     if(k==='RED')return opp(o).prizeCount<=3&&opp(o).handCount>3?120:0;
     if(k==='CAR')return own(o).deckCount>=5?Math.max(0,resetValue(o,h.filter((x,i)=>i!==m.handIndex),5)-30):0;
-    if(k==='IONO')return h.length<=3&&!h.some(x=>['DCE','K','M','TM','DP','RC'].includes(kind(x)))&&own(o).deckCount>=6?380:0;
+    if(k==='IONO')return ((h.length<=3&&!h.some(x=>['DCE','K','M','TM','DP','RC'].includes(kind(x))))||(recoveryMode(o)&&h.length>=5&&!has(h,'DCE')&&own(o).prizeCount>=3))&&own(o).deckCount>=6?380:0;
     return 0;
   }
 
