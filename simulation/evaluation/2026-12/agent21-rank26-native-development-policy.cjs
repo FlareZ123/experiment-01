@@ -529,7 +529,7 @@ module.exports={planJointKnownTurn,verifyPostPowerProjection};
 
 return module.exports;})();
 (function rank26(module){
-  const POLICY_VERSION='agent21-rank26-native-development-v6';
+  const POLICY_VERSION='agent21-rank26-native-development-v7';
   const VERSION=POLICY_VERSION;
   const SOURCE_RANK=26, SOURCE_LIST_BLOB_SHA1='ae773f6201d7aa69d31914dbfee66f3fba692200';
   const ENGINE_PIN='a9905a76a6c4103ba4b6cb9a49e86bad795c5c05';
@@ -663,6 +663,12 @@ return module.exports;})();
     // null means unknown; do not confuse an inconsistent K0 view with absence.
     return inv===null?null:inv.pool[k]>0;
   }
+  function needsPrizeBasic(o){
+    if(own(o).prizeCount<=0||benchRoom(o)<=0)return false;
+    const h=hand(o),inv=acquisitionInventory(o);
+    return ['M','K'].some(k=>!find(o,k)&&!has(h,k)&&!has(discard(o),k)&&!has(own(o).lostZone,k)&&
+      (inv===null||inv.status==='K1'?true:inv.pool[k]>0));
+  }
   function resourceNeeds(o,h=hand(o)){
     const b=board(o), m=find(o,'M'), k=find(o,'K'), a=own(o).active;
     const powered=m&&energy(m.p)>=3;
@@ -674,7 +680,7 @@ return module.exports;})();
     const eggs=Math.max(0,2-countBoard(o,'E')-n(h,'E')-n(discard(o),'E'));
     const sealLive=(!!find(o,'C')||has(h,'C'))&&!own(o).publicTurnRestrictions?.vstarUsed;
     const fss=sealLive?['FSS']:[];
-    const ball=benchRoom(o)>0?['QB','VIP']:[];
+    const ball=benchRoom(o)>0?['QB','VIP',...(needsPrizeBasic(o)?['HB']:[])]:[];
     const needs=[];
     const add=(keys,weight,count=1)=>{if(count>0)needs.push({keys,weight,count});};
     if(!hasM)add(['M',...ball],340);
@@ -793,6 +799,7 @@ return module.exports;})();
     if(k==='BC'&&needLightning(o))return 240;
     if(k==='QB'&&(!find(o,'M')&&!has(hand(o),'M')||!find(o,'K')&&!has(hand(o),'K')))return 225;
     if(k==='VIP'&&Number(o.globalTurn)<=2&&benchRoom(o)>=1)return 215;
+    if(k==='HB'&&needsPrizeBasic(o))return 205;
     if(k==='RC'&&(has(discard(o),'E')||has(discard(o),'U')))return 190;
     if(k==='DP'&&n(hand(o),'DP')<3&&opp(o).prizeCount>1)return 180;
     if(k==='ROPE'&&!has(hand(o),'ROPE')&&kind(own(o).active)!=='M')return 175;
@@ -884,7 +891,8 @@ return module.exports;})();
     }
     if(k==='R')return !ruins(o)&&!has(stadium(o),'R')?650:0;
     if(ITEM.has(k)&&!itemOpen(o))return 0;
-    if(k==='DP'||k==='HB'||k==='TK')return 0; // Damage Pump is selected only by a certified donation path; other two prompts remain unsupported.
+    if(k==='DP'||k==='TK')return 0; // Damage Pump only via certified donation path; Ticket unsupported.
+    if(k==='HB')return needsPrizeBasic(o)?555:0;
     if(k==='COL')return lockLive(o)&&g&&targetSpec(opp(o).active)&&(
       (g.zone==='bench'&&has(discard(o),'L')&&find(o,'K'))||suppression(g.p,'Debut Performance')===true||
       (terminalReady(o)&&opp(o).prizeCount>1))?1850:0;
@@ -1187,6 +1195,7 @@ return module.exports;})();
         return abstain('UNSUPPORTED_PROMPT_TYPE');
       }
       if((sk==='QB'||sk==='DM')&&z==='hand')return pick(p,c=>visible(c,'hand')?discardValue(o,kind(c)):0,{want:sk==='QB'?1:2});
+      if(sk==='HB'&&z==='prizes')return pick(p,c=>visible(c,'prizes')?basicScore(o,kind(c)):0,{want:1,allowEmpty:true});
       if(sk==='QB'&&z==='deck')return pick(p,c=>visible(c,'deck')?basicScore(o,kind(c)):0,{want:1,allowEmpty:true});
       if(sk==='VIP'&&z==='deck')return pick(p,c=>visible(c,'deck')?basicScore(o,kind(c),true):0,{want:Math.min(2,benchRoom(o)),allowEmpty:true});
       if(sk==='BC'&&z==='deck'){
