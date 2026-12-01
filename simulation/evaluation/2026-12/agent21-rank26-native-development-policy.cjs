@@ -529,7 +529,7 @@ module.exports={planJointKnownTurn,verifyPostPowerProjection};
 
 return module.exports;})();
 (function rank26(module){
-  const POLICY_VERSION='agent21-rank26-native-development-v4';
+  const POLICY_VERSION='agent21-rank26-native-development-v5';
   const VERSION=POLICY_VERSION;
   const SOURCE_RANK=26, SOURCE_LIST_BLOB_SHA1='ae773f6201d7aa69d31914dbfee66f3fba692200';
   const ENGINE_PIN='a9905a76a6c4103ba4b6cb9a49e86bad795c5c05';
@@ -619,9 +619,14 @@ return module.exports;})();
   // exchangeable unseen pool (deck + unrevealed Prizes), not guessed slots.
   function acquisitionInventory(o){
     const pool={...COPIES};
+    // Native evolutionPrintings includes the current Basic itself. Count
+    // the physical slot exactly once, not its duplicate display identity.
+    // Rank 26 is Basic-only; an unexpected evolution stack fails closed.
+    if(board(o).some(x=>arr(x.p.evolutionPrintings).length>1||
+       (arr(x.p.evolutionPrintings).length===1&&printing(x.p.evolutionPrintings[0])!==printing(x.p))))return null;
     const visibleCards=[...hand(o),...discard(o),...arr(own(o).lostZone),...arr(own(o).stadium),
       ...arr(own(o).resolvingSupporter),...arr(own(o).prizeSlots).filter(x=>typeof x?.printing==='string'),
-      ...board(o).flatMap(x=>[x.p,...arr(x.p.energies),...arr(x.p.tools),...arr(x.p.evolutionPrintings)])];
+      ...board(o).flatMap(x=>[x.p,...arr(x.p.energies),...arr(x.p.tools)])];
     for(const x of visibleCards){
       const k=kind(x);if(!k||--pool[k]<0)return null;
     }
@@ -721,6 +726,10 @@ return module.exports;})();
     return 220+Math.min(360,Math.round(value/3))-penalty;
   }
   const setupPriority={U:100,B:90,E:80,M:70,C:60,D:50,S:40,K:30};
+  // Squawk's first-turn ability does not require bench entry. Starting it
+  // preserves Unown's bench draw and Ruins placement, and costs only one
+  // retreat rather than Bunnelby's two. Never infer the opponent's hidden setup.
+  const sourceStarterScore=(k,o)=>o.turnSeat===o.actorSeat&&k==='S'?120:setupPriority[k];
   function setup(p,o){
     const m=meta(p),desc=p.description;
     if(desc==='GO_FIRST'&&m.selectionType==='confirm'){
@@ -733,18 +742,18 @@ return module.exports;})();
       return choices.length?chooseChoice(choices[0].c.token):abstain('NO_MULLIGAN_DRAW_OPTION');
     }
     if(desc!=='CHOOSE_STARTING_POKEMONS'||m.selectionType!=='card-combination'||![0,1].includes(m.minimumCount))return abstain('UNSUPPORTED_ENGINE_SETUP_PROMPT');
-    const choices=arr(p.choices).filter(c=>c.kind==='card'&&visible(c,'hand')&&BASIC.has(kind(c))).sort((a,b)=>setupPriority[kind(b)]-setupPriority[kind(a)]||meta(a).selectionIndex-meta(b).selectionIndex);
+    const choices=arr(p.choices).filter(c=>c.kind==='card'&&visible(c,'hand')&&BASIC.has(kind(c))).sort((a,b)=>sourceStarterScore(kind(b),o)-sourceStarterScore(kind(a),o)||meta(a).selectionIndex-meta(b).selectionIndex);
     if(m.minimumCount===1){
       if(!choices.length)return abstain('NO_STARTING_POKEMON_CHOICE');
       const selected=[choices[0]];
       // No entry-trigger support during setup. Only put down a single low-opportunity-cost backup;
       // spare Eggs and Unown are better placed under Ruins during the turn.
       const spare=choices.slice(1).find(c=>['U','B','E','M'].includes(kind(c)));
-      if(spare&&m.maximumCount>=2)selected.push(spare);
+      if(spare&&m.maximumCount>=2&&o.turnSeat!==o.actorSeat)selected.push(spare);
       return chooseChoices(selected.map(c=>c.token));
     }
     if(!own(o).active)return abstain('MISSING_ACTIVE_FOR_EXTRA_BENCH');
-    if(arr(own(o).bench).some(Boolean)||!choices.length||m.maximumCount===0)return empty(p)?chooseChoice(empty(p).token):abstain('NO_EMPTY_BENCH_SELECTION');
+    if(o.turnSeat===o.actorSeat||arr(own(o).bench).some(Boolean)||!choices.length||m.maximumCount===0)return empty(p)?chooseChoice(empty(p).token):abstain('NO_EMPTY_BENCH_SELECTION');
     // Avoid a forced singleton when possible; retain Crobat/Dedenne/Squawk triggers if another backup exists.
     return chooseChoices([choices[0].token]);
   }
@@ -767,7 +776,9 @@ return module.exports;})();
   function basicScore(o,k,fromDeckDirect=false){
     if(k==='M'&&!find(o,'M')&&!has(hand(o),'M'))return 300;
     if(k==='K'&&!find(o,'K')&&!has(hand(o),'K')&&!has(own(o).lostZone,'K'))return 260;
-    if(k==='E'&&needEgg(o))return 180;
+    // A deck-direct Egg placed before Risky Ruins loses its two-counter
+    // entry trigger. Prefer Compressor -> Propagation -> Ruins instead.
+    if(k==='E'&&needEgg(o)&&(!fromDeckDirect||ruins(o)))return 180;
     if(k==='B'&&!find(o,'B')&&!has(hand(o),'B')&&!find(o,'M'))return 140;
     if(k==='U'&&countBoard(o,'U')+n(hand(o),'U')<2)return 100;
     if(!fromDeckDirect&&k==='C'&&!find(o,'C')&&!has(hand(o),'C')&&hand(o).length<=4)return 165;
@@ -925,11 +936,25 @@ return module.exports;})();
       arr(p.abilityDetails).some(x=>!spec[2].includes(x.name)))return null;
     return spec;
   }
+  function debutEffectiveOnFirst(o,p){
+    if(Number(o.globalTurn)!==1||slots(opp(o)).length!==1||!targetSpec(opp(o).active)||
+       stadium(o).some(x=>kind(x)!=='R'))return false;
+    const names=['Debut Performance','Live Debut'];
+    if(p&&(!names.some(name=>arr(p.abilities).some(x=>(typeof x==='string'?x:x?.name)===name)||
+        arr(p.abilityDetails).some(x=>x.name===name))||
+        names.some(name=>suppression(p,name)===true)))return false;
+    // The pinned native printing calls the printed Debut Performance
+    // "Live Debut". Its suppression field is null on the observed rank26
+    // trace. On turn 1, the exact supported sole opponent Basic and the
+    // known own roster prove the absence of other ability locks.
+    // Wobbuffet exempts Psychic Pokémon; other active locks fail closed.
+    return !lockLive(o)||/^Wobbuffet PHF/.test(printing(opp(o).active));
+  }
   function terminalReady(o){
     const a=find(o,'M'), t=opp(o).active, rem=publicRemaining(t);
     if(Number(o.globalTurn)!==1||!a||!t||slots(opp(o)).length!==1||!itemOpen(o)||!ruins(o)||!toolLive(o)||
       !has(a.p.tools,'TM')||energy(a.p)<3||arr(a.p.specialConditions).length||arr(t.tools).length||
-      suppression(a.p,'Debut Performance')!==false||!Number.isSafeInteger(rem)||rem<=0)return null;
+      !debutEffectiveOnFirst(o,a.p)||!Number.isSafeInteger(rem)||rem<=0)return null;
     const spec=targetSpec(t);
     if(!spec||rem>280)return null;
     const damage=280;
@@ -1022,7 +1047,7 @@ return module.exports;})();
       map.set(id,{...x,k,p:x.p});bs.push({id,kind:k,active:x.zone==='active',energy:en,tool:tools.length?toolCode[kind(tools[0])]:'',counters:x.p.damage/10});}
     h.forEach((x,i)=>{const k=kind(x);if(BASIC.has(k)){const id='hand:'+i;hs.push({id,kind:k});map.set(id,{zone:'hand',index:i,k,p:x});}});
     const target=bs.find(x=>x.kind==='M')??hs.find(x=>x.kind==='M');if(!target||!Number.isSafeInteger(tr.energyPlayedTurn)||!Number.isSafeInteger(tr.retreatedTurn))return null;
-    const observed=find(o,'M'),debut=observed?suppression(observed.p,'Debut Performance')===false:!lockLive(o)||/^Wobbuffet PHF/.test(printing(t));
+    const observed=find(o,'M'),debut=debutEffectiveOnFirst(o,observed?.p);
     const fodder=allowDowsing?dowsingFodder(o):null,dowsingAvailable=!!fodder;
     const ct=list=>({rope:n(list,'ROPE'),float:n(list,'FLOAT'),tm:n(list,'TM'),col:n(list,'COL')});
     const input={firstTurnGoingFirst:true,debutEffective:debut,ropeSafe:true,wobLocked:lockLive(o),itemsPlayable:itemOpen(o),
