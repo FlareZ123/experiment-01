@@ -408,7 +408,7 @@ for(const seat of [0,1])test('Underworld prompt validates cloned owner energy wi
   const {UseAbilityAction}=native('game/store/actions/game-actions');
   const {ResolvePromptAction}=native('game/store/actions/resolve-prompt-action');
   const {PlayerType,SlotType}=native('game/store/actions/play-card-action');
-  const {cloneNativeValidationGraph}=require('../../simulation/evaluation/2026-11/agent36-prompt-projection.cjs');
+  const {cloneNativeValidationGraph}=require('../../simulation/evaluation/2026-11/agent36-native-action-frontier.cjs');
   const restore=installUnderworldDoorPsychicRecipientHook();
   try{
     x.store.dispatch(new UseAbilityAction(x.owner.id,'Underworld Door',{
