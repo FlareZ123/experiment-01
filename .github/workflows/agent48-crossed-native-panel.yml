@@ -1,0 +1,40 @@
+name: Agent48 crossed-seat Thorns architecture panel
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        rank: [6, 24, 29]
+        seed: [326370698, 1692882606]
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: |
+          npm ci --no-audit --no-fund
+          npm run compile
+      - run: node --test tests/agent48-thorns-v4.test.cjs tests/agent48-crossed-panel.test.cjs
+      - name: Play four fixed arms with both physical seats
+        env:
+          RANK: ${{ matrix.rank }}
+          SEED: ${{ matrix.seed }}
+        run: node simulation/twinleaf/2026-11/agent48-crossed-native-panel.cjs "$RANK" "$SEED"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent48-crossed-rank-${{ matrix.rank }}-seed-${{ matrix.seed }}
+          path: artifacts/agent48-crossed/
+          if-no-files-found: warn
+          retention-days: 30
