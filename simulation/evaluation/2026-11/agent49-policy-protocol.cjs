@@ -252,7 +252,7 @@ const ACTION_META_KEYS = [
   'canRetreat', 'canPlay', 'isPublic', 'isOwnerVisible'
 ];
 const PROMPT_META_KEYS = [
-  'sourceZone', 'targetZone', 'handIndex', 'benchIndex', 'secondTargetIndex', 'slotIndex', 'cardType',
+  'sourceZone', 'targetZone', 'handIndex', 'benchIndex', 'secondTargetIndex', 'slotIndex', 'sourceIndex', 'targetIndex', 'secondTargetZone', 'cardType',
   'energyType', 'amount', 'count', 'selectionIndex', 'isPublic', 'isOwnerVisible',
   'sourcePrinting', 'sourceAttack', 'sourceEffect', 'eligible', 'energyCount',
   'choiceIndex', 'selectedCount', 'minimumCount', 'maximumCount', 'requiredCount',
@@ -270,14 +270,16 @@ const PROMPT_SELECTION_TYPE_TO_PROMPT_TYPES = Object.freeze({
   'card-order': Object.freeze(['OrderCardsPrompt']),
   confirm: Object.freeze(['ConfirmPrompt']),
   option: Object.freeze(['SelectPrompt', 'SelectOptionPrompt']),
-  'energy-attachment': Object.freeze(['AttachEnergyPrompt'])
+  'energy-attachment': Object.freeze(['AttachEnergyPrompt']),
+  'damage-move': Object.freeze(['MoveDamagePrompt'])
 });
 const PROMPT_SELECTION_TYPES = new Set(Object.keys(PROMPT_SELECTION_TYPE_TO_PROMPT_TYPES));
 const SINGLE_SELECT_ITEM_KINDS = Object.freeze({
   attack: 'attack',
   confirm: 'confirm',
   option: 'option',
-  'energy-attachment': 'energy'
+  'energy-attachment': 'energy',
+  'damage-move': 'damage'
 });
 
 // Action metadata uses actor-relative seats. targetSeat is the owner of the
@@ -362,7 +364,7 @@ function validatePromptMetadata(value, requireSelectionType = false) {
   for (const key of ['isPublic', 'isOwnerVisible', 'allowCancel', 'isSecret', 'eligible']) {
     if (value[key] !== undefined && typeof value[key] !== 'boolean') fail('BAD_PROMPT_METADATA');
   }
-  for (const key of ['selectionIndex', 'choiceIndex', 'benchIndex', 'secondTargetIndex', 'slotIndex']) {
+  for (const key of ['selectionIndex', 'choiceIndex', 'benchIndex', 'secondTargetIndex', 'slotIndex', 'sourceIndex', 'targetIndex']) {
     if (value[key] !== undefined &&
         (!Number.isSafeInteger(value[key]) || value[key] < 0 || value[key] >= LIMITS.maxArrayItems)) {
       fail('BAD_PROMPT_METADATA');
@@ -889,7 +891,21 @@ function validatePrompt(prompt, seat) {
     if (choice.label !== undefined && !boundedString(choice.label, null, 256)) fail('BAD_CHOICE_LABEL');
     if (choice.publicMetadata !== undefined) validatePromptMetadata(choice.publicMetadata);
     const cm=choice.publicMetadata;
-    if(cm?.secondTargetIndex!==undefined){
+    const damagePump=prompt.promptType==='MoveDamagePrompt'&&prompt.source.sourceKind==='card-effect'&&
+      prompt.source.sourcePrinting==='Damage Pump LOR'&&prompt.source.effectName==='Damage Pump';
+    if(prompt.publicMetadata.selectionType==='damage-move'){
+      const coord=(zone,index)=>['active','bench'].includes(zone)&&Number.isSafeInteger(index)&&
+        index>=0&&index<(zone==='active'?1:5);
+      if(!damagePump||choice.kind!=='damage'||cm?.ownerSeat!=='actor'||cm.isOwnerVisible!==true||
+        ![1,2].includes(cm.amount)||cm.selectedCount!==cm.amount||
+        !coord(cm.sourceZone,cm.sourceIndex)||!coord(cm.targetZone,cm.targetIndex)||
+        (cm.sourceZone===cm.targetZone&&cm.sourceIndex===cm.targetIndex)||
+        (cm.amount===1&&(cm.secondTargetZone!==undefined||cm.secondTargetIndex!==undefined))||
+        (cm.amount===2&&(!coord(cm.secondTargetZone,cm.secondTargetIndex)||
+          (cm.sourceZone===cm.secondTargetZone&&cm.sourceIndex===cm.secondTargetIndex))))fail('BAD_PROMPT_METADATA');
+    }else if(cm?.sourceIndex!==undefined||cm?.targetIndex!==undefined||cm?.secondTargetZone!==undefined){
+      fail('BAD_PROMPT_METADATA');
+    }else if(cm?.secondTargetIndex!==undefined){
       if(prompt.promptType!=='AttachEnergyPrompt'||prompt.source.sourceKind!=='card-effect'||
         prompt.source.sourcePrinting!=='Tapu Koko Prism Star TEU'||prompt.source.effectName!=='Dance of the Ancients'||
         choice.kind!=='energy'||cm.sourceZone!=='discard'||cm.ownerSeat!=='actor'||cm.zone!=='bench'||
