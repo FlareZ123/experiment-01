@@ -2,7 +2,9 @@
 /* Research-only actor-visible decision slice; NOT a full candidate worker or game policy. */
 const POLICY_VERSION = 'agent1-newmoon-tool-jammer-v2-slice-v7';
 const DECK_SHA = 'aebe9a142e8492be929316bff4b871375e3e478945e01f8c5844037332634fe6';
-const has = (s,n) => typeof s === 'string' && s.includes(n);
+const has=(x,s)=>typeof x==='string'&&(x.includes(s)||
+ (x==='Psychic Energy SVE'&&['Basic Psychic Energy','Psychic Energy'].includes(s))||
+ (x==='Telepath [P] Energy M3'&&['Telepathic Psychic Energy','Psychic Energy'].includes(s)));
 const slots = p => [p?.active,...(Array.isArray(p?.bench)?p.bench:[])].filter(Boolean);
 const abilityLive = (s,n) => {
   if (!Array.isArray(s?.abilities) || !s.abilities.includes(n)) return false;

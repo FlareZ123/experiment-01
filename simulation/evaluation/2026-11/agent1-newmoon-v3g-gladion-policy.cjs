@@ -1,4 +1,5 @@
 'use strict';
+const POLICY_VERSION='agent1-newmoon-v3g-gladion-rescue-research-v1';
 /*
  * Experimental *separate* v3g fixed 60: one Ace -> one Gladion.
  * Does not modify or admit v3. A Gladion root is offered only after a
@@ -7,7 +8,6 @@
  * Does NOT play a native game or authorize any fixture/CI dispatch.
  */
 const parent=require('./agent1-newmoon-v3-finisher-slice.cjs');
-const POLICY_VERSION='agent1-newmoon-v3g-gladion-rescue-research-v1';
 const DECK_PATH='results/als/new-moon-dusknoir-gladion-prize-rescue-v3g-60.json';
 const DECK_SHA='1a5f094b06f79ff9168ca68c71fbb5f57db5352ecfe4877db48d6b93e51fcfc0';
 const has=(x,s)=>typeof x==='string'&&x.includes(s);

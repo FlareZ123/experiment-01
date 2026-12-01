@@ -1,4 +1,5 @@
 'use strict';
+const POLICY_VERSION='agent1-newmoon-dusknoir-v3-finisher-research-v1';
 /*
  * New Moon Dusknoir v3 — exact actor-frontier finisher continuation.
  * Research-only. Not an admitted policy or full-game simulation.
@@ -13,7 +14,9 @@ const oldSetup=(()=>{
 /* Research-only actor-visible decision slice; NOT a full candidate worker or game policy. */
 const POLICY_VERSION = 'agent1-newmoon-tool-jammer-v2-slice-v7';
 const DECK_SHA = 'aebe9a142e8492be929316bff4b871375e3e478945e01f8c5844037332634fe6';
-const has = (s,n) => typeof s === 'string' && s.includes(n);
+const has=(x,s)=>typeof x==='string'&&(x.includes(s)||
+ (x==='Psychic Energy SVE'&&['Basic Psychic Energy','Psychic Energy'].includes(s))||
+ (x==='Telepath [P] Energy M3'&&['Telepathic Psychic Energy','Psychic Energy'].includes(s)));
 const slots = p => [p?.active,...(Array.isArray(p?.bench)?p.bench:[])].filter(Boolean);
 const abilityLive = (s,n) => {
   if (!Array.isArray(s?.abilities) || !s.abilities.includes(n)) return false;
@@ -730,10 +733,11 @@ module.exports={POLICY_VERSION,DECK_SHA,createPolicy};
 
  return module.exports;
 })();
-const POLICY_VERSION='agent1-newmoon-dusknoir-v3-finisher-research-v1';
 const DECK_PATH='results/als/new-moon-dusknoir-shadow-bind-v3-60.json';
 const DECK_SHA='0db19a75d0d1ce43128b9a9fdc4fe3013833eaaba4641972af7af30f4b41e7dd'; // sorted UTF-8 id:count lines + final newline
-const has=(v,s)=>typeof v==='string'&&v.includes(s);
+const has=(x,s)=>typeof x==='string'&&(x.includes(s)||
+ (x==='Psychic Energy SVE'&&['Basic Psychic Energy','Psychic Energy'].includes(s))||
+ (x==='Telepath [P] Energy M3'&&['Telepathic Psychic Energy','Psychic Energy'].includes(s)));
 const isInt=x=>Number.isSafeInteger(x);
 const slots=p=>[p?.active,...(Array.isArray(p?.bench)?p.bench:[])].filter(Boolean);
 function live(slot,ability){

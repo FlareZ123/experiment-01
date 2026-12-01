@@ -307,7 +307,7 @@ function shouldUseClimacticGate(observation) {
   const estimate = climacticGateDeckEstimate(observation, maxFetch);
   const useGate = estimate.expectedFetchCount >= CLIMACTIC_GATE_MIN_EXPECTED_FETCHES;
   setPolicyAuditRule('CLIMACTIC_GATE_EXPECTED_FETCH_THRESHOLD',
-    'EXPECTED_FETCH_' + estimate.expectedFetchCount.toFixed(3) + '_MIN_0_75');
+    'EXPECTED_FETCH_' + estimate.expectedFetchCount.toFixed(3).replace('.', '_') + '_MIN_0_75');
   return useGate;
 }
 

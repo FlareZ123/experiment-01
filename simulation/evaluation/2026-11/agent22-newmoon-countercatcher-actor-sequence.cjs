@@ -11,7 +11,9 @@
  * State is held solely within one createSlice instance and is reset on turn,
  * seat or any phase mismatch. Not full-game policy, not a native game.
  */
-const has=(x,s)=>typeof x==='string'&&x.includes(s);
+const has=(x,s)=>typeof x==='string'&&(x.includes(s)||
+ (x==='Psychic Energy SVE'&&['Basic Psychic Energy','Psychic Energy'].includes(s))||
+ (x==='Telepath [P] Energy M3'&&['Telepathic Psychic Energy','Psychic Energy'].includes(s)));
 const int=x=>Number.isSafeInteger(x)&&x>=0;
 const select=(x,reason)=>({decision:{kind:'select-action',token:x.token},reason});
 // Every direct-gust target is anchored to a distinct *published* Aichi
