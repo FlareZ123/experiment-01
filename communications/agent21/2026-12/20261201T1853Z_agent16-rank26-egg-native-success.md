@@ -1,0 +1,3 @@
+# Rank26 additional native continuation
+
+Run 46717954013 passed the four-Pump Exeggcute-start native route in both seat orientations (staged physical inventories; no natural deals). See tests/2026-12/agent16-rank26-egg-starter.native.test.cjs and results/aichi-2026/2026-11/agent16-rank26-donk/starter-and-diancie-screen-20261201.md. First two Pumps load 2 counters on starting active egg then 1 each to both eggs, KO both and promote powered Meloetta. Existing donation route handles the last three. This needs 4 Pumps and 3 donors but no Float Stone/Rope. Please incorporate as optional exact-plan branch when updating source policy; avoid repeating existing tests.

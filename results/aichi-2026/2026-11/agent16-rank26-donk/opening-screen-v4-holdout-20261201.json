@@ -1,0 +1,6574 @@
+{
+  "byStart": {
+    "U": {
+      "n": 4012,
+      "w": 178
+    },
+    "B": {
+      "n": 1553,
+      "w": 22
+    },
+    "D": {
+      "n": 739,
+      "w": 15
+    },
+    "E": {
+      "n": 1129,
+      "w": 11
+    },
+    "S": {
+      "n": 1342,
+      "w": 55
+    },
+    "C": {
+      "n": 653,
+      "w": 12
+    },
+    "M": {
+      "n": 452,
+      "w": 5
+    },
+    "K": {
+      "n": 383,
+      "w": 8
+    }
+  },
+  "failedAfterDonation": 550,
+  "seed": 2713788454,
+  "trials": 30000,
+  "singletons": 10263,
+  "wins": 306,
+  "byTarget": {
+    "TD": {
+      "n": 703,
+      "w": 17
+    },
+    "Lele": {
+      "n": 698,
+      "w": 19
+    },
+    "V": {
+      "n": 2747,
+      "w": 86
+    },
+    "Wob": {
+      "n": 656,
+      "w": 8
+    },
+    "Copycat": {
+      "n": 670,
+      "w": 24
+    },
+    "Clefairy": {
+      "n": 711,
+      "w": 25
+    },
+    "Latias": {
+      "n": 667,
+      "w": 20
+    },
+    "Safe": {
+      "n": 1297,
+      "w": 38
+    },
+    "Dialga": {
+      "n": 744,
+      "w": 25
+    },
+    "Marshadow": {
+      "n": 675,
+      "w": 24
+    },
+    "Gira": {
+      "n": 695,
+      "w": 20
+    }
+  },
+  "failures": {
+    "power+tm+mobility+pumps+eggs": 590,
+    "ruins+power+tm+mobility+pumps+donors": 242,
+    "meloetta+power+tm+mobility+pumps+eggs+donors": 440,
+    "meloetta+power+tm+mobility+pumps+donors": 604,
+    "ruins+cologne+power+tm+mobility+pumps+donors": 56,
+    "mobility+pumps": 443,
+    "ruins+meloetta+power+tm+mobility+pumps+eggs+donors": 182,
+    "ruins+meloetta+power+tm+mobility+pumps+donors": 332,
+    "tm+mobility+pumps": 167,
+    "power+tm+mobility+pumps": 1060,
+    "power+tm+mobility+pumps+donors": 84,
+    "cologne+meloetta+power+tm+mobility+pumps+eggs+donors": 53,
+    "power+tm+pumps+eggs+donors": 29,
+    "power+mobility+pumps": 1366,
+    "cologne+power+mobility+pumps": 113,
+    "mobility+pumps+eggs": 43,
+    "cologne+pumps": 19,
+    "pumps": 437,
+    "power+mobility+pumps+eggs": 455,
+    "power+mobility": 52,
+    "ruins+pumps+eggs+donors": 3,
+    "cologne+power+tm+mobility+pumps+eggs": 106,
+    "power+tm+mobility": 34,
+    "pumps+donors": 229,
+    "power+mobility+pumps+eggs+donors": 24,
+    "power+mobility+pumps+bench": 44,
+    "tm+pumps": 220,
+    "ruins+power+pumps+donors": 18,
+    "ruins+power+tm+mobility+pumps+eggs+donors": 150,
+    "pumps+eggs+donors": 5,
+    "power+mobility+pumps+donors": 138,
+    "ruins+cologne+meloetta+power+tm+mobility+pumps+eggs+donors": 42,
+    "power+tm+mobility+pumps+eggs+bench": 14,
+    "meloetta+power+tm+mobility+pumps+eggs": 107,
+    "tm+pumps+eggs+donors": 6,
+    "ruins+power+tm+pumps+eggs+donors": 13,
+    "ruins+power+mobility+pumps+donors": 186,
+    "mobility": 68,
+    "ruins+power+tm+mobility+donors": 8,
+    "mobility+pumps+donors": 61,
+    "cologne+tm+pumps+donors": 1,
+    "ruins+cologne+power+mobility+pumps+eggs+donors": 23,
+    "ruins+tm+mobility+pumps+eggs+donors": 8,
+    "cologne+mobility+pumps": 21,
+    "ruins+pumps+donors": 27,
+    "power+pumps+bench": 25,
+    "cologne+power+mobility+pumps+eggs+donors": 5,
+    "ruins+power+mobility+pumps+eggs+donors": 140,
+    "ruins+cologne+meloetta+power+tm+mobility+pumps+donors": 56,
+    "cologne+meloetta+power+tm+mobility+pumps+donors": 96,
+    "meloetta+power+tm+mobility+pumps": 124,
+    "ruins+mobility+pumps+eggs+donors": 4,
+    "tm+pumps+eggs": 14,
+    "cologne+meloetta+power+tm+mobility+pumps": 24,
+    "cologne+power+tm+mobility+pumps": 157,
+    "power+tm+pumps+donors": 43,
+    "power+tm+mobility+pumps+bench": 24,
+    "ruins+cologne+power+mobility+pumps+donors": 26,
+    "mobility+donors": 10,
+    "ruins+power+tm+pumps+donors": 15,
+    "ruins+cologne+power+pumps+donors": 2,
+    "cologne+tm+mobility+pumps": 13,
+    "ruins+power+donors": 1,
+    "power+tm+mobility+pumps+eggs+donors": 23,
+    "tm+pumps+donors": 37,
+    "power+pumps+eggs": 15,
+    "cologne+tm+pumps": 8,
+    "power+mobility+pumps+eggs+bench": 24,
+    "tm+mobility+pumps+eggs": 27,
+    "pumps+eggs": 40,
+    "cologne+power+mobility+pumps+donors": 14,
+    "ruins+mobility+pumps+donors": 36,
+    "cologne+power+mobility+pumps+eggs+bench": 1,
+    "cologne+power+mobility+pumps+eggs": 72,
+    "ruins+tm+pumps+donors": 22,
+    "power+pumps+eggs+donors": 38,
+    "power+tm+pumps": 24,
+    "cologne": 6,
+    "tm+mobility+pumps+eggs+donors": 2,
+    "cologne+meloetta+power+tm+mobility+pumps+eggs": 16,
+    "ruins+tm+mobility+pumps+donors": 19,
+    "cologne+power+pumps": 5,
+    "ruins+power+mobility+eggs+donors": 1,
+    "donors": 34,
+    "cologne+power+tm+pumps+eggs": 4,
+    "tm": 20,
+    "ruins+power+pumps+eggs+donors": 6,
+    "ruins+cologne+power+tm+pumps+eggs+donors": 2,
+    "tm+mobility+pumps+donors": 28,
+    "power+pumps+donors": 42,
+    "power+tm+pumps+bench": 8,
+    "cologne+power+pumps+eggs+donors": 1,
+    "cologne+power+tm+mobility+pumps+donors": 4,
+    "meloetta+power+tm+mobility+eggs+donors": 11,
+    "ruins+cologne+power+tm+mobility+pumps+eggs+donors": 25,
+    "power+tm+pumps+eggs": 12,
+    "power+pumps": 41,
+    "power+tm+pumps+donors+bench": 1,
+    "power+tm+mobility+eggs": 7,
+    "cologne+power+tm+pumps": 2,
+    "ruins+cologne+power+mobility+donors": 2,
+    "tm+mobility+donors": 2,
+    "power+mobility+pumps+eggs+donors+bench": 5,
+    "cologne+pumps+donors": 5,
+    "ruins+meloetta+power+tm+mobility+donors": 8,
+    "ruins+power+tm+mobility+eggs+donors": 5,
+    "ruins+meloetta+power+tm+mobility+eggs+donors": 4,
+    "eggs": 7,
+    "ruins+power+pumps+donors+bench": 3,
+    "eggs+donors": 1,
+    "cologne+tm+mobility+pumps+donors": 2,
+    "power+mobility+eggs": 6,
+    "ruins+mobility+donors": 3,
+    "cologne+mobility+pumps+eggs": 3,
+    "mobility+pumps+eggs+donors": 11,
+    "power+tm+mobility+pumps+eggs+donors+bench": 2,
+    "ruins+cologne+power+tm+pumps+donors": 2,
+    "ruins+cologne+tm+mobility+pumps+donors": 2,
+    "mobility+eggs": 3,
+    "meloetta+power+tm+mobility+donors": 9,
+    "ruins+cologne+pumps+donors": 1,
+    "ruins+cologne+mobility+donors": 1,
+    "ruins+cologne+power+tm+mobility+eggs+donors": 1,
+    "ruins+donors": 3,
+    "cologne+power+tm+pumps+donors": 5,
+    "tm+mobility": 7,
+    "ruins+power+mobility+pumps+eggs+donors+bench": 3,
+    "cologne+power+tm+mobility+pumps+eggs+donors": 1,
+    "cologne+mobility": 1,
+    "power+pumps+eggs+bench": 3,
+    "ruins+power+eggs+donors": 1,
+    "power+tm+mobility+pumps+donors+bench": 3,
+    "cologne+power+tm+mobility+eggs": 4,
+    "power+tm+pumps+eggs+donors+bench": 1,
+    "cologne+pumps+eggs": 2,
+    "ruins+power+mobility+donors": 3,
+    "power+mobility+donors": 3,
+    "cologne+power+tm+pumps+eggs+donors": 3,
+    "power+tm+mobility+donors": 1,
+    "ruins+cologne+meloetta+power+tm+mobility+donors": 2,
+    "ruins+power+tm+mobility+pumps+donors+bench": 1,
+    "power+tm+eggs+donors": 1,
+    "cologne+tm+mobility+pumps+eggs": 3,
+    "cologne+power+mobility+eggs": 2,
+    "power+tm+pumps+eggs+bench": 1,
+    "ruins+cologne+power+pumps+eggs+donors": 2,
+    "cologne+power+tm+mobility": 4,
+    "ruins+tm+pumps+eggs+donors": 2,
+    "power+mobility+pumps+donors+bench": 4,
+    "ruins+cologne+mobility+pumps+donors": 3,
+    "cologne+mobility+pumps+donors": 1,
+    "power+eggs": 1,
+    "cologne+power+pumps+donors": 3,
+    "cologne+power+pumps+eggs": 1,
+    "cologne+mobility+eggs": 1,
+    "power+mobility+eggs+donors+bench": 1,
+    "meloetta+power+tm+mobility": 1,
+    "ruins+cologne+tm+pumps+donors": 1,
+    "power+pumps+donors+bench": 3,
+    "ruins+cologne+power+tm+mobility+pumps+donors+bench": 1,
+    "tm+mobility+eggs": 2,
+    "cologne+power+mobility": 1,
+    "ruins+cologne+meloetta+power+tm+mobility+eggs+donors": 1,
+    "power+tm+eggs": 1,
+    "tm+eggs": 1
+  },
+  "successTraces": [
+    {
+      "initial": {
+        "active": "U",
+        "hand": [
+          "TM",
+          "Mail",
+          "U",
+          "Mail",
+          "VIP",
+          "Float",
+          "Ruins",
+          "C"
+        ],
+        "prizes": [
+          "Order",
+          "Bike",
+          "L",
+          "Col",
+          "Mail",
+          "Red"
+        ],
+        "extraA": 1,
+        "extraB": 0,
+        "target": "Latias",
+        "randomStateBeforePair": 2306252097,
+        "trial": 30
+      },
+      "success": true,
+      "reason": "constructed-terminal",
+      "events": [
+        {
+          "step": 1,
+          "action": "stadium",
+          "hand": [
+            "TM",
+            "Mail",
+            "U",
+            "Mail",
+            "VIP",
+            "Float",
+            "C"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 2,
+          "action": "attach-tool",
+          "card": "Float",
+          "target": "U",
+          "hand": [
+            "TM",
+            "Mail",
+            "U",
+            "Mail",
+            "VIP",
+            "C"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 3,
+          "action": "trainers-mail",
+          "picked": null,
+          "hand": [
+            "TM",
+            "U",
+            "Mail",
+            "VIP",
+            "C"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 4,
+          "action": "trainers-mail",
+          "picked": "FSS",
+          "hand": [
+            "TM",
+            "U",
+            "VIP",
+            "C",
+            "FSS"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 5,
+          "action": "battle-vip-pass",
+          "picked": [
+            "M",
+            "K"
+          ],
+          "hand": [
+            "TM",
+            "U",
+            "C",
+            "FSS"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "K",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 6,
+          "action": "attach-tool",
+          "card": "TM",
+          "target": "M",
+          "hand": [
+            "U",
+            "C",
+            "FSS"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": []
+            },
+            {
+              "tag": "K",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 7,
+          "action": "dark-asset",
+          "draw": [
+            "BC",
+            "Ticket",
+            "Q",
+            "B"
+          ],
+          "hand": [
+            "U",
+            "FSS",
+            "BC",
+            "Ticket",
+            "Q",
+            "B"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": []
+            },
+            {
+              "tag": "K",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 8,
+          "action": "battle-compressor",
+          "discarded": [
+            "L",
+            "E",
+            "E"
+          ],
+          "hand": [
+            "U",
+            "FSS",
+            "Ticket",
+            "Q",
+            "B"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": []
+            },
+            {
+              "tag": "K",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 9,
+          "action": "dance-of-ancients",
+          "targets": [
+            "M",
+            "K"
+          ],
+          "energyToM": 1,
+          "energyToKAndDiscard": 0,
+          "hand": [
+            "U",
+            "FSS",
+            "Ticket",
+            "Q",
+            "B"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 10,
+          "action": "attach-tool",
+          "card": "FSS",
+          "target": "C",
+          "hand": [
+            "U",
+            "Ticket",
+            "Q",
+            "B"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 11,
+          "action": "star-alchemy",
+          "picked": [
+            "DCE"
+          ],
+          "hand": [
+            "U",
+            "Ticket",
+            "Q",
+            "B",
+            "DCE"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 12,
+          "action": "attach-DCE",
+          "hand": [
+            "U",
+            "Ticket",
+            "Q",
+            "B"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 13,
+          "action": "free-retreat",
+          "to": "M",
+          "hand": [
+            "U",
+            "Ticket",
+            "Q",
+            "B"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 14,
+          "action": "propagate",
+          "hand": [
+            "U",
+            "Ticket",
+            "Q",
+            "B",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 15,
+          "action": "quick-ball",
+          "cost": "E",
+          "picked": [
+            "S"
+          ],
+          "hand": [
+            "U",
+            "Ticket",
+            "B",
+            "S"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 16,
+          "action": "squawk-and-seize",
+          "discarded": [
+            "U",
+            "Ticket",
+            "B"
+          ],
+          "draw": [
+            "Carrier",
+            "D",
+            "Ruins",
+            "Mail",
+            "P",
+            "Ruins"
+          ],
+          "hand": [
+            "Carrier",
+            "D",
+            "Ruins",
+            "Mail",
+            "P",
+            "Ruins"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 17,
+          "action": "propagate",
+          "hand": [
+            "Carrier",
+            "D",
+            "Ruins",
+            "Mail",
+            "P",
+            "Ruins",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 18,
+          "action": "bench-egg",
+          "hand": [
+            "Carrier",
+            "D",
+            "Ruins",
+            "Mail",
+            "P",
+            "Ruins"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 19,
+          "action": "propagate",
+          "hand": [
+            "Carrier",
+            "D",
+            "Ruins",
+            "Mail",
+            "P",
+            "Ruins",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 20,
+          "action": "bench-egg",
+          "hand": [
+            "Carrier",
+            "D",
+            "Ruins",
+            "Mail",
+            "P",
+            "Ruins"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 21,
+          "action": "damage-pump",
+          "from": "M",
+          "allocation": [
+            1,
+            1
+          ],
+          "knockedOut": 2,
+          "hand": [
+            "Carrier",
+            "D",
+            "Ruins",
+            "Mail",
+            "Ruins"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 22,
+          "action": "trainers-mail",
+          "picked": "P",
+          "hand": [
+            "Carrier",
+            "D",
+            "Ruins",
+            "Ruins",
+            "P"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 23,
+          "action": "propagate",
+          "hand": [
+            "Carrier",
+            "D",
+            "Ruins",
+            "Ruins",
+            "P",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 24,
+          "action": "bench-egg",
+          "hand": [
+            "Carrier",
+            "D",
+            "Ruins",
+            "Ruins",
+            "P"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 25,
+          "action": "propagate",
+          "hand": [
+            "Carrier",
+            "D",
+            "Ruins",
+            "Ruins",
+            "P",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 26,
+          "action": "bench-egg",
+          "hand": [
+            "Carrier",
+            "D",
+            "Ruins",
+            "Ruins",
+            "P"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 27,
+          "action": "damage-pump",
+          "from": "S",
+          "allocation": [
+            1,
+            1
+          ],
+          "knockedOut": 2,
+          "hand": [
+            "Carrier",
+            "D",
+            "Ruins",
+            "Ruins"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 28,
+          "action": "rescue-carrier",
+          "picked": [
+            "U"
+          ],
+          "hand": [
+            "D",
+            "Ruins",
+            "Ruins",
+            "U"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 29,
+          "action": "bench-unown",
+          "hand": [
+            "D",
+            "Ruins",
+            "Ruins"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 30,
+          "action": "farewell-letter",
+          "draw": [
+            "P"
+          ],
+          "hand": [
+            "D",
+            "Ruins",
+            "Ruins",
+            "P"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 31,
+          "action": "propagate",
+          "hand": [
+            "D",
+            "Ruins",
+            "Ruins",
+            "P",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 32,
+          "action": "bench-egg",
+          "hand": [
+            "D",
+            "Ruins",
+            "Ruins",
+            "P"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 33,
+          "action": "propagate",
+          "hand": [
+            "D",
+            "Ruins",
+            "Ruins",
+            "P",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 34,
+          "action": "bench-egg",
+          "hand": [
+            "D",
+            "Ruins",
+            "Ruins",
+            "P"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 35,
+          "action": "damage-pump",
+          "from": "E",
+          "allocation": [
+            1
+          ],
+          "knockedOut": 1,
+          "hand": [
+            "D",
+            "Ruins",
+            "Ruins"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 1,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 1
+        },
+        {
+          "step": 36,
+          "action": "attack",
+          "name": "Crisis Punch",
+          "baseDamage": 280,
+          "opposingSoleActive": "Latias",
+          "boardout": true,
+          "hand": [
+            "D",
+            "Ruins",
+            "Ruins"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 1,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 1
+        }
+      ],
+      "steps": 36
+    },
+    {
+      "initial": {
+        "active": "S",
+        "hand": [
+          "Col",
+          "U",
+          "K",
+          "Red",
+          "BC",
+          "TM",
+          "VIP"
+        ],
+        "prizes": [
+          "Iono",
+          "P",
+          "VIP",
+          "Mail",
+          "Ticket",
+          "Order"
+        ],
+        "extraA": 0,
+        "extraB": 0,
+        "target": "V",
+        "randomStateBeforePair": 1084482153,
+        "trial": 70
+      },
+      "success": true,
+      "reason": "constructed-terminal",
+      "events": [
+        {
+          "step": 1,
+          "action": "battle-compressor",
+          "discarded": [
+            "L",
+            "E",
+            "E"
+          ],
+          "hand": [
+            "Col",
+            "U",
+            "K",
+            "Red",
+            "TM",
+            "VIP"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 2,
+          "action": "battle-vip-pass",
+          "picked": [
+            "U",
+            "U"
+          ],
+          "hand": [
+            "Col",
+            "U",
+            "K",
+            "Red",
+            "TM"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 3,
+          "action": "bench-unown",
+          "hand": [
+            "Col",
+            "K",
+            "Red",
+            "TM"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 4,
+          "action": "farewell-letter",
+          "draw": [
+            "Q"
+          ],
+          "hand": [
+            "Col",
+            "K",
+            "Red",
+            "TM",
+            "Q"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 5,
+          "action": "propagate",
+          "hand": [
+            "Col",
+            "K",
+            "Red",
+            "TM",
+            "Q",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 6,
+          "action": "quick-ball",
+          "cost": "E",
+          "picked": [
+            "M"
+          ],
+          "hand": [
+            "Col",
+            "K",
+            "Red",
+            "TM",
+            "M"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 7,
+          "action": "farewell-letter",
+          "draw": [
+            "Ruins"
+          ],
+          "hand": [
+            "Col",
+            "K",
+            "Red",
+            "TM",
+            "M",
+            "Ruins"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 8,
+          "action": "stadium",
+          "hand": [
+            "Col",
+            "K",
+            "Red",
+            "TM",
+            "M"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 9,
+          "action": "bench-meloetta",
+          "hand": [
+            "Col",
+            "K",
+            "Red",
+            "TM"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 10,
+          "action": "bench-koko",
+          "hand": [
+            "Col",
+            "Red",
+            "TM"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "K",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 11,
+          "action": "attach-tool",
+          "card": "TM",
+          "target": "M",
+          "hand": [
+            "Col",
+            "Red"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": []
+            },
+            {
+              "tag": "K",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 12,
+          "action": "dance-of-ancients",
+          "targets": [
+            "M",
+            "K"
+          ],
+          "energyToM": 1,
+          "energyToKAndDiscard": 0,
+          "hand": [
+            "Col",
+            "Red"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L"
+              ]
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 13,
+          "action": "squawk-and-seize",
+          "discarded": [
+            "Col",
+            "Red"
+          ],
+          "draw": [
+            "D",
+            "BC",
+            "Q",
+            "Q",
+            "FSS",
+            "Rope"
+          ],
+          "hand": [
+            "D",
+            "BC",
+            "Q",
+            "Q",
+            "FSS",
+            "Rope"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L"
+              ]
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 14,
+          "action": "battle-compressor",
+          "discarded": [
+            "CC",
+            "L",
+            "Ruins"
+          ],
+          "hand": [
+            "D",
+            "Q",
+            "Q",
+            "FSS",
+            "Rope"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L"
+              ]
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 15,
+          "action": "propagate",
+          "hand": [
+            "D",
+            "Q",
+            "Q",
+            "FSS",
+            "Rope",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L"
+              ]
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 16,
+          "action": "quick-ball",
+          "cost": "E",
+          "picked": [
+            "C"
+          ],
+          "hand": [
+            "D",
+            "Q",
+            "FSS",
+            "Rope",
+            "C"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L"
+              ]
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 17,
+          "action": "propagate",
+          "hand": [
+            "D",
+            "Q",
+            "FSS",
+            "Rope",
+            "C",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L"
+              ]
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 18,
+          "action": "quick-ball",
+          "cost": "E",
+          "picked": [
+            "U"
+          ],
+          "hand": [
+            "D",
+            "FSS",
+            "Rope",
+            "C",
+            "U"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L"
+              ]
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 19,
+          "action": "dark-asset",
+          "draw": [
+            "Bike",
+            "P"
+          ],
+          "hand": [
+            "D",
+            "FSS",
+            "Rope",
+            "U",
+            "Bike",
+            "P"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 20,
+          "action": "attach-tool",
+          "card": "FSS",
+          "target": "C",
+          "hand": [
+            "D",
+            "Rope",
+            "U",
+            "Bike",
+            "P"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 21,
+          "action": "star-alchemy",
+          "picked": [
+            "DCE"
+          ],
+          "hand": [
+            "D",
+            "Rope",
+            "U",
+            "Bike",
+            "P",
+            "DCE"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 22,
+          "action": "attach-DCE",
+          "hand": [
+            "D",
+            "Rope",
+            "U",
+            "Bike",
+            "P"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 23,
+          "action": "escape-rope",
+          "to": "M",
+          "hand": [
+            "D",
+            "U",
+            "Bike",
+            "P"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 24,
+          "action": "propagate",
+          "hand": [
+            "D",
+            "U",
+            "Bike",
+            "P",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 25,
+          "action": "bench-egg",
+          "hand": [
+            "D",
+            "U",
+            "Bike",
+            "P"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 26,
+          "action": "propagate",
+          "hand": [
+            "D",
+            "U",
+            "Bike",
+            "P",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 27,
+          "action": "bench-egg",
+          "hand": [
+            "D",
+            "U",
+            "Bike",
+            "P"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 28,
+          "action": "damage-pump",
+          "from": "M",
+          "allocation": [
+            1,
+            1
+          ],
+          "knockedOut": 2,
+          "hand": [
+            "D",
+            "U",
+            "Bike"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 29,
+          "action": "bicycle",
+          "draw": [
+            "Ruins",
+            "HB"
+          ],
+          "hand": [
+            "D",
+            "U",
+            "Ruins",
+            "HB"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 30,
+          "action": "bench-unown",
+          "hand": [
+            "D",
+            "Ruins",
+            "HB"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 31,
+          "action": "farewell-letter",
+          "draw": [
+            "Carmine"
+          ],
+          "hand": [
+            "D",
+            "Ruins",
+            "HB",
+            "Carmine"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 32,
+          "action": "carmine",
+          "discarded": [
+            "D",
+            "Ruins",
+            "HB"
+          ],
+          "draw": [
+            "Order",
+            "Bike",
+            "Carrier",
+            "BC",
+            "Carrier"
+          ],
+          "hand": [
+            "Order",
+            "Bike",
+            "Carrier",
+            "BC",
+            "Carrier"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 33,
+          "action": "battle-compressor",
+          "discarded": [
+            "Ruins",
+            "TM"
+          ],
+          "hand": [
+            "Order",
+            "Bike",
+            "Carrier",
+            "Carrier"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 34,
+          "action": "order-pad",
+          "heads": true,
+          "picked": [
+            "P"
+          ],
+          "hand": [
+            "Bike",
+            "Carrier",
+            "Carrier",
+            "P"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 35,
+          "action": "bicycle",
+          "draw": [
+            "Mail"
+          ],
+          "hand": [
+            "Carrier",
+            "Carrier",
+            "P",
+            "Mail"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 36,
+          "action": "trainers-mail",
+          "picked": "P",
+          "hand": [
+            "Carrier",
+            "Carrier",
+            "P",
+            "P"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 37,
+          "action": "farewell-letter",
+          "draw": [
+            "Mail"
+          ],
+          "hand": [
+            "Carrier",
+            "Carrier",
+            "P",
+            "P",
+            "Mail"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 38,
+          "action": "trainers-mail",
+          "picked": "Dow",
+          "hand": [
+            "Carrier",
+            "Carrier",
+            "P",
+            "P",
+            "Dow"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 39,
+          "action": "rescue-carrier",
+          "picked": [
+            "U",
+            "U"
+          ],
+          "hand": [
+            "Carrier",
+            "P",
+            "P",
+            "Dow",
+            "U",
+            "U"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 40,
+          "action": "bench-unown",
+          "hand": [
+            "Carrier",
+            "P",
+            "P",
+            "Dow",
+            "U"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 41,
+          "action": "propagate",
+          "hand": [
+            "Carrier",
+            "P",
+            "P",
+            "Dow",
+            "U",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 42,
+          "action": "bench-egg",
+          "hand": [
+            "Carrier",
+            "P",
+            "P",
+            "Dow",
+            "U"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 43,
+          "action": "propagate",
+          "hand": [
+            "Carrier",
+            "P",
+            "P",
+            "Dow",
+            "U",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 44,
+          "action": "bench-egg",
+          "hand": [
+            "Carrier",
+            "P",
+            "P",
+            "Dow",
+            "U"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 45,
+          "action": "damage-pump",
+          "from": "U",
+          "allocation": [
+            1,
+            1
+          ],
+          "knockedOut": 2,
+          "hand": [
+            "Carrier",
+            "P",
+            "Dow",
+            "U"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 46,
+          "action": "propagate",
+          "hand": [
+            "Carrier",
+            "P",
+            "Dow",
+            "U",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 47,
+          "action": "bench-egg",
+          "hand": [
+            "Carrier",
+            "P",
+            "Dow",
+            "U"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 48,
+          "action": "propagate",
+          "hand": [
+            "Carrier",
+            "P",
+            "Dow",
+            "U",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 49,
+          "action": "bench-egg",
+          "hand": [
+            "Carrier",
+            "P",
+            "Dow",
+            "U"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 50,
+          "action": "damage-pump",
+          "from": "E",
+          "allocation": [
+            1
+          ],
+          "knockedOut": 1,
+          "hand": [
+            "Carrier",
+            "Dow",
+            "U"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 1,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 1
+        },
+        {
+          "step": 51,
+          "action": "attack",
+          "name": "Crisis Punch",
+          "baseDamage": 280,
+          "opposingSoleActive": "V",
+          "boardout": true,
+          "hand": [
+            "Carrier",
+            "Dow",
+            "U"
+          ],
+          "board": [
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": "FSS",
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 1,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 1
+        }
+      ],
+      "steps": 51
+    },
+    {
+      "initial": {
+        "active": "U",
+        "hand": [
+          "Mail",
+          "VIP",
+          "BC",
+          "Red",
+          "Q",
+          "C",
+          "Q"
+        ],
+        "prizes": [
+          "Ruins",
+          "Ruins",
+          "Dow",
+          "B",
+          "FSS",
+          "TM"
+        ],
+        "extraA": 0,
+        "extraB": 0,
+        "target": "Dialga",
+        "randomStateBeforePair": 3546184455,
+        "trial": 168
+      },
+      "success": true,
+      "reason": "constructed-terminal",
+      "events": [
+        {
+          "step": 1,
+          "action": "battle-compressor",
+          "discarded": [
+            "L",
+            "E",
+            "E"
+          ],
+          "hand": [
+            "Mail",
+            "VIP",
+            "Red",
+            "Q",
+            "C",
+            "Q"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 2,
+          "action": "trainers-mail",
+          "picked": null,
+          "hand": [
+            "VIP",
+            "Red",
+            "Q",
+            "C",
+            "Q"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 3,
+          "action": "battle-vip-pass",
+          "picked": [
+            "K",
+            "U"
+          ],
+          "hand": [
+            "Red",
+            "Q",
+            "C",
+            "Q"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "K",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 4,
+          "action": "propagate",
+          "hand": [
+            "Red",
+            "Q",
+            "C",
+            "Q",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "K",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 5,
+          "action": "quick-ball",
+          "cost": "E",
+          "picked": [
+            "M"
+          ],
+          "hand": [
+            "Red",
+            "C",
+            "Q",
+            "M"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "K",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 6,
+          "action": "propagate",
+          "hand": [
+            "Red",
+            "C",
+            "Q",
+            "M",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "K",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 7,
+          "action": "quick-ball",
+          "cost": "E",
+          "picked": [
+            "U"
+          ],
+          "hand": [
+            "Red",
+            "C",
+            "M",
+            "U"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "K",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 8,
+          "action": "dark-asset",
+          "draw": [
+            "U",
+            "Float",
+            "Carrier"
+          ],
+          "hand": [
+            "Red",
+            "M",
+            "U",
+            "U",
+            "Float",
+            "Carrier"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "K",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 9,
+          "action": "attach-tool",
+          "card": "Float",
+          "target": "U",
+          "hand": [
+            "Red",
+            "M",
+            "U",
+            "U",
+            "Carrier"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "K",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 10,
+          "action": "bench-unown",
+          "hand": [
+            "Red",
+            "M",
+            "U",
+            "Carrier"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "K",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 11,
+          "action": "farewell-letter",
+          "draw": [
+            "VIP"
+          ],
+          "hand": [
+            "Red",
+            "M",
+            "U",
+            "Carrier",
+            "VIP"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "K",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 12,
+          "action": "bench-unown",
+          "hand": [
+            "Red",
+            "M",
+            "Carrier",
+            "VIP"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "K",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 13,
+          "action": "farewell-letter",
+          "draw": [
+            "TM"
+          ],
+          "hand": [
+            "Red",
+            "M",
+            "Carrier",
+            "VIP",
+            "TM"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "K",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 14,
+          "action": "farewell-letter",
+          "draw": [
+            "Mail"
+          ],
+          "hand": [
+            "Red",
+            "M",
+            "Carrier",
+            "VIP",
+            "TM",
+            "Mail"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "K",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 15,
+          "action": "trainers-mail",
+          "picked": "Ruins",
+          "hand": [
+            "Red",
+            "M",
+            "Carrier",
+            "VIP",
+            "TM",
+            "Ruins"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "K",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 16,
+          "action": "stadium",
+          "hand": [
+            "Red",
+            "M",
+            "Carrier",
+            "VIP",
+            "TM"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "K",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 17,
+          "action": "bench-meloetta",
+          "hand": [
+            "Red",
+            "Carrier",
+            "VIP",
+            "TM"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "K",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 18,
+          "action": "attach-tool",
+          "card": "TM",
+          "target": "M",
+          "hand": [
+            "Red",
+            "Carrier",
+            "VIP"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "K",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 19,
+          "action": "dance-of-ancients",
+          "targets": [
+            "M",
+            "K"
+          ],
+          "energyToM": 1,
+          "energyToKAndDiscard": 0,
+          "hand": [
+            "Red",
+            "Carrier",
+            "VIP"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L"
+              ]
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 20,
+          "action": "battle-vip-pass",
+          "picked": [
+            "S"
+          ],
+          "hand": [
+            "Red",
+            "Carrier"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 21,
+          "action": "squawk-and-seize",
+          "discarded": [
+            "Red",
+            "Carrier"
+          ],
+          "draw": [
+            "Order",
+            "Nav",
+            "Carmine",
+            "DCE",
+            "BC",
+            "Bike"
+          ],
+          "hand": [
+            "Order",
+            "Nav",
+            "Carmine",
+            "DCE",
+            "BC",
+            "Bike"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 22,
+          "action": "attach-DCE",
+          "hand": [
+            "Order",
+            "Nav",
+            "Carmine",
+            "BC",
+            "Bike"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": true,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": false,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 23,
+          "action": "free-retreat",
+          "to": "M",
+          "hand": [
+            "Order",
+            "Nav",
+            "Carmine",
+            "BC",
+            "Bike"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 24,
+          "action": "battle-compressor",
+          "discarded": [
+            "CC",
+            "Iono",
+            "L"
+          ],
+          "hand": [
+            "Order",
+            "Nav",
+            "Carmine",
+            "Bike"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 25,
+          "action": "order-pad",
+          "heads": true,
+          "picked": [
+            "P"
+          ],
+          "hand": [
+            "Nav",
+            "Carmine",
+            "Bike",
+            "P"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 26,
+          "action": "propagate",
+          "hand": [
+            "Nav",
+            "Carmine",
+            "Bike",
+            "P",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 27,
+          "action": "bench-egg",
+          "hand": [
+            "Nav",
+            "Carmine",
+            "Bike",
+            "P"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 28,
+          "action": "propagate",
+          "hand": [
+            "Nav",
+            "Carmine",
+            "Bike",
+            "P",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 29,
+          "action": "bench-egg",
+          "hand": [
+            "Nav",
+            "Carmine",
+            "Bike",
+            "P"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 2,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 6
+        },
+        {
+          "step": 30,
+          "action": "damage-pump",
+          "from": "M",
+          "allocation": [
+            1,
+            1
+          ],
+          "knockedOut": 2,
+          "hand": [
+            "Nav",
+            "Carmine",
+            "Bike"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 31,
+          "action": "carmine-early",
+          "discarded": [
+            "Nav",
+            "Bike"
+          ],
+          "draw": [
+            "Carrier",
+            "BC",
+            "Q",
+            "HB",
+            "P"
+          ],
+          "hand": [
+            "Carrier",
+            "BC",
+            "Q",
+            "HB",
+            "P"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 32,
+          "action": "propagate",
+          "hand": [
+            "Carrier",
+            "BC",
+            "Q",
+            "HB",
+            "P",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 33,
+          "action": "bench-egg",
+          "hand": [
+            "Carrier",
+            "BC",
+            "Q",
+            "HB",
+            "P"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 34,
+          "action": "propagate",
+          "hand": [
+            "Carrier",
+            "BC",
+            "Q",
+            "HB",
+            "P",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 35,
+          "action": "bench-egg",
+          "hand": [
+            "Carrier",
+            "BC",
+            "Q",
+            "HB",
+            "P"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 4
+        },
+        {
+          "step": 36,
+          "action": "damage-pump",
+          "from": "S",
+          "allocation": [
+            1,
+            1
+          ],
+          "knockedOut": 2,
+          "hand": [
+            "Carrier",
+            "BC",
+            "Q",
+            "HB"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 37,
+          "action": "battle-compressor",
+          "discarded": [
+            "Ruins"
+          ],
+          "hand": [
+            "Carrier",
+            "Q",
+            "HB"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 38,
+          "action": "rescue-carrier",
+          "picked": [
+            "U",
+            "U"
+          ],
+          "hand": [
+            "Q",
+            "HB",
+            "U",
+            "U"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 39,
+          "action": "bench-unown",
+          "hand": [
+            "Q",
+            "HB",
+            "U"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 40,
+          "action": "farewell-letter",
+          "draw": [
+            "D"
+          ],
+          "hand": [
+            "Q",
+            "HB",
+            "U",
+            "D"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 41,
+          "action": "bench-unown",
+          "hand": [
+            "Q",
+            "HB",
+            "D"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 42,
+          "action": "farewell-letter",
+          "draw": [
+            "Ticket"
+          ],
+          "hand": [
+            "Q",
+            "HB",
+            "D",
+            "Ticket"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 43,
+          "action": "hisuian-heavy-ball-fallback",
+          "picked": null,
+          "hand": [
+            "Q",
+            "D",
+            "Ticket"
+          ],
+          "board": [
+            {
+              "tag": "U",
+              "active": false,
+              "counters": 0,
+              "tool": "Float",
+              "energy": []
+            },
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 44,
+          "action": "farewell-letter",
+          "draw": [
+            "Mail"
+          ],
+          "hand": [
+            "Q",
+            "D",
+            "Ticket",
+            "Mail"
+          ],
+          "board": [
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 45,
+          "action": "trainers-mail",
+          "picked": "P",
+          "hand": [
+            "Q",
+            "D",
+            "Ticket",
+            "P"
+          ],
+          "board": [
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 46,
+          "action": "propagate",
+          "hand": [
+            "Q",
+            "D",
+            "Ticket",
+            "P",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 47,
+          "action": "bench-egg",
+          "hand": [
+            "Q",
+            "D",
+            "Ticket",
+            "P"
+          ],
+          "board": [
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 48,
+          "action": "propagate",
+          "hand": [
+            "Q",
+            "D",
+            "Ticket",
+            "P",
+            "E"
+          ],
+          "board": [
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 49,
+          "action": "bench-egg",
+          "hand": [
+            "Q",
+            "D",
+            "Ticket",
+            "P"
+          ],
+          "board": [
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 2,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 2
+        },
+        {
+          "step": 50,
+          "action": "damage-pump",
+          "from": "E",
+          "allocation": [
+            1
+          ],
+          "knockedOut": 1,
+          "hand": [
+            "Q",
+            "D",
+            "Ticket"
+          ],
+          "board": [
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 1,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 1
+        },
+        {
+          "step": 51,
+          "action": "attack",
+          "name": "Crisis Punch",
+          "baseDamage": 280,
+          "opposingSoleActive": "Dialga",
+          "boardout": true,
+          "hand": [
+            "Q",
+            "D",
+            "Ticket"
+          ],
+          "board": [
+            {
+              "tag": "C",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "M",
+              "active": true,
+              "counters": 0,
+              "tool": "TM",
+              "energy": [
+                "L",
+                "DCE"
+              ]
+            },
+            {
+              "tag": "S",
+              "active": false,
+              "counters": 0,
+              "tool": null,
+              "energy": []
+            },
+            {
+              "tag": "E",
+              "active": false,
+              "counters": 1,
+              "tool": null,
+              "energy": []
+            }
+          ],
+          "opponentPrizes": 1
+        }
+      ],
+      "steps": 51
+    }
+  ],
+  "maxSteps": 64,
+  "sourceBonus": 1020
+}
