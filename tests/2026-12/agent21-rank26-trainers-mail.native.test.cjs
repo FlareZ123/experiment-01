@@ -1,0 +1,73 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {initializeCards}=require('../../simulation/twinleaf/headless.cjs');
+const {installLiveCopycatDevelopmentAdapter}=require('../../simulation/twinleaf/agent17-live-copycat-development.cjs');
+const projection=require('../../simulation/evaluation/2026-11/agent36-prompt-projection.cjs');
+const output=path.resolve(__dirname,'../../vendor/twinleaf/ptcg-server/output');
+const engine=name=>require(path.join(output,name));
+const {Store}=engine('game/store/store');
+const {Player}=engine('game/store/state/player');
+const {CardList}=engine('game/store/state/card-list');
+const {GamePhase}=engine('game/store/state/state');
+const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
+const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
+for(const seat of [0,1]){
+  test('native Trainers Mail projects exactly its own legal top-four choices, seat '+seat,()=>{
+    const manager=initializeCards();
+    const card=name=>{const c=manager.getCardByName(name);assert.ok(c,name);return c;};
+    const adapter=installLiveCopycatDevelopmentAdapter();
+    let hook;
+    try{
+      const store=new Store({onStateChange(){}});
+      hook=adapter.onStoreCreated(store);
+      const state=store.state,owner=new Player(),opponent=new Player();
+      owner.id=101+seat;opponent.id=202-seat;
+      owner.active.cards.push(card('Bunnelby PRC'));
+      opponent.active.cards.push(card('Shadow Rider Calyrex V CRE'));
+      state.players=seat===0?[owner,opponent]:[opponent,owner];
+      for(const player of state.players){
+        player.prizes=Array.from({length:6},()=>CardList.fromList(['Psychic Energy SVE']));
+        player.deck=CardList.fromList(Array(12).fill('Psychic Energy SVE'));
+      }
+      owner.hand.cards.push(card("Trainers' Mail ROS"));
+      owner.deck=CardList.fromList(['Damage Pump LOR','Squawkabilly ex PAL','Battle VIP Pass FST',"Trainers' Mail ROS",'Quick Ball FST','Psychic Energy SVE']);
+      const top=owner.deck.cards.slice(0,4);
+      state.activePlayer=seat;state.phase=GamePhase.PLAYER_TURN;state.turn=1;
+      store.dispatch(new PlayCardAction(owner.id,0,{player:PlayerType.ANY,slot:SlotType.BOARD,index:0}));
+      const prompt=state.prompts.find(p=>p.constructor.name==='ChooseCardsPrompt'&&p.result===undefined);
+      assert.ok(prompt,'real card reducer must open a choice prompt');
+      assert.deepEqual(prompt.cards.cards,top);
+      assert.equal(owner.deck.cards.length,2);
+      const provenance=hook.getPromptProvenance(prompt);
+      assert.equal(provenance.sourceCard.fullName,"Trainers' Mail ROS");
+      assert.ok(provenance.detachedTopDeck);
+      assert.equal(provenance.detachedTopDeck.ownerId,owner.id);
+      for(let i=0;i<top.length;i++)assert.equal(provenance.detachedTopDeck.cards[i],top[i]);
+      const args={prompt,state,actorSeat:seat,native:{Store,ResolvePromptAction},store};
+      const fail=prov=>assert.throws(()=>projection.projectPrompt({...args,provenanceHook:{getPromptProvenance:()=>prov}}),
+        e=>e.code==='PROMPT_CHOICE_NOT_ACTOR_VISIBLE');
+      const {detachedTopDeck,...withoutReceipt}=provenance;
+      fail(withoutReceipt);
+      fail({...provenance,detachedTopDeck:{...detachedTopDeck,ownerId:opponent.id}});
+      fail({...provenance,detachedTopDeck:{...detachedTopDeck,cards:top.slice().reverse()}});
+      const blocked=prompt.options.blocked;
+      try{prompt.options.blocked=[];fail(provenance);}finally{prompt.options.blocked=blocked;}
+      const projected=projection.projectPrompt({...args,provenanceHook:hook});
+      const choices=projected.promptProjection.choices;
+      assert.deepEqual(choices.filter(x=>x.kind==='card').map(x=>x.printing),['Damage Pump LOR','Battle VIP Pass FST']);
+      assert.ok(choices.some(x=>x.kind==='empty-selection'));
+      assert.ok(!JSON.stringify(projected.promptProjection).includes('Quick Ball FST'));
+      assert.ok(!JSON.stringify(projected.promptProjection).includes('Squawkabilly ex PAL'));
+      assert.equal(projected.promptProjection.publicMetadata.sourceZone,'deck');
+      assert.equal(projected.promptProjection.publicMetadata.ownerSeat,'actor');
+      const selected=choices.find(x=>x.printing==='Battle VIP Pass FST');
+      projection.dispatchPromptChoice({store,prompt,state,actorSeat:seat,projection:projected,
+        decision:{kind:'select-choices',tokens:[selected.token]},native:{Store,ResolvePromptAction}});
+      assert.ok(owner.hand.cards.includes(top[2]),'the actual selected physical Trainer reached hand');
+    }finally{
+      hook?.restore();adapter.restore();
+    }
+  });
+}
