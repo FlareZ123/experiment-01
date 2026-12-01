@@ -252,7 +252,7 @@ const ACTION_META_KEYS = [
   'canRetreat', 'canPlay', 'isPublic', 'isOwnerVisible'
 ];
 const PROMPT_META_KEYS = [
-  'sourceZone', 'targetZone', 'handIndex', 'benchIndex', 'slotIndex', 'cardType',
+  'sourceZone', 'targetZone', 'handIndex', 'benchIndex', 'secondTargetIndex', 'slotIndex', 'cardType',
   'energyType', 'amount', 'count', 'selectionIndex', 'isPublic', 'isOwnerVisible',
   'sourcePrinting', 'sourceAttack', 'sourceEffect', 'eligible', 'energyCount',
   'choiceIndex', 'selectedCount', 'minimumCount', 'maximumCount', 'requiredCount',
@@ -362,7 +362,7 @@ function validatePromptMetadata(value, requireSelectionType = false) {
   for (const key of ['isPublic', 'isOwnerVisible', 'allowCancel', 'isSecret', 'eligible']) {
     if (value[key] !== undefined && typeof value[key] !== 'boolean') fail('BAD_PROMPT_METADATA');
   }
-  for (const key of ['selectionIndex', 'choiceIndex', 'benchIndex', 'slotIndex']) {
+  for (const key of ['selectionIndex', 'choiceIndex', 'benchIndex', 'secondTargetIndex', 'slotIndex']) {
     if (value[key] !== undefined &&
         (!Number.isSafeInteger(value[key]) || value[key] < 0 || value[key] >= LIMITS.maxArrayItems)) {
       fail('BAD_PROMPT_METADATA');
@@ -888,6 +888,14 @@ function validatePrompt(prompt, seat) {
     if (choice.printing !== undefined && !boundedString(choice.printing, null, 256)) fail('BAD_CHOICE_PRINTING');
     if (choice.label !== undefined && !boundedString(choice.label, null, 256)) fail('BAD_CHOICE_LABEL');
     if (choice.publicMetadata !== undefined) validatePromptMetadata(choice.publicMetadata);
+    const cm=choice.publicMetadata;
+    if(cm?.secondTargetIndex!==undefined){
+      if(prompt.promptType!=='AttachEnergyPrompt'||prompt.source.sourceKind!=='card-effect'||
+        prompt.source.sourcePrinting!=='Tapu Koko Prism Star TEU'||prompt.source.effectName!=='Dance of the Ancients'||
+        choice.kind!=='energy'||cm.sourceZone!=='discard'||cm.ownerSeat!=='actor'||cm.zone!=='bench'||
+        cm.isOwnerVisible!==true||cm.selectedCount!==2||!Number.isSafeInteger(cm.benchIndex)||
+        cm.benchIndex===cm.secondTargetIndex)fail('BAD_PROMPT_METADATA');
+    }
   }
   multiSelectBounds(prompt);
   singleSelectContract(prompt);
