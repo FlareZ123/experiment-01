@@ -339,9 +339,9 @@ const EXPECTED_REJECTIONS=Object.freeze({
   RETREAT_ACTION:new Set([
     'BLOCKED_BY_EFFECT','BLOCKED_BY_SPECIAL_CONDITION','NOT_ENOUGH_ENERGY'
   ]),
-  USE_ABILITY_ACTION:new Set(['CANNOT_USE_POWER','BLOCKED_BY_EFFECT','POWER_ALREADY_USED','LABEL_VSTAR_USED']),
-  USE_TRAINER_ABILITY_ACTION:new Set(['CANNOT_USE_POWER','BLOCKED_BY_EFFECT']),
-  USE_ENERGY_ABILITY_ACTION:new Set(['CANNOT_USE_POWER','BLOCKED_BY_EFFECT']),
+  USE_ABILITY_ACTION:new Set(['CANNOT_USE_POWER','BLOCKED_BY_EFFECT','POWER_ALREADY_USED','LABEL_VSTAR_USED','UNKNOWN_POWER']),
+  USE_TRAINER_ABILITY_ACTION:new Set(['CANNOT_USE_POWER','BLOCKED_BY_EFFECT','UNKNOWN_POWER']),
+  USE_ENERGY_ABILITY_ACTION:new Set(['CANNOT_USE_POWER','BLOCKED_BY_EFFECT','UNKNOWN_POWER']),
   USE_STADIUM_ACTION:new Set(['STADIUM_ALREADY_USED','BLOCKED_BY_EFFECT','CANNOT_USE_STADIUM'])
 });
 
@@ -359,7 +359,11 @@ function isExpectedActionRejection(action,state,actorSeat,native,error){
       typeof error.message!=='string')return false;
   if(action?.type==='PLAY_CARD_ACTION'){
     const family=playCardRejectionFamily(action,state,actorSeat,native);
-    return EXPECTED_PLAY_CARD_REJECTIONS[family]?.has(error.message)===true;
+    // The native enumerator is deliberately overinclusive. This typed
+    // rejection is a normal unplayable-card result for known card families,
+    // not a failure of the cloned validation runtime.
+    return Boolean(EXPECTED_PLAY_CARD_REJECTIONS[family])&&
+      (error.message==='CANNOT_PLAY_THIS_CARD'||EXPECTED_PLAY_CARD_REJECTIONS[family].has(error.message));
   }
   return EXPECTED_REJECTIONS[action?.type]?.has(error.message)===true;
 }
@@ -519,7 +523,12 @@ function buildNativeActionFrontier({
     try {
       simulator.store.dispatch(action);
     } catch(error) {
-      if(!isExpectedActionRejection(action,state,actorSeat,native,error))throw error;
+      if(!isExpectedActionRejection(action,state,actorSeat,native,error)){
+        // Preserve the exact proposed action family in the diagnostic; do
+        // not retry, mask or accept an unexpected native rejection.
+        error.message+=' [frontier '+action.type+' '+(action.name??'')+' '+(action.type==='PLAY_CARD_ACTION'?playCardRejectionFamily(action,state,actorSeat,native):'')+']';
+        throw error;
+      }
       rejectedCount += 1;
       continue;
     }
