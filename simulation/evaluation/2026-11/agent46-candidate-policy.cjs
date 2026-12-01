@@ -856,7 +856,13 @@ function chooseCardCombination(view, prompt) {
       String(a.choice.printing).localeCompare(String(b.choice.printing)));
 
   let selected = [];
-  if (metadata.sourceZone === 'hand' ||
+  if (metadata.sourceZone === 'deck' && prompt.source?.effectName === 'Arven') {
+    // The native prompt permits one Item AND one Tool, not two cards from one category.
+    const item = ranked.find(row => isItem(row.choice.printing));
+    const tool = ranked.find(row => isTool(row.choice.printing));
+    selected = [item, tool].filter(Boolean).sort((a,b) => b.score-a.score)
+      .slice(0, maximum).map(row => row.choice);
+  } else if (metadata.sourceZone === 'hand' ||
       (metadata.sourceZone === 'deck' && prompt.source?.effectName === 'Battle Compressor')) {
     selected = ranked.slice(0, minimum).filter(row => Number.isFinite(row.score))
       .map(row => row.choice);
@@ -875,16 +881,6 @@ function chooseCardCombination(view, prompt) {
   }
   if (selected.length < minimum || selected.length > maximum) {
     return abstain('NO_LEGAL_CARD_SET');
-  }
-
-  if (prompt.source?.effectName === 'Arven' && selected.length >= 2) {
-    const item = selected.find(choice => isItem(choice.printing));
-    const tool = selected.find(choice => isTool(choice.printing));
-    if (item && tool && item.token !== tool.token) {
-      selected = [item, tool].slice(0, Math.min(maximum, Math.max(minimum, 2)));
-    } else if (minimum >= 2) {
-      return abstain('ARVEN_ITEM_TOOL_PAIR_UNAVAILABLE');
-    }
   }
 
   return { kind: 'select-choices', tokens: selected.map(choice => choice.token) };

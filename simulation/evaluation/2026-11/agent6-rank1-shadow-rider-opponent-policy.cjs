@@ -825,6 +825,42 @@ function findVisibleSlot(player, zone, printing) {
   return null;
 }
 
+function indexedGuzmaSlot(player, choice) {
+  const index = choice.publicMetadata?.benchIndex;
+  if (choiceZone(choice) === 'bench' && Number.isSafeInteger(index)) {
+    const slot = list(player?.bench)[index];
+    return slot?.printing === choice.printing ? slot : null;
+  }
+  const matches = list(player?.bench).filter(slot => slot?.printing === choice.printing);
+  return choiceZone(choice) === 'bench' && matches.length === 1 ? matches[0] : null;
+}
+
+function guzmaOwnSwitchScore(slot, request) {
+  const observation = request.observation;
+  const target = observation.opponentPublic?.active;
+  const energy = psychicEnergyOn(slot);
+  const valley = activeStadiums(observation).some(stadium => /Dimension Valley/i.test(stadium));
+  const types = list(slot?.printed?.types);
+  const psychic = types.includes('Psychic') || types.includes(5);
+  let damage = 0;
+  let ready = false;
+  for (const attack of list(slot?.attacks)) {
+    const cost = list(attack.cost);
+    if (!cost.length || attack.gxAttack === true || /-GX$/i.test(attack.name)) continue;
+    if (cost.some(type => !['Psychic','Colorless',5,9].includes(type))) continue;
+    const reduction = valley && psychic && cost.some(type => type === 'Colorless' || type === 9) ? 1 : 0;
+    if (energy < cost.length - reduction) continue;
+    ready = true;
+    const value = attack.name === 'Max Geist' ? maxGeistDamage(request) :
+      attack.name === 'Night Watch' ? 150 * psychicWeaknessMultiplier(request) :
+      (Number.parseInt(String(attack.damage ?? '0'),10) || 0) * (psychic ? psychicWeaknessMultiplier(request) : 1);
+    damage = Math.max(damage,value);
+  }
+  const lethal = target && remainingHp(target) > 0 && damage >= remainingHp(target);
+  return (lethal ? 10000 : 0) + (ready ? 1000 : 0) + damage +
+    Math.max(0,remainingHp(slot))/10 - 30*prizeLiability(slot) + 100;
+}
+
 function isRadiantClimacticGatePrompt(prompt, observation) {
   const sourcePrinting = prompt?.source?.sourcePrinting ?? '';
   return prompt?.source?.classification === 'actor-choice' &&
@@ -1229,12 +1265,25 @@ function promptDecision(request) {
         isRadiantClimacticGatePrompt(prompt, observation)) mode = 'evolution';
     else if (prompt.source.sourceKind === 'engine' && observation.ownPublic.active === null) mode = 'promotion';
     else if (includes(effect, 'Guzma')) {
+      const own = choices.filter(choice => choice.kind === 'pokemon' &&
+        choiceOwner(choice) === 'actor');
+      if (own.length > 0) {
+        setPolicyAuditRule('GUZMA_OWN_SWITCH_SCORE', 'SCORE_DESC_CHOICE_INDEX_ASC');
+        const scored = own.map((choice,index) => {
+          const slot = indexedGuzmaSlot(observation.ownPublic,choice);
+          const score = slot ? guzmaOwnSwitchScore(slot,request) : -1;
+          recordPolicyAuditScore(choice.token,score,'NO_VISIBLE_TARGET_SCORE');
+          return {choice,index,score};
+        }).filter(row => row.score >= 0)
+          .sort((a,b)=>b.score-a.score||a.index-b.index);
+        if (scored.length > 0 && min <= 1 && max >= 1)
+          return {kind:'select-choices',tokens:[scored[0].choice.token]};
+      }
       const candidates = choices.filter(choice =>
         choice.kind === 'pokemon' && choiceOwner(choice) === 'opponent');
       setPolicyAuditRule('GUZMA_OPPONENT_TARGET_SCORE', 'SCORE_DESC_CHOICE_INDEX_ASC');
       const scored = candidates.map((choice, index) => {
-        const slot = findVisibleSlot(observation.opponentPublic,
-          choiceZone(choice), choice.printing);
+        const slot = indexedGuzmaSlot(observation.opponentPublic, choice);
         const score = slot ? (500 - Math.max(0, remainingHp(slot)) +
           prizeLiability(slot) * 40) : -1;
         recordPolicyAuditScore(choice.token, score, 'NO_VISIBLE_TARGET_SCORE');
