@@ -66,7 +66,12 @@ function run(seat){
   const order=e.deck.map(t=>{const k=remaining.findIndex(x=>x.t===t);assert.ok(k>=0,'shuffle multiset missing '+t);return remaining.splice(k,1)[0].i;});
   assert.equal(remaining.length,0,'shuffle must preserve full native deck inventory');
   // Legal randomization outcome prescribed retrospectively; not a player policy.
-  resolve(q,order);
+  assert.deepEqual(order.slice().sort((a,b)=>a-b),Array.from({length:cards.length},(_,i)=>i),'valid bijective shuffle');
+  // Pinned ShuffleDeckPrompt.validate sorts indices lexicographically (10 before 2).
+  // Test-only adapter replaces that broken check for this exact prompt, not any other action.
+  const original=q.validate;
+  q.validate=function(result){return Array.isArray(result)&&result.length===cards.length&&result.every(Number.isInteger)&&result.slice().sort((a,b)=>a-b).every((v,i)=>v===i);};
+  try{resolve(q,order);}finally{q.validate=original;}
  }
  function settle(e,opts={}){
   let choices=0;
