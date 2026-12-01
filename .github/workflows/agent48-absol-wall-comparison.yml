@@ -1,0 +1,44 @@
+name: Agent48 fixed60 anti-Absol Safeguard comparison
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - id: replay
+            ranks: '8,9,11,16,22'
+            seed: 2962672193
+          - id: fresh
+            ranks: '8,9,11,16,22'
+            seed: 1391465225
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: |
+          npm ci --no-audit --no-fund
+          npm run compile
+      - name: Paired native policy-only games
+        env:
+          RANKS: ${{ matrix.ranks }}
+          SEED: ${{ matrix.seed }}
+        run: node simulation/twinleaf/2026-11/agent48-absol-wall-comparison.cjs "$RANKS" "$SEED" artifacts/agent48-absol v7,v11
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent48-absol-${{ matrix.id }}
+          path: artifacts/agent48-absol/
+          if-no-files-found: warn
+          retention-days: 30
