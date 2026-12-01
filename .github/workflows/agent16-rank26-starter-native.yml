@@ -1,0 +1,23 @@
+name: Agent16 rank26 starter continuation native
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  egg-start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: vendor/twinleaf/ptcg-server
+      - run: npm run compile
+        working-directory: vendor/twinleaf/ptcg-server
+      - name: Native four-Pump Egg starter regression
+        run: node --test tests/2026-12/agent16-rank26-egg-starter.native.test.cjs
