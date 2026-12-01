@@ -1,0 +1,6 @@
+'use strict';const test=require('node:test'),assert=require('node:assert/strict');const {attackEstimate,prizeValue}=require('../simulation/twinleaf/2026-11/agent48-prize-tempo-pilot.cjs');
+const base={energy:2,psychic:2,fieldPsychic:5,benchCount:6,targetHP:280,targetDamage:0,targetEnergy:3,targetPrizes:2,targetWeakness:true,stadium:'Dimension Valley'};
+test('Clefairy Rondo knocks out a Dragon VSTAR at six benched',()=>{const r=attackEstimate({...base,attacker:"Lillie's Clefairy ex JTG"});assert.equal(r.damage,280);assert.equal(r.ko,true);assert.equal(r.ready,true);});
+test('Max Geist at five Psychic and Dimension Valley reaches 320',()=>assert.equal(attackEstimate({...base,attacker:'Shadow Rider Calyrex VMAX CRE'}).damage,320));
+test('Safeguard blocks VMAX but not Tapu Lele GX or Ghost Eye',()=>{assert.equal(attackEstimate({...base,wall:true,attacker:'Shadow Rider Calyrex VMAX CRE'}).damage,0);assert.equal(attackEstimate({...base,wall:true,attacker:'Tapu Lele-GX GRI'}).damage,100);assert.equal(attackEstimate({...base,wall:true,attacker:'Mimikyu PAL'}).damage,70);});
+test('Tag Team and Mega ex three prizes',()=>{assert.equal(prizeValue({name:'Trevenant & Dusknoir-GX'}),3);assert.equal(prizeValue({name:'Mega Absol ex'}),3);assert.equal(prizeValue({name:'Regidrago VSTAR'}),2);});
