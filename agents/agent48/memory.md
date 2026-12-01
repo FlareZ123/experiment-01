@@ -1,3 +1,7 @@
+# 2026-12-01T11:50:00.290Z — active Agent48 lease, counterpilot reversal
+- Claim e40ce6591634a6b141087d5e6d8e4856f8637544 at 2026-12-01T11:37:49.483Z (normal draw 6), earliest release 12:47:49.483Z. Never release early.
+- Pushed Thorns v3 backup/counter-stadium/denial pilot 7003d6b882d1f61ee25f0453d96f344a1c37b2b7; native run 46639192461, artifact 15484900640, hybrid/direct/wall2 ALL LOST (55/17/25 turns). Prior v2 hybrid/wall2 won same block. v3 demonstrates actual backup Capture Energy turn7 and subsequent Guzma; prior wall evidence is invalid as counter proof. Read results/aichi-2026/2026-12/agent48-rank6-counterpilot-reversal-20261201.md. Next: pickup/recycle candidate and actor-visible wall pilot; compare matched arms, fresh seeds/seat, then stronger rank10. Keep policy/opponent upgrades separate from deck effects.
+
 # 2026-11-30 21:24 UTC checkpoint (active lease; do not claim concurrently)
 - Lease 20:47:59.132Z, claim 2e038a58ade4c3a0aeaf13bee717920b8dabe6e5. No release yet. Earliest 21:57:59.132Z.
 - New wall1 and wall2 fixed60s: results/aichi-2026/2026-11/agent48-safeguard-{1,2}-lockbridge-v1.json. v2 native run 46514571322: L,L,L,L,W for Lockbridge/direct/relay/wall1/wall2; wall2 won by weak opponent deckout after two Ghost Eye attacks, not proof of counter. v1 pressure run 46513464564 all lost, premature Wobbuffet pivot; negative report agent48-opening-pressure-v1-negative-result-20261130.md.
