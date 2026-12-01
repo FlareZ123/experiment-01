@@ -1122,7 +1122,7 @@ return module.exports;})();
       }
       if(p.promptType==='ChoosePrizePrompt'&&m.selectionType==='prize-slots'&&m.ownerSeat==='actor'){
         auditRule('RANK26_BLIND_PRIZES');
-        const cs=arr(p.choices).filter(c=>c.kind==='prize-slot'&&meta(c).ownerSeat==='actor');
+        const cs=arr(p.choices).filter(c=>c.kind==='prize'&&meta(c).ownerSeat==='actor');
         const required=m.requiredCount??m.minimumCount;
         return Number.isSafeInteger(required)&&required>0&&cs.length>=required?chooseChoices(cs.slice(0,required).map(c=>c.token)):abstain('NO_LEGAL_PRIZE_SELECTION');
       }
@@ -1208,7 +1208,7 @@ return module.exports;})();
       return abstain('UNSUPPORTED_CONFIRMATION_SOURCE');
     }
     if(p.promptType==='ChoosePrizePrompt'&&m.ownerSeat==='actor'&&sk!=='HB'&&sk!=='TK'){
-      const cs=arr(p.choices).filter(c=>c.kind==='prize-slot'&&meta(c).ownerSeat==='actor');
+      const cs=arr(p.choices).filter(c=>c.kind==='prize'&&meta(c).ownerSeat==='actor');
       const required=m.requiredCount??m.minimumCount;
       return Number.isSafeInteger(required)&&required>0&&cs.length>=required?chooseChoices(cs.slice(0,required).map(c=>c.token)):abstain('NO_LEGAL_PRIZE_SELECTION');
     }
