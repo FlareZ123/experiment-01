@@ -26,11 +26,11 @@ on:
         type: choice
         options: ['false', 'true', 'v2', 'v3', 'v4', 'v5']
       thorns_pilot:
-        description: Enable native Iron Thorns opponent pilot on ranks 6/24/29 (v2 adds mill loop)
+        description: Enable native Iron Thorns opponent pilot on ranks 6/24/29 (v2 adds mill loop; v3 adds backup access)
         required: true
         default: 'false'
         type: choice
-        options: ['true', 'false', 'v2']
+        options: ['true', 'false', 'v2', 'v3']
       full_trace:
         description: Preserve complete synthetic native traces
         required: true
