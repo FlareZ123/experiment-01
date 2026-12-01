@@ -1,0 +1,59 @@
+name: Agent48 broad native fixed60 architecture screen
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - id: locks
+            ranks: '2,3,7,15,31'
+          - id: regidrago-a
+            ranks: '10,12,13,14,18'
+          - id: regidrago-b
+            ranks: '20,21,27,32'
+          - id: thorns
+            ranks: '6,24,29'
+          - id: absol
+            ranks: '8,9,11,16,22'
+          - id: fast-a
+            ranks: '1,4,5,17'
+          - id: fast-b
+            ranks: '19,26,30'
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: |
+          npm ci --no-audit --no-fund
+          npm run compile
+      - run: node --test tests/agent48-regidrago-native-pilot.test.cjs tests/agent48-wall-closure-v7.test.cjs tests/agent48-thorns-v4.test.cjs
+      - name: Play all registered fixed candidate source blocks
+        env:
+          RANKS: ${{ matrix.ranks }}
+        run: node simulation/twinleaf/2026-11/agent48-broad-native-panel.cjs "$RANKS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent48-broad-${{ matrix.id }}
+          path: artifacts/agent48-broad/summary.json
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent48-broad-${{ matrix.id }}-game-ledgers
+          path: artifacts/agent48-broad/rank-*/
+          if-no-files-found: warn
+          retention-days: 30
