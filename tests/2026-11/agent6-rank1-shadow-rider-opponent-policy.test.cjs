@@ -724,7 +724,7 @@ test('Tulip with fewer than the maximum recoverable cards never includes the emp
 test('zero-count prize prompt uses the special empty-selection token', () => {
   const request = promptRequest({
     promptType: 'ChoosePrizePrompt',
-    source: actorChoiceSource(null, 'Prize selection'),
+    source: actorChoiceSource('Peonia CRE 149', 'Peonia'),
     choices: [{ token: 'empty', kind: 'empty-selection', label: 'Select none' }],
     publicMetadata: {
       count: 0,
@@ -783,7 +783,7 @@ test('card-order and prize multi-selects return only their exact item kinds', ()
 
   const prizeRequest = promptRequest({
     promptType: 'ChoosePrizePrompt',
-    source: actorChoiceSource(null, 'Prize selection'),
+    source: actorChoiceSource('Peonia CRE 149', 'Peonia'),
     choices: [
       { token: 'prize-0', kind: 'prize', label: 'Prize 1',
         publicMetadata: { choiceIndex: 0 } },

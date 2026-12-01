@@ -1697,7 +1697,7 @@ test('forced engine promotion chooses the powered VMAX over an unfunded Bench',(
         ownerSeat:'actor',targetZone:'bench',benchIndex,isOwnerVisible:true}}));
     const req=request(seat,{...observation(seat,{active:null,bench:[vmax(0),vmax(3)],
       opponentActive:opponent,decisionKind:'owner-prompt',promptType:'ChoosePokemonPrompt'}),phase:3},{
-      prompt:{actingSeat:seat,promptType:'ChoosePokemonPrompt',description:'CHOOSE_NEW_ACTIVE_POKEMON',
+      prompt:{schema:protocol.PROMPT_SCHEMA,actingSeat:seat,promptType:'ChoosePokemonPrompt',description:'CHOOSE_NEW_ACTIVE_POKEMON',
         source:{classification:'actor-choice',sourceKind:'engine',sourcePrinting:null,
           effectName:'CHOOSE_NEW_ACTIVE_POKEMON'},choices,
         publicMetadata:{minimumCount:1,maximumCount:1,allowCancel:false,isSecret:false,
