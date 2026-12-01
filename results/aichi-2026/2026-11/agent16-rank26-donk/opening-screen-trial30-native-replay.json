@@ -1,0 +1,3749 @@
+{
+  "initial": {
+    "active": "U",
+    "hand": [
+      "TM",
+      "Mail",
+      "U",
+      "Mail",
+      "VIP",
+      "Float",
+      "Ruins",
+      "C"
+    ],
+    "prizes": [
+      "Order",
+      "Bike",
+      "L",
+      "Col",
+      "Mail",
+      "Red"
+    ],
+    "deck": [
+      "B",
+      "U",
+      "S",
+      "E",
+      "Iono",
+      "Ticket",
+      "P",
+      "Bike",
+      "P",
+      "Ruins",
+      "Q",
+      "VIP",
+      "D",
+      "Carrier",
+      "TM",
+      "BC",
+      "P",
+      "Ruins",
+      "Order",
+      "HB",
+      "P",
+      "Q",
+      "BC",
+      "Mail",
+      "Order",
+      "U",
+      "VIP",
+      "Q",
+      "FSS",
+      "K",
+      "Rope",
+      "Q",
+      "CC",
+      "BC",
+      "Carrier",
+      "Carmine",
+      "E",
+      "DCE",
+      "BC",
+      "Nav",
+      "M",
+      "Ruins",
+      "L",
+      "HB",
+      "Dow"
+    ],
+    "candidateHand": [
+      "Latias",
+      "N",
+      "N",
+      "N",
+      "N",
+      "N",
+      "N"
+    ],
+    "candidatePrizes": [
+      "N",
+      "N",
+      "N",
+      "N",
+      "N",
+      "N"
+    ],
+    "candidateDeck": [
+      "N",
+      "N",
+      "N",
+      "TD",
+      "N",
+      "N",
+      "N",
+      "Clefairy",
+      "N",
+      "N",
+      "Wob",
+      "N",
+      "N",
+      "N",
+      "Marshadow",
+      "Safe",
+      "N",
+      "N",
+      "N",
+      "N",
+      "V",
+      "N",
+      "N",
+      "N",
+      "N",
+      "Gira",
+      "N",
+      "N",
+      "V",
+      "N",
+      "Lele",
+      "N",
+      "N",
+      "Dialga",
+      "N",
+      "Safe",
+      "N",
+      "N",
+      "N",
+      "N",
+      "Copycat",
+      "N",
+      "V",
+      "N",
+      "V",
+      "N",
+      "N"
+    ],
+    "extraA": 1,
+    "extraB": 0,
+    "target": "Latias",
+    "randomStateBeforePair": 2306252097,
+    "trial": 30
+  },
+  "success": true,
+  "reason": "constructed-terminal",
+  "events": [
+    {
+      "step": 1,
+      "action": "stadium",
+      "hand": [
+        "TM",
+        "Mail",
+        "U",
+        "Mail",
+        "VIP",
+        "Float",
+        "C"
+      ],
+      "deck": [
+        "B",
+        "U",
+        "S",
+        "E",
+        "Iono",
+        "Ticket",
+        "P",
+        "Bike",
+        "P",
+        "Ruins",
+        "Q",
+        "VIP",
+        "D",
+        "Carrier",
+        "TM",
+        "BC",
+        "P",
+        "Ruins",
+        "Order",
+        "HB",
+        "P",
+        "Q",
+        "BC",
+        "Mail",
+        "Order",
+        "U",
+        "VIP",
+        "Q",
+        "FSS",
+        "K",
+        "Rope",
+        "Q",
+        "CC",
+        "BC",
+        "Carrier",
+        "Carmine",
+        "E",
+        "DCE",
+        "BC",
+        "Nav",
+        "M",
+        "Ruins",
+        "L",
+        "HB",
+        "Dow"
+      ],
+      "discard": [],
+      "lost": [],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": true,
+          "counters": 0,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 6
+    },
+    {
+      "step": 2,
+      "action": "attach-tool",
+      "card": "Float",
+      "target": "U",
+      "hand": [
+        "TM",
+        "Mail",
+        "U",
+        "Mail",
+        "VIP",
+        "C"
+      ],
+      "deck": [
+        "B",
+        "U",
+        "S",
+        "E",
+        "Iono",
+        "Ticket",
+        "P",
+        "Bike",
+        "P",
+        "Ruins",
+        "Q",
+        "VIP",
+        "D",
+        "Carrier",
+        "TM",
+        "BC",
+        "P",
+        "Ruins",
+        "Order",
+        "HB",
+        "P",
+        "Q",
+        "BC",
+        "Mail",
+        "Order",
+        "U",
+        "VIP",
+        "Q",
+        "FSS",
+        "K",
+        "Rope",
+        "Q",
+        "CC",
+        "BC",
+        "Carrier",
+        "Carmine",
+        "E",
+        "DCE",
+        "BC",
+        "Nav",
+        "M",
+        "Ruins",
+        "L",
+        "HB",
+        "Dow"
+      ],
+      "discard": [],
+      "lost": [],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": true,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 6
+    },
+    {
+      "step": 3,
+      "action": "trainers-mail",
+      "picked": null,
+      "hand": [
+        "TM",
+        "U",
+        "Mail",
+        "VIP",
+        "C"
+      ],
+      "deck": [
+        "Ruins",
+        "FSS",
+        "P",
+        "Carrier",
+        "M",
+        "Q",
+        "Order",
+        "BC",
+        "E",
+        "Iono",
+        "TM",
+        "CC",
+        "BC",
+        "Mail",
+        "HB",
+        "S",
+        "P",
+        "P",
+        "Q",
+        "Q",
+        "Carmine",
+        "Carrier",
+        "Order",
+        "Ticket",
+        "Ruins",
+        "Dow",
+        "BC",
+        "Bike",
+        "U",
+        "Nav",
+        "P",
+        "Q",
+        "BC",
+        "VIP",
+        "L",
+        "B",
+        "U",
+        "VIP",
+        "K",
+        "D",
+        "Rope",
+        "HB",
+        "DCE",
+        "Ruins",
+        "E"
+      ],
+      "discard": [
+        "Mail"
+      ],
+      "lost": [],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": true,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 6
+    },
+    {
+      "step": 4,
+      "action": "trainers-mail",
+      "picked": "FSS",
+      "hand": [
+        "TM",
+        "U",
+        "VIP",
+        "C",
+        "FSS"
+      ],
+      "deck": [
+        "Ticket",
+        "Nav",
+        "P",
+        "VIP",
+        "Iono",
+        "Q",
+        "Ruins",
+        "M",
+        "U",
+        "B",
+        "Order",
+        "TM",
+        "P",
+        "DCE",
+        "Q",
+        "Mail",
+        "Dow",
+        "P",
+        "BC",
+        "HB",
+        "P",
+        "HB",
+        "BC",
+        "Q",
+        "Ruins",
+        "L",
+        "VIP",
+        "E",
+        "Bike",
+        "Carmine",
+        "CC",
+        "U",
+        "Rope",
+        "BC",
+        "Ruins",
+        "S",
+        "E",
+        "D",
+        "Order",
+        "Carrier",
+        "Q",
+        "K",
+        "BC",
+        "Carrier"
+      ],
+      "discard": [
+        "Mail",
+        "Mail"
+      ],
+      "lost": [],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": true,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 6
+    },
+    {
+      "step": 5,
+      "action": "battle-vip-pass",
+      "picked": [
+        "M",
+        "K"
+      ],
+      "hand": [
+        "TM",
+        "U",
+        "C",
+        "FSS"
+      ],
+      "deck": [
+        "BC",
+        "Ticket",
+        "Q",
+        "B",
+        "P",
+        "Rope",
+        "Ruins",
+        "Ruins",
+        "BC",
+        "HB",
+        "BC",
+        "Iono",
+        "Carrier",
+        "S",
+        "Carmine",
+        "Bike",
+        "P",
+        "U",
+        "BC",
+        "CC",
+        "Ruins",
+        "Q",
+        "Nav",
+        "E",
+        "Carrier",
+        "VIP",
+        "Order",
+        "Q",
+        "P",
+        "Order",
+        "DCE",
+        "VIP",
+        "Dow",
+        "TM",
+        "U",
+        "P",
+        "L",
+        "E",
+        "Q",
+        "D",
+        "Mail",
+        "HB"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP"
+      ],
+      "lost": [],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": true,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        },
+        {
+          "tag": "K",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 6
+    },
+    {
+      "step": 6,
+      "action": "attach-tool",
+      "card": "TM",
+      "target": "M",
+      "hand": [
+        "U",
+        "C",
+        "FSS"
+      ],
+      "deck": [
+        "BC",
+        "Ticket",
+        "Q",
+        "B",
+        "P",
+        "Rope",
+        "Ruins",
+        "Ruins",
+        "BC",
+        "HB",
+        "BC",
+        "Iono",
+        "Carrier",
+        "S",
+        "Carmine",
+        "Bike",
+        "P",
+        "U",
+        "BC",
+        "CC",
+        "Ruins",
+        "Q",
+        "Nav",
+        "E",
+        "Carrier",
+        "VIP",
+        "Order",
+        "Q",
+        "P",
+        "Order",
+        "DCE",
+        "VIP",
+        "Dow",
+        "TM",
+        "U",
+        "P",
+        "L",
+        "E",
+        "Q",
+        "D",
+        "Mail",
+        "HB"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP"
+      ],
+      "lost": [],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": true,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": false,
+          "counters": 2,
+          "tool": "TM",
+          "energy": []
+        },
+        {
+          "tag": "K",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 6
+    },
+    {
+      "step": 7,
+      "action": "dark-asset",
+      "draw": [
+        "BC",
+        "Ticket",
+        "Q",
+        "B"
+      ],
+      "hand": [
+        "U",
+        "FSS",
+        "BC",
+        "Ticket",
+        "Q",
+        "B"
+      ],
+      "deck": [
+        "P",
+        "Rope",
+        "Ruins",
+        "Ruins",
+        "BC",
+        "HB",
+        "BC",
+        "Iono",
+        "Carrier",
+        "S",
+        "Carmine",
+        "Bike",
+        "P",
+        "U",
+        "BC",
+        "CC",
+        "Ruins",
+        "Q",
+        "Nav",
+        "E",
+        "Carrier",
+        "VIP",
+        "Order",
+        "Q",
+        "P",
+        "Order",
+        "DCE",
+        "VIP",
+        "Dow",
+        "TM",
+        "U",
+        "P",
+        "L",
+        "E",
+        "Q",
+        "D",
+        "Mail",
+        "HB"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP"
+      ],
+      "lost": [],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": true,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": false,
+          "counters": 2,
+          "tool": "TM",
+          "energy": []
+        },
+        {
+          "tag": "K",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 6
+    },
+    {
+      "step": 8,
+      "action": "battle-compressor",
+      "discarded": [
+        "L",
+        "E",
+        "E"
+      ],
+      "hand": [
+        "U",
+        "FSS",
+        "Ticket",
+        "Q",
+        "B"
+      ],
+      "deck": [
+        "Ruins",
+        "TM",
+        "HB",
+        "Carmine",
+        "Carrier",
+        "Q",
+        "VIP",
+        "Q",
+        "P",
+        "DCE",
+        "D",
+        "Nav",
+        "BC",
+        "U",
+        "Q",
+        "Order",
+        "P",
+        "HB",
+        "BC",
+        "Mail",
+        "Order",
+        "BC",
+        "S",
+        "VIP",
+        "U",
+        "Iono",
+        "Ruins",
+        "Carrier",
+        "CC",
+        "P",
+        "Bike",
+        "P",
+        "Dow",
+        "Rope",
+        "Ruins"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "L",
+        "E",
+        "E"
+      ],
+      "lost": [],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": true,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": false,
+          "counters": 2,
+          "tool": "TM",
+          "energy": []
+        },
+        {
+          "tag": "K",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 6
+    },
+    {
+      "step": 9,
+      "action": "dance-of-ancients",
+      "targets": [
+        "M",
+        "K"
+      ],
+      "energyToM": 1,
+      "energyToKAndDiscard": 0,
+      "hand": [
+        "U",
+        "FSS",
+        "Ticket",
+        "Q",
+        "B"
+      ],
+      "deck": [
+        "Ruins",
+        "TM",
+        "HB",
+        "Carmine",
+        "Carrier",
+        "Q",
+        "VIP",
+        "Q",
+        "P",
+        "DCE",
+        "D",
+        "Nav",
+        "BC",
+        "U",
+        "Q",
+        "Order",
+        "P",
+        "HB",
+        "BC",
+        "Mail",
+        "Order",
+        "BC",
+        "S",
+        "VIP",
+        "U",
+        "Iono",
+        "Ruins",
+        "Carrier",
+        "CC",
+        "P",
+        "Bike",
+        "P",
+        "Dow",
+        "Rope",
+        "Ruins"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "E",
+        "E"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": true,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": false,
+          "counters": 2,
+          "tool": "TM",
+          "energy": [
+            "L"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 6
+    },
+    {
+      "step": 10,
+      "action": "attach-tool",
+      "card": "FSS",
+      "target": "C",
+      "hand": [
+        "U",
+        "Ticket",
+        "Q",
+        "B"
+      ],
+      "deck": [
+        "Ruins",
+        "TM",
+        "HB",
+        "Carmine",
+        "Carrier",
+        "Q",
+        "VIP",
+        "Q",
+        "P",
+        "DCE",
+        "D",
+        "Nav",
+        "BC",
+        "U",
+        "Q",
+        "Order",
+        "P",
+        "HB",
+        "BC",
+        "Mail",
+        "Order",
+        "BC",
+        "S",
+        "VIP",
+        "U",
+        "Iono",
+        "Ruins",
+        "Carrier",
+        "CC",
+        "P",
+        "Bike",
+        "P",
+        "Dow",
+        "Rope",
+        "Ruins"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "E",
+        "E"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": true,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": false,
+          "counters": 2,
+          "tool": "TM",
+          "energy": [
+            "L"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 6
+    },
+    {
+      "step": 11,
+      "action": "star-alchemy",
+      "picked": [
+        "DCE"
+      ],
+      "hand": [
+        "U",
+        "Ticket",
+        "Q",
+        "B",
+        "DCE"
+      ],
+      "deck": [
+        "U",
+        "Ruins",
+        "Dow",
+        "D",
+        "Carrier",
+        "BC",
+        "HB",
+        "Ruins",
+        "Q",
+        "Carrier",
+        "Mail",
+        "U",
+        "Carmine",
+        "Rope",
+        "Order",
+        "Ruins",
+        "Order",
+        "BC",
+        "CC",
+        "HB",
+        "TM",
+        "Q",
+        "Nav",
+        "VIP",
+        "Q",
+        "P",
+        "S",
+        "VIP",
+        "BC",
+        "Iono",
+        "Bike",
+        "P",
+        "P",
+        "P"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "E",
+        "E"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": true,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": false,
+          "counters": 2,
+          "tool": "TM",
+          "energy": [
+            "L"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 6
+    },
+    {
+      "step": 12,
+      "action": "attach-DCE",
+      "hand": [
+        "U",
+        "Ticket",
+        "Q",
+        "B"
+      ],
+      "deck": [
+        "U",
+        "Ruins",
+        "Dow",
+        "D",
+        "Carrier",
+        "BC",
+        "HB",
+        "Ruins",
+        "Q",
+        "Carrier",
+        "Mail",
+        "U",
+        "Carmine",
+        "Rope",
+        "Order",
+        "Ruins",
+        "Order",
+        "BC",
+        "CC",
+        "HB",
+        "TM",
+        "Q",
+        "Nav",
+        "VIP",
+        "Q",
+        "P",
+        "S",
+        "VIP",
+        "BC",
+        "Iono",
+        "Bike",
+        "P",
+        "P",
+        "P"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "E",
+        "E"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": true,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": false,
+          "counters": 2,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 6
+    },
+    {
+      "step": 13,
+      "action": "free-retreat",
+      "to": "M",
+      "hand": [
+        "U",
+        "Ticket",
+        "Q",
+        "B"
+      ],
+      "deck": [
+        "U",
+        "Ruins",
+        "Dow",
+        "D",
+        "Carrier",
+        "BC",
+        "HB",
+        "Ruins",
+        "Q",
+        "Carrier",
+        "Mail",
+        "U",
+        "Carmine",
+        "Rope",
+        "Order",
+        "Ruins",
+        "Order",
+        "BC",
+        "CC",
+        "HB",
+        "TM",
+        "Q",
+        "Nav",
+        "VIP",
+        "Q",
+        "P",
+        "S",
+        "VIP",
+        "BC",
+        "Iono",
+        "Bike",
+        "P",
+        "P",
+        "P"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "E",
+        "E"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 2,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 6
+    },
+    {
+      "step": 14,
+      "action": "propagate",
+      "hand": [
+        "U",
+        "Ticket",
+        "Q",
+        "B",
+        "E"
+      ],
+      "deck": [
+        "U",
+        "Ruins",
+        "Dow",
+        "D",
+        "Carrier",
+        "BC",
+        "HB",
+        "Ruins",
+        "Q",
+        "Carrier",
+        "Mail",
+        "U",
+        "Carmine",
+        "Rope",
+        "Order",
+        "Ruins",
+        "Order",
+        "BC",
+        "CC",
+        "HB",
+        "TM",
+        "Q",
+        "Nav",
+        "VIP",
+        "Q",
+        "P",
+        "S",
+        "VIP",
+        "BC",
+        "Iono",
+        "Bike",
+        "P",
+        "P",
+        "P"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "E"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 2,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 6
+    },
+    {
+      "step": 15,
+      "action": "quick-ball",
+      "cost": "E",
+      "picked": [
+        "S"
+      ],
+      "hand": [
+        "U",
+        "Ticket",
+        "B",
+        "S"
+      ],
+      "deck": [
+        "Carrier",
+        "D",
+        "Ruins",
+        "Mail",
+        "P",
+        "Ruins",
+        "P",
+        "U",
+        "HB",
+        "Carmine",
+        "CC",
+        "Q",
+        "Nav",
+        "TM",
+        "P",
+        "VIP",
+        "Order",
+        "Iono",
+        "Dow",
+        "Rope",
+        "HB",
+        "Q",
+        "BC",
+        "Ruins",
+        "U",
+        "Bike",
+        "VIP",
+        "Q",
+        "BC",
+        "Order",
+        "P",
+        "Carrier",
+        "BC"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "E",
+        "Q",
+        "E"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 2,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 6
+    },
+    {
+      "step": 16,
+      "action": "squawk-and-seize",
+      "discarded": [
+        "U",
+        "Ticket",
+        "B"
+      ],
+      "draw": [
+        "Carrier",
+        "D",
+        "Ruins",
+        "Mail",
+        "P",
+        "Ruins"
+      ],
+      "hand": [
+        "Carrier",
+        "D",
+        "Ruins",
+        "Mail",
+        "P",
+        "Ruins"
+      ],
+      "deck": [
+        "P",
+        "U",
+        "HB",
+        "Carmine",
+        "CC",
+        "Q",
+        "Nav",
+        "TM",
+        "P",
+        "VIP",
+        "Order",
+        "Iono",
+        "Dow",
+        "Rope",
+        "HB",
+        "Q",
+        "BC",
+        "Ruins",
+        "U",
+        "Bike",
+        "VIP",
+        "Q",
+        "BC",
+        "Order",
+        "P",
+        "Carrier",
+        "BC"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "E",
+        "Q",
+        "E",
+        "U",
+        "Ticket",
+        "B"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 2,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        },
+        {
+          "tag": "S",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 6
+    },
+    {
+      "step": 17,
+      "action": "propagate",
+      "hand": [
+        "Carrier",
+        "D",
+        "Ruins",
+        "Mail",
+        "P",
+        "Ruins",
+        "E"
+      ],
+      "deck": [
+        "P",
+        "U",
+        "HB",
+        "Carmine",
+        "CC",
+        "Q",
+        "Nav",
+        "TM",
+        "P",
+        "VIP",
+        "Order",
+        "Iono",
+        "Dow",
+        "Rope",
+        "HB",
+        "Q",
+        "BC",
+        "Ruins",
+        "U",
+        "Bike",
+        "VIP",
+        "Q",
+        "BC",
+        "Order",
+        "P",
+        "Carrier",
+        "BC"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "Q",
+        "E",
+        "U",
+        "Ticket",
+        "B"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 2,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        },
+        {
+          "tag": "S",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 6
+    },
+    {
+      "step": 18,
+      "action": "bench-egg",
+      "hand": [
+        "Carrier",
+        "D",
+        "Ruins",
+        "Mail",
+        "P",
+        "Ruins"
+      ],
+      "deck": [
+        "P",
+        "U",
+        "HB",
+        "Carmine",
+        "CC",
+        "Q",
+        "Nav",
+        "TM",
+        "P",
+        "VIP",
+        "Order",
+        "Iono",
+        "Dow",
+        "Rope",
+        "HB",
+        "Q",
+        "BC",
+        "Ruins",
+        "U",
+        "Bike",
+        "VIP",
+        "Q",
+        "BC",
+        "Order",
+        "P",
+        "Carrier",
+        "BC"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "Q",
+        "E",
+        "U",
+        "Ticket",
+        "B"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 2,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        },
+        {
+          "tag": "S",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        },
+        {
+          "tag": "E",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 6
+    },
+    {
+      "step": 19,
+      "action": "propagate",
+      "hand": [
+        "Carrier",
+        "D",
+        "Ruins",
+        "Mail",
+        "P",
+        "Ruins",
+        "E"
+      ],
+      "deck": [
+        "P",
+        "U",
+        "HB",
+        "Carmine",
+        "CC",
+        "Q",
+        "Nav",
+        "TM",
+        "P",
+        "VIP",
+        "Order",
+        "Iono",
+        "Dow",
+        "Rope",
+        "HB",
+        "Q",
+        "BC",
+        "Ruins",
+        "U",
+        "Bike",
+        "VIP",
+        "Q",
+        "BC",
+        "Order",
+        "P",
+        "Carrier",
+        "BC"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "Q",
+        "U",
+        "Ticket",
+        "B"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 2,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        },
+        {
+          "tag": "S",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        },
+        {
+          "tag": "E",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 6
+    },
+    {
+      "step": 20,
+      "action": "bench-egg",
+      "hand": [
+        "Carrier",
+        "D",
+        "Ruins",
+        "Mail",
+        "P",
+        "Ruins"
+      ],
+      "deck": [
+        "P",
+        "U",
+        "HB",
+        "Carmine",
+        "CC",
+        "Q",
+        "Nav",
+        "TM",
+        "P",
+        "VIP",
+        "Order",
+        "Iono",
+        "Dow",
+        "Rope",
+        "HB",
+        "Q",
+        "BC",
+        "Ruins",
+        "U",
+        "Bike",
+        "VIP",
+        "Q",
+        "BC",
+        "Order",
+        "P",
+        "Carrier",
+        "BC"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "Q",
+        "U",
+        "Ticket",
+        "B"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 2,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        },
+        {
+          "tag": "S",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        },
+        {
+          "tag": "E",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        },
+        {
+          "tag": "E",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 6
+    },
+    {
+      "step": 21,
+      "action": "damage-pump",
+      "from": "M",
+      "allocation": [
+        1,
+        1
+      ],
+      "knockedOut": 2,
+      "hand": [
+        "Carrier",
+        "D",
+        "Ruins",
+        "Mail",
+        "Ruins"
+      ],
+      "deck": [
+        "P",
+        "U",
+        "HB",
+        "Carmine",
+        "CC",
+        "Q",
+        "Nav",
+        "TM",
+        "P",
+        "VIP",
+        "Order",
+        "Iono",
+        "Dow",
+        "Rope",
+        "HB",
+        "Q",
+        "BC",
+        "Ruins",
+        "U",
+        "Bike",
+        "VIP",
+        "Q",
+        "BC",
+        "Order",
+        "P",
+        "Carrier",
+        "BC"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "Q",
+        "U",
+        "Ticket",
+        "B",
+        "P",
+        "E",
+        "E"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 0,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        },
+        {
+          "tag": "S",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 4
+    },
+    {
+      "step": 22,
+      "action": "trainers-mail",
+      "picked": "P",
+      "hand": [
+        "Carrier",
+        "D",
+        "Ruins",
+        "Ruins",
+        "P"
+      ],
+      "deck": [
+        "P",
+        "U",
+        "Carrier",
+        "BC",
+        "Bike",
+        "Q",
+        "Ruins",
+        "Nav",
+        "BC",
+        "VIP",
+        "CC",
+        "Rope",
+        "Order",
+        "BC",
+        "VIP",
+        "Q",
+        "P",
+        "HB",
+        "Dow",
+        "U",
+        "HB",
+        "Order",
+        "TM",
+        "Q",
+        "Iono",
+        "Carmine"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "Q",
+        "U",
+        "Ticket",
+        "B",
+        "P",
+        "E",
+        "E",
+        "Mail"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 0,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        },
+        {
+          "tag": "S",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 4
+    },
+    {
+      "step": 23,
+      "action": "propagate",
+      "hand": [
+        "Carrier",
+        "D",
+        "Ruins",
+        "Ruins",
+        "P",
+        "E"
+      ],
+      "deck": [
+        "P",
+        "U",
+        "Carrier",
+        "BC",
+        "Bike",
+        "Q",
+        "Ruins",
+        "Nav",
+        "BC",
+        "VIP",
+        "CC",
+        "Rope",
+        "Order",
+        "BC",
+        "VIP",
+        "Q",
+        "P",
+        "HB",
+        "Dow",
+        "U",
+        "HB",
+        "Order",
+        "TM",
+        "Q",
+        "Iono",
+        "Carmine"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "Q",
+        "U",
+        "Ticket",
+        "B",
+        "P",
+        "E",
+        "Mail"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 0,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        },
+        {
+          "tag": "S",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 4
+    },
+    {
+      "step": 24,
+      "action": "bench-egg",
+      "hand": [
+        "Carrier",
+        "D",
+        "Ruins",
+        "Ruins",
+        "P"
+      ],
+      "deck": [
+        "P",
+        "U",
+        "Carrier",
+        "BC",
+        "Bike",
+        "Q",
+        "Ruins",
+        "Nav",
+        "BC",
+        "VIP",
+        "CC",
+        "Rope",
+        "Order",
+        "BC",
+        "VIP",
+        "Q",
+        "P",
+        "HB",
+        "Dow",
+        "U",
+        "HB",
+        "Order",
+        "TM",
+        "Q",
+        "Iono",
+        "Carmine"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "Q",
+        "U",
+        "Ticket",
+        "B",
+        "P",
+        "E",
+        "Mail"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 0,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        },
+        {
+          "tag": "S",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        },
+        {
+          "tag": "E",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 4
+    },
+    {
+      "step": 25,
+      "action": "propagate",
+      "hand": [
+        "Carrier",
+        "D",
+        "Ruins",
+        "Ruins",
+        "P",
+        "E"
+      ],
+      "deck": [
+        "P",
+        "U",
+        "Carrier",
+        "BC",
+        "Bike",
+        "Q",
+        "Ruins",
+        "Nav",
+        "BC",
+        "VIP",
+        "CC",
+        "Rope",
+        "Order",
+        "BC",
+        "VIP",
+        "Q",
+        "P",
+        "HB",
+        "Dow",
+        "U",
+        "HB",
+        "Order",
+        "TM",
+        "Q",
+        "Iono",
+        "Carmine"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "Q",
+        "U",
+        "Ticket",
+        "B",
+        "P",
+        "Mail"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 0,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        },
+        {
+          "tag": "S",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        },
+        {
+          "tag": "E",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 4
+    },
+    {
+      "step": 26,
+      "action": "bench-egg",
+      "hand": [
+        "Carrier",
+        "D",
+        "Ruins",
+        "Ruins",
+        "P"
+      ],
+      "deck": [
+        "P",
+        "U",
+        "Carrier",
+        "BC",
+        "Bike",
+        "Q",
+        "Ruins",
+        "Nav",
+        "BC",
+        "VIP",
+        "CC",
+        "Rope",
+        "Order",
+        "BC",
+        "VIP",
+        "Q",
+        "P",
+        "HB",
+        "Dow",
+        "U",
+        "HB",
+        "Order",
+        "TM",
+        "Q",
+        "Iono",
+        "Carmine"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "Q",
+        "U",
+        "Ticket",
+        "B",
+        "P",
+        "Mail"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 0,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        },
+        {
+          "tag": "S",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        },
+        {
+          "tag": "E",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        },
+        {
+          "tag": "E",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 4
+    },
+    {
+      "step": 27,
+      "action": "damage-pump",
+      "from": "S",
+      "allocation": [
+        1,
+        1
+      ],
+      "knockedOut": 2,
+      "hand": [
+        "Carrier",
+        "D",
+        "Ruins",
+        "Ruins"
+      ],
+      "deck": [
+        "P",
+        "U",
+        "Carrier",
+        "BC",
+        "Bike",
+        "Q",
+        "Ruins",
+        "Nav",
+        "BC",
+        "VIP",
+        "CC",
+        "Rope",
+        "Order",
+        "BC",
+        "VIP",
+        "Q",
+        "P",
+        "HB",
+        "Dow",
+        "U",
+        "HB",
+        "Order",
+        "TM",
+        "Q",
+        "Iono",
+        "Carmine"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "Q",
+        "U",
+        "Ticket",
+        "B",
+        "P",
+        "Mail",
+        "P",
+        "E",
+        "E"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 0,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        },
+        {
+          "tag": "S",
+          "active": false,
+          "counters": 0,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 2
+    },
+    {
+      "step": 28,
+      "action": "rescue-carrier",
+      "picked": [
+        "U"
+      ],
+      "hand": [
+        "D",
+        "Ruins",
+        "Ruins",
+        "U"
+      ],
+      "deck": [
+        "P",
+        "U",
+        "Carrier",
+        "BC",
+        "Bike",
+        "Q",
+        "Ruins",
+        "Nav",
+        "BC",
+        "VIP",
+        "CC",
+        "Rope",
+        "Order",
+        "BC",
+        "VIP",
+        "Q",
+        "P",
+        "HB",
+        "Dow",
+        "U",
+        "HB",
+        "Order",
+        "TM",
+        "Q",
+        "Iono",
+        "Carmine"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "Q",
+        "Ticket",
+        "B",
+        "P",
+        "Mail",
+        "P",
+        "E",
+        "E",
+        "Carrier"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 0,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        },
+        {
+          "tag": "S",
+          "active": false,
+          "counters": 0,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 2
+    },
+    {
+      "step": 29,
+      "action": "bench-unown",
+      "hand": [
+        "D",
+        "Ruins",
+        "Ruins"
+      ],
+      "deck": [
+        "P",
+        "U",
+        "Carrier",
+        "BC",
+        "Bike",
+        "Q",
+        "Ruins",
+        "Nav",
+        "BC",
+        "VIP",
+        "CC",
+        "Rope",
+        "Order",
+        "BC",
+        "VIP",
+        "Q",
+        "P",
+        "HB",
+        "Dow",
+        "U",
+        "HB",
+        "Order",
+        "TM",
+        "Q",
+        "Iono",
+        "Carmine"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "Q",
+        "Ticket",
+        "B",
+        "P",
+        "Mail",
+        "P",
+        "E",
+        "E",
+        "Carrier"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 0,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        },
+        {
+          "tag": "S",
+          "active": false,
+          "counters": 0,
+          "tool": null,
+          "energy": []
+        },
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 2
+    },
+    {
+      "step": 30,
+      "action": "farewell-letter",
+      "draw": [
+        "P"
+      ],
+      "hand": [
+        "D",
+        "Ruins",
+        "Ruins",
+        "P"
+      ],
+      "deck": [
+        "U",
+        "Carrier",
+        "BC",
+        "Bike",
+        "Q",
+        "Ruins",
+        "Nav",
+        "BC",
+        "VIP",
+        "CC",
+        "Rope",
+        "Order",
+        "BC",
+        "VIP",
+        "Q",
+        "P",
+        "HB",
+        "Dow",
+        "U",
+        "HB",
+        "Order",
+        "TM",
+        "Q",
+        "Iono",
+        "Carmine"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "Q",
+        "Ticket",
+        "B",
+        "P",
+        "Mail",
+        "P",
+        "E",
+        "E",
+        "Carrier",
+        "U"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 0,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        },
+        {
+          "tag": "S",
+          "active": false,
+          "counters": 0,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 2
+    },
+    {
+      "step": 31,
+      "action": "propagate",
+      "hand": [
+        "D",
+        "Ruins",
+        "Ruins",
+        "P",
+        "E"
+      ],
+      "deck": [
+        "U",
+        "Carrier",
+        "BC",
+        "Bike",
+        "Q",
+        "Ruins",
+        "Nav",
+        "BC",
+        "VIP",
+        "CC",
+        "Rope",
+        "Order",
+        "BC",
+        "VIP",
+        "Q",
+        "P",
+        "HB",
+        "Dow",
+        "U",
+        "HB",
+        "Order",
+        "TM",
+        "Q",
+        "Iono",
+        "Carmine"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "Q",
+        "Ticket",
+        "B",
+        "P",
+        "Mail",
+        "P",
+        "E",
+        "Carrier",
+        "U"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 0,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        },
+        {
+          "tag": "S",
+          "active": false,
+          "counters": 0,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 2
+    },
+    {
+      "step": 32,
+      "action": "bench-egg",
+      "hand": [
+        "D",
+        "Ruins",
+        "Ruins",
+        "P"
+      ],
+      "deck": [
+        "U",
+        "Carrier",
+        "BC",
+        "Bike",
+        "Q",
+        "Ruins",
+        "Nav",
+        "BC",
+        "VIP",
+        "CC",
+        "Rope",
+        "Order",
+        "BC",
+        "VIP",
+        "Q",
+        "P",
+        "HB",
+        "Dow",
+        "U",
+        "HB",
+        "Order",
+        "TM",
+        "Q",
+        "Iono",
+        "Carmine"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "Q",
+        "Ticket",
+        "B",
+        "P",
+        "Mail",
+        "P",
+        "E",
+        "Carrier",
+        "U"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 0,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        },
+        {
+          "tag": "S",
+          "active": false,
+          "counters": 0,
+          "tool": null,
+          "energy": []
+        },
+        {
+          "tag": "E",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 2
+    },
+    {
+      "step": 33,
+      "action": "propagate",
+      "hand": [
+        "D",
+        "Ruins",
+        "Ruins",
+        "P",
+        "E"
+      ],
+      "deck": [
+        "U",
+        "Carrier",
+        "BC",
+        "Bike",
+        "Q",
+        "Ruins",
+        "Nav",
+        "BC",
+        "VIP",
+        "CC",
+        "Rope",
+        "Order",
+        "BC",
+        "VIP",
+        "Q",
+        "P",
+        "HB",
+        "Dow",
+        "U",
+        "HB",
+        "Order",
+        "TM",
+        "Q",
+        "Iono",
+        "Carmine"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "Q",
+        "Ticket",
+        "B",
+        "P",
+        "Mail",
+        "P",
+        "Carrier",
+        "U"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 0,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        },
+        {
+          "tag": "S",
+          "active": false,
+          "counters": 0,
+          "tool": null,
+          "energy": []
+        },
+        {
+          "tag": "E",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 2
+    },
+    {
+      "step": 34,
+      "action": "bench-egg",
+      "hand": [
+        "D",
+        "Ruins",
+        "Ruins",
+        "P"
+      ],
+      "deck": [
+        "U",
+        "Carrier",
+        "BC",
+        "Bike",
+        "Q",
+        "Ruins",
+        "Nav",
+        "BC",
+        "VIP",
+        "CC",
+        "Rope",
+        "Order",
+        "BC",
+        "VIP",
+        "Q",
+        "P",
+        "HB",
+        "Dow",
+        "U",
+        "HB",
+        "Order",
+        "TM",
+        "Q",
+        "Iono",
+        "Carmine"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "Q",
+        "Ticket",
+        "B",
+        "P",
+        "Mail",
+        "P",
+        "Carrier",
+        "U"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 0,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        },
+        {
+          "tag": "S",
+          "active": false,
+          "counters": 0,
+          "tool": null,
+          "energy": []
+        },
+        {
+          "tag": "E",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        },
+        {
+          "tag": "E",
+          "active": false,
+          "counters": 2,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 2
+    },
+    {
+      "step": 35,
+      "action": "damage-pump",
+      "from": "E",
+      "allocation": [
+        1
+      ],
+      "knockedOut": 1,
+      "hand": [
+        "D",
+        "Ruins",
+        "Ruins"
+      ],
+      "deck": [
+        "U",
+        "Carrier",
+        "BC",
+        "Bike",
+        "Q",
+        "Ruins",
+        "Nav",
+        "BC",
+        "VIP",
+        "CC",
+        "Rope",
+        "Order",
+        "BC",
+        "VIP",
+        "Q",
+        "P",
+        "HB",
+        "Dow",
+        "U",
+        "HB",
+        "Order",
+        "TM",
+        "Q",
+        "Iono",
+        "Carmine"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "Q",
+        "Ticket",
+        "B",
+        "P",
+        "Mail",
+        "P",
+        "Carrier",
+        "U",
+        "P",
+        "E"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 0,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        },
+        {
+          "tag": "S",
+          "active": false,
+          "counters": 0,
+          "tool": null,
+          "energy": []
+        },
+        {
+          "tag": "E",
+          "active": false,
+          "counters": 1,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 1
+    },
+    {
+      "step": 36,
+      "action": "attack",
+      "name": "Crisis Punch",
+      "baseDamage": 280,
+      "opposingSoleActive": "Latias",
+      "boardout": true,
+      "hand": [
+        "D",
+        "Ruins",
+        "Ruins"
+      ],
+      "deck": [
+        "U",
+        "Carrier",
+        "BC",
+        "Bike",
+        "Q",
+        "Ruins",
+        "Nav",
+        "BC",
+        "VIP",
+        "CC",
+        "Rope",
+        "Order",
+        "BC",
+        "VIP",
+        "Q",
+        "P",
+        "HB",
+        "Dow",
+        "U",
+        "HB",
+        "Order",
+        "TM",
+        "Q",
+        "Iono",
+        "Carmine"
+      ],
+      "discard": [
+        "Mail",
+        "Mail",
+        "VIP",
+        "BC",
+        "Q",
+        "Ticket",
+        "B",
+        "P",
+        "Mail",
+        "P",
+        "Carrier",
+        "U",
+        "P",
+        "E"
+      ],
+      "lost": [
+        "K"
+      ],
+      "prizes": [
+        "Order",
+        "Bike",
+        "L",
+        "Col",
+        "Mail",
+        "Red"
+      ],
+      "stadium": "Ruins",
+      "board": [
+        {
+          "tag": "U",
+          "active": false,
+          "counters": 0,
+          "tool": "Float",
+          "energy": []
+        },
+        {
+          "tag": "M",
+          "active": true,
+          "counters": 0,
+          "tool": "TM",
+          "energy": [
+            "L",
+            "DCE"
+          ]
+        },
+        {
+          "tag": "C",
+          "active": false,
+          "counters": 0,
+          "tool": "FSS",
+          "energy": []
+        },
+        {
+          "tag": "S",
+          "active": false,
+          "counters": 0,
+          "tool": null,
+          "energy": []
+        },
+        {
+          "tag": "E",
+          "active": false,
+          "counters": 1,
+          "tool": null,
+          "energy": []
+        }
+      ],
+      "opponentPrizes": 1
+    }
+  ],
+  "steps": 36
+}
