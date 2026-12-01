@@ -690,6 +690,41 @@ function projectSimplePrompt(prompt, state, choices, choiceByToken) {
   return null;
 }
 
+function projectDamagePump({prompt,state,actorSeat,native,source,choices,choiceByToken}){
+  const actor=state.players[actorSeat];
+  const exact=source?.sourceKind==='card-effect'&&source.sourcePrinting==='Damage Pump LOR'&&
+    source.effectName==='Damage Pump'&&prompt.message==='MOVE_DAMAGE'&&
+    prompt.playerType===native.PlayerType.BOTTOM_PLAYER&&Array.isArray(prompt.slots)&&
+    prompt.slots.length===2&&prompt.slots.includes(native.SlotType.ACTIVE)&&prompt.slots.includes(native.SlotType.BENCH)&&
+    prompt.options?.min===1&&prompt.options?.max===2&&prompt.options?.allowCancel===false&&
+    prompt.options?.damageMultiple===10&&prompt.options?.blockedFrom?.length===0&&prompt.options?.blockedTo?.length===0;
+  if(!exact)throw Object.assign(new Error('Unsupported MoveDamagePrompt source or shape'),{code:'UNSUPPORTED_NATIVE_PROMPT'});
+  const board=[{zone:'active',index:0,slot:actor.active},...actor.bench.map((slot,index)=>({zone:'bench',index,slot}))]
+    .filter(x=>x.slot?.getPokemonCard?.());
+  const target=x=>({player:native.PlayerType.BOTTOM_PLAYER,slot:x.zone==='active'?native.SlotType.ACTIVE:native.SlotType.BENCH,index:x.index});
+  const add=(from,dest)=>{
+    const amount=dest.length;
+    const raw=dest.map(to=>({from:target(from),to:target(to)}));
+    addChoice(choices,choiceByToken,raw,{kind:'damage',
+      label:'Move '+amount+' counter(s) from '+from.zone+' '+from.index+' to '+dest.map(x=>x.zone+' '+x.index).join(', '),
+      publicMetadata:{ownerSeat:'actor',isOwnerVisible:true,sourceZone:from.zone,sourceIndex:from.index,
+        targetZone:dest[0].zone,targetIndex:dest[0].index,amount,selectedCount:amount,
+        ...(amount===2?{secondTargetZone:dest[1].zone,secondTargetIndex:dest[1].index}:{}),
+        choiceIndex:choices.length}
+    },prompt,state);
+  };
+  for(const from of board){
+    const count=Math.floor(from.slot.damage/10);
+    if(count<1)continue;
+    const others=board.filter(x=>x!==from);
+    for(const to of others)add(from,[to]);
+    if(count>=2)for(let i=0;i<others.length;i++)for(let j=i;j<others.length;j++)add(from,[others[i],others[j]]);
+  }
+  if(!choices.length)throw Object.assign(new Error('Damage Pump no legal single-source move'),{code:'NO_VALID_DAMAGE_MOVE_CHOICES'});
+  return {selectionType:'damage-move',count:choices.length,minimumCount:1,maximumCount:2,
+    allowCancel:false,ownerSeat:'actor',isOwnerVisible:true};
+}
+
 function projectAttachEnergyPrompt({
   prompt,state,actorSeat,native,store,source,choices,choiceByToken
 }={}){
@@ -1031,6 +1066,9 @@ function projectPrompt({ prompt, state, actorSeat, native, store, provenanceHook
       break;
     case 'ChoosePrizePrompt':
       publicMetadata = projectChoosePrize(prompt, state, actorSeat, choices, choiceByToken);
+      break;
+    case 'MoveDamagePrompt':
+      publicMetadata=projectDamagePump({prompt,state,actorSeat,native,source,choices,choiceByToken});
       break;
     case 'AttachEnergyPrompt':
       publicMetadata=projectAttachEnergyPrompt({
