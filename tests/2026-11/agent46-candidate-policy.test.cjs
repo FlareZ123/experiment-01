@@ -1505,3 +1505,121 @@ test('native Trevenant opening can manually fund Night Watch rather than pass',(
     underworldDecisions(request(seat,v,{actions:[attach,f.pass]}),{kind:'select-action',token:attach.token});
   }
 });
+
+
+// Agent17: candidate-defense/copy history regression panel. These are
+// protocol-validated policy decisions, not native-game outcomes.
+test('both candidate workers respect defender-local Safeguard and real Copycat receipt flags', () => {
+  const legacy = require('../../simulation/evaluation/2026-11/agent46-candidate-policy.cjs');
+  const implementations = [
+    { module: legacy, config: {} },
+    ...PROFILE_CONFIGS.map(config => ({ module: candidate, config }))
+  ];
+  const pass = { token: 'pass', kind: 'pass' };
+  const makeAttack = (slot, name, token) => ({
+    token, kind: 'attack', actorPrinting: slot.printing, attackName: name,
+    publicMetadata: { attackCostPayable: true }
+  });
+  const retreat = slot => ({ token: 'retreat', kind: 'retreat',
+    targetPrinting: slot.printing, publicMetadata: { benchIndex: 0 } });
+  const vmax = pokemon({ printing: 'Shadow Rider Calyrex VMAX CRE',
+    name: 'Shadow Rider Calyrex VMAX', hp: 320, subtypes: ['VMAX'],
+    energies: Array(5).fill('Psychic Energy SVE'), tools: ['Float Stone BKT'],
+    attacks: [attack('Max Geist', ['Colorless','Colorless','Colorless'], '10+')] });
+  const trevenant = pokemon({ printing: 'Trevenant & Dusknoir-GX SMP',
+    name: 'Trevenant & Dusknoir-GX', hp: 270, subtypes: ['Basic','GX','TAG TEAM'],
+    energies: Array(3).fill('Psychic Energy SVE'),
+    attacks: [attack('Night Watch', ['Psychic','Psychic','Psychic'], '150')] });
+  const mimikyu = pokemon({ printing: 'Mimikyu GRI', name: 'Mimikyu', hp: 70,
+    energies: Array(2).fill('Psychic Energy SVE'), tools: ['Float Stone BKT'],
+    attacks: [attack('Copycat', ['Psychic','Colorless'], null)] });
+  const safeguard = suppression => pokemon({ printing: 'Mimikyu PAL', name: 'Mimikyu', hp: 70,
+    abilities: ['Safeguard'], suppression,
+    attacks: [attack('Ghost Eye', ['Psychic','Colorless'], null)] });
+  const snorlax = pokemon({ printing: 'Snorlax PGO', name: 'Snorlax',
+    hp: 150, types: ['Colorless'] });
+  const drago = pokemon({ printing: 'Regidrago VSTAR SIT', name: 'Regidrago VSTAR',
+    hp: 280, types: ['Dragon'], subtypes: ['VSTAR'] });
+  const apex = { turn: 2, sourcePrinting: 'Regidrago VSTAR SIT',
+    attackName: 'Apex Dragon', gxAttack: false, copycatAttack: true };
+  const ghost = { turn: 2, sourcePrinting: 'Mimikyu PAL',
+    attackName: 'Ghost Eye', gxAttack: false, copycatAttack: false };
+  function makeReceipt(view, event) {
+    const row = slot => slot === null ? null : { printing: slot.printing,
+      movedFromBenchToActiveThisTurn: null, knownAbilityUse: [] };
+    return { version: protocol.EVENT_RECEIPT_VERSION, actorSeat: view.actorSeat,
+      turn: view.globalTurn, ownerActive: row(view.ownPublic.active),
+      ownerBench: view.ownPublic.bench.map(row),
+      priorOpponentTurnKO: { any: false, byAttack: false },
+      opponentLastTurnAttack: null, opponentLastTurnTurn: event.turn,
+      opponentLastTurnAttacks: [event], opponentCopycatChoices: [event],
+      mimikyuCopycatCompatible: view.ownPublic.active?.attacks.some(a => a.name === 'Copycat') ?? false };
+  }
+  for (const { module, config } of implementations) {
+    for (const seat of [0,1]) {
+      const policy = module.createPolicy({ role: 'candidate', seat,
+        policyVersion: module.POLICY_VERSION, config });
+      function decide(view, actions, event = null, prompt = null) {
+        const receipt = event === null ? null : makeReceipt(view, event);
+        const req = request(seat, view, { actions, receipt, prompt });
+        const initialized = { ...init(seat, 'candidate', config), policyVersion: module.POLICY_VERSION };
+        const validated = protocol.validateRequest(req, initialized, 1, new Set());
+        const answer = policy.decide(req);
+        protocol.validateDecision(answer, validated.prompt, validated.actionTokens);
+        return answer.token ?? answer.reasonCode;
+      }
+      const root = (active, opponentActive, extra={}) => observation(seat, { active, opponentActive, ...extra });
+      const max = makeAttack(vmax, 'Max Geist', 'max');
+      const night = makeAttack(trevenant, 'Night Watch', 'night');
+      const copy = makeAttack(mimikyu, 'Copycat', 'copy');
+      assert.equal(decide(root(vmax, safeguard(false)), [max, pass]), 'pass');
+      assert.equal(decide(root(vmax, safeguard(null)), [max, pass]), 'pass');
+      assert.equal(decide(root(vmax, safeguard(true)), [max, pass]), 'max');
+      assert.equal(decide(root(vmax, snorlax, { opponentBench: [safeguard(false)] }), [max, pass]), 'max');
+      assert.equal(decide(root(trevenant, safeguard(false)), [night, pass]), 'night');
+      assert.equal(decide(root(vmax, safeguard(false), { bench: [trevenant] }), [max, retreat(trevenant), pass]), 'retreat');
+      assert.equal(decide(root(vmax, safeguard(true), { bench: [trevenant] }), [max, retreat(trevenant), pass]), 'max');
+      const ownDiscard = ['Dialga-GX UPR'];
+      assert.equal(decide(root(mimikyu, snorlax, { ownDiscard }), [copy, pass], apex), 'copy');
+      assert.equal(decide(root(mimikyu, drago, { ownDiscard }), [copy, pass], apex), 'copy');
+      assert.equal(decide(root(mimikyu, snorlax, { ownDiscard, bench: [vmax] }), [copy, retreat(vmax), pass], apex), 'copy');
+      assert.equal(decide(root(vmax, snorlax, { ownDiscard, bench: [mimikyu] }), [max, retreat(mimikyu), pass], apex), 'retreat');
+      assert.equal(decide(root(mimikyu, snorlax, { ownDiscard }), [copy, pass]), 'pass');
+      assert.equal(decide(root(mimikyu, snorlax, { ownDiscard: ['Dialga-GX FLI'] }), [copy, pass], apex), 'pass');
+      const spent = root(mimikyu, snorlax, { ownDiscard });
+      spent.ownPublic.publicTurnRestrictions.gxUsed = true;
+      assert.equal(decide(spent, [copy, pass], apex), 'pass');
+      assert.equal(decide(root(mimikyu, safeguard(false)), [copy, pass], ghost), 'copy');
+      assert.equal(decide(root(mimikyu, snorlax), [copy, pass], ghost), 'pass');
+      const promptView = (target, discard=[]) => observation(seat, { active: mimikyu,
+        opponentActive: target, ownDiscard: discard, decisionKind: 'owner-prompt',
+        promptType: 'ChooseAttackPrompt' });
+      const choice = (token, printing, sourceAttack, ownerSeat='actor', sourceZone='discard', choiceIndex=0) =>
+        ({ token, kind:'attack', label: printing+' — '+sourceAttack, printing,
+          publicMetadata:{ choiceIndex, sourceAttack, sourceZone, ownerSeat, isOwnerVisible:true } });
+      const prompt = (event, choices) => ({ schema:protocol.PROMPT_SCHEMA, actingSeat:seat,
+        promptType:'ChooseAttackPrompt', description:'CHOOSE_ATTACK_TO_COPY',
+        source:{ classification:'actor-choice', sourceKind:'card-effect', sourcePrinting:'Mimikyu GRI',
+          effectName:'Copycat', copiedSourcePrinting:event.sourcePrinting, copiedAttackName:event.attackName },
+        choices, publicMetadata:{count:choices.length, allowCancel:false, selectionType:'attack'} });
+      const ghostPrompt = prompt(ghost, [choice('ghost','Mimikyu PAL','Ghost Eye','opponent','board')]);
+      assert.equal(decide(promptView(safeguard(false)), [], ghost, ghostPrompt), 'ghost');
+      const nested = prompt(apex, [choice('beam','Radiant Eternatus CRZ','Power Beam'),
+        choice('timeless','Dialga-GX UPR','Timeless-GX','actor','discard',1)]);
+      assert.equal(decide(promptView(snorlax,['Dialga-GX UPR','Radiant Eternatus CRZ']), [], apex, nested), 'timeless');
+      // Keep genuine raw copycatAttack=true metadata on Apex Dragon.
+      const copyView = root(mimikyu, snorlax, { ownDiscard });
+      const valid = makeReceipt(copyView, apex);
+      protocol.validatePublicEventReceipt(valid, copyView);
+      const gx = { ...apex, sourcePrinting: 'Dedenne-GX UNB', attackName: 'Tingly Return-GX',
+        gxAttack: false, copycatAttack: false };
+      assert.throws(() => protocol.validatePublicEventReceipt({ ...valid,
+        opponentLastTurnAttacks:[gx], opponentCopycatChoices:[gx] }, copyView), /INELIGIBLE_COPYCAT_ATTACK/);
+      const self = { ...apex, sourcePrinting:'Mimikyu GRI', attackName:'Copycat' };
+      assert.throws(() => protocol.validatePublicEventReceipt({ ...valid,
+        opponentLastTurnAttacks:[self], opponentCopycatChoices:[self] }, copyView), /INELIGIBLE_COPYCAT_ATTACK/);
+      assert.throws(() => protocol.validatePublicEventReceipt({ ...valid,
+        opponentLastTurnAttacks:[apex,gx] }, copyView), /STALE_SINGLE_COPYCAT_CHOICE/);
+    }
+  }
+});

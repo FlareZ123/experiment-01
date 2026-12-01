@@ -628,6 +628,10 @@ function validateEventAttack(row) {
   if (row.barragePairRole !== undefined && !['first', 'second'].includes(row.barragePairRole)) fail('BAD_BARRAGE_ROLE');
   if ((row.barragePairIndex === undefined) !== (row.barragePairRole === undefined)) fail('INCOMPLETE_BARRAGE_PAIR');
 }
+function copycatEligibleEventAttack(row) {
+  return row?.gxAttack === false && !/-GX$/i.test(row.attackName ?? '') &&
+    !(row.attackName === 'Copycat' && /^Mimikyu(?:\s|$)/.test(row.sourcePrinting ?? ''));
+}
 function eventAttackSignature(row) {
   return JSON.stringify([row.turn, row.sourcePrinting, row.attackName, row.gxAttack, row.copycatAttack,
     row.barragePairIndex ?? null, row.barragePairRole ?? null]);
@@ -679,7 +683,7 @@ function validatePublicEventReceipt(receipt, view) {
       const choiceSignatures = new Set();
       for (const row of choices) {
         validateEventAttack(row);
-        if (row.gxAttack || row.copycatAttack) fail('INELIGIBLE_COPYCAT_ATTACK');
+        if (!copycatEligibleEventAttack(row)) fail('INELIGIBLE_COPYCAT_ATTACK');
         const signature = eventAttackSignature(row);
         if (choiceSignatures.has(signature)) fail('DUPLICATE_COPYCAT_CHOICE');
         choiceSignatures.add(signature);
@@ -689,14 +693,10 @@ function validatePublicEventReceipt(receipt, view) {
         if (choices[0].barragePairIndex !== undefined || choices[0].barragePairRole !== undefined) {
           fail('BAD_SINGLE_COPYCAT_CHOICE');
         }
-        const latestEligibleUnpaired = [...receipt.opponentLastTurnAttacks].reverse().find(attack =>
-          attack.barragePairIndex === undefined &&
-          attack.barragePairRole === undefined &&
-          !attack.gxAttack &&
-          !attack.copycatAttack
-        );
-        if (!latestEligibleUnpaired ||
-            eventAttackSignature(latestEligibleUnpaired) !== eventAttackSignature(choices[0])) {
+        const latest = receipt.opponentLastTurnAttacks.at(-1);
+        if (!latest || latest.barragePairIndex !== undefined ||
+            latest.barragePairRole !== undefined || !copycatEligibleEventAttack(latest) ||
+            eventAttackSignature(latest) !== eventAttackSignature(choices[0])) {
           fail('STALE_SINGLE_COPYCAT_CHOICE');
         }
       }

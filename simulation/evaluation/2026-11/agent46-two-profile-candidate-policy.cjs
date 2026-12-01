@@ -322,7 +322,9 @@ function canPayAttack(slot, attack, view) {
 }
 
 function weaknessMultiplier(attacker, target, view) {
-  if (isDragon(target) && fairyZoneStatus(view) === true) return 2;
+  if (isDragon(target) && fairyZoneStatus(view) === true) {
+    return attacker?.printed?.types?.includes('Psychic') ? 2 : 1;
+  }
   const types = attacker?.printed?.types ?? [];
   const weakness = (target?.printed?.weakness ?? []).find(row =>
     types.includes(row.type));
@@ -364,7 +366,52 @@ function attackBaseDamage(attacker, attack, view, target) {
   return parseDamage(attack.damage);
 }
 
+// Safeguard is a defender-local damage effect, not a global board lock.
+// VMAX/VSTAR/V-UNION are Pokémon V. Pokémon-GX are not Pokémon V/ex.
+// Unknown suppression cannot support a guaranteed damage or KO estimate.
+function safeguardBlocksDamage(attacker, attack, target) {
+  if (!target?.abilities?.includes('Safeguard') ||
+      abilityStatus(target, 'Safeguard') === false) return false;
+  const subtypes = attacker?.printed?.subtypes ?? [];
+  const printing = attacker?.printing ?? '';
+  const protectedFrom = subtypes.some(t => ['V','VMAX','VSTAR','V-UNION','ex','EX'].includes(t)) ||
+    /(?: V(?:MAX|STAR|-UNION)?| ex)(?:\s|$)/.test(printing);
+  if (!protectedFrom) return false;
+  return !/damage isn['’]t affected by any effects on your opponent['’]s Active Pok[eé]mon/i.test(attack?.text ?? '');
+}
+
+// Copycat eligibility concerns the previous opponent attack, not the current
+// Active target. Consume only a turn-stamped actor-visible receipt.
+function eligibleCopycatAttack(view, receipt, attackName, sourcePattern) {
+  if (receipt?.actorSeat !== view.actorSeat || receipt.turn !== view.globalTurn ||
+      !Number.isSafeInteger(receipt.opponentLastTurnTurn) ||
+      receipt.opponentLastTurnTurn >= view.globalTurn ||
+      !Array.isArray(receipt.opponentCopycatChoices)) return false;
+  return receipt.opponentCopycatChoices.some(row =>
+    row.turn === receipt.opponentLastTurnTurn &&
+    row.gxAttack === false && typeof row.copycatAttack === 'boolean' &&
+    row.attackName === attackName && sourcePattern.test(row.sourcePrinting ?? ''));
+}
+
+function copycatApexEligible(view, receipt) {
+  return view.ownPublic.discard.some(p => /^Dialga-GX UPR(?:\s|$)/.test(p)) &&
+    !view.ownPublic.publicTurnRestrictions.gxUsed &&
+    !view.ownPublic.publicTurnRestrictions.cannotUseGXAttacks &&
+    eligibleCopycatAttack(view, receipt, 'Apex Dragon', /^Regidrago VSTAR(?:\s|$)/);
+}
+
+// Ghost Eye puts counters, not attack damage. Restrict this first policy
+// branch to the known Safeguard holder (not a general effect-immunity model).
+function copycatGhostEyeScore(view, receipt, target) {
+  if (!target || target.name !== 'Mimikyu' ||
+      !target.abilities?.includes('Safeguard') ||
+      !eligibleCopycatAttack(view, receipt, 'Ghost Eye', /^Mimikyu(?:\s|$)/)) return -Infinity;
+  const remaining = Math.max(0, target.hp - target.damage);
+  return 700 + (remaining > 0 && remaining <= 70 ? 10000 + prizeLiability(target) * 500 : 0);
+}
+
 function estimatedDamage(attacker, attack, view, target) {
+  if (safeguardBlocksDamage(attacker, attack, target)) return 0;
   const base = attackBaseDamage(attacker, attack, view, target);
   if (base === null) return null;
   const multiplier = weaknessMultiplier(attacker, target, view);
@@ -382,14 +429,8 @@ function attackScore(attacker, attack, view, target, options = {}) {
 
   if (attack.name === 'Copycat') {
     const receipt = options.publicEventReceipt ?? null;
-    const eligible = receipt?.opponentCopycatChoices;
-    const dialgaReady = discardHas(view, 'Dialga-GX') &&
-      !view.ownPublic.publicTurnRestrictions.gxUsed &&
-      isDragon(target);
-    const apex = Array.isArray(eligible) && eligible.some(row =>
-      row.attackName === 'Apex Dragon' &&
-      hasName(row.sourcePrinting, 'Regidrago VSTAR'));
-    return dialgaReady && apex ? 50000 : -Infinity;
+    return Math.max(copycatApexEligible(view, receipt) ? 50000 : -Infinity,
+      copycatGhostEyeScore(view, receipt, target));
   }
 
   const damage = estimatedDamage(attacker, attack, view, target);
@@ -961,15 +1002,15 @@ function chooseAttackPrompt(view, prompt, receipt, audit) {
   let ranked = choices.map(choice => {
     const attackName = choice.publicMetadata.sourceAttack;
     let score = 0;
-    if (effectName === 'Apex Dragon' && attackName === 'Timeless-GX' &&
+    if ((effectName === 'Apex Dragon' || effectName === 'Copycat') &&
+        attackName === 'Timeless-GX' && copycatApexEligible(view, receipt)) score = 50000;
+    else if (effectName === 'Apex Dragon' && attackName === 'Timeless-GX' &&
         hasDialga && gxUnused && dragonTarget &&
         fairyZoneStatus(view) === true) score = 50000;
     else if (effectName === 'Copycat' && attackName === 'Apex Dragon' &&
-        Array.isArray(receipt?.opponentCopycatChoices) &&
-        receipt.opponentCopycatChoices.some(row =>
-          row.attackName === 'Apex Dragon' &&
-          hasName(row.sourcePrinting, 'Regidrago VSTAR')) &&
-        hasDialga && gxUnused) score = 50000;
+        copycatApexEligible(view, receipt)) score = 50000;
+    else if (effectName === 'Copycat' && attackName === 'Ghost Eye')
+      score = copycatGhostEyeScore(view, receipt, target);
     else if (attackName === 'Power Beam') score = 200;
     else if (attackName === 'Timeless-GX' && hasDialga && gxUnused) score = 150;
     else if (attackName === 'Max Geist') score = 10 + 30 * psychicEnergyCount(view);
@@ -1627,9 +1668,14 @@ function freeRetreatKnown(view) {
   return isBasic && skylinerStatus(view) === true;
 }
 
-function chooseRetreat(view, items, audit) {
+function chooseRetreat(view, items, audit, receipt) {
   if (!freeRetreatKnown(view) || !view.opponentPublic.active) return null;
-  const current = bestAttackForSlot(view.ownPublic.active, view, view.opponentPublic.active);
+  const active = view.ownPublic.active;
+  // Current Active options come from the actual legal frontier. A hypothetical
+  // promoted attacker needs an estimated payable attack with the same receipt.
+  const currentScore = Math.max(0, ...items.filter(item => item.kind === 'attack').map(item =>
+    attackScore(active, active?.attacks?.find(row => row.name === item.attackName),
+      view, view.opponentPublic.active, { publicEventReceipt: receipt })));
   const retreats = items.filter(item => item.kind === 'retreat');
   let best = null;
   for (const item of retreats) {
@@ -1640,12 +1686,13 @@ function chooseRetreat(view, items, audit) {
       recordPolicyAuditUnscored(audit, item.token, 'RETREAT_TARGET_UNAVAILABLE');
       continue;
     }
-    const attack = bestAttackForSlot(target, view, view.opponentPublic.active);
+    const attack = bestAttackForSlot(target, view, view.opponentPublic.active,
+      { publicEventReceipt: receipt });
     if (!attack) {
       recordPolicyAuditUnscored(audit, item.token, 'RETREAT_ATTACK_NOT_PAYABLE');
       continue;
     }
-    const improvement = attack.score - (current?.score ?? 0);
+    const improvement = attack.score - currentScore;
     const score = improvement;
     recordPolicyAuditScore(audit, item.token, score, 'RETREAT_SCORE_NOT_FINITE');
     if (score > (best?.score ?? -Infinity)) best = { item, score };
@@ -1693,7 +1740,7 @@ function chooseRoot(view, request, audit) {
     return {kind:'select-action',token:gate.item.token};
   }
 
-  const retreat = chooseRetreat(view, items, audit);
+  const retreat = chooseRetreat(view, items, audit, request.publicEventReceipt);
   if (retreat) {
     setPolicyAuditRule(audit, 'ROOT_RETREAT_ATTACK_IMPROVEMENT', 'SCORE_DESC_NATIVE_FRONTIER_ORDER');
     return { kind: 'select-action', token: retreat.token };

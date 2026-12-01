@@ -24,6 +24,13 @@ function isMimikyuCopycatAttack(row){
   return sourceName==='Mimikyu'&&row?.attackName==='Copycat';
 }
 
+// Some pinned GX implementations omit the native gxAttack flag. The name
+// suffix and once-per-game printed text are independent positive evidence.
+function isGXAttack(attack){
+  return attack?.gxAttack===true || /-GX$/i.test(attack?.name??'') ||
+    /you can['’]t use more than 1 GX attack in a game/i.test(attack?.text??'');
+}
+
 /** @param {object} row @returns {boolean} */
 function isMimikyuCopycatEligibleAttack(row){
   return row?.gxAttack===false&&!isMimikyuCopycatAttack(row);
@@ -91,7 +98,7 @@ function installCopycatMultiAttackHistory(store){
           sourceCardName:sourceCard.name,
           sourceCardFullName:sourceCard.fullName,
           attackName:attack.name,
-          gxAttack:attack.gxAttack===true,
+          gxAttack:isGXAttack(attack),
           copycatAttack:attack.copycatAttack===true
         };
       }
@@ -125,7 +132,7 @@ function installCopycatMultiAttackHistory(store){
             sourceCardName:sourceCard.name,
             sourceCardFullName:sourceCard.fullName,
             attackName:attack.name,
-            gxAttack:attack.gxAttack===true,
+            gxAttack:isGXAttack(attack),
             copycatAttack:attack.copycatAttack===true
           };
         }
@@ -272,6 +279,7 @@ function dispatchCopycatWithSelectedHistory(store,copycatPlayerId,selected,actio
 
 module.exports={
   isMimikyuCopycatAttack,
+  isGXAttack,
   isMimikyuCopycatEligibleAttack,
   installCopycatMultiAttackHistory,
   dispatchCopycatWithSelectedHistory
