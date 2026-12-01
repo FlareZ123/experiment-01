@@ -16,6 +16,7 @@ const seq=read('agent22-newmoon-countercatcher-actor-sequence.cjs');
 const direct=read('agent22-newmoon-direct-countercatcher-gust.cjs');
 const ability=read('agent22-newmoon-ability-only-terminal.cjs');
 const own=read('agent22-newmoon-v3-countercatcher-worker.cjs');
+const opening=read('agent22-newmoon-opening-recovery.cjs');
 const outPath=path.join(here,'agent22-newmoon-v3-countercatcher-worker-standalone.cjs');
 const v2Need="const oldSetup=require('./agent1-newmoon-v2-jammer-decision.cjs');";
 const v3Need="const parent=require('./agent1-newmoon-v3-finisher-slice.cjs');";
@@ -50,14 +51,16 @@ const ownStandalone=replaceOnce(
    replaceOnce(own,v3Need,'const parent='+scoped('v3 parent',v3Standalone)+';'),
   seqNeed,'const {createSlice,visiblePrintedDuoDamage,DIRECT_GUST_TARGETS}='+scoped('countercatcher sequence',seq)+';'),
  directNeed,'const {createDirectGustSlice}='+scoped('direct gust',directStandalone)+';');
-const completeStandalone=replaceOnce(ownStandalone,
- abilityNeed,'const {createAbilityTerminalSlice}='+scoped('ability-only terminal',abilityStandalone)+';');
+const completeStandalone=replaceOnce(replaceOnce(ownStandalone,
+ abilityNeed,'const {createAbilityTerminalSlice}='+scoped('ability-only terminal',abilityStandalone)+';'),
+ "const {openingDecision}=require('./agent22-newmoon-opening-recovery.cjs');",
+ 'const {openingDecision}='+scoped('opening recovery',opening)+';');
 if(/require\s*\(/.test(completeStandalone))
  throw Error('BUNDLE_UNEXPECTED_RUNTIME_REQUIRE');
 fs.writeFileSync(outPath,completeStandalone,'utf8');
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
-console.log(JSON.stringify({profile:'agent22-newmoon-v3-countercatcher-terminal-research-v2',
- sourceHashes:{v2:sha(v2),v3:sha(v3),sequence:sha(seq),direct:sha(direct),ability:sha(ability),overlay:sha(own)},
+console.log(JSON.stringify({profile:'agent22-newmoon-v3-countercatcher-terminal-research-v3',
+ sourceHashes:{v2:sha(v2),v3:sha(v3),sequence:sha(seq),direct:sha(direct),ability:sha(ability),opening:sha(opening),overlay:sha(own)},
  standaloneSha256:sha(completeStandalone),
  output:path.relative(process.cwd(),outPath),
  bytes:Buffer.byteLength(completeStandalone)},null,2));

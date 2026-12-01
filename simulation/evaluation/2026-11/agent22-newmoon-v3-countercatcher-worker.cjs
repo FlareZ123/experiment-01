@@ -1,5 +1,5 @@
 'use strict';
-const POLICY_VERSION='agent22-newmoon-v3-countercatcher-terminal-research-v2';
+const POLICY_VERSION='agent22-newmoon-v3-countercatcher-terminal-research-v3';
 /**
  * Experimental candidate worker overlay: exact New Moon v3 fixed 60,
  * original Agent1 v3 policy plus (a) direct Item gust into final attack when
@@ -10,6 +10,7 @@ const POLICY_VERSION='agent22-newmoon-v3-countercatcher-terminal-research-v2';
  * action/prompt choices. Does not inspect any hidden zone.
  */
 const parent=require('./agent1-newmoon-v3-finisher-slice.cjs');
+const {openingDecision}=require('./agent22-newmoon-opening-recovery.cjs');
 const {createSlice,visiblePrintedDuoDamage,DIRECT_GUST_TARGETS}=require('./agent22-newmoon-countercatcher-actor-sequence.cjs');
 const {createDirectGustSlice}=require('./agent22-newmoon-direct-countercatcher-gust.cjs');
 const {createAbilityTerminalSlice}=require('./agent22-newmoon-ability-only-terminal.cjs');
@@ -109,7 +110,13 @@ function createPolicy({role,seat,policyVersion,config}){
       hadAbilityOnly?'A22_ABILITY_TERMINAL_PROMPT_ABORTED':
       'A22_COUNTERCATCHER_SEQUENCE_ABORTED'});
   }
+  const opening=openingDecision(request,'before');
+  if(opening)return withAudit(request,opening);
   const out=base.decideWithAudit(request);
+  if(out.decision?.kind==='abstain'){
+   const recovery=openingDecision(request,'after');
+   if(recovery)return withAudit(request,recovery);
+  }
   return {...out,policyAudit:{...out.policyAudit,policyVersion:POLICY_VERSION}};
  }
  return {decide:r=>decideWithAudit(r).decision,decideWithAudit};
