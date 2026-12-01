@@ -213,8 +213,13 @@ for(const seat of [0,1]){
       const {CardType,EnergyType,SuperType}=engine('game/store/card/card-types');
       const {EnergyCard}=engine('game/store/card/energy-card');
       store.dispatch(new UseAbilityAction(owner.id,'Dance of the Ancients',{player:PlayerType.BOTTOM_PLAYER,slot:SlotType.BENCH,index:0}));
+      for(let i=0;i<5;i++){
+        const wait=state.prompts.find(p=>p.constructor.name==='WaitPrompt'&&p.result===undefined);
+        if(!wait)break;
+        store.dispatch(new ResolvePromptAction(wait.id,null));
+      }
       const prompt=state.prompts.find(p=>p.constructor.name==='AttachEnergyPrompt'&&p.result===undefined);
-      assert.ok(prompt);
+      assert.ok(prompt,JSON.stringify(state.prompts.map(p=>({type:p.constructor.name,resolved:p.result!==undefined}))));
       const native={Store,ResolvePromptAction,PlayerType,SlotType,CardType,EnergyType,SuperType,EnergyCard};
       const projected=projection.projectPrompt({prompt,state,actorSeat:seat,native,store,provenanceHook:hook});
       const choices=projected.promptProjection.choices;
