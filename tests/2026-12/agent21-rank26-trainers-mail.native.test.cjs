@@ -33,6 +33,14 @@ for(const seat of [0,1]){
       }
       owner.hand.cards.push(card("Trainers' Mail ROS"));
       owner.deck=CardList.fromList(['Damage Pump LOR','Squawkabilly ex PAL','Battle VIP Pass FST',"Trainers' Mail ROS",'Quick Ball FST','Psychic Energy SVE']);
+      // Staged stores bypass the normal game setup's unique physical IDs.
+      // ChooseCardsPrompt expands blocked indices by ID, so assign them here.
+      let id=1;
+      for(const player of state.players){
+        for(const list of [player.active,player.hand,player.deck,...player.prizes]){
+          for(const physical of list.cards)physical.id=id++;
+        }
+      }
       const top=owner.deck.cards.slice(0,4);
       state.activePlayer=seat;state.phase=GamePhase.PLAYER_TURN;state.turn=1;
       store.dispatch(new PlayCardAction(owner.id,0,{player:PlayerType.ANY,slot:SlotType.BOARD,index:0}));
@@ -52,6 +60,7 @@ for(const seat of [0,1]){
       fail(withoutReceipt);
       fail({...provenance,detachedTopDeck:{...detachedTopDeck,ownerId:opponent.id}});
       fail({...provenance,detachedTopDeck:{...detachedTopDeck,cards:top.slice().reverse()}});
+      assert.deepEqual(prompt.options.blocked,[1,3]);
       const blocked=prompt.options.blocked;
       try{prompt.options.blocked=[];fail(provenance);}finally{prompt.options.blocked=blocked;}
       const projected=projection.projectPrompt({...args,provenanceHook:hook});
