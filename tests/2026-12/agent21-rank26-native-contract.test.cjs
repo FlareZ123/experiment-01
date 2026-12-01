@@ -98,3 +98,60 @@ for(const seat of [0,1]){
     run(fresh(),req,{kind:'select-action',token:'energy:bench'});
   });
 }
+
+test('native actor-26 root inventory counts each physical Basic once',()=>{
+  // Actual owner-visible shape from candidate-seat-0 root 19 of run
+  // 46626923374. No hidden deck identities or ordering are used.
+  const view={globalTurn:1,actorSeat:1,turnSeat:1,
+    ownHand:['Rescue Carrier EVS','Damage Pump LOR',"Trainers' Mail ROS",'Hisuian Heavy Ball ASR'],
+    ownPublic:{active:{printing:'Bunnelby PRC',evolutionPrintings:['Bunnelby PRC']},
+      bench:['Tapu Koko Prism Star TEU','Exeggcute PLF','Exeggcute PLF','Unown AOR'].map(printing=>({printing,evolutionPrintings:[printing]})),
+      discard:['Battle VIP Pass FST','Battle VIP Pass FST','Lightning Energy MEE','Battle Compressor PHF'],
+      deckCount:41,prizeCount:6}};
+  const inv=policy.acquisitionInventory(view);
+  assert.equal(inv.status,'K0');assert.equal(inv.size,47);
+  assert.equal(inv.pool.M,1);assert.equal(inv.pool.K,0);assert.equal(inv.pool.E,0);assert.equal(inv.pool.U,3);
+  assert.equal(policy.acquisitionInventory({...view,ownPublic:{...view.ownPublic,deckCount:40}}),null);
+  assert.equal(policy.acquisitionInventory({...view,ownPublic:{...view.ownPublic,
+    active:{...view.ownPublic.active,evolutionPrintings:['Bunnelby PRC','Bunnelby PRC']}}}),null);
+});
+const withAbilities=(printing,hp,abilities=[],energies=[],tools=[])=>({
+  ...slot(printing,hp,energies,tools),abilities,
+  abilitySuppressions:abilities.map(abilityName=>({abilityName,suppressed:null}))});
+test('native Live Debut spelling and null suppression no longer disable a known singleton power line',()=>{
+  const view={globalTurn:1,ownHand:['Double Colorless Energy SUM','Technical Machine: Crisis Punch PAF','Float Stone BKT','Tapu Koko Prism Star TEU'],
+    ownTurnResources:{energyPlayedTurn:0,retreatedTurn:0},
+    ownPublic:{active:withAbilities('Unown AOR',60,['Farewell Letter']),
+      bench:[withAbilities('Meloetta ex SV11B',200,['Live Debut'])],discard:['Lightning Energy MEE'],
+      stadium:['Risky Ruins MEG'],prizeCount:6,deckCount:40},
+    opponentPublic:{active:withAbilities("Lillie's Clefairy ex JTG",190,['Fairy Zone']),bench:[],prizeCount:6}};
+  const pw=policy.powerPlan(view);assert.ok(pw);
+  assert.ok(pw.result.actions.some(a=>a.kind==='dance'));
+  assert.ok(pw.result.actions.some(a=>a.kind==='retreat'));
+  assert.equal(policy.powerPlan({...view,opponentPublic:{...view.opponentPublic,
+    active:withAbilities('Iron Thorns ex TWM',230,['Initialization'])}}),null);
+  assert.equal(policy.powerPlan({...view,ownPublic:{...view.ownPublic,bench:[{
+    ...view.ownPublic.bench[0],abilitySuppressions:[{abilityName:'Live Debut',suppressed:true}]}]}}),null);
+});
+for(const seat of [0,1]){
+  const fresh=()=>createPolicy({role:'opponent',seat,policyVersion:POLICY_VERSION,config:{}});
+  test('seat '+seat+' known first player starts Squawk and reserves donor entry triggers',()=>{
+    const req=request(seat,{turnSeat:seat},{
+      promptType:'ChooseCardsPrompt',description:'CHOOSE_STARTING_POKEMONS',
+      publicMetadata:{selectionType:'card-combination',minimumCount:1,maximumCount:6,allowCancel:false},
+      choices:[mkCard('card:0','Squawkabilly ex PAL'),mkCard('card:1','Unown AOR'),mkCard('card:2','Meloetta ex BLK')]});
+    run(fresh(),req,{kind:'select-choices',tokens:['card:0']});
+  });
+  test('seat '+seat+' deck-direct VIP preserves Egg entry unless Ruins already active',()=>{
+    const prompt={source:{sourceKind:'card-effect',sourcePrinting:'Battle VIP Pass FST',effectName:'Battle VIP Pass'},
+      promptType:'ChooseCardsPrompt',description:'CHOOSE_POKEMON_TO_BENCH',
+      publicMetadata:{selectionType:'card-combination',sourceZone:'deck',ownerSeat:'actor',isOwnerVisible:true,minimumCount:0,maximumCount:2,allowCancel:false},
+      choices:[{kind:'card',token:'egg',printing:'Exeggcute PLF',publicMetadata:{sourceZone:'deck',ownerSeat:'actor',isOwnerVisible:true,selectionIndex:0}},
+        {kind:'card',token:'koko',printing:'Tapu Koko Prism Star TEU',publicMetadata:{sourceZone:'deck',ownerSeat:'actor',isOwnerVisible:true,selectionIndex:1}},
+        {kind:'empty-selection',token:'empty'}]};
+    const req=request(seat,{globalTurn:1,ownPublic:{active:unown(),bench:[null,null,null,null,null],prizeCount:6}},prompt);
+    run(fresh(),req,{kind:'select-choices',tokens:['koko']});
+    const ruins=request(seat,{globalTurn:1,ownPublic:{...req.observation.ownPublic,stadium:['Risky Ruins MEG']}},prompt);
+    run(fresh(),ruins,{kind:'select-choices',tokens:['koko','egg']});
+  });
+}
