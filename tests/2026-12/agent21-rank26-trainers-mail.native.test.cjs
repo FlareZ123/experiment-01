@@ -236,3 +236,54 @@ for(const seat of [0,1]){
     }finally{hook?.restore();adapter.restore();}
   });
 }
+
+for(const seat of [0,1]){
+  test('native fully funded Meloetta can execute first-turn Crisis Punch with exact opponent Prize gate, seat '+seat,()=>{
+    const manager=initializeCards();
+    const card=name=>{const c=manager.getCardByName(name);assert.ok(c,name);return c;};
+    const adapter=installLiveCopycatDevelopmentAdapter();
+    let hook;
+    try{
+      const store=new Store({onStateChange(){}});
+      hook=adapter.onStoreCreated(store);
+      const state=store.state,owner=new Player(),opponent=new Player();
+      owner.id=101+seat;opponent.id=202-seat;
+      const mel=card('Meloetta ex SV11B'),dce=card('Double Colorless Energy SUM'),light=card('Lightning Energy MEE'),tm=card('Technical Machine: Crisis Punch PAF');
+      owner.active.cards.push(mel,dce,light);
+      owner.active.tools.push(tm);
+      opponent.active.cards.push(card('Shadow Rider Calyrex V CRE'));
+      owner.bench=Array.from({length:5},()=>new owner.active.constructor());
+      opponent.bench=Array.from({length:5},()=>new opponent.active.constructor());
+      state.players=seat===0?[owner,opponent]:[opponent,owner];
+      for(const player of state.players){
+        player.prizes=Array.from({length:6},(_,i)=>CardList.fromList(player===owner||i===0?['Psychic Energy SVE']:[]));
+        player.deck=CardList.fromList(Array(12).fill('Psychic Energy SVE'));
+      }
+      let id=1;for(const player of state.players)for(const list of [player.active,...player.bench,player.hand,player.deck,player.discard,...player.prizes])for(const physical of list.cards)physical.id=id++;
+      tm.id=id++;
+      state.activePlayer=seat;state.phase=GamePhase.PLAYER_TURN;state.turn=1;
+      const {AttackAction}=engine('game/store/actions/game-actions');
+      // Native Store, not a synthetic projected attack: a real first-turn attack.
+      store.dispatch(new AttackAction(owner.id,'Crisis Punch'));
+      // The exact knockout can open engine waits and opaque owner Prize prompts.
+      for(let i=0;i<20;i++){
+        const pending=state.prompts.find(p=>p.result===undefined);
+        if(!pending)break;
+        if(pending.constructor.name==='WaitPrompt'){store.dispatch(new ResolvePromptAction(pending.id,null));continue;}
+        if(pending.constructor.name==='ChoosePrizePrompt'){
+          const {actorSeat,choiceCount}= {actorSeat:state.players.findIndex(p=>p.id===pending.playerId),choiceCount:pending.options?.count??2};
+          const native={Store,ResolvePromptAction,PlayerType,SlotType};
+          const projected=projection.projectPrompt({prompt:pending,state,actorSeat,native,store,provenanceHook:hook});
+          const n=projected.promptProjection.publicMetadata.requiredCount;
+          const tokens=projected.promptProjection.choices.filter(c=>c.kind==='prize').slice(0,n).map(c=>c.token);
+          assert.equal(tokens.length,n);
+          projection.dispatchPromptChoice({store,prompt:pending,state,actorSeat,projection:projected,decision:{kind:'select-choices',tokens},native});
+          continue;
+        }
+        throw Error('Unexpected terminal native prompt '+pending.constructor.name);
+      }
+      assert.equal(opponent.active.cards.length,0,'Crisis Punch must KO the sole 210HP opponent');
+      assert.ok(owner.active.cards.includes(mel));
+    }finally{hook?.restore();adapter.restore();}
+  });
+}
