@@ -31,7 +31,7 @@ function findBenchSearch(v,p){
  const picked=[],known=(name)=>[...existing,...picked.map(x=>x.printing)].some(x=>has(x,name));
  const active=v.ownPublic.active.printing;
  const score=c=>{
-  const x=c.printing;if(!basic(x))return -1000;
+  const x=c.printing;if(!basic(x)||tele(source)&&has(x,'Squawkabilly ex'))return -1000;
   if(known(x))return -40;
   const anyAtk=[...existing,...picked.map(x=>x.printing)].some(attacker);
   if(!attacker(active)&&!known('Latias ex')&&!handHas(v,'Latias ex')&&has(x,'Latias ex'))return 240;
@@ -66,7 +66,7 @@ function findFog(v,p){
  const choose=n=>cards.find(x=>n(x.printing));let c=null;
  if(!attacker(active.printing)&&benchAtk&&!boardHas(v,'Latias ex')&&!handHas(v,'Latias ex'))c=choose(x=>has(x,'Latias ex'));
  if(!c&&!attacker(active.printing)&&!benchAtk&&!v.ownHand.some(attacker))c=choose(gengar)??choose(mewtwo);
- if(!c&&v.ownTurnResources.energyPlayedTurn===0&&!v.ownHand.some(energy))c=choose(basicEnergy);
+ if(!c&&v.ownTurnResources.energyPlayedTurn!==v.globalTurn&&!v.ownHand.some(energy))c=choose(basicEnergy);
  if(!c&&mewtwo(active.printing)&&!donor(v,'Gengar & Mimikyu-GX')&&!handHas(v,'Gengar & Mimikyu-GX'))c=choose(gengar);
  if(!c&&openBench(own)>0&&!boardHas(v,'Duskull')&&!handHas(v,'Duskull'))c=choose(x=>has(x,'Duskull'));
  if(!c&&openBench(own)>0)c=choose(x=>has(x,'Unown'));
@@ -75,7 +75,7 @@ function findFog(v,p){
 }
 function preRoot(v,items){
  const own=v.ownPublic,active=own.active;
- if(v.globalTurn>4)return null;
+ 
  if(v.globalTurn<=2&&openBench(own)>0&&item(items,'Battle VIP Pass'))return null;
  const benchAtk=own.bench.some(x=>attacker(x?.printing));
  if(!attacker(active.printing)&&benchAtk){
@@ -91,8 +91,12 @@ function preRoot(v,items){
 function fallbackRoot(v,items){
  const own=v.ownPublic,active=own.active,early=v.globalTurn<=4;
  const benchAtk=own.bench.some(x=>attacker(x?.printing));
+ const activeEnergy=pEnergy(v,active);
+ const goal=gengar(active.printing)?2:3;
+ const hasEnergy=v.ownHand.some(energy);
+ const missingFuel=activeEnergy<goal;
  const attach=items.filter(x=>x.kind==='play-card'&&x.publicMetadata?.cardType==='energy'&&x.publicMetadata.targetSeat==='actor'&&x.publicMetadata.targetZone==='active'&&energy(x.actorPrinting));
- if(attacker(active.printing)&&v.ownTurnResources.energyPlayedTurn===0&&pEnergy(v,active)<3&&attach.length){
+ if(attacker(active.printing)&&v.ownTurnResources.energyPlayedTurn!==v.globalTurn&&missingFuel&&attach.length){
   const pick=attach.find(x=>tele(x.actorPrinting)&&openBench(own)>0)??attach.find(x=>basicEnergy(x.actorPrinting))??attach[0];
   return action(pick,'A22_FUND_ACTIVE_ATTACKER_WITH_NATIVE_ENERGY_ALIAS');
  }
@@ -108,9 +112,11 @@ function fallbackRoot(v,items){
    const b=benchPlay(items,'Gengar & Mimikyu-GX');if(b)return action(b,'A22_BENCH_GENGAR_COPY_DONOR');
   }
  }
+ const glass=items.find(x=>x.kind==='play-card'&&has(x.actorPrinting,'Powerglass')&&x.publicMetadata?.targetZone==='active'&&x.targetPrinting===active.printing);
+ if(attacker(active.printing)&&missingFuel&&glass&&own.discard.some(basicEnergy))return action(glass,'A22_POWERGLASS_WITH_DISCARD_FUEL');
  const fog=item(items,'Fog Crystal');
- if(fog&&(!attacker(active.printing)||v.ownTurnResources.energyPlayedTurn===0&&!v.ownHand.some(energy)||mewtwo(active.printing)&&!donor(v,'Gengar & Mimikyu-GX')))return action(fog,'A22_SEARCH_MISSING_ATTACKER_PIVOT_OR_ENERGY');
- if(v.ownTurnResources.supporterPlayedTurn===0&&own.deckCount>0&&v.ownHand.length<=4){
+ if(fog&&(!attacker(active.printing)||v.ownTurnResources.energyPlayedTurn!==v.globalTurn&&!v.ownHand.some(energy)||mewtwo(active.printing)&&!donor(v,'Gengar & Mimikyu-GX')))return action(fog,'A22_SEARCH_MISSING_ATTACKER_PIVOT_OR_ENERGY');
+ if(v.ownTurnResources.supporterPlayedTurn!==v.globalTurn&&own.deckCount>0&&(v.ownHand.length<=4||missingFuel&&!hasEnergy)){
   const lillie=item(items,"Lillie's Determination");
   if(lillie)return action(lillie,'A22_REFILL_AFTER_AVAILABLE_SETUP');
  }
@@ -121,7 +127,7 @@ function fallbackRoot(v,items){
  }
  const direct=items.find(x=>x.kind==='attack'&&x.attackName==='Horror House-GX'&&gengar(active.printing)&&own.publicTurnRestrictions?.gxUsed===false&&early);
  if(direct&&pEnergy(v,active)>=1)return action(direct,'A22_EARLY_DIRECT_HORROR_HOUSE');
- const paid=items.filter(x=>x.kind==='attack'&&x.publicMetadata?.attackCostPayable===true&&x.publicMetadata.damagePrevented!==true&&x.publicMetadata.hasUnmodeledModifier!==true&&['Night Watch','Poltergeist','Full Moon Rondo','Shadow Bind','Will-O-Wisp','Joust','Hidden Power','Psyray','Scorching Light'].includes(x.attackName));
+ const paid=items.filter(x=>x.kind==='attack'&&x.publicMetadata?.attackCostPayable!==false&&x.publicMetadata?.damagePrevented!==true&&['Night Watch','Poltergeist','Full Moon Rondo','Shadow Bind','Will-O-Wisp','Joust','Hidden Power','Psyray','Scorching Light'].includes(x.attackName));
  if(paid.length)return action(paid.sort((a,b)=>(b.publicMetadata.damageAfterResistance??0)-(a.publicMetadata.damageAfterResistance??0))[0],'A22_NATIVE_PAID_PRESSURE_FALLBACK');
  return action(items.find(x=>x.kind==='pass'),'A22_DEV_PASS_NO_SUPPORTED_PRODUCTIVE_ACTION');
 }

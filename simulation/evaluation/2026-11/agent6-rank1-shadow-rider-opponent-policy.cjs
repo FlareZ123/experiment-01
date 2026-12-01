@@ -565,7 +565,7 @@ function scoreAction(item, request) {
   const psychicDiscard = psychicCountInDiscard(observation);
   const boardV = countBoard(own, PRINT.shadowRiderV);
   const boardVmax = countBoard(own, PRINT.shadowRiderVmax);
-  const supporterAvailable = observation.ownTurnResources.supporterPlayedTurn === 0;
+  const supporterAvailable = observation.ownTurnResources.supporterPlayedTurn !== observation.globalTurn;
   const paleMoon = priorPaleMoon(request);
   const latias = damagedLatias(own);
   const ownHandCount = hand.length;
@@ -582,7 +582,7 @@ function scoreAction(item, request) {
     if (ability === 'Star Alchemy' &&
         observation.ownTurnResources.vstarUsed === false) return 132;
     if (ability === 'Wonder Tag') {
-      return observation.ownTurnResources.supporterPlayedTurn === 0 ? 122 : 65;
+      return observation.ownTurnResources.supporterPlayedTurn !== observation.globalTurn ? 122 : 65;
     }
     return 20;
   }
@@ -668,7 +668,7 @@ function scoreAction(item, request) {
 
     if (matches(card, PRINT.marshadow) && pathLockActive(observation)) return 138;
     if (matches(card, PRINT.tapuLele) && !hasSupporterInHand(hand) &&
-        observation.ownTurnResources.supporterPlayedTurn === 0) return 110;
+        observation.ownTurnResources.supporterPlayedTurn !== observation.globalTurn) return 110;
     if (matches(card, PRINT.clefairy) && hasDragonActive(observation) &&
         pathLockStatus(observation) === false && !fairyZoneActive(observation) &&
         !boardHas(own, PRINT.clefairy)) return 130;
@@ -1156,7 +1156,7 @@ function promptDecision(request) {
   const prompt = request.prompt;
   const observation = request.observation;
   const choices = list(prompt.choices);
-  const effectName = prompt.source.effectName === 'Radiant Eternatus' && matches(prompt.source.sourcePrinting??'', PRINT.radiantEternatus) ? 'Climactic Gate' : (prompt.source.effectName ?? '');
+  const effectName = matches(prompt.source.sourcePrinting??'', PRINT.tapuLele) && prompt.source.effectName === 'Tapu Lele-GX' ? 'Wonder Tag' : prompt.source.effectName === 'Radiant Eternatus' && matches(prompt.source.sourcePrinting??'', PRINT.radiantEternatus) ? 'Climactic Gate' : (prompt.source.effectName ?? '');
   const sourcePrinting = prompt.source.sourcePrinting ?? '';
   const effect = effectName + ' ' + sourcePrinting;
   const metadata = prompt.publicMetadata ?? {};
