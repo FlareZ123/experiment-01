@@ -38,6 +38,8 @@ jobs:
       - name: Verify rank 26 actor decisions against the live protocol
         if: ${{ inputs.rank == '26' }}
         run: node --test tests/2026-12/agent21-rank26-native-contract.test.cjs tests/2026-12/agent21-rank26-trainers-mail.native.test.cjs
+      - name: Verify fixed-deck opening fuel variant decisions
+        run: node --test tests/2026-12/agent21-hood-shield-opening-fuel.test.cjs
       - name: Prepare existing isolated worker runtime
         run: node simulation/evaluation/2026-11/agent36-docker-policy-worker.cjs preflight
       - name: Play both physical seat assignments
