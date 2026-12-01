@@ -629,6 +629,37 @@ function projectAttachEnergyPrompt({
   prompt,state,actorSeat,native,store,source,choices,choiceByToken
 }={}){
   const actor=state.players[actorSeat];
+  // Powerglass attaches a Basic Energy from the owner's discard to its
+  // Active holder. Unlike Underworld Door it does not require Psychic type
+  // on the holder. Restrict to exact typed source, actual source collection,
+  // actor-relative Active target, and native-validated one-energy choices.
+  const powerglass=source?.sourceKind==='card-effect'&&
+    source.sourcePrinting==='Powerglass SFA'&&
+    ['Powerglass','Powerglass SFA'].includes(source.effectName);
+  if(powerglass){
+    const holder=actor.active?.getPokemonCard?.();
+    const hasTool=actor.active?.tools?.some(c=>printing(c)==='Powerglass SFA');
+    if(!holder||!hasTool||prompt.cardList!==actor.discard||
+      prompt.playerType!==native.PlayerType.BOTTOM_PLAYER||
+      !Array.isArray(prompt.slots)||prompt.slots.length!==1||
+      prompt.slots[0]!==native.SlotType.ACTIVE||
+      prompt.filter?.superType!==native.SuperType.ENERGY||
+      prompt.filter?.energyType!==native.EnergyType.BASIC||
+      prompt.options?.max!==1||![0,1].includes(prompt.options?.min)){
+      throw Object.assign(new Error('Powerglass AttachEnergyPrompt shape mismatch'),{code:'UNSUPPORTED_POWERGLASS_PROMPT_SHAPE'});
+    }
+    for(const [index,card] of cardListCards(actor.discard).entries()){
+      if(!(card instanceof native.EnergyCard)||card.energyType!==native.EnergyType.BASIC)continue;
+      addChoice(choices,choiceByToken,[{to:{player:native.PlayerType.BOTTOM_PLAYER,slot:native.SlotType.ACTIVE,index:0},index}],{
+        kind:'energy',printing:printing(card)??card.name,
+        label:'Attach '+(printing(card)??card.name)+' to Active '+printing(holder),
+        publicMetadata:{sourceZone:'discard',ownerSeat:'actor',isOwnerVisible:true,energyType:'BASIC',zone:'active',slotIndex:0,choiceIndex:choices.length,selectedCount:1}
+      },prompt,state);
+    }
+    if(prompt.options?.min===0)addEmptySelectionChoice(choices,choiceByToken,prompt,state);
+    if(prompt.options?.allowCancel===true)addCancelChoice(choices,choiceByToken,prompt,state);
+    return {selectionType:'energy-attachment',count:choices.length,minimumCount:prompt.options.min,maximumCount:1,allowCancel:prompt.options.allowCancel===true,sourceZone:'discard',ownerSeat:'actor',isOwnerVisible:true,energyType:'BASIC',zone:'active'};
+  }
   const supportedSource=source?.sourceKind==='card-effect'&&
     source.effectName==='Underworld Door'&&
     typeof source.sourcePrinting==='string'&&

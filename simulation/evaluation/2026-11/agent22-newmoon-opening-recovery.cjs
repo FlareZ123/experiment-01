@@ -117,6 +117,10 @@ function resourcePrompt(v,p){
   if(!c&&gx&&n>=1&&v.globalTurn<=4)c=get('Horror House-GX');
   if(c)return {decision:{kind:'select-choice',token:c.token},reason:'A22_PERFECTION_REAL_DONOR_ATTACK'};
  }
+ if(p?.promptType==='AttachEnergyPrompt'&&m?.selectionType==='energy-attachment'&&has(src,'Powerglass')&&m.sourceZone==='discard'&&m.zone==='active'){
+  const c=p.choices.find(x=>x.kind==='energy'&&basicEnergy(x.printing)&&x.publicMetadata?.ownerSeat==='actor'&&x.publicMetadata?.sourceZone==='discard'&&x.publicMetadata?.zone==='active');
+  if(c)return {decision:{kind:'select-choice',token:c.token},reason:'A22_POWERGLASS_BASIC_PSYCHIC_TO_ACTIVE'};
+ }
  if(p?.promptType==='ConfirmPrompt'&&p.source?.classification==='actor-choice'&&has(src,'Powerglass')){
   const yes=p.choices.find(x=>x.kind==='confirm'&&x.label==='Yes');if(yes)return {decision:{kind:'select-choice',token:yes.token},reason:'A22_CONFIRM_POWERGLASS'};
  }
@@ -125,6 +129,7 @@ function resourcePrompt(v,p){
 function engineRecovery(v,p){
  const m=p?.publicMetadata;
  if(!p||p.actingSeat!==v.actorSeat||!Array.isArray(p.choices))return null;
+ if(has(p.source?.sourcePrinting,'Powerglass')&&v.ownPublic?.active)return resourcePrompt(v,p);
  if(p.promptType==='ChoosePrizePrompt'&&m?.selectionType==='prize-slots'&&m.ownerSeat==='actor'&&m.isOwnerVisible===false){
   const cs=p.choices.filter(x=>x.kind==='prize'&&x.publicMetadata?.ownerSeat==='actor').slice(0,m.requiredCount);
   if(cs.length===m.requiredCount&&cs.length>0)return choices(cs,'A22_TAKE_OWN_PRIZES_FIXED_ORDER');
