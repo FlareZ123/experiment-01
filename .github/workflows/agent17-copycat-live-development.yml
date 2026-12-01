@@ -1,9 +1,5 @@
 name: Agent17 live Copycat and Safeguard development
 on:
-  push:
-    paths:
-      - 'simulation/evaluation/2026-12/agent21-rank26-native-development-policy.cjs'
-      - 'tests/2026-12/agent21-rank26-native-contract.test.cjs'
   workflow_dispatch:
     inputs:
       rank:
@@ -35,14 +31,14 @@ jobs:
       - name: Verify native tracked Copycat and policy selection
         run: node --test tests/2026-11/agent17-copycat-live-adapter.native.test.cjs
       - name: Verify rank 26 actor decisions against the live protocol
-        if: ${{ (inputs.rank || '26') == '26' }}
-        run: node --test tests/2026-12/agent21-rank26-native-contract.test.cjs
+        if: ${{ inputs.rank == '26' }}
+        run: node --test tests/2026-12/agent21-rank26-native-contract.test.cjs tests/2026-12/agent21-rank26-trainers-mail.native.test.cjs
       - name: Prepare existing isolated worker runtime
         run: node simulation/evaluation/2026-11/agent36-docker-policy-worker.cjs preflight
       - name: Play both physical seat assignments
         env:
-          RANK: ${{ inputs.rank || '26' }}
-          SEED: ${{ inputs.seed || 'agent21-rank26-native-20261201-a' }}
+          RANK: ${{ inputs.rank }}
+          SEED: ${{ inputs.seed }}
         run: node simulation/evaluation/2026-11/agent17-copycat-live-game.cjs "$RANK" "$SEED"
       - name: Preserve synthetic game-state and decision traces
         if: always()
