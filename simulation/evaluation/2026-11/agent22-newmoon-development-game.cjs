@@ -57,21 +57,29 @@ async function main(){
   const native=runner.loadNativeRoleDependencies({enginePin});
   const manager=native.CardManager.getInstance();
   const candidate=read(CANDIDATE),field=read(runner.V3_FIXTURE.fieldPath);
-  const opponent=field.decks.find(d=>d.rank===1);
-  assert.equal(runner.printed60Fingerprint(opponent),runner.V3_FIXTURE.opponentDeckSha256);
+  const rank=Number(process.argv[3]??1);
+  const opponents={
+    1:{path:runner.V3_FIXTURE.opponentWorkerPolicyPath,sha:runner.V3_FIXTURE.opponentDeckSha256,options:runner.V3_FIXTURE_OPPONENT_POLICY_OPTIONS},
+    2:{path:'simulation/evaluation/2026-11/agent45-rank2-vileplume-control-opponent-policy-v2.cjs',sha:'4845baf0e66c61139095b904a6929c0680bd69784dbf85b01a1a8f872a1a3996',options:{}},
+    6:{path:'simulation/evaluation/2026-11/agent39-rank6-iron-thorns-opponent-policy.cjs',sha:'12d135e3b5a2e119670d6dd2a2d996c18bedc6be3c044ebe9d472f43283b0642',options:{}}
+  };
+  const entry=opponents[rank];
+  assert.ok(entry,'supported developmental ranks are 1, 2, 6');
+  const opponent=field.decks.find(d=>d.rank===rank);
+  assert.equal(runner.printed60Fingerprint(opponent),entry.sha);
   const candidateDeck=resolveNewMoon(candidate,read('results/als/new-moon-perfection-english-map.json'),
     read('results/als/new-moon-lockbreak-english-proxy-60.json'),manager,policy.DECK_SHA);
-  const opponentDeck=runner.resolvePrintedDeck(opponent,manager.getAllCards(),{label:'Aichi rank 1'});
+  const opponentDeck=runner.resolvePrintedDeck(opponent,manager.getAllCards(),{label:'Aichi rank '+rank});
   const {DeckAnalyser}=require('../../../vendor/twinleaf/ptcg-server/output/game/cards/deck-analyser');
   const {Format}=require('../../../vendor/twinleaf/ptcg-server/output/game/store/card/card-types');
   for(const deck of [candidateDeck,opponentDeck])assert.equal(new DeckAnalyser(deck.fullNames).isValid(Format.EXPANDED),true);
   fs.mkdirSync(OUT,{recursive:true});
-  const experiment={outDir:OUT,trialPrefix:'agent22-newmoon-development',
-    roles:{candidate:POLICY,opponent:runner.V3_FIXTURE.opponentWorkerPolicyPath},
-    roleOptions:{candidate:{},opponent:runner.V3_FIXTURE_OPPONENT_POLICY_OPTIONS},
-    candidateDeckSha256:policy.DECK_SHA,opponentDeckSha256:runner.V3_FIXTURE.opponentDeckSha256};
+  const experiment={outDir:OUT,trialPrefix:'agent22-newmoon-development-rank'+rank,
+    roles:{candidate:POLICY,opponent:entry.path},
+    roleOptions:{candidate:{},opponent:entry.options},
+    candidateDeckSha256:policy.DECK_SHA,opponentDeckSha256:entry.sha};
   const json=(name,o)=>fs.writeFileSync(path.join(OUT,name),JSON.stringify(o,null,2)+'\n');
-  json('resolved-decks.json',{candidateDeck,opponentDeck,candidateIdentityType:'source-id-count-sha256',opponentIdentityType:'printed60-fingerprint',fixtureOnly:true});
+  json('resolved-decks.json',{rank,candidateDeck,opponentDeck,candidateIdentityType:'source-id-count-sha256',opponentIdentityType:'printed60-fingerprint',fixtureOnly:true});
   const outcomes=[];
   for(const candidateSeat of [0,1])outcomes.push(await play({candidateSeat,seed,native,candidateDeck,opponentDeck,revision,enginePin,experiment}));
   json('summary.json',outcomes);

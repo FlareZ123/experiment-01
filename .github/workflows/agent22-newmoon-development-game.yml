@@ -1,15 +1,16 @@
 name: Agent22 New Moon v3 developmental games
 on:
-  push:
-    branches: [main]
-    paths:
-      - simulation/evaluation/2026-11/agent22-newmoon-development-game.cjs
   workflow_dispatch:
     inputs:
       seed:
         description: Synthetic reproducible physical-deal seed
         type: string
         default: agent22-newmoon-20261130-01
+      rank:
+        description: Original source opponent (development only)
+        type: choice
+        options: ['1', '2', '6']
+        default: '1'
 permissions:
   contents: read
 jobs:
@@ -36,7 +37,8 @@ jobs:
       - name: Play both physical seat assignments
         env:
           FIXTURE_SEED: ${{ inputs.seed || 'agent22-newmoon-20261130-01' }}
-        run: node simulation/evaluation/2026-11/agent22-newmoon-development-game.cjs "$FIXTURE_SEED"
+          OPPONENT_RANK: ${{ inputs.rank || '1' }}
+        run: node simulation/evaluation/2026-11/agent22-newmoon-development-game.cjs "$FIXTURE_SEED" "$OPPONENT_RANK"
       - name: Preserve synthetic game trace and failures
         if: always()
         uses: actions/upload-artifact@v4
