@@ -1,0 +1,252 @@
+'use strict';
+/* Original-list Regidrago development opponent. Deliberately separate from
+ * the isolated competition worker: native adapter, not qualification.
+ * Legal prompt contents and own hand/discard/public field only.
+ */
+const path=require('node:path');
+const engine=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
+const pokemon=s=>s?.getPokemonCard?.();
+const occupied=s=>!!pokemon(s);
+const name=s=>pokemon(s)?.name??'';
+const V='Regidrago V',STAR='Regidrago VSTAR',BUDEW='Budew',LELE='Tapu Lele-GX',LATIAS='Latias ex';
+const dragon=s=>[V,STAR].includes(name(s));
+const wall=s=>pokemon(s)?.fullName==='Mimikyu PAL';
+const energy=s=>s?.energies?.cards??[];
+const hp=s=>Math.max(0,(pokemon(s)?.hp??0)-(s?.damage??0));
+const donors=['Dialga-GX','Dragapult ex','Noivern ex','Hisuian Goodra VSTAR','Mega Dragonite ex','Salamence ex','Kyurem','Koraidon ex'];
+const drawSupport=/Professor.?s Research|Professor Sycamore|Lillie.?s Determination|Iono|Marnie|^N$/;
+function apexFunding(names,temple=false){
+  const g=names.filter(x=>x==='Grass Energy').length,f=names.filter(x=>x==='Fire Energy').length;
+  const d=temple?0:names.filter(x=>x==='Double Dragon Energy').length*2;
+  const missing=Math.max(0,2-g)+Math.max(0,1-f);
+  return {ready:missing<=d,missing:Math.max(0,missing-d),g,f,d};
+}
+function prizeValue(s){const n=name(s);return /VMAX|Mega | & /.test(n)?3:/ VSTAR$| V$|-GX$| ex$|-EX$/.test(n)?2:1;}
+function pickApexScore({attack,damage=0,targetHP=280,targetPrizes=2,remainingPrizes=6,wall=false,benchPrizes=0,ownGX=false,ownHP=280,opponentAttackThreat=180,basicTarget=false,opponentHand=5}){
+  const ko=!wall&&damage>=targetHP?targetPrizes:0;
+  const total=ko+benchPrizes;
+  if(total>=remainingPrizes)return 10000+total*100;
+  if(attack==='Timeless-GX')return ownGX?-10000:5000+100*total;
+  if(attack==='Phantom Dive')return 300*total+(wall?benchPrizes*100:damage)+60;
+  if(attack==='Trifrost')return total?total*300-120:wall?-100:20;
+  if(attack==='Rolling Iron')return 300*total+(wall?0:damage)+(opponentAttackThreat>=ownHP&&opponentAttackThreat-80<ownHP?250:60);
+  if(attack==='Covert Flight')return 300*total+(wall?0:damage)+(basicTarget?100:10);
+  if(attack==='Dominating Echo')return 300*total+(wall?0:damage)+60;
+  if(attack==='Kaiser Tackle')return 300*total+(wall?0:damage)-(ownHP<=60?500:35);
+  if(attack==='Overclock')return opponentHand>=4?40:60;
+  return 300*total+(wall?0:damage);
+}
+function installRegidragoPilot(ai,seat,deckIds){
+  const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
+  const {AttackAction,UseAbilityAction,RetreatAction}=engine('game/store/actions/game-actions');
+  const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
+  const {ChooseCardsPrompt}=engine('game/store/prompts/choose-cards-prompt');
+  const {ChoosePokemonPrompt}=engine('game/store/prompts/choose-pokemon-prompt');
+  const {ChooseAttackPrompt}=engine('game/store/prompts/choose-attack-prompt');
+  const {AttachEnergyPrompt}=engine('game/store/prompts/attach-energy-prompt');
+  const {PutDamagePrompt}=engine('game/store/prompts/put-damage-prompt');
+  const {GamePhase}=engine('game/store/state/state');
+  const {GameMessage}=engine('game/game-message');
+  const {SuperType,Stage,CardType}=engine('game/store/card/card-types');
+  const {StateUtils}=engine('game/store/state-utils');
+  const original=ai.decodeNextAction.bind(ai),id=seat===0?101:202,audit=[];
+  let turn=-1,pending=null,failed=new Set(),searches=0;
+  const other=(s,p)=>s.players.find(x=>x.id!==p.id);
+  const st=s=>StateUtils.getStadiumCard(s)?.name??'';
+  const power=(s,x,added=[])=>apexFunding([...energy(x),...added].map(c=>c.name),st(s)==='Temple of Sinnoh');
+  const board={player:PlayerType.ANY,slot:SlotType.BOARD,index:0};
+  const slot=(s,i=0)=>({player:PlayerType.BOTTOM_PLAYER,slot:s,index:i});
+  const rows=p=>[{s:p.active,t:slot(SlotType.ACTIVE)},...p.bench.map((s,i)=>({s,t:slot(SlotType.BENCH,i)}))].filter(x=>occupied(x.s));
+  const free=p=>p.bench.findIndex(x=>!occupied(x)&&x.cards.length===0);
+  const get=(p,n)=>p.hand.cards.find(c=>c.name===n);
+  const count=(p,n)=>rows(p).filter(x=>name(x.s)===n).length;
+  const have=(p,n)=>!!get(p,n)||count(p,n)>0;
+  const knownDeck=n=>deckIds.some(x=>x.startsWith(n+' ')||x===n);
+  const discardDonors=p=>p.discard.cards.filter(c=>donors.includes(c.name));
+  const distinctDonors=p=>new Set(discardDonors(p).map(c=>c.name));
+  const nPrizes=p=>p.getPrizeLeft?.()??p.prizes.cards.filter(x=>x.cards?.length).length;
+  const action=(p,c,t=board)=>new PlayCardAction(p.id,p.hand.cards.indexOf(c),t);
+  const emit=(s,a,why,extra={})=>{try{if(!a||!ai.isValidAction(s,a))return; audit.push({turn:s.turn,why,...extra});return a;}catch{return undefined;}};
+  const canSupport=(s,p)=>s.turn>1&&p.supporterTurn<s.turn&&!p.cannotPlaySupporterCards;
+  const playable=(s,p,n,why,t=board)=>{const c=get(p,n);if(!c||failed.has(n))return;const a=emit(s,action(p,c,t),why,{card:n});if(!a)failed.add(n);return a;};
+  function discardScore(s,p,c){
+    if(donors.includes(c.name))return distinctDonors(p).has(c.name)?180:400+100-donors.indexOf(c.name)*10;
+    if(c.name==='Battle VIP Pass'&&s.turn>2)return 350;
+    if(c.name===V||c.name===STAR){const copies=p.hand.cards.filter(x=>x.name===c.name).length;return copies>1&&count(p,V)+count(p,STAR)>=2?110:-100;}
+    if(c.name==='Double Dragon Energy')return -200;
+    if(/Grass Energy|Fire Energy/.test(c.name))return p.hand.cards.filter(x=>x.name===c.name).length>=3?100:0;
+    if(drawSupport.test(c.name))return p.hand.cards.filter(x=>drawSupport.test(x.name)).length>=2?125:-100;
+    if(c.name==='Crispin'||c.name==='Raihan'||c.name==='Guzma'||c.name==='Prime Catcher')return -30;
+    if(/Quick Ball|Mysterious Treasure|Ultra Ball/.test(c.name))return p.hand.cards.filter(x=>x.name===c.name).length>=2?120:30;
+    if(c.name==='Tapu Lele-GX'&&wall(other(s,p).active))return -100;
+    if(c.superType===SuperType.TRAINER)return 60;
+    return 40;
+  }
+  function search(s,p,wanted){
+    if(searches>=3||p.cannotPlayItemCards||failed.has('target:'+wanted)||!knownDeck(wanted)||get(p,wanted))return;
+    const sources=wanted===STAR?['Mysterious Treasure','Ultra Ball']:wanted===V?['Quick Ball','Mysterious Treasure','Ultra Ball']:['Quick Ball','Ultra Ball'];
+    for(const n of sources){
+      const c=get(p,n);if(!c)continue;
+      const costs=n==='Ultra Ball'?2:1;
+      if(p.hand.cards.filter(x=>x!==c&&discardScore(s,p,x)>0).length<costs)continue;
+      const a=playable(s,p,n,'drago-targeted-search');if(a){pending={kind:'search',wanted};searches++;return a;}
+    }
+  }
+  function bestAttacker(s,p){
+    return rows(p).filter(x=>dragon(x.s)).sort((a,b)=>
+      (name(b.s)===STAR?40:0)+(power(s,b.s).ready?100:0)-power(s,b.s).missing*20+Number(b.s===p.active)*15
+      -((name(a.s)===STAR?40:0)+(power(s,a.s).ready?100:0)-power(s,a.s).missing*20+Number(a.s===p.active)*15))[0];
+  }
+  function chooseBench(s,p,prompt){
+    let selected=[];const needV=Math.max(0,2-count(p,V)-count(p,STAR));const v=prompt.cards.cards.filter(c=>c.name===V);
+    const order=[...v.slice(0,needV),...prompt.cards.cards.filter(c=>c.name===BUDEW&&!have(p,BUDEW)),...prompt.cards.cards.filter(c=>c.name===LATIAS&&!have(p,LATIAS))];
+    for(const c of order){if(selected.length>=prompt.options.max)break;if(!selected.includes(c)&&prompt.validate([...selected,c],s))selected.push(c);}
+    return selected;
+  }
+  function choose(s,p,prompt){
+    const opp=other(s,p),act=p.active;
+    if(prompt instanceof ChooseCardsPrompt&&prompt.cards===p.hand&&prompt.message===GameMessage.CHOOSE_STARTING_POKEMONS){
+      const bs=p.hand.cards.filter(c=>c.superType===SuperType.POKEMON&&c.stage===Stage.BASIC);
+      const start=[BUDEW,V,LATIAS,LELE].map(n=>bs.find(c=>c.name===n)).find(Boolean)??bs[0];
+      if(start){const sel=[start,...bs.filter(c=>c!==start&&c.name===V)].slice(0,prompt.options.max);if(prompt.validate(sel,s))return new ResolvePromptAction(prompt.id,sel);}
+    }
+    if(prompt instanceof ChooseAttackPrompt&&name(act)===STAR){
+      const attackOptions=[];const oppWall=wall(opp.active),muscle=(act.tools?.cards??[]).some(c=>c.name==='Muscle Band')?20:0;
+      const weakness=rows(opp).some(x=>name(x.s)==="Lillie's Clefairy ex")&&pokemon(opp.active)?.cardType?.includes(CardType.DRAGON)?2:1;
+      const benchKOs=(amount,counters=false)=>{
+        const targets=opp.bench.filter(occupied).filter(x=>counters||!wall(x)).map(x=>({hp:hp(x),p:prizeValue(x)}));
+        if(!counters)return targets.filter(x=>x.hp<=amount).sort((a,b)=>b.p-a.p).slice(0,3).reduce((a,x)=>a+x.p,0);
+        const dp=Array(amount+1).fill(0);for(const x of targets)for(let k=amount;k>=x.hp;k--)dp[k]=Math.max(dp[k],dp[k-x.hp]+x.p);return dp[amount];
+      };
+      for(const c of prompt.cards)for(const a of c.attacks??[]){
+        if(!prompt.validate(a))continue;
+        if(a.name.endsWith('-GX')&&p.usedGX)continue;
+        const base=Number(a.damage)||0;
+        const dmg=Math.max(0,(base+muscle)*weakness);
+        const bp=a.name==='Phantom Dive'?benchKOs(60,true):a.name==='Trifrost'?benchKOs(110):0;
+        const score=pickApexScore({attack:a.name,damage:dmg,targetHP:hp(opp.active),targetPrizes:prizeValue(opp.active),remainingPrizes:nPrizes(p),wall:oppWall,benchPrizes:bp,ownGX:p.usedGX,ownHP:hp(act),basicTarget:pokemon(opp.active)?.stage===Stage.BASIC,opponentHand:opp.hand.cards.length});
+        attackOptions.push({a,score,source:c.fullName});
+      }
+      attackOptions.sort((a,b)=>b.score-a.score);if(attackOptions.length){const q=attackOptions[0];audit.push({turn:s.turn,why:'drago-apex-selection',attack:q.a.name,source:q.source,score:q.score});pending={kind:'apex',attack:q.a.name};return new ResolvePromptAction(prompt.id,q.a);}
+    }
+    if(prompt instanceof PutDamagePrompt&&pending?.kind==='apex'&&pending.attack==='Phantom Dive'&&prompt.playerType===PlayerType.TOP_PLAYER&&prompt.slots.includes(SlotType.BENCH)&&prompt.damage===60){
+      const targets=prompt.maxAllowedDamage.filter(x=>x.target.player===PlayerType.TOP_PLAYER&&x.target.slot===SlotType.BENCH&&x.damage>0&&occupied(opp.bench[x.target.index]));
+      if(targets.length){
+        // Complete allocation enumeration, score immediate Prize KOs then
+        // damage on key matchup tech, not future hidden draws.
+        let best=null;const rec=(i,left,alloc)=>{
+          if(i===targets.length){if(left)return;const value=alloc.filter(x=>x.damage>0);if(!prompt.validate(value,s))return;
+            let score=0;for(const x of value){const q=opp.bench[x.target.index];score+=(x.damage>=hp(q)?300*prizeValue(q):0)+Math.min(hp(q),x.damage)*(name(q)==="Lillie's Clefairy ex"?3:name(q)==='Mimikyu'?2:1);}
+            if(!best||score>best.score)best={score,value};return;
+          }
+          for(let d=0;d<=left;d+=10)rec(i+1,left-d,[...alloc,{target:targets[i].target,damage:d}]);
+        };rec(0,60,[]);if(best){audit.push({turn:s.turn,why:'drago-phantom-allocation',allocation:best.value.map(x=>[x.target.index,x.damage])});return new ResolvePromptAction(prompt.id,best.value);}
+      }
+    }
+    if(prompt instanceof ChoosePokemonPrompt){
+      if(prompt.playerType===PlayerType.BOTTOM_PLAYER&&prompt.slots.includes(SlotType.BENCH)&&[GameMessage.CHOOSE_NEW_ACTIVE_POKEMON,GameMessage.CHOOSE_POKEMON_TO_SWITCH].includes(prompt.message)){
+        const xs=p.bench.filter(x=>occupied(x)&&prompt.validate([x],s)).sort((a,b)=> {
+          const score=x=>wall(opp.active)&&name(x)===LELE&&energy(x).length>=2?400:dragon(x)&&power(s,x).ready?300:name(x)===BUDEW?120:dragon(x)?80-power(s,x).missing*10:10;
+          return score(b)-score(a);
+        });if(xs.length)return new ResolvePromptAction(prompt.id,[xs[0]]);
+      }
+      if(prompt.playerType===PlayerType.TOP_PLAYER&&prompt.slots.includes(SlotType.BENCH)&&[GameMessage.CHOOSE_POKEMON_TO_SWITCH,GameMessage.CHOOSE_NEW_ACTIVE_POKEMON,GameMessage.CHOOSE_POKEMON_TO_DAMAGE].includes(prompt.message)){
+        const xs=opp.bench.filter(x=>occupied(x)&&prompt.validate([x],s));
+        const score=x=>(wall(x)?-500:0)+(hp(x)<=200?300*prizeValue(x):0)+(name(x)==="Lillie's Clefairy ex"?220:0)+(pokemon(x)?.fullName==='Mimikyu GRI'?150:0)-hp(x)/10;
+        xs.sort((a,b)=>score(b)-score(a));if(xs.length)return new ResolvePromptAction(prompt.id,[xs[0]]);
+      }
+    }
+    if(pending?.kind==='crispin'&&prompt instanceof AttachEnergyPrompt&&prompt.message===GameMessage.ATTACH_ENERGY_CARDS){
+      const best=bestAttacker(s,p);
+      if(best){const opts=prompt.cardList.cards.map(c=>({to:best.t,card:c})).filter(x=>prompt.validate([x],s)).sort((a,b)=>power(s,best.s,[a.card]).missing-power(s,best.s,[b.card]).missing);
+        if(opts.length){pending=null;return new ResolvePromptAction(prompt.id,[opts[0]]);}}
+    }
+    if(!(prompt instanceof ChooseCardsPrompt))return;
+    if(pending?.kind==='search'&&prompt.cards===p.hand&&prompt.message===GameMessage.CHOOSE_CARD_TO_DISCARD){
+      const xs=p.hand.cards.slice().sort((a,b)=>discardScore(s,p,b)-discardScore(s,p,a));const selected=[];
+      for(const c of xs){if(selected.length>=prompt.options.max)break;if(selected.length+1<prompt.options.min||prompt.validate([...selected,c],s))selected.push(c);}
+      if(prompt.validate(selected,s))return new ResolvePromptAction(prompt.id,selected);
+    }
+    if(pending?.kind==='search'&&prompt.cards===p.deck&&prompt.message===GameMessage.CHOOSE_CARD_TO_HAND){
+      const wanted=pending.wanted;const c=prompt.cards.cards.find(c=>c.name===wanted&&prompt.validate([c],s));
+      if(!c)failed.add('target:'+wanted);pending=null;const sel=c?[c]:[];
+      if(prompt.validate(sel,s)){audit.push({turn:s.turn,why:'drago-search-target',wanted,selected:c?.name??null});return new ResolvePromptAction(prompt.id,sel);}
+    }
+    if(pending?.kind==='vip'&&prompt.cards===p.deck&&prompt.message===GameMessage.CHOOSE_CARD_TO_PUT_ONTO_BENCH){
+      const sel=chooseBench(s,p,prompt);pending=null;if(prompt.validate(sel,s)){audit.push({turn:s.turn,why:'drago-vip-targets',cards:sel.map(c=>c.name)});return new ResolvePromptAction(prompt.id,sel);}
+    }
+    if(pending?.kind==='compressor'&&prompt.cards===p.deck&&prompt.message===GameMessage.CHOOSE_CARD_TO_DISCARD){
+      const names=distinctDonors(p),selected=[];
+      for(const n of donors){if(selected.length>=prompt.options.max)break;if(names.has(n))continue;const c=prompt.cards.cards.find(x=>x.name===n);if(c&&prompt.validate([...selected,c],s))selected.push(c);}
+      pending=null;if(prompt.validate(selected,s)){audit.push({turn:s.turn,why:'drago-compress-payloads',cards:selected.map(c=>c.name)});return new ResolvePromptAction(prompt.id,selected);}
+    }
+    if(pending?.kind==='crispin'&&prompt.cards===p.deck&&prompt.message===GameMessage.CHOOSE_CARD_TO_HAND){
+      const xs=[];for(const n of ['Grass Energy','Fire Energy']){const c=prompt.cards.cards.find(x=>x.name===n);if(c&&prompt.validate([...xs,c],s))xs.push(c);}
+      if(prompt.validate(xs,s))return new ResolvePromptAction(prompt.id,xs);
+    }
+    if(pending?.kind==='legacy'&&prompt.cards===p.discard&&prompt.message===GameMessage.CHOOSE_CARD_TO_HAND){
+      const rs=rows(p);const score=c=>c.name==='Double Dragon Energy'?400:c.name===STAR&&count(p,V)&&!get(p,STAR)?350:c.name==='Guzma'||c.name==='Prime Catcher'?250:/Grass Energy|Fire Energy/.test(c.name)?200:drawSupport.test(c.name)?150:donors.includes(c.name)?-100:40;
+      const xs=p.discard.cards.slice().sort((a,b)=>score(b)-score(a)),sel=[];
+      for(const c of xs){if(sel.length>=prompt.options.max)break;if(sel.length+1<prompt.options.min||prompt.validate([...sel,c],s))sel.push(c);}
+      pending=null;if(prompt.validate(sel,s)){audit.push({turn:s.turn,why:'drago-legacy-recovery',cards:sel.map(c=>c.name)});return new ResolvePromptAction(prompt.id,sel);}
+    }
+  }
+  function plan(s,p){
+    const o=other(s,p),act=p.active,rs=rows(p),ds=rs.filter(x=>dragon(x.s)),best=bestAttacker(s,p),need=distinctDonors(p).size,hand=p.hand.cards;
+    if(!p.cannotPlayItemCards&&s.turn<=2&&free(p)>=0&&ds.length<2){const a=playable(s,p,'Battle VIP Pass','drago-first-turn-vip');if(a){pending={kind:'vip'};return a;}}
+    if(ds.length<2&&free(p)>=0){const v=get(p,V);if(v){const a=emit(s,action(p,v,slot(SlotType.BENCH,free(p))),'drago-deploy-basic');if(a)return a;}
+      if(ds.length===0){const a=search(s,p,V);if(a)return a;}}
+    if(s.turn>=3){const ev=get(p,STAR);if(ev)for(const r of ds.filter(x=>name(x.s)===V)){const a=emit(s,action(p,ev,r.t),'drago-evolve');if(a)return a;}
+      if(!get(p,STAR)&&ds.some(x=>name(x.s)===V)&&count(p,STAR)<2){const a=search(s,p,STAR);if(a)return a;}}
+    if(!p.cannotPlayItemCards&&need<2&&!failed.has('compressor')){const a=playable(s,p,'Battle Compressor','drago-compress');if(a){pending={kind:'compressor'};failed.add('compressor');return a;}}
+    // Fund an actual attacker rather than spreading Energy over support.
+    const antiWall=wall(o.active)&&(!o.bench.some(x=>occupied(x)&&!wall(x))||nPrizes(p)<=2);
+    if(antiWall&&knownDeck(LELE)&&!have(p,LELE)&&free(p)>=0){const a=search(s,p,LELE);if(a)return a;}
+    if(antiWall&&get(p,LELE)&&free(p)>=0&&!count(p,LELE)){const a=emit(s,action(p,get(p,LELE),slot(SlotType.BENCH,free(p))),'drago-deploy-wall-answer');if(a)return a;}
+    const anti=antiWall?rs.find(x=>name(x.s)===LELE&&energy(x.s).length<2):null;
+    const fund=anti??best;
+    if(fund&&p.energyPlayedTurn<s.turn&&!p.cannotPlayEnergyCards){
+      const es=hand.filter(c=>c.superType===SuperType.ENERGY&&(!anti||c.name!=='Double Dragon Energy'));
+      es.sort((a,b)=>power(s,fund.s,[a]).missing-power(s,fund.s,[b]).missing||Number(b.name==='Double Dragon Energy')-Number(a.name==='Double Dragon Energy'));
+      if(anti||!power(s,fund.s).ready)for(const e of es){const a=emit(s,action(p,e,fund.t),'drago-fund',{card:e.name,target:name(fund.s)});if(a)return a;}
+    }
+    if(best&&!power(s,best.s).ready&&canSupport(s,p)){const a=playable(s,p,'Crispin','drago-crispin');if(a){pending={kind:'crispin'};return a;}}
+    if(best&&name(best.s)===STAR&&!p.usedVSTAR&&p.deck.cards.length>12&&(!power(s,best.s).ready||need===0||hand.length<=3)){
+      const a=emit(s,new UseAbilityAction(id,'Legacy Star',best.t),'drago-legacy-star');if(a){pending={kind:'legacy'};return a;}
+    }
+    if(antiWall&&name(act)!==LELE&&p.retreatedTurn!==s.turn){const i=p.bench.findIndex(x=>name(x)===LELE&&energy(x).length>=2);if(i>=0){const a=emit(s,new RetreatAction(id,i),'drago-pivot-wall-answer');if(a)return a;}}
+    if(!antiWall&&name(act)!==STAR&&best&&name(best.s)===STAR&&power(s,best.s).ready&&p.retreatedTurn!==s.turn){
+      const i=p.bench.indexOf(best.s);if(i>=0){const a=emit(s,new RetreatAction(id,i),'drago-pivot-funded');if(a)return a;}
+    }
+    // Gust only when mandatory self-switch can leave a funded attack.
+    if(wall(o.active)&&o.bench.some(x=>occupied(x)&&!wall(x))&&canSupport(s,p)){
+      const bench=rs.filter(x=>x.s!==act);
+      const ready=x=>name(x)===STAR&&power(s,x).ready&&need>0||name(x)===LELE&&energy(x).length>=2;
+      if((!bench.length&&ready(act))||bench.some(x=>ready(x.s))){
+        const a=playable(s,p,'Guzma','drago-gust-wall-bypass');if(a)return a;
+      }
+    }
+    // Real attack opportunity dominates generic overdevelopment. If wall
+    // blocks direct damage, keep improving the answer unless useful bench
+    // counter placement or Timeless is already available.
+    if(s.turn>=2&&name(act)===STAR&&power(s,act).ready&&need>0){
+      const useful=!wall(o.active)||(!p.usedGX&&distinctDonors(p).has('Dialga-GX'))||(distinctDonors(p).has('Dragapult ex')&&o.bench.some(occupied));
+      if(useful){const a=emit(s,new AttackAction(id,'Apex Dragon'),'drago-funded-apex');if(a)return a;}
+    }
+    if(s.turn>=2&&name(act)===LELE&&antiWall){const a=emit(s,new AttackAction(id,'Energy Drive'),'drago-wall-answer-attack');if(a)return a;}
+    if(s.turn>=2&&name(act)===BUDEW&&s.turn<=6){const a=emit(s,new AttackAction(id,'Itchy Pollen'),'drago-budew-lock');if(a)return a;}
+    // Use Celestial Roar only as fallback with an underfunded active V.
+    // Pinned implementation may attach only Basic Energy, so don't assume
+    // Special Energy acceleration as evidence of paper correctness.
+    if(s.turn>=2&&name(act)===V&&!power(s,act).ready&&energy(act).length&&p.deck.cards.length>12&&hand.length<=4){const a=emit(s,new AttackAction(id,'Celestial Roar'),'drago-roar-fallback');if(a)return a;}
+  }
+  ai.decodeNextAction=function(state){
+    const p=state.players.find(x=>x.id===id);if(!p)return original(state);
+    const prompt=state.prompts.find(x=>x.playerId===id&&x.result===undefined);if(prompt)return choose(state,p,prompt)||original(state);
+    if(state.prompts.some(x=>x.result===undefined)||state.phase!==GamePhase.PLAYER_TURN||state.players[state.activePlayer]?.id!==id)return original(state);
+    if(turn!==state.turn){turn=state.turn;pending=null;failed=new Set();searches=0;}
+    return plan(state,p)||original(state);
+  };
+  return audit;
+}
+module.exports={installRegidragoPilot,apexFunding,pickApexScore};
