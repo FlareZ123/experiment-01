@@ -182,3 +182,52 @@ for(const seat of [0,1]){
     }finally{hook?.restore();adapter.restore();}
   });
 }
+
+for(const seat of [0,1]){
+  test('native Dance of Ancients attaches two distinct public discard Lightning to chosen bench targets, seat '+seat,()=>{
+    const manager=initializeCards();
+    const card=name=>{const c=manager.getCardByName(name);assert.ok(c,name);return c;};
+    const adapter=installLiveCopycatDevelopmentAdapter();
+    let hook;
+    try{
+      const store=new Store({onStateChange(){}});
+      hook=adapter.onStoreCreated(store);
+      const state=store.state,owner=new Player(),opponent=new Player();
+      owner.id=101+seat;opponent.id=202-seat;
+      owner.active.cards.push(card('Bunnelby PRC'));
+      opponent.active.cards.push(card('Shadow Rider Calyrex V CRE'));
+      owner.bench=Array.from({length:5},()=>new owner.active.constructor());
+      opponent.bench=Array.from({length:5},()=>new opponent.active.constructor());
+      const koko=card('Tapu Koko Prism Star TEU'),mel=card('Meloetta ex SV11B'),egg=card('Exeggcute PLF');
+      owner.bench[0].cards.push(koko);owner.bench[1].cards.push(mel);owner.bench[2].cards.push(egg);
+      const l1=card('Lightning Energy SVE'),l2=card('Lightning Energy SVE'),p=card('Psychic Energy SVE');
+      owner.discard.cards.push(l1,l2,p);
+      state.players=seat===0?[owner,opponent]:[opponent,owner];
+      for(const player of state.players){
+        player.prizes=Array.from({length:6},()=>CardList.fromList(['Psychic Energy SVE']));
+        player.deck=CardList.fromList(Array(12).fill('Psychic Energy SVE'));
+      }
+      let id=1;for(const player of state.players)for(const list of [player.active,...player.bench,player.hand,player.deck,player.discard,...player.prizes])for(const physical of list.cards)physical.id=id++;
+      state.activePlayer=seat;state.phase=GamePhase.PLAYER_TURN;state.turn=1;
+      const {UseAbilityAction}=engine('game/store/actions/game-actions');
+      const {CardType,EnergyType,SuperType}=engine('game/store/card/card-types');
+      const {EnergyCard}=engine('game/store/card/energy-card');
+      store.dispatch(new UseAbilityAction(owner.id,'Dance of the Ancients',{player:PlayerType.BOTTOM_PLAYER,slot:SlotType.BENCH,index:0}));
+      const prompt=state.prompts.find(p=>p.constructor.name==='AttachEnergyPrompt'&&p.result===undefined);
+      assert.ok(prompt);
+      const native={Store,ResolvePromptAction,PlayerType,SlotType,CardType,EnergyType,SuperType,EnergyCard};
+      const projected=projection.projectPrompt({prompt,state,actorSeat:seat,native,store,provenanceHook:hook});
+      const choices=projected.promptProjection.choices;
+      assert.ok(choices.some(c=>c.publicMetadata.selectedCount===1));
+      assert.ok(choices.every(c=>c.printing==='Lightning Energy SVE'&&c.publicMetadata.ownerSeat==='actor'));
+      assert.ok(choices.every(c=>c.publicMetadata.secondTargetIndex===undefined||c.publicMetadata.benchIndex!==c.publicMetadata.secondTargetIndex));
+      const selected=choices.find(c=>c.publicMetadata.benchIndex===1&&c.publicMetadata.secondTargetIndex===2);
+      assert.ok(selected);
+      projection.dispatchPromptChoice({store,prompt,state,actorSeat:seat,projection:projected,decision:{kind:'select-choice',token:selected.token},native});
+      assert.ok(owner.bench[1].cards.includes(l1)||owner.bench[1].cards.includes(l2));
+      assert.ok(owner.bench[2].cards.includes(l1)||owner.bench[2].cards.includes(l2));
+      assert.ok(owner.lostzone.cards.includes(koko));
+      assert.ok(owner.discard.cards.includes(p));
+    }finally{hook?.restore();adapter.restore();}
+  });
+}
