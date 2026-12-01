@@ -57,7 +57,7 @@ function installDianciePilot(ai,seat,deckIds){
     const es=arr(p.active.energies).filter(isP).slice(0,n).map(card=>({from:target(SlotType.ACTIVE),card}));
     const a=answer(q,s,es,'garland-payment');if(a)return a;
    }
-   if(q instanceof AttachEnergyPrompt&&pending?.kind==='door'&&q.cardList===p.hand){
+   if(q instanceof AttachEnergyPrompt&&pending?.kind==='door'&&q.cardList===p.hand&&q.message===GameMessage.ATTACH_ENERGY_TO_BENCH){
     const t=pending.target;pending=null;const c=p.hand.cards.find(isP);
     if(c){const a=answer(q,s,[{to:t,card:c}],'diancie-door-choice');if(a)return a;}
    }
@@ -84,7 +84,7 @@ function installDianciePilot(ai,seat,deckIds){
     if(energy<2){
      if(!active&&p.hand.cards.some(isP)){
       for(const row of rows.filter(r=>pc(r.x)?.name==='Shadow Rider Calyrex VMAX')){
-       const key=row.t.slot+':'+row.t.index;if(doorTried.has(key))continue;doorTried.add(key);
+       const card=pc(row.x);if(!card||doorTried.has(card)||p.marker?.hasMarker?.('UNDERWORLD_DOOR_MARKER',card)===true)continue;doorTried.add(card);
        const a=safe(s,new UseAbilityAction(id,'Underworld Door',row.t),'diancie-door');
        if(a){pending={kind:'door',target:t};return a;}
       }

@@ -1,8 +1,8 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const {runPanel}=require('../2026-11/agent48-mew-relay-native-panel.cjs');
-const rank=Number(process.argv[2]),seed=0x16D1A1CE;
-const outDir='artifacts/agent16-diancie/rank'+rank;
+const rank=Number(process.argv[2]),seed=Number(process.argv[3]??0x16D1A1CE);
+const outDir='artifacts/agent16-diancie/seed'+seed+'/rank'+rank;
 const results=[];
 for(const seat of [0,1]){
  const r=runPanel({rank,seed,seat,maxActions:900,outDir:path.join(outDir,'seat'+seat),arms:['wall2','diancieStamp','diancieBelt'],pressurePolicy:'v10',captureTrace:false,thornsPilot:'v4',regidragoPilot:true,energyPromptRepair:true,quiet:true});
