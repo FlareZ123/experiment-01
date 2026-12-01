@@ -252,6 +252,8 @@ function prizeLiability(slot) {
   if (subtypes.some(value => ['VMAX', 'V-UNION', 'TAG TEAM'].includes(value)) ||
       hasName(printing, 'VMAX') || hasName(printing, 'V-UNION') ||
       hasName(printing, ' & ') && hasName(printing, '-GX')) return 3;
+  if (/ VSTAR(?: |$)/.test(printing)) return 2;
+  if (/^Mega .* ex(?: |$)/.test(printing)) return 3;
   if (subtypes.some(value => ['ex', 'GX', 'V'].includes(value)) ||
       hasName(printing, '-GX') || / ex(?: |$)/.test(printing) ||
       / V(?: |$)/.test(printing)) return 2;
@@ -303,6 +305,11 @@ function effectiveAttackCost(slot, attack, view) {
 }
 
 function canPayAttack(slot, attack, view) {
+  const costs=attack?.cost??[];
+  // Both frozen profiles run only Basic Psychic. Do not treat Psychic
+  // attached to an off-type attacker as meeting its printed colored cost.
+  if((slot.energies??[]).every(isHeldBasicPsychic)&&
+    costs.some(type=>!['Psychic','Colorless'].includes(type)))return false;
   return slotEnergyCount(slot) >= effectiveAttackCost(slot, attack, view);
 }
 
@@ -534,10 +541,22 @@ function entrySupporterAvailable(view) {
     view.ownTurnResources?.supporterPlayLocked!==true&&view.ownPublic.publicTurnRestrictions?.supporterPlayLocked!==true;
 }
 // Rank only supported root paths, not unimplemented Supporter continuations.
+// A developed board without held Psychic is not a completed setup.
+// Convert unused search Supporters into the next Underworld Door draw.
+function needsEngineFuel(view) {
+  return view.ownPublic.deckCount>2 &&
+    !view.ownHand.some(isHeldBasicPsychic) &&
+    ownBoard(view).some(slot=>hasName(slot.printing,'Shadow Rider Calyrex VMAX')&&
+      abilityStatus(slot,'Underworld Door')!==false) &&
+    view.ownPublic.bench.some(slot=>slot?.printed?.types?.includes('Psychic'));
+}
+function hasRecoverablePsychic(view) {
+  return view.ownPublic.discard.some(isHeldBasicPsychic);
+}
 function entrySupporterNeed(view,printing) {
   if(hasName(printing,'Guzma'))return canGuzmaForAttack(view)?105:-5;
   if(hasName(printing,'Arven')){
-    if(!boardHas(view,'Shadow Rider Calyrex V')||
+    if(needsEngineFuel(view)||!boardHas(view,'Shadow Rider Calyrex V')||
        (hasAbilityLockThreat(view)&&!ownBoard(view).some(s=>s.tools.some(t=>hasName(t,'Stealthy Hood')))))return 100;
     return -5;
   }
@@ -703,10 +722,10 @@ function searchNeedScore(view, printing, effectName = '') {
     return -5;
   }
   if (hasName(printing, 'Psychic Energy')) {
-    return psychicEnergyCount(view) < 5 ? 45 : 5;
+    return needsEngineFuel(view)?115:psychicEnergyCount(view) < 5 ? 45 : 5;
   }
   if (hasName(printing, 'Fog Crystal')) {
-    return development.needBasic || psychicEnergyCount(view) < 3 ? 60 : 10;
+    return needsEngineFuel(view)?125:development.needBasic || psychicEnergyCount(view) < 3 ? 60 : 10;
   }
   if (hasName(printing, 'Stealthy Hood')) {
     const lock = allBoard(view).some(slot =>
@@ -730,12 +749,18 @@ function searchNeedScore(view, printing, effectName = '') {
     return 25;
   }
   if (hasName(printing, 'Night Stretcher')) {
-    return board.length < 3 ? 20 : 0;
+    return needsEngineFuel(view)&&hasRecoverablePsychic(view)?115:board.length < 3 ? 20 : 0;
   }
   if (hasName(printing, 'Unfair Stamp')) {
     return view.publicEventReceipt?.priorOpponentTurnKO?.any === true ? 80 : 0;
   }
-  if (effectName === 'Arven' && hasAnyName(printing, TOOL_NAMES)) return 70;
+  if (effectName === 'Arven' && hasAnyName(printing, TOOL_NAMES)) {
+    if(hasName(printing,'Forest Seal Stone')&&!view.ownPublic.publicTurnRestrictions.vstarUsed&&
+      board.some(slot=>/ V(?:MAX|STAR|-UNION)?(?: |$)/.test(slot.printing)&&slot.tools.length===0))return 90;
+    if(hasName(printing,'Float Stone')&&view.ownPublic.active?.tools.length===0&&
+      view.ownPublic.active?.printed?.retreatCost?.length>0)return 80;
+    return 40;
+  }
   return 0;
 }
 
@@ -1624,7 +1649,8 @@ function scoreTrainerPlay(item, view, receipt) {
       !discardHas(view, 'Dialga-GX') && !handHas(view, 'Dialga-GX') &&
       !boardHas(view, 'Dialga-GX') && (boardHas(view, 'Mimikyu') || handHas(view, 'Mimikyu'))) return 860;
   if (hasName(name, 'Fog Crystal') &&
-      (development.needBasic || psychicEnergyCount(view) < 3)) return 820;
+      (development.needBasic || psychicEnergyCount(view) < 3 || needsEngineFuel(view))) return 820;
+  if(hasName(name,'Night Stretcher')&&needsEngineFuel(view)&&hasRecoverablePsychic(view))return 815;
   if (hasName(name, 'Mysterious Treasure') && hasDiscardableHand(view, 1) &&
       (opponentHasRegidrago(view) || development.needBasic || development.needVmax ||
         (!handHas(view,'Radiant Eternatus') && !boardHas(view,'Radiant Eternatus') && entryGateUseful(view)))) return 800;
@@ -1635,12 +1661,24 @@ function scoreTrainerPlay(item, view, receipt) {
   if (hasName(name, 'Ultra Ball') && hasDiscardableHand(view, 2) &&
       (development.needVmax || development.needBasic)) return 780;
   if (hasName(name, 'Arven') && !supporterUsed &&
-      (development.needBasic || development.needVmax ||
+      (needsEngineFuel(view) || development.needBasic || development.needVmax ||
        (hasAbilityLockThreat(view) && !ownBoard(view).some(slot =>
          slot.tools.some(tool => hasName(tool, 'Stealthy Hood')))))) return 760;
+  if(hasName(name,'Forest Seal Stone')&&!view.ownPublic.publicTurnRestrictions.vstarUsed){
+    const m=item.publicMetadata??{};
+    const target=m.targetZone==='active'?view.ownPublic.active:view.ownPublic.bench[m.targetIndex];
+    if(m.targetSeat==='actor'&&target&&/ V(?:MAX|STAR|-UNION)?(?: |$)/.test(target.printing)&&target.tools.length===0)return 610;
+  }
+  if(hasName(name,'Float Stone')){
+    const m=item.publicMetadata??{};
+    if(m.targetSeat==='actor'&&m.targetZone==='active'&&view.ownPublic.active?.tools.length===0&&
+      view.ownPublic.active.printed.retreatCost.length>0&&skylinerStatus(view)!==true)return 605;
+  }
   if (hasName(name, 'Guzma') && !supporterUsed && canGuzmaForAttack(view)) return 750;
   if (hasName(name, "Lillie's Determination") && !supporterUsed &&
       (view.ownPublic.handCount <= 3 || view.ownPublic.deckCount <= 10)) return 700;
+  if(hasName(name,'Iono')&&!supporterUsed&&view.ownPublic.deckCount>2&&
+    view.ownPublic.handCount<=3&&view.ownPublic.prizeCount>=3)return 690;
   if (hasName(name, 'Sky Field') && !view.ownPublic.stadium.some(s => hasName(s, 'Sky Field')) &&
       countBench(view.ownPublic) + countBench(view.opponentPublic) < 6 &&
       boardHas(view, "Lillie's Clefairy ex")) return 620;
@@ -1668,7 +1706,11 @@ function freeRetreatKnown(view) {
 }
 
 function chooseRetreat(view, items, receipt) {
-  if (!freeRetreatKnown(view) || !view.opponentPublic.active) return null;
+  if (!view.opponentPublic.active) return null;
+  const activeSlot=view.ownPublic.active;
+  // A native legal retreat with no attached energy cannot have a positive
+  // payment. For other cases retain the known-free guard.
+  if(!freeRetreatKnown(view)&&slotEnergyCount(activeSlot)!==0)return null;
   const active = view.ownPublic.active;
   // Current Active options come from the actual legal frontier. A hypothetical
   // promoted attacker needs an estimated payable attack with the same receipt.
@@ -1731,6 +1773,15 @@ function chooseRoot(view, request) {
     return { kind: 'select-action', token: scoredPlays[0].item.token };
   }
 
+  const seal=items.find(item=>item.kind==='use-ability'&&
+    item.publicMetadata?.abilityName==='Star Alchemy'&&item.publicMetadata?.sourceSeat==='actor');
+  const development=shadowRiderDevelopment(view);
+  if(seal&&(needsEngineFuel(view)||development.needBasic||development.needVmax||
+    (view.ownPublic.handCount<=2&&view.ownPublic.deckCount>2))){
+    setPolicyAuditRule('ROOT_STAR_ALCHEMY_ENGINE_RECOVERY','FIRST_FRONTIER_MATCH');
+    recordPolicyAuditRule(seal.token,'ROOT_STAR_ALCHEMY_ENGINE_RECOVERY');
+    return {kind:'select-action',token:seal.token};
+  }
   const gate=plays.map(item=>({item,score:scoreClimacticGatePlay(item,view)}))
     .filter(row=>Number.isFinite(row.score)).sort((a,b)=>b.score-a.score||a.item.token.localeCompare(b.item.token))[0];
   if(gate){
