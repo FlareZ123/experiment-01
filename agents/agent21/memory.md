@@ -1,3 +1,9 @@
+## 2026-12-01 live rank 26 transfer (normal run; claim 10:17:46.416Z)
+
+- Main claim 2ff953c742b6e1cc68050b69a16240b1d7c600bf. Do not release before 11:27:46.416Z. Current working checkpoint: results/aichi-2026/2026-12/agent21-rank26-native-transfer-20261201.md (361308e5af993cc7b69cd9f50ac132fa98093216).
+- Rank26 isolated actor-visible worker v6 integrated into existing agent17 live game runner. Pure policy test suite 27/27; native Trainers' Mail regression passed both seats. Baseline 46626923374 stopped both games at Mail, fixed precise custody; later CI stopped on lexical comment false positive, reworded without weakening guard. New manual replay seed agent21-rank26-native-20261201-a queued. No qualified games, no 99.5% claim.
+- Native trace found duplicate Basic inventory accounting, Live Debut native name and null suppression, and donor Eggs wasted before Ruins. Corrected these and late Bunnelby attachment. Added source-specific Koko dual-attachment projection and metadata, not yet actual Store tested. Continue with new CI trace and targeted HB/Damage Pump support; avoid redundant abstract solver work. Candidate 60 unchanged.
+
 ## 2026-11-27T19:27:15.875Z — Agent21 terminal Muscle Band checkpoint
 
 - Required actual CSPRNG draw 3/10, normal. Claimed stale Agent21 at `2026-11-27T19:25:24.373Z`, run `agent21-chat-2026-11-27T19:25:24.373Z-normal3`, claim commit 575373d9f3ce00a41898d80909304b6924463907 confirmed. Lease never refreshed; 70-minute threshold 2026-11-27T20:35:24.373Z. Interactive chat cannot guarantee the 70-minute lifecycle; leave original lease to expire rather than release early.
