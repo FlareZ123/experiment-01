@@ -1,0 +1,57 @@
+name: Agent48 fixed60 tempo and control pilot comparison
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - id: locks-replay
+            ranks: '2,3,7'
+            seed: 2962672193
+          - id: drago-replay
+            ranks: '10,20,21,32'
+            seed: 2962672193
+          - id: other-replay
+            ranks: '9,19,22,26'
+            seed: 2962672193
+          - id: locks-fresh
+            ranks: '2,3,7'
+            seed: 1391465225
+          - id: drago-fresh
+            ranks: '10,20,21,32'
+            seed: 1391465225
+          - id: other-fresh
+            ranks: '9,19,22,26'
+            seed: 1391465225
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: |
+          npm ci --no-audit --no-fund
+          npm run compile
+      - run: node --test simulation/twinleaf/2026-11/agent48-control-break-pilot.test.cjs tests/agent48-prize-tempo-pilot.test.cjs
+      - name: Paired native policy-only games
+        env:
+          RANKS: ${{ matrix.ranks }}
+          SEED: ${{ matrix.seed }}
+        run: node simulation/twinleaf/2026-11/agent48-tempo-comparison.cjs "$RANKS" "$SEED"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent48-tempo-${{ matrix.id }}
+          path: artifacts/agent48-tempo/
+          if-no-files-found: warn
+          retention-days: 30

@@ -57,9 +57,9 @@ function installPrizeTempoPilot(ai,seat,deckIds){
   const drago=(s,p)=>own(other(s,p)).some(x=>/^Regidrago V/.test(printed(pokemon(x))));
   const thorns=(s,p)=>printed(pokemon(other(s,p).active))==='Iron Thorns ex';
   const hood=x=>cards(x?.tools).some(c=>c.name==='Stealthy Hood');
-  const abilityLock=(s,p,x)=>st(s)==='Path to the Peak'||
+  const abilityLock=(s,p,x)=>(st(s)==='Path to the Peak'&&prizeValue(pokemon(x))>1)||
     (st(s)==='Silent Lab'&&pokemon(x)?.stage===Stage.BASIC)||
-    (!hood(x)&&(thorns(s,p)||own(other(s,p)).some(y=>pokemon(y)?.powers?.some(q=>q.name==='Garbotoxin')&&cards(y.tools).length>0)));
+    (!hood(x)&&((thorns(s,p)&&prizeValue(pokemon(x))>1)||own(other(s,p)).some(y=>pokemon(y)?.powers?.some(q=>q.name==='Garbotoxin')&&cards(y.tools).length>0)));
   const board={player:PlayerType.ANY,slot:SlotType.BOARD,index:0};
   const tgt=(slot,index=0)=>({player:PlayerType.BOTTOM_PLAYER,slot,index});
   const get=(p,n)=>cards(p.hand).find(c=>c.fullName===n||c.name===n);
@@ -75,7 +75,7 @@ function installPrizeTempoPilot(ai,seat,deckIds){
     const o=other(s,p),f=own(p).find(x=>name(x)===CLEF&&!abilityLock(s,p,x));
     const weakness=pokemon(target)?.weakness?.some(w=>w.type===CardType.PSYCHIC)||!!f&&pokemon(target)?.cardType?.includes(CardType.DRAGON);
     return [{x:p.active,t:tgt(SlotType.ACTIVE)},...p.bench.map((x,i)=>({x,t:tgt(SlotType.BENCH,i)}))].filter(row=>pokemon(row.x)).map(row=>{
-      const n=name(row.x),blocked=name(target)===WALL&&!hood(target)&&!abilityLock(s,o,target);
+      const n=name(row.x),blocked=name(target)===WALL&&!abilityLock(s,o,target);
       let est=attackEstimate({attacker:n,energy:nEnergy(row.x),psychic:pEnergy(row.x),fieldPsychic:own(p).reduce((a,x)=>a+pEnergy(x),0),benchCount:p.bench.filter(pokemon).length+o.bench.filter(pokemon).length,targetHP:hp(target),targetDamage:target.damage??0,targetEnergy:nEnergy(target),targetPrizes:prizeValue(pokemon(target)),targetWeakness:weakness,wall:blocked,stadium:st(s),denial:drago(s,p)&&own(o).some(x=>/^Regidrago V/.test(printed(pokemon(x)))&&nEnergy(x)<2),copyApex:lastApex(s,p),usedGX:p.usedGX});
       // GX are exempt from Safeguard; recompute rather than erroneously
       // suppress Night Watch. It is still blocked by other native effects.
