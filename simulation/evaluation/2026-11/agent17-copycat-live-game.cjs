@@ -8,6 +8,7 @@ const assert=require('node:assert/strict');
 const {execFileSync}=require('node:child_process');
 const runner=require('./agent36-v3-runner.cjs');
 const {play}=require('./agent10-development-game.cjs');
+const {resolveManifest}=require('../../twinleaf/resolve-field.cjs');
 const ROOT=path.resolve(__dirname,'../../..');
 const OUT=path.join(ROOT,'artifacts/agent17-copycat-live-development');
 const git=(...args)=>execFileSync('git',args,{cwd:ROOT,encoding:'utf8'}).trim();
@@ -32,7 +33,17 @@ async function main(){
   assert.equal(runner.printed60Fingerprint(candidate),runner.V3_FIXTURE.candidateDeckSha256);
   const pool=native.CardManager.getInstance().getAllCards();
   const candidateDeck=runner.resolvePrintedDeck(candidate,pool,{label:'Hood Shield'});
-  const opponentDeck=runner.resolvePrintedDeck(opponent,pool,{label:'Aichi rank '+rank});
+  // Source rank is unchanged. The shared resolver admits only its explicit
+  // same-type Basic Energy art aliases and existing Japanese promo hook.
+  const mapped=resolveManifest({...field,decks:[opponent]},{
+    allowEquivalentBasicEnergies:true,allowJapanesePromoHooks:true
+  }).decks[0];
+  assert.equal(mapped.deckSize,60,JSON.stringify(mapped.unresolved));
+  assert.deepEqual(mapped.unresolved,[]);
+  assert.equal(mapped.playableUnderEngine,true,'source deck engine validation');
+  const opponentDeck={fullNames:mapped.cardIds,total:mapped.deckSize,
+    sourceCards:opponent.cards,modifications:mapped.modifications,
+    researchJapanesePromo:mapped.modifications.some(m=>m.reason==='research-only-japanese-promo-implementation')};
   const dir=path.join(OUT,'rank-'+rank);
   fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(path.join(dir,'resolved-decks.json'),JSON.stringify({candidateDeck,opponentDeck},null,2)+'\n');

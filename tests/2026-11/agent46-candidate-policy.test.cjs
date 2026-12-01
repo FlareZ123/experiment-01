@@ -1623,3 +1623,17 @@ test('both candidate workers respect defender-local Safeguard and real Copycat r
     }
   }
 });
+
+for(const config of PROFILE_CONFIGS)for(const seat of [0,1])test('Wonder Tag accepts free native entry search and preserves future Supporter access '+config.profileId+' seat '+seat,()=>{
+  const base=observation(seat,{active:pokemon({printing:'Marshadow UNB',name:'Marshadow'}),bench:[pokemon({printing:'Tapu Lele-GX GRI',name:'Tapu Lele-GX',abilities:['Wonder Tag'],subtypes:['Basic','GX']})],ownHand:['Iono PAL','Psychic Energy SVE','Float Stone BKT','Forest Seal Stone SIT','Unfair Stamp TWM']});
+  const prompt={schema:protocol.PROMPT_SCHEMA,actingSeat:seat,promptType:'ConfirmPrompt',description:null,
+    source:{classification:'actor-choice',sourceKind:'card-effect',sourcePrinting:'Tapu Lele-GX GRI',effectName:'Tapu Lele-GX'},
+    choices:[{token:'yes',kind:'confirm',label:'Yes'},{token:'no',kind:'confirm',label:'No'}],
+    publicMetadata:{selectionType:'confirm'}};
+  const view={...base,decisionKind:'owner-prompt',pendingPromptType:'ConfirmPrompt'};
+  assert.equal(evaluate(request(seat,view,{prompt,actions:[]}),config).token,'yes');
+  const empty={...view,ownPublic:{...view.ownPublic,deckCount:0}};
+  assert.equal(evaluate(request(seat,empty,{prompt,actions:[]}),config).token,'no');
+  const future=cardPrompt(seat,base,{sourcePrinting:'Tapu Lele-GX GRI',effectName:'Tapu Lele-GX',printings:['Iono PAL','Guzma BUS'],minimumCount:0});
+  assert.deepEqual(evaluate(future,config).tokens,['card-1']);
+});
