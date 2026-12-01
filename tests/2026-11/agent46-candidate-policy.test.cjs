@@ -1662,3 +1662,24 @@ test('native engine KO prize selection continues both candidate workers', () => 
     underworldDecisions(make({effectName:'NOT_CHOOSE_PRIZE_CARD'}),{kind:'abstain',reasonCode:'UNSUPPORTED_PRIZE_SELECTION'});
   }
 });
+
+
+test('native legal retreat advances a funded VMAX despite unknown Skyliner suppression',()=>{
+  for(const seat of [0,1]){
+    const latias=pokemon({printing:'Latias ex SSP',name:'Latias ex',hp:210,
+      abilities:['Skyliner'],suppression:null,energies:['Psychic Energy SVE'],
+      attacks:[attack('Eon Blade',['Psychic','Colorless'],200)]});
+    latias.printed.retreatCost=['Colorless'];
+    const vmax=pokemon({printing:'Shadow Rider Calyrex VMAX CRE',name:'Shadow Rider Calyrex VMAX',
+      hp:320,subtypes:['VMAX'],energies:Array(3).fill('Psychic Energy SVE'),
+      attacks:[attack('Max Geist',['Colorless','Colorless','Colorless'],'10+')]});
+    const retreat={token:'retreat-vmax',kind:'retreat',targetPrinting:vmax.printing,
+      publicMetadata:{benchIndex:0}};
+    const actions=[retreat,{token:'pass',kind:'pass'}];
+    const make=hp=>request(seat,observation(seat,{active:latias,bench:[vmax],
+      opponentActive:pokemon({printing:'Marshadow UNB',name:'Marshadow',hp})}),{actions});
+    underworldDecisions(make(80),{kind:'select-action',token:'retreat-vmax'});
+    // If even one Energy paid would make the attack nonlethal, preserve it.
+    underworldDecisions(make(120),{kind:'select-action',token:'pass'});
+  }
+});

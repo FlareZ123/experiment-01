@@ -127,7 +127,29 @@ async function play({candidateSeat,seed,native,candidateDeck,opponentDeck,revisi
     if(restoreHook){try{restoreHook();}catch(e){cleanup.push(String(e.message));}}
     if(cleanup.length)failure={...(failure??{}),cleanup};
   }
-  if(result)jsonFile(path.join(dir,'game.json'),result);
+  // moves.jsonl already contains each accepted action and full post-state.
+  // Write top-level result arrays element by element: long games can exceed
+  // V8's 512MiB maximum string size when the entire game is stringified.
+  if(result){
+    const fd=fs.openSync(path.join(dir,'game.json'),'w');
+    try{
+      fs.writeSync(fd,'{\n');
+      let first=true;
+      for(const [key,value] of Object.entries(result)){
+        if(value===undefined)continue;
+        fs.writeSync(fd,(first?'':',\n')+JSON.stringify(key)+':');
+        first=false;
+        if(Array.isArray(value)){
+          fs.writeSync(fd,'[\n');
+          for(let i=0;i<value.length;i++){
+            fs.writeSync(fd,(i?',\n':'')+(JSON.stringify(value[i])??'null'));
+          }
+          fs.writeSync(fd,'\n]');
+        }else fs.writeSync(fd,JSON.stringify(value));
+      }
+      fs.writeSync(fd,'\n}\n');
+    }finally{fs.closeSync(fd);}
+  }
   if(failure)jsonFile(path.join(dir,'failure.json'),failure);
   jsonFile(path.join(dir,'worker-audit.json'),audit);
   const failed=result?.failedWorkerDecision?.workerDecisionTrace;

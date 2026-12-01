@@ -1729,11 +1729,15 @@ function freeRetreatKnown(view) {
 
 function chooseRetreat(view, items, receipt) {
   if (!view.opponentPublic.active) return null;
-  const activeSlot=view.ownPublic.active;
-  // A native legal retreat with no attached energy cannot have a positive
-  // payment. For other cases retain the known-free guard.
-  if(!freeRetreatKnown(view)&&slotEnergyCount(activeSlot)!==0)return null;
   const active = view.ownPublic.active;
+  if (!active) return null;
+  const free = freeRetreatKnown(view) || slotEnergyCount(active) === 0;
+  // Do not infer free retreat from an unknown Skyliner suppression status.
+  // The actual frontier proves affordability. For an unknown payment,
+  // pessimistically discard every attached Basic Psychic in the estimate.
+  // Only enable this path with at most one Energy (no ambiguous payment).
+  const worstPayment = free ? 0 : slotEnergyCount(active);
+  if (!free && (worstPayment !== 1 || !active.energies.every(isHeldBasicPsychic))) return null;
   // Current Active options come from the actual legal frontier. A hypothetical
   // promoted attacker needs an estimated payable attack with the same receipt.
   const currentScore = Math.max(0, ...items.filter(item => item.kind === 'attack').map(item =>
@@ -1749,14 +1753,21 @@ function chooseRetreat(view, items, receipt) {
       recordPolicyAuditUnscored(item.token, 'RETREAT_TARGET_UNAVAILABLE');
       continue;
     }
-    const attack = bestAttackForSlot(target, view, view.opponentPublic.active,
+    const after = {...view, ownPublic: {...view.ownPublic, active: target,
+      bench: view.ownPublic.bench.map((slot,i)=>i===index ?
+        {...active, energies: free ? active.energies : []} : slot)}};
+    const attack = bestAttackForSlot(target, after, view.opponentPublic.active,
       { publicEventReceipt: receipt });
     if (!attack) {
       recordPolicyAuditUnscored(item.token, 'RETREAT_ATTACK_NOT_PAYABLE');
       continue;
     }
+    // Require a new estimated knockout for an uncertain/paid retreat;
+    // avoid losing Energy merely for small increases in nonlethal damage.
+    const remaining = view.opponentPublic.active.hp - view.opponentPublic.active.damage;
+    if (!free && (!(attack.damage >= remaining) || currentScore >= 10000)) continue;
     const improvement = attack.score - currentScore;
-    const score = improvement;
+    const score = improvement - worstPayment * 300;
     recordPolicyAuditScore(item.token, score, 'RETREAT_SCORE_NOT_FINITE');
     if (score > (best?.score ?? -Infinity)) best = { item, score };
   }
