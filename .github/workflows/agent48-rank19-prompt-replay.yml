@@ -1,0 +1,30 @@
+name: Agent48 rank19 native prompt repair replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: |
+          npm ci --no-audit --no-fund
+          npm run compile
+      - run: node --test tests/agent48-energy-prompt-repair.test.cjs
+      - run: node simulation/twinleaf/2026-11/agent48-rank19-prompt-replay.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent48-prompt-repair
+          path: artifacts/agent48-prompt-repair/
+          if-no-files-found: warn
+          retention-days: 30

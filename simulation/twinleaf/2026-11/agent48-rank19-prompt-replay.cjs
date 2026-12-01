@@ -1,0 +1,1 @@
+'use strict';const {runPanel}=require('./agent48-mew-relay-native-panel.cjs');runPanel({rank:19,seed:2962672193,seat:1,arms:['wall2','wallloop'],pressurePolicy:'v7',thornsPilot:'v4',regidragoPilot:true,energyPromptRepair:true,maxActions:900,captureTrace:false,quiet:false,outDir:'artifacts/agent48-prompt-repair'});
