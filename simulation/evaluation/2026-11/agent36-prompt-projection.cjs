@@ -678,6 +678,43 @@ function projectAttachEnergyPrompt({
   prompt,state,actorSeat,native,store,source,choices,choiceByToken
 }={}){
   const actor=state.players[actorSeat];
+  // Dance of the Ancients: native chooses a complete assignment of one
+  // or two actual Basic Lightning cards from the actor's public discard to
+  // distinct occupied Bench slots. This is a single choice of a full native
+  // result, not a combination of independently payable transfer tokens.
+  if(source?.sourceKind==='card-effect'&&source.sourcePrinting==='Tapu Koko Prism Star TEU'&&
+    source.effectName==='Dance of the Ancients'){
+    const exact=prompt.message==='ATTACH_ENERGY_TO_ACTIVE'&&prompt.cardList===actor.discard&&
+      prompt.playerType===native.PlayerType.BOTTOM_PLAYER&&
+      Array.isArray(prompt.slots)&&prompt.slots.length===1&&prompt.slots[0]===native.SlotType.BENCH&&
+      prompt.filter?.superType===native.SuperType.ENERGY&&prompt.filter?.energyType===native.EnergyType.BASIC&&
+      prompt.filter?.name==='Lightning Energy'&&prompt.options?.min===1&&prompt.options?.max===2&&
+      prompt.options?.allowCancel===false&&prompt.options?.differentTargets===true&&
+      actor.bench.some(slot=>printing(slot.getPokemonCard?.())==='Tapu Koko Prism Star TEU');
+    if(!exact)throw Object.assign(new Error('Dance of the Ancients prompt shape mismatch'),{code:'UNSUPPORTED_ATTACH_ENERGY_PROMPT_SHAPE'});
+    const energies=cardListCards(actor.discard).map((card,index)=>({card,index})).filter(({card})=>
+      card instanceof native.EnergyCard&&card.energyType===native.EnergyType.BASIC&&card.name==='Lightning Energy'&&
+      Array.isArray(card.provides)&&card.provides.includes(native.CardType.LIGHTNING));
+    const bench=actor.bench.map((slot,index)=>({pokemon:slot.getPokemonCard?.(),index})).filter(x=>x.pokemon);
+    const add=(e,t,e2,t2)=>{
+      const transfer=(energy,target)=>({to:{player:native.PlayerType.BOTTOM_PLAYER,slot:native.SlotType.BENCH,index:target.index},index:energy.index});
+      addChoice(choices,choiceByToken,e2?[transfer(e,t),transfer(e2,t2)]:[transfer(e,t)],{
+        kind:'energy',printing:printing(e.card),label:'Attach Lightning to Bench '+(t.index+1)+(t2?' and '+(t2.index+1):''),
+        publicMetadata:{sourceZone:'discard',ownerSeat:'actor',isOwnerVisible:true,energyType:'BASIC',zone:'bench',
+          benchIndex:t.index,...(t2?{secondTargetIndex:t2.index}:{}),choiceIndex:choices.length,selectedCount:t2?2:1}
+      },prompt,state);
+    };
+    for(const e of energies)for(const t of bench)add(e,t);
+    for(let i=0;i<energies.length;i++)for(let j=i+1;j<energies.length;j++){
+      for(let x=0;x<bench.length;x++)for(let y=x+1;y<bench.length;y++){
+        add(energies[i],bench[x],energies[j],bench[y]);
+        add(energies[j],bench[x],energies[i],bench[y]);
+      }
+    }
+    if(!choices.length)throw Object.assign(new Error('Dance of the Ancients has no native-valid assignment'),{code:'NO_VALID_ATTACH_ENERGY_CHOICES'});
+    return {selectionType:'energy-attachment',count:choices.length,minimumCount:1,maximumCount:2,
+      allowCancel:false,sourceZone:'discard',ownerSeat:'actor',isOwnerVisible:true,energyType:'BASIC',zone:'bench'};
+  }
   // Powerglass attaches a Basic Energy from the owner's discard to its
   // Active holder. Unlike Underworld Door it does not require Psychic type
   // on the holder. Restrict to exact typed source, actual source collection,
