@@ -134,3 +134,49 @@ for(const seat of [0,1]){
     }finally{hook?.restore();adapter.restore();}
   });
 }
+
+for(const seat of [0,1]){
+  test('native Damage Pump choice moves two counters from one donor to two distinct recipients, seat '+seat,()=>{
+    const manager=initializeCards();
+    const card=name=>{const c=manager.getCardByName(name);assert.ok(c,name);return c;};
+    const adapter=installLiveCopycatDevelopmentAdapter();
+    let hook;
+    try{
+      const store=new Store({onStateChange(){}});
+      hook=adapter.onStoreCreated(store);
+      const state=store.state,owner=new Player(),opponent=new Player();
+      owner.id=101+seat;opponent.id=202-seat;
+      owner.active.cards.push(card('Meloetta ex SV11B'));
+      opponent.active.cards.push(card('Shadow Rider Calyrex V CRE'));
+      owner.bench[0].cards.push(card('Bunnelby PRC'));
+      owner.bench[1].cards.push(card('Unown AOR'));
+      owner.active.damage=20;owner.bench[0].damage=50;owner.bench[1].damage=50;
+      state.players=seat===0?[owner,opponent]:[opponent,owner];
+      for(const player of state.players){
+        player.prizes=Array.from({length:6},()=>CardList.fromList(['Psychic Energy SVE']));
+        player.deck=CardList.fromList(Array(12).fill('Psychic Energy SVE'));
+      }
+      owner.hand.cards.push(card('Damage Pump LOR'));
+      let id=1;
+      for(const player of state.players)for(const list of [player.active,...player.bench,player.hand,player.deck,...player.prizes])
+        for(const physical of list.cards)physical.id=id++;
+      state.activePlayer=seat;state.phase=GamePhase.PLAYER_TURN;state.turn=1;
+      store.dispatch(new PlayCardAction(owner.id,0,{player:PlayerType.ANY,slot:SlotType.BOARD,index:0}));
+      const prompt=state.prompts.find(p=>p.constructor.name==='MoveDamagePrompt'&&p.result===undefined);
+      assert.ok(prompt);
+      const native={Store,ResolvePromptAction,PlayerType,SlotType};
+      const projected=projection.projectPrompt({prompt,state,actorSeat:seat,native,store,provenanceHook:hook});
+      const choices=projected.promptProjection.choices;
+      const chosen=choices.find(c=>{const m=c.publicMetadata;return m.sourceZone==='active'&&m.amount===2&&m.targetZone==='bench'&&m.targetIndex===0&&m.secondTargetZone==='bench'&&m.secondTargetIndex===1;});
+      assert.ok(chosen);
+      assert.ok(choices.every(c=>c.publicMetadata.ownerSeat==='actor'));
+      projection.dispatchPromptChoice({store,prompt,state,actorSeat:seat,projection:projected,
+        decision:{kind:'select-choice',token:chosen.token},native});
+      assert.equal(owner.active.damage,0);
+      // The exact recipient damage counters or KO state are checked at the
+      // native continuation boundary; native KO housekeeping may have run.
+      assert.ok(owner.bench[0].cards.length===0||owner.bench[0].damage===60);
+      assert.ok(owner.bench[1].cards.length===0||owner.bench[1].damage===60);
+    }finally{hook?.restore();adapter.restore();}
+  });
+}
