@@ -250,7 +250,8 @@ for(const seat of [0,1]){
       owner.id=101+seat;opponent.id=202-seat;
       const mel=card('Meloetta ex SV11B'),dce=card('Double Colorless Energy SUM'),light=card('Lightning Energy MEE'),tm=card('Technical Machine: Crisis Punch PAF');
       owner.active.cards.push(mel,dce,light);
-      owner.active.tools.push(tm);
+      owner.active.energies.cards.push(dce,light);
+      owner.hand.cards.push(tm);
       opponent.active.cards.push(card('Shadow Rider Calyrex V CRE'));
       owner.bench=Array.from({length:5},()=>new owner.active.constructor());
       opponent.bench=Array.from({length:5},()=>new opponent.active.constructor());
@@ -260,8 +261,9 @@ for(const seat of [0,1]){
         player.deck=CardList.fromList(Array(12).fill('Psychic Energy SVE'));
       }
       let id=1;for(const player of state.players)for(const list of [player.active,...player.bench,player.hand,player.deck,player.discard,...player.prizes])for(const physical of list.cards)physical.id=id++;
-      tm.id=id++;
       state.activePlayer=seat;state.phase=GamePhase.PLAYER_TURN;state.turn=1;
+      store.dispatch(new PlayCardAction(owner.id,0,{player:PlayerType.BOTTOM_PLAYER,slot:SlotType.ACTIVE,index:0}));
+      assert.ok(owner.active.tools.includes(tm),'native Tool attachment');
       const {AttackAction}=engine('game/store/actions/game-actions');
       // Native Store, not a synthetic projected attack: a real first-turn attack.
       store.dispatch(new AttackAction(owner.id,'Crisis Punch'));
@@ -271,7 +273,7 @@ for(const seat of [0,1]){
         if(!pending)break;
         if(pending.constructor.name==='WaitPrompt'){store.dispatch(new ResolvePromptAction(pending.id,null));continue;}
         if(pending.constructor.name==='ChoosePrizePrompt'){
-          const {actorSeat,choiceCount}= {actorSeat:state.players.findIndex(p=>p.id===pending.playerId),choiceCount:pending.options?.count??2};
+          const actorSeat=state.players.findIndex(p=>p.id===pending.playerId);
           const native={Store,ResolvePromptAction,PlayerType,SlotType};
           const projected=projection.projectPrompt({prompt:pending,state,actorSeat,native,store,provenanceHook:hook});
           const n=projected.promptProjection.publicMetadata.requiredCount;
