@@ -1350,7 +1350,7 @@ function choosePrompt(view, prompt, receipt, audit, profile) {
     if (prompt.promptType === 'ChoosePokemonPrompt' &&
         prompt.description === 'CHOOSE_NEW_ACTIVE_POKEMON') {
       const m = prompt.publicMetadata;
-      if (view.phase !== 3 || view.ownPublic.active !== null ||
+      if (![2,3].includes(view.phase) || view.ownPublic.active !== null ||
           prompt.source.effectName !== 'CHOOSE_NEW_ACTIVE_POKEMON' ||
           prompt.source.sourcePrinting !== null || m?.selectionType !== 'pokemon' ||
           m.minimumCount !== 1 || m.maximumCount !== 1 || m.allowCancel !== false ||

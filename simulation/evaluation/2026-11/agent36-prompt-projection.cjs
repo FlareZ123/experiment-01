@@ -321,7 +321,7 @@ function makeSource(prompt, state, actorSeat, provenance) {
   // Mandatory promotion after a knockout: the physical actor has no
   // Active Pokemon, and the native prompt permits exactly one own Bench slot.
   // Pinned native enums: BOTTOM_PLAYER=2, BENCH=2.
-  const enginePromotionPrompt=state.phase===3&&
+  const enginePromotionPrompt=[2,3].includes(state.phase)&&
     promptType==='ChoosePokemonPrompt'&&message==='CHOOSE_NEW_ACTIVE_POKEMON'&&
     prompt.playerId===owner.id&&prompt.getPerspectivePlayerId?.()===owner.id&&
     prompt.playerType===2&&Array.isArray(prompt.slots)&&

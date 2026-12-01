@@ -318,7 +318,7 @@ function isActorBenchPlacement(item, observation) {
     metadata.targetSeat === 'actor' &&
     metadata.targetZone === 'bench' &&
     metadata.isOwnerVisible === true &&
-    Number.isSafeInteger(index) && index >= 0 && index < 5 &&
+    Number.isSafeInteger(index) && index >= 0 && index < list(observation.ownPublic.bench).length &&
     list(observation?.ownPublic?.bench)[index] === null &&
     item.targetPrinting == null;
 }
@@ -344,6 +344,64 @@ function manualEnergyAvailable(observation) {
     (Number.isSafeInteger(usedAt)&&Number.isSafeInteger(globalTurn)&&usedAt!==globalTurn);
 }
 
+// Developmental policy: use the actual printed attack costs, including native
+// numeric types. A conservative estimate is not a legality assertion.
+function rank1DamagePotential(slot, request, extra=0, boardDelta=0) {
+  if(!slot)return {ready:false,damage:0};
+  const o=request.observation;
+  const target=o.opponentPublic?.active;
+  const r=slot.publicRestrictions??{};
+  if(slot===o.ownPublic.active && (r.cannotAttackNextTurn===true || r.blockedAttackNameUntilLeavesActive==="*"))return {ready:false,damage:0};
+  const energy=psychicEnergyOn(slot)+extra;
+  const psychic=list(slot.printed?.types).some(t=>t===5||t==="Psychic");
+  const valley=activeStadiums(o).some(x=>/Dimension Valley/i.test(x));
+  let ready=false,damage=0;
+  for(const a of list(slot.attacks)){
+    const c=list(a.cost);
+    if(a.gxAttack===true||/-GX$/.test(a.name)||a.name==="Copycat"||c.some(t=>![5,9,"Psychic","Colorless"].includes(t)))continue;
+    if(slot===o.ownPublic.active&&(list(r.cannotUseAttacksNextTurn).includes(a.name)||r.blockedAttackNameNextTurn===a.name||r.blockedAttackNameUntilLeavesActive===a.name||(r.onlyAllowedAttackNameNextTurn&&r.onlyAllowedAttackNameNextTurn!==a.name)))continue;
+    const cost=c.length-(valley&&psychic&&c.some(t=>t===9||t==="Colorless")?1:0);
+    if(energy<cost+(slot===o.ownPublic.active?(r.attackCostIncreaseNextTurn||0)+(r.attackCostIncreaseWhileActive||0):0))continue;
+    let d=Number.parseInt(String(a.damage??0),10)||0;
+    if(a.name==="Max Geist")d=10+30*Math.max(0,psychicCountOnBoard(o)+boardDelta+extra);
+    else if(a.name==="Full Moon Rondo")d=20+20*(list(o.ownPublic.bench).filter(Boolean).length+list(o.opponentPublic.bench).filter(Boolean).length);
+    else if(a.name==="Energy Drive")d=20*(energy+list(target?.energies).length);
+    const types=list(slot.printed?.types);
+    if(list(target?.printed?.weakness).some(w=>types.includes(w.type)))d*=2;
+    else if(psychic&&psychicWeaknessMultiplier(request)===2)d*=2;
+    const resistance=list(target?.printed?.resistance).find(w=>types.includes(w.type));
+    if(resistance)d=Math.max(0,d+(Number(resistance.value)||-30));
+    ready=true;damage=Math.max(damage,d);
+  }
+  return {ready,damage};
+}
+function rank1EngineStalled(o){
+  const hand=list(o.ownHand);
+  const own=o.ownPublic;
+  if((own.deckCount??0)<5)return false;
+  const vmax=countBoard(own,PRINT.shadowRiderVmax);
+  const v=countBoard(own,PRINT.shadowRiderV);
+  const search=hand.some(x=>/Fog Crystal|Mysterious Treasure|Quick Ball|Ultra Ball|Radiant Eternatus|Tapu Lele-GX/.test(x));
+  if(!v&&!vmax&&!search&&!hand.some(x=>matches(x,PRINT.shadowRiderV)||matches(x,PRINT.shadowRiderVmax)))return true;
+  return vmax>0&&psychicCountInHand(o)===0&&!hand.some(x=>/Fog Crystal|Tulip|Night Stretcher|VS Seeker|Raihan/.test(x));
+}
+function rank1RetreatScore(item,request){
+  const o=request.observation, own=o.ownPublic, active=own.active;
+  const index=item.publicMetadata?.benchIndex,target=list(own.bench)[index];
+  if(!active||!target||o.globalTurn===1)return 0;
+  const activeEnergy=psychicEnergyOn(active);
+  // Unknown free-retreat status is treated as losing every attached Psychic.
+  // Never score a speculative retreat into an unfunded attacker.
+  const after=rank1DamagePotential(target,request,0,-activeEnergy);
+  if(!after.ready||after.damage<=0)return 0;
+  const current=rank1DamagePotential(active,request);
+  const nativeAttack=list(request.actionFrontier?.items).some(x=>x.kind==="attack");
+  const hp=remainingHp(o.opponentPublic?.active);
+  const lethal=hp>0&&after.damage>=hp;
+  if(activeEnergy>0&&!lethal)return 0;
+  if(nativeAttack&&current.ready&&(current.damage>=after.damage||current.damage>=hp))return 0;
+  return lethal?198:(!nativeAttack?188:181);
+}
 function scoreManualPsychicEnergy(item, request) {
   const observation = request.observation;
   const own = observation.ownPublic;
@@ -358,6 +416,10 @@ function scoreManualPsychicEnergy(item, request) {
   const target = actionTargetSlot(item, observation);
   if (!target || target.printing !== item.targetPrinting) return 0;
   const energy = psychicEnergyOn(target);
+  const before=rank1DamagePotential(target,request), after=rank1DamagePotential(target,request,1);
+  const hp=remainingHp(observation.opponentPublic?.active);
+  if(target===own.active&&after.ready&&hp>0&&after.damage>=hp&&(!before.ready||before.damage<hp))return 230;
+  if(after.ready&&!before.ready&&after.damage>0)return target===own.active?220:205;
   if (matches(target.printing, PRINT.shadowRiderVmax)) {
     return energy < 6 ? 180 - energy * 5 : 0;
   }
@@ -368,7 +430,7 @@ function scoreManualPsychicEnergy(item, request) {
     return energy < 3 ? 155 - energy * 5 : 0;
   }
   if (matches(target.printing, PRINT.latias)) {
-    return energy < 2 ? 145 - energy * 5 : 0;
+    return energy < 3 ? 145 - energy * 5 : 0;
   }
   if (matches(target.printing, PRINT.girafarig)) return energy < 1 ? 135 : 0;
   if (matches(target.printing, PRINT.mimikyu)) {
@@ -565,7 +627,7 @@ function scoreAction(item, request) {
   const psychicDiscard = psychicCountInDiscard(observation);
   const boardV = countBoard(own, PRINT.shadowRiderV);
   const boardVmax = countBoard(own, PRINT.shadowRiderVmax);
-  const supporterAvailable = observation.ownTurnResources.supporterPlayedTurn !== observation.globalTurn;
+  const supporterAvailable = (observation.ownTurnResources.supporterPlayedTurn??0)===0;
   const paleMoon = priorPaleMoon(request);
   const latias = damagedLatias(own);
   const ownHandCount = hand.length;
@@ -577,12 +639,12 @@ function scoreAction(item, request) {
   if (item.kind === 'use-ability') {
     const ability = item.publicMetadata?.abilityName ?? '';
     if (ability === 'Climactic Gate') return 0;
-    if (ability === 'Underworld Door' && psychicHand > 0) return 150;
+    if (ability === 'Underworld Door' && psychicHand > 0) return psychicHand>1?225:190;
     if (ability === 'Resetting Hole') return pathLockActive(observation) ? 138 : 0;
     if (ability === 'Star Alchemy' &&
         observation.ownTurnResources.vstarUsed === false) return 132;
     if (ability === 'Wonder Tag') {
-      return observation.ownTurnResources.supporterPlayedTurn !== observation.globalTurn ? 122 : 65;
+      return (observation.ownTurnResources.supporterPlayedTurn??0)===0 ? 122 : 65;
     }
     return 20;
   }
@@ -668,7 +730,7 @@ function scoreAction(item, request) {
 
     if (matches(card, PRINT.marshadow) && pathLockActive(observation)) return 138;
     if (matches(card, PRINT.tapuLele) && !hasSupporterInHand(hand) &&
-        observation.ownTurnResources.supporterPlayedTurn !== observation.globalTurn) return 110;
+        (observation.ownTurnResources.supporterPlayedTurn??0)===0) return 110;
     if (matches(card, PRINT.clefairy) && hasDragonActive(observation) &&
         pathLockStatus(observation) === false && !fairyZoneActive(observation) &&
         !boardHas(own, PRINT.clefairy)) return 130;
@@ -696,12 +758,12 @@ function scoreAction(item, request) {
         psychicDiscard > 0 && psychicHand === 0) return 96;
 
     if (includes(card, 'Lillie') && includes(card, 'Determination') &&
-        supporterAvailable && ownHandCount <= 4) return 86;
+        supporterAvailable && (ownHandCount <= 4 || rank1EngineStalled(observation))) return rank1EngineStalled(observation)?151:86;
 
     if (includes(card, 'Iono') && supporterAvailable &&
         (ownHandCount <= 3 || opponentHandCount >= ownHandCount + 3)) return 90;
 
-    if (includes(card, 'Carmine') && supporterAvailable && ownHandCount <= 4) return 82;
+    if (includes(card, 'Carmine') && supporterAvailable && (ownHandCount <= 4 || rank1EngineStalled(observation))) return rank1EngineStalled(observation)?152:82;
 
     if (includes(card, 'Guzma') && supporterAvailable &&
         opponentHasWeakBenchTarget(observation)) return 92;
@@ -722,25 +784,7 @@ function scoreAction(item, request) {
     return 0;
   }
 
-  if (item.kind === 'retreat') {
-    const targetIndex = item.publicMetadata?.benchIndex;
-    const target = Number.isSafeInteger(targetIndex) ? own.bench[targetIndex] : null;
-    const active = own.active;
-    if (!target || !active) return 5;
-    const targetIsAttacker = matches(target.printing, PRINT.shadowRiderVmax) ||
-      matches(target.printing, PRINT.latias) ||
-      matches(target.printing, PRINT.trevenant) ||
-      (matches(target.printing, PRINT.mimikyu) && copycatTargetAvailable(request));
-    const activeIsAttacker = matches(active.printing, PRINT.shadowRiderVmax) ||
-      matches(active.printing, PRINT.latias) ||
-      matches(active.printing, PRINT.trevenant);
-    const activeLocked = active.publicRestrictions?.cannotAttackNextTurn === true ||
-      active.publicRestrictions?.cannotRetreat === true;
-    if (matches(target.printing, PRINT.shadowRiderVmax) &&
-        maxGeistDamage(request) >= remainingHp(activeTarget(opponent)) &&
-        (!activeIsAttacker || activeLocked)) return 128;
-    return targetIsAttacker && (!activeIsAttacker || activeLocked) ? 84 : 8;
-  }
+  if (item.kind === 'retreat') return rank1RetreatScore(item,request);
 
   if (item.kind === 'use-stadium') {
     return 45;
@@ -1274,7 +1318,7 @@ function promptDecision(request) {
       choice.publicMetadata?.selectedCount === 1);
     const ranked = sortedChoiceTokens(legalPairs, choice => {
       const index = choice.publicMetadata?.benchIndex;
-      const slot = Number.isSafeInteger(index) && index >= 0 && index < 5 ?
+      const slot = Number.isSafeInteger(index) && index >= 0 && index < list(observation.ownPublic.bench).length ?
         list(observation.ownPublic.bench)[index] : null;
       if (!slot || !matches(choice.printing, PRINT.psychic)) return -1;
       const energy = psychicEnergyOn(slot);
