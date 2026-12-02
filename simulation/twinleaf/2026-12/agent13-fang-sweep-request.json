@@ -1,7 +1,8 @@
 {
-  "variants": "v8t,v8u",
-  "ranks": "3,7,18,21",
-  "seeds": "180385479,2201947034",
-  "cap": 450,
-  "reason": "Same fixed sixty: utility policy versus tempo baseline, with Agent48 source-stall opponent at ranks3/7 and Regidrago controls. Counts/caps retained."
+  "variants": "v15ao,v16ao",
+  "ranks": "known",
+  "seeds": "4254101324",
+  "cap": 350,
+  "rankSeedMode": "decorrelated",
+  "reason": "Full 29 authenticated lists, 116 attempts, both seats, fresh independent per-rank deals; V15 Piers engine versus V16 hybrid basic/Trainer poison under common attack/opening policy, hybrid-specific priority explicit."
 }
