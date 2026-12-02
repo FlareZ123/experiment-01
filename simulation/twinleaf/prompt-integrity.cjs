@@ -80,8 +80,7 @@ function validDiscardEnergyPromptResult(state,prompt,result){
     const index=transfer?.index;
     if(!source||!Number.isInteger(index)||index<0||index>=source.list.cards.length)return false;
     const card=source.list.cards[index];
-    if(!card||card.superType!=='ENERGY'||
-      !source.list.filter(prompt.filter).includes(card))return false;
+    if(!card||!source.list.filter(prompt.filter).includes(card))return false;
     if((options.blockedFrom??[]).some(target=>samePokemonTarget(target,transfer.from)))return false;
     if((options.blockedMap??[]).some(entry=>samePokemonTarget(entry.source,transfer.from)&&
       entry.blocked.includes(index)))return false;

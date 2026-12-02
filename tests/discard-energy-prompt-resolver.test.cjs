@@ -12,7 +12,7 @@ class ResolvePromptAction{
 class DiscardEnergyPrompt{
   constructor(){
     this.id=7;this.playerId=202;this.playerType=2;this.slots=[0,1];
-    this.filter={superType:'ENERGY',energyType:'BASIC'};
+    this.filter={superType:3,energyType:0};
     this.options={allowCancel:false,min:0,max:5,blockedFrom:[],blockedMap:[]};
     this.result=undefined;
   }
@@ -34,7 +34,7 @@ function player(id,activeCards,benchCards=[]){
 }
 function fixture(targetHp=90){
   const owner=player(202,[
-    {name:'Raging Bolt ex',superType:'POKEMON',hp:240},
+    {name:'Raging Bolt ex',superType:1,hp:240},
     {name:'Lightning Energy',superType:'ENERGY',energyType:'BASIC'},
     {name:'Fighting Energy',superType:'ENERGY',energyType:'BASIC'}
   ],[[
@@ -57,6 +57,7 @@ test('Raging Bolt fallback discards the minimum Basic Energy needed for a KO fro
   const resolved=resolveDiscardEnergyPromptFallback(state,prompt);
   assert.equal(resolved.strategy,'raging-bolt-bellowing-thunder');
   assert.equal(resolved.selectedCount,2);
+  assert.equal(resolved.targetHp,90);
   assert.deepEqual(resolved.result,[
     {from:{player:2,slot:1,index:0},index:1},
     {from:{player:2,slot:1,index:0},index:2}

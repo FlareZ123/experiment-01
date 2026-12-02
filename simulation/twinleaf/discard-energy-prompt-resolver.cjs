@@ -43,9 +43,9 @@ function resolveDiscardEnergyPromptFallback(state,prompt){
   let desired=min;
   let strategy=min>0?'minimum-required':'conservative-zero';
   const activeCard=owner.active.cards.find(card=>card.name==='Raging Bolt ex');
-  const targetCard=opponent?.active?.cards?.find(card=>card.superType==='POKEMON');
-  if(activeCard&&prompt.filter?.energyType==='BASIC'&&Number.isFinite(targetCard?.hp)){
-    const remainingHp=Math.max(0,targetCard.hp-(opponent.active.damage??0));
+  const targetCard=opponent?.active?.cards?.find(card=>card.hp!==undefined&&Number.isFinite(Number(card.hp)));
+  if(activeCard&&(prompt.filter?.energyType===0||prompt.filter?.energyType==='BASIC')&&Number.isFinite(Number(targetCard?.hp))){
+    const remainingHp=Math.max(0,Number(targetCard.hp)-(opponent.active.damage??0));
     const needed=remainingHp===0?0:Math.ceil(remainingHp/70);
     desired=Math.max(min,Math.min(needed,candidates.length,max));
     if(needed>candidates.length)desired=Math.min(candidates.length,max);
@@ -56,8 +56,8 @@ function resolveDiscardEnergyPromptFallback(state,prompt){
     result:candidates.slice(0,desired).map(({from,index})=>({from,index})),
     strategy,
     selectedCount:desired,
-    targetHp:Number.isFinite(targetCard?.hp)?
-      Math.max(0,targetCard.hp-(opponent.active.damage??0)):null,
+    targetHp:Number.isFinite(Number(targetCard?.hp))?
+      Math.max(0,Number(targetCard.hp)-(opponent.active.damage??0)):null,
     sourcePokemon:activeCard?.name??null
   };
 }
