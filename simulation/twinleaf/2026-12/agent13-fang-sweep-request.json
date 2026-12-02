@@ -1,7 +1,7 @@
 {
-  "variants": "v8t,v15p",
-  "ranks": "1,10,18,21,32",
+  "variants": "v8t,v8u",
+  "ranks": "3,7,18,21",
   "seeds": "180385479,2201947034",
-  "cap": 350,
-  "reason": "Piers versus G&H-heavy fixed 60, same engine and opponent pilot; one diagnostic seed and independently drawn fresh seed."
+  "cap": 450,
+  "reason": "Same fixed sixty: utility policy versus tempo baseline, with Agent48 source-stall opponent at ranks3/7 and Regidrago controls. Counts/caps retained."
 }
