@@ -1,0 +1,10 @@
+# V9 Phantom Fang: fixed-list Stage 1 toolbox
+V8 won one of two rank-10 development games, but its setup is brittle: individual evolution basics and backups compete for bench slots. V9 is a structural challenger, not a claim that V8 has already been improved in empirical strength. 
+- 4/4 Zorua/Zoroark is a common chassis for two Raticate, two Garbodor, one Machoke, one Mightyena, one Slowbro, one Shedinja.
+- Direct Rattata/Trubbish remain so ability suppression does not automatically shut down every path to Fang. Hypnotoxic Laser and Koga's Trap provide two non-ability poison routes. Field Blower, Stealthy Hood and Pokemon Ranger address some lock cases, not all.
+- Battle Compressor deliberately places Stage 1 payloads in discard, Ultra Ball searches the chassis while discarding payloads, and VS Seeker retrieves the Supporter for the current tactical need.
+- Shedinja can turn a single-prize KO into zero prize; this costs an extra transformation and another bench slot temporarily. Slowbro requires opponent exactly one prize left, and can win when we need <=2 prizes. Mightyena can attack for free vs VMAX.
+- Two Reversal Energy are persistent triple units while behind, while five ephemeral triple fuel cards can pay Super Fang when tied/ahead. Attach after transforming, because Phantom Transformation discards attachments.
+- Removed V8's bulky 4/4 dedicated Rat line and two Machop, Dimension Valley and Brute Bonnet/Capsule; kept one direct line each for Garbodor and Rat. Removed Tag Call/G&H concentration in favor of discard toolbox and VS Seeker. 
+- Pinned native Zoroark incorrectly discards only top card and permits Zoroark target; native Shedinja improperly leaves prior evolution and only handles active KO prize reduction. Research hook corrects these without changing vendor. Native tests still required. Paper Stage 1 payload placed without evolution cannot be devolved (advanced rulebook C-13); no Stage 2 follow-up assumed.
+- 20 Pokemon / 30 Trainers / 10 Energy. All 60 fixed across the field. No win-rate claim.
