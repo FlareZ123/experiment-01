@@ -29,8 +29,10 @@ const arms={
  v12t:{file:'direct-fang-v12-rescue-60.json',directAware:true,directTempo:true},
  v13t:{file:'direct-fang-v13-vessel-60.json',directAware:true,directTempo:true,directVessel:true},
  v8u:{file:'direct-mirage-wall-v8-fang-60.json',directAware:true,directTempo:true,directUtility:true},
+ v8a:{file:'direct-mirage-wall-v8-fang-60.json',directAware:true,directTempo:true,directAttack:true},
  v14u:{file:'direct-fang-v14-endurance-60.json',directAware:true,directTempo:true,directUtility:true},
- v15p:{file:'direct-fang-v15-piers-60.json',directAware:true,directTempo:true,directPiers:true}
+ v15p:{file:'direct-fang-v15-piers-60.json',directAware:true,directTempo:true,directPiers:true},
+ v15a:{file:'direct-fang-v15-piers-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true}
 };
 const ranks=args[1]==='known'||!args[1]?field.decks.map(x=>x.rank):args[1].split(',').map(Number);
 const seeds=(args[2]||'580314927').split(',').map(Number),cap=Number(args[3]||350);
@@ -97,6 +99,9 @@ for(const rank of ranks){
      splitFangAttacks:ownAudit.filter(x=>x.why==='fang-deliberate-ghost-eye-setup').length,
      openTargetGusts:ownAudit.filter(x=>x.why==='fang-gust-open-poison-target').length,
      avoidedExpiringTM:ownAudit.filter(x=>x.why==='fang-avoid-first-player-expiring-tm').length,
+     piersUses:ownAudit.filter(x=>x.why==='fang-piers-dark-energy-bundle').length,
+     chipKnockoutProposals:ownAudit.filter(x=>['fang-small-active-gnaw-ko','fang-chip-ghost-eye-ko','fang-free-poison-ko-pass','fang-free-poison-ko-search'].includes(x.why)).length,
+     mightyenaKoProposals:ownAudit.filter(x=>x.why==='fang-free-vmax-ko').length,
      candidateDeckHash:game.deckHashes?.[seat]??null,opponentDeckHash:game.deckHashes?.[1-seat]??null,
      transformations:ownAudit.filter(x=>x.why==='phantom-transform').length,
      vesselUses:ownAudit.filter(x=>['phantom-zero-prize-tool','direct-zero-prize-rat'].includes(x.why)).length,
