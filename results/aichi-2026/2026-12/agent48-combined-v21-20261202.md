@@ -51,3 +51,35 @@ Rank24 seed3960438761 seat1: v18 deckout loss T69 (remaining prizes seat0/1 = 1/
 ## Next experiment: combined policy, unchanged decks
 
 The existing runner supports independent v19 and v20 flags; v20 is an outer wrapper activated by an actual visible pure-Thorns board with a benched wall, whereas v19 activates on visible Drago/Latias hints. Combine without rewriting or switching decks mid-game. Compare CatchPenny v19, CatchPenny v20, CatchPenny v21 (both overlays), and DualClef v21 on identical blocks. Candidate policies not informed of rank or seed; opponent pilots identical within block (specialized Thorns v4, Drago v1, stall, otherwise generic). 16 independently CSPRNG-selected fresh rank seeds crossed with both physical seats, 3 diagnostic rank/seed pairs, 152 attempts. Full state traces requested on fresh ranks 7,9,14,21 and historical 6,24; compact complete game ledgers on others. Actual first player recorded, no missing rank invented. No claim that these policies are competent or the 99.5% target is met. Analyze fresh and diagnostic cohorts separately and inspect common failures before selecting a candidate.
+
+## Completed v21 native comparison
+
+Run [46939174789](https://github.com/FlareZ123/experiment-01/actions/runs/46939174789), research commit db8a73e198370b1c29c0df64dabdf6df677c1bd5, completed success. All 152 attempts reached terminal states. Artifact IDs: drago-a 15638933292; drago-b 15637722382; drago-c 15639596587; thorns 15640062026; control 15640047312; diagnostic 15639142488. W/L pairs ordered candidate seat 0,1. Fresh blocks have separate predetermined rank seeds; diagnostics are not held out.
+
+| Rank | Seed | CatchPenny v19 | CatchPenny v20 | CatchPenny v21 | DualClef v21 |
+|---:|---:|---|---|---|---|
+|1|2351612338|WL|WL|WL|WL|
+|3|656472319|LL|LL|LL|WL|
+|6|1110998460|LL|LL|LL|LW|
+|7|806266773|WW|WW|WW|WW|
+|9|1469307699|WW|WW|WW|WW|
+|10|2461232379|WL|WL|WL|LW|
+|12|4195141543|LW|WW|LW|WW|
+|13|3741303002|WL|LL|WL|WW|
+|14|2873362961|WL|WL|WL|WW|
+|18|3054171345|WW|WL|WW|WL|
+|20|960648530|WL|WL|WL|LW|
+|21|1932235736|LW|LW|LW|WW|
+|24|3954046504|WW|WW|WW|LW|
+|27|1586565427|WW|WW|WW|WW|
+|29|668123579|LW|WW|WW|LL|
+|32|1963898469|LW|LL|LW|LL|
+|**Fresh**||**19/32**|**18/32**|**20/32**|**21/32**|
+|6|651506952|LW|LW|LW|LW|
+|14|2477863821|WW|LW|WW|LW|
+|24|3960438761|LL|WW|WW|WL|
+|**Diagnostic**||**3/6**|**4/6**|**5/6**|**3/6**|
+
+Fresh Drago: v19 11/18, v20 9/18, combined 11/18, dual 13/18. Fresh Thorns: combined CatchPenny 4/6, dual 2/6. Combined v21 avoids parent-policy regression in these outcomes but there is no evidence of near-perfect win rate. Do not select DualClef on a Drago-only panel; control and Thorns losses are real. On the fixed CatchPenny deck, combined policy is the current developmental comparator. No candidate nomination. Full field still not tested under this policy, and 23/25/28 still missing.
+
+Next executable experiments: [v22 opening denial](agent48-opening-v22-20261202.md), [fixed opening architecture](agent48-dual-setup-20261202.md), [v23 wall first](agent48-wall-first-v23-20261202.md). Their hypotheses arise from game trajectories, not theoretical graph connectivity. No unsupported competitive estimate.
