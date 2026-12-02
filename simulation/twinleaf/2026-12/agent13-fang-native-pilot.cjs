@@ -13,6 +13,8 @@ const TREE='Grand Tree', ART='Artazon', VALLEY='Dimension Valley';
 const EVO=new Map([[BASIC,RAT],[TRUB,GARB],['Machop','Machoke'],['Poochyena','Mightyena'],['Zorua','Zoroark']]);
 const REV='Reversal Energy',ZOR='Zorua',ZO='Zoroark',SHED='Shedinja',SLOW='Slowbro',MIGHT='Mightyena',MACH='Machoke',DITTO='Ditto Prism Star',LASER='Hypnotoxic Laser',KOGA="Koga's Trap",RANGER='Pokémon Ranger';
 const payloads=[RAT,GARB,MACH,MIGHT,SHED,SLOW];
+const lockStadium=n=>['Temple of Sinnoh','Silent Lab','Power Plant','Jamming Tower','Path to the Peak'].includes(n);
+const garbotoxin=x=>name(x)==='Garbodor'&&pokemon(x)?.powers?.some(a=>a.name==='Garbotoxin')&&tools(x).length>0;
 const isFuel=c=>[IGN,TAE].includes(c?.name);
 const tools=s=>Array.isArray(s.tools)?s.tools:(s.tools?.cards??[]);
 const energies=s=>s.energies?.cards??[];
@@ -165,6 +167,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false}={}){
     if(pending?.kind==='phantom')return n===pending.wanted?200:-100;
     if(pending?.kind==='tag')return n===GH?(held(p,GH)?65:100):n==='Cynthia & Caitlin'?55:-100;
     if(pending?.kind==='gh'){
+      if(n===ART&&tempo&&lockStadium(stadium(s)))return 220;
       if(n===ART)return s.turn<=2&&!held(p,ART)&&(!stageCount(p,TRUB,GARB)||stageCount(p,BASIC,RAT)+stageCount(p,TRUB,GARB)<3)?125:25;
       if(n===TREE)return !held(p,TREE)&&stadium(s)!==TREE?90:10;
       if(n===VALLEY)return !held(p,VALLEY)&&stadium(s)!==VALLEY?35:5;
@@ -195,6 +198,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false}={}){
   }
   function choose(s,p,q){
     if(q.playerId!==p.id)return;
+    if(tempo&&q instanceof SelectOptionPrompt&&pending?.kind==='blower'){const choice=lockStadium(stadium(s))?0:1;if(q.validate(choice,s))return new ResolvePromptAction(q.id,choice);}
     if(q instanceof SelectOptionPrompt&&pending?.kind==='gh'){
       const pay=discardable(p,null).slice(0,2);
       const opening=turn===2&&p.bench.some(x=>EVO.has(name(x)))&&!has(tools(p.active),TM)&&!held(p,TM);
@@ -271,6 +275,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false}={}){
       }
     }
     if(q instanceof ChoosePokemonPrompt){
+      if(tempo&&pending?.kind==='blower'&&q.message===GameMessage.CHOOSE_POKEMON_TO_DISCARD_CARDS){const o=other(s,p);const score=x=>garbotoxin(x)?200:tools(x).some(c=>['Float Stone','Forest Seal Stone','Fighting Fury Belt','Bravery Charm','Tool Jammer'].includes(c.name))?50:5;const a=bestSet(ownBoard(o).filter(x=>tools(x).length),q.options.min,q.options.max,score,x=>q.validate(x,s));if(a)return new ResolvePromptAction(q.id,a);}
       if(phantom&&pending?.kind==='vessel'&&q.playerType===PlayerType.BOTTOM_PLAYER&&q.message===GameMessage.CHOOSE_POKEMON_TO_ATTACH_CARDS){
         if(q.validate([p.active],s))return new ResolvePromptAction(q.id,[p.active]);
       }
@@ -306,6 +311,8 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false}={}){
         const a=play(s,p,'Buddy-Buddy Poffin','fang-poffin',board,{kind:'bench'});if(a)return a;
       }
     }
+    if(tempo&&lockStadium(st)&&st!==ART){const a=play(s,p,ART,'tempo-replace-lock-stadium');if(a)return a;}
+    if(tempo&&(lockStadium(st)||ownBoard(o).some(garbotoxin))){const a=play(s,p,'Field Blower','tempo-remove-lock',board,{kind:'blower'});if(a)return a;}
     if(phantom&&canSupport&&p.cannotPlaySpecialEnergyCards){
       const a=play(s,p,RANGER,'phantom-unlock-special-energy');if(a)return a;
       if(discarded(p,RANGER)){const a=play(s,p,'VS Seeker','phantom-recover-ranger',board,{kind:'vs',wanted:RANGER});if(a)return a;}
@@ -364,7 +371,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false}={}){
       const a=play(s,p,'VS Seeker','phantom-recover-draw',board,{kind:'vs',wanted:"Lillie's Determination"});if(a)return a;
     }
     const needGH=s.turn===2&&!has(tools(p.active),TM)&&!held(p,TM)||
-      !st||(!fuelInHand(p,o)&&!attackPaid(s,p))||
+      (!st||tempo&&lockStadium(st))||(!fuelInHand(p,o)&&!attackPaid(s,p))||
       (count(p,BON)&&!ownBoard(p).some(hasCapsule)&&!held(p,CAP)&&!count(p,GARB));
     if(canSupport&&needGH){
       const a=play(s,p,GH,'fang-guzma-hala',board,{kind:'gh'});if(a)return a;
@@ -374,7 +381,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false}={}){
     }
     if(!p.cannotPlayItemCards){
       const wanted=needPokemon(p),ub=hand(p,'Ultra Ball');
-      if(tempo){const cs=hand(p,'Computer Search');let need=wanted;if(liveRat&&!attackPaid(s,p)&&!fuelInHand(p,o))need=p.getPrizeLeft()>o.getPrizeLeft()?REV:TAE;else if(!st&&count(p,GARB))need=ART;else if(!poisonRoute(p,o,st)&&liveRat)need=LASER;else if(chassis(p)>0&&!discarded(p,RAT)&&!count(p,RAT)&&!held(p,'Battle Compressor'))need='Battle Compressor';
+      if(tempo){const cs=hand(p,'Computer Search');let need=wanted;if(liveRat&&!attackPaid(s,p)&&!fuelInHand(p,o))need=p.getPrizeLeft()>o.getPrizeLeft()?REV:TAE;else if((!st||lockStadium(st))&&count(p,GARB))need=ART;else if(ownBoard(o).some(garbotoxin))need='Field Blower';else if(!poisonRoute(p,o,st)&&liveRat)need=LASER;else if(chassis(p)>0&&!discarded(p,RAT)&&!count(p,RAT)&&!held(p,'Battle Compressor'))need='Battle Compressor';
         if(cs&&need&&!searched.has('cs-'+need)&&discardable(p,cs).slice(0,2).filter(c=>discardValue(p,c)>=0).length===2){searched.add('cs-'+need);const a=play(s,p,'Computer Search','tempo-any-missing-piece',board,{kind:'computer',wanted:need});if(a)return a;}
       }
       if(wanted&&ub&&!searched.has(wanted)&&discardable(p,ub).slice(0,2).filter(c=>discardValue(p,c)>=0).length>=2){
@@ -411,6 +418,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false}={}){
           if(poisonAttempts.has(x.s))continue;poisonAttempts.add(x.s);
           const power=name(x.s)===GARB?'Poisonous Puddle':'Toxic Powder';
           const a=emit(s,new UseAbilityAction(id,power,x.t),'fang-poison-target',{power});if(a)return a;
+          if(tempo&&!tools(x.s).length){const hood=play(s,p,'Stealthy Hood','tempo-protect-poison-engine',x.t);if(hood){poisonAttempts.delete(x.s);return hood;}}
         }
         if(phantom&&!poisoned(o.active)){
           const laser=play(s,p,LASER,'phantom-laser-poison');if(laser)return laser;
