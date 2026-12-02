@@ -1,8 +1,7 @@
 {
-  "purpose": "Same fixed V8 60: V8R vs target-aware V8T, shared historical plus independently drawn fresh seed",
-  "variants": "v8r,v8t",
+  "variants": "v8t,v13t",
   "ranks": "1,7,9,10,18,21,32",
-  "seeds": "580314927,180385479",
+  "seeds": "97595183",
   "cap": 350,
-  "requestedAt": "2026-12-02T20:16:11.666Z"
+  "reason": "Independent fresh seed, crossed seats; compare unchanged V8T baseline with exact fixed Nincada/Shedinja V13 challenger."
 }
