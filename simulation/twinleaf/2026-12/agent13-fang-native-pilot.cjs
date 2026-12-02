@@ -268,7 +268,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false}={
       if(q.cards===p.deck&&(q.message===GameMessage.CHOOSE_CARD_TO_HAND||bonnetOnly&&pending?.kind==='arven'&&q.message===GameMessage.CHOOSE_ONE_ITEM_AND_ONE_TOOL_TO_HAND)&&q.options.max<=3){
         // Native validator knows exact card filters and mutually exclusive search classes.
         const eligible=pool.filter(c=>!q.options.blocked.includes(pool.indexOf(c)));
-        const a=bestSet(eligible,q.options.min,q.options.max,c=>searchScore(s,p,c),x=>q.validate(x,s));
+        const a=bestSet(eligible,q.options.min,q.options.max,c=>searchScore(s,p,c),x=>q.validate(x,s)&&(!bonnetOnly||pending?.kind!=='teammates'||new Set(x.map(c=>c.name)).size===x.length));
         if(a){audit.push({turn:s.turn,why:'fang-hand-search',source:pending?.kind??'generic',selected:a.map(c=>c.name)});return new ResolvePromptAction(q.id,a);}
       }
       if(bonnetOnly&&q.cards===p.discard&&pending?.kind==='charge'){const a=bestSet(pool,q.options.min,q.options.max,c=>isFuel(c)?150:c.name==='Double Colorless Energy'?100:10,x=>q.validate(x,s));if(a)return new ResolvePromptAction(q.id,a);}

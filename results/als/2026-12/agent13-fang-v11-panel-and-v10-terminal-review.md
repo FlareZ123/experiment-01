@@ -1,0 +1,7 @@
+# V11 direct Bonnet Fang — first developmental panel
+
+[Run 46803135347](https://github.com/FlareZ123/experiment-01/actions/runs/46803135347), artifact 15567372098 SHA256 1d9e5040f808959c7c74ce56f9e5d63f4748358bc97c7f26bd79c0688cbe5efc. Research 3787002f4a03b6645498b0f67cf45c729d20b637; same seed 580314927, cap 350, pinned Twinleaf. Rank 6 seat0 loss (4 own prizes remain), seat1 cap (6 own remain); rank10 seat0 cap (4 own remain), seat1 cap (6 own remain). Zero wins, one loss, three caps; not qualified. V11 is not promoted over V10.
+
+Rank10 seat0 trace: Bonnet searched turn2, Raticate evolved turn6; Teammates turn12 took two Raticate while Capsule missing; first Capsule attached turn22. Super Fang on turn6 lacked poison. Special Charge played turn34, but later attack sequence was Ghost Eye rather than Fang. Arven bundle prompt correction 209f65bb is NOT included in this run. This follow-up prevents redundant same-name Teammates choices in Bonnet-only policy (generic fallback remains if impossible). Retest before any promotion.
+
+V10's two non-six-prize wins were independently resolved from terminal-transition logs: rank1 seat0 opponent deckout at next draw (turn17; zero cards in deck, nine Pokemon in play), rank8 seat1 opponent lost its last in-play Pokemon in between-turns check (turn7; 6 to 5 candidate prizes). Both are legitimate engine terminals, but opponent choices are still developmental. Three other wins took six prizes. Rank24 and rank32 require stronger pilot and structural work. V10 remains a challenger, not evidence of target attainment.
