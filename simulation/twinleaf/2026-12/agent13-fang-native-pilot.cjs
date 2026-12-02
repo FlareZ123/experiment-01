@@ -265,7 +265,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false}={
         const scores=c=>c.name==='Buddy-Buddy Poffin'&&setupCount(p)<3?200:c.name==='Battle Compressor'&&!discarded(p,RAT)?190:c.name==='Boost Shake'&&turn<=2&&count(p,ZOR)?180:c.name==='Evosoda'&&turn>=3&&count(p,ZOR)?175:c.name==='Ultra Ball'&&needPokemon(p)?160:c.name==='Computer Search'?150:c.name==='VS Seeker'?90:10;
         const a=bestSet(pool,0,1,scores,x=>q.validate(x,s));if(a){audit.push({turn:s.turn,why:'tempo-mew-item',selected:a.map(c=>c.name)});return new ResolvePromptAction(q.id,a);}
       }
-      if(q.cards===p.deck&&q.message===GameMessage.CHOOSE_CARD_TO_HAND&&q.options.max<=3){
+      if(q.cards===p.deck&&(q.message===GameMessage.CHOOSE_CARD_TO_HAND||bonnetOnly&&pending?.kind==='arven'&&q.message===GameMessage.CHOOSE_ONE_ITEM_AND_ONE_TOOL_TO_HAND)&&q.options.max<=3){
         // Native validator knows exact card filters and mutually exclusive search classes.
         const eligible=pool.filter(c=>!q.options.blocked.includes(pool.indexOf(c)));
         const a=bestSet(eligible,q.options.min,q.options.max,c=>searchScore(s,p,c),x=>q.validate(x,s));
