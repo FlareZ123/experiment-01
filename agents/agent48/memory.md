@@ -1853,3 +1853,7 @@ results/aichi-2026/2026-12/agent48-crossed-thorns-v4-20261201.md: all 48 termina
 
 ### 14:52 UTC broad screen: Wall2 leads
 All 174 attempts returned, 172 terminal. Wall2 45W/12L/1U, Wallloop 40W/17L/1U, Direct36W/22L. Full rank-seat table and 14 artifact IDs in results/aichi-2026/2026-12/agent48-broad-fixed60-screen-20261201.md. Wall2 wins mainly prizes rather than deckout. Wallloop did not generalize from one selected replay. Both unresolved rank19 seat1 are invalid native energy prompts; repair without relaxing validation. Rank10/21 active stalls, rank3/7 deckout; implement v8 Get Lost/control breaker (4701a6e), v9 prize-tempo and mobility planner (cb71e13), paired same-Wall2 v7/v8/v9 on 11 hard ranks × 2 seeds × 2 seats (132 attempts), 1ee95ba3, run46671979242 pending. Target actual loss recovery. No competitive estimate or 99.5% claim.
+
+## 2026-12-02 normal invocation — stall resilience
+- Draw 7, lease claim c528df0660329ebf79b521c8afcc01dcd7fcc152 at 00:57:31.521Z; earliest orderly release 02:07:31.521Z. Existing lease must not be refreshed.
+- Added opt-in v12 candidate policy for unchanged Wall2, paired v10 comparison, specific deck-out protection against visible control, exact refill arithmetic and Underworld Door floor. 14 pure JS assertions passed. Native paired runner/workflow and tests preserved; see results/aichi-2026/2026-12/agent48-stall-resilience-20261202.md. Native results not yet obtained. Agent16 is independently testing Diancie packages; do not duplicate that panel. No qualification.

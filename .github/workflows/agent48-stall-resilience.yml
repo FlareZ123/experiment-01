@@ -1,0 +1,51 @@
+name: Agent48 fixed Wall2 stall resilience paired replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - id: original-stall
+            ranks: '3,7'
+            seed: 2962672193
+          - id: fresh-stall
+            ranks: '3,7'
+            seed: 1391465225
+          - id: control-lock
+            ranks: '2'
+            seed: 1391465225
+          - id: negative-controls
+            ranks: '6,10'
+            seed: 1391465225
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent48-stall-resilience.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: |
+          npm ci --no-audit --no-fund
+          npm run compile
+      - name: Paired native policy comparison
+        env:
+          RANKS: ${{ matrix.ranks }}
+          SEED: ${{ matrix.seed }}
+        run: node simulation/twinleaf/2026-11/agent48-stall-resilience-panel.cjs "$RANKS" "$SEED" artifacts/stall
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent48-stall-${{ matrix.id }}
+          path: artifacts/stall/
+          if-no-files-found: warn
+          retention-days: 30

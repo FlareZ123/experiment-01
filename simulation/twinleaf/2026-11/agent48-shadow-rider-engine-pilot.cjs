@@ -4,13 +4,14 @@
  * or Prize cards. Native validation and actual prompt restrictions apply.
  */
 const path=require('node:path');
+const {controlSeen,allowDoor}=require('./agent48-stall-resilience.cjs');
 const engine=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
 const V='Shadow Rider Calyrex V CRE',VMAX='Shadow Rider Calyrex VMAX CRE',WALL='Mimikyu PAL',
   RAD='Radiant Eternatus CRZ',MEW='Mew FCO',G='Gengar & Mimikyu-GX TEU',
   CLEF="Lillie's Clefairy ex JTG";
 const pokemon=s=>s?.getPokemonCard?.(),name=c=>c?.fullName;
 const isP=c=>c?.name==='Psychic Energy',nP=s=>(s?.energies?.cards??[]).filter(isP).length;
-function installEnginePilot(ai,seat,deckIds,{tempo=false}={}) {
+function installEnginePilot(ai,seat,deckIds,{tempo=false,stallResilience=false}={}) {
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,UseAbilityAction,RetreatAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -155,7 +156,7 @@ function installEnginePilot(ai,seat,deckIds,{tempo=false}={}) {
     }
     // Accelerate before manual attachment; native legality and markers
     // decide whether the particular VMAX may use its once-per-turn ability.
-    if(p.deck.cards.length>2&&p.hand.cards.some(isP)&&p.bench.some(s=>pokemon(s)?.cardType?.includes(CardType.PSYCHIC))){
+    if((!stallResilience||allowDoor({deck:p.deck.cards.length,control:controlSeen(state,p)}))&&p.deck.cards.length>2&&p.hand.cards.some(isP)&&p.bench.some(s=>pokemon(s)?.cardType?.includes(CardType.PSYCHIC))){
       for(const x of maxs){
         if(doorUsed(p,x.s))continue;
         const a=emit(state,new UseAbilityAction(id,'Underworld Door',x.t),'activate-underworld-door');
@@ -210,6 +211,7 @@ function installEnginePilot(ai,seat,deckIds,{tempo=false}={}) {
       const old=tactic.useTactic.bind(tactic);
       tactic.useTactic=function(state,p){const a=old(state,p);
         if(a?.name==='Underworld Door'){
+          if(stallResilience&&!allowDoor({deck:p.deck.cards.length,control:controlSeen(state,p)}))return undefined;
           const slot=a.target?.slot===SlotType.ACTIVE?p.active:p.bench[a.target?.index];
           if(doorUsed(p,slot))return undefined;
         }
