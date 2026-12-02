@@ -4,6 +4,10 @@ const {resolveManifest}=require('../resolve-field.cjs');
 const {runMatch}=require('../headless.cjs');
 const {installFangPilot}=require('./agent13-fang-native-pilot.cjs');
 const {installRegidragoPilot}=require('../2026-11/agent48-regidrago-native-pilot.cjs');
+const {installThornsPilot}=require('../2026-11/agent48-native-thorns-pilot-v4.cjs');
+const {installEnginePilot}=require('../2026-11/agent48-shadow-rider-engine-pilot.cjs');
+const {installAbsolWall}=require('../2026-11/agent48-absol-wall-pilot.cjs');
+const opponentPolicy=(rank,ai,seat,deckIds)=>[6,24,29].includes(rank)?installThornsPilot(ai,seat):rank===1?installEnginePilot(ai,seat,deckIds,{tempo:true,stallResilience:true,protectControl:true}):[8,11,16,22].includes(rank)?installAbsolWall(ai,seat,deckIds):[10,12,13,14,18,20,21,27,32].includes(rank)?installRegidragoPilot(ai,seat,deckIds):[];
 const root=path.resolve(__dirname,'../../..');
 const read=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
 const git=a=>cp.execFileSync('git',a,{cwd:root,encoding:'utf8'}).trim();
@@ -20,7 +24,7 @@ function resolve(deck,label){
   return d;
 }
 const rank=Number(process.argv[2]||10),seed=Number(process.argv[3]||580314927),cap=Number(process.argv[4]||450);
-if(![10,12,13,14,18,20,21,27,32].includes(rank)||!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff||!Number.isSafeInteger(cap)||cap<20||cap>900)throw Error('Invalid experiment parameters');
+if(!field.decks.some(d=>d.rank===rank)||!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff||!Number.isSafeInteger(cap)||cap<20||cap>900)throw Error('Invalid experiment parameters');
 const pin=git(['rev-parse','HEAD:vendor/twinleaf']);
 if(git(['-C','vendor/twinleaf','rev-parse','HEAD'])!==pin)throw Error('Wrong submodule checkout');
 const outDir='artifacts/agent13-fang-native';
@@ -45,7 +49,7 @@ try{
        snorlaxRetreatStartCorrection:true,hisuianHeavyBallPrizeShuffleCorrection:true,
        enforceVisiblePlayLockBothSeats:true,visiblePlayLockBasicBenchFallback:true,captureStartingBoard:true,
        captureDecisionTrace:true,capturePublicAttackTransitions:true,captureFinalPublicBoard:true,
-       onRootAgentsCreated:agents=>{if(fang)ownAudit=installFangPilot(agents[seat],seat,{phantom});opponentAudit=installRegidragoPilot(agents[1-seat],1-seat,b.cardIds);}
+       onRootAgentsCreated:agents=>{if(fang)ownAudit=installFangPilot(agents[seat],seat,{phantom});opponentAudit=opponentPolicy(rank,agents[1-seat],1-seat,b.cardIds);}
      });
      record={...record,finished:game.finished,endReason:game.endReason,winnerRaw:game.winner,turns:game.turns,actions:game.actions,firstTurnSlot:game.firstTurnSlot,prizesRemaining:game.prizesRemaining,attackTrace:game.attackTrace,finalPublicBoard:game.finalPublicBoard,ownAudit,opponentAudit};
      fs.writeFileSync(path.join(outDir,label+'.game.json'),JSON.stringify({...game,ownAudit,opponentAudit},null,2)+'\n');

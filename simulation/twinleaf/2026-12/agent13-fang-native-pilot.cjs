@@ -11,7 +11,7 @@ const GH='Guzma & Hala', TM='Technical Machine: Evolution', CAP='Ancient Booster
 const IGN='Ignition Energy', TAE='Triple Acceleration Energy', CAPE='Capture Energy', JET='Jet Energy';
 const TREE='Grand Tree', ART='Artazon', VALLEY='Dimension Valley';
 const EVO=new Map([[BASIC,RAT],[TRUB,GARB],['Machop','Machoke'],['Poochyena','Mightyena'],['Zorua','Zoroark']]);
-const REV='Reversal Energy',ZOR='Zorua',ZO='Zoroark',SHED='Shedinja',SLOW='Slowbro',MIGHT='Mightyena',MACH='Machoke',DITTO='Ditto Prism Star',LASER='Hypnotoxic Laser',KOGA="Koga's Trap",RANGER='Pokemon Ranger';
+const REV='Reversal Energy',ZOR='Zorua',ZO='Zoroark',SHED='Shedinja',SLOW='Slowbro',MIGHT='Mightyena',MACH='Machoke',DITTO='Ditto Prism Star',LASER='Hypnotoxic Laser',KOGA="Koga's Trap",RANGER='Pokémon Ranger';
 const payloads=[RAT,GARB,MACH,MIGHT,SHED,SLOW];
 const isFuel=c=>[IGN,TAE].includes(c?.name);
 const tools=s=>Array.isArray(s.tools)?s.tools:(s.tools?.cards??[]);
@@ -413,7 +413,7 @@ function installFangPilot(ai,seat,{phantom=false}={}){
       }
     }
     if(canSupport){
-      if(p.discard.cards.some(c=>[BASIC,RAT,TRUB,GARB,...(phantom?[ZOR,ZO]:[])].includes(c.name))&&(phantom?chassis(p)<2:(phantom?chassis(p)<2:stageCount(p,BASIC,RAT)<2))){
+      if(p.discard.cards.some(c=>[BASIC,RAT,TRUB,GARB,...(phantom?[ZOR,ZO]:[])].includes(c.name))&&(phantom?chassis(p)<2:stageCount(p,BASIC,RAT)<2)){
         const a=play(s,p,"Lana's Aid",'fang-recover-lines',board,{kind:'lana'});if(a)return a;
       }
       if(needPokemon(p)||!fuelInHand(p,o)){
@@ -446,7 +446,7 @@ function installFangPilot(ai,seat,{phantom=false}={}){
     // generic tactics can play it. Reserve that slot for a missing engine.
     if(a instanceof PlayCardAction&&free(p)>=0&&p.bench.filter(x=>!occupied(x)).length===1){
       const c=p.hand.cards[a.handIndex];
-      if(c?.superType===SuperType.POKEMON&&c.stage===Stage.BASIC&&prio(p,c.name)<40&&(!count(p,GARB)&&!count(p,TRUB)||stageCount(p,BASIC,RAT)<2)){
+      if(c?.superType===SuperType.POKEMON&&c.stage===Stage.BASIC&&prio(p,c.name)<40&&(!count(p,GARB)&&!count(p,TRUB)||(phantom?chassis(p)<2:stageCount(p,BASIC,RAT)<2))){
         const {PassTurnAction}=engine('game/store/actions/game-actions');
         const atk=valid(state,new AttackAction(id,'Ghost Eye'))?new AttackAction(id,'Ghost Eye'):null;
         return atk||new PassTurnAction(id);

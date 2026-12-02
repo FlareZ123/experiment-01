@@ -1,0 +1,2 @@
+# V9 first native attempt
+Run 46800254722 failed only at resolution: 59/60, Pokémon Ranger native class name has the accent (fullName is unaccented). Removed the incorrect alias and matched policy to native display name. No games claimed. Panel now selects existing Regidrago, Thorns, Shadow Rider, Absol development pilots by opponent list; unsupported archetypes use generic baseline and must be labelled as such. Next: rerun exact rank10 seed, then other matchups.
