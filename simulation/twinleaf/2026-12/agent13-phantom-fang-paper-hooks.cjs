@@ -60,6 +60,8 @@ function installPhantomFangPaperHooks({tempo=false}={}){
       const old=source.cards.filter(c=>c!==this);
       if(old.length)MOVE_CARDS(store,state,source,p.discard,{cards:old,sourceCard:this,sourceEffect:e});
       MOVE_CARDS(store,state,source,dest,{cards:[this],sourceCard:this,sourceEffect:e});
+      // Native tools occupy tools[] only; avoid double propagation from cards[].
+      const idx=dest.cards.indexOf(this);if(idx>=0)dest.cards.splice(idx,1);
       if(!dest.tools.includes(this))dest.tools.push(this);
       if(source.cards.length!==0)throw new Error('Vessel of Life did not vacate old slot');
       return state;

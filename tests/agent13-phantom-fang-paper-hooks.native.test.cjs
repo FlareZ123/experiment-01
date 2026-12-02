@@ -13,6 +13,9 @@ function fixture(){
   const p=new Player(),o=new Player();p.id=101;o.id=202;p.name='Phantom';o.name='Opponent';
   const {PokemonCardList}=load('game/store/state/pokemon-card-list');
   p.bench=Array.from({length:5},()=>new PokemonCardList());o.bench=Array.from({length:5},()=>new PokemonCardList());
+  const {CardList}=load('game/store/state/card-list');
+  // Empty prizes force native sudden death and collect every card off board.
+  for(const player of [p,o]){player.prizes=Array.from({length:6},()=>{const q=new CardList();q.cards.push(card('Psychic Energy SVE'));return q;});}
   const state=new State();state.players=[p,o];state.activePlayer=0;state.turn=5;state.phase=GamePhase.PLAYER_TURN;
   const store=new Store({onStateChange(){}});store.state=state;
   p.active.cards.push(card('Alolan Rattata SUM'));o.active.cards.push(card('Regidrago V SIT'));p.active.hp=p.active.getPokemonCard().hp;o.active.hp=o.active.getPokemonCard().hp;
@@ -46,7 +49,7 @@ test('Vessel of Life removes a transformed Shedinja from Bench and denies a priz
   slot.cards.push(shed);slot.damage=20;slot.hp=shed.hp;
   f.use(shed);f.resolve([p.active]);
   assert.equal(slot.cards.length,0);assert.equal(slot.damage,0);
-  assert.equal(p.active.tools.includes(shed),true);
+  assert.equal(p.active.tools.includes(shed),true);assert.equal(p.active.cards.includes(shed),false);
   assert.equal(p.active.getPokemonCard().name,'Alolan Rattata');
   const activeKO=new KnockOutEffect(p,p.active);
   store.reduceEffect(state,activeKO);assert.equal(activeKO.prizeCount,0);
