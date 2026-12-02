@@ -1,7 +1,7 @@
 'use strict';
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {bestSet,poisonEngine,basicPriority,axisBonus,hooded,counterEffectBlocked,ghostEyeWindow,mimikyuCanPayNext,ghAcceptablePayment,visibleControl,refillRemainder,donorLossValue,printedRemainingHp,darkWeakVmax}=require('../simulation/twinleaf/2026-12/agent13-fang-native-pilot.cjs');
+const {bestSet,poisonEngine,basicPriority,axisBonus,hooded,counterEffectBlocked,ghostEyeWindow,mimikyuCanPayNext,ghAcceptablePayment,visibleControl,refillRemainder,donorLossValue,printedRemainingHp,darkWeakVmax,shouldSpendExpiringFuel}=require('../simulation/twinleaf/2026-12/agent13-fang-native-pilot.cjs');
 test('search chooses a valid whole bundle, not invalid partial min',()=>{
  const pool=[{name:'a',v:10},{name:'b',v:9},{name:'c',v:8}];
  assert.deepEqual(bestSet(pool,2,2,x=>x.v,x=>x.length===2&&x[0]!==pool[0]),pool.slice(1));
@@ -85,4 +85,19 @@ test('poison extends exact Ghost Eye reach; unknown HP tools remain conservative
  assert.equal(darkWeakVmax(publicSlot('Shadow Rider Calyrex VMAX',320,0)),true);
  assert.equal(darkWeakVmax(publicSlot('Mew VMAX',310,0)),true);
  assert.equal(darkWeakVmax(publicSlot('Duraludon VMAX',330,0)),false);
+});
+
+test('expiring fuel is spent only on an active, currently useful line',()=>{
+ const rat={targetIsActive:true,turn:2,activeName:'Alolan Raticate',poisonReady:true,attackPaid:false};
+ assert.equal(shouldSpendExpiringFuel(rat),true);
+ assert.equal(shouldSpendExpiringFuel({...rat,targetIsActive:false}),false);
+ assert.equal(shouldSpendExpiringFuel({...rat,turn:1}),false);
+ assert.equal(shouldSpendExpiringFuel({...rat,poisonReady:false}),false);
+ assert.equal(shouldSpendExpiringFuel({...rat,poisonReady:false,splitFangReady:true}),true);
+ assert.equal(shouldSpendExpiringFuel({...rat,attackPaid:true}),false);
+ assert.equal(shouldSpendExpiringFuel({...rat,activeName:'Mimikyu'}),false);
+ assert.equal(shouldSpendExpiringFuel({...rat,activeName:'Bunnelby',opponentDeckSize:2}),true);
+ assert.equal(shouldSpendExpiringFuel({...rat,activeName:'Bunnelby',opponentDeckSize:3}),false);
+ assert.equal(shouldSpendExpiringFuel({...rat,activeName:'Girafarig',highValueDiscard:true}),true);
+ assert.equal(shouldSpendExpiringFuel({...rat,activeName:'Girafarig',highValueDiscard:false}),false);
 });

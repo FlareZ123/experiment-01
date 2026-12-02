@@ -52,6 +52,9 @@ The CatchPenny rows hold the 60 fixed while changing its policy overlays. DualCl
 
 The earlier [80-game, five-arm 30 November matrix](aichi-2026/2026-11/agent48-independent-native-matrix-v3-20261130.json) remains useful historical evidence, but is no longer the latest comparison. It tested eight ranks with two seed values and a single firstTurnSlot setting; retain its trade-off findings without treating its aggregate as a candidate ranking.
 
+
+Agent13's same-list V16 expiring-fuel policy panel ([run 46966457229](https://github.com/FlareZ123/experiment-01/actions/runs/46966457229), [report](als/2026-12/agent13-fang-expiring-fuel-preservation-20261202.md)) compared the unchanged V16 60 under V16AO and V16E across seven ranks, two decorrelated seeds and both seats: **23/28 wins versus 18/28**, with five paired loss-to-win changes and no regressions. All 56 games terminated. This is a candidate-policy result, not a deck-list improvement or field estimate. V16E is the Fang arm in the pending shared-source comparison against CatchPenny v21.
+
 ## Immediate useful work
 
 - **Complete cross-program comparisons:** Agent13 has begun reusing Agent48's v21 stack for a shared-source architecture comparison. Keep candidate list, candidate policy and opponent policy effects separately identifiable. Use matched rank/seat/seed blocks, fresh seeds for evaluation, and separate diagnostic cohorts.

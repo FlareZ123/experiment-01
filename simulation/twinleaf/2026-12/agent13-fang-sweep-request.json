@@ -1,8 +1,8 @@
 {
-  "variants": "v16ao,v16e",
-  "ranks": "1,10,14,18,21,24,32",
-  "seeds": "1898541237,3308861031",
+  "variants": "v16e,catchpenny21",
+  "ranks": "1,7,10,21,24,32",
+  "seeds": "615441221,2198268337",
   "cap": 400,
   "rankSeedMode": "decorrelated",
-  "reason": "Same exact V16 sixty: isolate preservation of expiring triple Energy on nonattacking/benched targets; fresh independent ranks and crossed seats."
+  "reason": "Shared candidate architecture/pilot comparison after the same-list V16 economy result: Fang V16E versus Agent48 CatchPenny v21 on identical authenticated source lists, rank-specific opponent pilots, engine, fresh decorrelated seeds and crossed seats. Candidate list and candidate pilot stay bundled; rank9 deferred until its tactical worker is native-integrated."
 }

@@ -16,6 +16,13 @@ const payloads=[RAT,GARB,MACH,MIGHT,SHED,SLOW];
 const lockStadium=n=>['Temple of Sinnoh','Silent Lab','Power Plant','Jamming Tower','Path to the Peak'].includes(n);
 const garbotoxin=x=>name(x)==='Garbodor'&&pokemon(x)?.powers?.some(a=>a.name==='Garbotoxin')&&tools(x).length>0;
 const isFuel=c=>[IGN,TAE].includes(c?.name);
+function shouldSpendExpiringFuel({targetIsActive=false,turn=0,activeName='',poisonReady=false,splitFangReady=false,attackPaid=false,opponentDeckSize=Infinity,highValueDiscard=false}={}){
+  if(!targetIsActive||!Number.isInteger(turn)||turn<2)return false;
+  if(activeName===RAT)return (poisonReady||splitFangReady)&&!attackPaid;
+  if(activeName==='Bunnelby')return opponentDeckSize<=2;
+  if(activeName==='Girafarig')return !!highValueDiscard;
+  return false;
+}
 const tools=s=>Array.isArray(s.tools)?s.tools:(s.tools?.cards??[]);
 const energies=s=>s.energies?.cards??[];
 const occupied=s=>!!pokemon(s);
@@ -835,10 +842,16 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
       // These resources expire at end of turn. Never preload a bench or
       // attach on turn one, and do not fund incidental attacks at the cost
       // of the deck's main KO engine. Explicit plan still handles a live TM.
-      const good=target===p.active&&state.turn>=2&&(
-        name(target)===RAT&&(poisonRoute(p,o,st)||splitFang(p,o,st))&&!attackPaid(state,p)||
-        name(target)==='Bunnelby'&&o.deck.cards.length<=2||
-        name(target)==='Girafarig'&&o.discard.cards.some(c=>donorLossValue(c,wantsMach(o),visibleControl(o))>=180));
+      const good=shouldSpendExpiringFuel({
+        targetIsActive:target===p.active,
+        turn:state.turn,
+        activeName:name(target),
+        poisonReady:target===p.active&&state.turn>=2&&name(target)===RAT&&poisonRoute(p,o,st),
+        splitFangReady:target===p.active&&state.turn>=2&&name(target)===RAT&&splitFang(p,o,st),
+        attackPaid:attackPaid(state,p),
+        opponentDeckSize:o.deck.cards.length,
+        highValueDiscard:name(target)==='Girafarig'&&o.discard.cards.some(c=>donorLossValue(c,wantsMach(o),visibleControl(o))>=180)
+      });
       if(!good){
         audit.push({turn:state.turn,why:'fang-preserve-expiring-fuel',card:c.name,target:name(target),active:name(p.active)});
         for(const attack of ['Ghost Eye','Gnaw','Chase Up','Get Lost','Rototiller','Wild Tackle']){
@@ -851,6 +864,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
             p.bench.findIndex(x=>name(x)===RAT&&ratUnits(x,p,o,st)<3)>=0?tgt(SlotType.BENCH,p.bench.findIndex(x=>name(x)===RAT&&ratUnits(x,p,o,st)<3)):null;
           if(t)for(const n of [CAPE,'Psychic Energy','Blend Energy GRPD',JET]){const next=play(state,p,n,'fang-economy-persistent',t);if(next)return next;}
         }
+        audit.push({turn:state.turn,why:'fang-economy-pass',card:c.name,target:name(target),active:name(p.active)});
         return new PassTurnAction(id);
       }
     }
