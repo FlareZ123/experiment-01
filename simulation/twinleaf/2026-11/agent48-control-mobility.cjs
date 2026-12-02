@@ -26,10 +26,27 @@ function controlItemEligible(c,hand){
 }
 function forestSealHost(c,validTags){return !!c&&Array.isArray(c.tags)&&c.tags.some(t=>validTags.includes(t));}
 function usefulStallAttack(e){return !!e&&e.damage>=70&&e.ready;}
+const packageResources=new Set(['Prime Catcher','Switch','Penny']);
+function mobilitySearchOrder({deck,hand,prizes,refillInDiscard=false,refillUnseen=[],held=[],unseen=[],payableHood=false,clearTool=false,gust=false,terminalGust=false,directSwitch=false,basicPickup=false,needEnergy=false}) {
+ const wanted=[],add=n=>{if(unseen.includes(n)&&!held.includes(n)&&!wanted.includes(n))wanted.push(n)};
+ // The refill route must include the search's one-card reduction in deck.
+ const refillDraw=Math.min(prizes,6),refillGain=hand-refillDraw-1;
+ const emergency=deck<=8&&refillGain>=2;
+ if(terminalGust){add('Prime Catcher');if(gust){add('Guzma');add('VS Seeker');}}
+ if(directSwitch){add('Switch');if(basicPickup)add('Penny');}
+ if(payableHood){if(clearTool)add('Field Blower');add('Stealthy Hood');}
+ if(emergency){if(refillInDiscard)add('VS Seeker');for(const n of refillUnseen)add(n);}
+ if(gust){add('Prime Catcher');add('Guzma');add('VS Seeker');}
+ if(clearTool)add('Field Blower');
+ add('Stealthy Hood');
+ if(needEnergy)add('Psychic Energy');
+ return wanted;
+}
+function v15Protected(c){return controlResourceProtected(c)||packageResources.has(c?.name)||c?.name==='Forest Seal Stone';}
 const path=require('node:path');
 const {controlSeen,refillChoice}=require('./agent48-stall-resilience.cjs');
 const engine=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
-function installControlMobility(ai,seat,{v14=false}={}){
+function installControlMobility(ai,seat,{v14=false,v15=false,deckIds=[]}={}){
  const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
  const {AttackAction,RetreatAction,UseAbilityAction}=engine('game/store/actions/game-actions');
  const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -40,7 +57,7 @@ function installControlMobility(ai,seat,{v14=false}={}){
  const {GamePhase}=engine('game/store/state/state');
  const {GameMessage}=engine('game/game-message');
  const {StateUtils}=engine('game/store/state-utils');
- const {CardType,CardTag,TrainerType}=engine('game/store/card/card-types');
+ const {CardType,CardTag,TrainerType,Stage}=engine('game/store/card/card-types');
  const original=ai.decodeNextAction.bind(ai),id=seat===0?101:202,audit=[];
  const card=s=>s?.getPokemonCard?.(),name=s=>card(s)?.fullName;
  const cards=x=>x?.cards??[],nP=s=>cards(s?.energies).filter(c=>c.name==='Psychic Energy').length;
@@ -57,6 +74,11 @@ function installControlMobility(ai,seat,{v14=false}={}){
  const prizes=x=>/Pok. Doll|Robo Substitute/.test(card(x)?.name??'')?0:/VMAX|^Mega .* ex$| & /.test(card(x)?.name??'')?3:/(?: VSTAR| V|-GX| GX| ex|-EX)$/.test(card(x)?.name??'')?2:1;
  const validVTags=[CardTag.POKEMON_V,CardTag.POKEMON_VMAX,CardTag.POKEMON_VSTAR,CardTag.POKEMON_VUNION].filter(x=>x!==undefined);
  const host=x=>forestSealHost(card(x),validVTags);
+ const knownUnseen=(p,n)=>{
+  const total=deckIds.filter(x=>x===n||x.startsWith(n+' ')).length;
+  const visible=new Set([...cards(p.hand),...cards(p.discard),...cards(p.lostzone),...cards(p.stadium),...cards(p.supporter),...own(p).flatMap(x=>[...cards(x),...cards(x.energies),...toolCards(x)])]);
+  return total>Array.from(visible).filter(x=>x?.name===n).length;
+ };
  const ownTargets=p=>[{x:p.active,t:tgt(SlotType.ACTIVE)},...p.bench.map((x,i)=>({x,t:tgt(SlotType.BENCH,i)}))].filter(r=>card(r.x));
  const lockTarget=x=>['Snorlax PGO','Galarian Stunfisk SSH','Wobbuffet PHF','Vileplume AOR','Stoutland BCR'].includes(name(x));
  let turn=-1,pending=null,lastRoot=null,failed=new Set();
@@ -106,6 +128,24 @@ function installControlMobility(ai,seat,{v14=false}={}){
    }
    if(q.validate([],s))return new ResolvePromptAction(q.id,[]);
   }
+  if(v15&&pending?.kind==='arven-mobility'&&q instanceof ChooseCardsPrompt&&q.cards===p.deck&&q.message===GameMessage.CHOOSE_ONE_ITEM_AND_ONE_TOOL_TO_HAND){
+   const item=pending.wanted.map(n=>cards(q.cards).find(c=>c.name===n&&c.trainerType===TrainerType.ITEM&&q.validate([c],s))).find(Boolean);
+   const tool=['Stealthy Hood','Forest Seal Stone','Float Stone'].map(n=>cards(q.cards).find(c=>c.name===n&&c.trainerType===TrainerType.TOOL&&q.validate(item?[item,c]:[c],s))).find(Boolean);
+   const selected=[item,tool].filter(Boolean);pending=null;
+   if(q.validate(selected,s)){audit.push({turn:s.turn,why:'control-arven-mobility-selection',cards:selected.map(c=>c.name)});return new ResolvePromptAction(q.id,selected);}
+  }
+  if(v15&&pending?.kind==='direct-switch'&&q instanceof ChoosePokemonPrompt&&q.playerType===PlayerType.BOTTOM_PLAYER&&q.slots.includes(SlotType.BENCH)&&q.message===GameMessage.CHOOSE_POKEMON_TO_SWITCH){
+   const x=p.bench[pending.ownIndex];if(x&&q.validate([x],s)){pending=null;return new ResolvePromptAction(q.id,[x]);}
+  }
+  if(v15&&pending?.kind==='penny'&&q instanceof ChoosePokemonPrompt&&q.playerType===PlayerType.BOTTOM_PLAYER){
+   if(q.message===GameMessage.CHOOSE_POKEMON_TO_PICK_UP&&q.slots.includes(SlotType.ACTIVE)&&card(p.active)?.stage===Stage.BASIC&&q.validate([p.active],s))return new ResolvePromptAction(q.id,[p.active]);
+   if(q.message===GameMessage.CHOOSE_NEW_ACTIVE_POKEMON&&q.slots.includes(SlotType.BENCH)){
+    const x=p.bench[pending.ownIndex];if(x&&q.validate([x],s)){pending=null;return new ResolvePromptAction(q.id,[x]);}
+   }
+  }
+  if(v15&&pending?.kind==='recover-penny'&&q instanceof ChooseCardsPrompt&&q.cards===p.discard&&q.message===GameMessage.CHOOSE_CARD_TO_HAND){
+   const c=cards(q.cards).find(c=>c.name==='Penny'&&q.validate([c],s));pending=null;if(c)return new ResolvePromptAction(q.id,[c]);
+  }
   if(pending?.kind==='lele'){
    if(q instanceof ConfirmPrompt&&q.message===GameMessage.WANT_TO_USE_ABILITY){audit.push({turn:s.turn,why:'control-wonder-tag-confirm'});return new ResolvePromptAction(q.id,true);}
    if(q instanceof ChooseCardsPrompt&&q.cards===p.deck&&q.message===GameMessage.CHOOSE_CARD_TO_HAND){
@@ -132,7 +172,7 @@ function installControlMobility(ai,seat,{v14=false}={}){
    }
   }
   if(controlSeen(s,p)&&lastRoot==='Mysterious Treasure'&&q instanceof ChooseCardsPrompt&&q.cards===p.hand&&q.message===GameMessage.CHOOSE_CARD_TO_DISCARD&&q.options.min===1&&q.options.max===1){
-   const c=cards(p.hand).filter(c=>!controlResourceProtected(c)&&q.validate([c],s)).sort((a,b)=>discardPriority(b,cards(p.hand))-discardPriority(a,cards(p.hand)))[0];
+   const c=cards(p.hand).filter(c=>!(v15?v15Protected(c):controlResourceProtected(c))&&q.validate([c],s)).sort((a,b)=>discardPriority(b,cards(p.hand))-discardPriority(a,cards(p.hand)))[0];
    if(c){audit.push({turn:s.turn,why:'control-safe-discard',card:c.name});return new ResolvePromptAction(q.id,[c]);}
   }
  }
@@ -144,11 +184,16 @@ function installControlMobility(ai,seat,{v14=false}={}){
   if(v14&&tactic.constructor.name==='PlayTrainerTactic')tactic.useTactic=function(s,p){
    if(!controlSeen(s,p))return old(s,p);
    let best=tactic.getStateScore(s,p.id),chosen;
-   for(const c of cards(p.hand).filter(c=>c.trainerType===TrainerType.ITEM&&controlItemEligible(c,cards(p.hand)))){
+   for(const c of cards(p.hand).filter(c=>c.trainerType===TrainerType.ITEM&&controlItemEligible(c,cards(p.hand))&&(!v15||!packageResources.has(c.name))&&(!v15||c.name!=='Mysterious Treasure'||cards(p.hand).some(x=>x!==c&&!v15Protected(x))))){
     const a=new PlayCardAction(p.id,p.hand.cards.indexOf(c),board),score=tactic.evaluateAction(s,p.id,a);
     if(score!==undefined&&score>best){best=score;chosen=a;}
    }
    return chosen;
+  };
+  if(v15&&tactic.constructor.name==='PlaySupporterTactic')tactic.useTactic=function(s,p){
+   const a=old(s,p);if(!a||!controlSeen(s,p))return a;
+   if(cards(p.hand)[a.handIndex]?.name==='Penny')return undefined;
+   return a;
   };
   if(v14&&tactic.constructor.name==='AttachToolTactic')tactic.useTactic=function(s,p){
    const a=old(s,p);if(!a||!controlSeen(s,p))return a;
@@ -199,6 +244,30 @@ function installControlMobility(ai,seat,{v14=false}={}){
    const a=emit(s,new PlayCardAction(id,p.hand.cards.indexOf(f),r.t),'control-attach-forest-for-alchemy',{host:name(r.x),wanted});if(a)return a;
   }
  }
+ function directMobility(s,p,o,bench,{terminalOnly=false}={}){
+  if(!v15)return;
+  const active=ready(s,p,o.active).find(r=>r.i===-1),g=gustPlan(s,p);
+  if(g&&(!active||prizes(o.bench[g.oppIndex])>prizes(o.active))&&(!terminalOnly||prizes(o.bench[g.oppIndex])>=nPrizes(p))&&!p.cannotPlayItemCards){
+   const a=play(s,p,'Prime Catcher','control-prime-catcher-ko',board,{attack:g.attack,oppIndex:g.oppIndex,ownIndex:g.ownIndex});
+   if(a){pending={kind:'gust',...g};return a;}
+  }
+  if(!active&&bench&&(!terminalOnly||prizes(o.active)>=nPrizes(p))){
+   // First try ordinary retreat; spend the direct switching resource only
+   // when the engine rejects the normal line.
+   if(p.retreatedTurn!==s.turn){const a=emit(s,new RetreatAction(id,bench.i),'control-package-retreat',{to:name(bench.x)});if(a)return a;}
+   if(!p.cannotPlayItemCards){
+    const a=play(s,p,'Switch','control-direct-switch',board,{to:name(bench.x)});
+    if(a){pending={kind:'direct-switch',ownIndex:bench.i};return a;}
+   }
+   if(support(s,p)&&card(p.active)?.stage===Stage.BASIC){
+    const a=play(s,p,'Penny','control-penny-remove-trap',board,{to:name(bench.x),from:name(p.active)});
+    if(a){pending={kind:'penny',ownIndex:bench.i};return a;}
+    if(!get(p,'Penny')&&!p.cannotPlayItemCards&&cards(p.discard).some(c=>c.name==='Penny')&&!refillAvailable(p)){
+     const q=play(s,p,'VS Seeker','control-recover-penny');if(q){pending={kind:'recover-penny'};return q;}
+    }
+   }
+  }
+ }
  function v14StallPlan(s,p,o,bench){
   if(!v14||s.turn<6||name(o.active)!=='Snorlax PGO')return;
   const act=estimate(s,p,p.active,o.active),available=get(p,'Psychic Energy'),remaining=cards(p.deck).length;
@@ -219,7 +288,7 @@ function installControlMobility(ai,seat,{v14=false}={}){
   }
   // Existing v13 already attempted all immediately legal funded pivots
   // and Guzma. Search for the missing link only when a route is visible.
-  const g=gustPlan(s,p),wanted=[];
+  const g=gustPlan(s,p);let wanted=[];
   const add=n=>{if(!get(p,n)&&!wanted.includes(n))wanted.push(n)};
   if(support(s,p)&&g){
    if(cards(p.discard).some(c=>c.name==='Guzma'))add('VS Seeker');else add('Guzma');
@@ -234,6 +303,19 @@ function installControlMobility(ai,seat,{v14=false}={}){
    for(const n of ["Lillie's Determination",'Iono'])if(!cards(p.discard).some(c=>c.name===n))add(n);
    if(cards(p.discard).some(c=>["Lillie's Determination",'Iono'].includes(c.name)))add('VS Seeker');
   }
+  if(v15){
+   const remaining=cards(p.deck).length,held=cards(p.hand).map(c=>c.name),discard=cards(p.discard).map(c=>c.name);
+   const resources=['Prime Catcher','Switch','Penny','Guzma','VS Seeker','Field Blower','Stealthy Hood','Psychic Energy','Iono',"Lillie's Determination"];
+   const unseen=resources.filter(n=>knownUnseen(p,n));
+   const retreat=(card(p.active)?.retreat??[]).length;
+   const latias=card(p.active)?.stage===Stage.BASIC&&own(p).some(x=>name(x)==='Latias ex SSP');
+   const jam=hasTool(o.active,'Tool Jammer'),ownTool=toolCards(p.active).length>0&&!hasTool(p.active,'Stealthy Hood');
+   const payableHood=!!bench&&!jam&&!ownTool&&(latias||retreat===0||cards(p.active.energies).length>=retreat||!!available&&p.energyPlayedTurn<s.turn&&cards(p.active.energies).length+1>=retreat);
+   wanted=mobilitySearchOrder({deck:remaining,hand:held.length,prizes:nPrizes(p),refillInDiscard:discard.some(n=>n==='Iono'||n==="Lillie's Determination"),refillUnseen:['Iono',"Lillie's Determination"].filter(n=>unseen.includes(n)),held,unseen,payableHood,clearTool:jam||ownTool,gust:!!g,terminalGust:!!g&&prizes(o.bench[g.oppIndex])>=nPrizes(p),directSwitch:!!bench&&!p.cannotPlayItemCards,basicPickup:card(p.active)?.stage===Stage.BASIC&&support(s,p),needEnergy:!!act&&act.damage>=70&&!act.ready&&p.energyPlayedTurn<s.turn&&!available});
+   if(!p.cannotPlayItemCards&&support(s,p)&&remaining>5&&bench&&wanted.some(n=>['Switch','Prime Catcher','Field Blower'].includes(n))&&!refillAvailable(p)){
+    const a=play(s,p,'Arven','control-arven-mobility',board,{wanted});if(a){pending={kind:'arven-mobility',wanted};return a;}
+   }
+  }
   const a=alchemy(s,p,wanted);if(a)return a;
   // Do not decline a real 70-counter attack just because the generic
   // tempo score threshold is 80. The candidate must eventually attack.
@@ -245,7 +327,8 @@ function installControlMobility(ai,seat,{v14=false}={}){
   const o=other(s,p),active=ready(s,p,o.active).find(r=>r.i===-1),bench=ready(s,p,o.active,true)[0];
   if(active&&prizes(o.active)>=nPrizes(p)){const a=emit(s,new AttackAction(id,active.est.attack),'control-terminal-attack');if(a)return a;}
   // Protect an imminent positive deck refill from spending its Supporter.
-  if(cards(p.deck).length<=5&&support(s,p)&&refillAvailable(p))return;
+  if(v15){const a=directMobility(s,p,o,bench,{terminalOnly:cards(p.deck).length<=8&&!!refillAvailable(p)});if(a)return a;}
+  if(cards(p.deck).length<=(v15?8:5)&&support(s,p)&&refillAvailable(p))return;
   if(!active&&bench){
    const i=bench.i;
    if(p.retreatedTurn!==s.turn){const a=emit(s,new RetreatAction(id,i),'control-funded-pivot',{to:name(bench.x),attack:bench.est.attack});if(a)return a;}
@@ -284,10 +367,11 @@ function installControlMobility(ai,seat,{v14=false}={}){
   if(s.prompts.some(x=>x.result===undefined)||s.phase!==GamePhase.PLAYER_TURN||s.players[s.activePlayer]?.id!==id)return original(s);
   if(turn!==s.turn){turn=s.turn;failed=new Set();}
   pending=null;
-  const a=(controlSeen(s,p)?plan(s,p):undefined)||original(s);
+  const o=other(s,p),seen=controlSeen(s,p);
+  const a=(seen?plan(s,p):v15?directMobility(s,p,o,ready(s,p,o.active,true)[0],{terminalOnly:true}):undefined)||original(s);
   if(a?.constructor.name==='PlayCardAction')lastRoot=cards(p.hand)[a.handIndex]?.name;else lastRoot=null;
   return a;
  };
  return audit;
 }
-module.exports={installControlMobility,toolCards,controlResourceProtected,discardPriority,controlAttackEstimate,controlItemEligible,forestSealHost,usefulStallAttack};
+module.exports={installControlMobility,toolCards,controlResourceProtected,discardPriority,controlAttackEstimate,controlItemEligible,forestSealHost,usefulStallAttack,mobilitySearchOrder,v15Protected};

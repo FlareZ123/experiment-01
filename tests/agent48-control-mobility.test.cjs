@@ -50,3 +50,18 @@ test('a funded Ghost Eye can advance through a 150-HP Snorlax even without immed
  assert.equal(r.ko,false);assert.equal(usefulStallAttack(r),true);
  assert.equal(usefulStallAttack({...r,ready:false}),false);
 });
+
+test('v15 chooses durable paid Hood or direct switch before one-shot gust',()=>{
+ const {mobilitySearchOrder}=require('../simulation/twinleaf/2026-11/agent48-control-mobility.cjs');
+ const x={deck:8,hand:7,prizes:4,refillInDiscard:true,unseen:['VS Seeker','Stealthy Hood','Guzma'],gust:true};
+ assert.equal(mobilitySearchOrder(x)[0],'VS Seeker');
+ assert.deepEqual(mobilitySearchOrder({...x,payableHood:true}).slice(0,2),['Stealthy Hood','VS Seeker']);
+ assert.equal(mobilitySearchOrder({...x,directSwitch:true,unseen:[...x.unseen,'Switch']})[0],'Switch');
+});
+test('v15 will not seek a fully observed exhausted card and protects package',()=>{
+ const {mobilitySearchOrder,v15Protected}=require('../simulation/twinleaf/2026-11/agent48-control-mobility.cjs');
+ assert.deepEqual(mobilitySearchOrder({deck:9,hand:4,prizes:4,unseen:[],gust:true}),[]);
+ assert.equal(v15Protected({name:'Prime Catcher'}),true);
+ assert.equal(v15Protected({name:'Penny'}),true);
+ assert.equal(v15Protected({name:'Switch'}),true);
+});

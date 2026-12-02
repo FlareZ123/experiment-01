@@ -1,0 +1,47 @@
+name: Agent48 Wall2 two-card mobility packages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent48-mobility-package.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {rank: 3, seed: 1391465225, source: generic}
+          - {rank: 7, seed: 1391465225, source: generic}
+          - {rank: 3, seed: 651506952, source: specialized}
+          - {rank: 7, seed: 651506952, source: specialized}
+          - {rank: 2, seed: 651506952, source: generic}
+          - {rank: 6, seed: 651506952, source: specialized}
+          - {rank: 10, seed: 651506952, source: specialized}
+          - {rank: 15, seed: 651506952, source: generic}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent48-control-mobility.test.cjs tests/agent48-native-stall-opponent.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Paired seats, exact unchanged source 60
+        run: |
+          for seat in 0 1; do
+            node simulation/twinleaf/2026-11/agent48-mobility-package-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} "$seat" "artifacts/package/seat-$seat" ${{ matrix.source }}
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: package-${{ matrix.rank }}-${{ matrix.seed }}-${{ matrix.source }}
+          path: artifacts/package
+          retention-days: 30
