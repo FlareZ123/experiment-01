@@ -12,6 +12,38 @@ const {installThornsPilot}=require('../2026-11/agent48-native-thorns-pilot-v4.cj
 const {installEnginePilot}=require('../2026-11/agent48-shadow-rider-engine-pilot.cjs');
 const {installStallOpponent}=require('../2026-11/agent48-native-stall-opponent.cjs');
 const {installAbsolWall}=require('../2026-11/agent48-absol-wall-pilot.cjs');
+const {installOpeningPressurePolicy}=require('../2026-11/agent48-opening-pressure-v3.cjs');
+const {installWallEndurancePilot}=require('../2026-11/agent48-wall-endurance-pilot.cjs');
+const {installWallClosurePilot}=require('../2026-11/agent48-wall-closure-pilot.cjs');
+const {installWallClosureV7}=require('../2026-11/agent48-wall-closure-v7.cjs');
+const {installControlBreakPilot}=require('../2026-11/agent48-control-break-pilot.cjs');
+const {installPrizeTempoPilot}=require('../2026-11/agent48-prize-tempo-pilot.cjs');
+const {installStallResilience}=require('../2026-11/agent48-stall-resilience.cjs');
+const {installControlMobility}=require('../2026-11/agent48-control-mobility.cjs');
+const {installConnectorConversionV16}=require('../2026-11/agent48-connector-conversion-v16.cjs');
+const {installRegidragoTempoV17}=require('../2026-11/agent48-regidrago-tempo-v17.cjs');
+const {installWallRecursionV18}=require('../2026-11/agent48-wall-recursion-v18.cjs');
+const {installWallEscapeV20}=require('../2026-11/agent48-wall-escape-v20.cjs');
+// Same complete candidate wrapper stack as Agent48's combined-v21 runner.
+// Opponent policy and engine flags are shared with Fang in this comparator.
+function installWallV21(ai,seat,ids){
+ const audits=[
+ installOpeningPressurePolicy(ai,seat,ids,{protectControl:true}),
+ installEnginePilot(ai,seat,ids,{tempo:true,stallResilience:true,protectControl:true,regidragoTempoV17:true,radiantGateSearch:false}),
+ installWallEndurancePilot(ai,seat),
+ installWallClosurePilot(ai,seat,ids),
+ installWallClosureV7(ai,seat,ids),
+ installControlBreakPilot(ai,seat,ids,{deferDenial:true}),
+ installPrizeTempoPilot(ai,seat,ids,{singleDoorPath:true,protectControl:true,regidragoTempoV17:true}),
+ installStallResilience(ai,seat),
+ installControlMobility(ai,seat,{v14:true,v15:true,deckIds:ids}),
+ installConnectorConversionV16(ai,seat),
+ installRegidragoTempoV17(ai,seat,{v19:true,v22:false,v24:false}),
+ installWallRecursionV18(ai,seat),
+ installWallEscapeV20(ai,seat)];
+ // Arrays are populated during play; expose them at serialization time.
+ return audits;
+}
 const root=path.resolve(__dirname,'../../..');
 const read=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
 const git=a=>cp.execFileSync('git',a,{cwd:root,encoding:'utf8'}).trim();
@@ -19,6 +51,8 @@ const field=read('results/aichi-2026/full-decklists.json');
 const args=process.argv.slice(2);
 const variants=(args[0]||'v8,v9').split(',');
 const arms={
+ catchpenny21:{absoluteFile:'results/aichi-2026/2026-12/agent48-wall2-catcher-penny-v1.json',wallV21:true},
+ dualclef21:{absoluteFile:'results/aichi-2026/2026-12/agent48-dual-clefairy-boss-v1.json',wallV21:true},
  v8:{file:'direct-mirage-wall-v8-fang-60.json'},
  v8r:{file:'direct-mirage-wall-v8-fang-60.json',directAware:true},
  v8t:{file:'direct-mirage-wall-v8-fang-60.json',directAware:true,directTempo:true},
@@ -66,7 +100,7 @@ function opponentPolicy(rank){
 }
 const decks=new Map();
 for(const variant of variants){
- try{decks.set(variant,resolve(read('results/decks/2026-12/agent13/'+arms[variant].file),variant));}
+ try{decks.set(variant,resolve(read(arms[variant].absoluteFile||'results/decks/2026-12/agent13/'+arms[variant].file),variant));}
  catch(e){result.outcomes.push({variant,resolutionError:String(e)});}
 }
 for(const rank of ranks){
@@ -91,8 +125,9 @@ for(const rank of ranks){
     hisuianHeavyBallPrizeShuffleCorrection:true,distinctAttachTargetsCorrection:true,enforceVisiblePlayLockBothSeats:true,visiblePlayLockBasicBenchFallback:true,
     captureStartingBoard:true,captureDecisionTrace:true,capturePublicAttackTransitions:true,captureFinalPublicBoard:true,
     captureFullStateTrace:full,fullStateTraceLimits:{maxSteps:cap,maxDepth:8,maxNodes:50000},
-    onRootAgentsCreated:agents=>{ownAudit=installFangPilot(agents[seat],seat,arms[variant]);opponentAudit=policy.install(agents[1-seat],1-seat,opp.cardIds);}
+    onRootAgentsCreated:agents=>{ownAudit=arms[variant].wallV21?installWallV21(agents[seat],seat,own.cardIds):installFangPilot(agents[seat],seat,arms[variant]);opponentAudit=policy.install(agents[1-seat],1-seat,opp.cardIds);}
    });
+   if(arms[variant].wallV21)ownAudit=ownAudit.flatMap(a=>Array.isArray(a)?a:[]);
    const ownAttacks=game.attackTrace.filter(x=>x.seat===seat);
    row={...row,finished:game.finished,endReason:game.endReason,winnerRaw:game.winner,win:game.finished&&game.winner===seat,
      turns:game.turns,actions:game.actions,firstTurnSlot:game.firstTurnSlot,prizesRemaining:game.prizesRemaining,
