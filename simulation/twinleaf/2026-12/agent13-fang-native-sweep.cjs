@@ -19,7 +19,7 @@ const args=process.argv.slice(2);
 const variants=(args[0]||'v8,v9').split(',');
 const ranks=args[1]==='known'||!args[1]?field.decks.map(x=>x.rank):args[1].split(',').map(Number);
 const seeds=(args[2]||'580314927').split(',').map(Number),cap=Number(args[3]||350);
-if(!variants.length||variants.length>2||variants.some(x=>!['v8','v9','v10'].includes(x))||
+if(!variants.length||variants.length>2||variants.some(x=>!['v8','v9','v10','v11'].includes(x))||
    ranks.some(x=>!field.decks.some(d=>d.rank===x))||new Set(ranks).size!==ranks.length||
    !seeds.length||seeds.length>4||seeds.some(x=>!Number.isSafeInteger(x)||x<0||x>0xffffffff)||
    ranks.length*seeds.length*variants.length*2>120||!Number.isSafeInteger(cap)||cap<20||cap>900)
@@ -43,7 +43,7 @@ function opponentPolicy(rank){
 }
 const decks=new Map();
 for(const variant of variants){
- try{decks.set(variant,resolve(read('results/decks/2026-12/agent13/'+(variant==='v10'?'direct-mirage-wall-v10-tempo-fang-60.json':variant==='v9'?'direct-mirage-wall-v9-phantom-fang-60.json':'direct-mirage-wall-v8-fang-60.json')),variant));}
+ try{decks.set(variant,resolve(read('results/decks/2026-12/agent13/'+(variant==='v11'?'direct-mirage-wall-v11-bonnet-fang-60.json':variant==='v10'?'direct-mirage-wall-v10-tempo-fang-60.json':variant==='v9'?'direct-mirage-wall-v9-phantom-fang-60.json':'direct-mirage-wall-v8-fang-60.json')),variant));}
  catch(e){result.outcomes.push({variant,resolutionError:String(e)});}
 }
 for(const rank of ranks){
@@ -54,7 +54,7 @@ for(const rank of ranks){
   const label=variant+'-r'+rank+'-s'+seed+'-seat'+seat;
   let ownAudit=[],opponentAudit=[],restore=()=>{},row={label,variant,rank,archetype:source.archetype,seed,seat,opponentPolicy:policy.label};
   try{
-   if(variant!=='v8')restore=installPhantomFangPaperHooks({tempo:variant==='v10'});
+   if(variant!=='v8')restore=installPhantomFangPaperHooks({tempo:variant==='v10'||variant==='v11'});
    // Full synthetic trace on one focal game per variant; smaller auditable
    // root/decision/public transitions on the rest to control artifact size.
    const full=rank===10&&seed===seeds[0]&&seat===0;
@@ -67,7 +67,7 @@ for(const rank of ranks){
     hisuianHeavyBallPrizeShuffleCorrection:true,enforceVisiblePlayLockBothSeats:true,visiblePlayLockBasicBenchFallback:true,
     captureStartingBoard:true,captureDecisionTrace:true,capturePublicAttackTransitions:true,captureFinalPublicBoard:true,
     captureFullStateTrace:full,fullStateTraceLimits:{maxSteps:cap,maxDepth:8,maxNodes:50000},
-    onRootAgentsCreated:agents=>{ownAudit=installFangPilot(agents[seat],seat,{phantom:variant!=='v8',tempo:variant==='v10'});opponentAudit=policy.install(agents[1-seat],1-seat,opp.cardIds);}
+    onRootAgentsCreated:agents=>{ownAudit=installFangPilot(agents[seat],seat,{phantom:variant==='v9'||variant==='v10',tempo:variant==='v10'||variant==='v11',bonnetOnly:variant==='v11'});opponentAudit=policy.install(agents[1-seat],1-seat,opp.cardIds);}
    });
    const ownAttacks=game.attackTrace.filter(x=>x.seat===seat);
    row={...row,finished:game.finished,endReason:game.endReason,winnerRaw:game.winner,win:game.finished&&game.winner===seat,
