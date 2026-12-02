@@ -23,7 +23,10 @@ function apexFunding(names,temple=false){
 }
 function prizeValue(s){const n=name(s);return /VMAX|Mega | & /.test(n)?3:/ VSTAR$| V$|-GX$| ex$|-EX$/.test(n)?2:1;}
 function pickApexScore({attack,damage=0,targetHP=280,targetPrizes=2,remainingPrizes=6,wall=false,benchPrizes=0,ownGX=false,ownHP=280,opponentAttackThreat=180,basicTarget=false,opponentHand=5}){
-  const ko=!wall&&damage>=targetHP?targetPrizes:0;
+  // Shred explicitly ignores effects on the defending Pokemon, including Safeguard.
+  const blocked=wall&&attack!=='Shred';
+  if(attack==='Timeless-GX'&&ownGX)return -10000;
+  const ko=!blocked&&damage>=targetHP?targetPrizes:0;
   const total=ko+benchPrizes;
   if(total>=remainingPrizes)return 10000+total*100;
   if(attack==='Timeless-GX')return ownGX?-10000:5000+100*total;
@@ -34,7 +37,7 @@ function pickApexScore({attack,damage=0,targetHP=280,targetPrizes=2,remainingPri
   if(attack==='Dominating Echo')return 300*total+(wall?0:damage)+60;
   if(attack==='Kaiser Tackle')return 300*total+(wall?0:damage)-(ownHP<=60?500:35);
   if(attack==='Overclock')return opponentHand>=4?40:60;
-  return 300*total+(wall?0:damage);
+  return 300*total+(blocked?0:damage);
 }
 function installRegidragoPilot(ai,seat,deckIds){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
@@ -230,7 +233,7 @@ function installRegidragoPilot(ai,seat,deckIds){
     // blocks direct damage, keep improving the answer unless useful bench
     // counter placement or Timeless is already available.
     if(s.turn>=2&&name(act)===STAR&&power(s,act).ready&&need>0){
-      const useful=!wall(o.active)||(!p.usedGX&&distinctDonors(p).has('Dialga-GX'))||(distinctDonors(p).has('Dragapult ex')&&o.bench.some(occupied));
+      const useful=!wall(o.active)||distinctDonors(p).has('Dialga-GX')||(distinctDonors(p).has('Dragapult ex')&&o.bench.some(occupied));
       if(useful){const a=emit(s,new AttackAction(id,'Apex Dragon'),'drago-funded-apex');if(a)return a;}
     }
     if(s.turn>=2&&name(act)===LELE&&antiWall){const a=emit(s,new AttackAction(id,'Energy Drive'),'drago-wall-answer-attack');if(a)return a;}
