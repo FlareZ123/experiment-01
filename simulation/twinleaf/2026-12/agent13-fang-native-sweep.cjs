@@ -20,10 +20,12 @@ const variants=(args[0]||'v8,v9').split(',');
 const arms={
  v8:{file:'direct-mirage-wall-v8-fang-60.json'},
  v8r:{file:'direct-mirage-wall-v8-fang-60.json',directAware:true},
+ v8t:{file:'direct-mirage-wall-v8-fang-60.json',directAware:true,directTempo:true},
  v9:{file:'direct-mirage-wall-v9-phantom-fang-60.json',phantom:true},
  v10:{file:'direct-mirage-wall-v10-tempo-fang-60.json',phantom:true,tempo:true},
  v11:{file:'direct-mirage-wall-v11-bonnet-fang-60.json',tempo:true,bonnetOnly:true},
- v12:{file:'direct-fang-v12-rescue-60.json',directAware:true}
+ v12:{file:'direct-fang-v12-rescue-60.json',directAware:true},
+ v12t:{file:'direct-fang-v12-rescue-60.json',directAware:true,directTempo:true}
 };
 const ranks=args[1]==='known'||!args[1]?field.decks.map(x=>x.rank):args[1].split(',').map(Number);
 const seeds=(args[2]||'580314927').split(',').map(Number),cap=Number(args[3]||350);
@@ -65,14 +67,14 @@ for(const rank of ranks){
    if(arms[variant].phantom||arms[variant].bonnetOnly)restore=installPhantomFangPaperHooks({tempo:!!arms[variant].tempo});
    // Full synthetic trace on one focal game per variant; smaller auditable
    // root/decision/public transitions on the rest to control artifact size.
-   const full=(rank===10||rank===32&&arms[variant].directAware)&&seed===seeds[0]&&seat===0;
+   const full=seed===seeds[0]&&((rank===10&&seat===0)||(rank===32&&arms[variant].directAware));
    const game=runMatch({deckA:seat===0?own.cardIds:opp.cardIds,deckB:seat===0?opp.cardIds:own.cardIds,
     seed,maxActions:cap,label,strictPromptValidation:true,supporterDecisionCorrection:true,
     forestSealSearchCorrection:true,battleCompressorPositiveSelectionCorrection:true,grandTreeFirstTurnCorrection:true,doubleDragonRecovery:true,
     isolatePolicyRandomness:true,isolatePhysicalShuffleRandomness:true,leleEntryAbilityLockCorrection:true,radiantGateLockCorrection:true,
     entryDrawLockCorrection:true,mimikyuApexCopycatCompatibility:true,mimikyuDeclaredHistoryCorrection:true,
     regidragoDeclaredHistoryCorrection:true,passClearsLastAttackCorrection:true,snorlaxRetreatStartCorrection:true,
-    hisuianHeavyBallPrizeShuffleCorrection:true,enforceVisiblePlayLockBothSeats:true,visiblePlayLockBasicBenchFallback:true,
+    hisuianHeavyBallPrizeShuffleCorrection:true,distinctAttachTargetsCorrection:true,enforceVisiblePlayLockBothSeats:true,visiblePlayLockBasicBenchFallback:true,
     captureStartingBoard:true,captureDecisionTrace:true,capturePublicAttackTransitions:true,captureFinalPublicBoard:true,
     captureFullStateTrace:full,fullStateTraceLimits:{maxSteps:cap,maxDepth:8,maxNodes:50000},
     onRootAgentsCreated:agents=>{ownAudit=installFangPilot(agents[seat],seat,arms[variant]);opponentAudit=policy.install(agents[1-seat],1-seat,opp.cardIds);}
@@ -85,6 +87,10 @@ for(const rank of ranks){
      primaryMissingObserved:ownAudit.some(x=>x.why==='fang-k1-primary-unavailable'),
      prizeRecoveries:ownAudit.filter(x=>x.why==='fang-own-prize-recovery'),
      avoidedUnpoisonedFuel:ownAudit.filter(x=>x.why==='fang-preserve-fuel-no-poison').length,
+     cleanupAttacks:ownAudit.filter(x=>x.why==='fang-ghost-eye-cleanup').length,
+     splitFangAttacks:ownAudit.filter(x=>x.why==='fang-deliberate-ghost-eye-setup').length,
+     openTargetGusts:ownAudit.filter(x=>x.why==='fang-gust-open-poison-target').length,
+     avoidedExpiringTM:ownAudit.filter(x=>x.why==='fang-avoid-first-player-expiring-tm').length,
      candidateDeckHash:game.deckHashes?.[seat]??null,opponentDeckHash:game.deckHashes?.[1-seat]??null,
      transformations:ownAudit.filter(x=>x.why==='phantom-transform').length,
      vesselUses:ownAudit.filter(x=>x.why==='phantom-zero-prize-tool').length,
