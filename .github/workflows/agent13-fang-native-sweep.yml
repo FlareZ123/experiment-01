@@ -1,5 +1,8 @@
 name: Agent13 Fang cross-archetype development sweep
 on:
+  push:
+    branches: [main]
+    paths: ['simulation/twinleaf/2026-12/agent13-fang-sweep-request.json']
   workflow_dispatch:
     inputs:
       variants:
@@ -41,7 +44,15 @@ jobs:
           RANKS: ${{ inputs.ranks }}
           SEEDS: ${{ inputs.seeds }}
           CAP: ${{ inputs.cap }}
-        run: node simulation/twinleaf/2026-12/agent13-fang-native-sweep.cjs "$VARIANTS" "$RANKS" "$SEEDS" "$CAP"
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            request=simulation/twinleaf/2026-12/agent13-fang-sweep-request.json
+            VARIANTS=$(jq -er '.variants' "$request")
+            RANKS=$(jq -er '.ranks' "$request")
+            SEEDS=$(jq -er '.seeds' "$request")
+            CAP=$(jq -er '.cap | tostring' "$request")
+          fi
+          node simulation/twinleaf/2026-12/agent13-fang-native-sweep.cjs "$VARIANTS" "$RANKS" "$SEEDS" "$CAP"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
