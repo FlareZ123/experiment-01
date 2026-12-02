@@ -126,9 +126,9 @@ function donorLossValue(c,drago,control){
     if(['Guzma','Faba','Team Flare Grunt','Plumeria','VS Seeker','Counter Catcher'].includes(c.name))return 105;}
   return 0;
 }
-function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,directAware=false,directTempo=false,directVessel=false,directUtility=false,directPiers=false,directAttack=false,directOpening=false,directHybrid=false}={}){
+function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,directAware=false,directTempo=false,directVessel=false,directUtility=false,directPiers=false,directAttack=false,directOpening=false,directHybrid=false,directEconomy=false}={}){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
-  const {AttackAction,RetreatAction,UseAbilityAction,UseStadiumAction}=engine('game/store/actions/game-actions');
+  const {AttackAction,RetreatAction,UseAbilityAction,UseStadiumAction,PassTurnAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
   const {ChooseCardsPrompt}=engine('game/store/prompts/choose-cards-prompt');
   const {ChoosePokemonPrompt}=engine('game/store/prompts/choose-pokemon-prompt');
@@ -829,6 +829,31 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
     if(turn!==state.turn){turn=state.turn;pending=null;failed=new Set();searched=new Set();poisonAttempts=new Set();stadiumTried=false;mewTried=false;}
     const planned=plan(state,p);if(planned)return planned;
     const a=original(state);
+    if(directEconomy&&a instanceof PlayCardAction&&isFuel(p.hand.cards[a.handIndex])){
+      const c=p.hand.cards[a.handIndex],o=other(state,p),st=stadium(state);
+      const target=a.target?.slot===SlotType.ACTIVE?p.active:a.target?.slot===SlotType.BENCH?p.bench[a.target.index]:null;
+      // These resources expire at end of turn. Never preload a bench or
+      // attach on turn one, and do not fund incidental attacks at the cost
+      // of the deck's main KO engine. Explicit plan still handles a live TM.
+      const good=target===p.active&&state.turn>=2&&(
+        name(target)===RAT&&(poisonRoute(p,o,st)||splitFang(p,o,st))&&!attackPaid(state,p)||
+        name(target)==='Bunnelby'&&o.deck.cards.length<=2||
+        name(target)==='Girafarig'&&o.discard.cards.some(c=>donorLossValue(c,wantsMach(o),visibleControl(o))>=180));
+      if(!good){
+        audit.push({turn:state.turn,why:'fang-preserve-expiring-fuel',card:c.name,target:name(target),active:name(p.active)});
+        for(const attack of ['Ghost Eye','Gnaw','Chase Up','Get Lost','Rototiller','Wild Tackle']){
+          const act=emit(state,new AttackAction(id,attack),'fang-economy-attack');if(act){pending={kind:attack==='Get Lost'?'getlost':attack==='Rototiller'?'rototiller':attack==='Chase Up'?'chase':'attack'};return act;}
+        }
+        // Try a persistent attachment before passing. Target the active
+        // pivot or an unfunded Rat, never an unavailable hidden resource.
+        if(p.energyPlayedTurn<state.turn&&!p.cannotPlayEnergyCards){
+          const t=name(p.active)===RAT||!energies(p.active).length?tgt(SlotType.ACTIVE):
+            p.bench.findIndex(x=>name(x)===RAT&&ratUnits(x,p,o,st)<3)>=0?tgt(SlotType.BENCH,p.bench.findIndex(x=>name(x)===RAT&&ratUnits(x,p,o,st)<3)):null;
+          if(t)for(const n of [CAPE,'Psychic Energy','Blend Energy GRPD',JET]){const next=play(state,p,n,'fang-economy-persistent',t);if(next)return next;}
+        }
+        return new PassTurnAction(id);
+      }
+    }
     if(directUtility&&visibleControl(other(state,p))&&p.deck.cards.length<=6&&a instanceof PlayCardAction){
       const c=p.hand.cards[a.handIndex],n=c?.name;
       if(n==="Lillie's Determination"&&refillRemainder(p.deck.cards.length,p.hand.cards.length,p.getPrizeLeft())<=p.deck.cards.length||
