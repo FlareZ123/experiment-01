@@ -64,6 +64,35 @@ function eligiblePokemonTargets(state, prompt) {
 }
 
 /**
+ * Validate raw DiscardEnergyPrompt indices. The pinned prompt's decode()
+ * consumes {from,index} entries, but its validate() checks decoded {from,card}
+ * transfers; strict simulation validation must use the raw wire shape.
+ */
+function validDiscardEnergyPromptResult(state,prompt,result){
+  const options=prompt.options??{};
+  if(result===null)return options.allowCancel===true;
+  if(!Array.isArray(result))return false;
+  const min=options.min??0,max=options.max;
+  if(result.length<min||(max!==undefined&&result.length>max))return false;
+  const sources=eligiblePokemonTargets(state,prompt),used=new Set();
+  for(const transfer of result){
+    const source=sources.find(slot=>samePokemonTarget(slot.target,transfer?.from));
+    const index=transfer?.index;
+    if(!source||!Number.isInteger(index)||index<0||index>=source.list.cards.length)return false;
+    const card=source.list.cards[index];
+    if(!card||card.superType!=='ENERGY'||
+      !source.list.filter(prompt.filter).includes(card))return false;
+    if((options.blockedFrom??[]).some(target=>samePokemonTarget(target,transfer.from)))return false;
+    if((options.blockedMap??[]).some(entry=>samePokemonTarget(entry.source,transfer.from)&&
+      entry.blocked.includes(index)))return false;
+    const key=`${transfer.from.player}-${transfer.from.slot}-${transfer.from.index}-${index}`;
+    if(used.has(key))return false;
+    used.add(key);
+  }
+  return true;
+}
+
+/**
  * Validate the source/recipient geometry and physical Energy assignments.
  * The pinned MoveEnergyPrompt.validate only checked for non-undefined cards.
  * @param {object} state
@@ -173,7 +202,9 @@ function assertValidPromptAction(state, action, options={}) {
   // of the number of cards in hand. Keep corrections opt-in and source-bound.
   let valid;
   const name = prompt.constructor.name;
-  if (name === 'ShuffleDeckPrompt' || name === 'ShufflePrizesPrompt' ||
+  if(name==='DiscardEnergyPrompt'){
+    valid=validDiscardEnergyPromptResult(state,prompt,action.result);
+  } else if (name === 'ShuffleDeckPrompt' || name === 'ShufflePrizesPrompt' ||
       name === 'ShuffleHandPrompt' || name === 'OrderCardsPrompt') {
     const owner = state.players?.find(player =>
       player.id === prompt.getPerspectivePlayerId());
@@ -307,4 +338,4 @@ function assertValidPromptAction(state, action, options={}) {
   }
 }
 
-module.exports = { assertValidPromptAction, isIndexPermutation };
+module.exports = { assertValidPromptAction, isIndexPermutation, validDiscardEnergyPromptResult };

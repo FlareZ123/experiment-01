@@ -24,6 +24,7 @@ const {installPrototypeSafeSimulatorHook} = require('./prototype-safe-simulator-
 const {installPostSuperAliasRepairHook} = require('./post-super-alias-repair-hook.cjs');
 const {installMegatonBlowerHook} = require('./megaton-blower-hook.cjs');
 const {assertValidPromptAction} = require('./prompt-integrity.cjs');
+const {resolveDiscardEnergyPromptFallback} = require('./discard-energy-prompt-resolver.cjs');
 const {installForestSealSearchHook} = require('./forest-seal-search-hook.cjs');
 const {installBattleCompressorMinimumHook} = require('./battle-compressor-minimum-hook.cjs');
 const {installStevenPaperMinimumHook} =
@@ -1094,6 +1095,7 @@ function runMatch(request) {
     const abilityTrace = [];
     const decisionTrace = request.captureDecisionTrace === true ? [] : null;
     const rootActionLedger = request.captureDecisionTrace === true ? [] : null;
+    const discardEnergyPromptFallbackEvents = [];
     let fullStateTraceRecorder=null;
     let fullStateTraceCaptureError=null;
     if(request.captureFullStateTrace === true) {
@@ -1383,6 +1385,23 @@ function runMatch(request) {
         });
         finalizeFullStateTrace(state,error);
         throw error;
+      }
+      if(request.discardEnergyPromptFallback===true&&
+          pending?.constructor?.name==='DiscardEnergyPrompt'&&
+          action?.constructor?.name==='ResolvePromptAction'&&
+          action.result===null&&pending.options?.allowCancel!==true){
+        const fallback=resolveDiscardEnergyPromptFallback(state,pending);
+        action=new ResolvePromptAction(pending.id,fallback.result);
+        discardEnergyPromptFallbackEvents.push({
+          turn:state.turn,
+          playerSlot:state.players.findIndex(player=>player.id===pending.playerId),
+          promptMin:pending.options?.min??0,
+          promptMax:pending.options?.max??null,
+          strategy:fallback.strategy,
+          selectedCount:fallback.selectedCount,
+          targetHp:fallback.targetHp,
+          sourcePokemon:fallback.sourcePokemon
+        });
       }
       const guardedPlayLockSeat=visiblePlayLockGuardSeat(
         request,state.activePlayer);
@@ -2126,6 +2145,7 @@ function runMatch(request) {
       }:{}),
       ...(request.captureFullStateTrace === true && !fullStateTraceResult ?
         {fullStateTraceCaptureError}:{}),
+      ...(request.discardEnergyPromptFallback===true ? {discardEnergyPromptFallbackEvents} : {}),
       ...(firstLiveOwnerHandsObserver?{
         firstLiveOwnerHands:firstLiveOwnerHandsObserver.result()
       }:{}),
