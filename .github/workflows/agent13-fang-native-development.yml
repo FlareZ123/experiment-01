@@ -1,0 +1,47 @@
+name: Agent13 Fang native development
+on:
+  workflow_dispatch:
+    inputs:
+      rank:
+        description: Authenticated Regidrago rank
+        default: '10'
+      seed:
+        description: Game seed
+        default: '580314927'
+      cap:
+        description: Maximum native actions per game
+        default: '450'
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Build pinned engine
+        working-directory: vendor/twinleaf/ptcg-server
+        run: |
+          npm ci --no-audit --no-fund
+          npm run compile
+      - name: Pure regression tests
+        run: node --test tests/agent13-regidrago-shred-policy.test.cjs tests/agent13-fang-policy.test.cjs
+      - name: Four paired native development games
+        env:
+          RANK: ${{ inputs.rank }}
+          SEED: ${{ inputs.seed }}
+          CAP: ${{ inputs.cap }}
+        run: node simulation/twinleaf/2026-12/agent13-fang-native-panel.cjs "$RANK" "$SEED" "$CAP"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent13-fang-native
+          path: artifacts/agent13-fang-native/
+          if-no-files-found: warn
+          retention-days: 30

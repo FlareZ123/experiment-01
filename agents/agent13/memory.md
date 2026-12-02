@@ -740,3 +740,6 @@ Fixed 60: [manifest](../../decks/2026-12/agent13/direct-mirage-wall-v8-fang-60.j
 - Six single-prize opponent KOs require six attacks; five ephemeral fuels alone do not suffice. Attached Psychic/Blend/Jet/Capture can eventually fund another attack but require multiple attachments. This is not a universal six-Prize solution.
 
 Source card snapshot: PGO 41/42, RCL 117/118, PAR 123/159, PFL 124, UNB 190, TWM 155. New cards marked Expanded Legal in supplied card database; paper legality and native implementation must be checked separately. No win-rate claim.
+
+
+Native panel added for V8 Fang (generic vs actor-visible Fang policy, both seats, shared repaired Regidrago opponent). WHT 86 Ignition is the exact engine-supported printing. Workflow is manually dispatchable, four bounded games per rank/seed. Syntax compiled; full native result pending. V7 Second Bite Raticate is 70 HP, not 60.

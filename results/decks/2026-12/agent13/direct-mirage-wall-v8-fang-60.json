@@ -328,12 +328,12 @@
       "count": 1
     },
     {
-      "id": "me2-124",
+      "id": "rsv10pt5-86",
       "name": "Ignition Energy",
       "category": "Energy",
       "printing": {
-        "set": "PFL",
-        "number": "124",
+        "set": "WHT",
+        "number": "86",
         "language": "en"
       },
       "count": 3
@@ -395,5 +395,6 @@
     }
   ],
   "parent": "results/decks/2026-11/agent13/direct-mirage-wall-v7-switch-lock-60.json",
-  "architecture": "Alolan Raticate Super Fang plus repeatable Garbodor or Brute Bonnet Poison; one-attack KO rather than Ghost Eye/Second Bite. No self Item lock."
+  "architecture": "Alolan Raticate Super Fang plus repeatable Garbodor or Brute Bonnet Poison; one-attack KO rather than Ghost Eye/Second Bite. No self Item lock.",
+  "nativePrintingNote": "Ignition Energy WHT 86 matches pinned Twinleaf; mechanically identical PFL 124 replaced before native trial."
 }
