@@ -10,6 +10,7 @@ const {installPhantomFangPaperHooks}=require('./agent13-phantom-fang-paper-hooks
 const {installRegidragoPilot}=require('../2026-11/agent48-regidrago-native-pilot.cjs');
 const {installThornsPilot}=require('../2026-11/agent48-native-thorns-pilot-v4.cjs');
 const {installEnginePilot}=require('../2026-11/agent48-shadow-rider-engine-pilot.cjs');
+const {installStallOpponent}=require('../2026-11/agent48-native-stall-opponent.cjs');
 const {installAbsolWall}=require('../2026-11/agent48-absol-wall-pilot.cjs');
 const root=path.resolve(__dirname,'../../..');
 const read=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
@@ -26,7 +27,10 @@ const arms={
  v11:{file:'direct-mirage-wall-v11-bonnet-fang-60.json',tempo:true,bonnetOnly:true},
  v12:{file:'direct-fang-v12-rescue-60.json',directAware:true},
  v12t:{file:'direct-fang-v12-rescue-60.json',directAware:true,directTempo:true},
- v13t:{file:'direct-fang-v13-vessel-60.json',directAware:true,directTempo:true,directVessel:true}
+ v13t:{file:'direct-fang-v13-vessel-60.json',directAware:true,directTempo:true,directVessel:true},
+ v8u:{file:'direct-mirage-wall-v8-fang-60.json',directAware:true,directTempo:true,directUtility:true},
+ v14u:{file:'direct-fang-v14-endurance-60.json',directAware:true,directTempo:true,directUtility:true},
+ v15p:{file:'direct-fang-v15-piers-60.json',directAware:true,directTempo:true,directPiers:true}
 };
 const ranks=args[1]==='known'||!args[1]?field.decks.map(x=>x.rank):args[1].split(',').map(Number);
 const seeds=(args[2]||'580314927').split(',').map(Number),cap=Number(args[3]||350);
@@ -46,6 +50,7 @@ function resolve(deck,label){
  return d;
 }
 function opponentPolicy(rank){
+ if([3,7].includes(rank))return {label:'agent48-source-stall',install:(ai,seat,ids)=>installStallOpponent(ai,seat,rank,ids)};
  if([6,24,29].includes(rank))return {label:'agent48-thorns-v4',install:(ai,seat)=>installThornsPilot(ai,seat)};
  if(rank===1)return {label:'agent48-shadow-rider-engine',install:(ai,seat,ids)=>installEnginePilot(ai,seat,ids,{tempo:true,stallResilience:true,protectControl:true})};
  if([8,11,16,22].includes(rank))return {label:'agent48-absol-wall',install:installAbsolWall};
