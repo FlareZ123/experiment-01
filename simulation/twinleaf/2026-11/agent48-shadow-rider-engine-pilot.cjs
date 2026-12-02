@@ -13,7 +13,7 @@ const V='Shadow Rider Calyrex V CRE',VMAX='Shadow Rider Calyrex VMAX CRE',WALL='
   CLEF="Lillie's Clefairy ex JTG";
 const pokemon=s=>s?.getPokemonCard?.(),name=c=>c?.fullName;
 const isP=c=>c?.name==='Psychic Energy',nP=s=>(s?.energies?.cards??[]).filter(isP).length;
-function installEnginePilot(ai,seat,deckIds,{tempo=false,stallResilience=false,protectControl=false,regidragoTempoV17=false}={}) {
+function installEnginePilot(ai,seat,deckIds,{tempo=false,stallResilience=false,protectControl=false,regidragoTempoV17=false,radiantGateSearch=false}={}) {
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,UseAbilityAction,RetreatAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -56,7 +56,7 @@ function installEnginePilot(ai,seat,deckIds,{tempo=false,stallResilience=false,p
   }
   function search(state,p,wanted) {
     if(p.cannotPlayItemCards||attempts>=2||failed.has(wanted))return undefined;
-    const sources=wanted===VMAX?['Mysterious Treasure FLI']:wanted==='Psychic Energy'?['Fog Crystal CRE']:['Fog Crystal CRE','Mysterious Treasure FLI'];
+    const sources=(wanted===VMAX||wanted===RAD)?['Mysterious Treasure FLI']:wanted==='Psychic Energy'?['Fog Crystal CRE']:['Fog Crystal CRE','Mysterious Treasure FLI'];
     for(const n of sources){
       const c=hand(p,n);if(!c)continue;
       if(n.startsWith('Mysterious')&&!discardable(state,p,c))continue;
@@ -173,6 +173,14 @@ function installEnginePilot(ai,seat,deckIds,{tempo=false,stallResilience=false,p
     // the field has room for the Radiant and its two VMAX targets.
     if(state.turn===1&&!locked&&maxs.length===0&&p.bench.filter(s=>!pokemon(s)&&s.cards.length===0).length>=3){
       const radiant=hand(p,RAD);
+      // Search the Dragon-type Radiant only on turn one, with room for
+      // both VMAX, and when its entry ability has a credible live window.
+      // No deck inspection outside the native search prompt.
+      if(radiantGateSearch&&!radiant&&!rows.some(x=>name(pokemon(x.s))===RAD)&&
+         !['Path to the Peak','Silent Lab'].includes(st)&&
+         ![other(state,p).active,...other(state,p).bench].some(x=>['Klefki','Galarian Weezing','Alolan Muk','Wobbuffet'].includes(pokemon(x)?.name))){
+        const a=search(state,p,RAD);if(a)return a;
+      }
       if(radiant){
         const e=p.hand.cards.find(isP);
         if(e&&p.energyPlayedTurn<state.turn){

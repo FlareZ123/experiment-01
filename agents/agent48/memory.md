@@ -1883,3 +1883,5 @@ All 174 attempts returned, 172 terminal. Wall2 45W/12L/1U, Wallloop 40W/17L/1U, 
 - Registered combined v21 paired runner and workflow (152 attempts, 16 independent fresh rank seeds × both seats + 3 diagnostic blocks; unchanged CatchPenny parent policies and combined plus DualClef combined). Consume native results, inspect actual state traces and first divergences, prioritize shared losses and held-out comparisons. No 99.5% claim.
 
 - v22 opening denial challenger: rank14 trace exposed premature Clefairy funding and missing backup engine. Opt-in patch + paired 72-attempt workflow; no candidate deck changes, no validated improvement yet. Combined v21 run 46939174789 queued. See results/aichi-2026/2026-12/agent48-opening-v22-20261202.md.
+
+- v21 fresh Drago partial 72 terminals: v19 CatchPenny 11/18, v20 9/18, combined 11/18, DualClef 13/18. Actual low-engine losses rank10/32 led to dualGate and dualDraw exact 60s, third Lillie + Radiant or 4th Treasure instead of TrevDusk/Compressor. 114-attempt fresh architecture screen registered, see results/aichi-2026/2026-12/agent48-dual-setup-20261202.md. No validated preference yet.

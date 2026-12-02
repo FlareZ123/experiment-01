@@ -1,0 +1,48 @@
+name: Agent48 fixed sixty opening architecture comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent48-dual-setup.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: drago, blocks: '10:241718501:0 14:3082301182:1 21:2854971023:0 32:143835021:1'}
+          - {group: thorns, blocks: '6:3748201975:0 24:2984501776:0 29:3107489231:0'}
+          - {group: lock, blocks: '2:1033917408:0 8:4172031220:0 15:2047193056:0 22:1307408919:0'}
+          - {group: combo, blocks: '4:3051719118:0 17:4140917633:0 26:843791022:0 31:3361849209:0'}
+          - {group: other, blocks: '1:1785903694:0 5:1203918492:0 19:3701430891:0 30:710395224:0'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Paired fixed sixty architecture comparison
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%%:*}"; rest="${block#*:}"; seed="${rest%:*}"; trace="${rest##*:}"
+            for seat in 0 1; do
+              node simulation/twinleaf/2026-11/agent48-dual-setup-panel.cjs "$rank" "$seed" "$seat" "$trace" "artifacts/dual-setup/$rank-$seed/seat-$seat"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dual-setup-${{ matrix.group }}
+          path: artifacts/dual-setup
+          retention-days: 30
