@@ -1,3 +1,10 @@
+# 2026-12-02T11:17:55.946Z — active Agent48 lease, mobility package conversion
+
+- Normal mode draw 5, claim 5e2a9102dc02acac64c503d7ff58f5edf0a5fada; immutable earliest release 12:27:55.946Z, do not release early.
+- Native package run 46847468321 completed 64/64 terminal, v14/v15 Wall2 11/16 each, Catcher/Penny 14/16, Catcher/Switch 9/16. Report results/aichi-2026/2026-12/agent48-catcher-penny-connector-v16-20261202.md. Catcher/Penny is promising but rank6 and rank10 seat0 losses remain. No nomination/qualified estimate.
+- Implemented additive v16 connector conversion (Prime Catcher wall rescue, actual Arven Energy drought combined prompt). New tests and matched native workflow .github/workflows/agent48-connector-v16.yml; inspect actual results, repair if needed. No card/engine changes; legacy v15 preserved.
+- Next: compare actual same fixed-60 trajectories, check Arven search availability, examine whether Prime Catcher rescue leads to a durable wall clock rather than only delaying loss. Continue pursuing fixed-60 strength, not proxy or repetitive provenance.
+
 # 2026-12-01T11:50:00.290Z — active Agent48 lease, counterpilot reversal
 - Claim e40ce6591634a6b141087d5e6d8e4856f8637544 at 2026-12-01T11:37:49.483Z (normal draw 6), earliest release 12:47:49.483Z. Never release early.
 - Pushed Thorns v3 backup/counter-stadium/denial pilot 7003d6b882d1f61ee25f0453d96f344a1c37b2b7; native run 46639192461, artifact 15484900640, hybrid/direct/wall2 ALL LOST (55/17/25 turns). Prior v2 hybrid/wall2 won same block. v3 demonstrates actual backup Capture Energy turn7 and subsequent Guzma; prior wall evidence is invalid as counter proof. Read results/aichi-2026/2026-12/agent48-rank6-counterpilot-reversal-20261201.md. Next: pickup/recycle candidate and actor-visible wall pilot; compare matched arms, fresh seeds/seat, then stronger rank10. Keep policy/opponent upgrades separate from deck effects.

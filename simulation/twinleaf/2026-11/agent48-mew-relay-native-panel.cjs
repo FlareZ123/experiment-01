@@ -19,6 +19,7 @@ const {installWallClosureV7}=require('./agent48-wall-closure-v7.cjs');
 const {installAbsolWall}=require('./agent48-absol-wall-pilot.cjs');
 const {installStallResilience}=require('./agent48-stall-resilience.cjs');
 const {installControlMobility}=require('./agent48-control-mobility.cjs');
+const {installConnectorConversionV16}=require('./agent48-connector-conversion-v16.cjs');
 const {installEnergyPromptRepair}=require('./agent48-energy-prompt-repair.cjs');
 const {installPrizeTempoPilot}=require('./agent48-prize-tempo-pilot.cjs');
 const {installControlBreakPilot}=require('./agent48-control-break-pilot.cjs');
@@ -52,12 +53,13 @@ function resolveOne(deck, label) {
   return resolved;
 }
 
-function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/agent48-mew-relay',arms=Object.keys(files),pressurePolicy=false,captureTrace=true,thornsPilot=false,regidragoPilot=false,energyPromptRepair=false,stallOpponent=false,quiet=false}={}) {
+function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/agent48-mew-relay',arms=Object.keys(files),pressurePolicy=false,captureTrace=true,thornsPilot=false,regidragoPilot=false,energyPromptRepair=false,stallOpponent=false,connectorV16=false,quiet=false}={}) {
   if(![0,1].includes(seat)||!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff||
      !Number.isSafeInteger(maxActions)||maxActions<1||maxActions>1200)
     throw new Error('Invalid bounded panel parameters');
   if(![false,true,'v1','v2','v3','v4','v5','v6','v7','v8','v9','v10','v11','v12','v13','v14','v15'].includes(pressurePolicy))throw new Error('Unknown policy');
   const policyName=pressurePolicy===true?'v1':pressurePolicy;
+  if(connectorV16&&policyName!=='v15')throw new Error('v16 overlay requires v15 baseline');
   const pressure=['v3','v4','v5','v6','v7','v8','v9','v10','v11','v12','v13','v14','v15'].includes(policyName)?pressureV3:policyName==='v2'?pressureV2:pressureV1;
   fs.mkdirSync(outDir,{recursive:true});
   const field=read('results/aichi-2026/full-decklists.json');
@@ -69,13 +71,13 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
   if(pin!==actualPin)throw new Error('Submodule does not match research gitlink');
   const outcomes=[];
   const metadata={evidenceClass:'developmental generic-bot games, not competitive inference',
-    researchSha:git(['rev-parse','HEAD']),twinleafGitlink:pin,rank,seed,candidateSeat:seat,maxActions,arms,pressurePolicy,captureTrace,thornsPilot,regidragoPilot,energyPromptRepair,stallOpponent};
+    researchSha:git(['rev-parse','HEAD']),twinleafGitlink:pin,rank,seed,candidateSeat:seat,maxActions,arms,pressurePolicy,captureTrace,thornsPilot,regidragoPilot,energyPromptRepair,stallOpponent,connectorV16};
   for(const arm of arms) {
     const armFile=files[arm]||experimentalFiles[arm];
     if(!armFile)throw new Error('Unknown arm '+arm);
     const label=arm+'-rank'+rank+'-seed'+seed+'-seat'+seat;
     let record={label,arm,rank,seed,candidateSeat:seat,sourceFile:armFile};
-    let stallOpponentAudit=[],diancieAudit=[],pressureAudit=[],thornsAudit=[],engineAudit=[],enduranceAudit=[],closureAudit=[],closureV7Audit=[],regidragoAudit=[],controlAudit=[],tempoAudit=[],energyPromptAudit=[],absolAudit=[],stallAudit=[],mobilityAudit=[];
+    let stallOpponentAudit=[],connectorV16Audit=[],diancieAudit=[],pressureAudit=[],thornsAudit=[],engineAudit=[],enduranceAudit=[],closureAudit=[],closureV7Audit=[],regidragoAudit=[],controlAudit=[],tempoAudit=[],energyPromptAudit=[],absolAudit=[],stallAudit=[],mobilityAudit=[];
     try {
       const candidate=resolveOne(read(armFile),arm);
       const opts={
@@ -123,6 +125,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
           if(['v12','v13','v14','v15'].includes(policyName))stallAudit=installStallResilience(agents[seat],seat);
           if(['v13','v14','v15'].includes(policyName))mobilityAudit=installControlMobility(agents[seat],seat,{v14:['v14','v15'].includes(policyName),v15:policyName==='v15',deckIds:candidate.cardIds});
           if(['diancieStamp','diancieBelt'].includes(arm))diancieAudit=installDianciePilot(agents[seat],seat,candidate.cardIds);
+          if(connectorV16)connectorV16Audit=installConnectorConversionV16(agents[seat],seat);
           if(energyPromptRepair)energyPromptAudit=agents.map((agent,i)=>installEnergyPromptRepair(agent,i));
           if(thornsPilot&&[6,24,29].includes(rank))thornsAudit=(thornsPilot==='v4'?installThornsPilotV4:thornsPilot==='v3'?installThornsPilotV3:thornsPilot==='v2'?installThornsPilotV2:installThornsPilot)(agents[1-seat],1-seat);
         }}:{})
@@ -130,14 +133,14 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
       const game=runMatch(opts);
       closureAudit=[...closureAudit,...closureV7Audit].sort((a,b)=>a.turn-b.turn);
       const {fullStateTrace,fullStateTraceText,...rest}=game;
-      fs.writeFileSync(path.join(outDir,label+'.game.json'),JSON.stringify({...rest,pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,mobilityAudit,stallOpponentAudit,diancieAudit},null,2)+'\n');
+      fs.writeFileSync(path.join(outDir,label+'.game.json'),JSON.stringify({...rest,pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,mobilityAudit,stallOpponentAudit,connectorV16Audit,diancieAudit},null,2)+'\n');
       if(typeof fullStateTraceText==='string')
         fs.writeFileSync(path.join(outDir,label+'.trace.txt'),fullStateTraceText);
       if(fullStateTrace)
         fs.writeFileSync(path.join(outDir,label+'.trace.json.gz'),zlib.gzipSync(JSON.stringify(fullStateTrace)));
       record={...record,finished:game.finished,endReason:game.endReason,
         winnerRaw:game.winner,turns:game.turns,actions:game.actions,firstTurnSlot:game.firstTurnSlot,
-        policy:game.policy+(pressurePolicy?'+Agent48OpeningPressure-'+policyName+'@seat'+seat:''),pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,mobilityAudit,stallOpponentAudit,diancieAudit,deckHashes:game.deckHashes,
+        policy:game.policy+(pressurePolicy?'+Agent48OpeningPressure-'+policyName+(connectorV16?'+ConnectorV16':'')+'@seat'+seat:''),pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,mobilityAudit,stallOpponentAudit,connectorV16Audit,diancieAudit,deckHashes:game.deckHashes,
         resolvedCandidateMods:candidate.modifications,resolvedOpponentMods:opponent.modifications,
         traceComplete:fullStateTrace?.complete??false,traceSteps:fullStateTrace?.stepCount??null,
         traceErrors:[game.fullStateTraceCaptureError,game.fullStateTracePublicBoardError,game.fullStateTraceHumanSummaryError].filter(Boolean),
@@ -146,7 +149,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
         horrorHouseRootTrace:game.horrorHouseRootTrace??null,
         finalPublicBoard:game.finalPublicBoard??null};
     } catch(error) {
-      record={...record,finished:false,endReason:'exception',error:String(error?.message||error),pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,mobilityAudit,stallOpponentAudit,diancieAudit};
+      record={...record,finished:false,endReason:'exception',error:String(error?.message||error),pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,mobilityAudit,stallOpponentAudit,connectorV16Audit,diancieAudit};
       fs.writeFileSync(path.join(outDir,label+'.error.txt'),String(error?.stack||error)+'\n');
       if(error?.fullStateTrace)fs.writeFileSync(path.join(outDir,label+'.abort.trace.json.gz'),zlib.gzipSync(JSON.stringify(error.fullStateTrace)));
       if(typeof error?.fullStateTraceText==='string')fs.writeFileSync(path.join(outDir,label+'.abort.trace.txt'),error.fullStateTraceText);

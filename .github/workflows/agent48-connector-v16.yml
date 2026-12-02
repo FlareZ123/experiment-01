@@ -1,0 +1,47 @@
+name: Agent48 Catcher Penny connector conversion v16
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent48-connector-v16.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {rank: 6, seed: 651506952}
+          - {rank: 10, seed: 651506952}
+          - {rank: 6, seed: 3960438761}
+          - {rank: 10, seed: 3960438761}
+          - {rank: 24, seed: 3960438761}
+          - {rank: 12, seed: 3960438761}
+          - {rank: 3, seed: 3960438761}
+          - {rank: 7, seed: 3960438761}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent48-connector-conversion-v16.test.cjs tests/agent48-control-mobility.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Paired fixed deck and original rank
+        run: |
+          for seat in 0 1; do
+            node simulation/twinleaf/2026-11/agent48-connector-v16-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} "$seat" "artifacts/connector/seat-$seat"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: connector-${{ matrix.rank }}-${{ matrix.seed }}
+          path: artifacts/connector
+          retention-days: 30
