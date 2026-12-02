@@ -1,7 +1,7 @@
 {
-  "variants": "v8t,v13t",
-  "ranks": "1,7,9,10,18,21,32",
-  "seeds": "97595183",
+  "variants": "v8t,v15p",
+  "ranks": "1,10,18,21,32",
+  "seeds": "180385479,2201947034",
   "cap": 350,
-  "reason": "Independent fresh seed, crossed seats; compare unchanged V8T baseline with exact fixed Nincada/Shedinja V13 challenger."
+  "reason": "Piers versus G&H-heavy fixed 60, same engine and opponent pilot; one diagnostic seed and independently drawn fresh seed."
 }
