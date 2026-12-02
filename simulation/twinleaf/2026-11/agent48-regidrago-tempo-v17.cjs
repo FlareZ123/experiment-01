@@ -52,7 +52,16 @@ function templeDenialValue(energyRows){
 function permitRondoPivot({dragon,projectedKO,threat,activeFunded,activeProtected}){
   return dragon||projectedKO||!threat||(!activeFunded&&!activeProtected);
 }
-function installRegidragoTempoV17(ai,seat,{v19=false}={}){
+// v22: preserve early Shadow Mist denial unless a real prize conversion is available.
+function openingDenial({turn,activeName,energyRows,temple,templeHeld,lethalRondo}){
+  return turn<=4&&activeName===V&&!lethalRondo&&energyRows.length>0&&
+    energyRows.every(xs=>apexMissing(xs,temple||templeHeld)>0);
+}
+function openingFogTargets({backup,energyHeld,activePsychic}){
+  if(!activePsychic&&!energyHeld)return ['Psychic Energy',...(backup?[]:[V]),CLEF];
+  return backup?[CLEF,'Psychic Energy']:[V,CLEF,...(energyHeld<2?['Psychic Energy']:[])];
+}
+function installRegidragoTempoV17(ai,seat,{v19=false,v22=false}={}){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,RetreatAction,UseAbilityAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -87,7 +96,9 @@ function installRegidragoTempoV17(ai,seat,{v19=false}={}){
   // Prefer a funded or partly funded active/bench Clefairy if two exist.
   const clefRow=p=>v19?own(p).filter(r=>full(r.x)===CLEF).sort((a,b)=>countP(b.x)-countP(a.x)||Number(b.x===p.active)-Number(a.x===p.active))[0]:own(p).find(r=>full(r.x)===CLEF);
   const dragoEnergyRows=(s,p)=>rows(other(s,p)).filter(drago).map(x=>cards(x.energies).map(c=>c.name));
-  const protectTemple=(s,p)=>v19&&st(s)==='Temple of Sinnoh'&&templeDenialValue(dragoEnergyRows(s,p));
+  const backup=p=>p.bench.some(x=>[V,MAX].includes(full(x)));
+  const earlyDenial=(s,p)=>v22&&openingDenial({turn:s.turn,activeName:full(p.active),energyRows:dragoEnergyRows(s,p),temple:st(s)==='Temple of Sinnoh',templeHeld:!!get(p,'Temple of Sinnoh')&&p.stadiumPlayedTurn<s.turn&&!p.cannotPlayStadiumCards,lethalRondo:!!clefRow(p)&&s.turn>1&&countP(clefRow(p).x)>=need(s)&&canKO(s,p,clefRow(p).x,other(s,p).active)});
+  const protectTemple=(s,p)=>v19&&st(s)==='Temple of Sinnoh'&&(templeDenialValue(dragoEnergyRows(s,p))||earlyDenial(s,p));
   const liveThreat=(s,p)=>dragoEnergyRows(s,p).some(x=>apexMissing(x,st(s)==='Temple of Sinnoh')<=1)||protectTemple(s,p);
   const ownPrizes=p=>p.getPrizeLeft?.()??p.prizes.cards.filter(x=>x.cards?.length).length;
   const gustHeld=(s,p)=>!!get(p,'Prime Catcher')&&!p.cannotPlayItemCards||support(s,p)&&!!(get(p,'Guzma')||get(p,"Boss's Orders"));
@@ -145,8 +156,8 @@ function installRegidragoTempoV17(ai,seat,{v19=false}={}){
       pending=null;
       if(pair){audit.push({turn:s.turn,why:'v17-arven-clefairy-route',selected:pair.map(c=>c.fullName)});return new ResolvePromptAction(q.id,pair);}
     }
-    if(['clef','energy','recover-clef','alchemy','raihan-search'].includes(k)&&q instanceof ChooseCardsPrompt&&q.cards===(k==='recover-clef'?p.discard:p.deck)&&q.message===GameMessage.CHOOSE_CARD_TO_HAND){
-      const wanted=k==='clef'?[CLEF,'Psychic Energy']:k==='energy'?['Psychic Energy']:k==='recover-clef'?[CLEF]:pending.wanted;
+    if(['clef','opening','energy','recover-clef','alchemy','raihan-search'].includes(k)&&q instanceof ChooseCardsPrompt&&q.cards===(k==='recover-clef'?p.discard:p.deck)&&q.message===GameMessage.CHOOSE_CARD_TO_HAND){
+      const wanted=k==='opening'?openingFogTargets({backup:backup(p),energyHeld:handP(p).length,activePsychic:countP(p.active)}):k==='clef'?(v22&&!backup(p)&&s.turn<=4?[CLEF,...openingFogTargets({backup:false,energyHeld:handP(p).length,activePsychic:countP(p.active)}).filter(n=>n!==CLEF)]:[CLEF,'Psychic Energy']):k==='energy'?['Psychic Energy']:k==='recover-clef'?[CLEF]:pending.wanted;
       const selected=exactSearch(s,q,wanted,['alchemy','raihan-search'].includes(k));
       pending=null;
       if(k==='clef'&&!selected?.some(c=>c.fullName===CLEF))failedClef=true;
@@ -181,6 +192,23 @@ function installRegidragoTempoV17(ai,seat,{v19=false}={}){
       const a=play(s,p,V,'v17-establish-alternate-engine',tgt(SlotType.BENCH,free(p)));if(a)return a;
     }
     if(!visibleDrago(o))return;
+    if(earlyDenial(s,p)){
+      if(st(s)!=='Temple of Sinnoh'&&p.stadiumPlayedTurn<s.turn&&!p.cannotPlayStadiumCards){
+        const a=play(s,p,'Temple of Sinnoh','v22-early-temple');if(a)return a;
+      }
+      if(!countP(p.active)&&manual(s,p)&&handP(p).length){
+        const a=play(s,p,'Psychic Energy','v22-fund-shadow-mist',tgt(SlotType.ACTIVE));if(a)return a;
+      }
+      if(!backup(p)&&free(p)>=0){
+        const a=play(s,p,V,'v22-backup-engine',tgt(SlotType.BENCH,free(p)));if(a)return a;
+      }
+      if((!backup(p)&&free(p)>=0||!countP(p.active)&&manual(s,p)&&!handP(p).length)){
+        const a=search(s,p,'opening');if(a)return a;
+      }
+      // Let the lower engine develop other resources, but guard its final
+      // retreat/evolution/attack below. Do not spend this turn on Rondo.
+      return;
+    }
     let c=clefRow(p);
     if(!c&&free(p)>=0&&s.turn<=10){
       const a=play(s,p,CLEF,'v17-bench-clefairy',tgt(SlotType.BENCH,free(p)));if(a)return a;
@@ -278,6 +306,17 @@ function installRegidragoTempoV17(ai,seat,{v19=false}={}){
     // Explicit lower policies may also select a Stadium or retreat, so
     // enforce the same guard at the final root boundary. Substitute only
     // a native-valid attack from the present Active, else pass.
+    if(v22&&fallback&&earlyDenial(s,p)&&countP(p.active)>0){
+      const c=cards(p.hand)[fallback.handIndex],kind=fallback.constructor.name;
+      const activeEvolution=kind==='PlayCardAction'&&c?.fullName===MAX&&fallback.target?.slot===SlotType.ACTIVE;
+      const prematurePivot=kind==='RetreatAction';
+      const otherAttack=kind==='AttackAction'&&fallback.attackName!=='Shadow Mist';
+      const endsTurn=kind==='PassTurnAction'||otherAttack;
+      if(activeEvolution||prematurePivot||endsTurn){
+        const a=emit(s,new AttackAction(id,'Shadow Mist'),'v22-preserve-denial',{replaced:kind});if(a)return a;
+        if(activeEvolution||prematurePivot)return new PassTurnAction(id);
+      }
+    }
     if(v19&&fallback){
       const o=other(s,p),c=cards(p.hand)[fallback.handIndex],x=p.bench[fallback.benchIndex];
       const stadiumVeto=protectTemple(s,p)&&fallback.constructor.name==='PlayCardAction'&&c?.trainerType===TrainerType.STADIUM&&c.name!=='Temple of Sinnoh';
@@ -296,4 +335,4 @@ function installRegidragoTempoV17(ai,seat,{v19=false}={}){
   };
   return audit;
 }
-module.exports={installRegidragoTempoV17,shouldHoldDenial,holdNativeDenial,shouldSkipDenialPivot,shouldReserveBench,rondoKO,visibleMaxDragoUnits,protectLiveRaihan,apexMissing,templeDenialValue,permitRondoPivot};
+module.exports={installRegidragoTempoV17,shouldHoldDenial,holdNativeDenial,shouldSkipDenialPivot,shouldReserveBench,rondoKO,visibleMaxDragoUnits,protectLiveRaihan,apexMissing,templeDenialValue,permitRondoPivot,openingDenial,openingFogTargets};
