@@ -1,0 +1,50 @@
+name: Agent48 combined v21 policy and fixed-60 architecture panel
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent48-combined-v21.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: drago-a, blocks: '10:2461232379:0 12:4195141543:0 13:3741303002:0'}
+          - {group: drago-b, blocks: '14:2873362961:1 18:3054171345:0 20:960648530:0'}
+          - {group: drago-c, blocks: '21:1932235736:1 27:1586565427:0 32:1963898469:0'}
+          - {group: thorns, blocks: '6:1110998460:0 24:3954046504:0 29:668123579:0'}
+          - {group: control, blocks: '1:2351612338:0 3:656472319:0 7:806266773:1 9:1469307699:1'}
+          - {group: diagnostic, blocks: '6:651506952:1 24:3960438761:1 14:2477863821:0'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent48-regidrago-tempo-v17.test.cjs tests/agent48-regidrago-tempo-v19.test.cjs tests/agent48-wall-escape-v20.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Paired native v19, v20 and combined v21
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%%:*}"; rest="${block#*:}"; seed="${rest%:*}"; trace="${rest##*:}"
+            for seat in 0 1; do
+              node simulation/twinleaf/2026-11/agent48-combined-v21-panel.cjs "$rank" "$seed" "$seat" "$trace" "artifacts/combined-v21/$rank-$seed/seat-$seat"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combined-v21-${{ matrix.group }}
+          path: artifacts/combined-v21
+          retention-days: 30
