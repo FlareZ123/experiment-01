@@ -6,7 +6,7 @@
  * the old stack (advanced rulebook C-13). No Stage 2 follow-up is tested. */
 const path=require('node:path');
 const load=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
-function installPhantomFangPaperHooks(){
+function installPhantomFangPaperHooks({tempo=false}={}){
   const {Zoroark}=load('sets/09-sword-and-shield/set-evolving-skies/zoroark');
   const {Shedinja}=load('sets/08-sun-and-moon/set-lost-thunder/shedinja');
   const {PowerEffect,KnockOutEffect}=load('game/store/effects/game-effects');
@@ -65,7 +65,25 @@ function installPhantomFangPaperHooks(){
       return state;
     });
   }
-  Zoroark.prototype.reduceEffect=transform;Shedinja.prototype.reduceEffect=vessel;
-  return ()=>{if(Zoroark.prototype.reduceEffect===transform)Zoroark.prototype.reduceEffect=zPrev;if(Shedinja.prototype.reduceEffect===vessel)Shedinja.prototype.reduceEffect=sPrev;};
+  // Mew CEL omits the shuffle after a positive Item selection. Add it after reveal.
+  const {Mew}=load('sets/09-sword-and-shield/set-celebrations/mew');
+  const {ShowCardsPrompt}=load('game/store/prompts/show-cards-prompt');
+  const {SHUFFLE_DECK}=load('game/store/prefabs/prefabs');
+  const mPrev=Mew.prototype.reduceEffect;
+  function tail(store,state,e){
+    if(!power(e,this))return mPrev.call(this,store,state,e);
+    const original=store.prompt;
+    store.prompt=function(st,q,cb){
+      if(q instanceof ChooseCardsPrompt){return original.call(this,st,q,selected=>{
+        const previous=this.prompt;
+        this.prompt=function(inner,reveal,done){if(reveal instanceof ShowCardsPrompt)return original.call(this,inner,reveal,()=>{done?.();return SHUFFLE_DECK(store,inner,e.player);});return original.call(this,inner,reveal,done);};
+        try{return cb(selected);}finally{this.prompt=previous;}
+      });}
+      return original.call(this,st,q,cb);
+    };
+    try{return mPrev.call(this,store,state,e);}finally{store.prompt=original;}
+  }
+  Zoroark.prototype.reduceEffect=transform;Shedinja.prototype.reduceEffect=vessel;if(tempo)Mew.prototype.reduceEffect=tail;
+  return ()=>{if(Mew.prototype.reduceEffect===tail)Mew.prototype.reduceEffect=mPrev;if(Zoroark.prototype.reduceEffect===transform)Zoroark.prototype.reduceEffect=zPrev;if(Shedinja.prototype.reduceEffect===vessel)Shedinja.prototype.reduceEffect=sPrev;};
 }
 module.exports={installPhantomFangPaperHooks};
