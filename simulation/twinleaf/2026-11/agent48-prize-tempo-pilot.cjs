@@ -3,7 +3,8 @@
 // dispatched by the existing Store; estimates are ordering heuristics only.
 const path=require('node:path');
 const {controlSeen}=require('./agent48-stall-resilience.cjs');
-const {controlResourceProtected}=require('./agent48-control-mobility.cjs');
+const {controlResourceProtected,toolCards}=require('./agent48-control-mobility.cjs');
+const {shouldSkipDenialPivot,visibleMaxDragoUnits,protectLiveRaihan}=require('./agent48-regidrago-tempo-v17.cjs');
 const engine=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
 const pokemon=s=>s?.getPokemonCard?.(),name=s=>pokemon(s)?.fullName;
 const V='Shadow Rider Calyrex V CRE',MAX='Shadow Rider Calyrex VMAX CRE',
@@ -40,7 +41,7 @@ function attackEstimate({attacker,energy,psychic,fieldPsychic,benchCount,targetH
   const ready=energy>=Math.max(required,cost)&&psychic>=required;
   return {a,damage,ko,ready,cost:Math.max(required,cost),required,missing:Math.max(0,cost-energy,required-psychic),score:(ko?1000*targetPrizes:0)+Math.min(damage,targetHP)+bonus};
 }
-function installPrizeTempoPilot(ai,seat,deckIds,{singleDoorPath=false,protectControl=false}={}){
+function installPrizeTempoPilot(ai,seat,deckIds,{singleDoorPath=false,protectControl=false,regidragoTempoV17=false}={}){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,RetreatAction,UseAbilityAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -78,14 +79,14 @@ function installPrizeTempoPilot(ai,seat,deckIds,{singleDoorPath=false,protectCon
     const weakness=pokemon(target)?.weakness?.some(w=>w.type===CardType.PSYCHIC)||!!f&&pokemon(target)?.cardType?.includes(CardType.DRAGON);
     return [{x:p.active,t:tgt(SlotType.ACTIVE)},...p.bench.map((x,i)=>({x,t:tgt(SlotType.BENCH,i)}))].filter(row=>pokemon(row.x)).map(row=>{
       const n=name(row.x),blocked=name(target)===WALL&&!abilityLock(s,o,target);
-      let est=attackEstimate({attacker:n,energy:nEnergy(row.x),psychic:pEnergy(row.x),fieldPsychic:own(p).reduce((a,x)=>a+pEnergy(x),0),benchCount:p.bench.filter(pokemon).length+o.bench.filter(pokemon).length,targetHP:hp(target),targetDamage:target.damage??0,targetEnergy:nEnergy(target),targetPrizes:prizeValue(pokemon(target)),targetWeakness:weakness,wall:blocked,stadium:st(s),denial:drago(s,p)&&own(o).some(x=>/^Regidrago V/.test(printed(pokemon(x)))&&nEnergy(x)<2),copyApex:lastApex(s,p),usedGX:p.usedGX});
+      let est=attackEstimate({attacker:n,energy:nEnergy(row.x),psychic:pEnergy(row.x),fieldPsychic:own(p).reduce((a,x)=>a+pEnergy(x),0),benchCount:p.bench.filter(pokemon).length+o.bench.filter(pokemon).length,targetHP:hp(target),targetDamage:target.damage??0,targetEnergy:nEnergy(target),targetPrizes:prizeValue(pokemon(target)),targetWeakness:weakness,wall:blocked,stadium:st(s),denial:drago(s,p)&&(regidragoTempoV17?visibleMaxDragoUnits(o)<3:own(o).some(x=>/^Regidrago V/.test(printed(pokemon(x)))&&nEnergy(x)<2)),copyApex:lastApex(s,p),usedGX:p.usedGX});
       // GX are exempt from Safeguard; recompute rather than erroneously
       // suppress Night Watch. It is still blocked by other native effects.
       if(est&&blocked&&n===TD){est.damage=150;est.ko=est.damage>=hp(target);est.score=(est.ko?1000*prizeValue(pokemon(target)):0)+Math.min(est.damage,hp(target))+18;}
       return {...row,n,est};
     }).filter(row=>row.est).sort((a,b)=>b.est.score-a.est.score);
   };
-  function sacrifice(s,p,ctx){return cards(p.hand).filter(c=>(!protectControl||!controlSeen(s,p)||!controlResourceProtected(c))&&c.name!=='Psychic Energy'&&![V,MAX,CLEF,LATIAS,WALL,COPY].includes(c.fullName)).map(c=>({c,v:c.fullName===DIALGA&&ctx?100:cards(p.hand).filter(q=>q.name===c.name).length>=2?65:/Teammates|Acerola|Battle Compressor/.test(c.name)?25:/Lillie|Iono|Guzma|Float Stone|Stealthy Hood|Field Blower/.test(c.name)?-10:5})).sort((a,b)=>b.v-a.v).find(x=>x.v>0)?.c;}
+  function sacrifice(s,p,ctx){return cards(p.hand).filter(c=>(!protectControl||!controlSeen(s,p)||!controlResourceProtected(c))&&(!regidragoTempoV17||!drago(s,p)||!protectLiveRaihan(p,c))&&c.name!=='Psychic Energy'&&![V,MAX,CLEF,LATIAS,WALL,COPY].includes(c.fullName)).map(c=>({c,v:c.fullName===DIALGA&&ctx?100:cards(p.hand).filter(q=>q.name===c.name).length>=2?65:/Teammates|Acerola|Battle Compressor/.test(c.name)?25:/Lillie|Iono|Guzma|Float Stone|Stealthy Hood|Field Blower/.test(c.name)?-10:5})).sort((a,b)=>b.v-a.v).find(x=>x.v>0)?.c;}
   function search(s,p,wanted){
     if(failed.has(wanted)||p.cannotPlayItemCards||wanted!=='Psychic Energy'&&!deckIds.includes(wanted))return;
     if(wanted!=='Psychic Energy'&&[...cards(p.discard),...cards(p.lostzone)].some(c=>c.fullName===wanted))return;
@@ -117,6 +118,12 @@ function installPrizeTempoPilot(ai,seat,deckIds,{singleDoorPath=false,protectCon
   }
   function pivot(s,p,row){
     if(row.x===p.active||p.retreatedTurn===s.turn)return;
+    if(regidragoTempoV17&&drago(s,p)){
+      const o=other(s,p),raw=pokemon(p.active)?.retreat?.length??99;
+      const float=toolCards(p.active).some(c=>c.name==='Float Stone')&&st(s)!=='Jamming Tower'&&!toolCards(o.active).some(c=>c.name==='Tool Jammer');
+      const latias=pokemon(p.active)?.stage===Stage.BASIC&&own(p).some(x=>name(x)===LATIAS&&!abilityLock(s,p,x));
+      if(shouldSkipDenialPivot({visibleDrago:true,attack:row.est.a,retreatCost:float||latias?0:raw,ko:row.est.ko}))return;
+    }
     const i=row.t.index;
     const a=emit(s,new RetreatAction(id,i),'tempo-pivot',{to:row.n,attack:row.est.a,score:row.est.score});if(a)return a;
     if(!cards(p.active.tools).length){const x=play(s,p,name(other(s,p).active)==='Snorlax PGO'?'Stealthy Hood':'Float Stone','tempo-mobility-tool',tgt(SlotType.ACTIVE));if(x)return x;}

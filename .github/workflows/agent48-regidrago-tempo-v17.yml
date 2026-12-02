@@ -1,0 +1,49 @@
+name: Agent48 Regidrago tempo v17 paired native panel
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent48-regidrago-tempo-v17.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: diagnostic, blocks: '10:651506952 10:580314927'}
+          - {group: fresh-a, blocks: '10:2477863821 12:2477863821 13:2477863821'}
+          - {group: fresh-b, blocks: '14:2477863821 18:2477863821 20:2477863821'}
+          - {group: fresh-c, blocks: '21:2477863821 27:2477863821 32:2477863821'}
+          - {group: control-negative, blocks: '3:2477863821 6:2477863821 7:2477863821'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent48-regidrago-tempo-v17.test.cjs tests/agent48-connector-conversion-v16.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Paired fixed deck and original ranks
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"; seed="${block#*:}"
+            for seat in 0 1; do
+              node simulation/twinleaf/2026-11/agent48-regidrago-tempo-v17-panel.cjs "$rank" "$seed" "$seat" "artifacts/drago-v17/$rank-$seed/seat-$seat"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drago-v17-${{ matrix.group }}
+          path: artifacts/drago-v17
+          retention-days: 30

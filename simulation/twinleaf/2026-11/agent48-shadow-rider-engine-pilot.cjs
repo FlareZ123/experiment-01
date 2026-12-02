@@ -6,13 +6,14 @@
 const path=require('node:path');
 const {controlSeen,allowDoor}=require('./agent48-stall-resilience.cjs');
 const {controlResourceProtected}=require('./agent48-control-mobility.cjs');
+const {holdNativeDenial}=require('./agent48-regidrago-tempo-v17.cjs');
 const engine=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
 const V='Shadow Rider Calyrex V CRE',VMAX='Shadow Rider Calyrex VMAX CRE',WALL='Mimikyu PAL',
   RAD='Radiant Eternatus CRZ',MEW='Mew FCO',G='Gengar & Mimikyu-GX TEU',
   CLEF="Lillie's Clefairy ex JTG";
 const pokemon=s=>s?.getPokemonCard?.(),name=c=>c?.fullName;
 const isP=c=>c?.name==='Psychic Energy',nP=s=>(s?.energies?.cards??[]).filter(isP).length;
-function installEnginePilot(ai,seat,deckIds,{tempo=false,stallResilience=false,protectControl=false}={}) {
+function installEnginePilot(ai,seat,deckIds,{tempo=false,stallResilience=false,protectControl=false,regidragoTempoV17=false}={}) {
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,UseAbilityAction,RetreatAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -144,7 +145,7 @@ function installEnginePilot(ai,seat,deckIds,{tempo=false,stallResilience=false,p
     if(state.turn<=2&&[MEW,G].includes(active))return undefined;
     const rows=own(p),vs=rows.filter(x=>name(pokemon(x.s))===V),maxs=rows.filter(x=>name(pokemon(x.s))===VMAX);
     // Never evolve the only active denial attacker into a shut-off VMAX.
-    const preserve=(locked||tempo&&rows.some(x=>x.s!==p.active&&name(pokemon(x.s))===VMAX)&&[other(state,p).active,...other(state,p).bench].some(x=>/^Regidrago V/.test(pokemon(x)?.name??'')&&(x.energies?.cards??[]).length<2))&&active===V&&nP(p.active)>0;
+    const preserve=(locked||regidragoTempoV17&&holdNativeDenial(state,p)||tempo&&rows.some(x=>x.s!==p.active&&name(pokemon(x.s))===VMAX)&&[other(state,p).active,...other(state,p).bench].some(x=>/^Regidrago V/.test(pokemon(x)?.name??'')&&(x.energies?.cards??[]).length<2))&&active===V&&nP(p.active)>0;
     const evolve=hand(p,VMAX);
     if(evolve)for(const x of vs){
       if(preserve&&x.s===p.active)continue;
@@ -225,7 +226,7 @@ function installEnginePilot(ai,seat,deckIds,{tempo=false,stallResilience=false,p
     const old=tactic.useTactic.bind(tactic);
     tactic.useTactic=function(state,p){
       const a=old(state,p);
-      if(a?.target?.slot===SlotType.ACTIVE&&thorns(state,p)&&name(pokemon(p.active))===V&&nP(p.active)>0)return undefined;
+      if(a?.target?.slot===SlotType.ACTIVE&&(thorns(state,p)||regidragoTempoV17&&holdNativeDenial(state,p))&&name(pokemon(p.active))===V&&nP(p.active)>0)return undefined;
       return a;
     };
   }
