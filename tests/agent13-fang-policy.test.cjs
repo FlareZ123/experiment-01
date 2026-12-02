@@ -1,7 +1,7 @@
 'use strict';
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {bestSet,poisonEngine,basicPriority,axisBonus,hooded,counterEffectBlocked,ghostEyeWindow,mimikyuCanPayNext,ghAcceptablePayment}=require('../simulation/twinleaf/2026-12/agent13-fang-native-pilot.cjs');
+const {bestSet,poisonEngine,basicPriority,axisBonus,hooded,counterEffectBlocked,ghostEyeWindow,mimikyuCanPayNext,ghAcceptablePayment,visibleControl,refillRemainder,donorLossValue,printedRemainingHp,darkWeakVmax}=require('../simulation/twinleaf/2026-12/agent13-fang-native-pilot.cjs');
 test('search chooses a valid whole bundle, not invalid partial min',()=>{
  const pool=[{name:'a',v:10},{name:'b',v:9},{name:'c',v:8}];
  assert.deepEqual(bestSet(pool,2,2,x=>x.v,x=>x.length===2&&x[0]!==pool[0]),pool.slice(1));
@@ -64,4 +64,25 @@ test('Guzma & Hala payment cannot consume a protected hand merely to obtain a st
  assert.equal(ghAcceptablePayment([100,-50]),false);
  assert.equal(ghAcceptablePayment([100,-40],-40),true);
  assert.equal(ghAcceptablePayment([100]),false);
+});
+
+test('endurance uses post-Supporter deck size and visible donor priorities',()=>{
+ assert.equal(refillRemainder(3,10,6),4);
+ assert.equal(refillRemainder(3,3,6),-3);
+ assert.equal(refillRemainder(3,10,5),6);
+ assert.ok(donorLossValue({name:'Dialga-GX'},true,false)>donorLossValue({name:'Dragapult ex'},true,false));
+ assert.ok(donorLossValue({name:'Lusamine'},false,true)>donorLossValue({name:'VS Seeker'},false,true));
+ assert.equal(donorLossValue({name:'Dialga-GX'},false,true),0);
+ assert.equal(visibleControl({active:publicSlot('Snorlax',150,0,[],[],[{name:'Block'}]),bench:[],discard:{cards:[]}}),true);
+ assert.equal(visibleControl({active:{},bench:[],discard:{cards:[]}}),false);
+});
+test('poison extends exact Ghost Eye reach; unknown HP tools remain conservative',()=>{
+ assert.equal(printedRemainingHp(publicSlot('Budew',30,10),''),20);
+ assert.equal(printedRemainingHp(publicSlot('Budew',30,10,['Bravery Charm']),''),null);
+ assert.equal(printedRemainingHp(publicSlot('Budew',30,10,['Bravery Charm']),'Jamming Tower'),20);
+ assert.equal(ghostEyeWindow(publicSlot('Regidrago VSTAR',280,200),'',true),true);
+ assert.equal(ghostEyeWindow(publicSlot('Regidrago VSTAR',280,200),''),false);
+ assert.equal(darkWeakVmax(publicSlot('Shadow Rider Calyrex VMAX',320,0)),true);
+ assert.equal(darkWeakVmax(publicSlot('Mew VMAX',310,0)),true);
+ assert.equal(darkWeakVmax(publicSlot('Duraludon VMAX',330,0)),false);
 });
