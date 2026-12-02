@@ -1,0 +1,49 @@
+name: Agent48 Regidrago v19 Temple and dual Clefairy panel
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent48-regidrago-tempo-v19.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: diagnostic-losses, blocks: '12:2477863821 14:2477863821 18:2477863821'}
+          - {group: fresh-a, blocks: '10:3479162053 12:3479162053 13:3479162053'}
+          - {group: fresh-b, blocks: '14:3479162053 18:3479162053 20:3479162053'}
+          - {group: fresh-c, blocks: '21:3479162053 27:3479162053 32:3479162053'}
+          - {group: controls, blocks: '3:3479162053 6:3479162053 7:3479162053'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent48-regidrago-tempo-v17.test.cjs tests/agent48-regidrago-tempo-v19.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Paired native v17 and v19 with fixed variant
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"; seed="${block#*:}"
+            for seat in 0 1; do
+              node simulation/twinleaf/2026-11/agent48-regidrago-tempo-v19-panel.cjs "$rank" "$seed" "$seat" "artifacts/drago-v19/$rank-$seed/seat-$seat"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drago-v19-${{ matrix.group }}
+          path: artifacts/drago-v19
+          retention-days: 30
