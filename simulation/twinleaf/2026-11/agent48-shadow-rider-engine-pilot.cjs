@@ -5,13 +5,14 @@
  */
 const path=require('node:path');
 const {controlSeen,allowDoor}=require('./agent48-stall-resilience.cjs');
+const {controlResourceProtected}=require('./agent48-control-mobility.cjs');
 const engine=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
 const V='Shadow Rider Calyrex V CRE',VMAX='Shadow Rider Calyrex VMAX CRE',WALL='Mimikyu PAL',
   RAD='Radiant Eternatus CRZ',MEW='Mew FCO',G='Gengar & Mimikyu-GX TEU',
   CLEF="Lillie's Clefairy ex JTG";
 const pokemon=s=>s?.getPokemonCard?.(),name=c=>c?.fullName;
 const isP=c=>c?.name==='Psychic Energy',nP=s=>(s?.energies?.cards??[]).filter(isP).length;
-function installEnginePilot(ai,seat,deckIds,{tempo=false,stallResilience=false}={}) {
+function installEnginePilot(ai,seat,deckIds,{tempo=false,stallResilience=false,protectControl=false}={}) {
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,UseAbilityAction,RetreatAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -41,9 +42,10 @@ function installEnginePilot(ai,seat,deckIds,{tempo=false,stallResilience=false}=
   const free=p=>p.bench.findIndex(s=>!pokemon(s)&&s.cards.length===0);
   const hand=(p,n)=>p.hand.cards.find(c=>name(c)===n);
   const draw=p=>p.hand.cards.some(c=>/Lillie.?s Determination|Iono|Professor.?s Research/.test(c.name));
-  function discardable(p,exclude) {
+  function discardable(state,p,exclude) {
     const cards=p.hand.cards.filter(c=>c!==exclude);
     const score=c=>{
+      if(protectControl&&controlSeen(state,p)&&controlResourceProtected(c))return -100;
       if(isP(c)||[V,VMAX,RAD,MEW,G,WALL].includes(name(c))||/Lillie.?s Determination|Iono|Professor.?s Research/.test(c.name))return -100;
       if(/Fog Crystal|Mysterious Treasure|Float Stone|Stealthy Hood|Dimension Valley|Temple of Sinnoh/.test(c.name))return cards.filter(x=>x.name===c.name).length>=2?15:-10;
       if(/Battle Compressor|Teammates|Raihan|Acerola|Unfair Stamp/.test(c.name))return 20;
@@ -56,7 +58,7 @@ function installEnginePilot(ai,seat,deckIds,{tempo=false,stallResilience=false}=
     const sources=wanted===VMAX?['Mysterious Treasure FLI']:wanted==='Psychic Energy'?['Fog Crystal CRE']:['Fog Crystal CRE','Mysterious Treasure FLI'];
     for(const n of sources){
       const c=hand(p,n);if(!c)continue;
-      if(n.startsWith('Mysterious')&&!discardable(p,c))continue;
+      if(n.startsWith('Mysterious')&&!discardable(state,p,c))continue;
       const a=emit(state,action(p,c,board),'engine-search',{wanted,source:n});
       if(a){pending={kind:'search',wanted};attempts++;return a;}
     }
@@ -106,7 +108,7 @@ function installEnginePilot(ai,seat,deckIds,{tempo=false,stallResilience=false}=
     }
     if(pending?.kind==='search'&&prompt instanceof ChooseCardsPrompt){
       if(prompt.cards===p.hand&&prompt.message===GameMessage.CHOOSE_CARD_TO_DISCARD){
-        const c=discardable(p,null);if(c&&prompt.validate([c],state))return new ResolvePromptAction(prompt.id,[c]);
+        const c=discardable(state,p,null);if(c&&prompt.validate([c],state))return new ResolvePromptAction(prompt.id,[c]);
       }
       if(prompt.cards===p.deck&&prompt.message===GameMessage.CHOOSE_CARD_TO_HAND){
         const wanted=pending.wanted;

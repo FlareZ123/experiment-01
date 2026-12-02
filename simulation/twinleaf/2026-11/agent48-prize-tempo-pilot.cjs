@@ -2,6 +2,8 @@
 // Candidate-side public attack planner. Native actions are validated and
 // dispatched by the existing Store; estimates are ordering heuristics only.
 const path=require('node:path');
+const {controlSeen}=require('./agent48-stall-resilience.cjs');
+const {controlResourceProtected}=require('./agent48-control-mobility.cjs');
 const engine=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
 const pokemon=s=>s?.getPokemonCard?.(),name=s=>pokemon(s)?.fullName;
 const V='Shadow Rider Calyrex V CRE',MAX='Shadow Rider Calyrex VMAX CRE',
@@ -38,7 +40,7 @@ function attackEstimate({attacker,energy,psychic,fieldPsychic,benchCount,targetH
   const ready=energy>=Math.max(required,cost)&&psychic>=required;
   return {a,damage,ko,ready,cost:Math.max(required,cost),required,missing:Math.max(0,cost-energy,required-psychic),score:(ko?1000*targetPrizes:0)+Math.min(damage,targetHP)+bonus};
 }
-function installPrizeTempoPilot(ai,seat,deckIds,{singleDoorPath=false}={}){
+function installPrizeTempoPilot(ai,seat,deckIds,{singleDoorPath=false,protectControl=false}={}){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,RetreatAction,UseAbilityAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -83,19 +85,19 @@ function installPrizeTempoPilot(ai,seat,deckIds,{singleDoorPath=false}={}){
       return {...row,n,est};
     }).filter(row=>row.est).sort((a,b)=>b.est.score-a.est.score);
   };
-  function sacrifice(p,ctx){return cards(p.hand).filter(c=>c.name!=='Psychic Energy'&&![V,MAX,CLEF,LATIAS,WALL,COPY].includes(c.fullName)).map(c=>({c,v:c.fullName===DIALGA&&ctx?100:cards(p.hand).filter(q=>q.name===c.name).length>=2?65:/Teammates|Acerola|Battle Compressor/.test(c.name)?25:/Lillie|Iono|Guzma|Float Stone|Stealthy Hood|Field Blower/.test(c.name)?-10:5})).sort((a,b)=>b.v-a.v).find(x=>x.v>0)?.c;}
+  function sacrifice(s,p,ctx){return cards(p.hand).filter(c=>(!protectControl||!controlSeen(s,p)||!controlResourceProtected(c))&&c.name!=='Psychic Energy'&&![V,MAX,CLEF,LATIAS,WALL,COPY].includes(c.fullName)).map(c=>({c,v:c.fullName===DIALGA&&ctx?100:cards(p.hand).filter(q=>q.name===c.name).length>=2?65:/Teammates|Acerola|Battle Compressor/.test(c.name)?25:/Lillie|Iono|Guzma|Float Stone|Stealthy Hood|Field Blower/.test(c.name)?-10:5})).sort((a,b)=>b.v-a.v).find(x=>x.v>0)?.c;}
   function search(s,p,wanted){
     if(failed.has(wanted)||p.cannotPlayItemCards||wanted!=='Psychic Energy'&&!deckIds.includes(wanted))return;
     if(wanted!=='Psychic Energy'&&[...cards(p.discard),...cards(p.lostzone)].some(c=>c.fullName===wanted))return;
     for(const src of ['Fog Crystal','Mysterious Treasure']){
-      if(src==='Mysterious Treasure'&&(wanted==='Psychic Energy'||!sacrifice(p,drago(s,p))))continue;
+      if(src==='Mysterious Treasure'&&(wanted==='Psychic Energy'||!sacrifice(s,p,drago(s,p))))continue;
       const a=play(s,p,src,'tempo-search');if(a){pending={kind:'search',wanted};return a;}
     }
   }
   function deploy(s,p,wanted){const i=free(p);if(i<0)return;return play(s,p,wanted,'tempo-deploy',tgt(SlotType.BENCH,i))||search(s,p,wanted);}
   function choose(s,p,q){
     if(pending?.kind==='search'&&q instanceof ChooseCardsPrompt){
-      if(q.cards===p.hand&&q.message===GameMessage.CHOOSE_CARD_TO_DISCARD){const c=sacrifice(p,drago(s,p));if(c&&q.validate([c],s))return new ResolvePromptAction(q.id,[c]);}
+      if(q.cards===p.hand&&q.message===GameMessage.CHOOSE_CARD_TO_DISCARD){const c=sacrifice(s,p,drago(s,p));if(c&&q.validate([c],s))return new ResolvePromptAction(q.id,[c]);}
       if(q.cards===p.deck&&q.message===GameMessage.CHOOSE_CARD_TO_HAND){const wanted=pending.wanted;pending=null;const c=cards(q.cards).find(c=>(wanted==='Psychic Energy'?c.name===wanted:c.fullName===wanted)&&q.validate([c],s));if(c)return new ResolvePromptAction(q.id,[c]);failed.add(wanted);if(q.validate([],s))return new ResolvePromptAction(q.id,[]);}
     }
     if(pending?.kind==='door'&&q instanceof AttachEnergyPrompt&&q.cardList===p.hand&&q.message===GameMessage.ATTACH_ENERGY_TO_BENCH){

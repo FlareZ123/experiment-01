@@ -6,6 +6,8 @@
  * This adapter is per game/seat and does not change Twinleaf or generic bots.
  */
 const path=require('node:path');
+const {controlSeen}=require('./agent48-stall-resilience.cjs');
+const {controlResourceProtected}=require('./agent48-control-mobility.cjs');
 const engine=name=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',name));
 const V='Shadow Rider Calyrex V CRE', W='Wobbuffet PHF', M='Mew FCO',
   G='Gengar & Mimikyu-GX TEU', C="Lillie's Clefairy ex JTG", WALL='Mimikyu PAL';
@@ -26,7 +28,7 @@ const drawNames=new Set(["Lillie's Determination M1L", "Lillie's Determination M
 const drawReady=p=>p.hand.cards.some(c=>drawNames.has(name(c)));
 const thornsActive=(state,p)=>name(pokemon(state.players.find(x=>x.id!==p.id)?.active))==='Iron Thorns ex TWM';
 
-function installOpeningPressurePolicy(ai,seat,deckIds,{maxTurn=6}={}) {
+function installOpeningPressurePolicy(ai,seat,deckIds,{maxTurn=6,protectControl=false}={}) {
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,UseAbilityAction,RetreatAction,PassTurnAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -56,11 +58,12 @@ function installOpeningPressurePolicy(ai,seat,deckIds,{maxTurn=6}={}) {
     audit.push({turn:state.turn,reason,action:action.constructor.name,...detail});
     return action;
   };
-  function sacrifice(p,excluded) {
+  function sacrifice(state,p,excluded) {
     const cards=p.hand.cards.filter(c=>c!==excluded);
     // Duplicate search, narrow late-game disruption and redundant stadium
     // are preferred over Energy, the V engine, or a singleton attack donor.
     const weight=c=>{
+      if(protectControl&&controlSeen(state,p)&&controlResourceProtected(c))return 100;
       const n=name(c);
       if(isP(c))return 100;
       if([V,VMAX,W,M,G,C,WALL].includes(n)||drawNames.has(n))return 90;
@@ -83,7 +86,7 @@ function installOpeningPressurePolicy(ai,seat,deckIds,{maxTurn=6}={}) {
     for(const n of sources) {
       const c=p.hand.cards.find(x=>name(x)===n);
       if(!c)continue;
-      if([T,Q].includes(n)&&!sacrifice(p,c))continue;
+      if([T,Q].includes(n)&&!sacrifice(state,p,c))continue;
       const a=emit(state,play(p,c,board),'targeted-search',{source:n,wanted});
       if(a){pending={source:n,wanted,turn:state.turn};searches++;return a}
     }
@@ -148,7 +151,7 @@ function installOpeningPressurePolicy(ai,seat,deckIds,{maxTurn=6}={}) {
     }
     if(!pending||pending.turn!==state.turn||!(prompt instanceof ChooseCardsPrompt))return undefined;
     if(prompt.cards===p.hand&&prompt.message===GameMessage.CHOOSE_CARD_TO_DISCARD) {
-      const c=sacrifice(p,null);
+      const c=sacrifice(state,p,null);
       if(c&&prompt.validate([c],state))return new ResolvePromptAction(prompt.id,[c]);
     }
     if(prompt.cards===p.deck&&prompt.message===GameMessage.CHOOSE_CARD_TO_HAND) {

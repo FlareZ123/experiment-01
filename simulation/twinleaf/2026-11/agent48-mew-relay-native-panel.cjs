@@ -18,6 +18,7 @@ const {installWallClosurePilot}=require('./agent48-wall-closure-pilot.cjs');
 const {installWallClosureV7}=require('./agent48-wall-closure-v7.cjs');
 const {installAbsolWall}=require('./agent48-absol-wall-pilot.cjs');
 const {installStallResilience}=require('./agent48-stall-resilience.cjs');
+const {installControlMobility}=require('./agent48-control-mobility.cjs');
 const {installEnergyPromptRepair}=require('./agent48-energy-prompt-repair.cjs');
 const {installPrizeTempoPilot}=require('./agent48-prize-tempo-pilot.cjs');
 const {installControlBreakPilot}=require('./agent48-control-break-pilot.cjs');
@@ -54,9 +55,9 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
   if(![0,1].includes(seat)||!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff||
      !Number.isSafeInteger(maxActions)||maxActions<1||maxActions>1200)
     throw new Error('Invalid bounded panel parameters');
-  if(![false,true,'v1','v2','v3','v4','v5','v6','v7','v8','v9','v10','v11','v12'].includes(pressurePolicy))throw new Error('Unknown policy');
+  if(![false,true,'v1','v2','v3','v4','v5','v6','v7','v8','v9','v10','v11','v12','v13'].includes(pressurePolicy))throw new Error('Unknown policy');
   const policyName=pressurePolicy===true?'v1':pressurePolicy;
-  const pressure=['v3','v4','v5','v6','v7','v8','v9','v10','v11','v12'].includes(policyName)?pressureV3:policyName==='v2'?pressureV2:pressureV1;
+  const pressure=['v3','v4','v5','v6','v7','v8','v9','v10','v11','v12','v13'].includes(policyName)?pressureV3:policyName==='v2'?pressureV2:pressureV1;
   fs.mkdirSync(outDir,{recursive:true});
   const field=read('results/aichi-2026/full-decklists.json');
   const source=field.decks.find(d=>d.rank===rank);
@@ -73,7 +74,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
     if(!armFile)throw new Error('Unknown arm '+arm);
     const label=arm+'-rank'+rank+'-seed'+seed+'-seat'+seat;
     let record={label,arm,rank,seed,candidateSeat:seat,sourceFile:armFile};
-    let diancieAudit=[],pressureAudit=[],thornsAudit=[],engineAudit=[],enduranceAudit=[],closureAudit=[],closureV7Audit=[],regidragoAudit=[],controlAudit=[],tempoAudit=[],energyPromptAudit=[],absolAudit=[],stallAudit=[];
+    let diancieAudit=[],pressureAudit=[],thornsAudit=[],engineAudit=[],enduranceAudit=[],closureAudit=[],closureV7Audit=[],regidragoAudit=[],controlAudit=[],tempoAudit=[],energyPromptAudit=[],absolAudit=[],stallAudit=[],mobilityAudit=[];
     try {
       const candidate=resolveOne(read(armFile),arm);
       const opts={
@@ -108,16 +109,17 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
         captureHorrorHouseRootResolution:true,
         capturePoltergeistEffectTrace:true,
         ...((pressurePolicy||thornsPilot||regidragoPilot||energyPromptRepair||experimentalFiles[arm])?{onRootAgentsCreated:agents=>{
-          if(pressurePolicy)pressureAudit=pressure.installOpeningPressurePolicy(agents[seat],seat,candidate.cardIds);
-          if(['v4','v5','v6','v7','v8','v9','v10','v11','v12'].includes(policyName))engineAudit=installEnginePilot(agents[seat],seat,candidate.cardIds,{tempo:['v10','v12'].includes(policyName),stallResilience:policyName==='v12'});
-          if(['v5','v6','v7','v8','v9','v10','v11','v12'].includes(policyName))enduranceAudit=installWallEndurancePilot(agents[seat],seat);
-          if(['v6','v7','v8','v9','v10','v11','v12'].includes(policyName))closureAudit=installWallClosurePilot(agents[seat],seat,candidate.cardIds);
-          if(['v7','v8','v9','v10','v11','v12'].includes(policyName))closureV7Audit=installWallClosureV7(agents[seat],seat,candidate.cardIds);
-          if(['v8','v9','v10','v12'].includes(policyName))controlAudit=installControlBreakPilot(agents[seat],seat,candidate.cardIds,{deferDenial:['v10','v12'].includes(policyName)});
-          if(['v9','v10','v12'].includes(policyName))tempoAudit=installPrizeTempoPilot(agents[seat],seat,candidate.cardIds,{singleDoorPath:['v10','v12'].includes(policyName)});
+          if(pressurePolicy)pressureAudit=pressure.installOpeningPressurePolicy(agents[seat],seat,candidate.cardIds,{protectControl:policyName==='v13'});
+          if(['v4','v5','v6','v7','v8','v9','v10','v11','v12','v13'].includes(policyName))engineAudit=installEnginePilot(agents[seat],seat,candidate.cardIds,{tempo:['v10','v12','v13'].includes(policyName),stallResilience:['v12','v13'].includes(policyName),protectControl:policyName==='v13'});
+          if(['v5','v6','v7','v8','v9','v10','v11','v12','v13'].includes(policyName))enduranceAudit=installWallEndurancePilot(agents[seat],seat);
+          if(['v6','v7','v8','v9','v10','v11','v12','v13'].includes(policyName))closureAudit=installWallClosurePilot(agents[seat],seat,candidate.cardIds);
+          if(['v7','v8','v9','v10','v11','v12','v13'].includes(policyName))closureV7Audit=installWallClosureV7(agents[seat],seat,candidate.cardIds);
+          if(['v8','v9','v10','v12','v13'].includes(policyName))controlAudit=installControlBreakPilot(agents[seat],seat,candidate.cardIds,{deferDenial:['v10','v12','v13'].includes(policyName)});
+          if(['v9','v10','v12','v13'].includes(policyName))tempoAudit=installPrizeTempoPilot(agents[seat],seat,candidate.cardIds,{singleDoorPath:['v10','v12','v13'].includes(policyName),protectControl:policyName==='v13'});
           if(regidragoPilot&&[10,12,13,14,18,20,21,27,32].includes(rank))regidragoAudit=installRegidragoPilot(agents[1-seat],1-seat,opponent.cardIds);
           if(policyName==='v11')absolAudit=installAbsolWall(agents[seat],seat,candidate.cardIds);
-          if(policyName==='v12')stallAudit=installStallResilience(agents[seat],seat);
+          if(['v12','v13'].includes(policyName))stallAudit=installStallResilience(agents[seat],seat);
+          if(policyName==='v13')mobilityAudit=installControlMobility(agents[seat],seat);
           if(experimentalFiles[arm])diancieAudit=installDianciePilot(agents[seat],seat,candidate.cardIds);
           if(energyPromptRepair)energyPromptAudit=agents.map((agent,i)=>installEnergyPromptRepair(agent,i));
           if(thornsPilot&&[6,24,29].includes(rank))thornsAudit=(thornsPilot==='v4'?installThornsPilotV4:thornsPilot==='v3'?installThornsPilotV3:thornsPilot==='v2'?installThornsPilotV2:installThornsPilot)(agents[1-seat],1-seat);
@@ -126,14 +128,14 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
       const game=runMatch(opts);
       closureAudit=[...closureAudit,...closureV7Audit].sort((a,b)=>a.turn-b.turn);
       const {fullStateTrace,fullStateTraceText,...rest}=game;
-      fs.writeFileSync(path.join(outDir,label+'.game.json'),JSON.stringify({...rest,pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,diancieAudit},null,2)+'\n');
+      fs.writeFileSync(path.join(outDir,label+'.game.json'),JSON.stringify({...rest,pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,mobilityAudit,diancieAudit},null,2)+'\n');
       if(typeof fullStateTraceText==='string')
         fs.writeFileSync(path.join(outDir,label+'.trace.txt'),fullStateTraceText);
       if(fullStateTrace)
         fs.writeFileSync(path.join(outDir,label+'.trace.json.gz'),zlib.gzipSync(JSON.stringify(fullStateTrace)));
       record={...record,finished:game.finished,endReason:game.endReason,
         winnerRaw:game.winner,turns:game.turns,actions:game.actions,firstTurnSlot:game.firstTurnSlot,
-        policy:game.policy+(pressurePolicy?'+Agent48OpeningPressure-'+policyName+'@seat'+seat:''),pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,diancieAudit,deckHashes:game.deckHashes,
+        policy:game.policy+(pressurePolicy?'+Agent48OpeningPressure-'+policyName+'@seat'+seat:''),pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,mobilityAudit,diancieAudit,deckHashes:game.deckHashes,
         resolvedCandidateMods:candidate.modifications,resolvedOpponentMods:opponent.modifications,
         traceComplete:fullStateTrace?.complete??false,traceSteps:fullStateTrace?.stepCount??null,
         traceErrors:[game.fullStateTraceCaptureError,game.fullStateTracePublicBoardError,game.fullStateTraceHumanSummaryError].filter(Boolean),
@@ -142,7 +144,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
         horrorHouseRootTrace:game.horrorHouseRootTrace??null,
         finalPublicBoard:game.finalPublicBoard??null};
     } catch(error) {
-      record={...record,finished:false,endReason:'exception',error:String(error?.message||error),pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,diancieAudit};
+      record={...record,finished:false,endReason:'exception',error:String(error?.message||error),pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,mobilityAudit,diancieAudit};
       fs.writeFileSync(path.join(outDir,label+'.error.txt'),String(error?.stack||error)+'\n');
       if(error?.fullStateTrace)fs.writeFileSync(path.join(outDir,label+'.abort.trace.json.gz'),zlib.gzipSync(JSON.stringify(error.fullStateTrace)));
       if(typeof error?.fullStateTraceText==='string')fs.writeFileSync(path.join(outDir,label+'.abort.trace.txt'),error.fullStateTraceText);
@@ -160,6 +162,6 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
 if(require.main===module){
   const [rank,seed,seat,cap,arms,pressure,trace,thorns]=process.argv.slice(2);
   runPanel({rank:Number(rank||6),seed:Number(seed||20261130),seat:Number(seat||0),
-    maxActions:Number(cap||450),arms:arms?arms.split(','):Object.keys(files),pressurePolicy:pressure==='true'?'v1':['v1','v2','v3','v4','v5','v6','v7','v8','v9','v10','v11','v12'].includes(pressure)?pressure:false,captureTrace:trace!=='false',thornsPilot:['v2','v3','v4'].includes(thorns)?thorns:thorns==='true'});
+    maxActions:Number(cap||450),arms:arms?arms.split(','):Object.keys(files),pressurePolicy:pressure==='true'?'v1':['v1','v2','v3','v4','v5','v6','v7','v8','v9','v10','v11','v12','v13'].includes(pressure)?pressure:false,captureTrace:trace!=='false',thornsPilot:['v2','v3','v4'].includes(thorns)?thorns:thorns==='true'});
 }
 module.exports={runPanel};
