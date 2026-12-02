@@ -32,7 +32,9 @@ const arms={
  v8a:{file:'direct-mirage-wall-v8-fang-60.json',directAware:true,directTempo:true,directAttack:true},
  v14u:{file:'direct-fang-v14-endurance-60.json',directAware:true,directTempo:true,directUtility:true},
  v15p:{file:'direct-fang-v15-piers-60.json',directAware:true,directTempo:true,directPiers:true},
- v15a:{file:'direct-fang-v15-piers-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true}
+ v15a:{file:'direct-fang-v15-piers-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true},
+ v15ao:{file:'direct-fang-v15-piers-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true},
+ v16ao:{file:'direct-fang-v16-poison-hybrid-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true}
 };
 const ranks=args[1]==='known'||!args[1]?field.decks.map(x=>x.rank):args[1].split(',').map(Number);
 const seeds=(args[2]||'580314927').split(',').map(Number),cap=Number(args[3]||350);
