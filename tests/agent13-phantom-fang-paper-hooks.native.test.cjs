@@ -11,6 +11,8 @@ function fixture(){
   const {PowerEffect,KnockOutEffect}=load('game/store/effects/game-effects');
   const {ResolvePromptAction}=load('game/store/actions/resolve-prompt-action');
   const p=new Player(),o=new Player();p.id=101;o.id=202;p.name='Phantom';o.name='Opponent';
+  const {PokemonCardList}=load('game/store/state/pokemon-card-list');
+  p.bench=Array.from({length:5},()=>new PokemonCardList());o.bench=Array.from({length:5},()=>new PokemonCardList());
   const state=new State();state.players=[p,o];state.activePlayer=0;state.turn=5;state.phase=GamePhase.PLAYER_TURN;
   const store=new Store({onStateChange(){}});store.state=state;
   p.active.cards.push(card('Alolan Rattata SUM'));o.active.cards.push(card('Regidrago V SIT'));
