@@ -9,12 +9,12 @@
   },
   "cards": [
     {
-      "id": "pgo-41",
+      "id": "sm1-76",
       "name": "Alolan Rattata",
       "category": "Pokémon",
       "printing": {
-        "set": "PGO",
-        "number": "41",
+        "set": "SUM",
+        "number": "76",
         "language": "en"
       },
       "count": 4
@@ -111,10 +111,10 @@
       "category": "Pokémon",
       "count": 1,
       "name": "Poochyena",
-      "id": "sv5-105",
+      "id": "sv6-113",
       "printing": {
-        "set": "TEF",
-        "number": "105",
+        "set": "TWM",
+        "number": "113",
         "language": "en"
       }
     },
@@ -358,7 +358,8 @@
         "set": "SVE",
         "number": "5",
         "language": "en"
-      }
+      },
+      "nativeName": "Psychic Energy"
     },
     {
       "category": "Energy",
@@ -369,7 +370,8 @@
         "set": "DRX",
         "number": "117",
         "language": "en"
-      }
+      },
+      "nativeName": "Blend Energy GRPD"
     },
     {
       "category": "Energy",
@@ -396,5 +398,5 @@
   ],
   "parent": "results/decks/2026-11/agent13/direct-mirage-wall-v7-switch-lock-60.json",
   "architecture": "Alolan Raticate Super Fang plus repeatable Garbodor or Brute Bonnet Poison; one-attack KO rather than Ghost Eye/Second Bite. No self Item lock.",
-  "nativePrintingNote": "Ignition Energy WHT 86 matches pinned Twinleaf; mechanically identical PFL 124 replaced before native trial."
+  "nativePrintingNote": "Ignition Energy WHT 86 matches pinned Twinleaf; mechanically identical PFL 124 replaced before native trial. Alolan Rattata SUM 76 replaces unregistered PGO 41 (free retreat, same 40 HP); Poochyena TWM 113 replaces unregistered TEF 105 (70 HP). Explicit engine name aliases for SVE Psychic and DRX 117 Blend GRPD preserve exact paper printings."
 }

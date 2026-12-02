@@ -114,7 +114,7 @@ function installRegidragoPilot(ai,seat,deckIds){
       if(start){const sel=[start,...bs.filter(c=>c!==start&&c.name===V)].slice(0,prompt.options.max);if(prompt.validate(sel,s))return new ResolvePromptAction(prompt.id,sel);}
     }
     if(prompt instanceof ChooseAttackPrompt&&name(act)===STAR){
-      const attackOptions=[];const oppWall=wall(opp.active),muscle=(act.tools?.cards??[]).some(c=>c.name==='Muscle Band')?20:0;
+      const attackOptions=[];const oppWall=wall(opp.active),muscle=(Array.isArray(act.tools)?act.tools:(act.tools?.cards??[])).some(c=>c.name==='Muscle Band')?20:0;
       const weakness=1; // Dragon attacker does not inherit Psychic weakness exploitation from opposing Clefairy.
       const benchKOs=(amount,counters=false)=>{
         const targets=opp.bench.filter(occupied).filter(x=>counters||!wall(x)).map(x=>({hp:hp(x),p:prizeValue(x)}));

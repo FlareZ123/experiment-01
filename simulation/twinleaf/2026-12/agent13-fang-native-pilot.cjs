@@ -253,7 +253,7 @@ function installFangPilot(ai,seat){
       if(!tools(p.active).length){const a=play(s,p,TM,'fang-first-turn-tm',tgt(SlotType.ACTIVE));if(a)return a;}
       if(has(tools(p.active),TM)){
         if(canAttach&&!energies(p.active).length){
-          for(const n of [CAPE,'Psychic Energy','Blend Energy GrassFirePsychicDarkness',JET,IGN]){
+          for(const n of [CAPE,'Psychic Energy','Blend Energy GRPD',JET,IGN]){
             const a=play(s,p,n,'fang-tm-attachment',tgt(SlotType.ACTIVE));if(a)return a;
           }
         }
@@ -295,7 +295,7 @@ function installFangPilot(ai,seat){
     // Prepare persistent retreat/fallback energy without burning a one-shot
     // fuel when poison is unavailable. Prefer Capture on the opening Basic.
     if(canAttach&&s.turn<=4&&!energies(p.active).length&&active!==RAT){
-      for(const n of [CAPE,'Psychic Energy','Blend Energy GrassFirePsychicDarkness',JET]){
+      for(const n of [CAPE,'Psychic Energy','Blend Energy GRPD',JET]){
         const a=play(s,p,n,'fang-persistent-pivot-energy',tgt(SlotType.ACTIVE));if(a)return a;
       }
     }

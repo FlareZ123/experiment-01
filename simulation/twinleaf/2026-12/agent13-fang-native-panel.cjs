@@ -10,7 +10,8 @@ const git=a=>cp.execFileSync('git',a,{cwd:root,encoding:'utf8'}).trim();
 const field=read('results/aichi-2026/full-decklists.json');
 const candidate=read('results/decks/2026-12/agent13/direct-mirage-wall-v8-fang-60.json');
 function resolve(deck,label){
-  const d=resolveManifest({source:label,decks:[deck]},{allowEquivalentBasicEnergies:true,allowJapanesePromoHooks:true}).decks[0];
+  const nativeDeck={...deck,cards:deck.cards.map(c=>({...c,name:c.nativeName||c.name}))};
+  const d=resolveManifest({source:label,decks:[nativeDeck]},{allowEquivalentBasicEnergies:true,allowJapanesePromoHooks:true}).decks[0];
   if(!d?.playableUnderEngine||d.cardIds.length!==60)throw Error('Unresolved '+label+': '+JSON.stringify(d));
   return d;
 }
