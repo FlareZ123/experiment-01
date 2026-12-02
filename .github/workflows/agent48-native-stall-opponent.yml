@@ -19,17 +19,19 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
+      - run: git submodule update --init --depth=1 vendor/twinleaf
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
       - run: node --test tests/agent48-native-stall-opponent.test.cjs
       - working-directory: vendor/twinleaf/ptcg-server
-        run: npm ci && npm run build
+        run: npm ci --no-audit --no-fund && npm run compile
       - run: node simulation/twinleaf/2026-11/agent48-stall-opponent-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} ${{ matrix.seat }} artifacts/stall-specialist specialized
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: stall-specialist-${{ matrix.rank }}-${{ matrix.seed }}-${{ matrix.seat }}
           path: artifacts/stall-specialist
+          retention-days: 30

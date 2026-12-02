@@ -73,7 +73,7 @@ function installStallOpponent(ai,seat,rank,deckIds){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,RetreatAction,UseAbilityAction,UseStadiumAction,PassTurnAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
-  const {ChooseCardsPrompt}=engine('game/store/prompts/choose-cards-prompt');
+  const {ChooseCardsPrompt,matchesPromptFilter}=engine('game/store/prompts/choose-cards-prompt');
   const {ChoosePokemonPrompt}=engine('game/store/prompts/choose-pokemon-prompt');
   const {SelectPrompt}=engine('game/store/prompts/select-prompt');
   const {ConfirmPrompt}=engine('game/store/prompts/confirm-prompt');
@@ -203,7 +203,7 @@ function installStallOpponent(ai,seat,rank,deckIds){
     }
     if(q instanceof ConfirmPrompt&&src==='Bellelba & Brycen-Man'&&q.message===GameMessage.WANT_TO_DISCARD_CARDS)return resolve(false);
     if(!(q instanceof ChooseCardsPrompt)||q.options.isSecret)return;
-    const all=q.cards.cards,opts={min:q.options.min,max:Math.min(q.options.max,src==="Steven's Resolve"?3:src==='Arven'||src==='Lusamine'||src==='Plumeria'||src==='Get Lost'?2:1)};
+    const all=q.cards.cards,eligible=all.filter((c,i)=>!q.options.blocked.includes(i)&&matchesPromptFilter(c,q.filter)),opts={min:q.options.min,max:Math.min(q.options.max,src==="Steven's Resolve"?3:src==='Arven'||src==='Lusamine'||src==='Plumeria'||src==='Get Lost'?2:1)};
     let score=null,positive=true;
     if(q.cards===p.deck&&[GameMessage.CHOOSE_CARD_TO_HAND,GameMessage.CHOOSE_ONE_ITEM_AND_ONE_TOOL_TO_HAND,GameMessage.CHOOSE_CARD_TO_PUT_ONTO_BENCH,GameMessage.CHOOSE_CARD_TO_ATTACH].includes(q.message)){
       score=c=>resourceScore(s,p,c);
@@ -219,7 +219,7 @@ function installStallOpponent(ai,seat,rank,deckIds){
       score=c=>cardLossValue(c);positive=false;
     }
     if(score&&opts.max>=opts.min){
-      const sel=bestSelection(all,score,x=>q.validate(x,s),{...opts,positive});
+      const sel=bestSelection(eligible,score,x=>q.validate(x,s),{...opts,positive});
       if(sel){audit.push({turn:s.turn,why:'stall-opponent-selection',card:src,message:q.message,cards:sel.map(c=>c.name)});return resolve(sel);}
     }
   }
