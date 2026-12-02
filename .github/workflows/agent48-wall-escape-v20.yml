@@ -1,0 +1,48 @@
+name: Agent48 wall escape v20 native panel
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent48-wall-escape-v20.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: diagnostic, blocks: '6:651506952 24:3960438761'}
+          - {group: fresh-thorns, blocks: '6:4203815729 24:4203815729 29:4203815729'}
+          - {group: controls-a, blocks: '1:4203815729 10:4203815729 12:4203815729'}
+          - {group: controls-b, blocks: '3:4203815729 7:4203815729 9:4203815729'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent48-wall-escape-v20.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Paired native escape policy and alternative connectors
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"; seed="${block#*:}"
+            for seat in 0 1; do
+              node simulation/twinleaf/2026-11/agent48-wall-escape-v20-panel.cjs "$rank" "$seed" "$seat" "artifacts/wall-v20/$rank-$seed/seat-$seat"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wall-v20-${{ matrix.group }}
+          path: artifacts/wall-v20
+          retention-days: 30
