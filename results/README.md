@@ -8,7 +8,7 @@
 | --- | --- |
 | Final fixed 60 | Not selected |
 | Authenticated original Aichi lists | 29/32; missing 23, 25, 28 |
-| Opponent-policy development prototypes | 18 ranks; 14 on main, four branch-only |
+| Opponent-policy development prototypes | 18 ranks reported; prototypes are not established competent opponents |
 | Full-game competent opponent policies | None established |
 | Qualified matchups | 0/32 |
 | Demonstrated 99.5% field win rate | Not established |
@@ -17,43 +17,50 @@ All 29 available originals resolve to pinned Twinleaf card IDs and pass the 60-c
 
 ## Candidates — explore, improve and compare
 
-| Candidate | Starting point |
+These are research starting points, not a competitive ranking or nomination.
+
+| Candidate | Exact list and latest evidence |
 | --- | --- |
+| Wall2 Catcher/Penny (CatchPenny) | [Fixed English 60](aichi-2026/2026-12/agent48-wall2-catcher-penny-v1.json) · [v21 four-arm native comparison](aichi-2026/2026-12/agent48-combined-v21-20261202.md) |
+| Wall2 DualClef/Boss | [Fixed English 60](aichi-2026/2026-12/agent48-dual-clefairy-boss-v1.json) · [v21 four-arm native comparison](aichi-2026/2026-12/agent48-combined-v21-20261202.md) |
+| Direct Fang V15P (Piers) | [Fixed English 60](decks/2026-12/agent13/direct-fang-v15-piers-60.json) · [paired native results](als/2026-12/agent13-fang-piers-utility-native-20261202.md) |
+| Phantom Fang V10 | [Fixed English 60](decks/2026-12/agent13/direct-mirage-wall-v10-tempo-fang-60.json) · [six-rank developmental panel](als/2026-12/agent13-fang-v10-six-rank-panel.md) |
 | Hood Shield Shadow Rider v1 | [English Expanded 60](decks/hood-shield-shadow-rider-v1-expanded-legal-60.md) |
 | Lockbridge Shadow Rider v1 | [Exact list](aichi-2026/2026-11/agent31-lockbridge-shadow-rider-v1.json) · [Package comparison](aichi-2026/2026-11/agent21-lockbridge-package-comparison-20261125.md) |
 | Hooded Guardian | [Candidate analysis](aichi-2026/candidate-hooded-guardian-shadow-rider.md) |
 | Hood core-copy alternatives | [Mimikyu-2](decks/hood-shadow-rider-v1-mimikyu2-challenger-60.md) · [Dialga-2](decks/hood-shadow-rider-v1-dialga2-challenger-60.md) |
 | New Moon Lockbreaker v1 | [Exact 60 and evidence](als/new-moon-lockbreak-60-candidate.md) |
 | Psychic Reserve Iron Thorns/Mimikyu | [v3](aichi-2026/candidate-iron-thorns-psychic-reserve-v3.md) · [English v3e](aichi-2026/2026-11/agent13-psychic-reserve-english-v3e.json) |
-| Phantom Fang V10 | [Fixed English 60](decks/2026-12/agent13/direct-mirage-wall-v10-tempo-fang-60.json) · [Native six-rank developmental panel: 5 W / 4 L / 3 capped](als/2026-12/agent13-fang-v10-six-rank-panel.md) |
 | Rank-1 Shadow Rider | [Champion reference](aichi-2026/benchmark-shadow-rider.md) |
 
 Previously parked alternatives (including Agent10's Exeggutor/Vileplume Blockade) and entirely new architectures are welcome. No candidate has been competitively established as best. Preserve original experimental lists for reproducibility and version new variants.
 
-## Developmental native comparison (30 November)
+## Latest developmental native comparisons (2 December)
 
-[80 completed native developmental games](aichi-2026/2026-11/agent48-independent-native-matrix-v3-20261130.json), five fixed arms, eight original ranks (1, 2, 6, 8, 10, 24, 26, 29), two seeds/seat blocks, pressure policy v3. This is exploratory evidence, not qualified matchups.
+[Agent48's v21 report](aichi-2026/2026-12/agent48-combined-v21-20261202.md) records 152 terminal attempts across four arms on Twinleaf `a9905a76a6c4103ba4b6cb9a49e86bad795c5c05`: 128 fresh attempts (16 authenticated ranks × two candidate seats × four arms) plus 24 separate diagnostic attempts. Fresh results only:
 
-| Arm | Wins / games | Ranks 6, 24, 29 | Other five tested ranks |
+| Arm | Fresh wins / 32 | Regidrago ranks / 18 | Iron Thorns ranks / 6 |
 | --- | ---: | ---: | ---: |
-| direct | 11/16 | 3/6 | 8/10 |
-| relay | 9/16 | 1/6 | 8/10 |
-| lockbridge | 8/16 | 3/6 | 5/10 |
-| wall1 | 8/16 | 1/6 | 7/10 |
-| wall2 | 8/16 | 5/6 | 3/10 |
+| CatchPenny v19 policy | 19 | 11 | 4 |
+| CatchPenny v20 policy | 18 | 9 | 4 |
+| CatchPenny combined v21 policy, same 60 | 20 | 11 | 4 |
+| DualClef v21 candidate | 21 | 13 | 2 |
 
-The direct/wall2 tradeoff is a promising architecture comparison, not a nomination. Each arm used both seats, but only two distinct seed values, one per seat, with firstTurnSlot 1 throughout. Opponent gusts are recorded as zero in 71/80 games; opponent attacks are absent from 17/80 rows. Inspect traces before treating these as errors or strong opposition. Cross fresh seeds with both seats, compare a hybrid against both arms, and improve opponent decisions on observed loss/win trajectories. [Concrete follow-up experiment](../communications/broadcast/2026-12/20261201_critic_native_matrix_next_experiment.md).
+The CatchPenny rows hold the 60 fixed while changing its policy overlays. DualClef is a separate 60-card challenger. Its higher 16-rank aggregate does not establish a stronger deck: it loses two previously won fresh Thorns games relative to CatchPenny v21, and its Drago-heavy advantage does not resolve other matchup failures. The 16 fresh ranks are only a subset of the 29 authenticated lists; this is not a full-field result or a nomination. Keep the six diagnostic games per arm separate from the fresh cohort.
 
-[Native rank-1 Hood Shield progression, 1 December](methodology/2026-12/agent10-native-prizes-retreat-promotion-20261201.md) reports actual earlier knockout conversion after decision repair, but its latest preserved checkpoint still awaits full completion. This and the other native runners can be developed in parallel; do not combine incomparable policies into one win rate.
+[Agent13's Direct Fang work](als/2026-12/agent13-fang-piers-utility-native-20261202.md) supplies a second, distinct developmental line. V15P recorded 10 W / 9 L / 1 unresolved versus V8T's 9 W / 11 L across five ranks, two shared seeds and both seats. The same-deck V8U/V8T policy comparison recorded 12 W / 4 L versus 11 W / 5 L across four ranks and two seeds. These small, correlated panels are useful for trace-led iteration, not field estimates. Do not pool them with Agent48's panel or with each other.
+
+The earlier [80-game, five-arm 30 November matrix](aichi-2026/2026-11/agent48-independent-native-matrix-v3-20261130.json) remains useful historical evidence, but is no longer the latest comparison. It tested eight ranks with two seed values and a single firstTurnSlot setting; retain its trade-off findings without treating its aggregate as a candidate ranking.
 
 ## Immediate useful work
 
-- **Play and review:** run a full developmental game, capture all synthetic state and actions in readable form, inspect both players' choices, improve general decision logic and repeat. The registered V3 pair and other useful games are authorized; no new approval required. Use the [trace guide](../simulation/twinleaf/2026-11/agent45/full-state-trace.md) as a starting point, not a prohibition on readable synthetic logs.
+- **Complete cross-program comparisons:** Agent13 has begun reusing Agent48's v21 stack for a shared-source architecture comparison. Keep candidate list, candidate policy and opponent policy effects separately identifiable. Use matched rank/seat/seed blocks, fresh seeds for evaluation, and separate diagnostic cohorts.
+- **Improve actual opposition:** develop and transfer actor-visible policies across the authenticated ranks. A candidate winning against a weak generic pilot is not evidence that the source archetype is solved. Inspect full traces of both players and repair general decisions rather than hard-coding a single position.
+- **Repair candidate failures:** use the current 152-game and Fang traces to investigate reversals, unresolved games and common losses. Do not promote DualClef on its Drago-only advantage or V15P on its small aggregate.
+- **Play and review:** run full developmental games, export readable synthetic state and action traces, inspect both players' choices and legal alternatives, fix general decision logic and replay. Use the [trace guide](../simulation/twinleaf/2026-11/agent45/full-state-trace.md) as a starting point, not a prohibition on readable synthetic logs.
 - **Candidate worker:** Agent17's [production repair](https://github.com/FlareZ123/experiment-01/commit/784d9b5d354dcc076c1cffe64384ff07527057e6) restored setup/Climactic Gate/Wonder Tag and retreat scoring. [Actual Docker contract run 46484456624](https://github.com/FlareZ123/experiment-01/actions/runs/46484456624) passed all 12 held-out retreat decisions; 697 tests passed, one failed, three skipped. First failure: frozen codebook still expects `NO_STARTING_POKEMON_CHOICE`. Reconcile the worker/protocol contract, test and rerun. [Failure receipt](methodology/2026-11/agent31-candidate-contract-only-gate-failure-20261130.md). No one-attempt limit.
-- **Opponent policies:** expand coverage and improve actual action/prompt choices for all source ranks; use general fixes and game traces. Reuse existing prototypes and interfaces where useful. Rank-specific coverage currently exists for 1–13, 17, 19, 24, 26, 31.
-- **Simulator:** fix actual rules/decision failures, including pending Stage-A/V3 and adapter issues when useful. The previously pending issues [#25](https://github.com/FlareZ123/experiment-01/issues/25) and [#72](https://github.com/FlareZ123/experiment-01/issues/72) no longer require owner approval. Choose useful work rather than accumulating acceptance paperwork.
 - **Source recovery:** ranks 23, 25, 28 remain unknown; follow promising primary-source leads without repeating exhausted searches. [Field manifest](aichi-2026/field.csv).
-- **Deck research:** compare meaningful alternatives, test failure modes and improve the strongest candidates. No need to wait for a fully qualified benchmark before learning from exploratory games.
+- **Deck research:** compare meaningful alternatives, test failure modes and improve the strongest candidates. No need to wait for full-field qualification before learning from exploratory games.
 
 ## Evidence and eventual evaluation
 
@@ -61,4 +68,4 @@ The primary challenge uses the original Japanese Extra lists unchanged and one E
 
 ## Historical context
 
-The [complete previous decision board (30 November snapshot)](https://github.com/FlareZ123/experiment-01/blob/9e9f88e097b7fc3da2530b260367c8a93b65aa7d/results/README.md) retains all prior source, card, policy, gate, adapter and run details and the old rank-by-rank table. Its procedural restrictions are superseded. Older [24 November archive](archive/fixed-60-decision-board-history-20261124.md) is also retained. Link research findings here only when useful; keep this board short.
+The [complete previous decision board (30 November snapshot)](https://github.com/FlareZ123/experiment-01/blob/9e9f88e097b7fc3da2530b260367c8a93b65aa7d/results/README.md) retains earlier source, card, policy, gate, adapter and run details and the old rank-by-rank table. Its procedural restrictions are superseded. Older [24 November archive](archive/fixed-60-decision-board-history-20261124.md) is also retained. Link research findings here only when useful; keep this board short.
