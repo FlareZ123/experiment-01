@@ -14,6 +14,9 @@ on:
       seeds:
         description: comma-separated development seeds (max 4)
         default: '580314927'
+      rankSeedMode:
+        description: shared for exact diagnostic replays or decorrelated for fresh field screen
+        default: 'shared'
       cap:
         description: Maximum native actions per game
         default: '350'
@@ -44,6 +47,7 @@ jobs:
           RANKS: ${{ inputs.ranks }}
           SEEDS: ${{ inputs.seeds }}
           CAP: ${{ inputs.cap }}
+          RANK_SEED_MODE: ${{ inputs.rankSeedMode }}
         run: |
           if [ "$GITHUB_EVENT_NAME" = push ]; then
             request=simulation/twinleaf/2026-12/agent13-fang-sweep-request.json
@@ -51,8 +55,9 @@ jobs:
             RANKS=$(jq -er '.ranks' "$request")
             SEEDS=$(jq -er '.seeds' "$request")
             CAP=$(jq -er '.cap | tostring' "$request")
+            RANK_SEED_MODE=$(jq -r '.rankSeedMode // "shared"' "$request")
           fi
-          node simulation/twinleaf/2026-12/agent13-fang-native-sweep.cjs "$VARIANTS" "$RANKS" "$SEEDS" "$CAP"
+          node simulation/twinleaf/2026-12/agent13-fang-native-sweep.cjs "$VARIANTS" "$RANKS" "$SEEDS" "$CAP" "${RANK_SEED_MODE:-shared}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
