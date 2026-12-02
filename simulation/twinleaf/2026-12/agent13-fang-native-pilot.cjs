@@ -488,7 +488,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
     }
     // If Rat is not active, spend a real retreat route only with a ready
     // attacker or held one-attachment fuel and a prospective poison source.
-    const ratBench=p.bench.findIndex(x=>name(x)===RAT&&((directAware?ratUnits(x,p,o,st):fuel(x))>=3||fuelInHand(p,o)&&canAttach)||phantom&&name(x)===SLOW&&wantsSlow(p,o)&&(fuel(x)>=2||fuelInHand(p,o)&&canAttach)||phantom&&name(x)===MIGHT&&anyVMAX(o));
+    const ratBench=p.bench.findIndex(x=>name(x)===RAT&&((directAware?ratUnits(x,p,o,st):fuel(x))>=3||fuelInHand(p,o)&&canAttach||directAware&&canAttach&&held(p,JET)&&st!=='Temple of Sinnoh'&&ratUnits(x,p,o,st)>=2)||phantom&&name(x)===SLOW&&wantsSlow(p,o)&&(fuel(x)>=2||fuelInHand(p,o)&&canAttach)||phantom&&name(x)===MIGHT&&anyVMAX(o));
     if(active!==RAT&&ratBench>=0&&s.turn>=2&&(poisonRoute(p,o,st)||phantom&&[SLOW,MIGHT].includes(name(p.bench[ratBench])))){
       if(!tools(p.active).length){const a=play(s,p,FLOAT,'fang-float-to-attacker',tgt(SlotType.ACTIVE));if(a)return a;}
       if(p.retreatedTurn!==s.turn){const a=emit(s,new RetreatAction(id,ratBench),'fang-pivot-to-rat');if(a)return a;}
