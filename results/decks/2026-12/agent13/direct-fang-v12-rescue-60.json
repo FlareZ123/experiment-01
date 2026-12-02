@@ -1,0 +1,402 @@
+{
+  "schema": "agent13-direct-fang-v12-rescue-fixed60",
+  "dateUTC": "2026-12-02T13:19:24.893Z",
+  "status": "Fixed developmental challenger; no qualified game result",
+  "category_counts": {
+    "Pokémon": 23,
+    "Trainer": 27,
+    "Energy": 10
+  },
+  "cards": [
+    {
+      "id": "sm1-76",
+      "name": "Alolan Rattata",
+      "category": "Pokémon",
+      "printing": {
+        "set": "SUM",
+        "number": "76",
+        "language": "en"
+      },
+      "count": 4
+    },
+    {
+      "id": "pgo-42",
+      "name": "Alolan Raticate",
+      "category": "Pokémon",
+      "printing": {
+        "set": "PGO",
+        "number": "42",
+        "language": "en"
+      },
+      "count": 4
+    },
+    {
+      "id": "swsh2-117",
+      "name": "Trubbish",
+      "category": "Pokémon",
+      "printing": {
+        "set": "RCL",
+        "number": "117",
+        "language": "en"
+      },
+      "count": 2
+    },
+    {
+      "id": "swsh2-118",
+      "name": "Garbodor",
+      "category": "Pokémon",
+      "printing": {
+        "set": "RCL",
+        "number": "118",
+        "language": "en"
+      },
+      "count": 2
+    },
+    {
+      "id": "sv4-123",
+      "name": "Brute Bonnet",
+      "category": "Pokémon",
+      "printing": {
+        "set": "PAR",
+        "number": "123",
+        "language": "en"
+      },
+      "count": 1
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Machop",
+      "id": "sv3pt5-66",
+      "printing": {
+        "set": "MEW",
+        "number": "66",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Machoke",
+      "id": "sm2-64",
+      "printing": {
+        "set": "GRI",
+        "number": "64",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Mimikyu",
+      "id": "sv2-97",
+      "printing": {
+        "set": "PAL",
+        "number": "97",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Bunnelby",
+      "id": "xy5-121",
+      "printing": {
+        "set": "PRC",
+        "number": "121",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Poochyena",
+      "id": "sv6-113",
+      "printing": {
+        "set": "TWM",
+        "number": "113",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Mightyena",
+      "id": "swsh10-96",
+      "printing": {
+        "set": "ASR",
+        "number": "96",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Girafarig",
+      "id": "sm8-94",
+      "printing": {
+        "set": "LOT",
+        "number": "94",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 3,
+      "name": "Guzma & Hala",
+      "id": "sm12-193",
+      "printing": {
+        "set": "CEC",
+        "number": "193",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Tag Call",
+      "id": "sm12-206",
+      "printing": {
+        "set": "CEC",
+        "number": "206",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 4,
+      "name": "Buddy-Buddy Poffin",
+      "id": "sv5-144",
+      "printing": {
+        "set": "TEF",
+        "number": "144",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Ultra Ball",
+      "id": "sv1-196",
+      "printing": {
+        "set": "SVI",
+        "number": "196",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Technical Machine: Evolution",
+      "id": "sv4-178",
+      "printing": {
+        "set": "PAR",
+        "number": "178",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Grand Tree",
+      "id": "sv7-136",
+      "printing": {
+        "set": "SCR",
+        "number": "136",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Artazon",
+      "id": "sv2-171",
+      "printing": {
+        "set": "PAL",
+        "number": "171",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Dimension Valley",
+      "id": "xy4-93",
+      "printing": {
+        "set": "PHF",
+        "number": "93",
+        "language": "en"
+      }
+    },
+    {
+      "id": "sv4-159",
+      "name": "Ancient Booster Energy Capsule",
+      "category": "Trainer",
+      "printing": {
+        "set": "PAR",
+        "number": "159",
+        "language": "en"
+      },
+      "count": 1
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Float Stone",
+      "id": "xy8-137",
+      "printing": {
+        "set": "BKT",
+        "number": "137",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Counter Catcher",
+      "id": "sv4-160",
+      "printing": {
+        "set": "PAR",
+        "number": "160",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Guzma",
+      "id": "sm3-115",
+      "printing": {
+        "set": "BUS",
+        "number": "115",
+        "language": "en"
+      }
+    },
+    {
+      "id": "sv6-155",
+      "name": "Lana's Aid",
+      "category": "Trainer",
+      "printing": {
+        "set": "TWM",
+        "number": "155",
+        "language": "en"
+      },
+      "count": 1
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Teammates",
+      "id": "xy5-141",
+      "printing": {
+        "set": "PRC",
+        "number": "141",
+        "language": "en"
+      }
+    },
+    {
+      "id": "me1-119",
+      "name": "Lillie's Determination",
+      "category": "Trainer",
+      "printing": {
+        "set": "MEG",
+        "number": "119",
+        "language": "en"
+      },
+      "count": 2
+    },
+    {
+      "id": "rsv10pt5-86",
+      "name": "Ignition Energy",
+      "category": "Energy",
+      "printing": {
+        "set": "WHT",
+        "number": "86",
+        "language": "en"
+      },
+      "count": 3
+    },
+    {
+      "id": "sm10-190",
+      "name": "Triple Acceleration Energy",
+      "category": "Energy",
+      "printing": {
+        "set": "UNB",
+        "number": "190",
+        "language": "en"
+      },
+      "count": 2
+    },
+    {
+      "category": "Energy",
+      "count": 2,
+      "name": "Basic Psychic Energy",
+      "id": "sve-5",
+      "printing": {
+        "set": "SVE",
+        "number": "5",
+        "language": "en"
+      },
+      "nativeName": "Psychic Energy"
+    },
+    {
+      "category": "Energy",
+      "count": 1,
+      "name": "Capture Energy",
+      "id": "swsh2-171",
+      "printing": {
+        "set": "RCL",
+        "number": "171",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Energy",
+      "count": 1,
+      "name": "Jet Energy",
+      "id": "sv2-190",
+      "printing": {
+        "set": "PAL",
+        "number": "190",
+        "language": "en"
+      }
+    },
+    {
+      "id": "swsh10-146",
+      "name": "Hisuian Heavy Ball",
+      "category": "Trainer",
+      "printing": {
+        "set": "ASR",
+        "number": "146",
+        "language": "en"
+      },
+      "count": 1
+    },
+    {
+      "id": "bw8-123",
+      "name": "Hypnotoxic Laser",
+      "category": "Trainer",
+      "printing": {
+        "set": "PLS",
+        "number": "123",
+        "language": "en"
+      },
+      "count": 2
+    },
+    {
+      "id": "sv2-192",
+      "name": "Reversal Energy",
+      "category": "Energy",
+      "printing": {
+        "set": "PAL",
+        "number": "192",
+        "language": "en"
+      },
+      "count": 1
+    }
+  ],
+  "parent": "results/decks/2026-12/agent13/direct-mirage-wall-v8-fang-60.json",
+  "architecture": "Preserve the direct 4-4 Raticate, 2-2 Garbodor, Bonnet/Capsule and 2-2 Machoke architecture. Add Item-speed Basic prize recovery, two independent poison attacks-enabling Items and persistent conditional three-unit Energy. Cut Gladion, Cynthia & Caitlin, one Guzma & Hala and Blend Energy; trade broad Supporter recovery and one early G&H access for poison/recovery resilience.",
+  "nativePrintingNote": "Ignition Energy WHT 86 matches pinned Twinleaf; mechanically identical PFL 124 replaced before native trial. Alolan Rattata SUM 76 replaces unregistered PGO 41 (free retreat, same 40 HP); Poochyena TWM 113 replaces unregistered TEF 105 (70 HP). Explicit engine name aliases for SVE Psychic and DRX 117 Blend GRPD preserve exact paper printings.",
+  "limitations": "Hypnotoxic Laser cannot be used under Item lock; Heavy Ball only retrieves Basic Pokémon and does not guarantee access; Reversal is three units only on eligible Evolution Pokémon while behind. Same fixed list for all opponents. V8 remains comparator. No win-rate qualification."
+}
