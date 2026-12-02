@@ -1,0 +1,47 @@
+name: Agent48 opening denial v24 paired panel
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent48-opening-v24.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {group: diagnostic, blocks: '14:3479162053:1 21:3479162053:1 32:3479162053:1'}
+          - {group: fresh-a, blocks: '14:2063750184:1 21:3084367619:1 32:951785068:0'}
+          - {group: fresh-b, blocks: '10:1541720141:0 12:2997568084:0 18:2815644310:0'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent48-regidrago-tempo-v17.test.cjs tests/agent48-regidrago-tempo-v19.test.cjs tests/agent48-opening-v22.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Paired native v21 and v24
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%%:*}"; rest="${block#*:}"; seed="${rest%:*}"; trace="${rest##*:}"
+            for seat in 0 1; do
+              node simulation/twinleaf/2026-11/agent48-opening-v24-panel.cjs "$rank" "$seed" "$seat" "$trace" "artifacts/opening-v24/$rank-$seed/seat-$seat"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: opening-v24-${{ matrix.group }}
+          path: artifacts/opening-v24
+          retention-days: 30

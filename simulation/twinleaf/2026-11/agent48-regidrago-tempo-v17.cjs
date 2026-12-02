@@ -61,7 +61,7 @@ function openingFogTargets({backup,energyHeld,activePsychic}){
   if(!activePsychic&&!energyHeld)return ['Psychic Energy',...(backup?[]:[V]),CLEF];
   return backup?[CLEF,'Psychic Energy']:[V,CLEF,...(energyHeld<2?['Psychic Energy']:[])];
 }
-function installRegidragoTempoV17(ai,seat,{v19=false,v22=false}={}){
+function installRegidragoTempoV17(ai,seat,{v19=false,v22=false,v24=false}={}){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,RetreatAction,UseAbilityAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -204,6 +204,14 @@ function installRegidragoTempoV17(ai,seat,{v19=false,v22=false}={}){
       }
       if((!backup(p)&&free(p)>=0||!countP(p.active)&&manual(s,p)&&!handP(p).length)){
         const a=search(s,p,'opening');if(a)return a;
+      }
+      // v24: an active-evolution veto is not a veto on the benched
+      // engine. Execute its legal evolution before the lower pilot can
+      // spend the opportunity on an active evolution/pass.
+      if(v24&&get(p,MAX)){
+        for(const row of own(p).filter(r=>r.x!==p.active&&full(r.x)===V)){
+          const a=play(s,p,MAX,'v24-evolve-backup-under-denial',row.t);if(a)return a;
+        }
       }
       // Let the lower engine develop other resources, but guard its final
       // retreat/evolution/attack below. Do not spend this turn on Rondo.

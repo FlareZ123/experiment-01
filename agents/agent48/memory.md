@@ -1889,3 +1889,5 @@ All 174 attempts returned, 172 terminal. Wall2 45W/12L/1U, Wallloop 40W/17L/1U, 
 - v21 fresh Thorns CatchPenny 4/6, DualClef 2/6; rank6/29 trace shows pre-wall bench bloat and delayed wall funding. v23 wall-first opt-in policy and 72-attempt paired panel registered; see results/aichi-2026/2026-12/agent48-wall-first-v23-20261202.md. No result yet.
 
 - v21 completed run46939174789, all 152 terminal, six artifact IDs and full rank-seat table appended to agent48-combined-v21-20261202.md. Fresh v19 19/32, v20 18/32, combined 20/32, dual21/32; diagnostic 3/6,4/6,5/6,3/6. Dual loses Thorns 4/6 vs combined loses 2/6. Combined CatchPenny remains developmental comparator; not nomination. v22, dual setup, v23 queued/registered. No qualification.
+
+- v22 all72 terminal: fresh unchanged CP8/12 Dual7/12; diag CP0→1/6 (rank14 early Temple/Shadow Mist actual rescue), Dual2→1/6 (rank21 T4 active evolve veto -> delayed engine). Not general improvement. Opt-in v24 executes bench evolution under denial; paired native workflow registered. See updated v22 report.
