@@ -1,0 +1,47 @@
+name: Agent48 wall-first v23 paired panel
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent48-wall-first-v23.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {group: diagnostic, blocks: '6:1110998460:1 24:3954046504:1 29:668123579:1'}
+          - {group: fresh, blocks: '6:2961804413:0 24:734902123:0 29:4122374901:0'}
+          - {group: negative, blocks: '3:1833702471:0 14:416001013:0 32:3501299931:0'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent48-wall-first-v23.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Paired native v21 and v23
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%%:*}"; rest="${block#*:}"; seed="${rest%:*}"; trace="${rest##*:}"
+            for seat in 0 1; do
+              node simulation/twinleaf/2026-11/agent48-wall-first-v23-panel.cjs "$rank" "$seed" "$seat" "$trace" "artifacts/wall-first-v23/$rank-$seed/seat-$seat"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wall-first-v23-${{ matrix.group }}
+          path: artifacts/wall-first-v23
+          retention-days: 30
