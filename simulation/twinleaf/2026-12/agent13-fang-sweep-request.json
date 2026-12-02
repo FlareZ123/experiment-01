@@ -1,8 +1,8 @@
 {
-  "variants": "v15ao,v16ao",
-  "ranks": "known",
-  "seeds": "4254101324",
-  "cap": 350,
+  "variants": "v16ao,v16e",
+  "ranks": "1,10,14,18,21,24,32",
+  "seeds": "1898541237,3308861031",
+  "cap": 400,
   "rankSeedMode": "decorrelated",
-  "reason": "Full 29 authenticated lists, 116 attempts, both seats, fresh independent per-rank deals; V15 Piers engine versus V16 hybrid basic/Trainer poison under common attack/opening policy, hybrid-specific priority explicit."
+  "reason": "Same exact V16 sixty: isolate preservation of expiring triple Energy on nonattacking/benched targets; fresh independent ranks and crossed seats."
 }
