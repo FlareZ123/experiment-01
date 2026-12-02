@@ -27,7 +27,7 @@ const poisonEngine=(p,stadium)=>ownBoard(p).some(s=>
 function basicPriority(p,n,selected=[]){
   const rs=stageCount(p,BASIC,RAT)+selected.filter(c=>c.name===BASIC).length;
   const gs=stageCount(p,TRUB,GARB)+selected.filter(c=>c.name===TRUB).length;
-  if(n===BASIC)return rs===0?100:rs===1?72:rs===2?18:-20;
+  if(n===BASIC)return rs===0?100:rs===1?72:rs===2&&gs>0?18:-20;
   if(n===TRUB)return gs===0?90:gs===1?12:-20;
   if(n==='Machop')return stageCount(p,'Machop','Machoke')+selected.filter(c=>c.name===n).length===0?50:-20;
   if(n===BON)return !count(p,BON)&&!selected.some(c=>c.name===n)&&(held(p,CAP)||!gs)?58:-20;
@@ -90,6 +90,8 @@ function installFangPilot(ai,seat){
     const n=c.name,k=p.hand.cards.filter(x=>x.name===n).length;
     if(isFuel(c))return k>1?12:-120;
     if(n===GH||n==='Tag Call')return k>1?100:10;
+    if(n==='Mimikyu'&&count(p,n)>0)return 65;
+    if(n===JET&&turn===2&&pending?.kind==='gh')return 22;
     if(n===BASIC||n===RAT)return k>2?30:-110;
     if(n===TRUB||n===GARB)return k>1||count(p,GARB)>0?65:-100;
     if(n===BON||n===CAP)return count(p,GARB)>0?35:-80;
@@ -119,13 +121,13 @@ function installFangPilot(ai,seat){
     const n=c.name;
     if(pending?.kind==='tag')return n===GH?(held(p,GH)?65:100):n==='Cynthia & Caitlin'?55:-100;
     if(pending?.kind==='gh'){
-      if(n===ART)return s.turn<=2&&!held(p,ART)&&stageCount(p,BASIC,RAT)+stageCount(p,TRUB,GARB)<3?105:25;
+      if(n===ART)return s.turn<=2&&!held(p,ART)&&(!stageCount(p,TRUB,GARB)||stageCount(p,BASIC,RAT)+stageCount(p,TRUB,GARB)<3)?125:25;
       if(n===TREE)return !held(p,TREE)&&stadium(s)!==TREE?90:10;
       if(n===VALLEY)return !held(p,VALLEY)&&stadium(s)!==VALLEY?35:5;
       if(n===TM)return s.turn===2&&!held(p,TM)&&!has(tools(p.active),TM)?120:10;
       if(n===CAP)return !held(p,CAP)&&!ownBoard(p).some(hasCapsule)&&!count(p,GARB)?(count(p,BON)?112:70):5;
       if(n===FLOAT)return !held(p,FLOAT)&&!has(tools(p.active),FLOAT)&&name(p.active)!==RAT?95:30;
-      if(n===CAPE)return s.turn<=2&&!held(p,CAPE)&&(!p.hand.cards.some(ordinary)||stageCount(p,BASIC,RAT)+stageCount(p,TRUB,GARB)<3)?115:30;
+      if(n===CAPE)return s.turn===2&&!held(p,CAPE)&&(!energies(p.active).length||!stageCount(p,TRUB,GARB))?160:30;
       if(isFuel(c))return p.hand.cards.some(isFuel)?65:110;
       if(n===JET)return name(p.active)!==RAT?45:10;
       return 5;
@@ -147,7 +149,11 @@ function installFangPilot(ai,seat){
     if(q.playerId!==p.id)return;
     if(q instanceof SelectOptionPrompt&&pending?.kind==='gh'){
       const pay=discardable(p,null).slice(0,2);
-      const option=pay.length===2&&pay.every(c=>discardValue(p,c)>=0)?1:0;
+      const opening=turn===2&&p.bench.some(x=>EVO.has(name(x)))&&!has(tools(p.active),TM)&&!held(p,TM);
+      // A real first-turn evolution attack may justify sacrificing a spare
+      // energy or draw Supporter, but never both unique core evolution pieces.
+      const threshold=opening?-75:0;
+      const option=pay.length===2&&pay.every(c=>discardValue(p,c)>=threshold)?1:0;
       if(q.validate(option,s))return new ResolvePromptAction(q.id,option);
     }
     if(q instanceof ChooseCardsPrompt&&!q.options.isSecret){
@@ -226,9 +232,9 @@ function installFangPilot(ai,seat){
       for(const x of options){const a=play(s,p,EVO.get(name(x.s)),'fang-evolve',x.t);if(a)return a;}
     }
     // Stadium selection is conditional on the board, not the unseen deck.
-    if(st!==ART&&s.turn<=2&&free(p)>=0&&stageCount(p,BASIC,RAT)+stageCount(p,TRUB,GARB)<3){const a=play(s,p,ART,'fang-artazon');if(a)return a;}
+    if(st!==ART&&s.turn<=2&&free(p)>=0&&(!stageCount(p,TRUB,GARB)||stageCount(p,BASIC,RAT)+stageCount(p,TRUB,GARB)<3)){const a=play(s,p,ART,'fang-artazon');if(a)return a;}
     if(s.turn>=3&&st!==TREE&&rs.some(x=>EVO.has(name(x.s))&&x.s.pokemonPlayedTurn<s.turn&&!held(p,EVO.get(name(x.s))))){const a=play(s,p,TREE,'fang-grand-tree');if(a)return a;}
-    if(!st)for(const n of [ART,TREE,VALLEY]){const a=play(s,p,n,'fang-stadium');if(a)return a;}
+    if(!st&&!(canSupport&&held(p,GH)&&s.turn===2))for(const n of [ART,TREE,VALLEY]){const a=play(s,p,n,'fang-stadium');if(a)return a;}
     if(!stadiumTried&&((st===ART&&free(p)>=0&&stageCount(p,BASIC,RAT)+stageCount(p,TRUB,GARB)<4)||(st===TREE&&s.turn>=3&&rs.some(x=>EVO.has(name(x.s))&&x.s.pokemonPlayedTurn<s.turn)))){
       stadiumTried=true;const a=emit(s,new UseStadiumAction(id),'fang-stadium-ability',{stadium:st});if(a){pending={kind:'stadium'};return a;}
     }
@@ -306,7 +312,19 @@ function installFangPilot(ai,seat){
     if(q)return choose(state,p,q)||original(state);
     if(state.prompts.some(x=>x.result===undefined)||state.phase!==GamePhase.PLAYER_TURN||state.players[state.activePlayer]?.id!==id)return original(state);
     if(turn!==state.turn){turn=state.turn;pending=null;failed=new Set();searched=new Set();poisonAttempts=new Set();stadiumTried=false;}
-    return plan(state,p)||original(state);
+    const planned=plan(state,p);if(planned)return planned;
+    const a=original(state);
+    // Do not fill the last setup slot with an unrelated Basic merely because
+    // generic tactics can play it. Reserve that slot for a missing engine.
+    if(a instanceof PlayCardAction&&free(p)>=0&&p.bench.filter(x=>!occupied(x)).length===1){
+      const c=p.hand.cards[a.handIndex];
+      if(c?.superType===SuperType.POKEMON&&c.stage===Stage.BASIC&&basicPriority(p,c.name)<40&&(!count(p,GARB)&&!count(p,TRUB)||stageCount(p,BASIC,RAT)<2)){
+        const {PassTurnAction}=engine('game/store/actions/game-actions');
+        const atk=valid(state,new AttackAction(id,'Ghost Eye'))?new AttackAction(id,'Ghost Eye'):null;
+        return atk||new PassTurnAction(id);
+      }
+    }
+    return a;
   };
   return audit;
 }
