@@ -112,7 +112,7 @@ function donorLossValue(c,drago,control){
     if(['Guzma','Faba','Team Flare Grunt','Plumeria','VS Seeker','Counter Catcher'].includes(c.name))return 105;}
   return 0;
 }
-function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,directAware=false,directTempo=false,directVessel=false,directUtility=false}={}){
+function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,directAware=false,directTempo=false,directVessel=false,directUtility=false,directPiers=false}={}){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,RetreatAction,UseAbilityAction,UseStadiumAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -210,6 +210,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
     }
     if(isFuel(c))return k>1?12:-120;
     if(directUtility&&['Guzma','Jet Energy','Switch','VS Seeker','Special Charge'].includes(n))return k>1?20:-90;
+    if(directPiers&&n==='Piers')return k>1?45:-100;
     if(n===GH||n==='Tag Call')return k>1?100:10;
     if(n==='Mimikyu'&&count(p,n)>0)return 65;
     if(n===JET&&turn===2&&pending?.kind==='gh')return 22;
@@ -267,8 +268,36 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
       if(!stageCount(p,'Nincada',SHED)&&!discarded(p,SHED)&&!held(p,'Nincada')&&!knownAbsent(p,'Nincada')&&free(p)>=0&&!ownBoard(p).some(x=>has(tools(x),SHED)))return 'Nincada';
     }
   }
+  function darkNeed(p){
+    if(!stageCount(p,BASIC,RAT)&&!held(p,BASIC)&&!knownAbsent(p,BASIC))return BASIC;
+    if(count(p,BASIC)&&!count(p,RAT)&&!held(p,RAT)&&!knownAbsent(p,RAT))return RAT;
+    if(!count(p,GARB)&&count(p,TRUB)&&!held(p,GARB)&&!knownAbsent(p,GARB))return GARB;
+    if(primaryMissing(p)&&!count(p,BON)&&!held(p,BON)&&!knownAbsent(p,BON)&&free(p)>=0)return BON;
+    if(!count(p,GARB)&&!count(p,TRUB)&&!count(p,BON)&&!held(p,TRUB)&&!knownAbsent(p,TRUB)&&free(p)>=0)return TRUB;
+    if(count(p,BASIC)&&count(p,RAT)<2&&!held(p,RAT)&&!knownAbsent(p,RAT))return RAT;
+    if(stageCount(p,BASIC,RAT)<2&&!held(p,BASIC)&&!knownAbsent(p,BASIC)&&free(p)>=0)return BASIC;
+    if(wantsVmax(other(stateRef,p))&&count(p,'Poochyena')&&!held(p,MIGHT)&&!knownAbsent(p,MIGHT))return MIGHT;
+  }
   function searchScore(s,p,c){
     const n=c.name;
+    if(pending?.kind==='piers'){
+      const o=other(s,p),st=stadium(s),wanted=darkNeed(p);
+      if(c.superType===SuperType.ENERGY){
+        if(s.turn===2&&!held(p,CAPE)&&free(p)>=0&&setupCount(p)<3&&n===CAPE)return 250;
+        if(n===REV&&p.getPrizeLeft()>o.getPrizeLeft())return 220;
+        if(isFuel(c))return !fuelInHand(p,o)?200:115;
+        if(n===JET&&count(p,RAT)&&name(p.active)!==RAT)return 180;
+        if(n==='Psychic Energy'||n==='Blend Energy GRPD')return held(p,n)?60:100;
+        return held(p,n)?20:70;
+      }
+      if(n===wanted)return 230;
+      if(n===RAT&&count(p,BASIC)&&!held(p,RAT))return 190;
+      if(n===GARB&&count(p,TRUB)&&!held(p,GARB))return 185;
+      if(n===BON&&held(p,CAP)&&!count(p,BON))return 170;
+      if(n===BASIC&&stageCount(p,BASIC,RAT)<3)return 145;
+      if(n===MIGHT&&wantsVmax(o)&&count(p,'Poochyena'))return 140;
+      return held(p,n)?10:45;
+    }
     if(pending?.kind==='vs')return n===pending.wanted?200:-50;
     if(directUtility&&pending?.kind==='chase'&&n==='Special Charge'&&p.discard.cards.filter(isFuel).length>=2&&!fuelInHand(p,other(s,p)))return 195;
     if(pending?.kind==='phantom')return n===pending.wanted?200:-100;
@@ -410,10 +439,10 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
         const scores=c=>c.name==='Buddy-Buddy Poffin'&&setupCount(p)<3?200:c.name==='Battle Compressor'&&!discarded(p,RAT)?190:c.name==='Boost Shake'&&turn<=2&&count(p,ZOR)?180:c.name==='Evosoda'&&turn>=3&&count(p,ZOR)?175:c.name==='Ultra Ball'&&needPokemon(p)?160:c.name==='Computer Search'?150:c.name==='VS Seeker'?90:10;
         const a=bestSet(pool,0,1,scores,x=>q.validate(x,s));if(a){audit.push({turn:s.turn,why:'tempo-mew-item',selected:a.map(c=>c.name)});return new ResolvePromptAction(q.id,a);}
       }
-      if(q.cards===p.deck&&(q.message===GameMessage.CHOOSE_CARD_TO_HAND||bonnetOnly&&pending?.kind==='arven'&&q.message===GameMessage.CHOOSE_ONE_ITEM_AND_ONE_TOOL_TO_HAND)&&q.options.max<=3){
+      if(q.cards===p.deck&&(q.message===GameMessage.CHOOSE_CARD_TO_HAND||directPiers&&pending?.kind==='piers'||bonnetOnly&&pending?.kind==='arven'&&q.message===GameMessage.CHOOSE_ONE_ITEM_AND_ONE_TOOL_TO_HAND)&&q.options.max<=3){
         // Native validator knows exact card filters and mutually exclusive search classes.
         const eligible=pool.filter(c=>!q.options.blocked.includes(pool.indexOf(c)));
-        const axes=directAware&&pending?.kind==='teammates'?resourceAxes(s,p):[];
+        const axes=directPiers&&pending?.kind==='piers'?[{names:[...new Set(eligible.filter(c=>c.superType===SuperType.ENERGY).map(c=>c.name))],weight:250},{names:[...new Set(eligible.filter(c=>c.superType===SuperType.POKEMON).map(c=>c.name))],weight:250}]:directAware&&pending?.kind==='teammates'?resourceAxes(s,p):[];
         const a=bestSet(eligible,q.options.min,q.options.max,c=>searchScore(s,p,c),x=>q.validate(x,s)&&(!bonnetOnly||pending?.kind!=='teammates'||new Set(x.map(c=>c.name)).size===x.length),x=>axisBonus(x,axes));
         if(a){audit.push({turn:s.turn,why:'fang-hand-search',source:pending?.kind??'generic',selected:a.map(c=>c.name)});return new ResolvePromptAction(q.id,a);}
       }
@@ -615,6 +644,11 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
     }
     if(directUtility&&canSupport&&needGH&&!held(p,GH)&&discarded(p,GH)&&(usefulPaidGH||usefulStadiumOnly)&&(!lowDeck||!count(p,RAT))){
       const a=play(s,p,'VS Seeker','fang-recover-paid-bundle',board,{kind:'vs',wanted:GH});if(a)return a;
+    }
+    if(directPiers&&canSupport&&(!lowDeck||!count(p,RAT)||!fuelInHand(p,o))&&
+      (darkNeed(p)||!fuelInHand(p,o)&&!attackPaid(s,p))&&
+      (!held(p,GH)||!usefulStadiumOnly||!ghPayable(s,p,hand(p,GH))&&st!=='')){
+      const a=play(s,p,'Piers','fang-piers-dark-energy-bundle',board,{kind:'piers',wanted:darkNeed(p)});if(a)return a;
     }
     if(canSupport&&needGH&&(!directTempo||usefulStadiumOnly||usefulPaidGH)&&(!lowDeck||!fuelInHand(p,o)||usefulStadiumOnly)){
       const a=play(s,p,GH,'fang-guzma-hala',board,{kind:'gh'});if(a)return a;
