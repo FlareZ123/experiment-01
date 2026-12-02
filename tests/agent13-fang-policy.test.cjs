@@ -1,7 +1,7 @@
 'use strict';
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {bestSet,poisonEngine,basicPriority,axisBonus}=require('../simulation/twinleaf/2026-12/agent13-fang-native-pilot.cjs');
+const {bestSet,poisonEngine,basicPriority,axisBonus,hooded,counterEffectBlocked,ghostEyeWindow,mimikyuCanPayNext,ghAcceptablePayment}=require('../simulation/twinleaf/2026-12/agent13-fang-native-pilot.cjs');
 test('search chooses a valid whole bundle, not invalid partial min',()=>{
  const pool=[{name:'a',v:10},{name:'b',v:9},{name:'c',v:8}];
  assert.deepEqual(bestSet(pool,2,2,x=>x.v,x=>x.length===2&&x[0]!==pool[0]),pool.slice(1));
@@ -31,4 +31,37 @@ test('joint evolution selects an attacker and a poison engine instead of two att
  const axes=[{names:['Alolan Rattata'],weight:150},{names:['Trubbish'],weight:150},{names:['Machop'],weight:100}];
  const out=bestSet(pool,2,2,x=>x.v,x=>x.length===2,x=>axisBonus(x,axes));
  assert.deepEqual(new Set(out.map(x=>x.name)),new Set(['Alolan Rattata','Trubbish']));
+});
+
+const publicSlot=(n,hp,damage,t=[],e=[],powers=[])=>({getPokemonCard:()=>({name:n,hp,powers}),damage,tools:t.map(name=>({name})),energies:{cards:e.map(name=>({name}))}});
+test('Ghost Eye converts a Fang-damaged Hooded VSTAR, not a protected or above-threshold target',()=>{
+ const damaged=publicSlot('Regidrago VSTAR',280,270,['Stealthy Hood']);
+ assert.equal(hooded(damaged,''),true);
+ assert.equal(hooded(damaged,'Jamming Tower'),false);
+ assert.equal(ghostEyeWindow(damaged,'Dimension Valley'),true);
+ assert.equal(ghostEyeWindow(publicSlot('Regidrago VSTAR',280,200),''),false);
+ assert.equal(ghostEyeWindow(publicSlot('Regidrago VSTAR',280,270,[],['Mist Energy']),''),false);
+ assert.equal(ghostEyeWindow(publicSlot('Regidrago VSTAR',280,270,[],['Mist Energy']),'Temple of Sinnoh'),true);
+ assert.equal(ghostEyeWindow(publicSlot('Regidrago VSTAR',280,270,["Hero's Cape"]),''),false);
+ assert.equal(ghostEyeWindow(publicSlot('Skeledirge',180,170,[],[],[{name:'Unaware'}]),''),false);
+ assert.equal(ghostEyeWindow(publicSlot('Mimikyu',70,10,[],[],[{name:'Safeguard'}]),''),true);
+});
+test('Mimikyu promotion checks typed energy and available attachment, not raw hand count',()=>{
+ const mi=publicSlot('Mimikyu',70,0);
+ assert.equal(mimikyuCanPayNext(mi,[{name:'Psychic Energy'}],'Dimension Valley'),true);
+ assert.equal(mimikyuCanPayNext(mi,[{name:'Psychic Energy'}],''),false);
+ assert.equal(mimikyuCanPayNext(mi,[{name:'Capture Energy'}],'Dimension Valley'),false);
+ assert.equal(mimikyuCanPayNext(mi,[{name:'Psychic Energy'}],'Dimension Valley',false),false);
+ const p=publicSlot('Mimikyu',70,0,[],['Psychic Energy']);
+ assert.equal(mimikyuCanPayNext(p,[{name:'Capture Energy'}],''),true);
+ assert.equal(mimikyuCanPayNext(p,[],'Dimension Valley',false),true);
+ const blend=publicSlot('Mimikyu',70,0,[],['Blend Energy GRPD']);
+ assert.equal(mimikyuCanPayNext(blend,[{name:'Capture Energy'}],'Temple of Sinnoh'),false);
+});
+test('Guzma & Hala payment cannot consume a protected hand merely to obtain a stadium',()=>{
+ assert.equal(ghAcceptablePayment([-70,-35,-50]),false);
+ assert.equal(ghAcceptablePayment([100,10,-70]),true);
+ assert.equal(ghAcceptablePayment([100,-50]),false);
+ assert.equal(ghAcceptablePayment([100,-40],-40),true);
+ assert.equal(ghAcceptablePayment([100]),false);
 });
