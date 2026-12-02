@@ -8,7 +8,11 @@ const root=path.resolve(__dirname,'../../..');
 const read=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
 const git=a=>cp.execFileSync('git',a,{cwd:root,encoding:'utf8'}).trim();
 const field=read('results/aichi-2026/full-decklists.json');
-const candidate=read('results/decks/2026-12/agent13/direct-mirage-wall-v8-fang-60.json');
+const variant=process.argv[5]||'v8';
+if(!['v8','v9'].includes(variant))throw Error('unknown candidate variant');
+const phantom=variant==='v9';
+const candidate=read('results/decks/2026-12/agent13/'+(phantom?'direct-mirage-wall-v9-phantom-fang-60.json':'direct-mirage-wall-v8-fang-60.json'));
+const {installPhantomFangPaperHooks}=require('./agent13-phantom-fang-paper-hooks.cjs');
 function resolve(deck,label){
   const nativeDeck={...deck,cards:deck.cards.map(c=>({...c,name:c.nativeName||c.name}))};
   const d=resolveManifest({source:label,decks:[nativeDeck]},{allowEquivalentBasicEnergies:true,allowJapanesePromoHooks:true}).decks[0];
@@ -21,14 +25,16 @@ const pin=git(['rev-parse','HEAD:vendor/twinleaf']);
 if(git(['-C','vendor/twinleaf','rev-parse','HEAD'])!==pin)throw Error('Wrong submodule checkout');
 const outDir='artifacts/agent13-fang-native';
 fs.mkdirSync(outDir,{recursive:true});
-const result={researchSha:git(['rev-parse','HEAD']),twinleafGitlink:pin,rank,seed,cap,evidenceClass:'developmental games, not qualified',outcomes:[]};
+const result={researchSha:git(['rev-parse','HEAD']),twinleafGitlink:pin,rank,seed,cap,variant,evidenceClass:'developmental games, not qualified',outcomes:[]};
 try{
- const a=resolve(candidate,'Fang V8'),b=resolve(field.decks.find(d=>d.rank===rank),'Aichi rank '+rank);
+ const a=resolve(candidate,'Fang '+variant),b=resolve(field.decks.find(d=>d.rank===rank),'Aichi rank '+rank);
  for(const seat of [0,1])for(const fang of [false,true]){
    let ownAudit=[],opponentAudit=[];
    const label='fang-'+fang+'-rank'+rank+'-seed'+seed+'-seat'+seat;
    let record={label,seat,fang};
+   let restore=()=>{};
    try{
+     if(phantom)restore=installPhantomFangPaperHooks();
      const game=runMatch({
        deckA:seat===0?a.cardIds:b.cardIds,deckB:seat===0?b.cardIds:a.cardIds,seed,maxActions:cap,label,
        strictPromptValidation:true,supporterDecisionCorrection:true,forestSealSearchCorrection:true,
@@ -39,11 +45,12 @@ try{
        snorlaxRetreatStartCorrection:true,hisuianHeavyBallPrizeShuffleCorrection:true,
        enforceVisiblePlayLockBothSeats:true,visiblePlayLockBasicBenchFallback:true,captureStartingBoard:true,
        captureDecisionTrace:true,capturePublicAttackTransitions:true,captureFinalPublicBoard:true,
-       onRootAgentsCreated:agents=>{if(fang)ownAudit=installFangPilot(agents[seat],seat);opponentAudit=installRegidragoPilot(agents[1-seat],1-seat,b.cardIds);}
+       onRootAgentsCreated:agents=>{if(fang)ownAudit=installFangPilot(agents[seat],seat,{phantom});opponentAudit=installRegidragoPilot(agents[1-seat],1-seat,b.cardIds);}
      });
-     record={...record,finished:game.finished,endReason:game.endReason,winnerRaw:game.winner,turns:game.turns,actions:game.actions,firstTurnSlot:game.firstTurnSlot,attackTrace:game.attackTrace,finalPublicBoard:game.finalPublicBoard,ownAudit,opponentAudit};
+     record={...record,finished:game.finished,endReason:game.endReason,winnerRaw:game.winner,turns:game.turns,actions:game.actions,firstTurnSlot:game.firstTurnSlot,prizesRemaining:game.prizesRemaining,attackTrace:game.attackTrace,finalPublicBoard:game.finalPublicBoard,ownAudit,opponentAudit};
      fs.writeFileSync(path.join(outDir,label+'.game.json'),JSON.stringify({...game,ownAudit,opponentAudit},null,2)+'\n');
    }catch(e){record={...record,finished:false,error:String(e?.stack||e),ownAudit,opponentAudit};}
+   finally{restore();}
    result.outcomes.push(record);
    console.log(JSON.stringify({label,finished:record.finished,endReason:record.endReason,winnerRaw:record.winnerRaw,turns:record.turns,fangFinishes:ownAudit.filter(x=>x.why==='fang-poisoned-finisher').length,error:record.error}));
    fs.writeFileSync(path.join(outDir,'summary.json'),JSON.stringify(result,null,2)+'\n');

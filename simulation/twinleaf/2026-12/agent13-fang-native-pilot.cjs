@@ -10,7 +10,9 @@ const BASIC='Alolan Rattata', RAT='Alolan Raticate', TRUB='Trubbish', GARB='Garb
 const GH='Guzma & Hala', TM='Technical Machine: Evolution', CAP='Ancient Booster Energy Capsule', FLOAT='Float Stone';
 const IGN='Ignition Energy', TAE='Triple Acceleration Energy', CAPE='Capture Energy', JET='Jet Energy';
 const TREE='Grand Tree', ART='Artazon', VALLEY='Dimension Valley';
-const EVO=new Map([[BASIC,RAT],[TRUB,GARB],['Machop','Machoke'],['Poochyena','Mightyena']]);
+const EVO=new Map([[BASIC,RAT],[TRUB,GARB],['Machop','Machoke'],['Poochyena','Mightyena'],['Zorua','Zoroark']]);
+const REV='Reversal Energy',ZOR='Zorua',ZO='Zoroark',SHED='Shedinja',SLOW='Slowbro',MIGHT='Mightyena',MACH='Machoke',DITTO='Ditto Prism Star',LASER='Hypnotoxic Laser',KOGA="Koga's Trap",RANGER='Pokemon Ranger';
+const payloads=[RAT,GARB,MACH,MIGHT,SHED,SLOW];
 const isFuel=c=>[IGN,TAE].includes(c?.name);
 const tools=s=>Array.isArray(s.tools)?s.tools:(s.tools?.cards??[]);
 const energies=s=>s.energies?.cards??[];
@@ -24,7 +26,18 @@ const stageCount=(p,b,e)=>count(p,b)+count(p,e);
 const hasCapsule=s=>has(tools(s),CAP);
 const poisonEngine=(p,stadium)=>ownBoard(p).some(s=>
   !s.noAbilities&&((name(s)===GARB&&!!stadium)||(name(s)===BON&&hasCapsule(s))));
-function basicPriority(p,n,selected=[]){
+function basicPriority(p,n,selected=[],phantom=false){
+  if(phantom){
+    const z=stageCount(p,ZOR,ZO)+selected.filter(c=>c.name===ZOR).length;
+    const rat=stageCount(p,BASIC,RAT)+selected.filter(c=>c.name===BASIC).length;
+    const garb=stageCount(p,TRUB,GARB)+selected.filter(c=>c.name===TRUB).length;
+    if(n===ZOR)return z===0?145:z===1?125:z===2?85:z===3?45:-30;
+    if(n===BASIC)return rat===0?115:-20;
+    if(n===TRUB)return garb===0?118:-20;
+    if(n===DITTO)return !count(p,n)&&!selected.some(c=>c.name===n)?105:-30;
+    if(n==='Mimikyu')return !count(p,n)&&!selected.some(c=>c.name===n)?30:-30;
+    return -40;
+  }
   const rs=stageCount(p,BASIC,RAT)+selected.filter(c=>c.name===BASIC).length;
   const gs=stageCount(p,TRUB,GARB)+selected.filter(c=>c.name===TRUB).length;
   if(n===BASIC)return rs===0?100:rs===1?72:rs===2&&gs>0?18:-20;
@@ -47,7 +60,7 @@ function bestSet(pool,min,max,score,valid){
   }
   visit(0,[],0);return best;
 }
-function installFangPilot(ai,seat){
+function installFangPilot(ai,seat,{phantom=false}={}){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,RetreatAction,UseAbilityAction,UseStadiumAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -59,6 +72,16 @@ function installFangPilot(ai,seat){
   const {GameMessage}=engine('game/game-message');
   const {StateUtils}=engine('game/store/state-utils');
   const original=ai.decodeNextAction.bind(ai),id=seat===0?101:202,audit=[];
+  const prio=(p,n,selected=[])=>basicPriority(p,n,selected,phantom);
+  const chassis=p=>stageCount(p,ZOR,ZO);
+  const setupCount=p=>stageCount(p,BASIC,RAT)+stageCount(p,TRUB,GARB)+(phantom?chassis(p)+count(p,DITTO):0);
+  const discarded=(p,n)=>p.discard.cards.some(c=>c.name===n);
+  const fuelInHand=(p,o)=>p.hand.cards.some(c=>isFuel(c)||c.name===REV&&p.getPrizeLeft()>o.getPrizeLeft());
+  const availableFuel=(p,o)=>p.getPrizeLeft()>o.getPrizeLeft()?[REV,TAE,IGN]:[TAE,IGN];
+  const anyVMAX=o=>ownBoard(o).some(x=>name(x).endsWith(' VMAX'));
+  const wantsSlow=(p,o)=>o.getPrizeLeft()===1&&p.getPrizeLeft()<=2;
+  const wantsMach=o=>ownBoard(o).some(x=>/Regidrago|Dragapult|Kyurem|Terapagos|Dusknoir/.test(name(x)));
+  const poisonRoute=(p,o,st)=>poisoned(o.active)||poisonEngine(p,st)||held(p,LASER)||held(p,KOGA)||discarded(p,KOGA)&&held(p,'VS Seeker');
   const board={player:PlayerType.ANY,slot:SlotType.BOARD,index:0};
   const tgt=(slot,index=0)=>({player:PlayerType.BOTTOM_PLAYER,slot,index});
   const rows=p=>[{s:p.active,t:tgt(SlotType.ACTIVE)},...p.bench.map((s,i)=>({s,t:tgt(SlotType.BENCH,i)}))].filter(x=>occupied(x.s));
@@ -80,6 +103,7 @@ function installFangPilot(ai,seat){
   const attackPaid=(s,p)=>valid(s,new AttackAction(p.id,'Super Fang'));
   const evolutionScore=(p,x)=>{
     const n=name(x);
+    if(n===ZOR)return count(p,ZO)===0?160:145;
     if(n===BASIC)return count(p,RAT)===0?120:75;
     if(n===TRUB)return count(p,GARB)===0?115:25;
     if(n==='Machop')return count(p,'Machoke')===0?80:15;
@@ -88,6 +112,14 @@ function installFangPilot(ai,seat){
   };
   function discardValue(p,c){
     const n=c.name,k=p.hand.cards.filter(x=>x.name===n).length;
+    if(phantom){
+      if(n===ZO||n===ZOR)return k>2?30:-110;
+      if(payloads.includes(n)&&!discarded(p,n)&&!(n===RAT&&count(p,BASIC)&&!count(p,RAT))&&!(n===GARB&&count(p,TRUB)&&!count(p,GARB)))return 110;
+      if(n===REV)return k>1?10:-100;
+      if(n==='Battle Compressor')return k>1?60:5;
+      if(n==='VS Seeker')return k>1?45:-65;
+      if(n===RANGER||n===KOGA)return k>1?45:discarded(p,n)?40:held(p,'VS Seeker')?45:-30;
+    }
     if(isFuel(c))return k>1?12:-120;
     if(n===GH||n==='Tag Call')return k>1?100:10;
     if(n==='Mimikyu'&&count(p,n)>0)return 65;
@@ -107,6 +139,16 @@ function installFangPilot(ai,seat){
   }
   const discardable=(p,exclude)=>p.hand.cards.filter(c=>c!==exclude).sort((a,b)=>discardValue(p,b)-discardValue(p,a));
   function needPokemon(p){
+    if(phantom){
+      if(chassis(p)===0&&!held(p,ZOR))return ZOR;
+      if(count(p,ZOR)&&!held(p,ZO))return ZO;
+      if(count(p,TRUB)&&!count(p,GARB)&&!held(p,GARB))return GARB;
+      if(count(p,BASIC)&&!count(p,RAT)&&!held(p,RAT))return RAT;
+      if(chassis(p)<2&&!held(p,ZOR)&&free(p)>=0)return ZOR;
+      if(!count(p,GARB)&&!count(p,TRUB)&&!count(p,ZO)&&!held(p,TRUB)&&free(p)>=0)return TRUB;
+      if(!count(p,RAT)&&!count(p,BASIC)&&!count(p,ZO)&&!held(p,BASIC)&&free(p)>=0)return BASIC;
+      return;
+    }
     if(stageCount(p,BASIC,RAT)===0&&!held(p,BASIC))return BASIC;
     if(!count(p,GARB)&&!count(p,BON)&&!count(p,TRUB)&&!held(p,TRUB))return TRUB;
     if(count(p,BASIC)&&!count(p,RAT)&&!held(p,RAT))return RAT;
@@ -119,6 +161,8 @@ function installFangPilot(ai,seat){
   }
   function searchScore(s,p,c){
     const n=c.name;
+    if(pending?.kind==='vs')return n===pending.wanted?200:-50;
+    if(pending?.kind==='phantom')return n===pending.wanted?200:-100;
     if(pending?.kind==='tag')return n===GH?(held(p,GH)?65:100):n==='Cynthia & Caitlin'?55:-100;
     if(pending?.kind==='gh'){
       if(n===ART)return s.turn<=2&&!held(p,ART)&&(!stageCount(p,TRUB,GARB)||stageCount(p,BASIC,RAT)+stageCount(p,TRUB,GARB)<3)?125:25;
@@ -128,13 +172,17 @@ function installFangPilot(ai,seat){
       if(n===CAP)return !held(p,CAP)&&!ownBoard(p).some(hasCapsule)&&!count(p,GARB)?(count(p,BON)?112:70):5;
       if(n===FLOAT)return !held(p,FLOAT)&&!has(tools(p.active),FLOAT)&&name(p.active)!==RAT?95:30;
       if(n===CAPE)return s.turn===2&&!held(p,CAPE)&&(!energies(p.active).length||!stageCount(p,TRUB,GARB))?160:30;
+      if(n===REV&&p.getPrizeLeft()>other(s,p).getPrizeLeft())return fuelInHand(p,other(s,p))?55:150;
       if(isFuel(c))return p.hand.cards.some(isFuel)?65:110;
       if(n===JET)return name(p.active)!==RAT?45:10;
       return 5;
     }
     const wanted=pending?.wanted??needPokemon(p);
     if(n===wanted)return 150;
-    if(isFuel(c)&&!p.hand.cards.some(isFuel))return 130;
+    if(n===REV&&p.getPrizeLeft()>other(s,p).getPrizeLeft()&&!fuelInHand(p,other(s,p)))return 150;
+    if(isFuel(c)&&!fuelInHand(p,other(s,p)))return 130;
+    if(phantom&&n===ZO&&count(p,ZOR))return 135;
+    if(phantom&&n===ZOR&&chassis(p)<2)return 110;
     if(n===CAP&&count(p,BON)&&!ownBoard(p).some(hasCapsule)&&!held(p,CAP))return 120;
     if(n===TREE&&!stadium(s)&&!held(p,TREE))return 100;
     if(n===RAT||n===BASIC)return 75;
@@ -160,10 +208,10 @@ function installFangPilot(ai,seat){
       const pool=q.cards.cards;
       if(q.cards===p.hand&&q.message===GameMessage.CHOOSE_STARTING_POKEMONS){
         const basics=pool.filter(c=>c.superType===SuperType.POKEMON&&c.stage===Stage.BASIC);
-        const start=['Bunnelby','Mimikyu','Girafarig','Poochyena',BASIC,TRUB,'Machop',BON].map(n=>basics.find(c=>c.name===n)).find(Boolean);
-        if(start){let chosen=[start];for(const c of basics.filter(c=>c!==start).sort((a,b)=>basicPriority(p,b.name)-basicPriority(p,a.name))){
+        const start=(phantom?['Mimikyu',BASIC,ZOR,DITTO,TRUB]:['Bunnelby','Mimikyu','Girafarig','Poochyena',BASIC,TRUB,'Machop',BON]).map(n=>basics.find(c=>c.name===n)).find(Boolean);
+        if(start){let chosen=[start];for(const c of basics.filter(c=>c!==start).sort((a,b)=>prio(p,b.name)-prio(p,a.name))){
           if(chosen.length>=Math.min(5,q.options.max))break;
-          if(basicPriority(p,c.name,chosen)>=40)chosen.push(c);
+          if(prio(p,c.name,chosen)>=40)chosen.push(c);
         }if(q.validate(chosen,s))return new ResolvePromptAction(q.id,chosen);}
       }
       if(q.cards===p.hand&&q.message===GameMessage.CHOOSE_CARD_TO_DISCARD&&q.options.max<=3){
@@ -173,10 +221,33 @@ function installFangPilot(ai,seat){
       if(q.cards===p.deck&&q.message===GameMessage.CHOOSE_CARD_TO_PUT_ONTO_BENCH){
         let a=[];
         for(let i=0;i<Math.min(q.options.max,Math.max(0,p.bench.filter(x=>!occupied(x)&&!x.cards.length).length));i++){
-          const c=pool.filter(c=>!a.includes(c)&&c.stage===Stage.BASIC&&basicPriority(p,c.name,a)>0&&q.validate([...a,c],s)).sort((x,y)=>basicPriority(p,y.name,a)-basicPriority(p,x.name,a))[0];
+          const c=pool.filter(c=>!a.includes(c)&&c.stage===Stage.BASIC&&prio(p,c.name,a)>0&&q.validate([...a,c],s)).sort((x,y)=>prio(p,y.name,a)-prio(p,x.name,a))[0];
           if(!c)break;a.push(c);
         }
         if(q.validate(a,s)){audit.push({turn:s.turn,why:'fang-bench-search',selected:a.map(c=>c.name)});return new ResolvePromptAction(q.id,a);}
+      }
+      if(phantom&&q.cards===p.deck&&q.message===GameMessage.CHOOSE_CARD_TO_DISCARD&&pending?.kind==='compressor'){
+        const o=other(s,p);
+        const score=c=>{
+          const n=c.name;if(discarded(p,n))return -100;
+          if(n===RAT)return count(p,RAT)?80:150;
+          if(n===GARB)return count(p,GARB)?-30:145;
+          if(n===MACH)return wantsMach(o)&&!count(p,MACH)?125:20;
+          if(n===MIGHT)return anyVMAX(o)?155:-20;
+          if(n===SHED)return 75;
+          if(n===SLOW)return wantsSlow(p,o)?190:25;
+          if(n===KOGA)return 55;
+          if(n===RANGER)return ownBoard(o).some(x=>/Regidrago|Noivern/.test(name(x)))?65:10;
+          if(n==='Teammates')return 40;
+          if(n===GH&&!held(p,GH))return 35;
+          return -100;
+        };
+        const a=bestSet(pool,q.options.min,q.options.max,score,x=>new Set(x.map(c=>c.name)).size===x.length&&q.validate(x,s));
+        if(a){audit.push({turn:s.turn,why:'phantom-load-payloads',selected:a.map(c=>c.name)});return new ResolvePromptAction(q.id,a);}
+      }
+      if(phantom&&q.cards===p.discard&&['phantom','vs'].includes(pending?.kind)){
+        const a=pool.find(c=>c.name===pending.wanted&&q.validate([c],s));
+        if(a){audit.push({turn:s.turn,why:'phantom-select-'+pending.kind,selected:[a.name]});return new ResolvePromptAction(q.id,[a]);}
       }
       if(q.cards===p.deck&&q.message===GameMessage.CHOOSE_CARD_TO_EVOLVE){
         const a=pool.filter(c=>[...EVO.values()].includes(c.name)&&q.validate([c],s)).sort((a,b)=>searchScore(s,p,b)-searchScore(s,p,a))[0];
@@ -196,13 +267,16 @@ function installFangPilot(ai,seat){
       }
     }
     if(q instanceof ChoosePokemonPrompt){
+      if(phantom&&pending?.kind==='vessel'&&q.playerType===PlayerType.BOTTOM_PLAYER&&q.message===GameMessage.CHOOSE_POKEMON_TO_ATTACH_CARDS){
+        if(q.validate([p.active],s))return new ResolvePromptAction(q.id,[p.active]);
+      }
       if(q.playerType===PlayerType.BOTTOM_PLAYER&&q.message===GameMessage.CHOOSE_POKEMON_TO_EVOLVE){
         const pool=(q.slots.includes(SlotType.ACTIVE)?[p.active,...p.bench]:p.bench).filter(x=>occupied(x)&&EVO.has(name(x)));
         const a=bestSet(pool,q.options.min,q.options.max,x=>evolutionScore(p,x),x=>q.validate(x,s));
         if(a){audit.push({turn:s.turn,why:'fang-evolution-targets',selected:a.map(name)});return new ResolvePromptAction(q.id,a);}
       }
       if(q.playerType===PlayerType.BOTTOM_PLAYER&&q.slots.includes(SlotType.BENCH)&&[GameMessage.CHOOSE_NEW_ACTIVE_POKEMON,GameMessage.CHOOSE_POKEMON_TO_SWITCH].includes(q.message)){
-        const rank=x=>name(x)===RAT?200+fuel(x):name(x)==='Mimikyu'?120:name(x)==='Mightyena'?100:name(x)===BASIC?70:10;
+        const rank=x=>name(x)===SLOW&&wantsSlow(p,other(s,p))?300:name(x)===RAT?200+fuel(x):name(x)===MIGHT&&anyVMAX(other(s,p))?220:phantom&&name(x)===ZO&&discarded(p,RAT)?185:name(x)==='Mimikyu'?120:name(x)==='Mightyena'?100:name(x)===BASIC?70:10;
         const a=p.bench.filter(x=>occupied(x)&&q.validate([x],s)).sort((a,b)=>rank(b)-rank(a))[0];
         if(a)return new ResolvePromptAction(q.id,[a]);
       }
@@ -218,34 +292,78 @@ function installFangPilot(ai,seat){
     const canAttach=p.energyPlayedTurn<s.turn&&!p.cannotPlayEnergyCards;
     const liveRat=active===RAT&&s.turn>=2;
     // Finish now when the legal attack and poison state already exist.
-    if(liveRat&&poisoned(o.active)&&attackPaid(s,p))return emit(s,new AttackAction(id,'Super Fang'),'fang-poisoned-finisher');
+    if(liveRat&&poisoned(o.active)&&attackPaid(s,p)&&(!phantom||p.getPrizeLeft()<=2))return emit(s,new AttackAction(id,'Super Fang'),'fang-poisoned-finisher');
     // Build the primary and reserve evolution lines before exposing optional tech.
     if(free(p)>=0){
-      const c=p.hand.cards.filter(c=>c.stage===Stage.BASIC&&basicPriority(p,c.name)>=40).sort((a,b)=>basicPriority(p,b.name)-basicPriority(p,a.name))[0];
+      const c=p.hand.cards.filter(c=>c.stage===Stage.BASIC&&prio(p,c.name)>=40).sort((a,b)=>basicPriority(p,b.name)-basicPriority(p,a.name))[0];
       if(c){const a=play(s,p,c.name,'fang-bench-core',tgt(SlotType.BENCH,free(p)));if(a)return a;}
-      if(!p.cannotPlayItemCards&&stageCount(p,BASIC,RAT)+stageCount(p,TRUB,GARB)<4){
+      if(!p.cannotPlayItemCards&&setupCount(p)<4){
         const a=play(s,p,'Buddy-Buddy Poffin','fang-poffin',board,{kind:'bench'});if(a)return a;
       }
+    }
+    if(phantom&&canSupport&&p.cannotPlaySpecialEnergyCards){
+      const a=play(s,p,RANGER,'phantom-unlock-special-energy');if(a)return a;
+      if(discarded(p,RANGER)){const a=play(s,p,'VS Seeker','phantom-recover-ranger',board,{kind:'vs',wanted:RANGER});if(a)return a;}
+    }
+    if(phantom&&!p.cannotPlayItemCards&&(!discarded(p,RAT)&&!count(p,RAT)||!discarded(p,GARB)&&!count(p,GARB)||wantsMach(o)&&!discarded(p,MACH)&&!count(p,MACH))){
+      const a=play(s,p,'Battle Compressor','phantom-compressor',board,{kind:'compressor'});if(a)return a;
     }
     if(s.turn>=3){
       const options=rs.filter(x=>EVO.has(name(x.s))&&held(p,EVO.get(name(x.s)))).sort((a,b)=>evolutionScore(p,b.s)-evolutionScore(p,a.s));
       for(const x of options){const a=play(s,p,EVO.get(name(x.s)),'fang-evolve',x.t);if(a)return a;}
     }
+    if(phantom){
+      // Any attack payoff is selected on public prizes and the current board.
+      // The discarded payload is consumed; a transformed Stage 1 is not Zoroark.
+      const zs=rs.filter(x=>name(x.s)===ZO);
+      for(const x of zs){
+        let want;
+        const isActive=x.s===p.active;
+        if(wantsSlow(p,o)&&discarded(p,SLOW)&&(isActive||!count(p,SLOW)))want=SLOW;
+        else if(anyVMAX(o)&&discarded(p,MIGHT)&&!count(p,MIGHT)&&(isActive||!count(p,RAT)))want=MIGHT;
+        else if(!count(p,GARB)&&discarded(p,GARB)&&(!isActive||zs.length===1&&!count(p,TRUB))&&!held(p,GARB))want=GARB;
+        else if(discarded(p,RAT)&&(!count(p,RAT)||isActive||count(p,RAT)<2&&count(p,GARB)))want=RAT;
+        else if(!count(p,GARB)&&discarded(p,GARB)&&!isActive)want=GARB;
+        else if(wantsMach(o)&&!count(p,MACH)&&discarded(p,MACH)&&!isActive&&count(p,RAT))want=MACH;
+        else if(discarded(p,SHED)&&name(p.active)===RAT&&!tools(p.active).length&&!isActive&&count(p,RAT)&&count(p,GARB))want=SHED;
+        if(want){
+          const a=emit(s,new UseAbilityAction(id,'Phantom Transformation',x.t),'phantom-transform',{payload:want});
+          if(a){pending={kind:'phantom',wanted:want};return a;}
+          if(!tools(x.s).length){const hood=play(s,p,'Stealthy Hood','phantom-protect-transformation',x.t);if(hood)return hood;}
+        }
+      }
+      if(name(p.active)===RAT&&!tools(p.active).length){
+        for(const x of rs.filter(x=>x.s!==p.active&&name(x.s)===SHED)){
+          const a=emit(s,new UseAbilityAction(id,'Vessel of Life',x.t),'phantom-zero-prize-tool');if(a){pending={kind:'vessel'};return a;}
+        }
+      }
+      if(active===MIGHT&&valid(s,new AttackAction(id,'Wild Tackle')))return emit(s,new AttackAction(id,'Wild Tackle'),'phantom-mightyena');
+      if(active===SLOW&&wantsSlow(p,o)){
+        if(canAttach&&!valid(s,new AttackAction(id,'Twilight Inspiration')))for(const n of availableFuel(p,o)){const a=play(s,p,n,'phantom-slowbro-fuel',tgt(SlotType.ACTIVE));if(a)return a;}
+        const a=emit(s,new AttackAction(id,'Twilight Inspiration'),'phantom-twilight-finisher');if(a)return a;
+      }
+    }
     // Stadium selection is conditional on the board, not the unseen deck.
     if(st!==ART&&s.turn<=2&&free(p)>=0&&(!stageCount(p,TRUB,GARB)||stageCount(p,BASIC,RAT)+stageCount(p,TRUB,GARB)<3)){const a=play(s,p,ART,'fang-artazon');if(a)return a;}
     if(s.turn>=3&&st!==TREE&&rs.some(x=>EVO.has(name(x.s))&&x.s.pokemonPlayedTurn<s.turn&&!held(p,EVO.get(name(x.s))))){const a=play(s,p,TREE,'fang-grand-tree');if(a)return a;}
     if(!st&&!(canSupport&&held(p,GH)&&s.turn===2))for(const n of [ART,TREE,VALLEY]){const a=play(s,p,n,'fang-stadium');if(a)return a;}
-    if(!stadiumTried&&((st===ART&&free(p)>=0&&stageCount(p,BASIC,RAT)+stageCount(p,TRUB,GARB)<4)||(st===TREE&&s.turn>=3&&rs.some(x=>EVO.has(name(x.s))&&x.s.pokemonPlayedTurn<s.turn)))){
+    if(!stadiumTried&&((st===ART&&free(p)>=0&&setupCount(p)<4)||(st===TREE&&s.turn>=3&&rs.some(x=>EVO.has(name(x.s))&&x.s.pokemonPlayedTurn<s.turn)))){
       stadiumTried=true;const a=emit(s,new UseStadiumAction(id),'fang-stadium-ability',{stadium:st});if(a){pending={kind:'stadium'};return a;}
     }
     if(!p.cannotPlayItemCards&&!held(p,GH)&&!searched.has('tag')){
       searched.add('tag');const a=play(s,p,'Tag Call','fang-tag-call',board,{kind:'tag'});if(a)return a;
     }
+    if(phantom&&canSupport&&p.hand.cards.length<=5&&!held(p,"Lillie's Determination")&&discarded(p,"Lillie's Determination")){
+      const a=play(s,p,'VS Seeker','phantom-recover-draw',board,{kind:'vs',wanted:"Lillie's Determination"});if(a)return a;
+    }
     const needGH=s.turn===2&&!has(tools(p.active),TM)&&!held(p,TM)||
-      !st||(!p.hand.cards.some(isFuel)&&!attackPaid(s,p))||
+      !st||(!fuelInHand(p,o)&&!attackPaid(s,p))||
       (count(p,BON)&&!ownBoard(p).some(hasCapsule)&&!held(p,CAP)&&!count(p,GARB));
     if(canSupport&&needGH){
       const a=play(s,p,GH,'fang-guzma-hala',board,{kind:'gh'});if(a)return a;
+    }
+    if(phantom&&canSupport&&needGH&&!held(p,GH)&&discarded(p,GH)&&!held(p,"Lillie's Determination")){
+      const a=play(s,p,'VS Seeker','phantom-recover-gh',board,{kind:'vs',wanted:GH});if(a)return a;
     }
     if(!p.cannotPlayItemCards){
       const wanted=needPokemon(p),ub=hand(p,'Ultra Ball');
@@ -268,15 +386,15 @@ function installFangPilot(ai,seat){
     }
     // If Rat is not active, spend a real retreat route only with a ready
     // attacker or held one-attachment fuel and a prospective poison source.
-    const ratBench=p.bench.findIndex(x=>name(x)===RAT&&(fuel(x)>=3||p.hand.cards.some(isFuel)&&canAttach));
-    if(active!==RAT&&ratBench>=0&&s.turn>=2&&poisonEngine(p,st)){
+    const ratBench=p.bench.findIndex(x=>name(x)===RAT&&(fuel(x)>=3||fuelInHand(p,o)&&canAttach)||phantom&&name(x)===SLOW&&wantsSlow(p,o)&&(fuel(x)>=2||fuelInHand(p,o)&&canAttach)||phantom&&name(x)===MIGHT&&anyVMAX(o));
+    if(active!==RAT&&ratBench>=0&&s.turn>=2&&(poisonRoute(p,o,st)||phantom&&[SLOW,MIGHT].includes(name(p.bench[ratBench])))){
       if(!tools(p.active).length){const a=play(s,p,FLOAT,'fang-float-to-attacker',tgt(SlotType.ACTIVE));if(a)return a;}
       if(p.retreatedTurn!==s.turn){const a=emit(s,new RetreatAction(id,ratBench),'fang-pivot-to-rat');if(a)return a;}
       if(canSupport&&o.bench.some(occupied)){const a=play(s,p,'Guzma','fang-gust-and-pivot',board,{kind:'guzma'});if(a)return a;}
     }
-    if(liveRat&&poisonEngine(p,st)){
+    if(liveRat&&poisonRoute(p,o,st)){
       if(canAttach&&!attackPaid(s,p)){
-        for(const n of [TAE,IGN]){const a=play(s,p,n,'fang-one-attachment-fuel',tgt(SlotType.ACTIVE));if(a)return a;}
+        for(const n of availableFuel(p,o)){const a=play(s,p,n,'fang-one-attachment-fuel',tgt(SlotType.ACTIVE));if(a)return a;}
       }
       if(attackPaid(s,p)){
         if(!poisoned(o.active))for(const x of rs.filter(x=>name(x.s)===GARB&&st||name(x.s)===BON&&hasCapsule(x.s))){
@@ -284,14 +402,24 @@ function installFangPilot(ai,seat){
           const power=name(x.s)===GARB?'Poisonous Puddle':'Toxic Powder';
           const a=emit(s,new UseAbilityAction(id,power,x.t),'fang-poison-target',{power});if(a)return a;
         }
+        if(phantom&&!poisoned(o.active)){
+          const laser=play(s,p,LASER,'phantom-laser-poison');if(laser)return laser;
+          if(canSupport){
+            const koga=play(s,p,KOGA,'phantom-koga-poison');if(koga)return koga;
+            if(discarded(p,KOGA)){const vs=play(s,p,'VS Seeker','phantom-recover-koga',board,{kind:'vs',wanted:KOGA});if(vs)return vs;}
+          }
+        }
         if(poisoned(o.active))return emit(s,new AttackAction(id,'Super Fang'),'fang-poisoned-finisher');
       }
     }
     if(canSupport){
-      if(p.discard.cards.some(c=>[BASIC,RAT,TRUB,GARB].includes(c.name))&&stageCount(p,BASIC,RAT)<2){
+      if(p.discard.cards.some(c=>[BASIC,RAT,TRUB,GARB,...(phantom?[ZOR,ZO]:[])].includes(c.name))&&(phantom?chassis(p)<2:(phantom?chassis(p)<2:stageCount(p,BASIC,RAT)<2))){
         const a=play(s,p,"Lana's Aid",'fang-recover-lines',board,{kind:'lana'});if(a)return a;
       }
-      if(needPokemon(p)||!p.hand.cards.some(isFuel)){
+      if(needPokemon(p)||!fuelInHand(p,o)){
+        if(phantom&&p.pokemonKnockedOutDuringOpponentsLastTurn&&!held(p,'Teammates')&&discarded(p,'Teammates')){
+          const a=play(s,p,'VS Seeker','phantom-recover-teammates',board,{kind:'vs',wanted:'Teammates'});if(a)return a;
+        }
         const a=play(s,p,'Teammates','fang-teammates',board,{kind:'teammates',wanted:needPokemon(p)});if(a)return a;
       }
       if(p.hand.cards.length<=5||!count(p,RAT)||!poisonEngine(p,st)){
@@ -318,7 +446,7 @@ function installFangPilot(ai,seat){
     // generic tactics can play it. Reserve that slot for a missing engine.
     if(a instanceof PlayCardAction&&free(p)>=0&&p.bench.filter(x=>!occupied(x)).length===1){
       const c=p.hand.cards[a.handIndex];
-      if(c?.superType===SuperType.POKEMON&&c.stage===Stage.BASIC&&basicPriority(p,c.name)<40&&(!count(p,GARB)&&!count(p,TRUB)||stageCount(p,BASIC,RAT)<2)){
+      if(c?.superType===SuperType.POKEMON&&c.stage===Stage.BASIC&&prio(p,c.name)<40&&(!count(p,GARB)&&!count(p,TRUB)||stageCount(p,BASIC,RAT)<2)){
         const {PassTurnAction}=engine('game/store/actions/game-actions');
         const atk=valid(state,new AttackAction(id,'Ghost Eye'))?new AttackAction(id,'Ghost Eye'):null;
         return atk||new PassTurnAction(id);

@@ -2,6 +2,9 @@ name: Agent13 Fang native development
 on:
   workflow_dispatch:
     inputs:
+      variant:
+        description: Fixed candidate variant
+        default: 'v8'
       rank:
         description: Authenticated Regidrago rank
         default: '10'
@@ -34,10 +37,11 @@ jobs:
         run: node --test tests/agent13-regidrago-shred-policy.test.cjs tests/agent13-fang-policy.test.cjs
       - name: Four paired native development games
         env:
+          VARIANT: ${{ inputs.variant }}
           RANK: ${{ inputs.rank }}
           SEED: ${{ inputs.seed }}
           CAP: ${{ inputs.cap }}
-        run: node simulation/twinleaf/2026-12/agent13-fang-native-panel.cjs "$RANK" "$SEED" "$CAP"
+        run: node simulation/twinleaf/2026-12/agent13-fang-native-panel.cjs "$RANK" "$SEED" "$CAP" "$VARIANT"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
