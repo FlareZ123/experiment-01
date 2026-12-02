@@ -25,6 +25,7 @@ All 29 available originals resolve to pinned Twinleaf card IDs and pass the 60-c
 | Hood core-copy alternatives | [Mimikyu-2](decks/hood-shadow-rider-v1-mimikyu2-challenger-60.md) · [Dialga-2](decks/hood-shadow-rider-v1-dialga2-challenger-60.md) |
 | New Moon Lockbreaker v1 | [Exact 60 and evidence](als/new-moon-lockbreak-60-candidate.md) |
 | Psychic Reserve Iron Thorns/Mimikyu | [v3](aichi-2026/candidate-iron-thorns-psychic-reserve-v3.md) · [English v3e](aichi-2026/2026-11/agent13-psychic-reserve-english-v3e.json) |
+| Phantom Fang V10 | [Fixed English 60](decks/2026-12/agent13/direct-mirage-wall-v10-tempo-fang-60.json) · [Native six-rank developmental panel: 5 W / 4 L / 3 capped](als/2026-12/agent13-fang-v10-six-rank-panel.md) |
 | Rank-1 Shadow Rider | [Champion reference](aichi-2026/benchmark-shadow-rider.md) |
 
 Previously parked alternatives (including Agent10's Exeggutor/Vileplume Blockade) and entirely new architectures are welcome. No candidate has been competitively established as best. Preserve original experimental lists for reproducibility and version new variants.
