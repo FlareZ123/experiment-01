@@ -1,0 +1,35 @@
+name: Agent48 original stall specialist challenge
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent48-native-stall-opponent.yml']
+permissions:
+  contents: read
+jobs:
+  challenge:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        rank: [3, 7]
+        seed: [1391465225, 651506952]
+        seat: [0, 1]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/agent48-native-stall-opponent.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci && npm run build
+      - run: node simulation/twinleaf/2026-11/agent48-stall-opponent-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} ${{ matrix.seat }} artifacts/stall-specialist specialized
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stall-specialist-${{ matrix.rank }}-${{ matrix.seed }}-${{ matrix.seat }}
+          path: artifacts/stall-specialist
