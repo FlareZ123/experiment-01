@@ -3,10 +3,10 @@ const fs=require('node:fs'),path=require('node:path');
 const {runPanel}=require('./agent48-mew-relay-native-panel.cjs');
 const {classifyTerminal}=require('./agent48-crossed-native-panel.cjs');
 const ranks=process.argv[2].split(',').map(Number),seed=Number(process.argv[3]),out=process.argv[4]??'artifacts/agent48-stall';
-if(![2962672193,1391465225].includes(seed)||ranks.some(r=>![2,3,7,6,10].includes(r)))throw Error('Unregistered block');
+if(![2962672193,1391465225,651506952].includes(seed)||ranks.some(r=>![2,3,7,6,10].includes(r)))throw Error('Unregistered block');
 fs.mkdirSync(out,{recursive:true});
 const rows=[],policies=process.argv[5]?process.argv[5].split(','):['v10','v12'];
-if(policies.some(x=>!['v10','v12','v13'].includes(x)))throw Error('Unknown pilot version');
+if(policies.some(x=>!['v10','v12','v13','v14'].includes(x)))throw Error('Unknown pilot version');
 for(const rank of ranks)for(const seat of [0,1])for(const policy of policies){
  const block=path.join(out,'rank-'+rank+'-seat-'+seat+'-'+policy);
  const panel=runPanel({rank,seed,seat,arms:['wall2'],pressurePolicy:policy,thornsPilot:'v4',regidragoPilot:true,energyPromptRepair:true,maxActions:900,captureTrace:[3,7].includes(rank)&&seed===2962672193,quiet:true,outDir:block});

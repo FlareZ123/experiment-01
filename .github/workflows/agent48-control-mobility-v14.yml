@@ -1,0 +1,54 @@
+name: Agent48 fixed Wall2 control mobility v14 paired replay
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent48-control-mobility-v14.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - id: original-control
+            ranks: '3,7'
+            seed: 2962672193
+          - id: regression-block
+            ranks: '3,7'
+            seed: 1391465225
+          - id: unseen-control
+            ranks: '2,3,7'
+            seed: 651506952
+          - id: negative-controls
+            ranks: '6,10'
+            seed: 651506952
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent48-stall-resilience.test.cjs tests/agent48-control-mobility.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: |
+          npm ci --no-audit --no-fund
+          npm run compile
+      - name: Paired native policy comparison
+        env:
+          RANKS: ${{ matrix.ranks }}
+          SEED: ${{ matrix.seed }}
+        run: node simulation/twinleaf/2026-11/agent48-stall-resilience-panel.cjs "$RANKS" "$SEED" artifacts/stall v13,v14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent48-mobility-v14-${{ matrix.id }}
+          path: artifacts/stall/
+          if-no-files-found: warn
+          retention-days: 30
