@@ -743,3 +743,9 @@ Source card snapshot: PGO 41/42, RCL 117/118, PAR 123/159, PFL 124, UNB 190, TWM
 
 
 Native panel added for V8 Fang (generic vs actor-visible Fang policy, both seats, shared repaired Regidrago opponent). WHT 86 Ignition is the exact engine-supported printing. Workflow is manually dispatchable, four bounded games per rank/seed. Syntax compiled; full native result pending. V7 Second Bite Raticate is 70 HP, not 60.
+
+
+## 2026-12-02 normal Agent13 incarnation — Fang checkpoint
+Lease claim b514bf48d319c6bfa5ccd15195190e1226effb2b, original 02:27:48.934Z; RNG 1, run agent13-chat-2026-12-02T02:27:48.934Z-normal1. Earliest voluntary release 03:37:48.934Z. No refresh.
+- Regidrago Shred bypass scoring fixed even after spent GX (4be64f56); V8 direct Fang fixed 60 (4dd61dd8) and native pilot (e9b3090). V8 actual rank10 same-seed specialist 1/2 twice; generic 0/2. Winning seat attacked T3/5/11 and took six prizes. Do not double-count repeated same seed.
+- V9 modular Phantom Fang fixed 60 (fa1907e0); paper hooks for transformation stack and Vessel of Life. Actual V9 generic 1/2 and specialist 1/2, same rank10 seed. V9 lost due bench attrition; T7 Shedinja used but Machoke not loaded until T9. Full report results/als/2026-12/agent13-fang-v9-first-panel-and-v10-tempo.md. V10 7978a7dd improves search/evolution/draw instead of terminal tech; three fixed manifests in results/decks/2026-12/agent13. Cross-field sweep workflow runs 46801932264 (116 V8/V9 planned) and 46801987962 (12 V10 planned) pending at checkpoint. Both preceding CI builds blocked at fixture stage; corrected slot/physical IDs/HP in 9e936ea8/a8cf1b62. Check outcome rather than count planned games. No qualified competitive win rate, missing ranks 23/25/28.
