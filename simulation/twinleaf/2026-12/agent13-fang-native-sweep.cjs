@@ -52,6 +52,7 @@ const args=process.argv.slice(2);
 const variants=(args[0]||'v8,v9').split(',');
 const arms={
  catchpenny21:{absoluteFile:'results/aichi-2026/2026-12/agent48-wall2-catcher-penny-v1.json',wallV21:true},
+ catchpenny21m:{absoluteFile:'results/aichi-2026/2026-12/agent13-catchpenny21-mightyena-60.json',wallV21:true,fangAttack:true},
  dualclef21:{absoluteFile:'results/aichi-2026/2026-12/agent48-dual-clefairy-boss-v1.json',wallV21:true},
  v8:{file:'direct-mirage-wall-v8-fang-60.json'},
  v8r:{file:'direct-mirage-wall-v8-fang-60.json',directAware:true},
@@ -126,7 +127,7 @@ for(const rank of ranks){
     hisuianHeavyBallPrizeShuffleCorrection:true,distinctAttachTargetsCorrection:true,enforceVisiblePlayLockBothSeats:true,visiblePlayLockBasicBenchFallback:true,
     captureStartingBoard:true,captureDecisionTrace:true,capturePublicAttackTransitions:true,captureFinalPublicBoard:true,
     captureFullStateTrace:full,fullStateTraceLimits:{maxSteps:cap,maxDepth:8,maxNodes:50000},
-    onRootAgentsCreated:agents=>{ownAudit=arms[variant].wallV21?installWallV21(agents[seat],seat,own.cardIds):installFangPilot(agents[seat],seat,arms[variant]);opponentAudit=policy.install(agents[1-seat],1-seat,opp.cardIds);}
+    onRootAgentsCreated:agents=>{if(arms[variant].wallV21){const wallAudit=installWallV21(agents[seat],seat,own.cardIds);ownAudit=arms[variant].fangAttack?[...wallAudit,installFangPilot(agents[seat],seat,{directAttack:true})]:wallAudit;}else ownAudit=installFangPilot(agents[seat],seat,arms[variant]);opponentAudit=policy.install(agents[1-seat],1-seat,opp.cardIds);}
    });
    if(arms[variant].wallV21)ownAudit=ownAudit.flatMap(a=>Array.isArray(a)?a:[]);
    const ownAttacks=game.attackTrace.filter(x=>x.seat===seat);
