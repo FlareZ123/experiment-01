@@ -25,7 +25,8 @@ const arms={
  v10:{file:'direct-mirage-wall-v10-tempo-fang-60.json',phantom:true,tempo:true},
  v11:{file:'direct-mirage-wall-v11-bonnet-fang-60.json',tempo:true,bonnetOnly:true},
  v12:{file:'direct-fang-v12-rescue-60.json',directAware:true},
- v12t:{file:'direct-fang-v12-rescue-60.json',directAware:true,directTempo:true}
+ v12t:{file:'direct-fang-v12-rescue-60.json',directAware:true,directTempo:true},
+ v13t:{file:'direct-fang-v13-vessel-60.json',directAware:true,directTempo:true,directVessel:true}
 };
 const ranks=args[1]==='known'||!args[1]?field.decks.map(x=>x.rank):args[1].split(',').map(Number);
 const seeds=(args[2]||'580314927').split(',').map(Number),cap=Number(args[3]||350);
@@ -64,7 +65,7 @@ for(const rank of ranks){
   const label=variant+'-r'+rank+'-s'+seed+'-seat'+seat;
   let ownAudit=[],opponentAudit=[],restore=()=>{},row={label,variant,rank,archetype:source.archetype,seed,seat,opponentPolicy:policy.label};
   try{
-   if(arms[variant].phantom||arms[variant].bonnetOnly)restore=installPhantomFangPaperHooks({tempo:!!arms[variant].tempo});
+   if(arms[variant].phantom||arms[variant].bonnetOnly||arms[variant].directVessel)restore=installPhantomFangPaperHooks({tempo:!!arms[variant].tempo});
    // Full synthetic trace on one focal game per variant; smaller auditable
    // root/decision/public transitions on the rest to control artifact size.
    const full=seed===seeds[0]&&((rank===10&&seat===0)||(rank===32&&arms[variant].directAware));
@@ -93,7 +94,7 @@ for(const rank of ranks){
      avoidedExpiringTM:ownAudit.filter(x=>x.why==='fang-avoid-first-player-expiring-tm').length,
      candidateDeckHash:game.deckHashes?.[seat]??null,opponentDeckHash:game.deckHashes?.[1-seat]??null,
      transformations:ownAudit.filter(x=>x.why==='phantom-transform').length,
-     vesselUses:ownAudit.filter(x=>x.why==='phantom-zero-prize-tool').length,
+     vesselUses:ownAudit.filter(x=>['phantom-zero-prize-tool','direct-zero-prize-rat'].includes(x.why)).length,
      attacks:ownAttacks.map(x=>({turn:x.turn,attack:x.attack,pokemon:x.activePokemon})),
      fullStateTraceCaptured:!!game.fullStateTrace,fullStateTraceError:game.fullStateTraceCaptureError||null};
    const {fullStateTrace,fullStateTraceText,...small}=game;
