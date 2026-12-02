@@ -1,0 +1,51 @@
+name: Agent13 Fang cross-archetype development sweep
+on:
+  workflow_dispatch:
+    inputs:
+      variants:
+        description: Fixed deck variants (v8,v9)
+        default: 'v8,v9'
+      ranks:
+        description: known or comma-separated authenticated ranks
+        default: 'known'
+      seeds:
+        description: comma-separated development seeds (max 4)
+        default: '580314927'
+      cap:
+        description: Maximum native actions per game
+        default: '350'
+permissions:
+  contents: read
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Build pinned engine
+        working-directory: vendor/twinleaf/ptcg-server
+        run: |
+          npm ci --no-audit --no-fund
+          npm run compile
+      - name: Native rules and policy tests
+        run: node --test tests/agent13-regidrago-shred-policy.test.cjs tests/agent13-fang-policy.test.cjs tests/agent13-phantom-fang-paper-hooks.native.test.cjs
+      - name: Bounded paired candidate comparison
+        env:
+          VARIANTS: ${{ inputs.variants }}
+          RANKS: ${{ inputs.ranks }}
+          SEEDS: ${{ inputs.seeds }}
+          CAP: ${{ inputs.cap }}
+        run: node simulation/twinleaf/2026-12/agent13-fang-native-sweep.cjs "$VARIANTS" "$RANKS" "$SEEDS" "$CAP"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent13-fang-sweep
+          path: artifacts/agent13-fang-sweep/
+          if-no-files-found: warn
+          retention-days: 30

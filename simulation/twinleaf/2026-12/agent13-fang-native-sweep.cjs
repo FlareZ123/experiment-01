@@ -1,0 +1,90 @@
+'use strict';
+/* Cross-archetype developmental triage. Same fixed lists in every game.
+ * Opponent pilot coverage is explicit; never a qualified win-rate estimate.
+ * Uses synthetic hidden-state traces for post-game analysis only. */
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),zlib=require('node:zlib');
+const {resolveManifest}=require('../resolve-field.cjs');
+const {runMatch}=require('../headless.cjs');
+const {installFangPilot}=require('./agent13-fang-native-pilot.cjs');
+const {installPhantomFangPaperHooks}=require('./agent13-phantom-fang-paper-hooks.cjs');
+const {installRegidragoPilot}=require('../2026-11/agent48-regidrago-native-pilot.cjs');
+const {installThornsPilot}=require('../2026-11/agent48-native-thorns-pilot-v4.cjs');
+const {installEnginePilot}=require('../2026-11/agent48-shadow-rider-engine-pilot.cjs');
+const {installAbsolWall}=require('../2026-11/agent48-absol-wall-pilot.cjs');
+const root=path.resolve(__dirname,'../../..');
+const read=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8'));
+const git=a=>cp.execFileSync('git',a,{cwd:root,encoding:'utf8'}).trim();
+const field=read('results/aichi-2026/full-decklists.json');
+const args=process.argv.slice(2);
+const variants=(args[0]||'v8,v9').split(',');
+const ranks=args[1]==='known'||!args[1]?field.decks.map(x=>x.rank):args[1].split(',').map(Number);
+const seeds=(args[2]||'580314927').split(',').map(Number),cap=Number(args[3]||350);
+if(!variants.length||variants.length>2||variants.some(x=>!['v8','v9'].includes(x))||
+   ranks.some(x=>!field.decks.some(d=>d.rank===x))||new Set(ranks).size!==ranks.length||
+   !seeds.length||seeds.length>4||seeds.some(x=>!Number.isSafeInteger(x)||x<0||x>0xffffffff)||
+   ranks.length*seeds.length*variants.length*2>120||!Number.isSafeInteger(cap)||cap<20||cap>900)
+  throw Error('Invalid bounded sweep parameters (at most 120 games)');
+const pin=git(['rev-parse','HEAD:vendor/twinleaf']);
+if(git(['-C','vendor/twinleaf','rev-parse','HEAD'])!==pin)throw Error('Wrong submodule checkout');
+const outDir='artifacts/agent13-fang-sweep';fs.mkdirSync(outDir,{recursive:true});
+const result={researchSha:git(['rev-parse','HEAD']),twinleafGitlink:pin,variants,ranks,seeds,cap,unknownRanks:[23,25,28],evidenceClass:'developmental only; not qualified',outcomes:[]};
+function save(){fs.writeFileSync(path.join(outDir,'summary.json'),JSON.stringify(result,null,2)+'\n');}
+function resolve(deck,label){
+ const d=resolveManifest({source:label,decks:[{...deck,cards:deck.cards.map(c=>({...c,name:c.nativeName||c.name}))}]},{allowEquivalentBasicEnergies:true,allowJapanesePromoHooks:true}).decks[0];
+ if(!d?.playableUnderEngine||d.cardIds.length!==60)throw Error('Unresolved '+label+': '+JSON.stringify(d.unresolved??d));
+ return d;
+}
+function opponentPolicy(rank){
+ if([6,24,29].includes(rank))return {label:'agent48-thorns-v4',install:(ai,seat)=>installThornsPilot(ai,seat)};
+ if(rank===1)return {label:'agent48-shadow-rider-engine',install:(ai,seat,ids)=>installEnginePilot(ai,seat,ids,{tempo:true,stallResilience:true,protectControl:true})};
+ if([8,11,16,22].includes(rank))return {label:'agent48-absol-wall',install:installAbsolWall};
+ if([10,12,13,14,18,20,21,27,32].includes(rank))return {label:'agent48-regidrago-native',install:installRegidragoPilot};
+ return {label:'generic native (weak baseline)',install:()=>[]};
+}
+const decks=new Map();
+for(const variant of variants){
+ try{decks.set(variant,resolve(read('results/decks/2026-12/agent13/'+(variant==='v9'?'direct-mirage-wall-v9-phantom-fang-60.json':'direct-mirage-wall-v8-fang-60.json')),variant));}
+ catch(e){result.outcomes.push({variant,resolutionError:String(e)});}
+}
+for(const rank of ranks){
+ let opp;const source=field.decks.find(d=>d.rank===rank),policy=opponentPolicy(rank);
+ try{opp=resolve(source,'rank '+rank);}catch(e){result.outcomes.push({rank,archetype:source.archetype,resolutionError:String(e)});save();continue;}
+ for(const seed of seeds)for(const variant of variants)for(const seat of [0,1]){
+  const own=decks.get(variant);if(!own)continue;
+  const label=variant+'-r'+rank+'-s'+seed+'-seat'+seat;
+  let ownAudit=[],opponentAudit=[],restore=()=>{},row={label,variant,rank,archetype:source.archetype,seed,seat,opponentPolicy:policy.label};
+  try{
+   if(variant==='v9')restore=installPhantomFangPaperHooks();
+   // Full synthetic trace on one focal game per variant; smaller auditable
+   // root/decision/public transitions on the rest to control artifact size.
+   const full=rank===10&&seed===seeds[0]&&seat===0;
+   const game=runMatch({deckA:seat===0?own.cardIds:opp.cardIds,deckB:seat===0?opp.cardIds:own.cardIds,
+    seed,maxActions:cap,label,strictPromptValidation:true,supporterDecisionCorrection:true,
+    forestSealSearchCorrection:true,battleCompressorPositiveSelectionCorrection:true,grandTreeFirstTurnCorrection:true,doubleDragonRecovery:true,
+    isolatePolicyRandomness:true,isolatePhysicalShuffleRandomness:true,leleEntryAbilityLockCorrection:true,radiantGateLockCorrection:true,
+    entryDrawLockCorrection:true,mimikyuApexCopycatCompatibility:true,mimikyuDeclaredHistoryCorrection:true,
+    regidragoDeclaredHistoryCorrection:true,passClearsLastAttackCorrection:true,snorlaxRetreatStartCorrection:true,
+    hisuianHeavyBallPrizeShuffleCorrection:true,enforceVisiblePlayLockBothSeats:true,visiblePlayLockBasicBenchFallback:true,
+    captureStartingBoard:true,captureDecisionTrace:true,capturePublicAttackTransitions:true,captureFinalPublicBoard:true,
+    captureFullStateTrace:full,fullStateTraceLimits:{maxSteps:cap,maxDepth:8,maxNodes:50000},
+    onRootAgentsCreated:agents=>{ownAudit=installFangPilot(agents[seat],seat,{phantom:variant==='v9'});opponentAudit=policy.install(agents[1-seat],1-seat,opp.cardIds);}
+   });
+   const ownAttacks=game.attackTrace.filter(x=>x.seat===seat);
+   row={...row,finished:game.finished,endReason:game.endReason,winnerRaw:game.winner,win:game.finished&&game.winner===seat,
+     turns:game.turns,actions:game.actions,firstTurnSlot:game.firstTurnSlot,prizesRemaining:game.prizesRemaining,
+     fangFinishes:ownAudit.filter(x=>x.why==='fang-poisoned-finisher').length,
+     transformations:ownAudit.filter(x=>x.why==='phantom-transform').length,
+     vesselUses:ownAudit.filter(x=>x.why==='phantom-zero-prize-tool').length,
+     attacks:ownAttacks.map(x=>({turn:x.turn,attack:x.attack,pokemon:x.activePokemon})),
+     fullStateTraceCaptured:!!game.fullStateTrace,fullStateTraceError:game.fullStateTraceCaptureError||null};
+   const {fullStateTrace,fullStateTraceText,...small}=game;
+   fs.writeFileSync(path.join(outDir,label+'.game.json.gz'),zlib.gzipSync(JSON.stringify({...small,ownAudit,opponentAudit})));
+   if(fullStateTraceText)fs.writeFileSync(path.join(outDir,label+'.full-state.txt.gz'),zlib.gzipSync(fullStateTraceText));
+  }catch(e){row={...row,finished:false,error:String(e?.stack||e),ownAudit,opponentAudit};}
+  finally{restore();}
+  result.outcomes.push(row);save();console.log(JSON.stringify(row));
+ }
+}
+save();
+const rows=result.outcomes.filter(x=>x.label);
+for(const v of variants){const a=rows.filter(x=>x.variant===v);console.log(JSON.stringify({variant:v,games:a.length,completed:a.filter(x=>x.finished).length,wins:a.filter(x=>x.win).length,unresolved:result.outcomes.filter(x=>x.resolutionError).length}));}
