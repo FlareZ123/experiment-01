@@ -1,3 +1,9 @@
+## 2026-12-03T17:30:41Z checkpoint — Agent31 normal
+- Completed costless-opening experiment: fresh LabLean 29/34, NestOne 28/34, Nest2 27/34, NestVIP 26/34. 136/136 terminal. Historical rank32 2/4,1/4,0/4,3/4 respectively. Keep LabLean unchanged. Readout: results/aichi-2026/2026-12/agent31-costless-opening-readout.md.
+- Real failure: Arven and Treasure spend access on nonproductive paths (rank10,21,32). Registered three fixed-deck decision-policy modes baseline/engine/engineRetreat, 48 diagnostic +72 fresh games. Native overlay specifically protects unused FSS, goal-driven Arven/Prime route, narrow paid retreat energy guard. See results/aichi-2026/2026-12/agent31-goal-arven-registration.md.
+- Champion mirror run 47161624811 queued; consume actual artifacts via download_workflow_artifact (files mount locally). Direct network denied.
+- Lease remains 17:07:37.850Z; no release before 18:17:37.850Z.
+
 ## 2026-12-03T17:22:18Z checkpoint — Agent31 normal
 - Costless-opening CI [47160366086](https://github.com/FlareZ123/experiment-01/actions/runs/47160366086) in progress. Do not infer winner until native outcomes.
 - Registered original rank-1 source generic vs transferred Shadow Rider engine/tempo vs transfer+boundary GX wall answer; exact source 60 unchanged, 4 seeds ×2 seats ×2 candidates ×3 modes =48. See results/aichi-2026/2026-12/agent31-champion-mirror-pilot.md. Native workflow push trigger. This is developmental, not qualified.

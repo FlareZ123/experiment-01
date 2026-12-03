@@ -1,0 +1,49 @@
+name: Agent31 paid Arven conversion and energy retention
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-goal-arven.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: historical-a, cohort: diagnostic, blocks: '10:3904056078 21:621890472'}
+          - {group: historical-b, cohort: diagnostic, blocks: '32:2056110272 13:4249201343'}
+          - {group: fresh-a, cohort: fresh, blocks: '10:1398218502 21:2326336727'}
+          - {group: fresh-b, cohort: fresh, blocks: '32:3971071727 13:1311380909'}
+          - {group: fresh-c, cohort: fresh, blocks: '10:1844965047 32:3069431915'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-goal-arven.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native paired actor-visible policy
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+          COHORT: ${{ matrix.cohort }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent31-goal-arven-panel.cjs "$rank" "$seed" "$COHORT" "artifacts/goal-arven/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: goal-arven-${{ matrix.group }}
+          path: artifacts/goal-arven
+          retention-days: 30
