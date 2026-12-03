@@ -1,7 +1,39 @@
 'use strict';
 // Opt-in fixed-Wall2 anti-deckout policy; counts and opposing public cards only.
 function isControlCard(c){return ['Snorlax PGO','Galarian Stunfisk SSH','Vileplume AOR','Stoutland BCR'].includes(c?.fullName);}
-function controlSeen(state,player){const o=state.players.find(x=>x.id!==player.id);return !!o&&[o.active,...o.bench].some(s=>isControlCard(s?.getPokemonCard?.()))||!!o&&(o.discard?.cards??[]).some(isControlCard);}
+// Opt-in, per actual state object and player. No rank or hidden-card access.
+const earlyStates=new WeakMap();
+function earlyControlSignals(prints,names){
+ const strong=['Bunnelby PRC'].filter(n=>prints.includes(n));
+ for(const n of ['Plumeria','Team Flare Grunt',"Team Rocket's Handiwork",'Bellelba & Brycen-Man'])if(names.includes(n))strong.push(n);
+ if(names.includes('Lusamine')&&names.includes('Faba'))strong.push('Lusamine+Faba');
+ if(prints.includes('Oddish UNB')&&prints.some(n=>['Pidgey MEW','Pidgey FLF','Lillipup CEC','Gloom UNB'].includes(n)))strong.push('Oddish+control line');
+ return strong;
+}
+function earlySignals(state,player){
+ const o=state.players.find(x=>x.id!==player.id);if(!o)return [];
+ const visible=[...[o.active,...o.bench].map(x=>x?.getPokemonCard?.()).filter(Boolean),...(o.discard?.cards??[]),...(o.lostzone?.cards??[])];
+ return earlyControlSignals(visible.map(c=>c.fullName),visible.map(c=>c.name));
+}
+function markEarlyControl(s,p){
+ let players=earlyStates.get(s);if(!players){players=new Set();earlyStates.set(s,players);}
+ players.add(p.id);
+}
+function earlyControlSeen(s,p){return !!earlyStates.get(s)?.has(p.id);}
+function installEarlyControl(ai,seat){
+ const id=seat===0?101:202,original=ai.decodeNextAction.bind(ai),audit=[];
+ let recognized=false;
+ ai.decodeNextAction=function(s){
+  const p=s.players.find(x=>x.id===id);
+  if(p){
+   if(!recognized){const signals=earlySignals(s,p);if(signals.length){recognized=true;audit.push({turn:s.turn,why:'early-control-recognition',signals});}}
+   if(recognized)markEarlyControl(s,p);
+  }
+  return original(s);
+ };
+ return audit;
+}
+function controlSeen(state,player){if(earlyControlSeen(state,player))return true;const o=state.players.find(x=>x.id!==player.id);return !!o&&[o.active,...o.bench].some(s=>isControlCard(s?.getPokemonCard?.()))||!!o&&(o.discard?.cards??[]).some(isControlCard);}
 function projectedDeck({deck,hand,prizes,kind}){const returned=Math.max(0,hand-1),draw=kind==="Lillie's Determination"?(prizes===6?8:6):kind==='Iono'?prizes:null;return draw===null?null:Math.max(0,deck+returned-draw);}
 function refillChoice({deck,hand,prizes,held,discard,canRecover,threshold=8}){if(deck>threshold)return null;const rows=[];for(const name of ["Lillie's Determination","Iono"]){const after=projectedDeck({deck,hand,prizes,kind:name});if(after-deck<2)continue;if(held.includes(name))rows.push({name,after,source:'hand'});else if(canRecover&&discard.includes(name))rows.push({name,after,source:'VS Seeker'});}return rows.sort((a,b)=>b.after-a.after||Number(b.source==='hand')-Number(a.source==='hand'))[0]??null;}
 function suppressDraw({deck,hand,prizes,kind}){if(deck>5)return false;const after=projectedDeck({deck,hand,prizes,kind});if(after!==null)return after<Math.max(3,deck);return ["Professor's Research","Professor Juniper","Professor Sycamore","Bill","Hau","Hop","Nemona","Youngster","Cynthia","N","Colress","Shauna","Bruno","Judge","Roxanne","Guzma & Hala"].slice(0,-1).includes(kind);}
@@ -65,4 +97,4 @@ function installStallResilience(ai,seat){
   };
   return audit;
 }
-module.exports={installStallResilience,controlSeen,projectedDeck,refillChoice,suppressDraw,allowDoor};
+module.exports={installStallResilience,controlSeen,projectedDeck,refillChoice,suppressDraw,allowDoor,earlyControlSignals,earlyControlSeen,installEarlyControl};

@@ -2,7 +2,7 @@
 // Candidate-side public attack planner. Native actions are validated and
 // dispatched by the existing Store; estimates are ordering heuristics only.
 const path=require('node:path');
-const {controlSeen}=require('./agent48-stall-resilience.cjs');
+const {controlSeen,earlyControlSeen}=require('./agent48-stall-resilience.cjs');
 const {controlResourceProtected,toolCards}=require('./agent48-control-mobility.cjs');
 const {shouldSkipDenialPivot,visibleMaxDragoUnits,protectLiveRaihan}=require('./agent48-regidrago-tempo-v17.cjs');
 const engine=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
@@ -86,7 +86,7 @@ function installPrizeTempoPilot(ai,seat,deckIds,{singleDoorPath=false,protectCon
       return {...row,n,est};
     }).filter(row=>row.est).sort((a,b)=>b.est.score-a.est.score);
   };
-  function sacrifice(s,p,ctx){return cards(p.hand).filter(c=>(!protectControl||!controlSeen(s,p)||!controlResourceProtected(c))&&(!regidragoTempoV17||!drago(s,p)||!protectLiveRaihan(p,c))&&c.name!=='Psychic Energy'&&![V,MAX,CLEF,LATIAS,WALL,COPY].includes(c.fullName)).map(c=>({c,v:c.fullName===DIALGA&&ctx?100:cards(p.hand).filter(q=>q.name===c.name).length>=2?65:/Teammates|Acerola|Battle Compressor/.test(c.name)?25:/Lillie|Iono|Guzma|Float Stone|Stealthy Hood|Field Blower/.test(c.name)?-10:5})).sort((a,b)=>b.v-a.v).find(x=>x.v>0)?.c;}
+  function sacrifice(s,p,ctx){return cards(p.hand).filter(c=>(!protectControl||!controlSeen(s,p)||!controlResourceProtected(c,earlyControlSeen(s,p)))&&(!regidragoTempoV17||!drago(s,p)||!protectLiveRaihan(p,c))&&c.name!=='Psychic Energy'&&![V,MAX,CLEF,LATIAS,WALL,COPY].includes(c.fullName)).map(c=>({c,v:c.fullName===DIALGA&&ctx?100:cards(p.hand).filter(q=>q.name===c.name).length>=2?65:/Teammates|Acerola|Battle Compressor/.test(c.name)?25:/Lillie|Iono|Guzma|Float Stone|Stealthy Hood|Field Blower/.test(c.name)?-10:5})).sort((a,b)=>b.v-a.v).find(x=>x.v>0)?.c;}
   function search(s,p,wanted){
     if(failed.has(wanted)||p.cannotPlayItemCards||wanted!=='Psychic Energy'&&!deckIds.includes(wanted))return;
     if(wanted!=='Psychic Energy'&&[...cards(p.discard),...cards(p.lostzone)].some(c=>c.fullName===wanted))return;

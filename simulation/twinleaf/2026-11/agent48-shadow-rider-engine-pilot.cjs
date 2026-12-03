@@ -4,7 +4,7 @@
  * or Prize cards. Native validation and actual prompt restrictions apply.
  */
 const path=require('node:path');
-const {controlSeen,allowDoor}=require('./agent48-stall-resilience.cjs');
+const {controlSeen,allowDoor,earlyControlSeen}=require('./agent48-stall-resilience.cjs');
 const {controlResourceProtected}=require('./agent48-control-mobility.cjs');
 const {holdNativeDenial}=require('./agent48-regidrago-tempo-v17.cjs');
 const engine=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
@@ -46,7 +46,7 @@ function installEnginePilot(ai,seat,deckIds,{tempo=false,stallResilience=false,p
   function discardable(state,p,exclude) {
     const cards=p.hand.cards.filter(c=>c!==exclude);
     const score=c=>{
-      if(protectControl&&controlSeen(state,p)&&controlResourceProtected(c))return -100;
+      if(protectControl&&controlSeen(state,p)&&controlResourceProtected(c,earlyControlSeen(state,p)))return -100;
       if(isP(c)||[V,VMAX,RAD,MEW,G,WALL].includes(name(c))||/Lillie.?s Determination|Iono|Professor.?s Research/.test(c.name))return -100;
       if(/Fog Crystal|Mysterious Treasure|Float Stone|Stealthy Hood|Dimension Valley|Temple of Sinnoh/.test(c.name))return cards.filter(x=>x.name===c.name).length>=2?15:-10;
       if(/Battle Compressor|Teammates|Raihan|Acerola|Unfair Stamp/.test(c.name))return 20;

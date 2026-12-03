@@ -6,7 +6,7 @@
  * This adapter is per game/seat and does not change Twinleaf or generic bots.
  */
 const path=require('node:path');
-const {controlSeen}=require('./agent48-stall-resilience.cjs');
+const {controlSeen,earlyControlSeen}=require('./agent48-stall-resilience.cjs');
 const {controlResourceProtected}=require('./agent48-control-mobility.cjs');
 const engine=name=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',name));
 const V='Shadow Rider Calyrex V CRE', W='Wobbuffet PHF', M='Mew FCO',
@@ -63,7 +63,7 @@ function installOpeningPressurePolicy(ai,seat,deckIds,{maxTurn=6,protectControl=
     // Duplicate search, narrow late-game disruption and redundant stadium
     // are preferred over Energy, the V engine, or a singleton attack donor.
     const weight=c=>{
-      if(protectControl&&controlSeen(state,p)&&controlResourceProtected(c))return 100;
+      if(protectControl&&controlSeen(state,p)&&controlResourceProtected(c,earlyControlSeen(state,p)))return 100;
       const n=name(c);
       if(isP(c))return 100;
       if([V,VMAX,W,M,G,C,WALL].includes(n)||drawNames.has(n))return 90;

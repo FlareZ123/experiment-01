@@ -1,8 +1,8 @@
 'use strict';
 // v13 actor-visible resource, Wonder Tag and mobility plan; no hidden zone scoring.
 function toolCards(slot){return Array.isArray(slot?.tools)?slot.tools:slot?.tools?.cards??[];}
-function controlResourceProtected(c){return new Set(['Field Blower','VS Seeker','Guzma','Stealthy Hood','Float Stone','Night Stretcher','Dimension Valley','Marshadow',"Lillie's Determination",'Iono','Psychic Energy','Shadow Rider Calyrex V','Shadow Rider Calyrex VMAX']).has(c?.name)||c?.fullName==='Mimikyu PAL';}
-function discardPriority(c,hand){if(controlResourceProtected(c))return -Infinity;if(['Dialga-GX','Mimikyu GRI','Battle Compressor','Unfair Stamp','Raihan','Teammates'].includes(c.name)||c.fullName==='Mimikyu GRI')return 80;if(hand.filter(x=>x.name===c.name).length>=2)return 70;if(c.name==='Trevenant & Dusknoir-GX')return 35;if(c.name==='Tapu Lele-GX'||c.name==='Latias ex'||c.name==='Girafarig')return 5;return 20;}
+function controlResourceProtected(c,early=false){return early&&['Penny','Prime Catcher','Switch','Switch Cart','Tate & Liza','Cassius',"Boss's Orders",'Girafarig','Latias ex','Forest Seal Stone'].includes(c?.name)||new Set(['Field Blower','VS Seeker','Guzma','Stealthy Hood','Float Stone','Night Stretcher','Dimension Valley','Marshadow',"Lillie's Determination",'Iono','Psychic Energy','Shadow Rider Calyrex V','Shadow Rider Calyrex VMAX']).has(c?.name)||c?.fullName==='Mimikyu PAL';}
+function discardPriority(c,hand,early=false){if(controlResourceProtected(c,early))return -Infinity;if(['Dialga-GX','Mimikyu GRI','Battle Compressor','Unfair Stamp','Raihan','Teammates'].includes(c.name)||c.fullName==='Mimikyu GRI')return 80;if(hand.filter(x=>x.name===c.name).length>=2)return 70;if(c.name==='Trevenant & Dusknoir-GX')return 35;if(c.name==='Tapu Lele-GX'||c.name==='Latias ex'||c.name==='Girafarig')return 5;return 20;}
 function controlAttackEstimate({attacker,energy,psychic,fieldPsychic,targetEnergy,targetHP,weaknessMultiplier=1,weaknessAdd=0,resistance=0,wall=false,stadium='',benchCount}) {
  const valley=stadium==='Dimension Valley'?1:0,lab=stadium.startsWith('Wondrous Labyrinth')?1:0;
  let attack,damage,need,required,counters=false,ignoreWR=false;
@@ -20,9 +20,9 @@ function controlAttackEstimate({attacker,energy,psychic,fieldPsychic,targetEnerg
  return {attack,damage,ready,ko,need,required};
 }
 // v14 uses the actual pinned tactic and Tool host contracts. v13 remains unchanged.
-function controlItemEligible(c,hand){
+function controlItemEligible(c,hand,early=false){
  if(['VS Seeker','Field Blower'].includes(c?.name))return false;
- return c?.name!=='Mysterious Treasure'||hand.some(x=>x!==c&&!controlResourceProtected(x)&&x.name!=='Forest Seal Stone');
+ return c?.name!=='Mysterious Treasure'||hand.some(x=>x!==c&&!controlResourceProtected(x,early)&&x.name!=='Forest Seal Stone');
 }
 function forestSealHost(c,validTags){return !!c&&Array.isArray(c.tags)&&c.tags.some(t=>validTags.includes(t));}
 function usefulStallAttack(e){return !!e&&e.damage>=70&&e.ready;}
@@ -42,9 +42,9 @@ function mobilitySearchOrder({deck,hand,prizes,refillInDiscard=false,refillUnsee
  if(needEnergy)add('Psychic Energy');
  return wanted;
 }
-function v15Protected(c){return controlResourceProtected(c)||packageResources.has(c?.name)||c?.name==='Forest Seal Stone';}
+function v15Protected(c,early=false){return controlResourceProtected(c,early)||packageResources.has(c?.name)||c?.name==='Forest Seal Stone';}
 const path=require('node:path');
-const {controlSeen,refillChoice}=require('./agent48-stall-resilience.cjs');
+const {controlSeen,refillChoice,earlyControlSeen}=require('./agent48-stall-resilience.cjs');
 const engine=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
 function installControlMobility(ai,seat,{v14=false,v15=false,deckIds=[]}={}){
  const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
@@ -172,7 +172,8 @@ function installControlMobility(ai,seat,{v14=false,v15=false,deckIds=[]}={}){
    }
   }
   if(controlSeen(s,p)&&lastRoot==='Mysterious Treasure'&&q instanceof ChooseCardsPrompt&&q.cards===p.hand&&q.message===GameMessage.CHOOSE_CARD_TO_DISCARD&&q.options.min===1&&q.options.max===1){
-   const c=cards(p.hand).filter(c=>!(v15?v15Protected(c):controlResourceProtected(c))&&q.validate([c],s)).sort((a,b)=>discardPriority(b,cards(p.hand))-discardPriority(a,cards(p.hand)))[0];
+   const early=earlyControlSeen(s,p);
+   const c=cards(p.hand).filter(c=>!(v15?v15Protected(c,early):controlResourceProtected(c,early))&&q.validate([c],s)).sort((a,b)=>discardPriority(b,cards(p.hand),early)-discardPriority(a,cards(p.hand),early))[0];
    if(c){audit.push({turn:s.turn,why:'control-safe-discard',card:c.name});return new ResolvePromptAction(q.id,[c]);}
   }
  }
@@ -184,7 +185,7 @@ function installControlMobility(ai,seat,{v14=false,v15=false,deckIds=[]}={}){
   if(v14&&tactic.constructor.name==='PlayTrainerTactic')tactic.useTactic=function(s,p){
    if(!controlSeen(s,p))return old(s,p);
    let best=tactic.getStateScore(s,p.id),chosen;
-   for(const c of cards(p.hand).filter(c=>c.trainerType===TrainerType.ITEM&&controlItemEligible(c,cards(p.hand))&&(!v15||!packageResources.has(c.name))&&(!v15||c.name!=='Mysterious Treasure'||cards(p.hand).some(x=>x!==c&&!v15Protected(x))))){
+   for(const c of cards(p.hand).filter(c=>c.trainerType===TrainerType.ITEM&&controlItemEligible(c,cards(p.hand),earlyControlSeen(s,p))&&(!v15||!packageResources.has(c.name))&&(!v15||c.name!=='Mysterious Treasure'||cards(p.hand).some(x=>x!==c&&!v15Protected(x,earlyControlSeen(s,p)))))){
     const a=new PlayCardAction(p.id,p.hand.cards.indexOf(c),board),score=tactic.evaluateAction(s,p.id,a);
     if(score!==undefined&&score>best){best=score;chosen=a;}
    }
@@ -216,7 +217,7 @@ function installControlMobility(ai,seat,{v14=false,v15=false,deckIds=[]}={}){
   if(tactic.constructor.name==='PlayItemTactic')tactic.useTactic=function(s,p){
    const a=old(s,p);if(!a||!controlSeen(s,p))return a;const c=cards(p.hand)[a.handIndex];
    if(['Field Blower','VS Seeker'].includes(c?.name))return undefined;
-   if(c?.name==='Mysterious Treasure'&&!cards(p.hand).some(x=>x!==c&&!controlResourceProtected(x)))return undefined;
+   if(c?.name==='Mysterious Treasure'&&!cards(p.hand).some(x=>x!==c&&!controlResourceProtected(x,earlyControlSeen(s,p))))return undefined;
    return a;
   };
   if(tactic.constructor.name==='PlayBasicTactic')tactic.useTactic=function(s,p){

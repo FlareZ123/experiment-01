@@ -1,0 +1,46 @@
+name: Agent31 early control recognition and resource conservation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/agent31-early-control.yml'
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {block: diagnostic-3, rank: 3, seed: 3834463547, seats: '0'}
+          - {block: fresh-3, rank: 3, seed: 2541089410, seats: '0 1'}
+          - {block: fresh-7, rank: 7, seed: 897920365, seats: '0 1'}
+          - {block: fresh-2, rank: 2, seed: 1255823414, seats: '0 1'}
+          - {block: fresh-15, rank: 15, seed: 3500719978, seats: '0 1'}
+          - {block: mirror-1, rank: 1, seed: 326972161, seats: '0 1'}
+          - {block: drago-14, rank: 14, seed: 1030123467, seats: '0 1'}
+          - {block: donk-26, rank: 26, seed: 2910752214, seats: '0 1'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+      - run: node --test tests/agent31-early-control.test.cjs && node --check simulation/twinleaf/2026-11/agent48-control-mobility.cjs && node --check simulation/twinleaf/2026-11/agent48-prize-tempo-pilot.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Compare original-list source policies on identical deals
+        run: |
+          for seat in ${{ matrix.seats }}; do
+            node simulation/twinleaf/2026-11/agent31-early-control-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} "$seat" "artifacts/seat-$seat"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: early-control-${{ matrix.block }}
+          path: artifacts
+          retention-days: 7
