@@ -176,3 +176,69 @@ for(const seat of [0,1]){
     run(fresh(),req,{kind:'select-action',token:'pass:0'});
   });
 }
+
+
+// Agent16 native four-Pump Egg-start witness (run 46717954013). These are
+// actor-visible decision regressions, not natural-deal or native game results.
+function eggStartView(){
+  const damage=(p,damage)=>({...p,damage});
+  return {globalTurn:1,phase:2,ownHand:Array(4).fill('Damage Pump LOR'),
+    ownTurnResources:{energyPlayedTurn:1,retreatedTurn:0},
+    ownPublic:{active:slot('Exeggcute PLF',30),bench:[
+      damage(withAbilities('Meloetta ex SV11B',200,['Live Debut'],
+        ['Double Colorless Energy SUM','Lightning Energy MEE'],['Technical Machine: Crisis Punch PAF']),20),
+      null,damage(slot('Squawkabilly ex PAL',160),20),damage(slot('Exeggcute PLF',30),20),
+      damage(slot('Bunnelby PRC',60),20)],discard:[],stadium:['Risky Ruins MEG'],prizeCount:6,deckCount:40},
+    opponentPublic:{active:slot('Shadow Rider Calyrex V CRE',210),bench:[],prizeCount:6}};
+}
+const pumpRoot={kind:'play-card',token:'pump',actorPrinting:'Damage Pump LOR'};
+const pumpPass={kind:'pass',token:'pass'};
+for(const seat of [0,1]){
+  const fresh=()=>createPolicy({role:'opponent',seat,policyVersion:POLICY_VERSION,config:{}});
+  test('seat '+seat+' funded bench Meloetta with Active Egg has a certified four-Pump donation route',()=>{
+    const view=eggStartView();
+    const line=policy.jointPlan(view);
+    assert.ok(line);assert.equal(line.power.requiresPromotion,true);
+    assert.equal(line.power.actions.length,0);assert.equal(line.donation.pumpsUsed,4);
+    assert.equal(line.donation.donated,5);
+    assert.ok(line.donation.actions.some(a=>a.promoted==='bench:0'&&a.knocked.includes('active:0')));
+    const worker=fresh();
+    run(worker,request(seat,view,null,[pumpPass,pumpRoot]),{kind:'select-action',token:'pump'});
+    const step=line.donation.actions[0];
+    const coord=id=>{const [z,i]=id.split(':');return [z,Number(i)];};
+    const [sourceZone,sourceIndex]=coord(step.from);
+    const targets=step.moves.flatMap(m=>Array(m.counters).fill(coord(m.id)));
+    assert.equal(targets.length,2);
+    const correct={kind:'damage',token:'right',publicMetadata:{sourceZone,sourceIndex,amount:2,selectedCount:2,
+      targetZone:targets[0][0],targetIndex:targets[0][1],secondTargetZone:targets[1][0],secondTargetIndex:targets[1][1],
+      ownerSeat:'actor',isOwnerVisible:true}};
+    const wrong={...correct,token:'wrong',publicMetadata:{...correct.publicMetadata,targetZone:'bench',targetIndex:3,secondTargetZone:'bench',secondTargetIndex:3}};
+    const prompt={promptType:'MoveDamagePrompt',description:'MOVE_DAMAGE',
+      source:{sourceKind:'card-effect',sourcePrinting:'Damage Pump LOR',effectName:'Damage Pump'},
+      publicMetadata:{selectionType:'damage-move',ownerSeat:'actor',allowCancel:false},choices:[wrong,correct]};
+    run(worker,request(seat,{...view,ownHand:view.ownHand.slice(1)},prompt),{kind:'select-choice',token:'right'});
+  });
+  test('seat '+seat+' replan after first Pump and promote funded Meloetta before all donations finish',()=>{
+    const view=eggStartView(), first=policy.jointPlan(view).donation.actions[0];
+    const [zone,index]=first.from.split(':');assert.equal(zone,'bench');
+    view.ownPublic.bench[Number(index)].damage-=20;
+    view.ownPublic.active.damage=20;
+    view.ownHand.pop();view.ownPublic.discard.push('Damage Pump LOR');
+    const line=policy.jointPlan(view);assert.ok(line);
+    assert.equal(line.donation.pumpsUsed,3);
+    const worker=fresh();run(worker,request(seat,view,null,[pumpPass,pumpRoot]),{kind:'select-action',token:'pump'});
+    const funded=view.ownPublic.bench[0];
+    const after={...view,ownPublic:{...view.ownPublic,active:null,bench:[funded,null,view.ownPublic.bench[2],null,view.ownPublic.bench[4]]},
+      opponentPublic:{...view.opponentPublic,prizeCount:4}};
+    const promotion={promptType:'ChoosePokemonPrompt',publicMetadata:{selectionType:'pokemon',minimumCount:1,maximumCount:1,allowCancel:false},
+      choices:[0,2,4].map(i=>({kind:'pokemon',token:'pokemon:'+i,printing:after.ownPublic.bench[i].printing,
+        publicMetadata:{ownerSeat:'actor',targetZone:'bench',benchIndex:i,isOwnerVisible:true}}))};
+    run(worker,request(seat,after,promotion),{kind:'select-choices',tokens:['pokemon:0']});
+  });
+}
+test('starting Egg branch refuses missing Pump, absent Ruins, multi-Pokemon opposition and explicit Debut suppression',()=>{
+  let v=eggStartView();v.ownHand.pop();assert.equal(policy.jointPlan(v),null);
+  v=eggStartView();v.ownPublic.stadium=[];assert.equal(policy.jointPlan(v),null);
+  v=eggStartView();v.opponentPublic.bench=[unown()];assert.equal(policy.jointPlan(v),null);
+  v=eggStartView();v.ownPublic.bench[0].abilitySuppressions=[{abilityName:'Live Debut',suppressed:true}];assert.equal(policy.jointPlan(v),null);
+});

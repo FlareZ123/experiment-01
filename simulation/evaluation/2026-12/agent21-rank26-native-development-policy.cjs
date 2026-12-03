@@ -529,7 +529,7 @@ module.exports={planJointKnownTurn,verifyPostPowerProjection};
 
 return module.exports;})();
 (function rank26(module){
-  const POLICY_VERSION='agent21-rank26-native-development-v11';
+  const POLICY_VERSION='agent21-rank26-native-development-v12';
   const VERSION=POLICY_VERSION;
   const SOURCE_RANK=26, SOURCE_LIST_BLOB_SHA1='ae773f6201d7aa69d31914dbfee66f3fba692200';
   const ENGINE_PIN='a9905a76a6c4103ba4b6cb9a49e86bad795c5c05';
@@ -1096,8 +1096,9 @@ return module.exports;})();
     const kokoId=input.board.find(x=>x.kind==='K')?.id??input.handBasics.find(x=>x.kind==='K')?.id??null;
     const certifiedDonors=d.flatMap((c,i)=>{const k=kind(c);return ['E','U','B'].includes(k)?[{id:'discard:'+i,kind:k,zone:'D'}]:[];});
     const physical={hand:trainerCounts(h),discard:trainerCounts(d),equippedTools,kokoId,dowsingAvailable:input.dowsingAvailable,fodder:fodder?.length??0,certifiedDonors};
-    const makeDonationInput=final=>{
-      const attacker=final.board.find(x=>x.kind==='M'&&x.active),target=opp(o).active,rem=publicRemaining(target),spec=targetSpec(target);
+    const makeDonationInput=(final,sacrificial=false)=>{
+      const attacker=final.board.find(x=>x.kind==='M'&&x.active!==sacrificial),target=opp(o).active,rem=publicRemaining(target),spec=targetSpec(target);
+      if(sacrificial&&!final.board.some(x=>x.active&&x.kind==='E'&&x.energy.length===0&&!x.tool))return null;
       const observed=attacker?map.get(attacker.id)?.p:null,energyUnits=attacker?.energy?.reduce((sum,e)=>sum+(e==='DCE'?2:1),0)??0;
       if(!attacker||attacker.tool!=='tm'||energyUnits<3||!input.debutEffective||(observed&&arr(observed.specialConditions).length)||!target||!spec||
          !Number.isSafeInteger(rem)||rem<=0||rem>280||arr(target.tools).length||slots(opp(o)).length!==1||!itemOpen(o)||!ruins(o)||!toolLive(o))return null;
@@ -1112,9 +1113,17 @@ return module.exports;})();
       while(eggs.length<2){const id='unavailable-egg-'+eggs.length;eggs.push({id,zone:'X',counters:0});if(!certifiedDonors.some(c=>c.id===id))certifiedDonors.push({id,kind:'E',zone:'X'});}
       return {finishReady:true,itemsPlayable:itemOpen(o),riskyRuinsActive:ruins(o),opponentBenchCount:0,propagationAvailable:!lockLive(o),
         farewellAvailable:!lockLive(o)||/^Wobbuffet PHF/.test(printing(target)),opponentPrizes:opp(o).prizeCount,pumps:0,carriers:n(h,'RC'),
-        drawCapacity:own(o).deckCount,eggs,unown,fixed,handDonors,small,allowUnownKO:true,maxStates:30000,terminalAttack};
+        drawCapacity:own(o).deckCount,eggs,unown,fixed,handDonors,small,allowUnownKO:true,maxStates:30000,terminalAttack,
+        ...(sacrificial?{promoteAttackerId:attacker.id}:{})};
     };
-    const result=__joint.planJointKnownTurn({powerInput:input,makeDonationInput,physical});
+    // Keep the established active-attacker route first. If it is unavailable,
+    // allow the native-witnessed starting Egg to donate itself and promote Meloetta.
+    let result=__joint.planJointKnownTurn({powerInput:input,makeDonationInput:final=>makeDonationInput(final),physical});
+    const egg=input.board.find(x=>x.active&&x.kind==='E'&&!x.energy.length&&!x.tool);
+    if(result.status!=='feasible-joint-resource-trace'&&egg&&opp(o).prizeCount>1){
+      result=__joint.planJointKnownTurn({powerInput:{...input,finishMode:'sacrificial-bench'},
+        makeDonationInput:final=>makeDonationInput(final,true),physical});
+    }
     if(result.status!=='feasible-joint-resource-trace')return null;return {...result,powerMap:map};
   }
   function donationMap(o){const map=new Map();for(const x of board(o))map.set(coord(x),{...x,k:kind(x.p)});
