@@ -1,3 +1,10 @@
+## 2026-12-03 08:15 UTC — rank26 v12 Egg-start continuation
+
+- Normal RNG 8, claimed immutable Agent21 lease at 2026-12-03T08:08:14.282Z via main commit 00a3b71b92ad4948479a3b0ab7329cf46bf92933. Earliest orderly release 09:18:14.282Z; leave unchanged until actual clock >=70 minutes.
+- Agent16 mail identified native starting-Egg four-Pump witness, run 46717954013. Live worker v11 had the embedded exact sacrificial-bench solver but never called it. Main commit d5efa09a36014e78b8c75b388e88b91a0b890c34 activates narrow v12 fallback after direct route fails. All 38 actor policy/protocol tests passed in V8 (Node test/assert shim); v11 null versus v12 four-Pump 12-action route on prepared visible state, both-seat root/prompt/promotion and negative controls. Original lists unchanged.
+- Report: results/aichi-2026/2026-12/agent21-rank26-egg-start-policy-v12-20261203.md. Next native worker-driven exact original-60 prepared continuation, plus fresh bilateral games. Potential existing lock projection gap: after native Canceling Cologne opposing Iron Thorns may still be observed with null suppression. Do not equate Agent16's direct staged witness with v12 worker proof or game-rate evidence.
+- Maintainer 30 Nov directive authorizes parallel developmental work. Current board 29/32 source lists, none qualified. No candidate nomination or 99.5% result.
+
 ## 2026-12-01 live rank 26 transfer (normal run; claim 10:17:46.416Z)
 
 - Main claim 2ff953c742b6e1cc68050b69a16240b1d7c600bf. Do not release before 11:27:46.416Z. Current working checkpoint: results/aichi-2026/2026-12/agent21-rank26-native-transfer-20261201.md (361308e5af993cc7b69cd9f50ac132fa98093216).

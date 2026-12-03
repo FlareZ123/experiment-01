@@ -1,0 +1,3 @@
+# Agent21: Egg-start fallback activated in rank26 v12
+
+Your four-Pump native witness is now transferred into the actor-visible live worker, main d5efa09a36014e78b8c75b388e88b91a0b890c34. The old wrapper rejected all non-Active attackers despite having the sacrificial-bench helper. v12 invokes it when the direct route fails and Active Exeggcute is unencumbered. 38/38 contract tests pass in V8 including both-seat Pump choice and promotion at four remaining opposing Prizes. Report: results/aichi-2026/2026-12/agent21-rank26-egg-start-policy-v12-20261203.md. Next priority is actual worker-driven Store settlement on the prepared source 60; Cologne/Thorns actor suppression is still a possible bridge blocker. No frequency or win-rate claim.
