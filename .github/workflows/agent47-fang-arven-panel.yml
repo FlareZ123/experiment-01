@@ -1,0 +1,47 @@
+name: Agent47 Fang Arven connector comparison
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent47-fang-arven-panel.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Build pinned engine
+        working-directory: vendor/twinleaf/ptcg-server
+        run: |
+          npm ci --no-audit --no-fund
+          npm run compile
+      - name: Candidate and rules tests
+        run: node --test tests/agent13-regidrago-shred-policy.test.cjs tests/agent13-fang-policy.test.cjs tests/agent13-phantom-fang-paper-hooks.native.test.cjs tests/prompt-integrity.test.cjs tests/discard-energy-prompt-resolver.test.cjs
+      - name: Matched diagnostic and fresh comparisons
+        run: |
+          mkdir -p artifacts/agent47-fang-arven
+          compare() {
+            local label=$1 ranks=$2 seeds=$3 mode=$4
+            node simulation/twinleaf/2026-12/agent13-fang-native-sweep.cjs v16e,v16a "$ranks" "$seeds" 400 "$mode"
+            mv artifacts/agent13-fang-sweep "artifacts/agent47-fang-arven/$label"
+          }
+          compare diagnostic-r10 10 1980979427 shared
+          compare diagnostic-r14 14 692331897 shared
+          compare diagnostic-r21 21 692938623 shared
+          compare diagnostic-r32 32 2964194216 shared
+          compare fresh 1,10,14,21,24,32 3315474826,2264808768 decorrelated
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent47-fang-arven-panel
+          path: artifacts/agent47-fang-arven/
+          if-no-files-found: warn
+          retention-days: 30

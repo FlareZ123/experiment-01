@@ -16,6 +16,18 @@ const payloads=[RAT,GARB,MACH,MIGHT,SHED,SLOW];
 const lockStadium=n=>['Temple of Sinnoh','Silent Lab','Power Plant','Jamming Tower','Path to the Peak'].includes(n);
 const garbotoxin=x=>name(x)==='Garbodor'&&pokemon(x)?.powers?.some(a=>a.name==='Garbotoxin')&&tools(x).length>0;
 const isFuel=c=>[IGN,TAE].includes(c?.name);
+// Opt-in Arven architecture priorities. No ranks, seeds, or hidden zones enter this scorer.
+function arvenBundlePriorities({missingCapsule=false,tmTargets=0,needsFloat=false,missingBasic=false,needsBall=false,needsLaser=false,needsGust=false,immediateFang=false}={}){
+  const out={};
+  if(missingCapsule)out[CAP]=immediateFang?300:195;
+  if(tmTargets>0)out[TM]=tmTargets>=2?245:160;
+  if(needsFloat)out[FLOAT]=immediateFang?290:180;
+  if(missingBasic)out['Buddy-Buddy Poffin']=210;
+  if(needsBall)out['Ultra Ball']=190;
+  if(needsLaser)out[LASER]=immediateFang?280:165;
+  if(needsGust)out['Counter Catcher']=230;
+  return out;
+}
 function shouldSpendExpiringFuel({targetIsActive=false,turn=0,activeName='',poisonReady=false,splitFangReady=false,attackPaid=false,opponentDeckSize=Infinity,highValueDiscard=false}={}){
   if(!targetIsActive||!Number.isInteger(turn)||turn<2)return false;
   if(activeName===RAT)return (poisonReady||splitFangReady)&&!attackPaid;
@@ -133,7 +145,7 @@ function donorLossValue(c,drago,control){
     if(['Guzma','Faba','Team Flare Grunt','Plumeria','VS Seeker','Counter Catcher'].includes(c.name))return 105;}
   return 0;
 }
-function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,directAware=false,directTempo=false,directVessel=false,directUtility=false,directPiers=false,directAttack=false,directOpening=false,directHybrid=false,directEconomy=false}={}){
+function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,directAware=false,directTempo=false,directVessel=false,directUtility=false,directPiers=false,directAttack=false,directOpening=false,directHybrid=false,directEconomy=false,directArven=false}={}){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,RetreatAction,UseAbilityAction,UseStadiumAction,PassTurnAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -313,6 +325,27 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
     if(stageCount(p,BASIC,RAT)<2&&!held(p,BASIC)&&!knownAbsent(p,BASIC)&&free(p)>=0)return BASIC;
     if(wantsVmax(other(stateRef,p))&&count(p,'Poochyena')&&!held(p,MIGHT)&&!knownAbsent(p,MIGHT))return MIGHT;
   }
+  function arvenPriorities(s,p){
+    const o=other(s,p),st=stadium(s),active=name(p.active);
+    const canAttach=p.energyPlayedTurn<s.turn&&!p.cannotPlayEnergyCards;
+    const canFund=st!=='Temple of Sinnoh'&&canAttach&&fuelInHand(p,o);
+    const readyRat=active===RAT&&(attackPaid(s,p)||canFund);
+    const readyBench=p.bench.some(x=>name(x)===RAT&&(ratUnits(x,p,o,st)>=3||canFund));
+    const effectOpen=!counterEffectBlocked(o.active,st);
+    const poisonMissing=effectOpen&&!poisonRoute(p,o,st);
+    const immediateFang=effectOpen&&(readyRat||readyBench);
+    const missingCapsule=!poisonEngine(p,st)&&!hooded(o.active,st)&&ownBoard(p).some(x=>name(x)===BON&&!x.noAbilities&&!hasCapsule(x)&&!tools(x).length)&&!held(p,CAP);
+    const canTM=energies(p.active).length>0||canAttach&&[CAPE,'Psychic Energy','Blend Energy GRPD',JET,IGN].some(n=>held(p,n));
+    const tmTargets=s.turn===2&&!tools(p.active).length&&!held(p,TM)&&canTM?p.bench.filter(x=>EVO.has(name(x))&&!held(p,EVO.get(name(x)))).length:0;
+    const needsFloat=active!==RAT&&readyBench&&!tools(p.active).length&&!held(p,FLOAT)&&p.retreatedTurn!==s.turn&&effectOpen&&(poisonRoute(p,o,st)||missingCapsule||!p.cannotPlayItemCards);
+    const missingBasic=free(p)>=0&&!p.cannotPlayItemCards&&!held(p,'Buddy-Buddy Poffin')&&(!stageCount(p,BASIC,RAT)&&!held(p,BASIC)||!count(p,TRUB)&&!count(p,GARB)&&!count(p,BON)&&!held(p,TRUB));
+    const wanted=needPokemon(p),needsBall=!!wanted&&!p.cannotPlayItemCards&&!held(p,'Ultra Ball')&&discardable(p,hand(p,'Arven')).filter(c=>discardValue(p,c)>=0).length>=2;
+    const needsLaser=poisonMissing&&!held(p,LASER)&&!p.cannotPlayItemCards&&(readyRat||readyBench);
+    const needsGust=active===RAT&&(attackPaid(s,p)||canFund)&&p.getPrizeLeft()>o.getPrizeLeft()&&!p.cannotPlayItemCards&&!held(p,'Counter Catcher')&&!poisonable(p,o.active,st)&&o.bench.some(x=>occupied(x)&&poisonable(p,x,st));
+    const scores=arvenBundlePriorities({missingCapsule,tmTargets,needsFloat,missingBasic,needsBall,needsLaser,needsGust,immediateFang});
+    for(const n of Object.keys(scores))if(knownAbsent(p,n))delete scores[n];
+    return scores;
+  }
   function searchScore(s,p,c){
     const n=c.name;
     if(pending?.kind==='piers'){
@@ -333,6 +366,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
       if(n===MIGHT&&wantsVmax(o)&&count(p,'Poochyena'))return 140;
       return held(p,n)?10:45;
     }
+    if(directArven&&pending?.kind==='arven')return pending.scores?.[n]??-20;
     if(pending?.kind==='vs')return n===pending.wanted?200:-50;
     if(directUtility&&pending?.kind==='chase'&&n==='Special Charge'&&p.discard.cards.filter(isFuel).length>=2&&!fuelInHand(p,other(s,p)))return 195;
     if(pending?.kind==='phantom')return n===pending.wanted?200:-100;
@@ -475,7 +509,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
         const scores=c=>c.name==='Buddy-Buddy Poffin'&&setupCount(p)<3?200:c.name==='Battle Compressor'&&!discarded(p,RAT)?190:c.name==='Boost Shake'&&turn<=2&&count(p,ZOR)?180:c.name==='Evosoda'&&turn>=3&&count(p,ZOR)?175:c.name==='Ultra Ball'&&needPokemon(p)?160:c.name==='Computer Search'?150:c.name==='VS Seeker'?90:10;
         const a=bestSet(pool,0,1,scores,x=>q.validate(x,s));if(a){audit.push({turn:s.turn,why:'tempo-mew-item',selected:a.map(c=>c.name)});return new ResolvePromptAction(q.id,a);}
       }
-      if(q.cards===p.deck&&(q.message===GameMessage.CHOOSE_CARD_TO_HAND||directPiers&&pending?.kind==='piers'||bonnetOnly&&pending?.kind==='arven'&&q.message===GameMessage.CHOOSE_ONE_ITEM_AND_ONE_TOOL_TO_HAND)&&q.options.max<=3){
+      if(q.cards===p.deck&&(q.message===GameMessage.CHOOSE_CARD_TO_HAND||directPiers&&pending?.kind==='piers'||(bonnetOnly||directArven)&&pending?.kind==='arven'&&q.message===GameMessage.CHOOSE_ONE_ITEM_AND_ONE_TOOL_TO_HAND)&&q.options.max<=3){
         // Native validator knows exact card filters and mutually exclusive search classes.
         const eligible=pool.filter(c=>!q.options.blocked.includes(pool.indexOf(c)));
         const axes=directPiers&&pending?.kind==='piers'?[{names:[...new Set(eligible.filter(c=>c.superType===SuperType.ENERGY).map(c=>c.name))],weight:250},{names:[...new Set(eligible.filter(c=>c.superType===SuperType.POKEMON).map(c=>c.name))],weight:250}]:directAware&&pending?.kind==='teammates'?resourceAxes(s,p):[];
@@ -713,6 +747,10 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
     if(directHybrid&&canSupport&&count(p,BON)&&!ownBoard(p).some(hasCapsule)&&!held(p,CAP)&&held(p,GH)&&ghPayable(s,p,hand(p,GH))){
       const a=play(s,p,GH,'fang-hybrid-find-capsule',board,{kind:'gh'});if(a)return a;
     }
+    if(directArven&&canSupport&&held(p,'Arven')){
+      const scores=arvenPriorities(s,p);
+      if(Object.keys(scores).length){const a=play(s,p,'Arven','fang-arven-item-tool-bundle',board,{kind:'arven',scores});if(a)return a;}
+    }
     if(directPiers&&canSupport&&(!lowDeck||!count(p,RAT)||!fuelInHand(p,o))&&
       (darkNeed(p)||!fuelInHand(p,o)&&!attackPaid(s,p))&&
       (!held(p,GH)||!usefulStadiumOnly||!ghPayable(s,p,hand(p,GH))&&st!=='')){
@@ -905,4 +943,4 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
   };
   return audit;
 }
-module.exports={installFangPilot,bestSet,basicPriority,poisonEngine,axisBonus,hooded,counterEffectBlocked,ghostEyeWindow,mimikyuCanPayNext,ghAcceptablePayment,visibleControl,refillRemainder,donorLossValue,printedRemainingHp,darkWeakVmax,openingOrder,shouldSpendExpiringFuel};
+module.exports={installFangPilot,bestSet,basicPriority,poisonEngine,axisBonus,hooded,counterEffectBlocked,ghostEyeWindow,mimikyuCanPayNext,ghAcceptablePayment,visibleControl,refillRemainder,donorLossValue,printedRemainingHp,darkWeakVmax,openingOrder,shouldSpendExpiringFuel,arvenBundlePriorities};

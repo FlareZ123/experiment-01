@@ -1,7 +1,7 @@
 'use strict';
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {bestSet,poisonEngine,basicPriority,axisBonus,hooded,counterEffectBlocked,ghostEyeWindow,mimikyuCanPayNext,ghAcceptablePayment,visibleControl,refillRemainder,donorLossValue,printedRemainingHp,darkWeakVmax,shouldSpendExpiringFuel}=require('../simulation/twinleaf/2026-12/agent13-fang-native-pilot.cjs');
+const {bestSet,poisonEngine,basicPriority,axisBonus,hooded,counterEffectBlocked,ghostEyeWindow,mimikyuCanPayNext,ghAcceptablePayment,visibleControl,refillRemainder,donorLossValue,printedRemainingHp,darkWeakVmax,shouldSpendExpiringFuel,arvenBundlePriorities}=require('../simulation/twinleaf/2026-12/agent13-fang-native-pilot.cjs');
 test('search chooses a valid whole bundle, not invalid partial min',()=>{
  const pool=[{name:'a',v:10},{name:'b',v:9},{name:'c',v:8}];
  assert.deepEqual(bestSet(pool,2,2,x=>x.v,x=>x.length===2&&x[0]!==pool[0]),pool.slice(1));
@@ -100,4 +100,20 @@ test('expiring fuel is spent only on an active, currently useful line',()=>{
  assert.equal(shouldSpendExpiringFuel({...rat,activeName:'Bunnelby',opponentDeckSize:3}),false);
  assert.equal(shouldSpendExpiringFuel({...rat,activeName:'Girafarig',highValueDiscard:true}),true);
  assert.equal(shouldSpendExpiringFuel({...rat,activeName:'Girafarig',highValueDiscard:false}),false);
+});
+
+
+test('Arven opt-in prioritizes live Fang poison and movement versus speculative setup',()=>{
+ const capsule='Ancient Booster Energy Capsule',tm='Technical Machine: Evolution';
+ const urgent=arvenBundlePriorities({missingCapsule:true,tmTargets:2,needsFloat:true,needsLaser:true,immediateFang:true});
+ assert.ok(urgent[capsule]>urgent[tm]);
+ assert.ok(urgent['Float Stone']>urgent[tm]);
+ assert.ok(urgent['Hypnotoxic Laser']>0);
+ const early=arvenBundlePriorities({missingCapsule:true,tmTargets:2,missingBasic:true});
+ assert.ok(early[tm]>early[capsule]);
+ assert.ok(early['Buddy-Buddy Poffin']>0);
+ assert.deepEqual(arvenBundlePriorities({}),{});
+ const cards=[{name:capsule,type:'tool'},{name:tm,type:'tool'},{name:'Hypnotoxic Laser',type:'item'},{name:'Ultra Ball',type:'item'}];
+ const best=bestSet(cards,2,2,x=>urgent[x.name]??-20,x=>new Set(x.map(c=>c.type)).size===2);
+ assert.deepEqual(new Set(best.map(x=>x.name)),new Set([capsule,'Hypnotoxic Laser']));
 });

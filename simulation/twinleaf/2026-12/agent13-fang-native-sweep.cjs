@@ -71,6 +71,7 @@ const arms={
  v15ao:{file:'direct-fang-v15-piers-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true},
  v16ao:{file:'direct-fang-v16-poison-hybrid-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true},
  v16e:{file:'direct-fang-v16-poison-hybrid-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true},
+ v16a:{absoluteFile:'results/decks/2026-12/agent47/direct-fang-v16-arven-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true},
  v15e:{file:'direct-fang-v15-piers-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directEconomy:true}
 };
 const ranks=args[1]==='known'||!args[1]?field.decks.map(x=>x.rank):args[1].split(',').map(Number);
@@ -148,6 +149,7 @@ for(const rank of ranks){
      economyPasses:ownAudit.filter(x=>x.why==='fang-economy-pass').length,
      discardEnergyPromptFallbackEvents:game.discardEnergyPromptFallbackEvents??[],
      discardEnergyPromptFallbacks:game.discardEnergyPromptFallbackEvents?.length??0,
+     arvenUses:ownAudit.filter(x=>x.why==='fang-arven-item-tool-bundle').length,
      piersUses:ownAudit.filter(x=>x.why==='fang-piers-dark-energy-bundle').length,
      chipKnockoutProposals:ownAudit.filter(x=>['fang-small-active-gnaw-ko','fang-chip-ghost-eye-ko','fang-free-poison-ko-pass','fang-free-poison-ko-search'].includes(x.why)).length,
      mightyenaKoProposals:ownAudit.filter(x=>x.why==='fang-free-vmax-ko').length,
