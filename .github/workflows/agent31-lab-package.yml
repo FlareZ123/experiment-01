@@ -1,0 +1,66 @@
+name: Agent31 Silent Lab architecture screen
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-lab-package.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - rank: 2
+            seed: 3705306717
+          - rank: 3
+            seed: 2062355798
+          - rank: 5
+            seed: 4185865373
+          - rank: 6
+            seed: 4035465049
+          - rank: 7
+            seed: 3455903158
+          - rank: 8
+            seed: 2905617821
+          - rank: 10
+            seed: 4196151757
+          - rank: 13
+            seed: 1784851726
+          - rank: 14
+            seed: 136162138
+          - rank: 19
+            seed: 1782268656
+          - rank: 21
+            seed: 1619014045
+          - rank: 24
+            seed: 3477584100
+          - rank: 27
+            seed: 4114446792
+          - rank: 29
+            seed: 3639214638
+          - rank: 32
+            seed: 1069662158
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-lab-pilot.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Replay and fresh native paired blocks
+        run: node simulation/twinleaf/2026-11/agent31-lab-package-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} artifacts/lab-package
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lab-${{ matrix.rank }}
+          path: artifacts/lab-package
+          retention-days: 30
