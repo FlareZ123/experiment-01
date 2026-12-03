@@ -27,11 +27,11 @@ jobs:
       - name: Compile pinned Twinleaf
         working-directory: vendor/twinleaf/ptcg-server
         run: npm ci --no-audit --no-fund && npm run compile
-      - run: node --test tests/2026-12/agent21-rank26-late-bunnelby.test.cjs tests/2026-12/agent21-bunnelby-barrage.test.cjs tests/2026-12/agent21-rank26-squawk-once.test.cjs tests/2026-12/agent21-rank26-compressor-k1.test.cjs tests/2026-12/agent21-rank26-item-cost.test.cjs tests/2026-12/agent21-rank26-terminal-resource-guard.test.cjs tests/2026-12/agent21-setup-entry-reserve.native.test.cjs tests/2026-12/agent21-rank26-egg-policy-live.native.test.cjs
-      - name: Compare late Bunnelby fallback on matched diagnostic seeds
+      - run: node --test tests/2026-12/agent21-rank26-koko-pivot.test.cjs tests/2026-12/agent21-rank26-late-bunnelby.test.cjs tests/2026-12/agent21-bunnelby-barrage.test.cjs tests/2026-12/agent21-rank26-squawk-once.test.cjs tests/2026-12/agent21-rank26-compressor-k1.test.cjs tests/2026-12/agent21-rank26-item-cost.test.cjs tests/2026-12/agent21-rank26-terminal-resource-guard.test.cjs tests/2026-12/agent21-setup-entry-reserve.native.test.cjs tests/2026-12/agent21-rank26-egg-policy-live.native.test.cjs
+      - name: Compare Koko pivot and post-donk draw valuation on matched diagnostic seeds
         run: |
           # One fresh process per seat/mode: V3 initializer must precede any generic card loading.
-          node simulation/twinleaf/2026-12/agent21-rank26-common-panel.cjs ${{ matrix.seed }} rank26-v20 ${{ matrix.seat }}
+          node simulation/twinleaf/2026-12/agent21-rank26-common-panel.cjs ${{ matrix.seed }} rank26-v21 ${{ matrix.seat }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

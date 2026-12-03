@@ -529,7 +529,7 @@ module.exports={planJointKnownTurn,verifyPostPowerProjection};
 
 return module.exports;})();
 (function rank26(module){
-  const POLICY_VERSION='agent21-rank26-native-development-v20';
+  const POLICY_VERSION='agent21-rank26-native-development-v21';
   const VERSION=POLICY_VERSION;
   const SOURCE_RANK=26, SOURCE_LIST_BLOB_SHA1='ae773f6201d7aa69d31914dbfee66f3fba692200';
   const ENGINE_PIN='a9905a76a6c4103ba4b6cb9a49e86bad795c5c05';
@@ -587,6 +587,70 @@ return module.exports;})();
   function freeRetreat(o,p){
     return (has(p?.tools,'FLOAT')&&toolLive(o))||
       (Array.isArray(p?.printed?.retreatCost)&&p.printed.retreatCost.length===0);
+  }
+  // A stranded Koko cannot use Dance from the Active. A temporary
+  // disposable pivot makes Bunnelby and Koko simultaneous Bench occupants.
+  // Never switch into Bunnelby itself before the acceleration resolves.
+  function kokoPivot(o){
+    const a=own(o).active,b=lateB(o),k=find(o,'K');
+    if(!late(o)||!k||k.zone!=='active'||!b||b.zone!=='bench'||lockLive(o)||
+       effectiveEnergy(o,b.p)>=(opp(o).prizeCount<=2?3:1)||!has(discard(o),'L')||
+       arr(a?.specialConditions).length)return null;
+    const c=board(o).filter(x=>x.zone==='bench'&&x.index!==b.index&&['E','U','M','S','D','C'].includes(kind(x.p)))
+      .sort((x,y)=>Number(['E','U'].includes(kind(y.p)))-Number(['E','U'].includes(kind(x.p)))||
+       Number(freeRetreat(o,y.p))-Number(freeRetreat(o,x.p))||x.index-y.index);
+    return c[0]??null;
+  }
+  function lateEnergyNeed(o){
+    const b=lateB(o),need=opp(o).prizeCount<=2?3:1;
+    return Math.max(0,need-(b?effectiveEnergy(o,b.p):0));
+  }
+  function lateRecoveryNeeds(o,h){
+    const b=lateB(o),k=find(o,'K'),room=benchRoom(o),active=own(o).active,need=lateEnergyNeed(o);
+    const lost=has(own(o).lostZone,'K'),canDance=!lost&&!lockLive(o),ready=need===0;
+    const out=[],add=(keys,weight,count=1)=>{if(count>0)out.push({keys,weight,count});};
+    const ball=room>0?['QB',...(Number(o.globalTurn)<=2?['VIP']:[]),'HB']:[];
+    if(!b&&!has(h,'B')&&!has(own(o).lostZone,'B'))add(['B',...ball,'RC'],380);
+    if(!ready&&!has(h,'L')&&!has(h,'DCE'))add(['L','DCE'],400);
+    if(!ready&&canDance&&!k&&!has(h,'K')&&room>0)add(['K',...ball],260);
+    if(!ready&&canDance&&!has(discard(o),'L')&&!has(h,'L')&&(!k||k.zone==='bench'||kokoPivot(o)))add(['BC'],200);
+    if((b?.zone==='bench'||k?.zone==='active')&&!freeRetreat(o,active)&&!has(h,'FLOAT')&&!has(h,'ROPE'))add(['FLOAT','ROPE'],210);
+    if(opp(o).prizeCount<=2&&!has(h,'TM')&&!board(o).some(x=>has(x.p.tools,'TM')))add(['TM','MAIL','PAD'],280);
+    if(room>0&&(!find(o,'C')&&!has(h,'C')||!find(o,'D')&&!has(h,'D')))add(['C','D','QB'],130);
+    if(!has(h,'IONO')&&own(o).prizeCount>=3)add(['IONO','MAIL','PAD'],160);
+    if(!has(h,'BI')&&h.length<4)add(['BI','MAIL','PAD'],100);
+    return out;
+  }
+  function lateDiscardReset(o,h,draws){
+    const b=lateB(o),need=lateEnergyNeed(o),active=own(o).active;
+    if((!b&&has(h,'B'))||(need>0&&has(h,'DCE'))||
+       (need>0&&has(h,'L')&&(has(own(o).lostZone,'K')||!find(o,'K')||find(o,'K').zone==='active'))||
+       (need>0&&has(h,'K')&&!find(o,'K')&&has(discard(o),'L'))||
+       (!b&&has(discard(o),'B')&&has(h,'RC'))||
+       (b?.zone==='bench'&&!freeRetreat(o,active)&&(has(h,'FLOAT')||has(h,'ROPE'))))return -Infinity;
+    if(opp(o).prizeCount<=2&&has(h,'TM')&&!board(o).some(x=>has(x.p.tools,'TM')))return -Infinity;
+    const value=expectedDrawValue(o,draws,[]);
+    const penalty=h.reduce((v,x)=>v+({FSS:100,RC:80,IONO:70,C:65,D:65,QB:55,BI:40,MAIL:35,PAD:35,
+      L:need>0?25:5,DCE:need>0?150:30,TM:opp(o).prizeCount<=2?150:25,
+      DP:8,VIP:Number(o.globalTurn)>2?0:30,E:5,R:10,BC:15,M:20,K:20}[kind(x)]??20),0);
+    // A conservative small-hand fallback when inventory is inconsistent;
+    // no assumption about the unseen deck contents.
+    return Math.max(0,230+Math.min(330,Math.round((value??(h.length<=3?300:0))/3))-penalty);
+  }
+  function lateTrainerScore(o,k){
+    const b=lateB(o),need=lateEnergyNeed(o),ko=find(o,'K');
+    if(k==='TM')return opp(o).prizeCount<=2&&!has(hand(o),'TM')?300:0;
+    if(k==='DP')return 0;
+    if(k==='R'||k==='NAV')return !ruins(o)&&!has(hand(o),'R')&&slots(opp(o)).length===1&&opp(o).prizeCount===1?150:0;
+    if(k==='BC')return need>0&&!has(discard(o),'L')&&!has(own(o).lostZone,'K')&&(!ko||ko.zone==='bench'||kokoPivot(o))&&available(o,'L')!==false?280:0;
+    if(k==='RC'&&!b&&has(discard(o),'B'))return 380;
+    if(k==='QB'&&!b&&!has(hand(o),'B')&&available(o,'B')!==false)return 370;
+    if(k==='HB'&&!b&&!has(hand(o),'B')&&!has(discard(o),'B')&&!has(own(o).lostZone,'B')&&available(o,'B')!==true)return 330;
+    if(k==='FLOAT'||k==='ROPE')return (b?.zone==='bench'||ko?.zone==='active')&&!freeRetreat(o,own(o).active)&&!has(hand(o),k)?310:0;
+    if(k==='IONO'&&own(o).prizeCount>=3)return 285;
+    if(k==='BI'&&hand(o).length<=4)return 200;
+    if(k==='COL')return opp(o).prizeCount===1&&safeguardLive(o)?290:0;
+    return null;
   }
   function lateGustTarget(o){
     const b=lateB(o);
@@ -706,6 +770,7 @@ return module.exports;})();
       (inv===null||inv.status==='K1'?true:inv.pool[k]>0));
   }
   function resourceNeeds(o,h=hand(o)){
+    if(late(o)&&recoveryMode(o))return lateRecoveryNeeds(o,h);
     const b=board(o), m=find(o,'M'), k=find(o,'K'), a=own(o).active;
     const powered=m&&energy(m.p)>=3;
     const hasM=!!m||has(h,'M'),hasK=!!k||has(h,'K');
@@ -749,6 +814,7 @@ return module.exports;})();
     },0);
   }
   function resetValue(o,remainingHand,draws){
+    if(late(o)&&recoveryMode(o))return lateDiscardReset(o,arr(remainingHand),draws);
     const h=arr(remainingHand),m=find(o,'M'),k=find(o,'K');
     // Permanent loss of a sole physical key is not compensated by a speculative draw.
     if((has(h,'M')&&!m)||(has(h,'DCE')&&!board(o).some(x=>has(x.p.energies,'DCE')))||
@@ -867,6 +933,7 @@ return module.exports;})();
     return 0;
   }
   function trainerScore(o,k){
+    if(late(o)&&recoveryMode(o)){const score=lateTrainerScore(o,k);if(score!==null)return score;}
     if(k==='R'&&!ruins(o))return 260;
     if(k==='TM'&&!board(o).some(x=>has(x.p.tools,'TM'))&&!has(hand(o),'TM'))return 255;
     if(k==='COL'&&(lockLive(o)||safeguardLive(o))&&!has(hand(o),'COL'))return 250;
@@ -920,7 +987,15 @@ return module.exports;})();
     const k=kind(a.actorPrinting),m=meta(a),b=lateB(o),active=own(o).active,h=hand(o),t=target(a,o),room=benchRoom(o);
     const prize=opp(o).prizeCount,needed=prize<=2?3:1;
     const wantsB=(!b&&!has(h,'B')&&!has(own(o).lostZone,'B'));
-    const bFuel=b&&effectiveEnergy(o,b.p)<needed;
+    const bFuel=b&&effectiveEnergy(o,b.p)<needed,pivot=kokoPivot(o);
+    if(a.kind==='retreat'&&pivot&&t===pivot.p&&freeRetreat(o,active))return 1900;
+    if(a.kind==='play-card'&&pivot&&k==='FLOAT'&&t===active&&!arr(active?.tools).length&&toolLive(o)&&!freeRetreat(o,active))return 1190;
+    if(a.kind==='play-card'&&pivot&&k==='ROPE'&&itemOpen(o)&&!freeRetreat(o,active))return 1690;
+    if(a.kind==='play-card'&&recoveryMode(o)&&k==='IONO'&&own(o).deckCount>=6&&own(o).prizeCount>=3){
+      const after=h.filter((_,i)=>i!==m.handIndex);
+      if(!after.some(x=>['L','DCE','B'].includes(kind(x)))&&
+         (after.length<=3||opp(o).prizeCount<=3||after.every(x=>['DP','VIP','TM','R','BC','M','E'].includes(kind(x)))))return 570;
+    }
     if(a.kind==='retreat'&&b&&b.zone==='bench'&&t===b.p&&lateBReady(o,b)&&freeRetreat(o,active))return 1800;
     if(a.kind==='use-ability'&&m.abilityName==='Dance of the Ancients'&&b&&b.zone==='bench'&&bFuel&&has(discard(o),'L')&&!lockLive(o)){
       const s=source(a,o);
@@ -1294,7 +1369,11 @@ return module.exports;})();
       // is a game abort, not an opportunity to attempt the same Ability again.
       if(a.kind==='use-ability'&&meta(a).abilityName==='Squawk and Seize')context.squawkUsed=true;
       if(a.kind==='play-card'&&['QB','DM'].includes(kind(a.actorPrinting))){const cost=genericItemCost(a,o);if(cost)context.intent={type:'generic-item-cost',source:kind(a.actorPrinting),cost};}
-      if(a.kind==='play-card'&&kind(a.actorPrinting)==='ROPE'&&lateBReady(o,lateB(o)))context.intent={type:'rope',index:lateB(o).index};
+      if(a.kind==='play-card'&&kind(a.actorPrinting)==='ROPE'){
+        const pivot=kokoPivot(o);
+        if(pivot&&!freeRetreat(o,own(o).active))context.intent={type:'rope',index:pivot.index};
+        else if(lateBReady(o,lateB(o)))context.intent={type:'rope',index:lateB(o).index};
+      }
       if(a.kind==='play-card'&&kind(a.actorPrinting)==='CC'&&lateGustTarget(o))context.intent={type:'mill-gust',index:lateGustTarget(o).index};
       return chooseAction(a.token);
     }
@@ -1430,6 +1509,7 @@ return module.exports;})();
           const k=kind(c);
           if(sk==='NAV')return k==='R'&&!ruins(o)?300:0;
           if(sk==='PAD'&&!ITEM.has(k))return 0;
+          if(effect==='Star Alchemy'&&late(o)&&recoveryMode(o)&&lateEnergyNeed(o)>0&&['L','DCE'].includes(k)&&!has(hand(o),'L')&&!has(hand(o),'DCE'))return 500+(k==='DCE'&&lateEnergyNeed(o)>1?50:0);
           if(effect==='Star Alchemy'&&k==='DCE'&&!has(hand(o),'DCE')&&!board(o).some(x=>has(x.p.energies,'DCE')))return 400;
           return Math.max(trainerScore(o,k),effect==='Star Alchemy'?basicScore(o,k):0);
         },{want:sk==='NAV'?Math.min(2,m.maximumCount):1,allowEmpty:true});
@@ -1539,5 +1619,5 @@ return module.exports;})();
       finally{auditContext=null;}
     }});
   }
-  module.exports={lateScore,lateBReady,lateGustTarget,effectiveEnergy,POLICY_VERSION:VERSION,SOURCE_RANK,SOURCE_LIST_BLOB_SHA1,ENGINE_PIN,WORKER_PROTOCOL_BLOB_SHA1:PROTOCOL_BLOB,createPolicy,scoreRoot,scoreAttack,kind,root,prompt,donationPlan,terminalReady,powerPlan,powerInputFor,jointPlan,powerAction,donationAction,dowsingFodder,genericItemCost,acquisitionInventory,rememberCompressorSearch,applyLocalKnowledge,resourceNeeds,expectedUseful,expectedDrawValue,resetValue};
+  module.exports={kokoPivot,lateEnergyNeed,lateRecoveryNeeds,lateDiscardReset,lateTrainerScore,lateScore,lateBReady,lateGustTarget,effectiveEnergy,POLICY_VERSION:VERSION,SOURCE_RANK,SOURCE_LIST_BLOB_SHA1,ENGINE_PIN,WORKER_PROTOCOL_BLOB_SHA1:PROTOCOL_BLOB,createPolicy,scoreRoot,scoreAttack,kind,root,prompt,donationPlan,terminalReady,powerPlan,powerInputFor,jointPlan,powerAction,donationAction,dowsingFodder,genericItemCost,acquisitionInventory,rememberCompressorSearch,applyLocalKnowledge,resourceNeeds,expectedUseful,expectedDrawValue,resetValue};
 })(module);
