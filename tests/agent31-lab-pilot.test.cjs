@@ -12,7 +12,7 @@ test('Lab is an immediate alternative channel, not blind disruption',()=>{
  assert.equal(chooseLabPlan(x),'wall-ko');assert.equal(chooseLabPlan({...x,oppDrago:true}),null);
  assert.equal(chooseLabPlan({...x,ownActive:'Mimikyu PAL'}),null);
  assert.equal(chooseLabPlan({...x,targetTools:1}),null);
- const t={oppActive:'Iron Thorns ex',onlyThorns:true,ownMax:1,handPsychic:1,doorTarget:0,deckCount:10};
+ const t={oppActive:'Iron Thorns ex TWM',onlyThorns:true,ownMax:1,handPsychic:1,doorTarget:0,deckCount:10};
  assert.equal(chooseLabPlan(t),'thorns-door');assert.equal(chooseLabPlan({...t,deckCount:4}),null);
  assert.equal(chooseLabPlan({...t,ownActive:'Mimikyu PAL'}),null);
  assert.equal(chooseLabPlan({...t,handPsychic:0}),null);

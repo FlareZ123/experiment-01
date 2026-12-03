@@ -15,8 +15,8 @@ function labAttack({active,psychic,fieldPsychic,benchCount,hp}){
 function chooseLabPlan(x){
  if(x.oppDrago||x.ownActive===WALL)return null;
  if(x.oppActive===WALL&&x.controlBoard&&!x.targetTools&&x.attack)return 'wall-ko';
- if(x.oppActive==='Snorlax PGO'&&x.controlBoard&&x.freeFloat&&!x.targetTools&&x.readyBench>=0&&x.retreatUnused)return 'block-exit';
- if(x.oppActive==='Iron Thorns ex'&&x.onlyThorns&&x.ownMax>0&&x.handPsychic>0&&x.doorTarget>=0&&x.deckCount>4)return 'thorns-door';
+ if(x.oppActive==='Snorlax PGO'&&x.controlBoard&&x.freeFloat&&!x.targetTools&&!x.attack&&x.readyBench>=0&&x.retreatUnused)return 'block-exit';
+ if(x.oppActive==='Iron Thorns ex TWM'&&x.onlyThorns&&x.ownMax>0&&x.handPsychic>0&&x.doorTarget>=0&&x.deckCount>4)return 'thorns-door';
  if(x.genesect&&x.ownMax>0&&!x.heldLele&&x.oppHand<=6&&x.stadium!=='Temple of Sinnoh')return 'genesect-denial';
  return null;
 }

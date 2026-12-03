@@ -1,4 +1,4 @@
-name: Agent31 Silent Lab architecture screen
+name: Agent31 Silent Lab architecture screen (exact-print gate)
 on:
   workflow_dispatch:
   push:
