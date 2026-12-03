@@ -21,7 +21,11 @@ function lostScore(c,{control=false,drago=false,usedGX=false}={}){
   return 0;
 }
 function bestLost(cs,ctx){return cs.map((c,i)=>({c,i,score:lostScore(c,ctx)})).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,2);}
-function installControlBreakPilot(ai,seat,deckIds,{deferDenial=false}={}){
+function denialPennyEligible({oppActive,activeBasic,activeEnergy,girEnergy,stadium,value,refill,supporterLegal}){
+  const need=Math.max(0,1-(stadium==='Dimension Valley'?1:0)+(stadium.startsWith('Wondrous Labyrinth')?1:0));
+  return oppActive==='Snorlax PGO'&&activeBasic&&activeEnergy===0&&girEnergy>=need&&value>=85&&!refill&&supporterLegal;
+}
+function installControlBreakPilot(ai,seat,deckIds,{deferDenial=false,denialPenny=false}={}){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,RetreatAction,UseAbilityAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -30,6 +34,8 @@ function installControlBreakPilot(ai,seat,deckIds,{deferDenial=false}={}){
   const {GamePhase}=engine('game/store/state/state');
   const {GameMessage}=engine('game/game-message');
   const {StateUtils}=engine('game/store/state-utils');
+  const {Stage}=engine('game/store/card/card-types');
+  const {refillChoice}=require('./agent48-stall-resilience.cjs');
   const original=ai.decodeNextAction.bind(ai),id=seat===0?101:202,audit=[];
   let turn=-1,pending=null,failed=new Set();
   const other=(s,p)=>s.players.find(x=>x.id!==p.id);
@@ -76,6 +82,12 @@ function installControlBreakPilot(ai,seat,deckIds,{deferDenial=false}={}){
       if(c)return new ResolvePromptAction(q.id,[c]);
       failed.add(wanted);if(q.validate([],s))return new ResolvePromptAction(q.id,[]);
     }
+    if(denialPenny&&pending?.kind==='denial-penny'&&q instanceof ChoosePokemonPrompt&&q.playerType===PlayerType.BOTTOM_PLAYER){
+      if(q.message===GameMessage.CHOOSE_POKEMON_TO_PICK_UP&&q.slots.includes(SlotType.ACTIVE)&&q.validate([p.active],s))return new ResolvePromptAction(q.id,[p.active]);
+      if(q.message===GameMessage.CHOOSE_NEW_ACTIVE_POKEMON&&q.slots.includes(SlotType.BENCH)){
+        const x=p.bench.find(x=>name(x)===GIR&&q.validate([x],s));if(x){pending=null;return new ResolvePromptAction(q.id,[x]);}
+      }
+    }
     if(pending?.kind==='guzma'&&q instanceof ChoosePokemonPrompt){
       if(q.playerType===PlayerType.TOP_PLAYER){const xs=o.bench.filter(x=>pokemon(x)&&q.validate([x],s));xs.sort((a,b)=>hp(a)-hp(b));if(xs.length)return new ResolvePromptAction(q.id,[xs[0]]);}
       if(q.playerType===PlayerType.BOTTOM_PLAYER){const x=p.bench.find(x=>name(x)===pending.wanted&&q.validate([x],s));if(x){pending=null;return new ResolvePromptAction(q.id,[x]);}}
@@ -90,6 +102,13 @@ function installControlBreakPilot(ai,seat,deckIds,{deferDenial=false}={}){
   function pivot(s,p,wanted,why){
     const i=idx(p,wanted);if(i<0)return;
     const a=emit(s,new RetreatAction(id,i),why,{wanted});if(a)return a;
+    if(denialPenny&&wanted===GIR){
+      const o=other(s,p),ranked=bestLost(cards(o.discard),on(s,p)),value=ranked.length===2?ranked.reduce((n,x)=>n+x.score,0):0;
+      const refill=refillChoice({deck:cards(p.deck).length,hand:cards(p.hand).length,prizes:nPrizes(p),held:cards(p.hand).map(c=>c.name),discard:cards(p.discard).map(c=>c.name),canRecover:!p.cannotPlayItemCards&&!!get(p,'VS Seeker')});
+      if(denialPennyEligible({oppActive:name(o.active),activeBasic:pokemon(p.active)?.stage===Stage.BASIC,activeEnergy:energy(p.active),girEnergy:energy(p.bench[i]),stadium:stadium(s),value,refill:!!refill,supporterLegal:support(s,p)})){
+        const x=play(s,p,'Penny','control-denial-penny');if(x){pending={kind:'denial-penny'};return x;}
+      }
+    }
     if(!cards(p.active.tools).length){
       const n=name(other(s,p).active)==='Snorlax PGO'?HOOD:FLOAT;
       const tool=play(s,p,n,'control-mobility-tool',tgt(SlotType.ACTIVE));if(tool)return tool;
@@ -142,4 +161,4 @@ function installControlBreakPilot(ai,seat,deckIds,{deferDenial=false}={}){
   };
   return audit;
 }
-module.exports={installControlBreakPilot,lostScore,bestLost};
+module.exports={installControlBreakPilot,lostScore,bestLost,denialPennyEligible};

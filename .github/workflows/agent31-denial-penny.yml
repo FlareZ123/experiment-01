@@ -1,0 +1,42 @@
+name: Agent31 denial Penny escape
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-denial-penny.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {rank: 3, seed: 1347562735, cohort: diagnostic}
+          - {rank: 7, seed: 139504397, cohort: diagnostic}
+          - {rank: 3, seed: 2318910277, cohort: fresh}
+          - {rank: 3, seed: 197214387, cohort: fresh}
+          - {rank: 7, seed: 492134780, cohort: fresh}
+          - {rank: 6, seed: 184022944, cohort: fresh}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-denial-penny.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native paired permanent denial screen
+        run: node simulation/twinleaf/2026-11/agent31-denial-penny-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} ${{ matrix.cohort }} artifacts/denial-penny
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: denial-penny-${{ matrix.rank }}-${{ matrix.seed }}
+          path: artifacts/denial-penny
+          retention-days: 30
