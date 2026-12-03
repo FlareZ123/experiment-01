@@ -1,0 +1,57 @@
+name: Agent31 Safeguard wall response
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-wall-response.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - rank: 7
+            seed: 3921164073
+            cohort: diagnostic
+          - rank: 3
+            seed: 1347562735
+            cohort: fresh
+          - rank: 7
+            seed: 2085217575
+            cohort: fresh
+          - rank: 7
+            seed: 139504397
+            cohort: fresh
+          - rank: 2
+            seed: 2610896152
+            cohort: fresh
+          - rank: 6
+            seed: 949744539
+            cohort: fresh
+          - rank: 14
+            seed: 392362619
+            cohort: fresh
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-wall-response.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Replay and fresh native paired blocks
+        run: node simulation/twinleaf/2026-11/agent31-wall-response-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} ${{ matrix.cohort }} artifacts/wall-response
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wall-${{ matrix.cohort }}-${{ matrix.rank }}-${{ matrix.seed }}
+          path: artifacts/wall-response
+          retention-days: 30

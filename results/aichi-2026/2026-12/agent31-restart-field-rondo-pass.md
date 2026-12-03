@@ -17,10 +17,27 @@ Also consumed all six treasure extension artifacts (15689865686, 15689590496, 15
 
 ## New actionable loss: v19 retreat veto degenerates to repeated passes
 
-Rank27 seed2917345631, DualClef seat1, source v3, loses T25 with four prizes remaining. Artifact 15689856456. On T8/T10/T12: active Shadow Rider VMAX at 260 damage with Float Stone and two Psychic; Temple of Sinnoh active; bench Clefairy at two Psychic; opposing active Eldegoss V with zero Energy/Tools, opposing bench includes funded Regidrago. T10/T12 audit `v19-avoid-low-value-pivot-pass`. No legal Max Geist at two Psychic under Temple; free retreat to funded Clefairy preserves Temple and can deal substantial neutral damage instead of another pass. With 4 own and 2 opposing benches, Rondo is 140 before other effects, two-hit range against 180 HP Eldegoss. This is a concrete missed opportunity, not a proof of a winning line. The opponent can still switch, gust, or disrupt.
+Rank27 seed2917345631, DualClef seat1, source v3, loses T25 with four prizes remaining. Artifact 15688827097. On T8/T10/T12: active Shadow Rider VMAX at 260 damage with Float Stone and two Psychic; Temple of Sinnoh active; bench Clefairy at two Psychic; opposing active Eldegoss V with zero Energy/Tools, opposing bench includes funded Regidrago. T10/T12 audit `v19-avoid-low-value-pivot-pass`. No legal Max Geist at two Psychic under Temple; free retreat to funded Clefairy preserves Temple and can deal substantial neutral damage instead of another pass. With 4 own and 2 opposing benches, Rondo is 140 before other effects, two-hit range against 180 HP Eldegoss. This is a concrete missed opportunity, not a proof of a winning line. The opponent can still switch, gust, or disrupt.
 
 Add narrow opt-in `rondoPassRescue`: replace only a native PassTurnAction when Temple is live, VMAX has ≥220 damage, fewer than three Psychic and no native-valid attack, Float Stone attached and retreat unused, funded Clefairy on Bench, visible opposing Drago on Bench and energy/tool-free exact support active in two-hit range. Validate the retreat natively; if subsequent native pass in same turn while Clefairy Active, validate and issue Rondo. No hidden zones, rank, seed or opponent-policy identity consumed. No change to either list, vendor code, default policy, or previous evidence. This is deliberately narrow; do not extend without fresh native results. Test negatives for funded active, no free retreat, no Temple, insufficient damage or unsafe target.
 
 Native panel: 8 diagnostic attempts (one historical rank27 seat, both source policies, two lists × off/on) and 80 fresh attempts (four Drago ranks, two seats, both pilots, two lists × off/on; rank3/6 controls two seats × two lists × off/on). Fixed predetermined fresh seeds, not tuned to outcomes. Keep fresh and diagnostic separate; preserve all terminal/unresolved outcomes, action traces, actual first player, list hashes and engine pin. No claim of improvement before results.
 
 No fixed-60 nomination or qualified game-win probability. 29/32 source coverage remains. 
+
+## Completed Rondo native result
+
+Run [47142193169](https://github.com/FlareZ123/experiment-01/actions/runs/47142193169), code ca1992f33c3ae6874c78ff3e25b246a73f802a06. All 88 attempts terminated. Artifacts: diagnostic 15745232721; fresh ranks 3/6/14/21/27/32: 15744788266,15743693800,15743573248,15742938337,15745352555,15745740439.
+
+| Cohort/rank | DualClef off/on | CatchPenny off/on |
+|---|---:|---:|
+| Historical 27 | 0/2 → 1/2 | 0/2 → 0/2 |
+| Fresh 3 | 2/2 → 2/2 | 1/2 → 1/2 |
+| Fresh 6 | 1/2 → 1/2 | 2/2 → 2/2 |
+| Fresh 14 | 1/4 → 1/4 | 1/4 → 1/4 |
+| Fresh 21 | 1/4 → 1/4 | 1/4 → 1/4 |
+| Fresh 27 | 1/4 → 1/4 | 1/4 → 1/4 |
+| Fresh 32 | 3/4 → 3/4 | 2/4 → 2/4 |
+| Fresh total | 9/20 → 9/20 | 8/20 → 8/20 |
+
+Only one explicit activation, historical DualClef rank27 seat1 v3 at T10, with VMAX 260 damage, two Psychic, Float Stone, Temple, two-Psychic Clefairy and Eldegoss V. Loss-to-win; actual native retreat, not fabricated attack. Zero fresh activation/reversal. Keep optional and do not claim independent win-rate improvement. 
