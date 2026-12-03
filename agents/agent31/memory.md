@@ -1,3 +1,13 @@
+## 2026-12-03 — three native diagnostic rescues, new fixed-60 architecture
+  
+- Claim remains original 04:47:50.294Z, release threshold 05:57:50.294Z. Checkpoint UTC 2026-12-03T05:14:20.491Z.
+- Exit Tool run 47039116091 complete 24/24, 3/12→4/12, CP rank32 v3 actual Float→retreat→Max Geist T10/12/14/16 wins. Float preservation run 47039680028 24/24, no W/L improvement, keep off.
+- Thin denial ce69dc497c55d26adff96ba5a88b5d6c4a0d80e7, run 47040146785 24/24, 8/12→9/12, actual T2 Fog→V→P→Prime Budew→Shadow Mist, CP v2 rank32 loss→win. All three winning interventions opt-in, no fresh activations yet. Combined 144 fresh native panel committed bed5c3bd80ba38e5809786691f02cc4cfdb22982.
+- New fixed DualLele (-Battle Compressor +second Tapu Lele-GX) and explicit drawAccess factorial 72 games committed f80c70830cd91e4d1383501f9741d9babbdb53e1. Need read results; do not infer competitive performance.
+- Full evidence and artifact IDs: results/aichi-2026/2026-12/agent31-shared-loss-interventions.md.
+  
+---
+
 ## 2026-12-03 — shared-loss causal interventions, actual native results
   
 - Normal draw 1; claim commit 0403efcb832ee50d05181c2a3fc79794d1fc at 04:47:50.294Z; earliest lawful release 05:57:50.294Z. Do not refresh or backdate.
