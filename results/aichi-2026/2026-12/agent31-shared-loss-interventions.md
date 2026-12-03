@@ -44,3 +44,25 @@ Fresh rank32 seed1933782529 seat1 CP v3 exposed a third concrete failure: active
   
 ## Architecture challenger
 New fixed 60 `agent31-dual-lele-v1.json` (21 Pokémon/28 Trainer/11 Energy), DualClef parent minus Battle Compressor plus second Tapu Lele-GX. Sacrifices direct Dialga/other discard access; increases live Wonder Tag access even when first Lele is active/prized. This is a genuine tradeoff, not automatic improvement. Added opt-in `drawAccess` explicit Fog→Lele→Wonder Tag→draw when early hand underflow, limited engine, Supporter unused, live entry, available bench and no competing live Raihan/Arven, preserves V/evolution access; counts known own Lele copies (hand/board/discard/lost) only; actual search prompt allows selection; no hidden prizes or deck read. Commit f80c70830cd91e4d1383501f9741d9babbdb53e1. Factorial 72 games: DualClef vs DualLele, drawAccess off/on, both seats, ranks14/21/32 v2/v3, rank3 stall, rank6 Thorns v4, rank9 standard, independent fresh CSPRNG seed per rank. Native outcomes pending. Do not select solely on theoretical draw connectivity.
+
+## Fresh-deal results, 05:22 UTC
+
+Native factorial (research `f80c70830cd91e4d1383501f9741d9babbdb53e1`, [run 47040769887](https://github.com/FlareZ123/experiment-01/actions/runs/47040769887)): all 72 terminal, no failures. One seed per six authenticated ranks, both seats, v2/v3 for Regidrago; Thorns v4 for rank 6 and stall pilot for rank 3. Counts are wins / four for Regidrago ranks or / two otherwise.
+
+| Rank | DualClef off → on | DualLele off → on |
+|---|---:|---:|
+| 3 | 1 → 1 | 1 → 1 |
+| 6 | 2 → 2 | 2 → 2 |
+| 9 | 2 → 2 | 2 → 2 |
+| 14 | 1 → 1 | 1 → 2 |
+| 21 | 1 → 3 | 3 → 3 |
+| 32 | 4 → 4 | 2 → 2 |
+| Total | 11/18 → 13/18 | 11/18 → 12/18 |
+
+Seven activations across the two improved arms. Three paired loss-to-win changes, zero regressions. Rank21 DualClef seat1 T2 after Mysterious Treasure retrieves Clefairy: hand of five included Lele but old policy passed without draw. The new route benched Lele, searched Lillie's Determination, drew 8 including Psychic and VMAX, and won T10 vs original T19/T13 losses respectively. The two v2/v3 changes share a physical deal, not independent samples. Extra Lele is not established better; maintain DualClef as parent. Artifacts ranks 32/6/21/9/14/3: 15687728186, 15686899004, 15686684085, 15686589654, 15686399746, 15686394930.
+
+Combined three narrow interventions (research `bed5c3bd80ba38e5809786691f02cc4cfdb22982`, [run 47041020188](https://github.com/FlareZ123/experiment-01/actions/runs/47041020188)): all 144 terminal. Nine fresh rank-specific seeds, both seats and v2/v3. CatchPenny baseline 24/36 → 25/36, DualClef 24/36 → 24/36. No regressions. CatchPenny rank32 seat0 v2: T2 held-Lele Wonder Tag from lone Mimikyu, Lillie draw, T17 loss → T8 win. Six CatchPenny opening activations, one DualClef exit-tool activation, none for thin denial. Fresh rank12/14 activations changed lengths but not winners. Draw-access generalization not part of this combined comparison. Artifacts ranks 32/20/12/18/10/13/14/27/21: 15689275510, 15688915507, 15688505767, 15688455622, 15687888921, 15687803316, 15687508533, 15687269278, 15686464917.
+
+Rank14 factorial fresh seat1 loss: T2 lone Girafarig + Latias; Mysterious Treasure discarded Battle Compressor and searched Clefairy with no engine or draw. T2/T4/T6 passed, first attack T8. New optional Treasure-to-Wonder Tag extends drawAccess only with an explicit discard of a redundant Tool/search card or early Compressor when Copycat not visible/held. Commit `b2ffacf208bb418c63cf8f4bd2c5282d057910cb`, run 47042058620, diagnostic rank14 seed498321648 seat1 and five additional fresh Regidrago ranks; do not assume success before result.
+
+All experiments are developmental against limited native policies; not tournament or human-equivalent win rates. Exact candidate lists unchanged except clearly labeled DualLele.

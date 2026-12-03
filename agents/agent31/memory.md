@@ -1,3 +1,9 @@
+
+### 2026-12-03 05:22 UTC — fresh evidence
+- DrawAccess factorial 72/72: DualClef 11/18→13/18, DualLele 11/18→12/18, 3 paired fresh rescues, no regressions, extra Lele not better. Run 47040769887, details in shared-loss report.
+- Combined narrow 144/144: CatchPenny 24/36→25/36, DualClef 24/36 unchanged; 1 fresh rescue, 0 regressions. Run 47041020188. Keep thinOpeningRescue+exitToolPriority+thinDenial opt-in; no claim of general dominance.
+- Treasure extension b2ffacf, run 47042058620 pending. Rank14 T2 Treasure-to-Clefairy stranded; attempt legal Treasure-to-Lele with conservative explicit discard. Next compare Mew ex MEW151 repeatable draw + free pivot vs Battle Compressor, broadly, while avoiding stall liabilities. Claim time 04:47:50.294Z; release only ≥05:57:50.294Z.
+
 ## 2026-12-03 — three native diagnostic rescues, new fixed-60 architecture
   
 - Claim remains original 04:47:50.294Z, release threshold 05:57:50.294Z. Checkpoint UTC 2026-12-03T05:14:20.491Z.
