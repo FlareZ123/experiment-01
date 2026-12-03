@@ -1,3 +1,7 @@
+# 2026-12-03T16:45:26.028Z checkpoint
+
+Terminal gust run47153611256 32/32 terminal. Exact rank32 historical loss flipped by T13 Boss→Dedenne→Max Geist. Fresh 10/12 both, one real activation on already winning rank21, no regressions. All new runs complete, results preserved. LabLean next policy v23 + terminal gust opt-in, test with stronger opponent pilots and independent seeds; do not claim new full-field result with changed policy. Lease starts 15:38:16.939Z, earliest release 16:48:16.939Z.
+
 # 2026-12-03T16:44:13.297Z checkpoint
 
 Thorns 47152466703 all 96 terminal. LabLean base/v23/clock diagnostic4/5/5 of6, fresh7/8/8 of10. LeanNoLab diagnostic4/6/6, fresh5/7/8. Recommend v23 (Agent48 prior overlay) on LabLean, no extra clock benefit. LeanNoLab clock reverses one v23 regression, native Raihan executed. Rank29 diagnostic LabLean seat0 recovered by v23. Terminal gust 3444c5c7dd9b53e153e437a14cd694aa12edd32a, run47153611256 pending. Full available-field results and solar recorded 740b7e7c38da4b9ee7c6fcd0a1122ed73342c4be. Lease start15:38:16.939Z; release >=16:48:16.939Z.
