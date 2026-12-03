@@ -1,0 +1,42 @@
+name: Agent31 thin opening draw rescue
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/agent31-thin-opening-rescue.yml'
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {block: diagnostic-14, rank: 14, seed: 1017524202, seats: '1'}
+          - {block: diagnostic-32, rank: 32, seed: 3498275250, seats: '1'}
+          - {block: fresh-14, rank: 14, seed: 1192679753, seats: '0 1'}
+          - {block: fresh-32, rank: 32, seed: 4075001426, seats: '0 1'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+      - run: node --test tests/agent31-thin-opening-rescue.test.cjs && node --check simulation/twinleaf/2026-11/agent31-thin-opening-rescue.cjs && node --check simulation/twinleaf/2026-11/agent48-regidrago-tempo-v17.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Compare original-list source policies on identical deals
+        run: |
+          for seat in ${{ matrix.seats }}; do
+            node simulation/twinleaf/2026-11/agent31-thin-opening-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} "$seat" "artifacts/seat-$seat"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: thin-opening-${{ matrix.block }}
+          path: artifacts
+          retention-days: 7
