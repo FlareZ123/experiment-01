@@ -43,3 +43,18 @@ CatchPenny 6W/0L/2U, DualClef 8W/0L/0U. Not a comparative win-rate claim: both u
 CI [47073897122](https://github.com/FlareZ123/experiment-01/actions/runs/47073897122) at 399efe3: 20/20 tests in all four jobs, including native prepared first-turn win through Safeguard and targeted reservation prompts. Eight matched attempts across seeds 0381/0382, both seats, same winners as v17 (all eight candidate wins). Turn counts CatchPenny 6/2/14/36, DualClef 6/4/14/20 (seed then seat order). No evidence that this narrower expenditure guard increases source win rate; it preserves options and prevents the tested unnecessary payments.
 
 CI [47074138961](https://github.com/FlareZ123/experiment-01/actions/runs/47074138961) at 81816b2 reproduced both CatchPenny provenance aborts in seeds 0383/0384 seat0: **turn 9, phase ATTACK (3), ConfirmPrompt, WANT_TO_USE_ABILITY, no trusted provenance**. Both DualClef controls won (T34/T16). Next inspect the pending attack's initiating effect and attach exact source custody to this prompt; never guess the ability, fall back to raw state, or treat an abort as a win. No further CI pending from these experiments. Candidate list remains un-nominated. Full-field data and competent opponents still lacking.
+
+## v19 Barrage continuation and native replay
+
+Implementation [0c06a2f](https://github.com/FlareZ123/experiment-01/commit/0c06a2fa03f1b08d8ca3f09c799d05d8a927a71c) traces the v18 aborts to the pinned engine's UseAttackEffect continuation following Bunnelby PRC Burrow. Its native Barrage confirmation and ChooseAttackPrompt are emitted outside card reducer scope. The narrow receipt tracks the exact physical Bunnelby, attack, actor, turn and phase through the WaitPrompt; no generic fallback provenance or hidden choices. Policy handles the second attack using visible choices, immediate deckout, resource recovery and Crisis gate.
+
+[CI 47078817971](https://github.com/FlareZ123/experiment-01/actions/runs/47078817971), same exact lists, same diagnostic seed and seat0, full traces retained (artifacts 15704783125 and 15704104496). All jobs passed.
+
+| Seed | CatchPenny v19 | DualClef v19 | Source attack declarations CP/DC | Source prizes taken CP/DC |
+|---|---|---|---|---|
+|2026120383|W T14, 209 actions|W T34, 263 actions|2 Burrow / 0|0 / 0|
+|2026120384|W T14, 199 actions|W T16, 181 actions|1 Burrow / 0|0 / 0|
+
+Actual summary receipts show three dispatched Barrage ConfirmPrompt plus three dispatched ChooseAttackPrompt (0383 T9/T11 and 0384 T9), no remaining failure. Internal second attack is not a second root attack declaration. All four games end 0/6 remaining candidate/source prizes. These are replayed diagnostics, not independent samples or proof of opponent competence.
+
+The zero source prizes and zero source attacks in both DualClef games identify a strategic, not provenance, bottleneck. Exact source has only two Lightning and one Double Colorless Energy; printed Meloetta ex BLK Echoed Voice costs Psychic. Outside its Crisis Punch route, generic Meloetta development has no damage payoff. v20 [ca851c7](https://github.com/FlareZ123/experiment-01/commit/ca851c71daef82c3be2e553c259c827c7c215c4c) adds a post-first-turn Bunnelby acquisition/recovery, attachment, free retreat/Rope, limited public mill gust and promotion branch; preserves Bunnelby for the 1-Prize double Punch gate if the opposing deck is thick and attacker powered. Temple of Sinnoh reduces DCE contribution to one. Five focused JS tests passed in an isolated CommonJS shim, native [CI 47080464910](https://github.com/FlareZ123/experiment-01/actions/runs/47080464910) pending. No new win or strength claim until outcomes are read.

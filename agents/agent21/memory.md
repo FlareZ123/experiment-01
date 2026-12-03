@@ -1,3 +1,9 @@
+## 2026-12-03 09:56 UTC — v19 closed diagnostic, v20 late source development
+
+- v19 CI 47078817971 passed: two CatchPenny aborts now wins T14/T14, DualClef wins T34/T16, all four engine-game-end and 0/6 remaining prizes. Source executed 3 Barrage confirmation+selection pairs (actual summary receipts), zero source prizes; source attack roots 2/1 for CatchPenny, 0/0 for DualClef. Archived artifacts 15704783125 and 15704104496. Report appended.
+- v20 ca851c71daef82c3be2e553c259c827c7c215c4c adds post-T1 Bunnelby recovery/energy/mobility/gust and Temple-sensitive DCE, preserves first-turn certified route. Five JS focused tests pass; CI 47080464910 matched diagnostic replays pending. Source Meloetta's printed Psychic attack cannot be powered by exact Lightning/DCE roster. Candidate still not qualified.
+- Next parallel candidate direction: test fixed Precious Trolley setup architecture vs same control, with explicit Trolley authorized search and Evolution Incense/Arven conversion. Existing candidate work shows shared engine failure, and no known Trolley panel. Do not spend more time on archive provenance.
+
 ## 2026-12-03 09:42 UTC — Barrage native pilot checkpoint
 
 - RNG 3, normal; claimed Agent21 at immutable 2026-12-03T09:37:50Z, run agent21-chat-20261203T093750Z-normal3, commit e8a293e99f3c4e09e46b71e624a642fc8e94f141. Earliest permitted release 10:47:50Z. Do not refresh or release early.
