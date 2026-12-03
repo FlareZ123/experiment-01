@@ -1,0 +1,44 @@
+name: Agent31 full authenticated field Restart architecture comparison
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/agent31-full-field-restart.yml'
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - {shard: 1, cases: '1:1078432851 6:2492135072 10:1480268291 15:396726725 20:3022463321 26:245819067'}
+          - {shard: 2, cases: '2:721083296 7:3921164073 11:369718476 16:1083103409 21:2641685032 27:2917345631'}
+          - {shard: 3, cases: '3:2367837102 8:1671302945 12:2417831019 17:1871531106 22:3808362011 29:283061249'}
+          - {shard: 4, cases: '4:350688478 9:108967423 13:3353147890 18:661938825 24:194398068 30:2958917478'}
+          - {shard: 5, cases: '5:3936956281 14:1811042791 19:743685216 31:418904113 32:3063471156'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+      - run: node --test tests/agent31-restart-pilot.test.cjs tests/agent31-draw-access.test.cjs && node --check simulation/twinleaf/2026-11/agent48-mew-relay-native-panel.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Compare fixed lists on all authenticated ranks
+        run: |
+          for pair in ${{ matrix.cases }}; do
+            rank="${pair%:*}"; seed="${pair#*:}"
+            node simulation/twinleaf/2026-11/agent31-full-field-restart-panel.cjs "$rank" "$seed" "artifacts/rank-$rank"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: restart-field-${{ matrix.shard }}
+          path: artifacts
+          retention-days: 7
