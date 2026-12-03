@@ -1,0 +1,11 @@
+# Shared weakness conversion package — fixed candidate experiment
+2026-12-03. No results at registration. Candidate deck is unchanged LabLean versus two 60-card alternatives. All added printings are Expanded-legal in the attached English card database (subject to current paper-event legality audit). Native registry availability and effect settlement are gates, not assumed.
+
+- **LeanGlasses** replaces the three-prize Trevenant & Dusknoir-GX (no Night Watch or Pale Moon GX in previous 34 fresh games) with Supereffective Glasses ASR 152. This is a risk, not proof the GX is unnecessary.
+- **LeanHoopa** additionally replaces Marshadow and one Mysterious Treasure with Hoopa UNM 140 and Quick Ball FST 237; keeps the same 12 Psychic, 4 V/4 VMAX, 2 Safeguard and 2 Hoods. New search is a one-discard any-Basic channel that can reach the Darkness attacker, not a pure consistency increase.
+- The printed calculation hypothesis is Fairy Zone + Glasses changes Clefairy Full Moon Rondo's 280 HP Regidrago VSTAR breakpoint from 6 combined benched Pokémon (140 x2) to 4 (100 x3). Native damage settlement must confirm interaction.
+- Hoopa Evil Admonition uses one Colorless; at five opposing Pokémon with an Ability, base 110, with Darkness weakness x3 predicts 330 against Shadow Rider VMAX. This does not require another energy type, but cannot use Underworld Door directly. One-prize attacker may also answer Safeguard. Neither exact knockout nor search access is guaranteed.
+- Native owner wrapper only proposes held/authorized-search routes and known active-target knockout thresholds, avoids live locks and unrecognized defensive tools, uses manual energy and native validation. No hidden hand or unsearched deck inspection. The tool is shared across two offensive axes. Rival champion uses the stronger wall/engine pilot, other ranks use existing v2/v3 or wall/control prototypes. Baseline does not receive weakness wrapper. No other policy modifications.
+- Fresh preregistered seed blocks: 2 mirror seeds, 4 dragon ranks x two pilots, 3 pure Thorns, 3 control/mixed ranks; both physical seats, 3 fixed arms, **96 native attempts**. No qualification or winner claim; source corpus 29/32.
+
+The opening-access experiment did not justify weakening Lab/Hood. This is a new attacking architecture, not another connector-count optimization. 

@@ -1,0 +1,48 @@
+name: Agent31 shared weakness conversion architecture
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-weakness-kit.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: mirror, blocks: '1:3412749710 1:1751661898'}
+          - {group: dragons-a, blocks: '10:2236402709 13:1744832097'}
+          - {group: dragons-b, blocks: '21:3738568193 32:1938417723'}
+          - {group: walls, blocks: '6:1123402609 24:2987876320 29:1484964931'}
+          - {group: control, blocks: '3:2693387145 7:1165030479 8:4128672186'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-weakness-kit.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native fresh paired architecture
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent31-weakness-kit-panel.cjs "$rank" "$seed" "artifacts/weakness-kit/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weakness-kit-${{ matrix.group }}
+          path: artifacts/weakness-kit
+          retention-days: 30
