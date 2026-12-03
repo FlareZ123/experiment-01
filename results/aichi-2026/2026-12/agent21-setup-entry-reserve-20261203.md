@@ -1,3 +1,6 @@
 # Conservative setup entry reservation in common candidate panel
 
 70ced1757d6e78002b69e5ae40505daa6f528f8b adds an opt-in setup overlay preserving a hand-entry trigger Basic only when two other Pokemon remain in play. 7/7 direct tests pass. CI [47069189634](https://github.com/FlareZ123/experiment-01/actions/runs/47069189634) completed all 32 developmental games across ranks 6/10/14/32, CatchPenny/DualClef both seats, reserve off/on. All 16 matched pairs had identical winner, turns and action count; no overlay activation. No demonstrated benefit or harm. Native setup hook still needs a targeted conditional positive witness, not another untargeted full-game batch. Artifacts 15700882280,15699998651,15700587446,15700342306.
+
+### Native prompt witness (2026-12-03 09:12 UTC)
+Six focused tests in `tests/2026-12/agent21-setup-entry-reserve.native.test.cjs` passed in all eight jobs of CI 47073377866: actual pinned native ChooseCardsPrompt, ResolvePromptAction and printed cards, both seats; reserve Lele with two bodies, retain sole backup, and reserve Lele during min0 compensation only if one non-trigger backup remains. Validated prompt and untouched owner hand, not a full Store dispatch or proof of game effect. No opponent hidden cards influence the output.
