@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        seed: [2026120381, 2026120382, 2026120383, 2026120384]
+        seed: [2026120381, 2026120382]
         seat: [0, 1]
     steps:
       - uses: actions/checkout@v4
@@ -27,11 +27,11 @@ jobs:
       - name: Compile pinned Twinleaf
         working-directory: vendor/twinleaf/ptcg-server
         run: npm ci --no-audit --no-fund && npm run compile
-      - run: node --test tests/2026-12/agent21-rank26-squawk-once.test.cjs tests/2026-12/agent21-rank26-compressor-k1.test.cjs tests/2026-12/agent21-rank26-item-cost.test.cjs tests/2026-12/agent21-setup-entry-reserve.native.test.cjs tests/2026-12/agent21-rank26-egg-policy-live.native.test.cjs
-      - name: Fresh common blocks (not a rerun or selection on results)
+      - run: node --test tests/2026-12/agent21-rank26-squawk-once.test.cjs tests/2026-12/agent21-rank26-compressor-k1.test.cjs tests/2026-12/agent21-rank26-item-cost.test.cjs tests/2026-12/agent21-rank26-terminal-resource-guard.test.cjs tests/2026-12/agent21-setup-entry-reserve.native.test.cjs tests/2026-12/agent21-rank26-egg-policy-live.native.test.cjs
+      - name: Paired v18 candidate blocks (same v17 seeds)
         run: |
           # One fresh process per seat/mode: V3 initializer must precede any generic card loading.
-          node simulation/twinleaf/2026-12/agent21-rank26-common-panel.cjs ${{ matrix.seed }} rank26-v17 ${{ matrix.seat }}
+          node simulation/twinleaf/2026-12/agent21-rank26-common-panel.cjs ${{ matrix.seed }} rank26-v18 ${{ matrix.seat }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

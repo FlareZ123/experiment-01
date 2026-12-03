@@ -529,7 +529,7 @@ module.exports={planJointKnownTurn,verifyPostPowerProjection};
 
 return module.exports;})();
 (function rank26(module){
-  const POLICY_VERSION='agent21-rank26-native-development-v17';
+  const POLICY_VERSION='agent21-rank26-native-development-v18';
   const VERSION=POLICY_VERSION;
   const SOURCE_RANK=26, SOURCE_LIST_BLOB_SHA1='ae773f6201d7aa69d31914dbfee66f3fba692200';
   const ENGINE_PIN='a9905a76a6c4103ba4b6cb9a49e86bad795c5c05';
@@ -804,11 +804,16 @@ return module.exports;})();
   function genericItemCost(a,o){
     const k=kind(a.actorPrinting),index=meta(a).handIndex,h=hand(o);
     if(!['QB','DM'].includes(k)||!Number.isSafeInteger(index)||index<0||index>=h.length||kind(h[index])!==k)return null;
-    const after=h.filter((_,i)=>i!==index),view={...o,ownHand:after};
-    const needed=k==='QB'?1:2;
-    const ranked=after.map((x,i)=>({x,i,score:discardValue(view,kind(x))})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.i-b.i);
-    if(ranked.length<needed)return null;
-    return ranked.slice(0,needed).map(x=>printing(x.x));
+    const after=h.filter((_,i)=>i!==index),needed=k==='QB'?1:2,cost=[];
+    // Recompute marginal value after each reserved physical payment.
+    // Two copies do not make BOTH expendable under a keep-one rule.
+    while(cost.length<needed){
+      const view={...o,ownHand:after};
+      const ranked=after.map((x,i)=>({x,i,score:discardValue(view,kind(x))})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.i-b.i);
+      if(!ranked.length)return null;
+      const [x]=after.splice(ranked[0].i,1);cost.push(printing(x));
+    }
+    return cost;
   }
   function basicScore(o,k,fromDeckDirect=false){
     if(k==='M'&&!find(o,'M')&&!has(hand(o),'M'))return 300;
@@ -884,8 +889,10 @@ return module.exports;})();
     if(a.kind==='retreat'){
       const t=target(a,o);
       // With printed Float Stone or zero retreat, move to a truly funded attacker.
-      if(t&&kind(t)==='M'&&has(t.tools,'TM')&&energy(t)>=3&&toolLive(o)&&(opp(o).prizeCount===1||Number(o.globalTurn)===1)&&
-          (has(active?.tools,'FLOAT')||arr(active?.printed?.retreatCost).length===0))return 1800;
+      if(t&&kind(t)==='M'&&energy(t)>=3&&toolLive(o)&&opp(o).prizeCount===1&&
+          (has(t.tools,'TM')||(!arr(t.tools).length&&has(h,'TM')))&&
+          (Number(o.globalTurn)>1||debutEffectiveOnFirst(o,t))&&
+          ((has(active?.tools,'FLOAT')&&toolLive(o))||(Array.isArray(active?.printed?.retreatCost)&&active.printed.retreatCost.length===0)))return 1800;
       return 0;
     }
     if(a.kind!=='play-card')return 0;
@@ -921,9 +928,13 @@ return module.exports;})();
     }
     if(k==='TM'){
       const t=target(a,o);
-      if(recoveryMode(o))return 0; // the Tool expires at turn end; do not burn it without a legal attack
-      return t&&['M','B'].includes(kind(t))&&!arr(t.tools).length&&
-        (energy(t)>=2||opp(o).prizeCount===1)&&toolLive(o)?640:0;
+      // A TM expires at the end of this turn. Only the joint certificate
+      // authorizes pre-donation use; otherwise require an immediate gate
+      // and the powered Active, not a speculative next-turn attacker.
+      return t&&t===active&&['M','B'].includes(kind(t))&&!arr(t.tools).length&&
+        energy(t)>=3&&opp(o).prizeCount===1&&toolLive(o)&&
+        (Number(o.globalTurn)>1||(kind(t)==='M'&&debutEffectiveOnFirst(o,t)))&&
+        !(kind(t)==='M'&&safeguardLive(o))?640:0;
     }
     if(k==='FLOAT'){
       const t=target(a,o);
@@ -1159,6 +1170,10 @@ return module.exports;})();
     const line=joint&&joint.power.actions.length?{result:joint.power,map:joint.powerMap}:powerPlan(o,false);
     if(!line||!line.result.actions.length)return null;
     const step=line.result.actions[0],loc=line.map.get(step.id),to=line.map.get(step.to);
+    // Without a completed donation certificate, progress only durable
+    // resources. Keep TM, Rope and Cologne for a certified terminal line
+    // (or a separately justified generic action). No speculative retreat.
+    if(!joint&&!['bench','attach-energy','attach-float','dance'].includes(step.kind))return null;
     const play=(k,t)=>rows.find(a=>a.kind==='play-card'&&kind(a.actorPrinting)===k&&(!t||(meta(a).targetSeat==='actor'&&meta(a).targetZone===t.zone&&meta(a).targetIndex===t.index)));
     let a=null,intent=null;
     if(step.kind==='bench'){
