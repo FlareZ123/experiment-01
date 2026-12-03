@@ -15,3 +15,11 @@ Executed all 38 tests in the existing contract suite, using exact fetched JavaSc
 ## Next
 
 Exercise the v12 worker via the live native rank-26 runner, in both seats, preferably with a dedicated prepared original-60 witness first. Preserve full game traces and compare a fresh seed against v11 and other source policies, not just the previously selected seed. Investigate public Canceling Cologne suppression of opposing Iron Thorns: native card effect works in Agent16's witness but actor view may still report null ability suppression, so the existing v12 worker remains conservative there. No new field-qualified game, deck nomination or 99.5% claim.
+
+## Native result, 03 Dec 08:29 UTC
+
+CI [47065799703](https://github.com/FlareZ123/experiment-01/actions/runs/47065799703) first failed two prepared native tests: Twinleaf proposed Crisis Punch before its one-Prize gate, then frontier enumeration treated the expected CANNOT_USE_POWER rejection as fatal. Commit ed142d100b6f6b912dc3eb40a7a7ac8e8ead8be5 limits the expected rejection to exact Crisis Punch with exact attached PAF TM and opposing Prize count >1; other errors remain fatal.
+
+CI [47066516082](https://github.com/FlareZ123/experiment-01/actions/runs/47066516082) then passed all 40 tests, including both prepared physical seats with exact original rank26 60 and exact Hood Shield 60. The actor-visible policy selected four Pumps, four Propagation, four bench plays, promotion after simultaneous Egg KOs and terminal Crisis Punch. Native prize progression 6→4→2→1, turn-one source win, physical 60s preserved. No hand-scripted choices after staging. This is native evidence of the conditional route, not a random-deal rate.
+
+Two ordinary-deal developmental games at seed agent21-egg-v12-20261203-01 completed with unchanged lists, candidate fuel v1 vs rank26 v12, pinned Twinleaf a9905a76a6c4103ba4b6cb9a49e86bad795c5c05. Candidate won both: seat0 turn14, 184 actions; seat1 turn28, 218 actions. No failures. Full logs/state artifact 15699772765. Two correlated exploratory games do not establish qualified matchup strength. No 99.5% claim.

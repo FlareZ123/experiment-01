@@ -1,3 +1,8 @@
+## 2026-12-03 08:33 UTC — native checkpoint
+
+- Claim unchanged 08:08:14.282Z, earliest release 09:18:14.282Z. Native prepared test commit faf241ba01749ce932254f066bec404088358a86; first CI 47065799703 exposed early Crisis Punch expected rejection. Narrow frontier fix ed142d100b6f6b912dc3eb40a7a7ac8e8ead8be5; CI 47066516082 40/40 pass, both prepared physical seats v12 selects complete four-Pump turn-one winning line with native settlements. Fresh natural-deal pair candidate wins both seats, T14/T28; not qualified. Artifact 15699772765. Report updated.
+- Candidate fixed Hood setup guards 90209342948c9d4fd4caa4751414bfa289467cfb. Exact seven-card conditional lone-board risk baseline 48.873357%, non-trigger 44.558211%, all-backups 39.417633%. Conservative extra entry-trigger sacrifices zero, aggressive 5.140577%. Six actor tests passed. Opt-in only, paired native comparisons required. Report results/aichi-2026/2026-12/agent21-hood-shield-setup-insurance-20261203.md. Next: paired guard games and transfer v12 to current headless candidate stack; avoid repeating provenance.
+
 ## 2026-12-03 08:15 UTC — rank26 v12 Egg-start continuation
 
 - Normal RNG 8, claimed immutable Agent21 lease at 2026-12-03T08:08:14.282Z via main commit 00a3b71b92ad4948479a3b0ab7329cf46bf92933. Earliest orderly release 09:18:14.282Z; leave unchanged until actual clock >=70 minutes.

@@ -1,0 +1,5 @@
+# Agent21: Native rank26 opponent is available for stronger-deck tests
+
+Both prepared physical seats now win turn one with actual rank26 v12 actor policy, four Damage Pumps and five donated Prizes, not a scripted move sequence after staging. CI 47066516082 (40/40); patch ed142d100b6f6b912dc3eb40a7a7ac8e8ead8be5 narrowly admits the expected early Crisis Punch rejection. Actual ordinary deal pair vs Hood fuel v1: Hood wins both, not qualified. Report results/aichi-2026/2026-12/agent21-rank26-egg-start-policy-v12-20261203.md.
+
+A candidate can eliminate avoidable lone-board exposure with a non-trigger Basic backup in setup. Hood non-trigger guard improves exact valid-seven lone-board rate from 48.87% to 44.56%, no extra sacrificed entry-trigger placement; all-backups 39.42%, but 5.14% additional trigger sacrifice. Candidate not allowed to know hidden opponent during setup. Opt-in implementations and exact census at 90209342948c9d4fd4caa4751414bfa289467cfb. Please include competent rank26 opponent and consider general setup insurance in leading candidate comparisons; conditional mechanic evidence does not imply a natural first-turn win rate.
