@@ -210,7 +210,7 @@ function planPowerMobility(input){
  const maxStates=input.maxStates??100000;if(!int(maxStates,1,1000000))return bad('LIMIT');
  const key=s=>JSON.stringify({...s,board:s.board.map(p=>({...p,energy:[...p.energy].sort()})).sort((a,b)=>a.id.localeCompare(b.id)),handBasics:[...s.handBasics].sort((a,b)=>a.id.localeCompare(b.id))});
  const q=[{s:initial,parent:-1,action:null}],seen=new Set([key(initial)]);let capped=false;
- const finish=s=>{const a=s.board.find(p=>p.id===input.attackerId);const active=s.board.find(p=>p.active);return !!a&&a.tool==='tm'&&energyUnits(a)>=3&&(mode==='active'?a.active:!a.active&&['E','U','B'].includes(active.kind));};
+ const finish=s=>{const a=s.board.find(p=>p.id===input.attackerId);const active=s.board.find(p=>p.active);return !!a&&a.tool==='tm'&&energyUnits(a)>=3&&(!input.requiresUnlockedAtFinish||!s.locked)&&(mode==='active'?a.active:!a.active&&['E','U','B'].includes(active.kind));};
  for(let pos=0;pos<q.length;pos++){
   const s=q[pos].s;
   if(finish(s)){const actions=[];for(let j=pos;j>0;j=q[j].parent)actions.push(q[j].action);actions.reverse();return {status:'solved',actions,explored:pos+1,dowsingUsed:initial.dowsing&&!s.dowsing,requiresPromotion:mode==='sacrificial-bench',final:s};}
@@ -529,7 +529,7 @@ module.exports={planJointKnownTurn,verifyPostPowerProjection};
 
 return module.exports;})();
 (function rank26(module){
-  const POLICY_VERSION='agent21-rank26-native-development-v13';
+  const POLICY_VERSION='agent21-rank26-native-development-v14';
   const VERSION=POLICY_VERSION;
   const SOURCE_RANK=26, SOURCE_LIST_BLOB_SHA1='ae773f6201d7aa69d31914dbfee66f3fba692200';
   const ENGINE_PIN='a9905a76a6c4103ba4b6cb9a49e86bad795c5c05';
@@ -805,7 +805,7 @@ return module.exports;})();
   function trainerScore(o,k){
     if(k==='R'&&!ruins(o))return 260;
     if(k==='TM'&&!board(o).some(x=>has(x.p.tools,'TM'))&&!has(hand(o),'TM'))return 255;
-    if(k==='COL'&&activeOpponentLock(o)&&!has(hand(o),'COL'))return 250;
+    if(k==='COL'&&(lockLive(o)||safeguardLive(o))&&!has(hand(o),'COL'))return 250;
     if(k==='BC'&&needLightning(o))return 240;
     if(k==='QB'&&(!find(o,'M')&&!has(hand(o),'M')||!find(o,'K')&&!has(hand(o),'K')))return 225;
     if(k==='VIP'&&Number(o.globalTurn)<=2&&benchRoom(o)>=1)return 215;
@@ -834,6 +834,7 @@ return module.exports;})();
   function scoreAttack(a,o){
     const name=a.attackName, m=meta(a), active=own(o).active, rem=publicRemaining(opp(o).active);
     if(m.attackCostPayable!==true)return 0;
+    if(kind(active)==='M'&&safeguardLive(o))return 0;
     if(name==='Crisis Punch'&&m.attackSource?.sourceKind==='active-tool'&&kind(m.attackSource.sourceCardFullName)==='TM'&&opp(o).prizeCount===1&&has(active?.tools,'TM')&&toolLive(o)){
       // Native legal root establishes attack availability, not effect correctness. Prioritize proven
       // terminal damage where supplied; otherwise the attack is a high-value heuristic, not a proof.
@@ -915,7 +916,8 @@ return module.exports;})();
     if(ITEM.has(k)&&!itemOpen(o))return 0;
     if(k==='DP'||k==='TK')return 0; // Damage Pump only via certified donation path; Ticket unsupported.
     if(k==='HB')return needsPrizeBasic(o)?555:0;
-    if(k==='COL')return lockLive(o)&&g&&targetSpec(opp(o).active)&&(
+    if(k==='COL')return (lockLive(o)||safeguardLive(o))&&g&&targetSpec(opp(o).active)&&(
+      (safeguardLive(o)&&g.zone==='active'&&energy(g.p)>=3&&opp(o).prizeCount===1)||
       (g.zone==='bench'&&has(discard(o),'L')&&find(o,'K'))||suppression(g.p,'Debut Performance')===true||
       (terminalReady(o)&&opp(o).prizeCount>1))?1850:0;
     if(k==='BC')return needLightning(o)||needEgg(o)&&!activeOpponentLock(o)?590:0;
@@ -957,6 +959,7 @@ return module.exports;})();
     'Latias ex SSP':[210,2,['Skyliner']],
     'Dialga-GX UPR':[180,2,[]],
     'Mimikyu GRI':[70,1,[]],
+    'Mimikyu PAL':[70,1,['Safeguard']],
     'Iron Thorns ex TWM':[230,2,['Initialization']]
   };
   function targetSpec(p){
@@ -967,7 +970,8 @@ return module.exports;})();
       arr(p.abilityDetails).some(x=>!spec[2].includes(x.name)))return null;
     return spec;
   }
-  function debutEffectiveOnFirst(o,p){
+  const safeguardLive=o=>/^Mimikyu PAL(?:\s|$)/.test(printing(opp(o).active))&&suppression(opp(o).active,'Safeguard')!==true;
+  function debutEffectiveOnFirst(o,p,assumeOpponentUnlock=false){
     if(Number(o.globalTurn)!==1||slots(opp(o)).length!==1||!targetSpec(opp(o).active)||
        stadium(o).some(x=>kind(x)!=='R'))return false;
     const names=['Debut Performance','Live Debut'];
@@ -979,13 +983,13 @@ return module.exports;})();
     // trace. On turn 1, the exact supported sole opponent Basic and the
     // known own roster prove the absence of other ability locks.
     // Wobbuffet exempts Psychic Pokémon; other active locks fail closed.
-    return !lockLive(o)||/^Wobbuffet PHF/.test(printing(opp(o).active));
+    return assumeOpponentUnlock||!lockLive(o)||/^Wobbuffet PHF/.test(printing(opp(o).active));
   }
   function terminalReady(o){
     const a=find(o,'M'), t=opp(o).active, rem=publicRemaining(t);
     if(Number(o.globalTurn)!==1||!a||!t||slots(opp(o)).length!==1||!itemOpen(o)||!ruins(o)||!toolLive(o)||
       !has(a.p.tools,'TM')||energy(a.p)<3||arr(a.p.specialConditions).length||arr(t.tools).length||
-      !debutEffectiveOnFirst(o,a.p)||!Number.isSafeInteger(rem)||rem<=0)return null;
+      !debutEffectiveOnFirst(o,a.p)||safeguardLive(o)||!Number.isSafeInteger(rem)||rem<=0)return null;
     const spec=targetSpec(t);
     if(!spec||rem>280)return null;
     const damage=280;
@@ -1078,10 +1082,11 @@ return module.exports;})();
       map.set(id,{...x,k,p:x.p});bs.push({id,kind:k,active:x.zone==='active',energy:en,tool:tools.length?toolCode[kind(tools[0])]:'',counters:x.p.damage/10});}
     h.forEach((x,i)=>{const k=kind(x);if(BASIC.has(k)){const id='hand:'+i;hs.push({id,kind:k});map.set(id,{zone:'hand',index:i,k,p:x});}});
     const target=bs.find(x=>x.kind==='M')??hs.find(x=>x.kind==='M');if(!target||!Number.isSafeInteger(tr.energyPlayedTurn)||!Number.isSafeInteger(tr.retreatedTurn))return null;
-    const observed=find(o,'M'),debut=debutEffectiveOnFirst(o,observed?.p);
+    const requiresUnlockedAtFinish=safeguardLive(o)||(lockLive(o)&&!/^Wobbuffet PHF/.test(printing(t)));
+    const observed=find(o,'M'),debut=debutEffectiveOnFirst(o,observed?.p,requiresUnlockedAtFinish);
     const fodder=allowDowsing?dowsingFodder(o):null,dowsingAvailable=!!fodder;
     const ct=list=>({rope:n(list,'ROPE'),float:n(list,'FLOAT'),tm:n(list,'TM'),col:n(list,'COL')});
-    const input={firstTurnGoingFirst:true,debutEffective:debut,ropeSafe:true,wobLocked:lockLive(o),itemsPlayable:itemOpen(o),
+    const input={firstTurnGoingFirst:true,debutEffective:debut,ropeSafe:true,wobLocked:lockLive(o)||safeguardLive(o),requiresUnlockedAtFinish,itemsPlayable:itemOpen(o),
       toolsPlayable:toolLive(o)&&!tr.toolPlayLocked,ruins:ruins(o),manualAvailable:tr.energyPlayedTurn!==o.globalTurn&&!tr.energyPlayLocked&&!tr.specialEnergyPlayLocked,
       retreatAvailable:tr.retreatedTurn!==o.globalTurn&&!own(o).active?.publicRestrictions?.cannotRetreat&&!own(o).active?.publicRestrictions?.cannotRetreatWhileActive,
       dowsingAvailable,fodder:fodder?.length??0,board:bs,handBasics:hs,attackerId:target.id,lightningHand:n(h,'L'),
@@ -1100,7 +1105,7 @@ return module.exports;})();
       const attacker=final.board.find(x=>x.kind==='M'&&x.active!==sacrificial),target=opp(o).active,rem=publicRemaining(target),spec=targetSpec(target);
       if(sacrificial&&!final.board.some(x=>x.active&&x.kind==='E'&&x.energy.length===0&&!x.tool))return null;
       const observed=attacker?map.get(attacker.id)?.p:null,energyUnits=attacker?.energy?.reduce((sum,e)=>sum+(e==='DCE'?2:1),0)??0;
-      if(!attacker||attacker.tool!=='tm'||energyUnits<3||!input.debutEffective||(observed&&arr(observed.specialConditions).length)||!target||!spec||
+      if(!attacker||attacker.tool!=='tm'||energyUnits<3||!input.debutEffective||(input.requiresUnlockedAtFinish&&final.locked)||(observed&&arr(observed.specialConditions).length)||!target||!spec||
          !Number.isSafeInteger(rem)||rem<=0||rem>280||arr(target.tools).length||slots(opp(o)).length!==1||!itemOpen(o)||!ruins(o)||!toolLive(o))return null;
       const terminalAttack={attacker:'Meloetta ex BLK 44',attackerId:attacker.id,attackReady:true,toolEffective:true,stableAttackConditions:true,
         energyUnits,ownPrizes:own(o).prizeCount,firstTurnGoingFirst:true,debutEffective:true,opponentBench:[],
@@ -1111,8 +1116,8 @@ return module.exports;})();
       for(const x of final.handBasics)add(x.kind,x.id,'H',0);
       d.forEach((c,i)=>{const k=kind(c);if(['E','U','B'].includes(k))add(k,'discard:'+i,'D',0);});
       while(eggs.length<2){const id='unavailable-egg-'+eggs.length;eggs.push({id,zone:'X',counters:0});if(!certifiedDonors.some(c=>c.id===id))certifiedDonors.push({id,kind:'E',zone:'X'});}
-      return {finishReady:true,itemsPlayable:itemOpen(o),riskyRuinsActive:ruins(o),opponentBenchCount:0,propagationAvailable:!lockLive(o),
-        farewellAvailable:!lockLive(o)||/^Wobbuffet PHF/.test(printing(target)),opponentPrizes:opp(o).prizeCount,pumps:0,carriers:n(h,'RC'),
+      return {finishReady:true,itemsPlayable:itemOpen(o),riskyRuinsActive:ruins(o),opponentBenchCount:0,propagationAvailable:!final.locked,
+        farewellAvailable:!final.locked||/^Wobbuffet PHF/.test(printing(target)),opponentPrizes:opp(o).prizeCount,pumps:0,carriers:n(h,'RC'),
         drawCapacity:own(o).deckCount,eggs,unown,fixed,handDonors,small,allowUnownKO:true,maxStates:30000,terminalAttack,
         ...(sacrificial?{promoteAttackerId:attacker.id}:{})};
     };

@@ -14,15 +14,19 @@ const printing=card=>{
  * @param {object} slot Pinned engine Pokémon card list.
  * @returns {object|null}
  */
-function visiblePokemon(slot){
+function visiblePokemon(slot,cologneActive=false){
   const pokemon=slot.getPokemonCard();
   if(!pokemon)return null;
   const powers=pokemon.powers;
+  // Public, source-attributed positive suppression only. Do not infer false
+  // from missing markers or expose other native markers/hidden identities.
+  const cologneAbility={'Mimikyu PAL':'Safeguard','Iron Thorns ex TWM':'Initialization','Wobbuffet PHF':'Bide Barricade'}[pokemon.fullName];
   const abilitySuppressions=powers.every(power=>
     typeof power?.name==='string'&&power.name.length>0)?
       powers.map(power=>({
-        abilityName:power.name,suppressed:null,
-        reasonCode:null,sourcePrinting:null
+        abilityName:power.name,suppressed:cologneActive&&power.name===cologneAbility?true:null,
+        reasonCode:cologneActive&&power.name===cologneAbility?'CANCELING_COLOGNE':null,
+        sourcePrinting:cologneActive&&power.name===cologneAbility?'Canceling Cologne ASR':null
       })):null;
   return {
     printing:printing(pokemon),name:pokemon.name,
@@ -92,8 +96,9 @@ function visiblePokemon(slot){
 
 /** @param {object} player @param {boolean} [hidePokemon] @returns {object} */
 function publicPlayer(player,hidePokemon=false){
+  const cologneActive=!hidePokemon&&player.marker?.markers?.some(m=>m.name==='CANCELING_COLOGNE_MARKER'&&m.source?.fullName==='Canceling Cologne ASR')===true;
   const pokemonView=slot=>hidePokemon ?
-    (slot.cards.length>0?{concealed:true}:null):visiblePokemon(slot);
+    (slot.cards.length>0?{concealed:true}:null):visiblePokemon(slot,slot===player.active&&cologneActive);
   // Missing or malformed public countdowns remain explicitly unknown.
   const stadiumToolSuppression=player.stadiumAndToolHaveNoEffectTurnsRemaining;
   return {

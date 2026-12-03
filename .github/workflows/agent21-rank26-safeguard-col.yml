@@ -1,0 +1,24 @@
+name: Agent21 Safeguard Cologne native prepared witness
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent21-rank26-safeguard-col.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/2026-12/agent21-rank26-egg-policy-live.native.test.cjs tests/2026-12/agent21-rank26-squawk-once.test.cjs

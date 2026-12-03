@@ -34,11 +34,13 @@ const validationRandom=fn=>{
   try{return fn();}finally{Math.random=saved;}
 };
 
-function run(seat){
+function run(seat,starterName='Shadow Rider Calyrex V CRE'){
+  const cologne=starterName==='Mimikyu PAL';
+  const defender=cologne?runner.resolvePrintedDeck(JSON.parse(fs.readFileSync(path.join(root,'results/aichi-2026/2026-12/agent48-wall2-catcher-penny-v1.json'),'utf8')),native.CardManager.getInstance().getAllCards(),{label:'CatchPenny'}):resolved;
   // Conditional preparation only. No ordinary opening-deal/frequency claim.
   const {f,sourceIds}=stage(seat),own=f.own,opp=f.opponent;
-  const names=resolved.fullNames.slice();
-  const activeIndex=names.indexOf('Shadow Rider Calyrex V CRE');
+  const names=defender.fullNames.slice();
+  const activeIndex=names.indexOf(starterName);
   assert.ok(activeIndex>=0);
   const starter=names.splice(activeIndex,1)[0];
   let id=400000;
@@ -49,7 +51,7 @@ function run(seat){
   opp.deck.cards.splice(0,opp.deck.cards.length,...names.map(card));
   const opponentIds=ids(opp);
   assert.equal(opponentIds.length,60);assert.equal(new Set(opponentIds).size,60);
-  assert.deepEqual(physical(opp).map(c=>c.fullName).sort(),resolved.fullNames.slice().sort());
+  assert.deepEqual(physical(opp).map(c=>c.fullName).sort(),defender.fullNames.slice().sort());
   const restorePump=installDamagePumpSingleSourceHook();
   const adapter=installLiveCopycatDevelopmentAdapter();
   const receipts=[];
@@ -91,9 +93,14 @@ function run(seat){
     for(const c of own.hand.cards.slice())if(c.name!=='Damage Pump')own.hand.moveCardTo(c,own.deck);
     assert.deepEqual(ids(own),sourceIds);assert.deepEqual(ids(opp),opponentIds);
     assert.equal(own.hand.cards.length,4);assert.equal(opp.getPrizeLeft(),6);
+    if(cologne){
+      assert.equal(policy.jointPlan(native.observe(f.state,seat)),null,'no certified attack through live Safeguard');
+      prepareCard(own,'Canceling Cologne',own.hand);
+    }
     const starting=policy.jointPlan(native.observe(f.state,seat));
     assert.ok(starting?.power.requiresPromotion,'native observation must admit the sacrificial line');
     assert.equal(starting.donation.pumpsUsed,4);
+    if(cologne)assert.equal(starting.power.actions[0].kind,'cologne');
     const worker=policy.createPolicy({role:'opponent',seat,policyVersion:policy.POLICY_VERSION,config:{}});
     for(let i=0;i<80;i++){
       const state=f.state,p=pending();
@@ -128,6 +135,10 @@ function run(seat){
         assert.ok(selected);assert.notEqual(selected.kind,'pass');
         dispatchSelectedNativeAction({store:f.store,frontier,token:decision.token,state,actorSeat:seat,native,withValidationRandom:validationRandom});
         receipts.push({type:'root',selected});
+        if(cologne&&selected.actorPrinting==='Canceling Cologne ASR'){
+          const view=native.observe(f.state,seat);
+          assert.deepEqual(view.opponentPublic.active.abilitySuppressions.find(x=>x.abilityName==='Safeguard'),{abilityName:'Safeguard',suppressed:true,reasonCode:'CANCELING_COLOGNE',sourcePrinting:'Canceling Cologne ASR'});
+        }
       }
     }
     assert.equal(f.state.phase,GamePhase.FINISHED,JSON.stringify(receipts));
@@ -135,10 +146,12 @@ function run(seat){
     assert.equal(opp.getPrizeLeft(),1);
     assert.equal(own.discard.cards.filter(c=>c.name==='Damage Pump').length,4);
     assert.deepEqual(ids(own),sourceIds);assert.deepEqual(ids(opp),opponentIds);
-    console.log('AGENT21_EGG_POLICY_NATIVE',JSON.stringify({seat,winner:seat,policy:policy.POLICY_VERSION,receipts,conditional:true,competitiveQualified:false}));
+    console.log('AGENT21_EGG_POLICY_NATIVE',JSON.stringify({seat,starterName,winner:seat,policy:policy.POLICY_VERSION,receipts,conditional:true,competitiveQualified:false}));
   }catch(error){
     console.error('AGENT21_EGG_POLICY_PARTIAL',JSON.stringify({seat,receipts,turn:f.state.turn,phase:f.state.phase,oppPrizes:opp.getPrizeLeft(),error:String(error?.message??error)}));
     throw error;
   }finally{adapter.restore();restorePump();}
 }
 for(const seat of [0,1])test('actor-only Egg starter policy wins on the prepared original 60, seat '+seat,()=>run(seat));
+
+for(const seat of [0,1])test('actor-only Egg starter defeats Safeguard after native Cologne, seat '+seat,()=>run(seat,'Mimikyu PAL'));
