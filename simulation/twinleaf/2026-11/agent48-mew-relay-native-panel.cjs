@@ -1,4 +1,5 @@
 'use strict';
+const {installFirstTurnWonder}=require('./agent48-first-turn-wonder.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 const zlib = require('node:zlib');
@@ -59,7 +60,7 @@ function resolveOne(deck, label) {
   return resolved;
 }
 
-function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/agent48-mew-relay',arms=Object.keys(files),pressurePolicy=false,captureTrace=true,thornsPilot=false,regidragoPilot=false,energyPromptRepair=false,stallOpponent=false,connectorV16=false,regidragoTempoV17=false,regidragoTempoV19=false,wallRecursionV18=false,wallEscapeV20=false,openingDenialV22=false,wallFirstV23=false,openingEngineV24=false,thinOpeningRescue=false,exitToolPriority=false,thinPreserveFloat=false,thinDenial=false,drawAccess=false,drawAccessTreasure=false,earlyControl=false,quiet=false}={}) {
+function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/agent48-mew-relay',arms=Object.keys(files),pressurePolicy=false,captureTrace=true,thornsPilot=false,regidragoPilot=false,energyPromptRepair=false,stallOpponent=false,connectorV16=false,regidragoTempoV17=false,regidragoTempoV19=false,wallRecursionV18=false,wallEscapeV20=false,openingDenialV22=false,wallFirstV23=false,openingEngineV24=false,thinOpeningRescue=false,exitToolPriority=false,thinPreserveFloat=false,thinDenial=false,drawAccess=false,drawAccessTreasure=false,earlyControl=false,openingWonder=false,quiet=false}={}) {
   if(![0,1].includes(seat)||!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff||
      !Number.isSafeInteger(maxActions)||maxActions<1||maxActions>1200)
     throw new Error('Invalid bounded panel parameters');
@@ -67,6 +68,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
   const policyName=pressurePolicy===true?'v1':pressurePolicy;
   if(connectorV16&&policyName!=='v15')throw new Error('v16 overlay requires v15 baseline');
   if(regidragoTempoV17&&!connectorV16)throw new Error('v17 requires v16 baseline');
+  if(openingWonder&&(!drawAccess||!['reserve','prefetch'].includes(openingWonder)))throw Error('first Wonder requires drawAccess and known mode');
   if(drawAccessTreasure&&!drawAccess)throw Error('Treasure draw requires drawAccess');
   if(thinPreserveFloat&&!thinOpeningRescue)throw new Error('float preservation requires thin opening rescue');
   if((thinOpeningRescue||exitToolPriority||thinDenial||drawAccess)&&!regidragoTempoV17)throw new Error('thin opening rescue requires v17 baseline');
@@ -86,7 +88,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
   if(pin!==actualPin)throw new Error('Submodule does not match research gitlink');
   const outcomes=[];
   const metadata={evidenceClass:'developmental generic-bot games, not competitive inference',
-    researchSha:git(['rev-parse','HEAD']),twinleafGitlink:pin,rank,seed,candidateSeat:seat,maxActions,arms,pressurePolicy,captureTrace,thornsPilot,regidragoPilot,energyPromptRepair,stallOpponent,connectorV16,regidragoTempoV17,regidragoTempoV19,wallRecursionV18,wallEscapeV20,openingDenialV22,wallFirstV23,openingEngineV24,thinOpeningRescue,exitToolPriority,thinPreserveFloat,thinDenial,drawAccess,drawAccessTreasure,earlyControl};
+    researchSha:git(['rev-parse','HEAD']),twinleafGitlink:pin,rank,seed,candidateSeat:seat,maxActions,arms,pressurePolicy,captureTrace,thornsPilot,regidragoPilot,energyPromptRepair,stallOpponent,connectorV16,regidragoTempoV17,regidragoTempoV19,wallRecursionV18,wallEscapeV20,openingDenialV22,wallFirstV23,openingEngineV24,thinOpeningRescue,exitToolPriority,thinPreserveFloat,thinDenial,drawAccess,drawAccessTreasure,earlyControl,openingWonder};
   for(const arm of arms) {
     const armFile=files[arm]||experimentalFiles[arm];
     if(!armFile)throw new Error('Unknown arm '+arm);
@@ -149,6 +151,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
           if(['dualClefRanger','rangerHood','rangerTreasure'].includes(arm))rangerBreakAudit=installRangerBreak(agents[seat],seat,candidate.cardIds);
           if(arm==='dualRestart')restartAudit=installRestartPilot(agents[seat],seat);
           if(earlyControl)earlyControlAudit=installEarlyControl(agents[seat],seat);
+          if(openingWonder)installFirstTurnWonder(agents[seat],seat,regidragoTempoV17Audit,{mode:openingWonder});
           if(energyPromptRepair)energyPromptAudit=agents.map((agent,i)=>installEnergyPromptRepair(agent,i));
           if(thornsPilot&&[6,24,29].includes(rank))thornsAudit=(thornsPilot==='v4'?installThornsPilotV4:thornsPilot==='v3'?installThornsPilotV3:thornsPilot==='v2'?installThornsPilotV2:installThornsPilot)(agents[1-seat],1-seat);
         }}:{})
@@ -163,7 +166,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
         fs.writeFileSync(path.join(outDir,label+'.trace.json.gz'),zlib.gzipSync(JSON.stringify(fullStateTrace)));
       record={...record,finished:game.finished,endReason:game.endReason,
         winnerRaw:game.winner,turns:game.turns,actions:game.actions,firstTurnSlot:game.firstTurnSlot,
-        policy:game.policy+(pressurePolicy?'+Agent48OpeningPressure-'+policyName+(connectorV16?'+ConnectorV16':'')+(regidragoTempoV17?'+RegidragoTempoV17':'')+(regidragoTempoV19?'+RegidragoTempoV19':'')+(openingDenialV22?'+OpeningDenialV22':'')+(openingEngineV24?'+OpeningEngineV24':'')+(thinOpeningRescue?'+ThinOpeningRescue':'')+(exitToolPriority?'+ExitToolPriority':'')+(thinPreserveFloat?'+ThinPreserveFloat':'')+(thinDenial?'+ThinDenial':'')+(drawAccess?'+DrawAccess':'')+(drawAccessTreasure?'+DrawAccessTreasure':'')+(earlyControl?'+EarlyControl':'')+(wallRecursionV18?'+WallRecursionV18':'')+(wallEscapeV20?'+WallEscapeV20':'')+(wallFirstV23?'+WallFirstV23':'')+(arm==='dualRestart'?'+RestartPilot':'')+'@seat'+seat:''),pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,mobilityAudit,stallOpponentAudit,connectorV16Audit,regidragoTempoV17Audit,wallRecursionV18Audit,wallEscapeV20Audit,wallFirstV23Audit,diancieAudit,rangerBreakAudit,restartAudit,earlyControlAudit,deckHashes:game.deckHashes,
+        policy:game.policy+(pressurePolicy?'+Agent48OpeningPressure-'+policyName+(connectorV16?'+ConnectorV16':'')+(regidragoTempoV17?'+RegidragoTempoV17':'')+(regidragoTempoV19?'+RegidragoTempoV19':'')+(openingDenialV22?'+OpeningDenialV22':'')+(openingEngineV24?'+OpeningEngineV24':'')+(thinOpeningRescue?'+ThinOpeningRescue':'')+(exitToolPriority?'+ExitToolPriority':'')+(thinPreserveFloat?'+ThinPreserveFloat':'')+(thinDenial?'+ThinDenial':'')+(drawAccess?'+DrawAccess':'')+(drawAccessTreasure?'+DrawAccessTreasure':'')+(earlyControl?'+EarlyControl':'')+(openingWonder?'+FirstWonder-'+openingWonder:'')+(wallRecursionV18?'+WallRecursionV18':'')+(wallEscapeV20?'+WallEscapeV20':'')+(wallFirstV23?'+WallFirstV23':'')+(arm==='dualRestart'?'+RestartPilot':'')+'@seat'+seat:''),pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,mobilityAudit,stallOpponentAudit,connectorV16Audit,regidragoTempoV17Audit,wallRecursionV18Audit,wallEscapeV20Audit,wallFirstV23Audit,diancieAudit,rangerBreakAudit,restartAudit,earlyControlAudit,deckHashes:game.deckHashes,
         resolvedCandidateMods:candidate.modifications,resolvedOpponentMods:opponent.modifications,
         traceComplete:fullStateTrace?.complete??false,traceSteps:fullStateTrace?.stepCount??null,
         traceErrors:[game.fullStateTraceCaptureError,game.fullStateTracePublicBoardError,game.fullStateTraceHumanSummaryError].filter(Boolean),
