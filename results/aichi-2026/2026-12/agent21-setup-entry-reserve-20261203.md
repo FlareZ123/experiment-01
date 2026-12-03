@@ -1,0 +1,3 @@
+# Conservative setup entry reservation in common candidate panel
+
+70ced1757d6e78002b69e5ae40505daa6f528f8b adds an opt-in setup overlay preserving a hand-entry trigger Basic only when two other Pokemon remain in play. 7/7 direct tests pass. CI [47069189634](https://github.com/FlareZ123/experiment-01/actions/runs/47069189634) completed all 32 developmental games across ranks 6/10/14/32, CatchPenny/DualClef both seats, reserve off/on. All 16 matched pairs had identical winner, turns and action count; no overlay activation. No demonstrated benefit or harm. Native setup hook still needs a targeted conditional positive witness, not another untargeted full-game batch. Artifacts 15700882280,15699998651,15700587446,15700342306.
