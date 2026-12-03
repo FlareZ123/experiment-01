@@ -1,0 +1,51 @@
+name: Agent31 Solar Revelation architecture screen
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-solar-architecture.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - rank: 3
+            seed: 3712948840
+          - rank: 5
+            seed: 1505291914
+          - rank: 6
+            seed: 290158542
+          - rank: 14
+            seed: 1884701717
+          - rank: 21
+            seed: 1087744083
+          - rank: 27
+            seed: 802538965
+          - rank: 32
+            seed: 3845569694
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native Solar Revelation effect-direction gate
+        run: node --test tests/agent31-solar-revelation.native.test.cjs
+      - name: Fresh native paired blocks
+        run: node simulation/twinleaf/2026-11/agent31-solar-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} artifacts/solar
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: solar-${{ matrix.rank }}
+          path: artifacts/solar
+          retention-days: 30
