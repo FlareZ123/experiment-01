@@ -529,7 +529,7 @@ module.exports={planJointKnownTurn,verifyPostPowerProjection};
 
 return module.exports;})();
 (function rank26(module){
-  const POLICY_VERSION='agent21-rank26-native-development-v16';
+  const POLICY_VERSION='agent21-rank26-native-development-v17';
   const VERSION=POLICY_VERSION;
   const SOURCE_RANK=26, SOURCE_LIST_BLOB_SHA1='ae773f6201d7aa69d31914dbfee66f3fba692200';
   const ENGINE_PIN='a9905a76a6c4103ba4b6cb9a49e86bad795c5c05';
@@ -798,6 +798,18 @@ return module.exports;})();
     // Protect singular power/mobility and donation resources. Abstain rather than silently burn them.
     return 0;
   }
+  // Evaluate the physical cost after the source Item leaves hand; a
+  // duplicate can otherwise seem disposable only because the paid Item
+  // itself is still counted. Persist the exact selected cost in the worker.
+  function genericItemCost(a,o){
+    const k=kind(a.actorPrinting),index=meta(a).handIndex,h=hand(o);
+    if(!['QB','DM'].includes(k)||!Number.isSafeInteger(index)||index<0||index>=h.length||kind(h[index])!==k)return null;
+    const after=h.filter((_,i)=>i!==index),view={...o,ownHand:after};
+    const needed=k==='QB'?1:2;
+    const ranked=after.map((x,i)=>({x,i,score:discardValue(view,kind(x))})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.i-b.i);
+    if(ranked.length<needed)return null;
+    return ranked.slice(0,needed).map(x=>printing(x.x));
+  }
   function basicScore(o,k,fromDeckDirect=false){
     if(k==='M'&&!find(o,'M')&&!has(hand(o),'M'))return 300;
     if(k==='K'&&!find(o,'K')&&!has(hand(o),'K')&&!has(own(o).lostZone,'K'))return 260;
@@ -930,7 +942,7 @@ return module.exports;})();
       (g.zone==='bench'&&has(discard(o),'L')&&find(o,'K'))||suppression(g.p,'Debut Performance')===true||
       (terminalReady(o)&&opp(o).prizeCount>1))?1850:0;
     if(k==='BC')return compressorUseful(o)?590:0;
-    if(k==='QB'&&room>0&&h.some(x=>discardValue(o,kind(x))>0)&&(
+    if(k==='QB'&&room>0&&genericItemCost(a,o)&&(
       (!find(o,'M')&&!has(h,'M')&&available(o,'M')!==false)||
       (!find(o,'K')&&!has(h,'K')&&available(o,'K')!==false)||
       (h.length<=3&&['C','D','S','E','U'].some(k=>available(o,k)!==false&&basicScore(o,k)>0))||
@@ -942,7 +954,7 @@ return module.exports;})();
     if(k==='MAIL'||k==='PAD')return h.length<=6||recoveryMode(o)?390:0;
     if(k==='NAV')return !ruins(o)&&!has(h,'R')?480:0;
     if(k==='RC')return room>0&&has(discard(o),'E')&&needEgg(o)||room>=2&&has(discard(o),'U')&&h.length<=4?310:0;
-    if(k==='DM')return h.filter(x=>discardValue(o,kind(x))>0).length>=2&&discard(o).some(x=>trainerScore(o,kind(x))>=175)?300:0;
+    if(k==='DM')return genericItemCost(a,o)&&discard(o).some(x=>trainerScore(o,kind(x))>=175)?300:0;
     if(k==='ROPE')return slots(opp(o)).length===1&&g?.zone==='bench'&&readyTarget(o)?.zone==='bench'&&(opp(o).prizeCount===1||Number(o.globalTurn)===1)?1750:0;
     if(k==='CC')return opp(o).prizeCount<own(o).prizeCount&&slots(opp(o)).length>1&&readyTarget(o)?.zone==='active'&&opp(o).prizeCount===1?1400:0;
     if(k==='RED')return opp(o).prizeCount<=3&&opp(o).handCount>3?120:0;
@@ -1191,6 +1203,7 @@ return module.exports;})();
       // A selected root is committed once in this per-game worker; failed dispatch
       // is a game abort, not an opportunity to attempt the same Ability again.
       if(a.kind==='use-ability'&&meta(a).abilityName==='Squawk and Seize')context.squawkUsed=true;
+      if(a.kind==='play-card'&&['QB','DM'].includes(kind(a.actorPrinting))){const cost=genericItemCost(a,o);if(cost)context.intent={type:'generic-item-cost',source:kind(a.actorPrinting),cost};}
       return chooseAction(a.token);
     }
     // Only a failed certified joint action is an abstention (above). Legal availability of
@@ -1247,6 +1260,11 @@ return module.exports;})();
           return choice&&m.minimumCount===1&&m.maximumCount===1?chooseChoices([choice.token]):abstain('NO_LEGAL_CARD_SET');
         }
         return abstain('UNSUPPORTED_PROMPT_TYPE');
+      }
+      if((sk==='QB'||sk==='DM')&&z==='hand'&&context.intent?.type==='generic-item-cost'&&context.intent.source===sk){
+        const wanted=context.intent.cost.slice();
+        const selected=arr(p.choices).filter(c=>{const i=wanted.indexOf(c.printing);if(i<0||!visible(c,'hand'))return false;wanted.splice(i,1);return true;});
+        return wanted.length===0&&selected.length>=m.minimumCount&&selected.length<=m.maximumCount?chooseChoices(selected.map(c=>c.token)):abstain('NO_LEGAL_CARD_SET');
       }
       if((sk==='QB'||sk==='DM')&&z==='hand')return pick(p,c=>visible(c,'hand')?discardValue(o,kind(c)):0,{want:sk==='QB'?1:2});
       if(sk==='B'&&effect==='Rototiller'&&z==='discard')return pick(p,c=>visible(c,'discard')?Math.max(1,rototillerValue(o,kind(c))):0,{want:1});
@@ -1394,5 +1412,5 @@ return module.exports;})();
       finally{auditContext=null;}
     }});
   }
-  module.exports={POLICY_VERSION:VERSION,SOURCE_RANK,SOURCE_LIST_BLOB_SHA1,ENGINE_PIN,WORKER_PROTOCOL_BLOB_SHA1:PROTOCOL_BLOB,createPolicy,scoreRoot,scoreAttack,kind,root,prompt,donationPlan,terminalReady,powerPlan,powerInputFor,jointPlan,powerAction,donationAction,dowsingFodder,acquisitionInventory,rememberCompressorSearch,applyLocalKnowledge,resourceNeeds,expectedUseful,expectedDrawValue,resetValue};
+  module.exports={POLICY_VERSION:VERSION,SOURCE_RANK,SOURCE_LIST_BLOB_SHA1,ENGINE_PIN,WORKER_PROTOCOL_BLOB_SHA1:PROTOCOL_BLOB,createPolicy,scoreRoot,scoreAttack,kind,root,prompt,donationPlan,terminalReady,powerPlan,powerInputFor,jointPlan,powerAction,donationAction,dowsingFodder,genericItemCost,acquisitionInventory,rememberCompressorSearch,applyLocalKnowledge,resourceNeeds,expectedUseful,expectedDrawValue,resetValue};
 })(module);

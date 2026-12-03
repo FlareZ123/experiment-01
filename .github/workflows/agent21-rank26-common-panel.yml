@@ -17,6 +17,8 @@ jobs:
         include:
           - seed: 2026120302
             seat: 0
+          - seed: 2026120374
+            seat: 1
     steps:
       - uses: actions/checkout@v4
       - run: git submodule update --init --depth=1 vendor/twinleaf
@@ -28,11 +30,11 @@ jobs:
       - name: Compile pinned Twinleaf
         working-directory: vendor/twinleaf/ptcg-server
         run: npm ci --no-audit --no-fund && npm run compile
-      - run: node --test tests/2026-12/agent21-rank26-squawk-once.test.cjs tests/2026-12/agent21-rank26-compressor-k1.test.cjs
+      - run: node --test tests/2026-12/agent21-rank26-squawk-once.test.cjs tests/2026-12/agent21-rank26-compressor-k1.test.cjs tests/2026-12/agent21-rank26-item-cost.test.cjs
       - name: Replay incomplete exact source blocks
         run: |
           # One fresh process per seat/mode: V3 initializer must precede any generic card loading.
-          node simulation/twinleaf/2026-12/agent21-rank26-common-panel.cjs ${{ matrix.seed }} rank26-v16 ${{ matrix.seat }}
+          node simulation/twinleaf/2026-12/agent21-rank26-common-panel.cjs ${{ matrix.seed }} rank26-v17 ${{ matrix.seat }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
