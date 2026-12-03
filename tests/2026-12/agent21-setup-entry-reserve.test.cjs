@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {test}=require('node:test');
+const {reserveFromSetup}=require('../../simulation/twinleaf/2026-12/agent21-setup-entry-reserve.cjs');
+const c=fullName=>({fullName}),v=c('Shadow Rider Calyrex V CRE'),v2=c(v.fullName),l=c('Tapu Lele-GX GRI'),r=c('Radiant Eternatus CRZ'),w=c('Mimikyu PAL');
+test('hold Lele while two other Basics still enter',()=>assert.deepEqual(reserveFromSetup([v,l,w],0,false),[v,w]));
+test('never remove sole backup',()=>assert.deepEqual(reserveFromSetup([v,l],0,false),[v,l]));
+test('never remove chosen Active',()=>assert.deepEqual(reserveFromSetup([l,v,w],0,false),[l,v,w]));
+test('physical duplicates preserved; reserve both triggers',()=>assert.deepEqual(reserveFromSetup([v,v2,l,r],0,false),[v,v2]));
+test('post-compensation setup considers existing board',()=>assert.deepEqual(reserveFromSetup([l],2,true),[]));
+test('post-compensation lone Active retains backup',()=>assert.deepEqual(reserveFromSetup([l],1,true),[l]));
+test('do not alter non-trigger selections',()=>assert.deepEqual(reserveFromSetup([v,w,v2],0,false),[v,w,v2]));

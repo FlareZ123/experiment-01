@@ -1,0 +1,49 @@
+name: Agent21 leading fixed candidates setup entry reserve
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent21-setup-entry-panel.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rank: 6
+            seed: 2026120361
+          - rank: 10
+            seed: 2026120362
+          - rank: 14
+            seed: 2026120363
+          - rank: 32
+            seed: 2026120364
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Compile pinned Twinleaf
+        working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/2026-12/agent21-setup-entry-reserve.test.cjs
+      - name: Fixed 60 baseline and reserve both seats
+        run: |
+          for seat in 0 1; do
+            node simulation/twinleaf/2026-12/agent21-setup-entry-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} "$seat"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: setup-entry-panel-${{ matrix.rank }}
+          path: artifacts/agent21-setup-entry-panel
+          retention-days: 7
+          if-no-files-found: warn
