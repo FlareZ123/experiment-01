@@ -1,0 +1,52 @@
+name: Agent45 fixed 60 retain-Penny Ranger cross-field screen
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/agent45-ranger-retain-penny.yml'
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: diagnostic, blocks: '13:1910097918:v2'}
+          - {group: A, blocks: '2:1262928964:v3 13:1099748684:v3'}
+          - {group: B, blocks: '3:3482864814:v3 14:1244948941:v3'}
+          - {group: C, blocks: '6:1300620349:v3 10:1855991131:v3'}
+          - {group: D, blocks: '8:1645978209:v3 12:3594867462:v3'}
+          - {group: E, blocks: '9:3426349758:v3 18:731837992:v3'}
+          - {group: F, blocks: '20:3841810667:v3 21:1806266395:v3'}
+          - {group: G, blocks: '24:1182328010:v3 27:666695516:v3'}
+          - {group: H, blocks: '29:1458381690:v3 32:3468844560:v3'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+      - run: node --test tests/agent45-ranger-break.test.cjs tests/agent45-regidrago-native-tactics-v2.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Run paired four-arm fixed-60 screen
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+        run: |
+          for b in $BLOCKS; do
+            IFS=: read -r rank seed source <<< "$b"
+            for seat in 0 1; do
+              node simulation/twinleaf/2026-11/agent45-ranger-retain-penny-panel.cjs "$rank" "$seed" "$seat" "$source" "artifacts/rank-$rank/seat-$seat"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ranger-retain-penny-${{ matrix.group }}
+          path: artifacts
+          retention-days: 7

@@ -33,7 +33,7 @@ const {installRangerBreak}=require('./agent45-ranger-break.cjs');
 
 const {installDianciePilot}=require('../2026-12/agent16-diancie-pilot.cjs');
 const root = path.resolve(__dirname, '../../..');
-const experimentalFiles={dualClefRanger:'results/aichi-2026/2026-12/agent45-dual-clefairy-ranger-v1.json',dualGate:'results/aichi-2026/2026-12/agent48-dual-gate-v1.json',dualDraw:'results/aichi-2026/2026-12/agent48-dual-draw-v1.json',cassiusEscape:'results/aichi-2026/2026-12/agent48-cassius-escape-v1.json',tateEscape:'results/aichi-2026/2026-12/agent48-tate-escape-v1.json',dualClef:'results/aichi-2026/2026-12/agent48-dual-clefairy-boss-v1.json',brockLoop:'results/aichi-2026/2026-12/agent48-brock-lusamine-loop-v1.json',brockFlex:'results/aichi-2026/2026-12/agent48-brock-lusamine-flex-v1.json',catchPenny:'results/aichi-2026/2026-12/agent48-wall2-catcher-penny-v1.json',catchSwitch:'results/aichi-2026/2026-12/agent48-wall2-catcher-switch-v1.json',diancieStamp:'results/aichi-2026/2026-12/agent16-wall2-diancie-stamp-v1.json',diancieBelt:'results/aichi-2026/2026-12/agent16-wall2-diancie-belt-v1.json'};
+const experimentalFiles={rangerHood:'results/aichi-2026/2026-12/agent45-dual-clefairy-ranger-hood-v1.json',rangerTreasure:'results/aichi-2026/2026-12/agent45-dual-clefairy-ranger-treasure-v1.json',dualClefRanger:'results/aichi-2026/2026-12/agent45-dual-clefairy-ranger-v1.json',dualGate:'results/aichi-2026/2026-12/agent48-dual-gate-v1.json',dualDraw:'results/aichi-2026/2026-12/agent48-dual-draw-v1.json',cassiusEscape:'results/aichi-2026/2026-12/agent48-cassius-escape-v1.json',tateEscape:'results/aichi-2026/2026-12/agent48-tate-escape-v1.json',dualClef:'results/aichi-2026/2026-12/agent48-dual-clefairy-boss-v1.json',brockLoop:'results/aichi-2026/2026-12/agent48-brock-lusamine-loop-v1.json',brockFlex:'results/aichi-2026/2026-12/agent48-brock-lusamine-flex-v1.json',catchPenny:'results/aichi-2026/2026-12/agent48-wall2-catcher-penny-v1.json',catchSwitch:'results/aichi-2026/2026-12/agent48-wall2-catcher-switch-v1.json',diancieStamp:'results/aichi-2026/2026-12/agent16-wall2-diancie-stamp-v1.json',diancieBelt:'results/aichi-2026/2026-12/agent16-wall2-diancie-belt-v1.json'};
 const files = {
   lockbridge: 'results/aichi-2026/2026-11/agent31-lockbridge-shadow-rider-v1.json',
   direct: 'results/aichi-2026/2026-11/agent48-direct-horror-lockbridge-control-v1.json',
@@ -141,7 +141,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
           if(wallRecursionV18)wallRecursionV18Audit=installWallRecursionV18(agents[seat],seat);
           if(wallEscapeV20)wallEscapeV20Audit=installWallEscapeV20(agents[seat],seat);
           if(wallFirstV23)wallFirstV23Audit=installWallFirstV23(agents[seat],seat,candidate.cardIds);
-          if(arm==='dualClefRanger')rangerBreakAudit=installRangerBreak(agents[seat],seat,candidate.cardIds);
+          if(['dualClefRanger','rangerHood','rangerTreasure'].includes(arm))rangerBreakAudit=installRangerBreak(agents[seat],seat,candidate.cardIds);
           if(energyPromptRepair)energyPromptAudit=agents.map((agent,i)=>installEnergyPromptRepair(agent,i));
           if(thornsPilot&&[6,24,29].includes(rank))thornsAudit=(thornsPilot==='v4'?installThornsPilotV4:thornsPilot==='v3'?installThornsPilotV3:thornsPilot==='v2'?installThornsPilotV2:installThornsPilot)(agents[1-seat],1-seat);
         }}:{})
