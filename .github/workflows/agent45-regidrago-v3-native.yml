@@ -1,0 +1,45 @@
+name: Agent45 Regidrago source-pilot v3 engine comparison
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/agent45-regidrago-v3-native.yml'
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {block: diagnostic-14, rank: 14, seed: 4284116878, trace: 1}
+          - {block: fresh-13, rank: 13, seed: 3356427692, trace: 0}
+          - {block: fresh-14, rank: 14, seed: 1017524202, trace: 0}
+          - {block: fresh-32, rank: 32, seed: 3498275250, trace: 0}
+          - {block: fresh-10, rank: 10, seed: 118409823, trace: 0}
+          - {block: fresh-21, rank: 21, seed: 3086232131, trace: 0}
+          - {block: fresh-27, rank: 27, seed: 1335204343, trace: 0}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+      - run: node --test tests/agent45-regidrago-native-tactics-v2.test.cjs && node --check simulation/twinleaf/2026-11/agent48-regidrago-native-pilot.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Compare original-list source policies on identical deals
+        run: |
+          for seat in 0 1; do
+            node simulation/twinleaf/2026-11/agent45-regidrago-v3-native-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} "$seat" ${{ matrix.trace }} "artifacts/seat-$seat"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regidrago-v3-${{ matrix.block }}
+          path: artifacts
+          retention-days: 7

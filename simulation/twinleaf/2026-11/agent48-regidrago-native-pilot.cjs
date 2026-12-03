@@ -40,18 +40,19 @@ function pickApexScore({attack,damage=0,targetHP=280,targetPrizes=2,remainingPri
   if(attack==='Overclock')return opponentHand>=4?40:60;
   return 300*total+(blocked?0:damage);
 }
-function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false}={}){
+function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false,engineV3=false}={}){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,UseAbilityAction,RetreatAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
   const {ChooseCardsPrompt}=engine('game/store/prompts/choose-cards-prompt');
+  const {ConfirmPrompt}=engine('game/store/prompts/confirm-prompt');
   const {ChoosePokemonPrompt}=engine('game/store/prompts/choose-pokemon-prompt');
   const {ChooseAttackPrompt}=engine('game/store/prompts/choose-attack-prompt');
   const {AttachEnergyPrompt}=engine('game/store/prompts/attach-energy-prompt');
   const {PutDamagePrompt}=engine('game/store/prompts/put-damage-prompt');
   const {GamePhase}=engine('game/store/state/state');
   const {GameMessage}=engine('game/game-message');
-  const {SuperType,Stage,CardType}=engine('game/store/card/card-types');
+  const {SuperType,Stage,CardType,TrainerType}=engine('game/store/card/card-types');
   const {StateUtils}=engine('game/store/state-utils');
   const original=ai.decodeNextAction.bind(ai),id=seat===0?101:202,audit=[];
   let turn=-1,pending=null,failed=new Set(),searches=0;
@@ -68,6 +69,7 @@ function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false}={}){
   const knownDeck=n=>deckIds.some(x=>x.startsWith(n+' ')||x===n);
   const discardDonors=p=>p.discard.cards.filter(c=>donors.includes(c.name));
   const distinctDonors=p=>new Set(discardDonors(p).map(c=>c.name));
+  const payloadCount=p=>distinctDonors(p).size+Number(engineV3&&p.discard.cards.some(c=>c.name===V));
   const nPrizes=p=>p.getPrizeLeft?.()??p.prizes.cards.filter(x=>x.cards?.length).length;
   // Opt-in source pilot v2: project only the public board and own resource counts.
   const tools=x=>Array.isArray(x?.tools)?x.tools:(x?.tools?.cards??[]);
@@ -140,6 +142,7 @@ function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false}={}){
     if(c.name==='Battle VIP Pass'&&s.turn>2)return 350;
     if(c.name===V||c.name===STAR){const copies=p.hand.cards.filter(x=>x.name===c.name).length;return copies>1&&count(p,V)+count(p,STAR)>=2?110:-100;}
     if(c.name==='Double Dragon Energy')return -200;
+    if(engineV3&&c.name==='Marshadow'&&st(s)==='Temple of Sinnoh')return -200;
     if(/Grass Energy|Fire Energy/.test(c.name))return p.hand.cards.filter(x=>x.name===c.name).length>=3?100:0;
     if(drawSupport.test(c.name))return p.hand.cards.filter(x=>drawSupport.test(x.name)).length>=2?125:-100;
     if(c.name==='Crispin'||c.name==='Raihan'||c.name==='Guzma'||c.name==='Prime Catcher')return -30;
@@ -163,6 +166,78 @@ function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false}={}){
       (name(b.s)===STAR?40:0)+(power(s,b.s).ready?100:0)-power(s,b.s).missing*20+Number(b.s===p.active)*15
       -((name(a.s)===STAR?40:0)+(power(s,a.s).ready?100:0)-power(s,a.s).missing*20+Number(a.s===p.active)*15))[0];
   }
+  // Engine v3 is a separate opt-in overlay. Every target is own hand,
+  // public board, or a legal choice prompt. No inspection of prize/deck order.
+  const v3Draw=['Lillie\'s Determination',"Professor's Research",'Professor Sycamore','Iono','N','Marnie','Carmine'];
+  const v3SupportNames=['Crispin','Raihan','Guzma',...v3Draw];
+  const benchPlay=(s,p,n,why)=>{
+    const c=get(p,n),i=free(p);return c&&i>=0&&emit(s,action(p,c,slot(SlotType.BENCH,i)),why,{card:c.fullName});
+  };
+  const entryLive=(s,p)=>!['Path to the Peak','Silent Lab'].includes(st(s))&&
+    !['Iron Thorns ex','Galarian Weezing','Klefki','Wobbuffet'].includes(name(other(s,p).active));
+  function v3Temple(s,p,best){
+    if(!best||st(s)!=='Temple of Sinnoh'||power(s,best.s).ready)return;
+    const names=energy(best.s).map(c=>c.name);
+    if(!names.includes('Double Dragon Energy')||apexFunding(names,false).missing>=power(s,best.s).missing)return;
+    for(const n of ['Megaton Blower','Field Blower']){
+      const a=playable(s,p,n,'drago-v3-remove-temple-item');if(a){pending={kind:'v3-temple-item'};return a;}
+    }
+    const m=rows(p).find(r=>r.s!==p.active&&name(r.s)==='Marshadow');
+    if(m){const a=emit(s,new UseAbilityAction(id,'Resetting Hole',m.t),'drago-v3-resetting-hole');if(a)return a;}
+    if(free(p)>=0){
+      const a=benchPlay(s,p,'Marshadow','drago-v3-bench-temple-answer');if(a)return a;
+      if(!m&&!have(p,'Marshadow')){const a2=search(s,p,'Marshadow');if(a2)return a2;}
+    }
+    for(const c of p.hand.cards.filter(c=>c.trainerType===TrainerType.STADIUM&&c.name!=='Temple of Sinnoh')){
+      const a=playable(s,p,c.name,'drago-v3-replace-temple');if(a)return a;
+    }
+  }
+  function v3Support(s,p,best){
+    const hand=p.hand.cards,op=other(s,p),act=p.active,ko=p.pokemonKnockedOutDuringOpponentsLastTurn===true;
+    const ready=best&&name(best.s)===STAR&&power(s,best.s).ready&&payloadCount(p)>0;
+    const dry=!best||!ready||best.s!==act;
+    if(!dry)return;
+    if(canSupport(s,p)&&best&&!power(s,best.s).ready&&ko&&p.discard.cards.some(c=>['Grass Energy','Fire Energy'].includes(c.name))){
+      const a=playable(s,p,'Raihan','drago-v3-raihan');if(a){pending={kind:'v3-raihan',target:best.t};return a;}
+    }
+    // A ready bench attacker is not a reason to burn a good hand; pivot first.
+    if(ready&&best.s!==act&&free(p)>=0&&pokemon(act)?.stage===Stage.BASIC&&!count(p,LATIAS)){
+      const a=benchPlay(s,p,LATIAS,'drago-v3-latias-pivot');if(a)return a;
+      if(!have(p,LATIAS)){const a2=search(s,p,LATIAS);if(a2)return a2;}
+    }
+    if(ready&&best.s!==act&&op.bench.some(occupied)){
+      const xs=op.bench.map((x,index)=>({x,index})).filter(r=>occupied(r.x))
+        .sort((a,b)=>(wallFor(s,a.x)?1:0)-(wallFor(s,b.x)?1:0)||hp(a.x)-hp(b.x)||prizeValue(b.x)-prizeValue(a.x));
+      for(const n of ['Prime Catcher','Guzma']){
+        if(n==='Guzma'&&!canSupport(s,p))continue;
+        const a=playable(s,p,n,'drago-v3-pivot-gust');if(a){pending={kind:'v3-pivot',ownIndex:best.t.index,oppIndex:xs[0].index};return a;}
+      }
+    }
+    // Prefer a concrete evolution/energy search to draw if the current
+    // action sequence can already reach a funded attack.
+    if(best&&name(best.s)===STAR&&power(s,best.s).ready&&payloadCount(p)>0)return;
+    if(p.deck.cards.length<=6)return;
+    if(canSupport(s,p)){
+      for(const n of v3Draw){
+        const c=get(p,n);if(!c)continue;
+        const a=playable(s,p,n,'drago-v3-draw-supporter');if(a)return a;
+      }
+      if(entryLive(s,p)&&free(p)>=0){
+        const a=benchPlay(s,p,LELE,'drago-v3-wonder-tag');if(a){pending={kind:'v3-wonder'};return a;}
+        if(!have(p,LELE)){const a2=search(s,p,LELE);if(a2)return a2;}
+      }
+    }
+    if(s.turn<=2&&p.supporterTurn<s.turn&&get(p,'Carmine')){
+      const a=playable(s,p,'Carmine','drago-v3-carmine');if(a)return a;
+    }
+    // Dedenne/Squawk are purposeful draw connectors, not filler bench seats.
+    if(entryLive(s,p)&&free(p)>=0&&hand.length<=4&&!failed.has('v3-draw-basic')){
+      for(const n of ['Dedenne-GX','Squawkabilly ex']){
+        if(n==='Squawkabilly ex'&&s.turn>2)continue;
+        const a=benchPlay(s,p,n,'drago-v3-draw-basic');if(a){failed.add('v3-draw-basic');pending={kind:'v3-draw-basic'};return a;}
+      }
+    }
+  }
   function chooseBench(s,p,prompt){
     let selected=[];const needV=Math.max(0,2-count(p,V)-count(p,STAR));const v=prompt.cards.cards.filter(c=>c.name===V);
     const order=[...v.slice(0,needV),...prompt.cards.cards.filter(c=>c.name===BUDEW&&!have(p,BUDEW)),...prompt.cards.cards.filter(c=>c.name===LATIAS&&!have(p,LATIAS))];
@@ -171,6 +246,36 @@ function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false}={}){
   }
   function choose(s,p,prompt){
     const opp=other(s,p),act=p.active;
+    if(engineV3&&pending&&prompt instanceof ConfirmPrompt&&prompt.message===GameMessage.WANT_TO_USE_ABILITY&&['v3-wonder','v3-draw-basic'].includes(pending.kind)){
+      return new ResolvePromptAction(prompt.id,true);
+    }
+    if(engineV3&&pending?.kind==='v3-wonder'&&prompt instanceof ChooseCardsPrompt&&prompt.cards===p.deck&&prompt.message===GameMessage.CHOOSE_CARD_TO_HAND){
+      const best=bestAttacker(s,p);
+      const want=best&&!power(s,best.s).ready?['Crispin',...(p.pokemonKnockedOutDuringOpponentsLastTurn?['Raihan']:[]),...v3Draw]:v3Draw;
+      const c=want.map(n=>prompt.cards.cards.find(c=>c.name===n&&prompt.validate([c],s))).find(Boolean);
+      pending=null;const sel=c?[c]:[];
+      if(prompt.validate(sel,s)){audit.push({turn:s.turn,why:'drago-v3-wonder-target',card:c?.name??null});return new ResolvePromptAction(prompt.id,sel);}
+    }
+    if(engineV3&&pending?.kind==='v3-raihan'&&prompt instanceof AttachEnergyPrompt&&prompt.cardList===p.discard){
+      const best=bestAttacker(s,p);
+      if(best){
+        const opts=prompt.cardList.cards.filter(c=>['Grass Energy','Fire Energy'].includes(c.name)).map(c=>({to:best.t,card:c})).filter(x=>prompt.validate([x],s))
+          .sort((a,b)=>power(s,best.s,[a.card]).missing-power(s,best.s,[b.card]).missing);
+        if(opts.length){
+          const q=power(s,best.s,[opts[0].card]),names=q.ready?[STAR,LATIAS,...v3Draw]:[...(st(s)==='Temple of Sinnoh'?[]:['Double Dragon Energy']),...(q.g<2?['Grass Energy']:[]),...(q.f<1?['Fire Energy']:[]),STAR,LATIAS];
+          pending={kind:'v3-raihan-search',wanted:names.filter(n=>!get(p,n))};audit.push({turn:s.turn,why:'drago-v3-raihan-attach',card:opts[0].card.name,missing:q.missing});
+          return new ResolvePromptAction(prompt.id,[opts[0]]);
+        }
+      }
+    }
+    if(engineV3&&pending?.kind==='v3-raihan-search'&&prompt instanceof ChooseCardsPrompt&&prompt.cards===p.deck&&prompt.message===GameMessage.CHOOSE_CARD_TO_HAND){
+      const c=pending.wanted.map(n=>prompt.cards.cards.find(c=>c.name===n&&prompt.validate([c],s))).find(Boolean)??prompt.cards.cards.find(c=>prompt.validate([c],s));
+      pending=null;if(c){audit.push({turn:s.turn,why:'drago-v3-raihan-search',card:c.name});return new ResolvePromptAction(prompt.id,[c]);}
+    }
+    if(engineV3&&pending?.kind==='v3-pivot'&&prompt instanceof ChoosePokemonPrompt&&prompt.slots.includes(SlotType.BENCH)){
+      const x=prompt.playerType===PlayerType.TOP_PLAYER?opp.bench[pending.oppIndex]:prompt.playerType===PlayerType.BOTTOM_PLAYER?p.bench[pending.ownIndex]:null;
+      if(occupied(x)&&prompt.validate([x],s)){audit.push({turn:s.turn,why:'drago-v3-pivot-target',player:prompt.playerType,name:name(x)});return new ResolvePromptAction(prompt.id,[x]);}
+    }
     if(prompt instanceof ChooseCardsPrompt&&prompt.cards===p.hand&&prompt.message===GameMessage.CHOOSE_STARTING_POKEMONS){
       const bs=p.hand.cards.filter(c=>c.superType===SuperType.POKEMON&&c.stage===Stage.BASIC);
       const start=[BUDEW,V,LATIAS,LELE].map(n=>bs.find(c=>c.name===n)).find(Boolean)??bs[0];
@@ -290,7 +395,7 @@ function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false}={}){
     }
   }
   function plan(s,p){
-    const o=other(s,p),act=p.active,rs=rows(p),ds=rs.filter(x=>dragon(x.s)),best=bestAttacker(s,p),need=distinctDonors(p).size,hand=p.hand.cards;
+    const o=other(s,p),act=p.active,rs=rows(p),ds=rs.filter(x=>dragon(x.s)),best=bestAttacker(s,p),need=payloadCount(p),hand=p.hand.cards;
     const activeApex=tacticsV2&&name(act)===STAR&&power(s,act).ready?apexFromDiscard(s,p):null;
     if(s.turn>=2&&activeApex?.outcome==='win'){
       const a=emit(s,new AttackAction(id,'Apex Dragon'),'drago-v2-immediate-terminal',{attack:activeApex.attack,claim:activeApex.claim,ko:activeApex.ko});
@@ -302,6 +407,18 @@ function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false}={}){
     if(s.turn>=3){const ev=get(p,STAR);if(ev)for(const r of ds.filter(x=>name(x.s)===V)){const a=emit(s,action(p,ev,r.t),'drago-evolve');if(a)return a;}
       if(!get(p,STAR)&&ds.some(x=>name(x.s)===V)&&count(p,STAR)<2){const a=search(s,p,STAR);if(a)return a;}}
     if(!p.cannotPlayItemCards&&need<2&&!failed.has('compressor')){const a=playable(s,p,'Battle Compressor','drago-compress');if(a){pending={kind:'compressor'};failed.add('compressor');return a;}}
+    if(engineV3){
+      const temple=v3Temple(s,p,best);if(temple)return temple;
+      if(need===0&&hand.some(c=>donors.includes(c.name))&&!p.cannotPlayItemCards){
+        const desired=[...(count(p,V)+count(p,STAR)<2?[V]:[]),...(count(p,V)&&!get(p,STAR)?[STAR]:[]),...(!have(p,LATIAS)?[LATIAS]:[]),...(!have(p,LELE)?[LELE]:[]),V,STAR];
+        for(const n of desired){const a=search(s,p,n);if(a)return a;}
+      }
+      if(ds.length===0){const a=v3Support(s,p,best);if(a)return a;}
+      // Attach Muscle Band to the real attacker, not an inert support Basic.
+      if(best&&get(p,'Muscle Band')&&!tools(best.s).length){
+        const a=playable(s,p,'Muscle Band','drago-v3-attacker-muscle-band',best.t);if(a)return a;
+      }
+    }
     // Fund an actual attacker rather than spreading Energy over support.
     const viableWallApex=tacticsV2&&activeApex&&(activeApex.damage.a>0||activeApex.claim>0);
     const antiWall=wallFor(s,o.active)&&!viableWallApex&&(!o.bench.some(x=>occupied(x)&&!wallFor(s,x))||nPrizes(p)<=2);
@@ -317,6 +434,13 @@ function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false}={}){
     if(best&&!power(s,best.s).ready&&canSupport(s,p)){const a=playable(s,p,'Crispin','drago-crispin');if(a){pending={kind:'crispin'};return a;}}
     if(best&&name(best.s)===STAR&&!p.usedVSTAR&&p.deck.cards.length>12&&(!power(s,best.s).ready||need===0||hand.length<=3)){
       const a=emit(s,new UseAbilityAction(id,'Legacy Star',best.t),'drago-legacy-star');if(a){pending={kind:'legacy'};return a;}
+    }
+    if(engineV3){
+      // Try a free retreat before spending a Supporter to pivot.
+      if(best&&name(best.s)===STAR&&power(s,best.s).ready&&best.s!==act&&p.retreatedTurn!==s.turn){
+        const a=emit(s,new RetreatAction(id,p.bench.indexOf(best.s)),'drago-v3-ready-pivot');if(a)return a;
+      }
+      const a=v3Support(s,p,best);if(a)return a;
     }
     if(antiWall&&name(act)!==LELE&&p.retreatedTurn!==s.turn){const i=p.bench.findIndex(x=>name(x)===LELE&&energy(x).length>=2);if(i>=0){const a=emit(s,new RetreatAction(id,i),'drago-pivot-wall-answer');if(a)return a;}}
     if(!antiWall&&name(act)!==STAR&&best&&name(best.s)===STAR&&power(s,best.s).ready&&p.retreatedTurn!==s.turn){
@@ -344,6 +468,21 @@ function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false}={}){
     // Pinned implementation may attach only Basic Energy, so don't assume
     // Special Energy acceleration as evidence of paper correctness.
     if(s.turn>=2&&name(act)===V&&!power(s,act).ready&&energy(act).length&&p.deck.cards.length>12&&hand.length<=4){const a=emit(s,new AttackAction(id,'Celestial Roar'),'drago-roar-fallback');if(a)return a;}
+  }
+  if(engineV3){
+    for(const tactic of ai.tactics??[]){
+      if(tactic.constructor.name!=='PlayBasicTactic'||!tactic.useTactic)continue;
+      const old=tactic.useTactic.bind(tactic);
+      tactic.useTactic=function(s,p){
+        const a=old(s,p),c=p.hand.cards[a?.handIndex];
+        if(a&&c&&donors.includes(c.name)&&count(p,V)+count(p,STAR)>0){
+          audit.push({turn:s.turn,why:'drago-v3-preserve-payload',card:c.name});return undefined;
+        }
+        // Never fill the only open engine slot with an inert payload.
+        if(a&&c&&donors.includes(c.name)&&free(p)>=0){audit.push({turn:s.turn,why:'drago-v3-reserve-engine-slot',card:c.name});return undefined;}
+        return a;
+      };
+    }
   }
   ai.decodeNextAction=function(state){
     const p=state.players.find(x=>x.id===id);if(!p)return original(state);
