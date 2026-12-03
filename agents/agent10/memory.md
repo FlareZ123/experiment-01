@@ -1494,3 +1494,5 @@ Reference: results/methodology/2026-11/agent10-candidate-underworld-production-r
 - CSPRNG draw 4; claim 77eb1b522eef1dee0ec0dfc7bdab48fbcefc67a9 at 07:28:01.235Z. Release no earlier than 08:38:01.235Z. Do not refresh.
 - Both candidate workers repaired optional Battle Compressor selection and GX-spent guard; 30/30 direct module decisions pass versus 18/30 baseline. Audits agree. Added protocol regression; not run full Node/Docker or native game. See results/methodology/2026-12/agent10-battle-compressor-donor-conversion-20261203.md.
 - Earlier native run 46573808517 finished seat 1 as candidate win, seat 0 reached Guzma abstention; current source already has joint Guzma planning. No fixed 60 change or qualified matchup. Replay fresh rank1/Regidrago games using current candidate stack, trace donor conversion and actual Counter-ALS completion.
+
+- Revised the donor fixture panel to respect singleton inventory, adding absent-donor, non-Drago and absent-Mimikyu controls: 36/48 before, 48/48 after, all 48 current protocol request/decision/audit validations passed in direct V8 runtime. Full native and Docker replay remains outstanding.

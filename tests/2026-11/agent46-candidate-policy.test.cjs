@@ -1736,21 +1736,93 @@ test('Guzma considers mandatory incoming attacker and never aborts an unfunded f
 });
 
 
+
 test('Battle Compressor converts an optional deck search into the single live Timeless donor', () => {
   for (const seat of [0,1]) {
-    const opponent=pokemon({printing:'Regidrago VSTAR SIT',name:'Regidrago VSTAR',hp:280,types:['Dragon'],subtypes:['VSTAR']});
-    const mimikyu=pokemon({printing:'Mimikyu GRI',name:'Mimikyu',hp:70});
-    for (const [minimumCount, sourcePrinting, effectName, gxUsed, ownDiscard, expected] of [
-      [0,'Battle Compressor PHF','Battle Compressor',false,[],{kind:'select-choices',tokens:['card-0']}],
-      [1,'Battle Compressor PHF','Battle Compressor',false,[],{kind:'select-choices',tokens:['card-0']}],
-      [0,'Battle Compressor Team Flare Gear PHF','Battle Compressor Team Flare Gear',false,[],{kind:'select-choices',tokens:['card-0']}],
-      [0,'Battle Compressor PHF','Battle Compressor',true,[],{kind:'select-choice',token:'empty'}],
-      [0,'Battle Compressor PHF','Battle Compressor',false,['Dialga-GX UPR'],{kind:'select-choice',token:'empty'}]
-    ]) {
-      const view=observation(seat,{active:mimikyu,opponentActive:opponent,ownDiscard});
-      view.ownPublic.publicTurnRestrictions.gxUsed=gxUsed;
-      const req=cardPrompt(seat,view,{sourcePrinting,effectName,printings:['Dialga-GX UPR','Psychic Energy SVE','Mimikyu GRI'],minimumCount,maximumCount:3});
-      if(minimumCount===0)req.prompt.choices.push({token:'empty',kind:'empty-selection',label:'Choose no items'});
+    const scenarios = [
+  {
+    "id": "optional",
+    "minimum": 0,
+    "expected": [
+      "card-0"
+    ]
+  },
+  {
+    "id": "mandatory",
+    "minimum": 1,
+    "expected": [
+      "card-0"
+    ]
+  },
+  {
+    "id": "full-name",
+    "minimum": 0,
+    "alias": true,
+    "expected": [
+      "card-0"
+    ]
+  },
+  {
+    "id": "spent-gx",
+    "minimum": 0,
+    "gx": true,
+    "expected": [
+      "empty"
+    ]
+  },
+  {
+    "id": "already-discarded",
+    "minimum": 0,
+    "donorMissing": true,
+    "discard": [
+      "Dialga-GX UPR"
+    ],
+    "expected": [
+      "empty"
+    ]
+  },
+  {
+    "id": "donor-not-in-deck",
+    "minimum": 0,
+    "donorMissing": true,
+    "expected": [
+      "empty"
+    ]
+  },
+  {
+    "id": "no-regidrago",
+    "minimum": 0,
+    "neutral": true,
+    "expected": [
+      "empty"
+    ]
+  },
+  {
+    "id": "no-mimikyu",
+    "minimum": 0,
+    "mimikyuMissing": true,
+    "expected": [
+      "empty"
+    ]
+  }
+];
+    for (const scenario of scenarios) {
+      const opponent=pokemon(scenario.neutral?
+        {printing:'Snorlax PGO',name:'Snorlax',hp:150,types:['Colorless']}:
+        {printing:'Regidrago VSTAR SIT',name:'Regidrago VSTAR',hp:280,types:['Dragon'],subtypes:['VSTAR']});
+      const active=pokemon(scenario.mimikyuMissing?
+        {printing:'Shadow Rider Calyrex V CRE',name:'Shadow Rider Calyrex V',hp:210}:
+        {printing:'Mimikyu GRI',name:'Mimikyu',hp:70});
+      const view=observation(seat,{active,opponentActive:opponent,ownDiscard:scenario.discard??[]});
+      view.ownPublic.publicTurnRestrictions.gxUsed=scenario.gx??false;
+      const sourcePrinting=scenario.alias?'Battle Compressor Team Flare Gear PHF':'Battle Compressor PHF';
+      const effectName=scenario.alias?'Battle Compressor Team Flare Gear':'Battle Compressor';
+      const req=cardPrompt(seat,view,{sourcePrinting,effectName,
+        printings:[...(scenario.donorMissing?[]:['Dialga-GX UPR']),'Psychic Energy SVE','Fog Crystal CRE'],
+        minimumCount:scenario.minimum,maximumCount:3});
+      if(scenario.minimum===0)req.prompt.choices.push({token:'empty',kind:'empty-selection',label:'Choose no items'});
+      const expected=scenario.expected[0]==='empty'?{kind:'select-choice',token:'empty'}:
+        {kind:'select-choices',tokens:scenario.expected};
       underworldDecisions(req,expected);
     }
   }
