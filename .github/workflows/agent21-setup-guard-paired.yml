@@ -1,0 +1,56 @@
+name: Agent21 fixed Hood setup insurance paired developmental games
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent21-setup-guard-paired.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rank: 26
+            seed: agent21-guard-holdout-20261203-r26
+          - rank: 1
+            seed: agent21-guard-holdout-20261203-r1
+          - rank: 10
+            seed: agent21-guard-holdout-20261203-r10
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Compile pinned Twinleaf
+        working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Candidate guard tests and exact census
+        run: |
+          node --test tests/2026-12/agent21-hood-shield-setup-guard.test.cjs
+          node scripts/agent21-hood-shield-setup-guard-census.cjs
+      - run: node simulation/evaluation/2026-11/agent36-docker-policy-worker.cjs preflight
+      - name: Three opt-in arms, same fresh seed, both physical seats
+        env:
+          RANK: ${{ matrix.rank }}
+          SEED: ${{ matrix.seed }}
+        run: |
+          for arm in fuel fuel-guard fuel-guard-all; do
+            node simulation/evaluation/2026-11/agent17-copycat-live-game.cjs "$RANK" "$SEED" "$arm" || echo "Incomplete arm $arm (retain failure)"
+            node scripts/agent21-guard-pair-summary.cjs "$RANK" "$arm" "$SEED"
+          done
+      - name: Preserve synthetic developmental records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent21-guard-paired-rank-${{ matrix.rank }}
+          path: artifacts/agent17-copycat-live-development
+          if-no-files-found: warn
+          retention-days: 7
