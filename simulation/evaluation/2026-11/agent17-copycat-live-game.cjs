@@ -23,7 +23,11 @@ const OPPONENTS={
 async function main(){
   const rank=Number(process.argv[2]??10),seed=process.argv[3]??'agent17-live-copycat-20261201-01';
   const candidatePolicy=process.argv[4]??'original';
-  const candidatePaths={original:runner.V3_FIXTURE.candidateWorkerPolicyPath,fuel:'simulation/evaluation/2026-12/agent21-hood-shield-opening-fuel-policy.cjs'};
+  const fuelPath='simulation/evaluation/2026-12/agent21-hood-shield-opening-fuel-policy.cjs';
+  const candidatePaths={original:runner.V3_FIXTURE.candidateWorkerPolicyPath,fuel:fuelPath,
+    'fuel-guard':fuelPath,'fuel-guard-all':fuelPath};
+  const guard=candidatePolicy==='fuel-guard'?'non-trigger':candidatePolicy==='fuel-guard-all'?'all-backups':null;
+  const candidateOptions=guard?{...runner.V3_FIXTURE_CANDIDATE_POLICY_OPTIONS,setupGuard:guard}:runner.V3_FIXTURE_CANDIDATE_POLICY_OPTIONS;
   assert.ok(Object.hasOwn(candidatePaths,candidatePolicy));
   assert.ok(OPPONENTS[rank]);
   assert.match(seed,/^[a-zA-Z0-9._-]{1,100}$/);
@@ -58,7 +62,7 @@ async function main(){
         copycatLiveHistory:true,candidateDeckSha256:runner.printed60Fingerprint(candidate),
         opponentDeckSha256:runner.printed60Fingerprint(opponent),
         roles:{candidate:candidatePaths[candidatePolicy],opponent:OPPONENTS[rank].path},
-        roleOptions:{candidate:runner.V3_FIXTURE_CANDIDATE_POLICY_OPTIONS,opponent:OPPONENTS[rank].options}}}));
+        roleOptions:{candidate:candidateOptions,opponent:OPPONENTS[rank].options}}}));
   }
   fs.writeFileSync(path.join(dir,'summary.json'),JSON.stringify(outcomes,null,2)+'\n');
   if(outcomes.some(row=>!row.finished||row.failureCode))process.exitCode=1;

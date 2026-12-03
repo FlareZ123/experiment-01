@@ -10,7 +10,7 @@
  * Unknown prompt provenance or actor-visible state fails closed.
  */
 
-const POLICY_VERSION = 'agent21-hood-shield-opening-fuel-v1';
+const POLICY_VERSION = 'agent21-hood-shield-opening-fuel-v2';
 const PROFILE_SCHEMA = 'agent46-candidate-profile-v1';
 const PROFILE_DECKS = Object.freeze({
   'hood-shield-shadow-rider-v1': '1cc3d2080b40c7a9e0c61297439ba5d1ae34f9211ba9b24fcffffb2786a3e924',
@@ -19,15 +19,14 @@ const PROFILE_DECKS = Object.freeze({
 
 function isCandidateProfile(config) {
   if (!config || typeof config !== 'object' || Array.isArray(config)) return false;
-  const keys = Object.keys(config).sort();
-  const baseKeys = ['deckSha256', 'profileId', 'schema'];
-  const quickBallKeys = ['deckSha256', 'profileId', 'quickBallRoot', 'schema'];
-  const exactBase = keys.length === baseKeys.length && keys.every((key, index) => key === baseKeys[index]);
-  const exactQuickBall = keys.length === quickBallKeys.length && keys.every((key, index) => key === quickBallKeys[index]);
-  return (exactBase || exactQuickBall) &&
+  const keys = Object.keys(config);
+  const allowed=['deckSha256','profileId','schema','quickBallRoot','setupGuard'];
+  return keys.every(k=>allowed.includes(k)) &&
     config.schema === PROFILE_SCHEMA &&
     PROFILE_DECKS[config.profileId] === config.deckSha256 &&
-    (!Object.prototype.hasOwnProperty.call(config, 'quickBallRoot') || config.quickBallRoot === true);
+    (!Object.prototype.hasOwnProperty.call(config, 'quickBallRoot') || config.quickBallRoot === true) &&
+    (!Object.prototype.hasOwnProperty.call(config, 'setupGuard') ||
+      (config.profileId==='hood-shield-shadow-rider-v1'&&['non-trigger','all-backups'].includes(config.setupGuard)));
 }
 function createPolicyAuditContext(request) {
   const source = request?.prompt ? request.prompt.choices : request?.actionFrontier?.items;
@@ -1236,6 +1235,17 @@ const heldFloat = hand.some(p=>hasName(p,'Float Stone'));
     if (row.score<80 && bench.length+placed>0) continue;
     selected.push(row.choice);
     placed++;
+  }
+  // Optional setup insurance; hidden opposition is never inspected.
+  // Non-trigger backups preserve Wonder Tag and Climactic Gate. The
+  // all-backups challenger also sacrifices entry triggers if needed.
+  // Keep the baseline setup decision unchanged when going first.
+  if(profile.setupGuard&&room>0&&bench.length+placed===0&&view.turnSeat!==view.actorSeat){
+    const backup=candidates.find(row=>!isSetupTrigger(row.choice.printing))??
+      (profile.setupGuard==='all-backups'?
+        candidates.find(row=>hasName(row.choice.printing,'Tapu Lele-GX'))??
+        candidates.find(row=>hasName(row.choice.printing,'Radiant Eternatus')):null);
+    if(backup){selected.push(backup.choice);placed++;}
   }
   // If the sole starter is a fragile single-Prize body and there is literally no
   // other safe Bench candidate, give up Wonder Tag rather than risk a lone-board
