@@ -1,0 +1,39 @@
+name: Agent21 Egg-starter actor policy native integration
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tests/2026-12/agent21-rank26-egg-policy-live.native.test.cjs'
+      - '.github/workflows/agent21-rank26-egg-policy-live.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Compile pinned Twinleaf
+        working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Policy decisions and prepared native first-turn witness
+        run: node --test tests/2026-12/agent21-rank26-native-contract.test.cjs tests/2026-12/agent21-rank26-egg-policy-live.native.test.cjs
+      - name: Prepare existing isolated worker runtime
+        run: node simulation/evaluation/2026-11/agent36-docker-policy-worker.cjs preflight
+      - name: Fresh ordinary-deal development pair (not competitive estimate)
+        run: node simulation/evaluation/2026-11/agent17-copycat-live-game.cjs 26 agent21-egg-v12-20261203-01 fuel
+      - name: Preserve synthetic game-state and decision traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent21-rank26-egg-policy-live
+          path: artifacts/agent17-copycat-live-development
+          if-no-files-found: warn
+          retention-days: 30
