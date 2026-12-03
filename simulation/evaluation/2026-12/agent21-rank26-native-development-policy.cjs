@@ -529,7 +529,7 @@ module.exports={planJointKnownTurn,verifyPostPowerProjection};
 
 return module.exports;})();
 (function rank26(module){
-  const POLICY_VERSION='agent21-rank26-native-development-v15';
+  const POLICY_VERSION='agent21-rank26-native-development-v16';
   const VERSION=POLICY_VERSION;
   const SOURCE_RANK=26, SOURCE_LIST_BLOB_SHA1='ae773f6201d7aa69d31914dbfee66f3fba692200';
   const ENGINE_PIN='a9905a76a6c4103ba4b6cb9a49e86bad795c5c05';
@@ -634,6 +634,10 @@ return module.exports;})();
     const prizes=own(o).prizeCount,knownPrize=arr(own(o).prizeSlots).filter(x=>typeof x?.printing==='string').length;
     if(!Number.isSafeInteger(prizes)||!Number.isSafeInteger(own(o).deckCount)||
       size!==own(o).deckCount+prizes-knownPrize)return null;
+    // Internal worker-derived counts are reconstructed only after a complete
+    // actor-visible unrestricted search and a settled native root.
+    const local=o.rank26K1Counts;
+    if(local&&Object.keys(COPIES).every(k=>Number.isSafeInteger(local[k])&&local[k]>=0&&local[k]<=pool[k])&&Object.values(local).reduce((a,b)=>a+b,0)===own(o).deckCount)return {status:'K1',pool:{...local},size:own(o).deckCount};
     const k1=o.ownerK1;
     if(k1?.exactMembershipKnown===true&&Array.isArray(k1.knownPrintings)){
       const deck=Object.fromEntries(Object.keys(COPIES).map(k=>[k,0]));
@@ -1252,7 +1256,21 @@ return module.exports;})();
       if(sk==='BC'&&z==='deck'){
         // Select physical rows, not duplicate identities by name. One Lightning is sufficient.
         let light=needLightning(o)&&!has(own(o).lostZone,'K')?1:0,eggs=!lockLive(o)?Math.max(0,2-n(hand(o),'E')-n(discard(o),'E')-countBoard(o,'E')):0;
-        return pick(p,c=>{if(!visible(c,'deck'))return 0;const k=kind(c);if(k==='L'&&light>0){light--;return 300;}if(k==='E'&&eggs>0){eggs--;return 200;}return Number(o.globalTurn)>2&&m.minimumCount>0&&k==='VIP'?1:0;},{want:3,allowEmpty:true});
+        const useful=pick(p,c=>{if(!visible(c,'deck'))return 0;const k=kind(c);if(k==='L'&&light>0){light--;return 300;}if(k==='E'&&eggs>0){eggs--;return 200;}return 0;},{want:3,allowEmpty:true});
+        if(useful.kind!=='abstain')return useful;
+        // Exact paper correction requires >=1. K0 can be unlucky with both
+        // missing resources Prized. Thin just one genuinely redundant card,
+        // never force three or consume a protected singleton on this miss.
+        const late=Number(o.globalTurn)>2;
+        return pick(p,c=>{
+          if(!visible(c,'deck'))return 0;
+          const k=kind(c),copies=arr(p.choices).filter(x=>visible(x,'deck')&&kind(x)===k).length;
+          if(k==='VIP'&&late)return 100;
+          if(k==='BC'&&late&&!has(hand(o),'L')&&has(own(o).lostZone,'K'))return 85;
+          if(k==='R'&&copies>=2&&(ruins(o)||has(hand(o),'R')))return 65;
+          if(k==='QB'&&copies>=3&&find(o,'M')&&has(own(o).lostZone,'K'))return 55;
+          return 0;
+        },{want:1,allowEmpty:true});
       }
       if(sk==='RC'&&z==='discard'&&context.intent?.type==='carrier'){
         const wanted=context.intent.roles.slice();
@@ -1314,13 +1332,55 @@ return module.exports;})();
     }
     return abstain('UNSUPPORTED_PROMPT_TYPE');
   }
+  function emptyCounts(){return Object.fromEntries(Object.keys(COPIES).map(k=>[k,0]));}
+  function rememberCompressorSearch(context,req,d){
+    const p=req.prompt,o=req.observation,m=meta(p);
+    if(p?.source?.sourcePrinting!=='Battle Compressor PHF'||p.promptType!=='ChooseCardsPrompt'||m.sourceZone!=='deck'||m.ownerSeat!=='actor'||m.isOwnerVisible!==true||d.kind==='abstain')return;
+    const cs=arr(p.choices).filter(c=>c.kind==='card'&&visible(c,'deck'));
+    if(cs.length!==own(o).deckCount||new Set(cs.map(c=>meta(c).selectionIndex)).size!==cs.length)return;
+    const deck=emptyCounts(),chosen=new Set(d.kind==='select-choices'?d.tokens:d.kind==='select-choice'?[d.token]:[]);
+    for(const c of cs){const k=kind(c);if(!k)return;if(!chosen.has(c.token))deck[k]++;}
+    context.pendingDeck={deck,deckCount:Object.values(deck).reduce((a,b)=>a+b,0),prizeCount:own(o).prizeCount,knownPrize:arr(own(o).prizeSlots).filter(x=>typeof x?.printing==='string').length,turn:Number(o.globalTurn)};
+  }
+  function applyLocalKnowledge(context,req){
+    const o={...req.observation,rank26K1Counts:undefined};
+    const prizeCount=own(o).prizeCount,knownPrize=arr(own(o).prizeSlots).filter(x=>typeof x?.printing==='string').length;
+    const k0=acquisitionInventory({...o,ownerK1:undefined});
+    // A settled root following unrestricted Battle Compressor has no
+    // intervening draws. Deduce remaining unknown Prize multiset by
+    // subtraction, not by inspecting native Prize slots or deck order.
+    if(!req.prompt&&context.pendingDeck){
+      const p=context.pendingDeck;context.pendingDeck=null;
+      if(p.prizeCount===prizeCount&&p.knownPrize===knownPrize&&p.turn===Number(o.globalTurn)&&p.deckCount===own(o).deckCount&&k0){
+        const hidden=emptyCounts();
+        for(const k of Object.keys(hidden))hidden[k]=k0.pool[k]-p.deck[k];
+        if(Object.values(hidden).every(x=>x>=0)&&Object.values(hidden).reduce((a,b)=>a+b,0)===prizeCount-knownPrize)context.hiddenPrizes={hidden,prizeCount,knownPrize};
+      }
+    }
+    const h=context.hiddenPrizes;
+    if(h&&(h.prizeCount!==prizeCount||h.knownPrize!==knownPrize)){context.hiddenPrizes=null;}
+    else if(h&&k0){
+      const deck=emptyCounts();
+      for(const k of Object.keys(deck))deck[k]=k0.pool[k]-h.hidden[k];
+      if(Object.values(deck).every(x=>x>=0)&&Object.values(deck).reduce((a,b)=>a+b,0)===own(o).deckCount)o.rank26K1Counts=deck;
+      else context.hiddenPrizes=null;
+    }
+    return {...req,observation:o};
+  }
   function createPolicy({role,seat,policyVersion,config}){
     if(role!=='opponent'||![0,1].includes(seat)||policyVersion!==VERSION||!config||typeof config!=='object'||Array.isArray(config)||Object.keys(config).length)throw Error('RANK26_POLICY_INIT_MISMATCH');
     const context={intent:null};
     function decide(req){
       if(req?.role!=='opponent'||req.seat!==seat||req.observation?.actorSeat!==seat)return abstain('ROLE_SEAT_BINDING_MISMATCH');
       if(req.prompt&&req.prompt.actingSeat!==seat)return abstain('ROLE_SEAT_BINDING_MISMATCH');
+      req=applyLocalKnowledge(context,req);
       const d=req.prompt?prompt(req,context):root(req,context);
+      if(req.prompt)rememberCompressorSearch(context,req,d);
+      else if(d.kind==='select-action'){
+        const a=arr(req.actionFrontier?.items).find(x=>x.token===d.token);
+        // Both effects can alter the hidden Prize multiset at equal count.
+        if(a?.kind==='play-card'&&['HB','TK','DM'].includes(kind(a.actorPrinting))){context.hiddenPrizes=null;context.pendingDeck=null;}
+      }
       if(req.prompt&&d.kind==='select-choice'&&['card-combination','pokemon','energy-payment','prize-slots','card-order'].includes(meta(req.prompt).selectionType)){
         const c=arr(req.prompt.choices).find(x=>x.token===d.token);
         if(c&&!['cancel','empty-selection'].includes(c.kind))return chooseChoices([d.token]);
@@ -1334,5 +1394,5 @@ return module.exports;})();
       finally{auditContext=null;}
     }});
   }
-  module.exports={POLICY_VERSION:VERSION,SOURCE_RANK,SOURCE_LIST_BLOB_SHA1,ENGINE_PIN,WORKER_PROTOCOL_BLOB_SHA1:PROTOCOL_BLOB,createPolicy,scoreRoot,scoreAttack,kind,root,prompt,donationPlan,terminalReady,powerPlan,powerInputFor,jointPlan,powerAction,donationAction,dowsingFodder,acquisitionInventory,resourceNeeds,expectedUseful,expectedDrawValue,resetValue};
+  module.exports={POLICY_VERSION:VERSION,SOURCE_RANK,SOURCE_LIST_BLOB_SHA1,ENGINE_PIN,WORKER_PROTOCOL_BLOB_SHA1:PROTOCOL_BLOB,createPolicy,scoreRoot,scoreAttack,kind,root,prompt,donationPlan,terminalReady,powerPlan,powerInputFor,jointPlan,powerAction,donationAction,dowsingFodder,acquisitionInventory,rememberCompressorSearch,applyLocalKnowledge,resourceNeeds,expectedUseful,expectedDrawValue,resetValue};
 })(module);
