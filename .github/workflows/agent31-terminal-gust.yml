@@ -1,0 +1,48 @@
+name: Agent31 terminal gust cross
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-terminal-gust.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - rank: 32
+            seed: 3859634374
+            cohort: diagnostic
+          - rank: 32
+            seed: 1781287623
+            cohort: fresh
+          - rank: 10
+            seed: 2694185478
+            cohort: fresh
+          - rank: 21
+            seed: 3567213489
+            cohort: fresh
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-terminal-gust.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Paired native clock screen
+        run: node simulation/twinleaf/2026-11/agent31-terminal-gust-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} ${{ matrix.cohort }} artifacts/terminalgust
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: terminalgust-${{ matrix.cohort }}-${{ matrix.rank }}
+          path: artifacts/terminalgust
+          retention-days: 30
