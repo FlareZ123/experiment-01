@@ -1,3 +1,7 @@
+# 2026-12-03T17:12Z — Agent31 normal mode, RNG 2
+
+Claim f2cef12709f3e02642d84adba34d02aa47358702, immutable lease 2026-12-03T17:07:37.850Z; earliest lawful release 18:17:37.850Z. Costless opening packages target rank32 no-host losses without repeating fourth Treasure. Exact conditional access: baseline 83.20/46.80% one/two V; NestOne 85.81/51.77; Nest2 88.07/56.51; NestVIP 88.07/58.76. These are optimistic, not win or actual setup probabilities. Squawk narrow rescue 87.84% optimistic one-host (below Nest2, with greater liability); deferred. New 3 fixed-60 manifests, actor-visible native pilot, unit test and 152-attempt comparative workflow committed; no outcome yet. See results/aichi-2026/2026-12/agent31-costless-opening-architecture.md. Next inspect native run, check actual prompt settlement and losses, compare fresh cross-pilot blocks, extend best package to broader opposition. Local Git DNS unavailable; connector CAS only. Do not release early or backdate.
+
 # 2026-12-03T16:47:39.016Z — remaining opening failure
 
 Rank32 seat0 v2/v3 share no direct V-access seven plus first draw; first turn no Supporter, opponent N then T3 no V host or draw. Exact hands in play sheet. Conditional legal start no 11 direct access through first draw 16.80%, 12th non-Basic access 14.19% under idealized assumptions; no swap recommendation (LeanNoLab underperformed). All reports complete; actual lease threshold still 16:48:16.939Z.

@@ -1,0 +1,49 @@
+name: Agent31 costless opening architecture
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-costless-opening.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: diagnostic, cohort: diagnostic, blocks: '32:3859634374'}
+          - {group: fresh-a, cohort: fresh, blocks: '3:963522193 6:1809641937 10:3904056078'}
+          - {group: fresh-b, cohort: fresh, blocks: '7:707208912 8:3211424830 13:4249201343'}
+          - {group: fresh-c, cohort: fresh, blocks: '14:508208743 15:1148882406 21:621890472'}
+          - {group: fresh-d, cohort: fresh, blocks: '24:4115667273 29:4229207764 32:2056110272'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-costless-opening.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native costless access comparison
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+          COHORT: ${{ matrix.cohort }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent31-costless-opening-panel.cjs "$rank" "$seed" "$COHORT" "artifacts/costless-opening/rank-$rank"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: costless-opening-${{ matrix.group }}
+          path: artifacts/costless-opening
+          retention-days: 30
