@@ -44,7 +44,13 @@ function createRank26HeadlessBridge({native,enginePin,seat,seed}){
      action=h.action;auditRow={turn:state.turn,prompt:p.constructor.name,hostOnly:host.reason,summary:h.summary};
     }else{
      const observation=native.observe(state,seat);
-     const projection=projectPrompt({prompt:p,state,actorSeat:seat,native,store,provenanceHook:provenance});
+     let projection;
+     try {projection=projectPrompt({prompt:p,state,actorSeat:seat,native,store,provenanceHook:provenance});}
+     catch(error){
+      // Record only prompt type and public context, never raw choice cards.
+      audit.push({turn:state.turn,phase:state.phase,prompt:p.constructor.name,message:p.message??null,hasProvenance:!!provenance.getPromptProvenance(p),previous:audit.at(-1)?.root??null,dispatched:false,error:String(error.message)});
+      throw error;
+     }
      const req={role:'opponent',seat,observation,prompt:projection.promptProjection,actionFrontier:{items:[]}};
      const d=worker.decideWithAudit(req);decision=d.decision;
      protocol.validatePolicyAudit(d.policyAudit,req,decision,policy.POLICY_VERSION);
