@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const {runPanel}=require('../2026-11/agent48-mew-relay-native-panel.cjs');
+const [seedStr,seatStr,mode,outDir='artifacts/rank30-tactics']=process.argv.slice(2);
+const seed=Number(seedStr),seat=Number(seatStr);
+if(!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff||![0,1].includes(seat)||!['generic','tactics'].includes(mode))throw Error('invalid rank30 block');
+const run=runPanel({rank:30,seed,seat,arms:['catchPenny','factorBoss','dualClef'],pressurePolicy:'v15',connectorV16:true,regidragoTempoV17:true,regidragoTempoV19:true,wallRecursionV18:true,wallEscapeV20:true,energyPromptRepair:true,rank30Tactics:mode==='tactics',maxActions:950,outDir,captureTrace:true,quiet:true});
+const rows=run.outcomes.map(r=>({seed,seat,mode,arm:r.arm,finished:r.finished,winner:r.winnerRaw,turns:r.turns,actions:r.actions,firstTurnSlot:r.firstTurnSlot,sourceAttacks:r.opponentAttacks?.map(a=>[a.turn,a.activePokemon,a.attack]),candidateAttacks:r.candidateAttacks?.length,tactics:r.rank30TacticsAudit,error:r.error??null,deckHashes:r.deckHashes}));
+fs.writeFileSync(path.join(outDir,'comparison.json'),JSON.stringify(rows,null,2)+'\n');
+console.log(JSON.stringify(rows));
