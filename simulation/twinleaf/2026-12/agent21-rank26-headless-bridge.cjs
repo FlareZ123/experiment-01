@@ -7,6 +7,7 @@ const {buildNativeActionFrontier,dispatchSelectedNativeAction}=require('../../ev
 const {createKnownCapFreeActionEnumerator}=require('../../evaluation/2026-11/agent3-known-cap-free-action-enumerator.cjs');
 const {projectPrompt,dispatchPromptChoice,hostOnlyPrompt,resolveHostOnlyPrompt}=require('../../evaluation/2026-11/agent36-prompt-projection.cjs');
 const {installPromptProvenanceHook}=require('../../evaluation/2026-11/agent36-prompt-provenance.cjs');
+const {installBunnelbyBarrageProvenance}=require('./agent21-bunnelby-barrage-provenance.cjs');
 const {installDamagePumpSingleSourceHook}=require('../damage-pump-single-source-hook.cjs');
 const protocol=require('../../evaluation/2026-11/agent49-policy-protocol.cjs');
 function rng(seed){
@@ -25,7 +26,7 @@ function createRank26HeadlessBridge({native,enginePin,seat,seed}){
  let store=null,provenance=null,agent=null,originalDecode=null,last=null,closed=false;
  const audit=[];
  const restorePump=installDamagePumpSingleSourceHook();
- function attachStore(live){assert.equal(store,null);store=live;provenance=installPromptProvenanceHook(store)}
+ function attachStore(live){assert.equal(store,null);store=live;provenance=installBunnelbyBarrageProvenance(store,installPromptProvenanceHook(store),enginePin)}
  function attachAgent(bot){
   assert.ok(store&&provenance&&!agent);agent=bot;originalDecode=agent.decodeNextAction;
   agent.decodeNextAction=function(state){

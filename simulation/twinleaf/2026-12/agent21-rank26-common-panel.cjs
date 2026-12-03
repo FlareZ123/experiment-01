@@ -5,14 +5,14 @@ const fs=require('node:fs'),path=require('node:path');
 const seed=Number(process.argv[2]??2026120301);
 if(!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff)throw Error('invalid seed');
 const rows=[];
-const mode=process.argv[3]??'rank26-v18',seat=Number(process.argv[4]??0);
-if(!['generic','rank26-v18'].includes(mode)||![0,1].includes(seat))throw Error('invalid arm or seat');
-const pilot=mode==='rank26-v18';
+const mode=process.argv[3]??'rank26-v19',seat=Number(process.argv[4]??0);
+if(!['generic','rank26-v19'].includes(mode)||![0,1].includes(seat))throw Error('invalid arm or seat');
+const pilot=mode==='rank26-v19';
 {
- const outDir=path.join('artifacts/agent21-rank26-common-panel',String(seed),pilot?'rank26-v18':'generic','seat-'+seat);
+ const outDir=path.join('artifacts/agent21-rank26-common-panel',String(seed),pilot?'rank26-v19':'generic','seat-'+seat);
  const r=runPanel({rank:26,seed,seat,maxActions:900,outDir,arms:['catchPenny','dualClef'],
    pressurePolicy:'v15',connectorV16:true,regidragoTempoV17:true,regidragoTempoV19:true,wallRecursionV18:true,wallEscapeV20:true,
-   rank26Pilot:pilot,captureTrace:false,quiet:true});
+   rank26Pilot:pilot,captureTrace:true,quiet:true});
  for(const x of r.outcomes){
    const roots=x.rank26PilotAudit?.filter(a=>a.root)??[];
    const firstTurn=roots.filter(a=>a.turn===1).map(a=>a.root);

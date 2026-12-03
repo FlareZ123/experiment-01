@@ -529,7 +529,7 @@ module.exports={planJointKnownTurn,verifyPostPowerProjection};
 
 return module.exports;})();
 (function rank26(module){
-  const POLICY_VERSION='agent21-rank26-native-development-v18';
+  const POLICY_VERSION='agent21-rank26-native-development-v19';
   const VERSION=POLICY_VERSION;
   const SOURCE_RANK=26, SOURCE_LIST_BLOB_SHA1='ae773f6201d7aa69d31914dbfee66f3fba692200';
   const ENGINE_PIN='a9905a76a6c4103ba4b6cb9a49e86bad795c5c05';
@@ -1227,6 +1227,22 @@ return module.exports;})();
     const pass=rows.find(a=>a.kind==='pass');
     return pass?chooseAction(pass.token):abstain('NO_SUPPORTED_ROOT_ACTION');
   }
+  // Barrage is a second attack, not a second turn. Only public geometry and
+  // the exact visible native attack choices can be used after the first attack.
+  function barrageAttackScore(c,o){
+    const active=own(o).active, m=meta(c);
+    if(printing(active)!=='Bunnelby PRC'||c.kind!=='attack'||m.ownerSeat!=='actor'||m.isOwnerVisible!==true)return 0;
+    const name=m.sourceAttack, remaining=opp(o).deckCount;
+    if(c.printing==='Technical Machine: Crisis Punch PAF'&&name==='Crisis Punch'&&opp(o).prizeCount===1&&energy(active)>=3&&has(active.tools,'TM')&&toolLive(o))return 3000;
+    if(c.printing!=='Bunnelby PRC'||energy(active)<1)return 0;
+    if(name==='Burrow')return remaining===1?1000:remaining===0?1:40;
+    if(name==='Rototiller'&&discard(o).length){
+      if(own(o).deckCount<=2||remaining===0)return 800;
+      if(discard(o).some(x=>rototillerValue(o,kind(x))>=200)&&remaining>3)return 55;
+      return 5;
+    }
+    return 0;
+  }
   function prompt(req,context={}){
     const p=req.prompt,o=req.observation,m=meta(p),sk=kind(p.source?.sourcePrinting),effect=p.source?.effectName??'';
     if(p.source?.sourceKind==='engine'){
@@ -1256,6 +1272,23 @@ return module.exports;})();
     }
     auditRule('RANK26_CARD_EFFECT');
     if(p.source?.sourceKind!=='card-effect')return abstain('UNTRUSTED_PROMPT_SOURCE');
+    if(sk==='B'&&effect==='Barrage'&&p.source.sourcePrinting==='Bunnelby PRC'){
+      auditRule('RANK26_BARRAGE_SECOND_ATTACK','SCORE_DESC_NATIVE_ORDER');
+      if(p.promptType==='ConfirmPrompt'&&p.description==='WANT_TO_USE_ABILITY'){
+        const active=own(o).active, yes=arr(p.choices).find(c=>c.kind==='confirm'&&c.label==='Yes'),no=arr(p.choices).find(c=>c.kind==='confirm'&&c.label==='No');
+        if(!yes||!no)return abstain('AMBIGUOUS_SIMPLE_PROMPT');
+        // A paid first attack has not supplied a new attachment or a turn.
+        // If that same physical attacker is no longer in position, decline.
+        return chooseChoice(printing(active)==='Bunnelby PRC'&&energy(active)>=1&&slots(opp(o)).length>0?yes.token:no.token);
+      }
+      if(p.promptType==='ChooseAttackPrompt'&&p.description==='CHOOSE_ATTACK_TO_COPY'){
+        const rows=arr(p.choices).map((c,i)=>{const s=barrageAttackScore(c,o);auditScore(c.token,s);return {c,s,i};})
+          .filter(x=>x.s>0).sort((a,b)=>b.s-a.s||a.i-b.i);
+        return rows.length?chooseChoice(rows[0].c.token):abstain('NO_LEGAL_BARRAGE_ATTACK');
+      }
+      return abstain('UNSUPPORTED_BARRAGE_PROMPT');
+    }
+
     if(p.promptType==='MoveDamagePrompt'&&sk==='DP')return pumpChoice(p,o,context.intent);
     if(p.promptType==='AttachEnergyPrompt'&&sk==='K'&&effect==='Dance of the Ancients')return kokoChoice(p,o,context.intent);
     if(p.promptType==='ChooseCardsPrompt'){
