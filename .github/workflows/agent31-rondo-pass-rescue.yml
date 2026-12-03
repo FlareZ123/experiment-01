@@ -1,0 +1,57 @@
+name: Agent31 Rondo pass-loop rescue
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-rondo-pass-rescue.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - rank: 27
+            seed: 2917345631
+            cohort: diagnostic
+          - rank: 27
+            seed: 3372481157
+            cohort: fresh
+          - rank: 14
+            seed: 4210392871
+            cohort: fresh
+          - rank: 21
+            seed: 1298260443
+            cohort: fresh
+          - rank: 32
+            seed: 2850146011
+            cohort: fresh
+          - rank: 3
+            seed: 2001836191
+            cohort: fresh
+          - rank: 6
+            seed: 913752033
+            cohort: fresh
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-rondo-pass-rescue.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Replay and fresh native paired blocks
+        run: node simulation/twinleaf/2026-11/agent31-rondo-pass-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} ${{ matrix.cohort }} artifacts/rondo-pass
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rondo-${{ matrix.cohort }}-${{ matrix.rank }}
+          path: artifacts/rondo-pass
+          retention-days: 30
