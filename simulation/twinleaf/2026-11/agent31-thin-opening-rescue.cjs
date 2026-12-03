@@ -25,7 +25,10 @@ function chooseNamed(options,names,validate,allowEmpty=true){
   if(allowEmpty&&validate([]))return [];
   const c=options.find(c=>validate([c]));return c?[c]:null;
 }
-function installThinOpeningRescue(ai,seat,audit=[]){
+function preserveOpeningFloat({active,toolFree,floatHeld,retreatCost,stadium,jammer,latias}){
+  return active===LELE&&toolFree&&floatHeld&&retreatCost>0&&stadium!=='Jamming Tower'&&!jammer&&!latias;
+}
+function installThinOpeningRescue(ai,seat,audit=[],{preserveFloat=false}={}){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {UseAbilityAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -82,6 +85,16 @@ function installThinOpeningRescue(ai,seat,audit=[]){
     if(get(p,V)&&free(p)>=0&&!rows(p).some(x=>full(x)===V)){
       const a=play(s,p,V,'bench-engine',target(SlotType.BENCH,free(p)));if(a)return a;
     }
+    // The draw Supporter is already held/retrieved. Reserve the active
+    // Lele exit before shuffling it away, without altering FSS target.
+    if(preserveFloat&&DRAW.some(n=>get(p,n))&&preserveOpeningFloat({
+      active:full(p.active),toolFree:!toolCards(p.active).length,floatHeld:!!get(p,'Float Stone'),
+      retreatCost:pokemon(p.active)?.retreat?.length??0,stadium:stadium(s),
+      jammer:toolCards(opponent(s,p).active).some(c=>c.name==='Tool Jammer'),
+      latias:rows(p).some(x=>full(x)==='Latias ex SSP')
+    })){
+      const a=play(s,p,'Float Stone','preserve-float',target(SlotType.ACTIVE));if(a)return a;
+    }
     for(const n of DRAW){
       const a=play(s,p,n,'draw-supporter');if(a){finished=true;return a;}
     }
@@ -125,4 +138,4 @@ function installThinOpeningRescue(ai,seat,audit=[]){
   };
   return audit;
 }
-module.exports={routeFor,chooseNamed,installThinOpeningRescue};
+module.exports={routeFor,chooseNamed,preserveOpeningFloat,installThinOpeningRescue};

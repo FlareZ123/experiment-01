@@ -19,3 +19,8 @@ test('restricted search chooses only native-valid named cards',()=>{
  assert.deepEqual(chooseNamed([bad],['Iono'],x=>x.length===0),[]);
  assert.deepEqual(chooseNamed([other],['Iono'],x=>x.length===1,false),[other]);
 });
+
+const {preserveOpeningFloat}=require('../simulation/twinleaf/2026-11/agent31-thin-opening-rescue.cjs');
+const floatState={active:'Tapu Lele-GX GRI',toolFree:true,floatHeld:true,retreatCost:1,stadium:'Dimension Valley',jammer:false,latias:false};
+test('pre-draw preserve on stranded Lele',()=>assert.equal(preserveOpeningFloat(floatState),true));
+for(const [name,patch] of Object.entries({clefairy:{active:"Lillie's Clefairy ex JTG"},occupied:{toolFree:false},absent:{floatHeld:false},free:{retreatCost:0},tower:{stadium:'Jamming Tower'},jammer:{jammer:true},latias:{latias:true}}))test('float veto '+name,()=>assert.equal(preserveOpeningFloat({...floatState,...patch}),false));
