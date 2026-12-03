@@ -4,6 +4,7 @@
  * Legal prompt contents and own hand/discard/public field only.
  */
 const path=require('node:path');
+const tactics=require('./agent45-regidrago-native-tactics-v2.cjs');
 const engine=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
 const pokemon=s=>s?.getPokemonCard?.();
 const occupied=s=>!!pokemon(s);
@@ -39,7 +40,7 @@ function pickApexScore({attack,damage=0,targetHP=280,targetPrizes=2,remainingPri
   if(attack==='Overclock')return opponentHand>=4?40:60;
   return 300*total+(blocked?0:damage);
 }
-function installRegidragoPilot(ai,seat,deckIds){
+function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false}={}){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,UseAbilityAction,RetreatAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -68,6 +69,68 @@ function installRegidragoPilot(ai,seat,deckIds){
   const discardDonors=p=>p.discard.cards.filter(c=>donors.includes(c.name));
   const distinctDonors=p=>new Set(discardDonors(p).map(c=>c.name));
   const nPrizes=p=>p.getPrizeLeft?.()??p.prizes.cards.filter(x=>x.cards?.length).length;
+  // Opt-in source pilot v2: project only the public board and own resource counts.
+  const tools=x=>Array.isArray(x?.tools)?x.tools:(x?.tools?.cards??[]);
+  const wallLive=(s,x)=>wall(x)&&st(s)!=='Silent Lab'&&!x?.noAbilities;
+  const wallFor=(s,x)=>tacticsV2?wallLive(s,x):wall(x);
+  const targetRows=o=>[{s:o.active,key:'a'},...o.bench.map((x,i)=>({s:x,key:'b'+i}))].filter(x=>occupied(x.s));
+  const tagList=c=>c?.tags??c?.cardTag??[];
+  const actualHP=x=>Math.max(0,Math.max(pokemon(x)?.hp??0,(pokemon(x)?.hp??0)+(x?.hpBonus??0),x?.hp??0)-(x?.damage??0));
+  const energyUnits=(s,x)=>energy(x).reduce((n,c)=>n+(c.name==='Double Colorless Energy'&&st(s)!=='Temple of Sinnoh'?2:1),0);
+  const psychicUnits=(s,x)=>energy(x).filter(c=>c.name==='Psychic Energy'||c.name==='Basic Psychic Energy').length;
+  function attackContext(s,p){
+    const o=other(s,p),act=p.active,ownCard=pokemon(act),stadium=st(s);
+    const ownTags=tagList(ownCard);
+    // Exact current source family: Dragon VSTAR versus the public candidate
+    // board. Do not assume a hidden hand, draw or opponent list.
+    const all=targetRows(o);
+    const dragonType=CardType.DRAGON;
+    const sourceFilterMatches=f=>{
+      if(!f)return false;
+      if(f.maxDamage!==undefined||f.sourceHasSpecialCondition!==undefined||f.sourceHasAbility!==undefined||f.sourceHasPokePowerOrBody!==undefined)return false;
+      if(f.sourceStage!==undefined&&f.sourceStage!==ownCard?.stage)return false;
+      if(f.sourceIsEvolution&&ownCard?.stage===Stage.BASIC)return false;
+      if(f.sourceTags?.length&&!f.sourceTags.some(x=>ownTags.includes(x)))return false;
+      if(f.sourceCardTypes?.length&&!f.sourceCardTypes.includes(dragonType))return false;
+      return true;
+    };
+    const ts=all.map(({s:x,key})=>{
+      const c=pokemon(x),n=c.name,pc=psychicUnits(s,x),ec=energyUnits(s,x);
+      const cost=stadium==='Dimension Valley'&&c.cardType?.includes(CardType.PSYCHIC)?1:2;
+      const weakness=x.noWeaknessNextTurn?null:(c.weakness??[]).find(w=>w.type===dragonType);
+      const resistance=(c.resistance??[]).find(w=>w.type===dragonType);
+      const copycat=n==='Mimikyu'&&(c.attacks??[]).some(a=>a.name==='Copycat');
+      const clefairy=n==="Lillie's Clefairy ex";
+      const reduction=(!x.damageReductionNextTurnFilter||sourceFilterMatches(x.damageReductionNextTurnFilter))?(x.damageReductionNextTurn??0):0;
+      return {key,active:key==='a',name:n,hp:actualHP(x),prizes:x.denyPrizesIfKnockedOutNextTurn?0:tactics.prizes(n,tagList(c)),
+        wall:wallLive(s,x),preventDamage:sourceFilterMatches(x.preventDamageNextTurn),
+        preventEffects:sourceFilterMatches(x.preventEffectsOfAttacksNextTurn)||energy(x).some(e=>e.name==='Mist Energy')&&stadium!=='Temple of Sinnoh',
+        damageReduction:reduction,weaknessMultiplier:weakness?(weakness.value??2):1,resistance:Math.abs(resistance?.value??0),
+        legacy:energy(x).some(e=>e.name==='Legacy Energy')&&stadium!=='Temple of Sinnoh',
+        copycat,clefairy,girafarig:n==='Girafarig',basic:c.stage===Stage.BASIC,
+        ready:pc>0&&ec>=cost,near:pc>0&&ec+1>=cost,psychic:pc,units:ec};
+    });
+    const fairyZone=stadium!=='Silent Lab'&&!tools(act).some(c=>c.name==='Stealthy Hood')&&ts.some(r=>r.clefairy);
+    const psychicTotal=ts.reduce((n,r)=>n+r.psychic,0);
+    const benchCount=all.length-1+p.bench.filter(occupied).length;
+    const counters=ts.map(r=>({basic:r.basic,damage:r.clefairy&&r.ready?(20+20*benchCount)*(fairyZone?2:1):
+      r.name==='Shadow Rider Calyrex VMAX'&&r.psychic>0&&r.units>=(stadium==='Dimension Valley'?2:3)?(10+30*psychicTotal)*(fairyZone?2:1):0}));
+    return {targets:ts,prizes:nPrizes(p),oppPrizes:nPrizes(o),ownHP:actualHP(act),ownDamage:act.damage??0,
+      ownPrize:tactics.prizes(ownCard?.name??'',ownTags),ownBench:p.bench.filter(occupied).length,ownGX:!!p.usedGX,
+      ownHand:p.hand.cards.length,ownDeck:p.deck.cards.length,stadium,
+      muscle:stadium!=='Jamming Tower'&&tools(act).some(c=>c.name==='Muscle Band')?20:0,
+      outgoingBonus:(act.whileActiveAttackDamageBonus??0)+(act.outgoingAttackDamageBonusNextTurn??0),
+      outgoingReduction:act.attackDamageReductionNextTurn??0,
+      copycatGXLive:!o.usedGX&&o.discard.cards.some(c=>c.name==='Dialga-GX'),
+      visibleCounterDamage:Math.max(0,...counters.map(r=>r.damage)),
+      visibleBasicCounterDamage:Math.max(0,...counters.filter(r=>r.basic).map(r=>r.damage)),
+      visibleEvolvedCounterDamage:Math.max(0,...counters.filter(r=>!r.basic).map(r=>r.damage)),
+      opponentSpecialEnergyVisible:all.some(r=>energy(r.s).some(c=>!['Grass Energy','Fire Energy','Water Energy','Lightning Energy','Psychic Energy','Fighting Energy','Darkness Energy','Metal Energy','Fairy Energy'].includes(c.name)))};
+  }
+  function apexFromDiscard(s,p){
+    const ns=p.discard.cards.filter(c=>c.cardType?.includes(CardType.DRAGON)).flatMap(c=>(c.attacks??[]).map(a=>a.name));
+    return tactics.chooseApex(ns,attackContext(s,p));
+  }
   const action=(p,c,t=board)=>new PlayCardAction(p.id,p.hand.cards.indexOf(c),t);
   const emit=(s,a,why,extra={})=>{try{if(!a||!ai.isValidAction(s,a))return; audit.push({turn:s.turn,why,...extra});return a;}catch{return undefined;}};
   const canSupport=(s,p)=>s.turn>1&&p.supporterTurn<s.turn&&!p.cannotPlaySupporterCards;
@@ -114,6 +177,19 @@ function installRegidragoPilot(ai,seat,deckIds){
       if(start){const sel=[start,...bs.filter(c=>c!==start&&c.name===V)].slice(0,prompt.options.max);if(prompt.validate(sel,s))return new ResolvePromptAction(prompt.id,sel);}
     }
     if(prompt instanceof ChooseAttackPrompt&&name(act)===STAR){
+      if(tacticsV2){
+        const choices=[];
+        for(const c of prompt.cards)for(const a of c.attacks??[]){
+          if(!prompt.validate(a)||(a.name.endsWith('-GX')&&p.usedGX))continue;
+          choices.push({a,source:c.fullName});
+        }
+        const plan=tactics.chooseApex(choices.map(q=>q.a.name),attackContext(s,p));
+        const q=plan&&choices.find(q=>q.a.name===plan.attack);
+        if(q){audit.push({turn:s.turn,why:'drago-v2-apex-selection',attack:q.a.name,source:q.source,
+          score:plan.score,claim:plan.claim,ko:plan.ko,packets:plan.packets,outcome:plan.outcome,
+          copycatRisk:plan.risk,secondTurnWorst:plan.secondTurnWorst??null});
+          pending={kind:'apex',attack:q.a.name};return new ResolvePromptAction(prompt.id,q.a);}
+      }
       const attackOptions=[];const oppWall=wall(opp.active),muscle=(Array.isArray(act.tools)?act.tools:(act.tools?.cards??[])).some(c=>c.name==='Muscle Band')?20:0;
       const weakness=1; // Dragon attacker does not inherit Psychic weakness exploitation from opposing Clefairy.
       const benchKOs=(amount,counters=false)=>{
@@ -135,6 +211,15 @@ function installRegidragoPilot(ai,seat,deckIds){
     if(prompt instanceof PutDamagePrompt&&pending?.kind==='apex'&&pending.attack==='Phantom Dive'&&prompt.playerType===PlayerType.TOP_PLAYER&&prompt.slots.includes(SlotType.BENCH)&&prompt.damage===60){
       const targets=prompt.maxAllowedDamage.filter(x=>x.target.player===PlayerType.TOP_PLAYER&&x.target.slot===SlotType.BENCH&&x.damage>0&&occupied(opp.bench[x.target.index]));
       if(targets.length){
+        if(tacticsV2){
+          const ctx=attackContext(s,p),byKey=new Map(targets.map(x=>['b'+x.target.index,x]));
+          const rs=ctx.targets.filter(r=>byKey.has(r.key)).map(r=>({...r,cap:byKey.get(r.key).damage}));
+          const convert=alloc=>alloc.map(x=>({target:byKey.get(x.key).target,damage:x.amount}));
+          const plan=tactics.chooseCounters(ctx,rs,prompt.damage,alloc=>prompt.validate(convert(alloc),s));
+          if(plan){const value=convert(plan.allocation);audit.push({turn:s.turn,why:'drago-v2-phantom-allocation',
+            allocation:value.map(x=>[x.target.index,x.damage]),claim:plan.claim,ko:plan.ko});
+            return new ResolvePromptAction(prompt.id,value);}
+        }
         // Complete allocation enumeration, score immediate Prize KOs then
         // damage on key matchup tech, not future hidden draws.
         let best=null;const rec=(i,left,alloc)=>{
@@ -147,6 +232,16 @@ function installRegidragoPilot(ai,seat,deckIds){
       }
     }
     if(prompt instanceof ChoosePokemonPrompt){
+      if(tacticsV2&&pending?.kind==='apex'&&['Trifrost','Dragon Laser'].includes(pending.attack)&&
+        prompt.playerType===PlayerType.TOP_PLAYER&&prompt.message===GameMessage.CHOOSE_POKEMON_TO_DAMAGE){
+        const ts=targetRows(opp).filter(r=>r.key==='a'?prompt.slots.includes(SlotType.ACTIVE):prompt.slots.includes(SlotType.BENCH));
+        const byKey=new Map(ts.map(r=>[r.key,r.s]));
+        const convert=keys=>keys.map(key=>byKey.get(key));
+        const plan=tactics.chooseDamageTargets(pending.attack,attackContext(s,p),ts.map(r=>r.key),
+          prompt.options.min,prompt.options.max,keys=>prompt.validate(convert(keys),s));
+        if(plan){audit.push({turn:s.turn,why:'drago-v2-damage-targets',attack:pending.attack,keys:plan.keys,claim:plan.claim,ko:plan.ko});
+          return new ResolvePromptAction(prompt.id,convert(plan.keys));}
+      }
       if(prompt.playerType===PlayerType.BOTTOM_PLAYER&&prompt.slots.includes(SlotType.BENCH)&&[GameMessage.CHOOSE_NEW_ACTIVE_POKEMON,GameMessage.CHOOSE_POKEMON_TO_SWITCH].includes(prompt.message)){
         const xs=p.bench.filter(x=>occupied(x)&&prompt.validate([x],s)).sort((a,b)=> {
           const score=x=>wall(opp.active)&&name(x)===LELE&&energy(x).length>=2?400:dragon(x)&&power(s,x).ready?300:name(x)===BUDEW?120:dragon(x)?80-power(s,x).missing*10:10;
@@ -196,6 +291,11 @@ function installRegidragoPilot(ai,seat,deckIds){
   }
   function plan(s,p){
     const o=other(s,p),act=p.active,rs=rows(p),ds=rs.filter(x=>dragon(x.s)),best=bestAttacker(s,p),need=distinctDonors(p).size,hand=p.hand.cards;
+    const activeApex=tacticsV2&&name(act)===STAR&&power(s,act).ready?apexFromDiscard(s,p):null;
+    if(s.turn>=2&&activeApex?.outcome==='win'){
+      const a=emit(s,new AttackAction(id,'Apex Dragon'),'drago-v2-immediate-terminal',{attack:activeApex.attack,claim:activeApex.claim,ko:activeApex.ko});
+      if(a)return a;
+    }
     if(!p.cannotPlayItemCards&&s.turn<=2&&free(p)>=0&&ds.length<2){const a=playable(s,p,'Battle VIP Pass','drago-first-turn-vip');if(a){pending={kind:'vip'};return a;}}
     if(ds.length<2&&free(p)>=0){const v=get(p,V);if(v){const a=emit(s,action(p,v,slot(SlotType.BENCH,free(p))),'drago-deploy-basic');if(a)return a;}
       if(ds.length===0){const a=search(s,p,V);if(a)return a;}}
@@ -203,7 +303,8 @@ function installRegidragoPilot(ai,seat,deckIds){
       if(!get(p,STAR)&&ds.some(x=>name(x.s)===V)&&count(p,STAR)<2){const a=search(s,p,STAR);if(a)return a;}}
     if(!p.cannotPlayItemCards&&need<2&&!failed.has('compressor')){const a=playable(s,p,'Battle Compressor','drago-compress');if(a){pending={kind:'compressor'};failed.add('compressor');return a;}}
     // Fund an actual attacker rather than spreading Energy over support.
-    const antiWall=wall(o.active)&&(!o.bench.some(x=>occupied(x)&&!wall(x))||nPrizes(p)<=2);
+    const viableWallApex=tacticsV2&&activeApex&&(activeApex.damage.a>0||activeApex.claim>0);
+    const antiWall=wallFor(s,o.active)&&!viableWallApex&&(!o.bench.some(x=>occupied(x)&&!wallFor(s,x))||nPrizes(p)<=2);
     if(antiWall&&knownDeck(LELE)&&!have(p,LELE)&&free(p)>=0){const a=search(s,p,LELE);if(a)return a;}
     if(antiWall&&get(p,LELE)&&free(p)>=0&&!count(p,LELE)){const a=emit(s,action(p,get(p,LELE),slot(SlotType.BENCH,free(p))),'drago-deploy-wall-answer');if(a)return a;}
     const anti=antiWall?rs.find(x=>name(x.s)===LELE&&energy(x.s).length<2):null;
@@ -222,7 +323,7 @@ function installRegidragoPilot(ai,seat,deckIds){
       const i=p.bench.indexOf(best.s);if(i>=0){const a=emit(s,new RetreatAction(id,i),'drago-pivot-funded');if(a)return a;}
     }
     // Gust only when mandatory self-switch can leave a funded attack.
-    if(wall(o.active)&&o.bench.some(x=>occupied(x)&&!wall(x))&&canSupport(s,p)){
+    if(wallFor(s,o.active)&&o.bench.some(x=>occupied(x)&&!wallFor(s,x))&&canSupport(s,p)){
       const bench=rs.filter(x=>x.s!==act);
       const ready=x=>name(x)===STAR&&power(s,x).ready&&need>0||name(x)===LELE&&energy(x).length>=2;
       if((!bench.length&&ready(act))||bench.some(x=>ready(x.s))){
@@ -233,7 +334,8 @@ function installRegidragoPilot(ai,seat,deckIds){
     // blocks direct damage, keep improving the answer unless useful bench
     // counter placement or Timeless is already available.
     if(s.turn>=2&&name(act)===STAR&&power(s,act).ready&&need>0){
-      const useful=!wall(o.active)||distinctDonors(p).has('Dialga-GX')||(distinctDonors(p).has('Dragapult ex')&&o.bench.some(occupied));
+      const useful=tacticsV2?!!activeApex&&activeApex.score>0:
+        !wall(o.active)||distinctDonors(p).has('Dialga-GX')||(distinctDonors(p).has('Dragapult ex')&&o.bench.some(occupied));
       if(useful){const a=emit(s,new AttackAction(id,'Apex Dragon'),'drago-funded-apex');if(a)return a;}
     }
     if(s.turn>=2&&name(act)===LELE&&antiWall){const a=emit(s,new AttackAction(id,'Energy Drive'),'drago-wall-answer-attack');if(a)return a;}

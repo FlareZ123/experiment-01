@@ -1,0 +1,47 @@
+name: Agent45 Regidrago source-pilot v2 paired native comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent45-regidrago-v2-native.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: fresh-13, rank: 13, seed: 1910097918, trace: 1}
+          - {group: fresh-14, rank: 14, seed: 4284116878, trace: 1}
+          - {group: fresh-32, rank: 32, seed: 3161958366, trace: 0}
+          - {group: diagnostic-14, rank: 14, seed: 2873362961, trace: 1}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent45-regidrago-native-tactics-v2.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Compare native source policies on identical rank, seed, seat and candidate
+        env:
+          RANK: ${{ matrix.rank }}
+          SEED: ${{ matrix.seed }}
+          TRACE: ${{ matrix.trace }}
+        run: |
+          for seat in 0 1; do
+            node simulation/twinleaf/2026-11/agent45-regidrago-v2-native-panel.cjs "$RANK" "$SEED" "$seat" "$TRACE" "artifacts/regidrago-v2/seat-$seat"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regidrago-v2-${{ matrix.group }}
+          path: artifacts/regidrago-v2
+          retention-days: 30

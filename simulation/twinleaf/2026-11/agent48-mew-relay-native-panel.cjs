@@ -130,7 +130,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
           if(['v8','v9','v10','v12','v13','v14','v15'].includes(policyName))controlAudit=installControlBreakPilot(agents[seat],seat,candidate.cardIds,{deferDenial:['v10','v12','v13','v14','v15'].includes(policyName)});
           if(['v9','v10','v12','v13','v14','v15'].includes(policyName))tempoAudit=installPrizeTempoPilot(agents[seat],seat,candidate.cardIds,{singleDoorPath:['v10','v12','v13','v14','v15'].includes(policyName),protectControl:['v13','v14','v15'].includes(policyName),regidragoTempoV17});
           if(stallOpponent&&[3,7].includes(rank))stallOpponentAudit=installStallOpponent(agents[1-seat],1-seat,rank,opponent.cardIds);
-          if(regidragoPilot&&[10,12,13,14,18,20,21,27,32].includes(rank))regidragoAudit=installRegidragoPilot(agents[1-seat],1-seat,opponent.cardIds);
+          if(regidragoPilot&&[10,12,13,14,18,20,21,27,32].includes(rank))regidragoAudit=installRegidragoPilot(agents[1-seat],1-seat,opponent.cardIds,{tacticsV2:regidragoPilot==='v2'});
           if(policyName==='v11')absolAudit=installAbsolWall(agents[seat],seat,candidate.cardIds);
           if(['v12','v13','v14','v15'].includes(policyName))stallAudit=installStallResilience(agents[seat],seat);
           if(['v13','v14','v15'].includes(policyName))mobilityAudit=installControlMobility(agents[seat],seat,{v14:['v14','v15'].includes(policyName),v15:policyName==='v15',deckIds:candidate.cardIds});
