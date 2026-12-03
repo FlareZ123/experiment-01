@@ -529,7 +529,7 @@ module.exports={planJointKnownTurn,verifyPostPowerProjection};
 
 return module.exports;})();
 (function rank26(module){
-  const POLICY_VERSION='agent21-rank26-native-development-v14';
+  const POLICY_VERSION='agent21-rank26-native-development-v15';
   const VERSION=POLICY_VERSION;
   const SOURCE_RANK=26, SOURCE_LIST_BLOB_SHA1='ae773f6201d7aa69d31914dbfee66f3fba692200';
   const ENGINE_PIN='a9905a76a6c4103ba4b6cb9a49e86bad795c5c05';
@@ -693,7 +693,7 @@ return module.exports;})();
     if(pumps>0)add(['DP','DM','MAIL','PAD'],150,pumps);
     if(eggs>0)add(['E','BC',...ball],105,eggs);
     if(m?.zone==='bench'&&arr(a?.printed?.retreatCost).length>0&&!has(a?.tools,'FLOAT')&&!has(h,'FLOAT')&&!has(h,'ROPE'))add(['FLOAT','ROPE',...fss,'MAIL'],150);
-    if(lockLive(o)&&!has(h,'COL'))add(['COL',...fss,'MAIL','PAD'],190);
+    if((lockLive(o)||safeguardLive(o))&&!has(h,'COL'))add(['COL',...fss,'MAIL','PAD'],190);
     return needs;
   }
   function expectedDrawValue(o,draws,postHand=hand(o)){
@@ -766,6 +766,11 @@ return module.exports;})();
   }
   function needLightning(o){return !has(discard(o),'L')&&!board(o).some(x=>kind(x.p)==='M'&&has(x.p.energies,'L'));}
   function needEgg(o){return countBoard(o,'E')+n(hand(o),'E')<2;}
+  function compressorUseful(o){
+    const light=needLightning(o)&&!has(own(o).lostZone,'K')&&available(o,'L')!==false;
+    const eggs=!lockLive(o)&&countBoard(o,'E')+n(hand(o),'E')+n(discard(o),'E')<2&&available(o,'E')!==false;
+    return light||eggs;
+  }
   // Once an opponent has established another Pokemon, the certified first-turn
   // singleton KO is unavailable. Convert stranded setup pieces into actual draws.
   const recoveryMode=o=>slots(opp(o)).length>1&&opp(o).prizeCount>1;
@@ -806,7 +811,7 @@ return module.exports;})();
     if(k==='R'&&!ruins(o))return 260;
     if(k==='TM'&&!board(o).some(x=>has(x.p.tools,'TM'))&&!has(hand(o),'TM'))return 255;
     if(k==='COL'&&(lockLive(o)||safeguardLive(o))&&!has(hand(o),'COL'))return 250;
-    if(k==='BC'&&needLightning(o))return 240;
+    if(k==='BC'&&compressorUseful(o))return 240;
     if(k==='QB'&&(!find(o,'M')&&!has(hand(o),'M')||!find(o,'K')&&!has(hand(o),'K')))return 225;
     if(k==='VIP'&&Number(o.globalTurn)<=2&&benchRoom(o)>=1)return 215;
     if(k==='HB'&&needsPrizeBasic(o))return 205;
@@ -920,7 +925,7 @@ return module.exports;})();
       (safeguardLive(o)&&g.zone==='active'&&energy(g.p)>=3&&opp(o).prizeCount===1)||
       (g.zone==='bench'&&has(discard(o),'L')&&find(o,'K'))||suppression(g.p,'Debut Performance')===true||
       (terminalReady(o)&&opp(o).prizeCount>1))?1850:0;
-    if(k==='BC')return needLightning(o)||needEgg(o)&&!activeOpponentLock(o)?590:0;
+    if(k==='BC')return compressorUseful(o)?590:0;
     if(k==='QB'&&room>0&&h.some(x=>discardValue(o,kind(x))>0)&&(
       (!find(o,'M')&&!has(h,'M')&&available(o,'M')!==false)||
       (!find(o,'K')&&!has(h,'K')&&available(o,'K')!==false)||
@@ -1176,7 +1181,14 @@ return module.exports;})();
     const power=powerAction(o,rows,null);if(power){auditRule('RANK26_KNOWN_POWER');context.intent=power.intent;return chooseAction(power.action.token);}
     auditRule('RANK26_ROOT_SCORE','SCORE_DESC_NATIVE_ORDER');
     const ranked=rows.map((a,i)=>{const s=scoreRoot(a,o);auditScore(a.token,s);return {a,i,s};}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||a.i-b.i);
-    if(ranked.length)return chooseAction(ranked[0].a.token);
+    if(ranked.length){
+      const a=ranked[0].a;
+      // The pinned Squawk reducer executes immediately (no card-owned confirmation).
+      // A selected root is committed once in this per-game worker; failed dispatch
+      // is a game abort, not an opportunity to attempt the same Ability again.
+      if(a.kind==='use-ability'&&meta(a).abilityName==='Squawk and Seize')context.squawkUsed=true;
+      return chooseAction(a.token);
+    }
     // Only a failed certified joint action is an abstention (above). Legal availability of
     // a resource is not a reason to burn it without an advancing line.
     auditRule('RANK26_NO_POSITIVE_LEGAL_ACTION_PASS');
@@ -1239,8 +1251,8 @@ return module.exports;})();
       if(sk==='VIP'&&z==='deck')return pick(p,c=>visible(c,'deck')?basicScore(o,kind(c),true):0,{want:Math.min(2,benchRoom(o)),allowEmpty:true});
       if(sk==='BC'&&z==='deck'){
         // Select physical rows, not duplicate identities by name. One Lightning is sufficient.
-        let light=needLightning(o)?1:0,eggs=!activeOpponentLock(o)?Math.max(0,2-n(hand(o),'E')-n(discard(o),'E')-countBoard(o,'E')):0;
-        return pick(p,c=>{if(!visible(c,'deck'))return 0;const k=kind(c);if(k==='L'&&light>0){light--;return 300;}if(k==='E'&&eggs>0){eggs--;return 200;}return 0;},{want:3,allowEmpty:true});
+        let light=needLightning(o)&&!has(own(o).lostZone,'K')?1:0,eggs=!lockLive(o)?Math.max(0,2-n(hand(o),'E')-n(discard(o),'E')-countBoard(o,'E')):0;
+        return pick(p,c=>{if(!visible(c,'deck'))return 0;const k=kind(c);if(k==='L'&&light>0){light--;return 300;}if(k==='E'&&eggs>0){eggs--;return 200;}return Number(o.globalTurn)>2&&m.minimumCount>0&&k==='VIP'?1:0;},{want:3,allowEmpty:true});
       }
       if(sk==='RC'&&z==='discard'&&context.intent?.type==='carrier'){
         const wanted=context.intent.roles.slice();
