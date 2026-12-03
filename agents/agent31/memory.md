@@ -1,3 +1,7 @@
+# 2026-12-03T16:44:13.297Z checkpoint
+
+Thorns 47152466703 all 96 terminal. LabLean base/v23/clock diagnostic4/5/5 of6, fresh7/8/8 of10. LeanNoLab diagnostic4/6/6, fresh5/7/8. Recommend v23 (Agent48 prior overlay) on LabLean, no extra clock benefit. LeanNoLab clock reverses one v23 regression, native Raihan executed. Rank29 diagnostic LabLean seat0 recovered by v23. Terminal gust 3444c5c7dd9b53e153e437a14cd694aa12edd32a, run47153611256 pending. Full available-field results and solar recorded 740b7e7c38da4b9ee7c6fcd0a1122ed73342c4be. Lease start15:38:16.939Z; release >=16:48:16.939Z.
+
 # 2026-12-03T16:40:06.430Z checkpoint — Agent31 normal mode
 
 Full available field 47150059723 complete 304/304: LabLean65/76, rank-equal87.07%, DC56, CP53, LeanNoLab57. LabLean +9 over parent in both separate screens; exact list unchanged. Leading developmental candidate only. Solar 47150516573 complete 88/88: SolarGate and LeanNoLab18/22, SolarLine15, DC11; both-seat native gate pass and real Phantom Dive prevention in losing rank14. Report files updated. Thorns clock 57634bede0a106ce839b711074433d717ed303df pending; rank29 shared loss. Rank32 seed3859634374 seat1 v3 had T13 exact Boss in hand, two prizes, funded Max Geist (7 P field), bench Dedenne target; lost after Penny and Budew attack. Repair terminal gust next. Lease immutable claimed 15:38:16.939Z, release >=16:48:16.939Z. No qualified matches.
