@@ -60,7 +60,7 @@ function resolveOne(deck, label) {
   return resolved;
 }
 
-function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/agent48-mew-relay',arms=Object.keys(files),pressurePolicy=false,captureTrace=true,thornsPilot=false,regidragoPilot=false,energyPromptRepair=false,stallOpponent=false,connectorV16=false,regidragoTempoV17=false,regidragoTempoV19=false,wallRecursionV18=false,wallEscapeV20=false,openingDenialV22=false,wallFirstV23=false,openingEngineV24=false,thinOpeningRescue=false,exitToolPriority=false,thinPreserveFloat=false,thinDenial=false,drawAccess=false,drawAccessTreasure=false,earlyControl=false,openingWonder=false,quiet=false}={}) {
+function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/agent48-mew-relay',arms=Object.keys(files),pressurePolicy=false,captureTrace=true,thornsPilot=false,regidragoPilot=false,energyPromptRepair=false,stallOpponent=false,connectorV16=false,regidragoTempoV17=false,regidragoTempoV19=false,wallRecursionV18=false,wallEscapeV20=false,openingDenialV22=false,wallFirstV23=false,openingEngineV24=false,thinOpeningRescue=false,exitToolPriority=false,thinPreserveFloat=false,thinDenial=false,drawAccess=false,drawAccessTreasure=false,earlyControl=false,openingWonder=false,rank26Pilot=false,quiet=false}={}) {
   if(![0,1].includes(seat)||!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff||
      !Number.isSafeInteger(maxActions)||maxActions<1||maxActions>1200)
     throw new Error('Invalid bounded panel parameters');
@@ -82,20 +82,31 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
   const field=read('results/aichi-2026/full-decklists.json');
   const source=field.decks.find(d=>d.rank===rank);
   if(!source)throw new Error('No authenticated source list for rank '+rank);
-  const opponent=resolveOne(source,'Aichi original rank '+rank);
   const pin=git(['rev-parse','HEAD:vendor/twinleaf']);
   const actualPin=git(['-C','vendor/twinleaf','rev-parse','HEAD']);
   if(pin!==actualPin)throw new Error('Submodule does not match research gitlink');
+  let rank26Native=null;
+  if(rank26Pilot){
+    if(rank!==26)throw Error('Rank26 pilot requires exact source rank 26');
+    const runner=require('../../evaluation/2026-11/agent36-v3-runner.cjs');
+    if(pin!==runner.V3_FIXTURE.engineCommit)throw Error('Rank26 pilot requires reviewed engine pin');
+    process.env.AGENT36_TWINLEAF_COMMIT_SHA=pin;
+    // Initialize pinned native registry before resolveManifest/headless.
+    rank26Native=runner.loadNativeRoleDependencies({enginePin:pin});
+  }
+  const opponent=resolveOne(source,'Aichi original rank '+rank);
   const outcomes=[];
   const metadata={evidenceClass:'developmental generic-bot games, not competitive inference',
-    researchSha:git(['rev-parse','HEAD']),twinleafGitlink:pin,rank,seed,candidateSeat:seat,maxActions,arms,pressurePolicy,captureTrace,thornsPilot,regidragoPilot,energyPromptRepair,stallOpponent,connectorV16,regidragoTempoV17,regidragoTempoV19,wallRecursionV18,wallEscapeV20,openingDenialV22,wallFirstV23,openingEngineV24,thinOpeningRescue,exitToolPriority,thinPreserveFloat,thinDenial,drawAccess,drawAccessTreasure,earlyControl,openingWonder};
+    researchSha:git(['rev-parse','HEAD']),twinleafGitlink:pin,rank,seed,candidateSeat:seat,maxActions,arms,pressurePolicy,captureTrace,thornsPilot,regidragoPilot,energyPromptRepair,stallOpponent,connectorV16,regidragoTempoV17,regidragoTempoV19,wallRecursionV18,wallEscapeV20,openingDenialV22,wallFirstV23,openingEngineV24,thinOpeningRescue,exitToolPriority,thinPreserveFloat,thinDenial,drawAccess,drawAccessTreasure,earlyControl,openingWonder,rank26Pilot};
   for(const arm of arms) {
     const armFile=files[arm]||experimentalFiles[arm];
     if(!armFile)throw new Error('Unknown arm '+arm);
     const label=arm+'-rank'+rank+'-seed'+seed+'-seat'+seat;
     let record={label,arm,rank,seed,candidateSeat:seat,sourceFile:armFile};
     let earlyControlAudit=[],restartAudit=[],stallOpponentAudit=[],connectorV16Audit=[],regidragoTempoV17Audit=[],wallRecursionV18Audit=[],wallEscapeV20Audit=[],wallFirstV23Audit=[],diancieAudit=[],pressureAudit=[],thornsAudit=[],engineAudit=[],enduranceAudit=[],closureAudit=[],closureV7Audit=[],regidragoAudit=[],controlAudit=[],tempoAudit=[],energyPromptAudit=[],absolAudit=[],stallAudit=[],mobilityAudit=[],rangerBreakAudit=[];
+    let rank26Bridge=null;
     try {
+      if(rank26Pilot)rank26Bridge=require('../2026-12/agent21-rank26-headless-bridge.cjs').createRank26HeadlessBridge({native:rank26Native,enginePin:pin,seat:1-seat,seed});
       const manifest=read(armFile);
       const candidate=resolveOne(manifest,arm);
       const opts={
@@ -129,7 +140,8 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
         captureFinalPublicBoard:true,
         captureHorrorHouseRootResolution:true,
         capturePoltergeistEffectTrace:true,
-        ...((pressurePolicy||thornsPilot||regidragoPilot||energyPromptRepair||stallOpponent||experimentalFiles[arm])?{onRootAgentsCreated:agents=>{
+        ...(rank26Bridge?{onRootStoreCreated:rank26Bridge.attachStore,onRootActionDispatched:rank26Bridge.onDispatched}:{}),
+        ...((pressurePolicy||thornsPilot||regidragoPilot||energyPromptRepair||stallOpponent||experimentalFiles[arm]||rank26Bridge)?{onRootAgentsCreated:agents=>{
           if(pressurePolicy)pressureAudit=pressure.installOpeningPressurePolicy(agents[seat],seat,candidate.cardIds,{protectControl:['v13','v14','v15'].includes(policyName)});
           if(['v4','v5','v6','v7','v8','v9','v10','v11','v12','v13','v14','v15'].includes(policyName))engineAudit=installEnginePilot(agents[seat],seat,candidate.cardIds,{tempo:['v10','v12','v13','v14','v15'].includes(policyName),stallResilience:['v12','v13','v14','v15'].includes(policyName),protectControl:['v13','v14','v15'].includes(policyName),regidragoTempoV17,radiantGateSearch:arm==='dualGate'});
           if(['v5','v6','v7','v8','v9','v10','v11','v12','v13','v14','v15'].includes(policyName))enduranceAudit=installWallEndurancePilot(agents[seat],seat);
@@ -153,6 +165,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
           if(earlyControl)earlyControlAudit=installEarlyControl(agents[seat],seat);
           if(openingWonder)installFirstTurnWonder(agents[seat],seat,regidragoTempoV17Audit,{mode:openingWonder});
           if(energyPromptRepair)energyPromptAudit=agents.map((agent,i)=>installEnergyPromptRepair(agent,i));
+          if(rank26Bridge)rank26Bridge.attachAgent(agents[1-seat]);
           if(thornsPilot&&[6,24,29].includes(rank))thornsAudit=(thornsPilot==='v4'?installThornsPilotV4:thornsPilot==='v3'?installThornsPilotV3:thornsPilot==='v2'?installThornsPilotV2:installThornsPilot)(agents[1-seat],1-seat);
         }}:{})
       };
@@ -179,6 +192,8 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
       fs.writeFileSync(path.join(outDir,label+'.error.txt'),String(error?.stack||error)+'\n');
       if(error?.fullStateTrace)fs.writeFileSync(path.join(outDir,label+'.abort.trace.json.gz'),zlib.gzipSync(JSON.stringify(error.fullStateTrace)));
       if(typeof error?.fullStateTraceText==='string')fs.writeFileSync(path.join(outDir,label+'.abort.trace.txt'),error.fullStateTraceText);
+    } finally {
+      if(rank26Bridge){record.rank26PilotVersion=rank26Bridge.version;record.rank26PilotAudit=rank26Bridge.audit;rank26Bridge.close();}
     }
     outcomes.push(record);
     fs.writeFileSync(path.join(outDir,'summary.json'),JSON.stringify({...metadata,outcomes},null,2)+'\n');
