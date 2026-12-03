@@ -48,7 +48,10 @@ function createRank26HeadlessBridge({native,enginePin,seat,seed}){
      const req={role:'opponent',seat,observation,prompt:projection.promptProjection,actionFrontier:{items:[]}};
      const d=worker.decideWithAudit(req);decision=d.decision;
      protocol.validatePolicyAudit(d.policyAudit,req,decision,policy.POLICY_VERSION);
-     if(decision.kind==='abstain')throw Error('rank26 prompt abstention: '+p.constructor.name+' '+decision.reasonCode);
+     if(decision.kind==='abstain'){
+      audit.push({turn:state.turn,prompt:p.constructor.name,source:projection.promptProjection.source,publicMetadata:projection.promptProjection.publicMetadata,choices:projection.promptProjection.choices,ownHand:observation.ownHand,decision,dispatched:false});
+      throw Error('rank26 prompt abstention: '+p.constructor.name+' '+decision.reasonCode);
+     }
      action=dispatchPromptChoice({store,prompt:p,state,actorSeat:seat,projection,decision,native,withValidationRandom,dispatch:false}).action;
      auditRow={turn:state.turn,prompt:p.constructor.name,source:projection.promptProjection.source,decision};
     }

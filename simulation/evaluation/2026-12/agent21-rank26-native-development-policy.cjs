@@ -529,7 +529,7 @@ module.exports={planJointKnownTurn,verifyPostPowerProjection};
 
 return module.exports;})();
 (function rank26(module){
-  const POLICY_VERSION='agent21-rank26-native-development-v12';
+  const POLICY_VERSION='agent21-rank26-native-development-v13';
   const VERSION=POLICY_VERSION;
   const SOURCE_RANK=26, SOURCE_LIST_BLOB_SHA1='ae773f6201d7aa69d31914dbfee66f3fba692200';
   const ENGINE_PIN='a9905a76a6c4103ba4b6cb9a49e86bad795c5c05';
@@ -1161,7 +1161,7 @@ return module.exports;})();
   }
   function root(req,context={}){
     const o=req.observation;
-    const rows=arr(req.actionFrontier?.items).filter(a=>EXEC.has(a.kind));
+    const rows=arr(req.actionFrontier?.items).filter(a=>EXEC.has(a.kind)&&!(a.kind==='use-ability'&&meta(a).abilityName==='Squawk and Seize'&&(context.squawkUsed||context.squawkAttemptedTurn===Number(o.globalTurn))));
     context.intent=null;
     const direct=rows.find(a=>{const s=scoreAttack(a,o);if(a.kind==='attack')auditScore(a.token,s);return a.kind==='attack'&&s>=3000;});
     if(direct){auditRule('RANK26_CRISIS_PUNCH');return chooseAction(direct.token);}
@@ -1282,7 +1282,12 @@ return module.exports;})();
       if(!yes||!no)return abstain('AMBIGUOUS_SIMPLE_PROMPT');
       if(sk==='C'&&p.description==='WANT_TO_USE_ABILITY'&&['Dark Asset','Crobat V'].includes(effect))return chooseChoice(hand(o).length<6?yes.token:no.token);
       if(sk==='D'&&p.description==='WANT_TO_USE_ABILITY'&&['Dedechange','Dedenne-GX','Dedenne GX'].includes(effect))return chooseChoice(context.intent?.type!=='donor-entry'&&resetValue(o,hand(o),6)>0?yes.token:no.token);
-      if(effect==='Squawk and Seize'&&sk==='S')return chooseChoice(resetValue(o,hand(o),6)>0?yes.token:no.token);
+      if(effect==='Squawk and Seize'&&sk==='S'){
+        const accept=!context.squawkUsed&&resetValue(o,hand(o),6)>0;
+        context.squawkAttemptedTurn=Number(o.globalTurn);
+        if(accept)context.squawkUsed=true;
+        return chooseChoice(accept?yes.token:no.token);
+      }
       return abstain('UNSUPPORTED_CONFIRMATION_SOURCE');
     }
     if(p.promptType==='ChoosePrizePrompt'&&m.ownerSeat==='actor'&&sk!=='HB'&&sk!=='TK'){
