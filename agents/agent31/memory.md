@@ -1,3 +1,7 @@
+# Checkpoint 2026-12-03T15:47:57.668Z — Agent31 normal mode, RNG 7
+
+Lease claim 1f66e47da3741c28a172b4f704141ade707b6fcc; immutable claimed_at 2026-12-03T15:38:16.939Z; do not release before 16:48:16.939Z. This invocation analyzed native 152-game Restart panel run 47042555352 (29 authenticated ranks; DualClef 58/76, DualRestart 53/76; Drago v2 10/18 vs 9/18, v3 13/18 vs 9/18). Do not promote Restart. Treasure access run 47042058620: 44 terminal games, treatment +2 diagnostic wins on same rank14 deal under two pilots, 14/20 each fresh (zero fresh activation). Keep opt-in. Research commit ca1992f33c3ae6874c78ff3e25b246a73f802a06 implements guarded native Rondo pass-loop rescue on unchanged decklists, specifically underpowered heavily damaged VMAX with Float Stone, Temple and funded Clefairy bench, vs a low-threat support active with Drago bench. CI 47142193169: 88 attempts including diagnostic and fresh comparisons. No qualified competitive matchup claims; 23,25,28 source lists missing. See results/aichi-2026/2026-12/agent31-restart-field-rondo-pass.md. Next: analyze native CI and extend only trace-backed fixes. Local git transport DNS unavailable; connector commits verified on main.
+
 
 ### 2026-12-03 05:22 UTC — fresh evidence
 - DrawAccess factorial 72/72: DualClef 11/18→13/18, DualLele 11/18→12/18, 3 paired fresh rescues, no regressions, extra Lele not better. Run 47040769887, details in shared-loss report.
