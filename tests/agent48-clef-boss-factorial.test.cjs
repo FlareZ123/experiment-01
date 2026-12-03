@@ -1,0 +1,14 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const path=require('node:path'),fs=require('node:fs');
+const load=n=>JSON.parse(fs.readFileSync(path.join(__dirname,'..','results/aichi-2026/2026-12',n+'.json'),'utf8'));
+const decks=[load('agent48-wall2-catcher-penny-v1'),load('agent48-factor-clef-only-v1'),load('agent48-factor-boss-only-v1'),load('agent48-dual-clefairy-boss-v1')];
+const multiset=d=>Object.fromEntries(d.cards.map(c=>[[c.name,c.printing.set,c.printing.number].join(':'),c.count]));
+const delta=(x,y)=>{const a=multiset(x),b=multiset(y);return Object.fromEntries([...new Set([...Object.keys(a),...Object.keys(b)])].map(k=>[k,(b[k]||0)-(a[k]||0)]).filter(([,n])=>n));};
+test('four fixed 60s with correct category totals',()=>{for(const d of decks){assert.equal(d.cards.reduce((s,c)=>s+c.count,0),60);const counts={};for(const c of d.cards)counts[c.category]=(counts[c.category]||0)+c.count;assert.deepEqual(counts,d.category_counts);}});
+test('orthogonal and identical effects at both levels',()=>{const [a,c,b,d]=decks;
+ const clef={"Lillie's Clefairy ex:JTG:56":1,"Teammates:PRC:141":-1};
+ const boss={"Mysterious Treasure:FLI:113":-1,"Boss's Orders:RCL:154":1};
+ assert.deepEqual(delta(a,c),clef);assert.deepEqual(delta(b,d),clef);
+ assert.deepEqual(delta(a,b),boss);assert.deepEqual(delta(c,d),boss);
+});

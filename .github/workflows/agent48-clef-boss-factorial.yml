@@ -1,0 +1,51 @@
+name: Agent48 fixed-60 Clefairy and gust factorial
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent48-clef-boss-factorial.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: drago14, blocks: '14:2931086951:v2 14:2931086951:v3'}
+          - {group: drago21, blocks: '21:1845307269:v2 21:1845307269:v3'}
+          - {group: drago32, blocks: '32:3982710654:v2 32:3982710654:v3'}
+          - {group: thorns6, blocks: '6:3571920468:wall21 6:3571920468:wall23'}
+          - {group: thorns24, blocks: '24:2701586943:wall21 24:2701586943:wall23'}
+          - {group: thorns29, blocks: '29:1904673285:wall21 29:1904673285:wall23'}
+          - {group: control, blocks: '1:482031957:control 3:3194607285:control'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent48-clef-boss-factorial.test.cjs tests/agent48-wall-first-v23.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native crossed-seat factorial
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%%:*}"; rest="${block#*:}"; seed="${rest%:*}"; mode="${rest##*:}"
+            for seat in 0 1; do
+              node simulation/twinleaf/2026-11/agent48-clef-boss-factorial.cjs "$rank" "$seed" "$seat" "$mode" "artifacts/clef-boss-factorial/$rank-$seed/$mode/seat-$seat"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clef-boss-factorial-${{ matrix.group }}
+          path: artifacts/clef-boss-factorial
+          retention-days: 30
