@@ -1,0 +1,43 @@
+name: Agent8 rank30 native engine crossover
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent8-rank30-engine.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        seed: [239812337, 3196642021, 1460759309, 2803911517]
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent8-rank30-native-tactics.test.cjs tests/agent8-rank30-native-engine.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native source policy crossover
+        env:
+          SEED: ${{ matrix.seed }}
+        run: |
+          for seat in 0 1; do
+            for mode in engine; do
+              node simulation/twinleaf/2026-12/agent8-rank30-tactics-panel.cjs "$SEED" "$seat" "$mode" "artifacts/rank30-tactics/$SEED/seat-$seat/$mode"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rank30-engine-${{ matrix.seed }}
+          path: artifacts/rank30-tactics
+          retention-days: 30

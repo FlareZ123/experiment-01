@@ -105,7 +105,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
     const label=arm+'-rank'+rank+'-seed'+seed+'-seat'+seat;
     let record={label,arm,rank,seed,candidateSeat:seat,sourceFile:armFile};
     let earlyControlAudit=[],restartAudit=[],stallOpponentAudit=[],connectorV16Audit=[],regidragoTempoV17Audit=[],wallRecursionV18Audit=[],wallEscapeV20Audit=[],wallFirstV23Audit=[],diancieAudit=[],pressureAudit=[],thornsAudit=[],engineAudit=[],enduranceAudit=[],closureAudit=[],closureV7Audit=[],regidragoAudit=[],controlAudit=[],tempoAudit=[],energyPromptAudit=[],absolAudit=[],stallAudit=[],mobilityAudit=[],rangerBreakAudit=[];
-    let rank26Bridge=null,setupEntryAudit=[],rank30TacticsAudit=[];
+    let rank26Bridge=null,setupEntryAudit=[],rank30TacticsAudit=[],rank30EngineAudit=[];
     try {
       if(rank26Pilot)rank26Bridge=require('../2026-12/agent21-rank26-headless-bridge.cjs').createRank26HeadlessBridge({native:rank26Native,enginePin:pin,seat:1-seat,seed});
       const manifest=read(armFile);
@@ -170,14 +170,17 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
           if(arm==='kangaskhan')setupEntryAudit=require('../2026-12/agent21-kangaskhan-pilot.cjs').installKangaskhanPilot(agents[seat],seat);
           if(setupEntryReserve)setupEntryAudit=require('../2026-12/agent21-setup-entry-reserve.cjs').installSetupEntryReserve(agents[seat],seat);
           if(rank26Bridge)rank26Bridge.attachAgent(agents[1-seat]);
-          if(rank30Tactics)rank30TacticsAudit=require('../2026-12/agent8-rank30-native-tactics.cjs').installRank30Tactics(agents[1-seat],1-seat);
+          if(rank30Tactics){
+            if(rank30Tactics==='engine')rank30EngineAudit=require('../2026-12/agent8-rank30-native-engine.cjs').installRank30Engine(agents[1-seat],1-seat);
+            rank30TacticsAudit=require('../2026-12/agent8-rank30-native-tactics.cjs').installRank30Tactics(agents[1-seat],1-seat);
+          }
           if(thornsPilot&&[6,24,29].includes(rank))thornsAudit=(thornsPilot==='v4'?installThornsPilotV4:thornsPilot==='v3'?installThornsPilotV3:thornsPilot==='v2'?installThornsPilotV2:installThornsPilot)(agents[1-seat],1-seat);
         }}:{})
       };
       const game=runMatch(opts);
       closureAudit=[...closureAudit,...closureV7Audit].sort((a,b)=>a.turn-b.turn);
       const {fullStateTrace,fullStateTraceText,...rest}=game;
-      fs.writeFileSync(path.join(outDir,label+'.game.json'),JSON.stringify({...rest,pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,mobilityAudit,stallOpponentAudit,connectorV16Audit,regidragoTempoV17Audit,wallRecursionV18Audit,wallEscapeV20Audit,wallFirstV23Audit,diancieAudit,rangerBreakAudit,restartAudit,earlyControlAudit,...(rank30Tactics?{rank30TacticsAudit}:{})},null,2)+'\n');
+      fs.writeFileSync(path.join(outDir,label+'.game.json'),JSON.stringify({...rest,pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,mobilityAudit,stallOpponentAudit,connectorV16Audit,regidragoTempoV17Audit,wallRecursionV18Audit,wallEscapeV20Audit,wallFirstV23Audit,diancieAudit,rangerBreakAudit,restartAudit,earlyControlAudit,...(rank30Tactics?{rank30TacticsAudit,rank30EngineAudit}:{})},null,2)+'\n');
       if(typeof fullStateTraceText==='string')
         fs.writeFileSync(path.join(outDir,label+'.trace.txt'),fullStateTraceText);
       if(fullStateTrace)
@@ -198,7 +201,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
       if(error?.fullStateTrace)fs.writeFileSync(path.join(outDir,label+'.abort.trace.json.gz'),zlib.gzipSync(JSON.stringify(error.fullStateTrace)));
       if(typeof error?.fullStateTraceText==='string')fs.writeFileSync(path.join(outDir,label+'.abort.trace.txt'),error.fullStateTraceText);
     } finally {
-      if(rank30Tactics)record.rank30TacticsAudit=rank30TacticsAudit;
+      if(rank30Tactics){record.rank30TacticsAudit=rank30TacticsAudit;record.rank30EngineAudit=rank30EngineAudit;}
       if(setupEntryReserve||['kangaskhan','trolley','trolleyIncense'].includes(arm))record.setupEntryAudit=setupEntryAudit;
       if(rank26Bridge){record.rank26PilotVersion=rank26Bridge.version;record.rank26PilotAudit=rank26Bridge.audit;rank26Bridge.close();}
     }
