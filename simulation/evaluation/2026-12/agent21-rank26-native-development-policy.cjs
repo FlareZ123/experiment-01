@@ -529,7 +529,7 @@ module.exports={planJointKnownTurn,verifyPostPowerProjection};
 
 return module.exports;})();
 (function rank26(module){
-  const POLICY_VERSION='agent21-rank26-native-development-v19';
+  const POLICY_VERSION='agent21-rank26-native-development-v20';
   const VERSION=POLICY_VERSION;
   const SOURCE_RANK=26, SOURCE_LIST_BLOB_SHA1='ae773f6201d7aa69d31914dbfee66f3fba692200';
   const ENGINE_PIN='a9905a76a6c4103ba4b6cb9a49e86bad795c5c05';
@@ -565,7 +565,39 @@ return module.exports;})();
   const energy=p=>arr(p?.energies).reduce((s,e)=>s+(kind(e)==='DCE'?2:kind(e)==='L'?1:0),0);
   const suppression=(p,name)=>arr(p?.abilitySuppressions).find(x=>x.abilityName===name)?.suppressed;
   const activeOpponentLock=o=>/^(?:Wobbuffet|Galarian Weezing|Iron Thorns ex|Klefki|Flutter Mane)\b/i.test(printing(opp(o).active));
-  const goal=o=>find(o,'M')??find(o,'B');
+  // This 60 has no Psychic energy for Meloetta's printed attack. After turn one,
+  // reserve Bunnelby for a reachable deck-out or the double Crisis Punch gate.
+  const late=o=>Number(o.globalTurn)>1;
+  const templeLive=o=>Number(own(o).publicTurnRestrictions?.stadiumAndToolHaveNoEffectTurnsRemaining??0)===0&&stadium(o).some(x=>/^Temple of Sinnoh(?: |$)/i.test(printing(x)));
+  const effectiveEnergy=(o,p)=>arr(p?.energies).reduce((s,e)=>s+(kind(e)==='DCE'?(templeLive(o)?1:2):kind(e)==='L'?1:0),0);
+  const lateB=o=>late(o)?find(o,'B'):null;
+  const goal=o=>lateB(o)??find(o,'M')??find(o,'B');
+  function millPressure(o){
+    // Public heuristic: avoid donating Bunnelby early to a powered opponent
+    // with a thick deck. No guarantee that the opponent cannot power an attack.
+    return Number(opp(o).deckCount)<=8||
+      (arr(opp(o).active?.energies).length===0&&!slots(opp(o)).some(x=>arr(x.p?.energies).length>=2));
+  }
+  function lateBReady(o,b){
+    if(!b||b.zone!=='bench'||arr(b.p.specialConditions).length)return false;
+    return opp(o).prizeCount===1?
+      effectiveEnergy(o,b.p)>=3&&toolLive(o)&&(has(b.p.tools,'TM')||(!arr(b.p.tools).length&&has(hand(o),'TM'))):
+      effectiveEnergy(o,b.p)>=1&&millPressure(o);
+  }
+  function freeRetreat(o,p){
+    return (has(p?.tools,'FLOAT')&&toolLive(o))||
+      (Array.isArray(p?.printed?.retreatCost)&&p.printed.retreatCost.length===0);
+  }
+  function lateGustTarget(o){
+    const b=lateB(o);
+    if(!b||b.zone!=='active'||effectiveEnergy(o,b.p)<1||opp(o).prizeCount<=1||
+       opp(o).prizeCount>=own(o).prizeCount||Number(opp(o).deckCount)>12||
+       arr(opp(o).active?.energies).length===0||
+       slots(opp(o)).some(x=>/^Latias ex(?: |$)/.test(printing(x.p))))return null;
+    return slots(opp(o)).filter(x=>x.zone==='bench'&&arr(x.p.energies).length===0&&
+      arr(x.p.printed?.retreatCost).length>=2&&!has(x.p.tools,'FLOAT'))
+      .sort((a,b)=>arr(b.p.printed?.retreatCost).length-arr(a.p.printed?.retreatCost).length||a.index-b.index)[0]??null;
+  }
   const readyTarget=o=>board(o).find(x=>['M','B'].includes(kind(x.p))&&has(x.p.tools,'TM')&&energy(x.p)>=3&&toolLive(o));
   const publicRemaining=p=>Number.isFinite(p?.hp)&&Number.isFinite(p?.damage)?p.hp-p.damage:null;
   const chooseAction=token=>({kind:'select-action',token});
@@ -687,7 +719,12 @@ return module.exports;})();
     const ball=benchRoom(o)>0?['QB','VIP',...(needsPrizeBasic(o)?['HB']:[])]:[];
     const needs=[];
     const add=(keys,weight,count=1)=>{if(count>0)needs.push({keys,weight,count});};
-    if(!hasM)add(['M',...ball],340);
+    if(late(o)&&!find(o,'B')&&!has(h,'B'))add(['B',...ball,'RC'],380);
+    if(lateB(o)&&effectiveEnergy(o,lateB(o).p)<(opp(o).prizeCount<=2?3:1)){
+      add(['L','DCE',...fss],330);
+      if(!hasK&&!has(own(o).lostZone,'K')&&lateB(o).zone==='bench')add(['K',...ball],230);
+    }
+    if(!hasM)add(['M',...ball],late(o)?100:340);
     if(!powered&&!lightOnM&&!hasK&&!has(own(o).lostZone,'K'))add(['K',...ball],300);
     if(!powered&&!dceOnM&&!has(h,'DCE'))add(['DCE',...fss],360);
     if(!toolOnM&&!has(h,'TM'))add(['TM',...fss,'MAIL'],230);
@@ -816,7 +853,8 @@ return module.exports;})();
     return cost;
   }
   function basicScore(o,k,fromDeckDirect=false){
-    if(k==='M'&&!find(o,'M')&&!has(hand(o),'M'))return 300;
+    if(late(o)&&k==='B'&&!find(o,'B')&&!has(hand(o),'B'))return 350;
+    if(k==='M'&&!find(o,'M')&&!has(hand(o),'M'))return late(o)?120:300;
     if(k==='K'&&!find(o,'K')&&!has(hand(o),'K')&&!has(own(o).lostZone,'K'))return 260;
     // A deck-direct Egg placed before Risky Ruins loses its two-counter
     // entry trigger. Prefer Compressor -> Propagation -> Ruins instead.
@@ -833,9 +871,11 @@ return module.exports;})();
     if(k==='TM'&&!board(o).some(x=>has(x.p.tools,'TM'))&&!has(hand(o),'TM'))return 255;
     if(k==='COL'&&(lockLive(o)||safeguardLive(o))&&!has(hand(o),'COL'))return 250;
     if(k==='BC'&&compressorUseful(o))return 240;
+    if(k==='QB'&&late(o)&&!find(o,'B')&&!has(hand(o),'B')&&available(o,'B')!==false)return 280;
     if(k==='QB'&&(!find(o,'M')&&!has(hand(o),'M')||!find(o,'K')&&!has(hand(o),'K')))return 225;
     if(k==='VIP'&&Number(o.globalTurn)<=2&&benchRoom(o)>=1)return 215;
     if(k==='HB'&&needsPrizeBasic(o))return 205;
+    if(k==='RC'&&late(o)&&has(discard(o),'B')&&!find(o,'B')&&!has(hand(o),'B'))return 290;
     if(k==='RC'&&(has(discard(o),'E')||has(discard(o),'U')))return 190;
     if(k==='DP'&&n(hand(o),'DP')<3&&opp(o).prizeCount>1)return 180;
     if(k==='ROPE'&&!has(hand(o),'ROPE')&&kind(own(o).active)!=='M')return 175;
@@ -874,7 +914,42 @@ return module.exports;})();
     if(name==='Burrow'&&kind(active)==='B')return opp(o).deckCount<=3?500:40;
     return 0;
   }
+  // Return null to preserve the generic score, zero to reject a harmful action.
+  function lateScore(a,o){
+    if(!late(o))return null;
+    const k=kind(a.actorPrinting),m=meta(a),b=lateB(o),active=own(o).active,h=hand(o),t=target(a,o),room=benchRoom(o);
+    const prize=opp(o).prizeCount,needed=prize<=2?3:1;
+    const wantsB=(!b&&!has(h,'B')&&!has(own(o).lostZone,'B'));
+    const bFuel=b&&effectiveEnergy(o,b.p)<needed;
+    if(a.kind==='retreat'&&b&&b.zone==='bench'&&t===b.p&&lateBReady(o,b)&&freeRetreat(o,active))return 1800;
+    if(a.kind==='use-ability'&&m.abilityName==='Dance of the Ancients'&&b&&b.zone==='bench'&&bFuel&&has(discard(o),'L')&&!lockLive(o)){
+      const s=source(a,o);
+      return s&&kind(s)==='K'&&m.sourceZone==='bench'&&b.index!==m.sourceIndex?1550:0;
+    }
+    if(a.kind!=='play-card')return null;
+    if(k==='B'&&!b&&room>0)return 630;
+    if(k==='M'&&!find(o,'M')&&prize>1&&(b||has(h,'B')))return 120;
+    if(k==='K'&&b?.zone==='bench'&&bFuel&&has(discard(o),'L')&&!lockLive(o)&&room>0&&!find(o,'K')&&!has(own(o).lostZone,'K'))return 520;
+    if(['L','DCE'].includes(k)&&b&&t===b.p){
+      if(!bFuel)return 0;
+      if(k==='DCE'&&has(h,'L')&&effectiveEnergy(o,t)===0&&needed===1)return 100;
+      return k==='L'?780:750;
+    }
+    if(['L','DCE'].includes(k)&&b&&t&&t!==b.p&&prize>1)return 0;
+    if(k==='FLOAT'&&b&&t===active&&lateBReady(o,b)&&!arr(active?.tools).length&&toolLive(o)&&!freeRetreat(o,active))return 1100;
+    if(k==='TM'&&b&&t===b.p&&b.zone==='active'&&prize===1&&effectiveEnergy(o,t)>=3&&toolLive(o)&&!arr(t.tools).length)return 900;
+    if(k==='TM'&&t&&effectiveEnergy(o,t)<3)return 0;
+    if(!itemOpen(o))return null;
+    if(k==='QB'&&room>0&&wantsB&&available(o,'B')!==false&&genericItemCost(a,o))return 610;
+    if(k==='VIP'&&room>0&&wantsB&&available(o,'B')!==false&&Number(o.globalTurn)<=2)return 610;
+    if(k==='HB'&&room>0&&wantsB&&!has(discard(o),'B')&&available(o,'B')!==true)return 570;
+    if(k==='RC'&&room>0&&wantsB&&has(discard(o),'B'))return 620;
+    if(k==='ROPE'&&lateBReady(o,b)&&!freeRetreat(o,active))return 1650;
+    if(k==='CC'&&lateGustTarget(o))return 1400;
+    return null;
+  }
   function scoreRoot(a,o){
+    const fallback=lateScore(a,o);if(fallback!==null)return fallback;
     const k=kind(a.actorPrinting), m=meta(a), h=hand(o), active=own(o).active, g=goal(o), room=benchRoom(o);
     if(a.kind==='attack')return scoreAttack(a,o);
     if(a.kind==='use-ability'){
@@ -1094,8 +1169,8 @@ return module.exports;})();
     return match?chooseChoice(match.token):abstain('NO_LEGAL_CARD_SET');
   }
   function kokoChoice(p,o,intent){
-    const a=find(o,'M')??find(o,'B'), k=find(o,'K');
-    if(!a||a.zone!=='bench'||!k||k.zone!=='bench'||has(a.p.energies,'L'))return abstain('NO_LEGAL_CARD_SET');
+    const a=goal(o), k=find(o,'K');
+    if(!a||a.zone!=='bench'||!k||k.zone!=='bench'||(!late(o)&&has(a.p.energies,'L')))return abstain('NO_LEGAL_CARD_SET');
     const rows=arr(p.choices).map(x=>{
       const m=meta(x),indices=[m.benchIndex,m.secondTargetIndex];
       const actual=indices.filter(Number.isSafeInteger).sort((a,b)=>a-b);
@@ -1219,6 +1294,8 @@ return module.exports;})();
       // is a game abort, not an opportunity to attempt the same Ability again.
       if(a.kind==='use-ability'&&meta(a).abilityName==='Squawk and Seize')context.squawkUsed=true;
       if(a.kind==='play-card'&&['QB','DM'].includes(kind(a.actorPrinting))){const cost=genericItemCost(a,o);if(cost)context.intent={type:'generic-item-cost',source:kind(a.actorPrinting),cost};}
+      if(a.kind==='play-card'&&kind(a.actorPrinting)==='ROPE'&&lateBReady(o,lateB(o)))context.intent={type:'rope',index:lateB(o).index};
+      if(a.kind==='play-card'&&kind(a.actorPrinting)==='CC'&&lateGustTarget(o))context.intent={type:'mill-gust',index:lateGustTarget(o).index};
       return chooseAction(a.token);
     }
     // Only a failed certified joint action is an abstention (above). Legal availability of
@@ -1233,8 +1310,8 @@ return module.exports;})();
     const active=own(o).active, m=meta(c);
     if(printing(active)!=='Bunnelby PRC'||c.kind!=='attack'||m.ownerSeat!=='actor'||m.isOwnerVisible!==true)return 0;
     const name=m.sourceAttack, remaining=opp(o).deckCount;
-    if(c.printing==='Technical Machine: Crisis Punch PAF'&&name==='Crisis Punch'&&opp(o).prizeCount===1&&energy(active)>=3&&has(active.tools,'TM')&&toolLive(o))return 3000;
-    if(c.printing!=='Bunnelby PRC'||energy(active)<1)return 0;
+    if(c.printing==='Technical Machine: Crisis Punch PAF'&&name==='Crisis Punch'&&opp(o).prizeCount===1&&effectiveEnergy(o,active)>=3&&has(active.tools,'TM')&&toolLive(o))return 3000;
+    if(c.printing!=='Bunnelby PRC'||effectiveEnergy(o,active)<1)return 0;
     if(name==='Burrow')return remaining===1?1000:remaining===0?1:40;
     if(name==='Rototiller'&&discard(o).length){
       if(own(o).deckCount<=2||remaining===0)return 800;
@@ -1257,7 +1334,8 @@ return module.exports;})();
           const k=kind(t),units=energy(t);
           if(!BASIC.has(k))return 0;
           if(['M','B'].includes(k)&&has(t.tools,'TM')&&units>=3&&opp(o).prizeCount===1&&toolLive(o))return 2000;
-          if(k==='M'&&units>=2)return 1500;
+          if(late(o)&&k==='B'&&effectiveEnergy(o,t)>0&&(opp(o).prizeCount===1?effectiveEnergy(o,t)>=3:millPressure(o)))return 1700;
+          if(k==='M'&&units>=2&&(!late(o)||opp(o).prizeCount===1))return 1500;
           return 100+units*40+Math.max(0,publicRemaining(t)??0)+(k==='M'?200:k==='B'?50:0);
         },{want:1});
       }
@@ -1279,7 +1357,7 @@ return module.exports;})();
         if(!yes||!no)return abstain('AMBIGUOUS_SIMPLE_PROMPT');
         // A paid first attack has not supplied a new attachment or a turn.
         // If that same physical attacker is no longer in position, decline.
-        return chooseChoice(printing(active)==='Bunnelby PRC'&&energy(active)>=1&&slots(opp(o)).length>0?yes.token:no.token);
+        return chooseChoice(printing(active)==='Bunnelby PRC'&&effectiveEnergy(o,active)>=1&&slots(opp(o)).length>0?yes.token:no.token);
       }
       if(p.promptType==='ChooseAttackPrompt'&&p.description==='CHOOSE_ATTACK_TO_COPY'){
         const rows=arr(p.choices).map((c,i)=>{const s=barrageAttackScore(c,o);auditScore(c.token,s);return {c,s,i};})
@@ -1343,7 +1421,7 @@ return module.exports;})();
         const selected=arr(p.choices).filter(c=>{const i=wanted.indexOf(kind(c));if(i<0||!visible(c,'discard'))return false;wanted.splice(i,1);return true;});
         return wanted.length===0&&selected.length>=m.minimumCount&&selected.length<=m.maximumCount?chooseChoices(selected.map(c=>c.token)):abstain('NO_LEGAL_CARD_SET');
       }
-      if(sk==='RC'&&z==='discard')return pick(p,c=>visible(c,'discard')?(kind(c)==='E'&&needEgg(o)?300:kind(c)==='U'&&benchRoom(o)>=1?180:kind(c)==='B'&&!find(o,'B')?80:0):0,{want:2,allowEmpty:true});
+      if(sk==='RC'&&z==='discard')return pick(p,c=>visible(c,'discard')?(kind(c)==='E'&&needEgg(o)?300:kind(c)==='U'&&benchRoom(o)>=1?180:kind(c)==='B'&&!find(o,'B')?(late(o)?350:80):0):0,{want:2,allowEmpty:true});
       if(sk==='DM'&&z==='discard')return pick(p,c=>visible(c,'discard')?trainerScore(o,kind(c)):0,{want:1});
       if(sk==='MAIL'||sk==='PAD'||sk==='NAV'||effect==='Star Alchemy'){
         if(z!=='deck')return abstain('UNTRUSTED_CARD_SELECTION');
@@ -1373,6 +1451,7 @@ return module.exports;})();
         const t=slot(oppChoice?opp(o):own(o),'bench',i);
         if(!t||printing(t)!==c.printing||cm.ownerSeat!==(oppChoice?'opponent':'actor'))return 0;
         if(!oppChoice&&sk==='ROPE'&&context.intent?.type==='rope')return i===context.intent.index?500:0;
+        if(oppChoice&&sk==='CC'&&context.intent?.type==='mill-gust')return i===context.intent.index?500:0;
         if(!oppChoice)return kind(t)==='M'&&has(t.tools,'TM')&&energy(t)>=3?300:0;
         return publicRemaining(t)!==null&&publicRemaining(t)<=280?400-publicRemaining(t):0;
       },{want:1});
@@ -1460,5 +1539,5 @@ return module.exports;})();
       finally{auditContext=null;}
     }});
   }
-  module.exports={POLICY_VERSION:VERSION,SOURCE_RANK,SOURCE_LIST_BLOB_SHA1,ENGINE_PIN,WORKER_PROTOCOL_BLOB_SHA1:PROTOCOL_BLOB,createPolicy,scoreRoot,scoreAttack,kind,root,prompt,donationPlan,terminalReady,powerPlan,powerInputFor,jointPlan,powerAction,donationAction,dowsingFodder,genericItemCost,acquisitionInventory,rememberCompressorSearch,applyLocalKnowledge,resourceNeeds,expectedUseful,expectedDrawValue,resetValue};
+  module.exports={lateScore,lateBReady,lateGustTarget,effectiveEnergy,POLICY_VERSION:VERSION,SOURCE_RANK,SOURCE_LIST_BLOB_SHA1,ENGINE_PIN,WORKER_PROTOCOL_BLOB_SHA1:PROTOCOL_BLOB,createPolicy,scoreRoot,scoreAttack,kind,root,prompt,donationPlan,terminalReady,powerPlan,powerInputFor,jointPlan,powerAction,donationAction,dowsingFodder,genericItemCost,acquisitionInventory,rememberCompressorSearch,applyLocalKnowledge,resourceNeeds,expectedUseful,expectedDrawValue,resetValue};
 })(module);
