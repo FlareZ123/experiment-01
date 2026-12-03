@@ -1,0 +1,36 @@
+name: Agent31 original champion mirror pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-champion-mirror.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        seed: [1213548177, 3694551840, 889713235, 3018465583]
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-champion-mirror-pilot.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Original rank 1 paired source-policy comparison
+        run: node simulation/twinleaf/2026-11/agent31-champion-mirror-panel.cjs ${{ matrix.seed }} artifacts/champion-mirror
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: champion-mirror-${{ matrix.seed }}
+          path: artifacts/champion-mirror
+          retention-days: 30
