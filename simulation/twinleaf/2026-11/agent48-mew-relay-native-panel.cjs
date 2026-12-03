@@ -35,7 +35,7 @@ const {installRestartPilot}=require('./agent31-restart-pilot.cjs');
 
 const {installDianciePilot}=require('../2026-12/agent16-diancie-pilot.cjs');
 const root = path.resolve(__dirname, '../../..');
-const experimentalFiles={kangaskhan:'results/aichi-2026/2026-12/agent21-catchpenny-kangaskhan-v1.json',factorClef:"results/aichi-2026/2026-12/agent48-factor-clef-only-v1.json",factorBoss:"results/aichi-2026/2026-12/agent48-factor-boss-only-v1.json",dualRestart:'results/aichi-2026/2026-12/agent31-dual-restart-v1.json',dualLele:'results/aichi-2026/2026-12/agent31-dual-lele-v1.json',rangerHood:'results/aichi-2026/2026-12/agent45-dual-clefairy-ranger-hood-v1.json',rangerTreasure:'results/aichi-2026/2026-12/agent45-dual-clefairy-ranger-treasure-v1.json',dualClefRanger:'results/aichi-2026/2026-12/agent45-dual-clefairy-ranger-v1.json',dualGate:'results/aichi-2026/2026-12/agent48-dual-gate-v1.json',dualDraw:'results/aichi-2026/2026-12/agent48-dual-draw-v1.json',cassiusEscape:'results/aichi-2026/2026-12/agent48-cassius-escape-v1.json',tateEscape:'results/aichi-2026/2026-12/agent48-tate-escape-v1.json',dualClef:'results/aichi-2026/2026-12/agent48-dual-clefairy-boss-v1.json',brockLoop:'results/aichi-2026/2026-12/agent48-brock-lusamine-loop-v1.json',brockFlex:'results/aichi-2026/2026-12/agent48-brock-lusamine-flex-v1.json',catchPenny:'results/aichi-2026/2026-12/agent48-wall2-catcher-penny-v1.json',catchSwitch:'results/aichi-2026/2026-12/agent48-wall2-catcher-switch-v1.json',diancieStamp:'results/aichi-2026/2026-12/agent16-wall2-diancie-stamp-v1.json',diancieBelt:'results/aichi-2026/2026-12/agent16-wall2-diancie-belt-v1.json'};
+const experimentalFiles={trolley:'results/aichi-2026/2026-12/agent21-catchpenny-trolley-v1.json',trolleyIncense:'results/aichi-2026/2026-12/agent21-catchpenny-trolley-incense-v1.json',kangaskhan:'results/aichi-2026/2026-12/agent21-catchpenny-kangaskhan-v1.json',factorClef:"results/aichi-2026/2026-12/agent48-factor-clef-only-v1.json",factorBoss:"results/aichi-2026/2026-12/agent48-factor-boss-only-v1.json",dualRestart:'results/aichi-2026/2026-12/agent31-dual-restart-v1.json',dualLele:'results/aichi-2026/2026-12/agent31-dual-lele-v1.json',rangerHood:'results/aichi-2026/2026-12/agent45-dual-clefairy-ranger-hood-v1.json',rangerTreasure:'results/aichi-2026/2026-12/agent45-dual-clefairy-ranger-treasure-v1.json',dualClefRanger:'results/aichi-2026/2026-12/agent45-dual-clefairy-ranger-v1.json',dualGate:'results/aichi-2026/2026-12/agent48-dual-gate-v1.json',dualDraw:'results/aichi-2026/2026-12/agent48-dual-draw-v1.json',cassiusEscape:'results/aichi-2026/2026-12/agent48-cassius-escape-v1.json',tateEscape:'results/aichi-2026/2026-12/agent48-tate-escape-v1.json',dualClef:'results/aichi-2026/2026-12/agent48-dual-clefairy-boss-v1.json',brockLoop:'results/aichi-2026/2026-12/agent48-brock-lusamine-loop-v1.json',brockFlex:'results/aichi-2026/2026-12/agent48-brock-lusamine-flex-v1.json',catchPenny:'results/aichi-2026/2026-12/agent48-wall2-catcher-penny-v1.json',catchSwitch:'results/aichi-2026/2026-12/agent48-wall2-catcher-switch-v1.json',diancieStamp:'results/aichi-2026/2026-12/agent16-wall2-diancie-stamp-v1.json',diancieBelt:'results/aichi-2026/2026-12/agent16-wall2-diancie-belt-v1.json'};
 const files = {
   lockbridge: 'results/aichi-2026/2026-11/agent31-lockbridge-shadow-rider-v1.json',
   direct: 'results/aichi-2026/2026-11/agent48-direct-horror-lockbridge-control-v1.json',
@@ -165,6 +165,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
           if(earlyControl)earlyControlAudit=installEarlyControl(agents[seat],seat);
           if(openingWonder)installFirstTurnWonder(agents[seat],seat,regidragoTempoV17Audit,{mode:openingWonder});
           if(energyPromptRepair)energyPromptAudit=agents.map((agent,i)=>installEnergyPromptRepair(agent,i));
+          if(['trolley','trolleyIncense'].includes(arm))setupEntryAudit=require('../2026-12/agent21-trolley-setup-pilot.cjs').installTrolleySetup(agents[seat],seat);
           if(arm==='kangaskhan')setupEntryAudit=require('../2026-12/agent21-kangaskhan-pilot.cjs').installKangaskhanPilot(agents[seat],seat);
           if(setupEntryReserve)setupEntryAudit=require('../2026-12/agent21-setup-entry-reserve.cjs').installSetupEntryReserve(agents[seat],seat);
           if(rank26Bridge)rank26Bridge.attachAgent(agents[1-seat]);
@@ -195,7 +196,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
       if(error?.fullStateTrace)fs.writeFileSync(path.join(outDir,label+'.abort.trace.json.gz'),zlib.gzipSync(JSON.stringify(error.fullStateTrace)));
       if(typeof error?.fullStateTraceText==='string')fs.writeFileSync(path.join(outDir,label+'.abort.trace.txt'),error.fullStateTraceText);
     } finally {
-      if(setupEntryReserve||arm==='kangaskhan')record.setupEntryAudit=setupEntryAudit;
+      if(setupEntryReserve||['kangaskhan','trolley','trolleyIncense'].includes(arm))record.setupEntryAudit=setupEntryAudit;
       if(rank26Bridge){record.rank26PilotVersion=rank26Bridge.version;record.rank26PilotAudit=rank26Bridge.audit;rank26Bridge.close();}
     }
     outcomes.push(record);

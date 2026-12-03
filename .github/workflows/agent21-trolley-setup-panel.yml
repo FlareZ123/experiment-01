@@ -1,0 +1,68 @@
+name: Agent21 fixed Trolley setup architecture
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent21-trolley-setup-panel.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - rank: 1
+            seed: 2189636854
+            cohort: fresh
+          - rank: 3
+            seed: 3632596638
+            cohort: fresh
+          - rank: 6
+            seed: 2470809237
+            cohort: fresh
+          - rank: 14
+            seed: 2064042417
+            cohort: fresh
+          - rank: 21
+            seed: 1926926149
+            cohort: fresh
+          - rank: 26
+            seed: 2146368329
+            cohort: fresh
+          - rank: 32
+            seed: 1542342151
+            cohort: fresh
+          - rank: 6
+            seed: 1110998460
+            cohort: diagnostic
+          - rank: 32
+            seed: 1963898469
+            cohort: diagnostic
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Compile pinned Twinleaf
+        working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/2026-12/agent21-trolley-setup-pilot.test.cjs
+      - name: Compare exact fixed lists in both physical seats
+        run: |
+          for seat in 0 1; do
+            node simulation/twinleaf/2026-12/agent21-trolley-setup-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} $seat ${{ matrix.cohort }}
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trolley-${{ matrix.cohort }}-rank${{ matrix.rank }}
+          path: artifacts/agent21-trolley-setup
+          retention-days: 7
+          if-no-files-found: warn
