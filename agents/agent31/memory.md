@@ -1,3 +1,7 @@
+# 2026-12-03T16:47:39.016Z — remaining opening failure
+
+Rank32 seat0 v2/v3 share no direct V-access seven plus first draw; first turn no Supporter, opponent N then T3 no V host or draw. Exact hands in play sheet. Conditional legal start no 11 direct access through first draw 16.80%, 12th non-Basic access 14.19% under idealized assumptions; no swap recommendation (LeanNoLab underperformed). All reports complete; actual lease threshold still 16:48:16.939Z.
+
 # 2026-12-03T16:46:23.934Z — LabLean play sheet
 
 Human-readable list plus exact baseline and recommended prospective stack: results/aichi-2026/2026-12/agent31-lab-lean-v1-play-sheet.md. All CI experiments consumed, no unresolved running jobs from this session. Keep 29/32 missing ranks and no qualified policy in view; cross against stronger opposition. Final lease release not before 16:48:16.939Z.
