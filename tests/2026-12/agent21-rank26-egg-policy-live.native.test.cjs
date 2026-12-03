@@ -52,6 +52,7 @@ function run(seat){
   assert.deepEqual(physical(opp).map(c=>c.fullName).sort(),resolved.fullNames.slice().sort());
   const restorePump=installDamagePumpSingleSourceHook();
   const adapter=installLiveCopycatDevelopmentAdapter();
+  const receipts=[];
   try{
     const provenanceHook=adapter.onStoreCreated(f.store);
     const pending=()=>f.state.prompts.find(p=>p.result===undefined);
@@ -94,7 +95,6 @@ function run(seat){
     assert.ok(starting?.power.requiresPromotion,'native observation must admit the sacrificial line');
     assert.equal(starting.donation.pumpsUsed,4);
     const worker=policy.createPolicy({role:'opponent',seat,policyVersion:policy.POLICY_VERSION,config:{}});
-    const receipts=[];
     for(let i=0;i<80;i++){
       const state=f.state,p=pending();
       if(!p&&state.phase===GamePhase.FINISHED)break;
@@ -136,6 +136,9 @@ function run(seat){
     assert.equal(own.discard.cards.filter(c=>c.name==='Damage Pump').length,4);
     assert.deepEqual(ids(own),sourceIds);assert.deepEqual(ids(opp),opponentIds);
     console.log('AGENT21_EGG_POLICY_NATIVE',JSON.stringify({seat,winner:seat,policy:policy.POLICY_VERSION,receipts,conditional:true,competitiveQualified:false}));
+  }catch(error){
+    console.error('AGENT21_EGG_POLICY_PARTIAL',JSON.stringify({seat,receipts,turn:f.state.turn,phase:f.state.phase,oppPrizes:opp.getPrizeLeft(),error:String(error?.message??error)}));
+    throw error;
   }finally{adapter.restore();restorePump();}
 }
 for(const seat of [0,1])test('actor-only Egg starter policy wins on the prepared original 60, seat '+seat,()=>run(seat));

@@ -365,6 +365,15 @@ function isExpectedActionRejection(action,state,actorSeat,native,error){
     return Boolean(EXPECTED_PLAY_CARD_REJECTIONS[family])&&
       (error.message==='CANNOT_PLAY_THIS_CARD'||EXPECTED_PLAY_CARD_REJECTIONS[family].has(error.message));
   }
+  // Crisis Punch's printed gate is exactly one opposing Prize. The pinned
+  // attack enumerator offers it after Meloetta is promoted even while the
+  // opponent still has four or two Prizes; the reducer throws CANNOT_USE_POWER.
+  // Admit only that witnessed, publicly provable rejection. A ready Crisis
+  // Punch throwing the same error still fails closed.
+  if(action?.type==='ATTACK_ACTION'&&action.name==='Crisis Punch'&&
+      error.message==='CANNOT_USE_POWER'&&
+      state.players[actorSeat]?.active?.tools?.some(c=>c.fullName==='Technical Machine: Crisis Punch PAF')&&
+      state.players[1-actorSeat]?.getPrizeLeft?.()>1)return true;
   return EXPECTED_REJECTIONS[action?.type]?.has(error.message)===true;
 }
 
