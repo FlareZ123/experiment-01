@@ -1,3 +1,12 @@
+## 2026-12-03 — shared-loss causal interventions, actual native results
+  
+- Normal draw 1; claim commit 0403efcb832ee50d05181c2a3fc79794d1fc at 04:47:50.294Z; earliest lawful release 05:57:50.294Z. Do not refresh or backdate.
+- Reopened eight rank14/32 all-arm losses; committed opt-in opening rescue aeccd3ed4c72b5ec4ba4e1932aa644584b823b87; native CI 47038580846 success 48/48, baseline 11/24 vs rescue 12/24, one diagnostic rank14 DualClef-v3 loss→deck-out win, four activations, none on fresh games, no regressions. No broad efficacy claim.
+- Committed independent exit Tool priority 455291f9ccee8c6b621ec649c5f263c937c97233; 13 mock-harness tests pass; CI 47039116091 in progress. Rank32 CP v3 T10 Hood blocks Float Stone, four passes with powered bench; test the causal tool allocation fix.
+- See results/aichi-2026/2026-12/agent31-shared-loss-interventions.md. Next investigate preserving active Lele Float Stone before opening draw; do not re-run unchanged experiments or source checks. Fixed 60 unchanged, no competitive qualification.
+  
+---
+  
 ## 2026-11-30 — exact-main candidate gate, first failure preserved
 
 - Random draw 5, Agent31 claim `3a4f3cda64868bdf630ccf43e955e6d66b3319d1`, immutable timestamp 2026-11-30T18:26:44.221Z; earliest release 2026-11-30T19:36:44.221Z. Do not refresh, backdate or delete early. This session cannot guarantee a 70-minute continuous invocation; if interrupted, the original lease remains authoritative.
