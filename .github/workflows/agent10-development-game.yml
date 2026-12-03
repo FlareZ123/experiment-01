@@ -1,5 +1,9 @@
 name: Agent10 direct developmental Shadow Rider games
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'results/methodology/2026-12/agent10-donor-native-panel-plan.json'
   workflow_dispatch:
     inputs:
       seed:
@@ -10,6 +14,7 @@ permissions:
   contents: read
 jobs:
   games:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -37,5 +42,48 @@ jobs:
         with:
           name: agent10-development-game-${{ github.run_id }}
           path: artifacts/agent10-development-game
+          if-no-files-found: warn
+          retention-days: 30
+
+  paired-donor-panel:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: ['agent10-donor-cef01d0fedd8ad33','agent10-donor-f4661a9d229faaf5']
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Run exact donor protocol regression in Node
+        run: node --test --test-name-pattern 'Battle Compressor converts' tests/2026-11/agent46-candidate-policy.test.cjs
+      - name: Materialize both pinned candidate policy blobs
+        run: |
+          git fetch --no-tags --depth=1 origin 77eb1b522eef1dee0ec0dfc7bdab48fbcefc67a9 9b1fbf8ed62aef034219ab2db0e8ae050f1cc129
+          git show 77eb1b522eef1dee0ec0dfc7bdab48fbcefc67a9:simulation/evaluation/2026-11/agent46-two-profile-candidate-policy.cjs > simulation/evaluation/2026-12/.agent10-donor-baseline.cjs
+          git show 9b1fbf8ed62aef034219ab2db0e8ae050f1cc129:simulation/evaluation/2026-11/agent46-two-profile-candidate-policy.cjs > simulation/evaluation/2026-12/.agent10-donor-treatment.cjs
+          test "$(git hash-object simulation/evaluation/2026-12/.agent10-donor-baseline.cjs)" = "e62bc760bd71b81c28c8441d3c0820f77eae9eb5"
+          test "$(git hash-object simulation/evaluation/2026-12/.agent10-donor-treatment.cjs)" = "65009315df17ca5c9fea4b071f36fe0f6c2b7a57"
+      - name: Compile pinned Twinleaf
+        working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Prepare existing isolated worker runtime
+        run: node simulation/evaluation/2026-11/agent36-docker-policy-worker.cjs preflight
+      - name: Play four rank-10 games in paired physical seats
+        env:
+          FIXTURE_SEED: ${{ matrix.seed }}
+        run: node simulation/evaluation/2026-12/agent10-donor-native-panel.cjs "$FIXTURE_SEED"
+      - name: Preserve paired outcomes and full synthetic traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent10-donor-panel-${{ matrix.seed }}-${{ github.run_id }}
+          path: artifacts/agent10-donor-native-panel
           if-no-files-found: warn
           retention-days: 30

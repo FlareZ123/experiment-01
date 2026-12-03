@@ -1,0 +1,22 @@
+{
+  "schema": "agent10-donor-native-paired-v1",
+  "rank": 10,
+  "baselineCommit": "77eb1b522eef1dee0ec0dfc7bdab48fbcefc67a9",
+  "treatmentCommit": "9b1fbf8ed62aef034219ab2db0e8ae050f1cc129",
+  "policyPath": "simulation/evaluation/2026-11/agent46-two-profile-candidate-policy.cjs",
+  "baselineBlob": "e62bc760bd71b81c28c8441d3c0820f77eae9eb5",
+  "treatmentBlob": "65009315df17ca5c9fea4b071f36fe0f6c2b7a57",
+  "seeds": [
+    "agent10-donor-cef01d0fedd8ad33",
+    "agent10-donor-f4661a9d229faaf5"
+  ],
+  "candidateSeats": [
+    0,
+    1
+  ],
+  "arms": [
+    "baseline",
+    "donor"
+  ],
+  "competitiveGameQualified": false
+}
