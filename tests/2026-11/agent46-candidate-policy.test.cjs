@@ -1734,3 +1734,24 @@ test('Guzma considers mandatory incoming attacker and never aborts an unfunded f
     underworldDecisions(forced,{kind:'select-choices',tokens:['latias']});
   }
 });
+
+
+test('Battle Compressor converts an optional deck search into the single live Timeless donor', () => {
+  for (const seat of [0,1]) {
+    const opponent=pokemon({printing:'Regidrago VSTAR SIT',name:'Regidrago VSTAR',hp:280,types:['Dragon'],subtypes:['VSTAR']});
+    const mimikyu=pokemon({printing:'Mimikyu GRI',name:'Mimikyu',hp:70});
+    for (const [minimumCount, sourcePrinting, effectName, gxUsed, ownDiscard, expected] of [
+      [0,'Battle Compressor PHF','Battle Compressor',false,[],{kind:'select-choices',tokens:['card-0']}],
+      [1,'Battle Compressor PHF','Battle Compressor',false,[],{kind:'select-choices',tokens:['card-0']}],
+      [0,'Battle Compressor Team Flare Gear PHF','Battle Compressor Team Flare Gear',false,[],{kind:'select-choices',tokens:['card-0']}],
+      [0,'Battle Compressor PHF','Battle Compressor',true,[],{kind:'select-choice',token:'empty'}],
+      [0,'Battle Compressor PHF','Battle Compressor',false,['Dialga-GX UPR'],{kind:'select-choice',token:'empty'}]
+    ]) {
+      const view=observation(seat,{active:mimikyu,opponentActive:opponent,ownDiscard});
+      view.ownPublic.publicTurnRestrictions.gxUsed=gxUsed;
+      const req=cardPrompt(seat,view,{sourcePrinting,effectName,printings:['Dialga-GX UPR','Psychic Energy SVE','Mimikyu GRI'],minimumCount,maximumCount:3});
+      if(minimumCount===0)req.prompt.choices.push({token:'empty',kind:'empty-selection',label:'Choose no items'});
+      underworldDecisions(req,expected);
+    }
+  }
+});

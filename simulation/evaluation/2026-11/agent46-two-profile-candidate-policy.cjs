@@ -816,6 +816,19 @@ function isItem(printing) {
   return hasAnyName(printing, ITEM_NAMES);
 }
 
+// Deck-to-discard selection is distinct from ordinary search-to-hand.
+function battleCompressorPrompt(prompt) {
+  return prompt.publicMetadata?.sourceZone === 'deck' &&
+    (hasName(prompt.source?.effectName, 'Battle Compressor') ||
+     hasName(prompt.source?.sourcePrinting, 'Battle Compressor'));
+}
+
+function liveTimelessDonor(view) {
+  return view.ownPublic.publicTurnRestrictions?.gxUsed !== true &&
+    opponentHasRegidrago(view) && !discardHas(view, 'Dialga-GX') &&
+    (boardHas(view, 'Mimikyu') || handHas(view, 'Mimikyu'));
+}
+
 function searchCandidates(view, prompt, choices, audit) {
   const effectName = prompt.source?.effectName ?? '';
   const sourceZone = prompt.publicMetadata?.sourceZone;
@@ -823,11 +836,11 @@ function searchCandidates(view, prompt, choices, audit) {
   const scoringEffectName = sourceZone==='deck'&&hasName(sourcePrinting,'Tapu Lele-GX')?'Wonder Tag':
     sourceZone==='deck'&&hasName(sourcePrinting,'Radiant Eternatus')?'Climactic Gate':effectName;
   let rows;
-  if (sourceZone === 'deck' && effectName === 'Battle Compressor') {
+  if (battleCompressorPrompt(prompt)) {
     rows = choices.map(choice => ({
       choice,
       score: hasName(choice.printing, 'Dialga-GX') &&
-        opponentHasRegidrago(view) && !discardHas(view, 'Dialga-GX') ? 1000 :
+        liveTimelessDonor(view) ? 1000 :
         -discardValue(view, choice.printing)
     }));
   } else if (sourceZone === 'hand') {
@@ -877,8 +890,14 @@ function chooseCardCombination(view, prompt, audit) {
     const tool = ranked.find(row => isTool(row.choice.printing));
     selected = [item, tool].filter(Boolean).sort((a,b) => b.score-a.score)
       .slice(0, maximum).map(row => row.choice);
-  } else if (metadata.sourceZone === 'hand' ||
-      (metadata.sourceZone === 'deck' && prompt.source?.effectName === 'Battle Compressor')) {
+  } else if (battleCompressorPrompt(prompt)) {
+    // "Up to three" is not "exactly the minimum". Take the useful donor
+    // even when zero is legal; never pad to three with valuable deck cards.
+    const useful = ranked.filter(row => row.score > 0).length;
+    const count = Math.min(maximum, Math.max(minimum, useful));
+    selected = ranked.slice(0, count).filter(row => Number.isFinite(row.score))
+      .map(row => row.choice);
+  } else if (metadata.sourceZone === 'hand') {
     selected = ranked.slice(0, minimum).filter(row => Number.isFinite(row.score))
       .map(row => row.choice);
   } else {
@@ -1733,9 +1752,8 @@ function scoreTrainerPlay(item, view, receipt) {
   const development = shadowRiderDevelopment(view);
   if (hasName(name, 'Unfair Stamp') && receipt?.priorOpponentTurnKO?.any === true) return 980;
   if (hasName(name, 'Field Blower') && hasStadiumRemovalTarget(view)) return 950;
-  if (hasName(name, 'Battle Compressor') && opponentHasRegidrago(view) &&
-      !discardHas(view, 'Dialga-GX') && !handHas(view, 'Dialga-GX') &&
-      !boardHas(view, 'Dialga-GX') && (boardHas(view, 'Mimikyu') || handHas(view, 'Mimikyu'))) return 860;
+  if (hasName(name, 'Battle Compressor') && liveTimelessDonor(view) &&
+      !handHas(view, 'Dialga-GX') && !boardHas(view, 'Dialga-GX')) return 860;
   if (hasName(name, 'Fog Crystal') &&
       (development.needBasic || psychicEnergyCount(view) < 3 || needsEngineFuel(view))) return 820;
   if(hasName(name,'Night Stretcher')&&needsEngineFuel(view)&&hasRecoverablePsychic(view))return 815;
