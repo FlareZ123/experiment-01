@@ -7,7 +7,7 @@ const config={schema:m.PROFILE_SCHEMA,profileId:'hood-shield-shadow-rider-v1',de
 const basics=deck.cards.filter(x=>x.category==='Pokémon'&&!x.name.endsWith('VMAX')).flatMap(x=>Array(x.count).fill(x.name+' '+x.printing.set));
 assert.equal(basics.length,14);
 assert.equal(deck.cards.reduce((s,x)=>s+x.count,0),60);
-(n,k)=>{if(k<0||k>n)return 0;let a=1;for(let i=1;i<=k;i++)a=a*(n-i+1)/i;return Math.round(a)};
+const comb=(n,k)=>{if(k<0||k>n)return 0;let a=1;for(let i=1;i<=k;i++)a=a*(n-i+1)/i;return Math.round(a)};
 const blank={active:null,bench:Array(5).fill(null),stadium:[],discard:[],lostZone:[],deckCount:53,handCount:7,prizeCount:6};
 function choose(worker,hand,turnSeat){const choices=hand.map((printing,i)=>({kind:"card",token:"t"+i,printing,label:printing,publicMetadata:{selectionIndex:i,sourceZone:"hand",ownerSeat:"actor",isOwnerVisible:true,selectedCount:1}}));const req={role:"candidate",seat:0,observation:{actorSeat:0,turnSeat,phase:1,decisionKind:"owner-prompt",globalTurn:0,ownHand:[...hand,...Array(7-hand.length).fill("Psychic Energy SVE")],ownPublic:blank,opponentPublic:blank,ownTurnResources:{}},prompt:{actingSeat:0,promptType:"ChooseCardsPrompt",description:"CHOOSE_STARTING_POKEMONS",source:{classification:"actor-choice",sourceKind:"engine",sourcePrinting:null,effectName:"CHOOSE_STARTING_POKEMONS"},publicMetadata:{selectionType:"card-combination",sourceZone:"hand",ownerSeat:"actor",isOwnerVisible:true,isSecret:false,allowCancel:false,minimumCount:1,maximumCount:6},choices}};const d=worker.decide(req);if(d.kind!=="select-choices")throw Error(JSON.stringify({hand,d}));return d.tokens.map(t=>hand[Number(t.slice(1))])}
 const arms=[null,'non-trigger','all-backups'];

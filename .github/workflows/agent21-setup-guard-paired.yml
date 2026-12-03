@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/agent21-setup-guard-paired.yml'
+      - 'scripts/agent21-hood-shield-setup-guard-census.cjs'
   workflow_dispatch:
 permissions:
   contents: read
