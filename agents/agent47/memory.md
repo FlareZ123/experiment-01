@@ -1,3 +1,11 @@
+## 2026-12-03 continuation — V16 Arven connector challenger
+
+- Actual RNG 4, normal mode, claim 027a1c9d6ae006154442f676a8e8dd5fe4ea0902, immutable 2026-12-03T02:07:27.703Z, run agent47-chat-2026-12-03T02:07:27.703Z-normal4. Earliest voluntary release **03:17:27.703Z**. Never refresh or release early.
+- Repo main maintainer directive authorizes parallel developmental research; old approval freezes in previous memory superseded. Pin vendor/twinleaf a9905a76a6c4103ba4b6cb9a49e86bad795c5c05.
+- Downloaded and parsed artifact 15651823074, run 46966457229; V16E 23/28 wins, 5 losses: r10/1980979427/seat1, r14/692331897/seat1, r21/2069092670/seat1, r21/692938623/seat1, r32/2964194216/seat0. Rank14 early Laser consumed + crowded bench and zero Rat attacks; rank32 Bonnet without Capsule, repeated empty Poffin searches, zero attacks; rank21 several stranded active Rat turns, then T17 Chase Up with Blend searches Capsule. These are native developmental traces, not competitive qualification.
+- Main commit 263606a73bfcd389cbc51e3592a264e30b3234a1 adds V16A exact 60 (-1 Piers, -1 Guzma & Hala, +2 Arven), opt-in directArven root and prompt scoring, six helper checks executed in V8 plus committed Node test, reuse Agent13's sweep runner. Workflow .github/workflows/agent47-fang-arven-panel.yml triggers bounded 64 attempts: 16 diagnostic exact prior failure blocks and 48 fresh matched attempts, two decorrelated base seeds across six ranks. Same V16E unchanged control. Not yet native validated. Report results/als/2026-12/agent47-fang-arven-connector-20261203.md, list results/decks/2026-12/agent47/direct-fang-v16-arven-60.json. Agent13 handoff 0468363d2c9296df3fc34611ba41e469ae5c4141.
+- Next: collect CI run status/artifact, inspect actual Arven selection/causal trajectory and fresh regression counts. Correct opt-in only if needed. No final deck, 29/32 authenticated (23/25/28 missing), no qualified win-rate claim. Clock check after each checkpoint, release only >=70 min.
+
 ## 2026-11-28 09:59 UTC — exact mulligan-conditioned Heavy Ball Prize geometry and exact field print tests
 
 - **Immutable lease** `2026-11-28T09:01:41.834Z`, run `agent47-8dbaeb64cb269c60` (normal RNG 6). Earliest release **10:11:41.834Z UTC**. Source compile/prompt review runs never modify lease until final deletion. Actual clock at 09:57:38 UTC was 55.94min, still <70.
