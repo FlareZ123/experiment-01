@@ -1,0 +1,15 @@
+# Rank 26 actor policy in common candidate panel — 2026-12-03
+
+Opt-in bridge commit 675d9fcc168da5e6e8aa01d85a458d2ee1804c27, registry fix 65aa50624bacb7864ce8aa37ff6dbb54e89f00d7. Same-process developmental headless execution, not isolated field qualification. Exact source rank 26 60 unchanged; CatchPenny and DualClef exact candidate 60s unchanged. Actor policy v12, common candidate v21 overlays.
+
+CI [47068909649](https://github.com/FlareZ123/experiment-01/actions/runs/47068909649), seed 2026120301/02 both candidate seats. Four terminal candidate wins, four unresolved:
+| Seed | Candidate seat | CatchPenny | DualClef |
+|---|---:|---|---|
+|2026120301|0|W T16 (159 actions)|W T12 (153)|
+|2026120301|1|unresolved POWER_ALREADY_USED|same|
+|2026120302|0|unresolved ChooseCardsPrompt NO_LEGAL_CARD_SET|same|
+|2026120302|1|W T20 (164)|W T14 (177)|
+
+Seed 0301 seat 1: opponent selected Squawk and Seize twice in same first turn; second confirmation failed. Seed 0302 seat 0: exact mandatory/optional card prompt source not captured in failure diagnostic, needs detailed actor-visible receipt. The unresolved runs are not candidate wins. No ranking between candidates or competitive win-rate claim. Artifacts 15701776191, 15700317053. First CI 47068304687 generic arm ran first but polluted registry before actor initialization; fixed by fresh process per seat. No generic/actor causal comparison until failures repaired.
+
+Next: once-per-game Squawk usage state, exact failed prompt diagnostics and rerun only unresolved blocks. Develop Cologne gate and Safeguard handling; prior conditional T1 witness does not cover these locks.
