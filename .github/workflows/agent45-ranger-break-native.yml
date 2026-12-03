@@ -1,0 +1,46 @@
+name: Agent45 candidate Ranger counterline comparison
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/agent45-ranger-break-native.yml'
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {block: diagnostic-13-v21, rank: 13, seed: 1910097918, trace: 1, mode: v21}
+          - {block: diagnostic-13-v24, rank: 13, seed: 1910097918, trace: 0, mode: v24}
+          - {block: fresh-13, rank: 13, seed: 3848088213, trace: 0, mode: v24}
+          - {block: fresh-14, rank: 14, seed: 1475236603, trace: 0, mode: v24}
+          - {block: fresh-32, rank: 32, seed: 2676449361, trace: 0, mode: v24}
+          - {block: fresh-6, rank: 6, seed: 1806268032, trace: 0, mode: v24}
+          - {block: fresh-3, rank: 3, seed: 4039136135, trace: 0, mode: v24}
+          - {block: fresh-8, rank: 8, seed: 1703740113, trace: 0, mode: v24}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+      - run: node --test tests/agent45-ranger-break.test.cjs tests/agent45-regidrago-native-tactics-v2.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Compare fixed candidate 60s on identical source, seed and seat
+        run: |
+          for seat in 0 1; do
+            node simulation/twinleaf/2026-11/agent45-ranger-break-native-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} "$seat" ${{ matrix.trace }} ${{ matrix.mode }} "artifacts/seat-$seat"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ranger-${{ matrix.block }}
+          path: artifacts
+          retention-days: 7

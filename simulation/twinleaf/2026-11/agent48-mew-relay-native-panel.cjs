@@ -29,10 +29,11 @@ const {installPrizeTempoPilot}=require('./agent48-prize-tempo-pilot.cjs');
 const {installControlBreakPilot}=require('./agent48-control-break-pilot.cjs');
 const {installStallOpponent}=require('./agent48-native-stall-opponent.cjs');
 const {installRegidragoPilot}=require('./agent48-regidrago-native-pilot.cjs');
+const {installRangerBreak}=require('./agent45-ranger-break.cjs');
 
 const {installDianciePilot}=require('../2026-12/agent16-diancie-pilot.cjs');
 const root = path.resolve(__dirname, '../../..');
-const experimentalFiles={dualGate:'results/aichi-2026/2026-12/agent48-dual-gate-v1.json',dualDraw:'results/aichi-2026/2026-12/agent48-dual-draw-v1.json',cassiusEscape:'results/aichi-2026/2026-12/agent48-cassius-escape-v1.json',tateEscape:'results/aichi-2026/2026-12/agent48-tate-escape-v1.json',dualClef:'results/aichi-2026/2026-12/agent48-dual-clefairy-boss-v1.json',brockLoop:'results/aichi-2026/2026-12/agent48-brock-lusamine-loop-v1.json',brockFlex:'results/aichi-2026/2026-12/agent48-brock-lusamine-flex-v1.json',catchPenny:'results/aichi-2026/2026-12/agent48-wall2-catcher-penny-v1.json',catchSwitch:'results/aichi-2026/2026-12/agent48-wall2-catcher-switch-v1.json',diancieStamp:'results/aichi-2026/2026-12/agent16-wall2-diancie-stamp-v1.json',diancieBelt:'results/aichi-2026/2026-12/agent16-wall2-diancie-belt-v1.json'};
+const experimentalFiles={dualClefRanger:'results/aichi-2026/2026-12/agent45-dual-clefairy-ranger-v1.json',dualGate:'results/aichi-2026/2026-12/agent48-dual-gate-v1.json',dualDraw:'results/aichi-2026/2026-12/agent48-dual-draw-v1.json',cassiusEscape:'results/aichi-2026/2026-12/agent48-cassius-escape-v1.json',tateEscape:'results/aichi-2026/2026-12/agent48-tate-escape-v1.json',dualClef:'results/aichi-2026/2026-12/agent48-dual-clefairy-boss-v1.json',brockLoop:'results/aichi-2026/2026-12/agent48-brock-lusamine-loop-v1.json',brockFlex:'results/aichi-2026/2026-12/agent48-brock-lusamine-flex-v1.json',catchPenny:'results/aichi-2026/2026-12/agent48-wall2-catcher-penny-v1.json',catchSwitch:'results/aichi-2026/2026-12/agent48-wall2-catcher-switch-v1.json',diancieStamp:'results/aichi-2026/2026-12/agent16-wall2-diancie-stamp-v1.json',diancieBelt:'results/aichi-2026/2026-12/agent16-wall2-diancie-belt-v1.json'};
 const files = {
   lockbridge: 'results/aichi-2026/2026-11/agent31-lockbridge-shadow-rider-v1.json',
   direct: 'results/aichi-2026/2026-11/agent48-direct-horror-lockbridge-control-v1.json',
@@ -87,7 +88,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
     if(!armFile)throw new Error('Unknown arm '+arm);
     const label=arm+'-rank'+rank+'-seed'+seed+'-seat'+seat;
     let record={label,arm,rank,seed,candidateSeat:seat,sourceFile:armFile};
-    let stallOpponentAudit=[],connectorV16Audit=[],regidragoTempoV17Audit=[],wallRecursionV18Audit=[],wallEscapeV20Audit=[],wallFirstV23Audit=[],diancieAudit=[],pressureAudit=[],thornsAudit=[],engineAudit=[],enduranceAudit=[],closureAudit=[],closureV7Audit=[],regidragoAudit=[],controlAudit=[],tempoAudit=[],energyPromptAudit=[],absolAudit=[],stallAudit=[],mobilityAudit=[];
+    let stallOpponentAudit=[],connectorV16Audit=[],regidragoTempoV17Audit=[],wallRecursionV18Audit=[],wallEscapeV20Audit=[],wallFirstV23Audit=[],diancieAudit=[],pressureAudit=[],thornsAudit=[],engineAudit=[],enduranceAudit=[],closureAudit=[],closureV7Audit=[],regidragoAudit=[],controlAudit=[],tempoAudit=[],energyPromptAudit=[],absolAudit=[],stallAudit=[],mobilityAudit=[],rangerBreakAudit=[];
     try {
       const candidate=resolveOne(read(armFile),arm);
       const opts={
@@ -140,6 +141,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
           if(wallRecursionV18)wallRecursionV18Audit=installWallRecursionV18(agents[seat],seat);
           if(wallEscapeV20)wallEscapeV20Audit=installWallEscapeV20(agents[seat],seat);
           if(wallFirstV23)wallFirstV23Audit=installWallFirstV23(agents[seat],seat,candidate.cardIds);
+          if(arm==='dualClefRanger')rangerBreakAudit=installRangerBreak(agents[seat],seat,candidate.cardIds);
           if(energyPromptRepair)energyPromptAudit=agents.map((agent,i)=>installEnergyPromptRepair(agent,i));
           if(thornsPilot&&[6,24,29].includes(rank))thornsAudit=(thornsPilot==='v4'?installThornsPilotV4:thornsPilot==='v3'?installThornsPilotV3:thornsPilot==='v2'?installThornsPilotV2:installThornsPilot)(agents[1-seat],1-seat);
         }}:{})
@@ -147,14 +149,14 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
       const game=runMatch(opts);
       closureAudit=[...closureAudit,...closureV7Audit].sort((a,b)=>a.turn-b.turn);
       const {fullStateTrace,fullStateTraceText,...rest}=game;
-      fs.writeFileSync(path.join(outDir,label+'.game.json'),JSON.stringify({...rest,pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,mobilityAudit,stallOpponentAudit,connectorV16Audit,regidragoTempoV17Audit,wallRecursionV18Audit,wallEscapeV20Audit,wallFirstV23Audit,diancieAudit},null,2)+'\n');
+      fs.writeFileSync(path.join(outDir,label+'.game.json'),JSON.stringify({...rest,pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,mobilityAudit,stallOpponentAudit,connectorV16Audit,regidragoTempoV17Audit,wallRecursionV18Audit,wallEscapeV20Audit,wallFirstV23Audit,diancieAudit,rangerBreakAudit},null,2)+'\n');
       if(typeof fullStateTraceText==='string')
         fs.writeFileSync(path.join(outDir,label+'.trace.txt'),fullStateTraceText);
       if(fullStateTrace)
         fs.writeFileSync(path.join(outDir,label+'.trace.json.gz'),zlib.gzipSync(JSON.stringify(fullStateTrace)));
       record={...record,finished:game.finished,endReason:game.endReason,
         winnerRaw:game.winner,turns:game.turns,actions:game.actions,firstTurnSlot:game.firstTurnSlot,
-        policy:game.policy+(pressurePolicy?'+Agent48OpeningPressure-'+policyName+(connectorV16?'+ConnectorV16':'')+(regidragoTempoV17?'+RegidragoTempoV17':'')+(regidragoTempoV19?'+RegidragoTempoV19':'')+(openingDenialV22?'+OpeningDenialV22':'')+(openingEngineV24?'+OpeningEngineV24':'')+(wallRecursionV18?'+WallRecursionV18':'')+(wallEscapeV20?'+WallEscapeV20':'')+(wallFirstV23?'+WallFirstV23':'')+'@seat'+seat:''),pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,mobilityAudit,stallOpponentAudit,connectorV16Audit,regidragoTempoV17Audit,wallRecursionV18Audit,wallEscapeV20Audit,wallFirstV23Audit,diancieAudit,deckHashes:game.deckHashes,
+        policy:game.policy+(pressurePolicy?'+Agent48OpeningPressure-'+policyName+(connectorV16?'+ConnectorV16':'')+(regidragoTempoV17?'+RegidragoTempoV17':'')+(regidragoTempoV19?'+RegidragoTempoV19':'')+(openingDenialV22?'+OpeningDenialV22':'')+(openingEngineV24?'+OpeningEngineV24':'')+(wallRecursionV18?'+WallRecursionV18':'')+(wallEscapeV20?'+WallEscapeV20':'')+(wallFirstV23?'+WallFirstV23':'')+'@seat'+seat:''),pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,mobilityAudit,stallOpponentAudit,connectorV16Audit,regidragoTempoV17Audit,wallRecursionV18Audit,wallEscapeV20Audit,wallFirstV23Audit,diancieAudit,rangerBreakAudit,deckHashes:game.deckHashes,
         resolvedCandidateMods:candidate.modifications,resolvedOpponentMods:opponent.modifications,
         traceComplete:fullStateTrace?.complete??false,traceSteps:fullStateTrace?.stepCount??null,
         traceErrors:[game.fullStateTraceCaptureError,game.fullStateTracePublicBoardError,game.fullStateTraceHumanSummaryError].filter(Boolean),
@@ -163,7 +165,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
         horrorHouseRootTrace:game.horrorHouseRootTrace??null,
         finalPublicBoard:game.finalPublicBoard??null};
     } catch(error) {
-      record={...record,finished:false,endReason:'exception',error:String(error?.message||error),pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,mobilityAudit,stallOpponentAudit,connectorV16Audit,regidragoTempoV17Audit,wallRecursionV18Audit,wallEscapeV20Audit,wallFirstV23Audit,diancieAudit};
+      record={...record,finished:false,endReason:'exception',error:String(error?.message||error),pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,mobilityAudit,stallOpponentAudit,connectorV16Audit,regidragoTempoV17Audit,wallRecursionV18Audit,wallEscapeV20Audit,wallFirstV23Audit,diancieAudit,rangerBreakAudit};
       fs.writeFileSync(path.join(outDir,label+'.error.txt'),String(error?.stack||error)+'\n');
       if(error?.fullStateTrace)fs.writeFileSync(path.join(outDir,label+'.abort.trace.json.gz'),zlib.gzipSync(JSON.stringify(error.fullStateTrace)));
       if(typeof error?.fullStateTraceText==='string')fs.writeFileSync(path.join(outDir,label+'.abort.trace.txt'),error.fullStateTraceText);
