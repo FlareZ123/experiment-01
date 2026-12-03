@@ -6,12 +6,21 @@ const WALL='Mimikyu PAL',MAX='Shadow Rider Calyrex VMAX CRE';
 const CONTROL=new Set([WALL,'Snorlax PGO','Robo Substitute PHF',"Lillie's Poké Doll CEC",'Girafarig LOT','Wobbuffet PHF','Regirock XYP','Galarian Stunfisk SSH']);
 function wallWindow(active,bench){return active===WALL&&bench.every(n=>CONTROL.has(n));}
 function wallNeed(psychic,stadium){return Math.max(0,(stadium==='Dimension Valley'?1:2)-psychic);}
-function installWallResponse(ai,seat){
+function wallNeedV2(psychic,stadium){return Math.max(0,2-(stadium==='Dimension Valley'?1:0)+(stadium.startsWith('Wondrous Labyrinth')?1:0)-psychic);}
+const RELEASE_ORDER=['Mimikyu GRI','Dialga-GX UPR','Tapu Lele-GX GRI','Marshadow UNB','Latias ex SSP'];
+function wallBenchRelease({full,heldWall,stadium,sky,penny,deadBenched,psychicHand}){
+ if(!full||!heldWall)return null;
+ if(sky&&!['Sky Field','Chaotic Swell'].includes(stadium)&&(stadium!=='Dimension Valley'||psychicHand>=2))return 'sky';
+ if(penny&&deadBenched>=0)return 'penny';
+ return null;
+}
+function installWallResponse(ai,seat,{v2=false}={}){
  const engine=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
  const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
  const {AttackAction,RetreatAction,UseAbilityAction,PassTurnAction}=engine('game/store/actions/game-actions');
  const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
  const {ChooseCardsPrompt}=engine('game/store/prompts/choose-cards-prompt');
+ const {ChoosePokemonPrompt}=engine('game/store/prompts/choose-pokemon-prompt');
  const {AttachEnergyPrompt}=engine('game/store/prompts/attach-energy-prompt');
  const {GamePhase}=engine('game/store/state/state');
  const {GameMessage}=engine('game/game-message');
@@ -33,6 +42,9 @@ function installWallResponse(ai,seat){
   const a=play(s,p,source,'search');if(a){pending={kind:'search',source,wanted,key};return a;}failed.add(key);
  }
  function resolve(s,p,q){
+  if(v2&&pending?.kind==='bench-penny'&&q instanceof ChoosePokemonPrompt&&q.playerType===PlayerType.BOTTOM_PLAYER&&q.slots.includes(SlotType.BENCH)&&q.message===GameMessage.CHOOSE_POKEMON_TO_PICK_UP){
+   const x=p.bench[pending.index];pending=null;if(x&&q.validate([x],s)){audit.push({turn:s.turn,why:'wall-response-bench-penny-target',selected:full(x)});return new ResolvePromptAction(q.id,[x]);}
+  }
   if(pending?.kind==='search'&&q instanceof ChooseCardsPrompt&&q.message===GameMessage.CHOOSE_CARD_TO_HAND&&q.cards===(pending.source==='Night Stretcher'?p.discard:p.deck)){
    const k=pending;pending=null;const c=cards(q.cards).find(c=>(c.fullName===k.wanted||c.name===k.wanted)&&q.validate([c],s));
    if(c){audit.push({turn:s.turn,why:'wall-response-search-target',source:k.source,selected:c.fullName});return new ResolvePromptAction(q.id,[c]);}
@@ -46,7 +58,14 @@ function installWallResponse(ai,seat){
  }
  function root(s,p,o){
   const rows=own(p),wall=rows.filter(r=>full(r.x)===WALL).sort((a,b)=>psych(b.x)-psych(a.x)||Number(b.x===p.active)-Number(a.x===p.active))[0];
-  const free=p.bench.findIndex(x=>!pokemon(x)&&cards(x).length===0);
+  const stNow=stadium(s),cap=stNow==='Sky Field'?8:5;
+  const free=p.bench.findIndex((x,i)=>!pokemon(x)&&cards(x).length===0&&(!v2||i<cap));
+  if(v2&&!wall&&free<0){
+   const dead=RELEASE_ORDER.map(n=>p.bench.findIndex(x=>full(x)===n&&cards(x.energies).length===0)).find(i=>i>=0)??-1;
+   const mode=wallBenchRelease({full:true,heldWall:!!find(p,WALL),stadium:stNow,sky:!!find(p,'Sky Field')&&p.stadiumPlayedTurn<s.turn&&!p.cannotPlayStadiumCards,penny:!!find(p,'Penny')&&s.turn>1&&p.supporterTurn<s.turn&&!p.cannotPlaySupporterCards,deadBenched:dead,psychicHand:cards(p.hand).filter(c=>c.name==='Psychic Energy').length});
+   if(mode==='sky'){const a=play(s,p,'Sky Field','release-sky');if(a)return a;}
+   if(mode==='penny'||mode==='sky'&&dead>=0&&s.turn>1&&p.supporterTurn<s.turn&&!p.cannotPlaySupporterCards){const a=play(s,p,'Penny','release-penny');if(a){pending={kind:'bench-penny',index:dead};return a;}}
+  }
   if(!wall&&free>=0){
    const a=play(s,p,WALL,'deploy',target(SlotType.BENCH,free));if(a)return a;
    if(cards(p.discard).some(c=>c.fullName===WALL)){const n=search(s,p,'Night Stretcher',WALL);if(n)return n;}
@@ -54,7 +73,7 @@ function installWallResponse(ai,seat){
    return;
   }
   if(!wall)return;
-  const {x,t}=wall,active=x===p.active,n=psych(x),st=stadium(s),need=wallNeed(n,st);
+  const {x,t}=wall,active=x===p.active,n=psych(x),st=stadium(s),need=v2?wallNeedV2(n,st):wallNeed(n,st);
   if(active&&s.turn>1&&!need){const a=emit(s,new AttackAction(id,'Ghost Eye'),'attack',{target:full(o.active)});if(a)return a;}
   // Play Valley only when its discount permits an immediate wall attack.
   // Never replace a live Temple against visible Dragon threats (excluded by window).
@@ -97,4 +116,4 @@ function installWallResponse(ai,seat){
  };
  return audit;
 }
-module.exports={wallWindow,wallNeed,installWallResponse};
+module.exports={wallWindow,wallNeed,wallNeedV2,wallBenchRelease,installWallResponse};
