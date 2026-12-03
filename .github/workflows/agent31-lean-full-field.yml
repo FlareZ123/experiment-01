@@ -1,0 +1,52 @@
+name: Agent31 lean architecture full authenticated field
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-lean-full-field.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - group: 1
+            blocks: '1:1698470064 7:1804340357 13:2714504085 19:3865863839 27:1363667807'
+          - group: 2
+            blocks: '2:62020301 8:3595465286 14:2978937351 20:4050122908 29:2665463489'
+          - group: 3
+            blocks: '3:2121736775 9:487412214 15:1632669819 21:3516668354 30:2464352569'
+          - group: 4
+            blocks: '4:3969982407 10:3133229079 16:1621106409 22:3713025340 31:3837022857'
+          - group: 5
+            blocks: '5:4292320330 11:705216830 17:3483495486 24:3490609908 32:3859634374'
+          - group: 6
+            blocks: '6:511883169 12:3844846390 18:1084838704 26:2470387517'
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native fresh full-field paired blocks
+        run: |
+          for block in ${{ matrix.blocks }}; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent31-lean-full-field-panel.cjs "$rank" "$seed" "artifacts/lean-field/rank-$rank"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-field-${{ matrix.group }}
+          path: artifacts/lean-field
+          retention-days: 30
