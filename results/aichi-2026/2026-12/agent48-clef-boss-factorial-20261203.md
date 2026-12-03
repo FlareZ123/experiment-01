@@ -37,3 +37,39 @@ The last probability is [(C(60-n,7)-C(60-B,7))/D] × C(6,n)/C(53,n). The forced-
 Analyze within each rank/seat/source-policy block: W/L/U, four-cell interaction (both - clef-only - boss-only + neither, treating unresolved separately), actual Clefairy deployment/funding, early forced starts, Treasure costs, gust conversion, and the timing of wall closure. Keep all failures and do not cherry-pick source policy. Evaluate whether either intermediate survives both stronger Drago pilots and improves Thorns relative to DualClef. This is diagnostic, not full-field or independent win-rate evidence. New native outcomes pending; no claim of improvement or 99.5%.
 
 Runner: `simulation/twinleaf/2026-11/agent48-clef-boss-factorial.cjs`; workflow: `.github/workflows/agent48-clef-boss-factorial.yml`; test: `tests/agent48-clef-boss-factorial.test.cjs`. 
+
+## Completed native run 47065878781
+
+Research SHA bfa2f70e4283cfa4ae2e0aff00b8be39710f0306. All 112 attempts terminal. Seven native artifacts consumed: control 15700045802; Drago14 15699472395, 21 15698004868, 32 15697989989; Thorns6 15697829891, 24 15697894921, 29 15698609367.
+
+| Stratum | Games per list | CatchPenny | Clef-only | Boss-only | DualClef |
+|---|---:|---:|---:|---:|---:|
+| Regidrago v2 |6|3|3|3|4|
+| Regidrago v3 |6|2|3|3|2|
+| Thorns wall21 |6|5|3|4|4|
+| Thorns wall23 |6|4|5|5|5|
+| Controls |4|2|2|4|3|
+| All (dependent exploratory blocks) |28|16|16|19|18|
+
+Block outcomes in fixed order CatchPenny, Clef-only, Boss-only, DualClef; 1 = candidate win:
+
+| Rank | Seed | Opponent/candidate policy | Seat 0 | Seat 1 |
+|---|---:|---|---|---|
+|1|482031957|control|0011|1110|
+|3|3194607285|control|1111|0011|
+|6|3571920468|wall21|1111|0000|
+|6|3571920468|wall23|1111|0010|
+|14|2931086951|v2|0011|0001|
+|14|2931086951|v3|0000|0000|
+|21|1845307269|v2|0100|1111|
+|21|1845307269|v3|0100|1111|
+|24|2701586943|wall21|1100|1111|
+|24|2701586943|wall23|1111|1111|
+|29|1904673285|wall21|1011|1011|
+|29|1904673285|wall23|0101|1111|
+|32|3982710654|v2|1111|1000|
+|32|3982710654|v3|1111|0010|
+
+Boss-only vs CP: 5 rescues, 2 reversals. DualClef vs CP: 5 rescues, 3 reversals. Clef-only vs CP: 3 rescues, 3 reversals. Both modifications interact with the seat, source policy and wall policy; cannot infer stable main effects. Rank14 v3 is unsolved by every arm. Rank6 seat1 is unsolved except Boss-only/wall23. Rank21 seat0 uniquely prefers Clef-only under both source pilots. Boss-only wins rank1/control0 without ever playing Boss; rank32 v3 seat1 also wins without playing Boss, while the initial Basic differs from CP. Thus shared seeds across altered decks do not guarantee identical opening states; do not claim the card's action itself caused all rescues. Actual Boss play in rank3/control1 and rank14/v2/seat0 coincides with rescued games, but causal action attribution requires a local replay.
+
+Retain Boss-only as a challenger (not nomination), preserve CP as comparator, no general extra-Clef conclusion. Small dependent panel; 19/28 is not a field win rate. Next: broaden Boss-only across fresh ranks/seeds, investigate shared losses and compare true engine/tempo interventions. Do not select solely on raw wins.
