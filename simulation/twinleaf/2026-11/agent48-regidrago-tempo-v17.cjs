@@ -5,6 +5,7 @@ const path=require('node:path');
 const {installThinOpeningRescue}=require('./agent31-thin-opening-rescue.cjs');
 const {installExitToolPriority}=require('./agent31-exit-tool-priority.cjs');
 const {installThinDenial}=require('./agent31-thin-denial.cjs');
+const {installDrawAccess}=require('./agent31-draw-access.cjs');
 const {toolCards}=require('./agent48-control-mobility.cjs');
 const {arvenPair}=require('./agent48-connector-conversion-v16.cjs');
 const V='Shadow Rider Calyrex V CRE',MAX='Shadow Rider Calyrex VMAX CRE',CLEF="Lillie's Clefairy ex JTG",LATIAS='Latias ex SSP';
@@ -64,7 +65,7 @@ function openingFogTargets({backup,energyHeld,activePsychic}){
   if(!activePsychic&&!energyHeld)return ['Psychic Energy',...(backup?[]:[V]),CLEF];
   return backup?[CLEF,'Psychic Energy']:[V,CLEF,...(energyHeld<2?['Psychic Energy']:[])];
 }
-function installRegidragoTempoV17(ai,seat,{v19=false,v22=false,v24=false,thinOpeningRescue=false,exitToolPriority=false,thinPreserveFloat=false,thinDenial=false}={}){
+function installRegidragoTempoV17(ai,seat,{v19=false,v22=false,v24=false,thinOpeningRescue=false,exitToolPriority=false,thinPreserveFloat=false,thinDenial=false,drawAccess=false,drawAccessLeleCopies=1}={}){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,RetreatAction,UseAbilityAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -344,6 +345,7 @@ function installRegidragoTempoV17(ai,seat,{v19=false,v22=false,v24=false,thinOpe
     }
     return fallback;
   };
+  if(drawAccess)installDrawAccess(ai,seat,audit,{leleCopies:drawAccessLeleCopies});
   if(thinOpeningRescue)installThinOpeningRescue(ai,seat,audit,{preserveFloat:thinPreserveFloat});
   if(exitToolPriority)installExitToolPriority(ai,seat,audit);
   if(thinDenial)installThinDenial(ai,seat,audit);
