@@ -1,0 +1,47 @@
+name: Agent31 combined shared-loss interventions across nine Drago lists
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/agent31-combined-interventions.yml'
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {rank: 10, seed: 3555570225}
+          - {rank: 12, seed: 919962462}
+          - {rank: 13, seed: 3573362909}
+          - {rank: 14, seed: 212277536}
+          - {rank: 18, seed: 778337464}
+          - {rank: 20, seed: 309910586}
+          - {rank: 21, seed: 1193304736}
+          - {rank: 27, seed: 242174404}
+          - {rank: 32, seed: 2492156323}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+      - run: node --test tests/agent31-thin-opening-rescue.test.cjs tests/agent31-exit-tool-priority.test.cjs tests/agent31-thin-denial.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native paired fresh deals
+        run: |
+          for seat in 0 1; do
+            node simulation/twinleaf/2026-11/agent31-combined-interventions-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} "$seat" "artifacts/seat-$seat"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combined-interventions-rank-${{ matrix.rank }}
+          path: artifacts
+          retention-days: 7
