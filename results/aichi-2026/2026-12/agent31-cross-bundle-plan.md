@@ -1,0 +1,9 @@
+# Cross-architecture stronger-source screen
+
+Critic 2026-12-04 recommended direct comparison of distinct candidates on ranks 10 and 32. The prior 174-game comparison found persistent Regidrago failures and the two-Psychic tech study failed to improve LeanElixir. Agent13's Fang v16e previously used a different (default Regidrago) source policy. This pre-registered comparison places all five fixed 60-card lists against the exact authenticated originals with common strengthened source policies, two physical seats, and fresh rank-decorrelated seeds.
+
+Arms: LabLean, LeanGlasses (existing defended/stranded stack); LeanElixir (same plus Elixir and host reservation); CatchPenny (v21 wall stack); Fang v16e (Agent13's exact hybrid 60 and v16e direct-economy pilot, no Shadow Rider pilot). Common Twinleaf engine corrections including discard-energy fallback and distinct attach targets, same source Regidrago v3 and Thorns v4, energy prompt repair both seats, max 950 actions. No card changes, no cross-deck slot alignment; same seed does not imply identical draws. This compares candidate bundles, not causal card effects.
+
+Fresh ranks 10/32: 3 seeds each ×2 seats ×5 arms =60 games. Controls 6/24/29: 1 seed each ×2 seats ×5 arms=30 games. Seeds are first unsigned big-endian 32 bits of SHA256('agent31-cross-bundle-20261204:'+rank+':'+index), index starts zero. No additional tuning after viewing outcomes in this screen. Record terminal outcomes, errors, first turn, hashes, attacks, source and Fang pilot audits. Report per-rank raw counts with nonterminal outcomes separate. No field-weighted or qualified 99.5% inference. Candidate nomination requires broader fresh validation and adversarial pilot review; originals 23/25/28 still absent.
+
+Run via .github/workflows/agent31-cross-bundle.yml, runner simulation/twinleaf/2026-11/agent31-cross-bundle-panel.cjs.
