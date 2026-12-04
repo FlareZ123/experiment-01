@@ -1,0 +1,48 @@
+name: Agent31 held-draw idle-pass rescue
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-held-draw-pass.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: diagnostic, cohort: diagnostic, blocks: '32:1364528917'}
+          - {group: rank10, cohort: fresh, blocks: '10:267356842 10:1537984207 10:3289475213 10:912345673'}
+          - {group: rank32, cohort: fresh, blocks: '32:153291743 32:2781453216 32:3251768491 32:4182671253'}
+          - {group: negative-controls, cohort: fresh, blocks: '6:1825769437 24:1938126740 29:3071648251'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-held-draw-pass.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native paired idle-pass rescue
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+          COHORT: ${{ matrix.cohort }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent31-held-draw-pass-panel.cjs "$rank" "$seed" "$COHORT" "artifacts/held-draw-pass/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: held-draw-pass-${{ matrix.group }}
+          path: artifacts/held-draw-pass
+          retention-days: 30
