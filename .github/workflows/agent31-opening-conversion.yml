@@ -1,0 +1,49 @@
+name: Agent31 native early engine conversion
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-opening-conversion.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: historical-a, blocks: '1:1213548177 1:3694551840'}
+          - {group: historical-b, blocks: '1:889713235 1:3018465583'}
+          - {group: mirror-a, blocks: '1:3780097795 1:780462480'}
+          - {group: mirror-b, blocks: '1:3768299649 1:2157918645'}
+          - {group: drago, blocks: '10:3589645254 21:4191279637'}
+          - {group: walls, blocks: '29:2375739079 3:1016547449'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-opening-conversion.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native same-list paired opening-conversion test
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent31-opening-conversion-panel.cjs "$rank" "$seed" "artifacts/opening-conversion/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: opening-conversion-${{ matrix.group }}
+          path: artifacts/opening-conversion
+          retention-days: 30
