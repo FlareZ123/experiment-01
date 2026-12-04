@@ -1,0 +1,48 @@
+name: Agent10 Dawn opening acceleration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent10-dawn-acceleration.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: diagnostic, cohort: diagnostic, blocks: '10:1899048937 32:1642549835'}
+          - {group: rank10, cohort: fresh, blocks: '10:308415729 10:2461098273'}
+          - {group: rank32, cohort: fresh, blocks: '32:397751243 32:1832046971'}
+          - {group: controls, cohort: fresh, blocks: '6:2679451031 24:194681573 29:3264519287'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent10-dawn-acceleration.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Paired native Dawn experiment
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+          COHORT: ${{ matrix.cohort }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent10-dawn-acceleration-panel.cjs "$rank" "$seed" "$COHORT" "artifacts/dawn/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dawn-${{ matrix.group }}
+          path: artifacts/dawn
+          retention-days: 30
