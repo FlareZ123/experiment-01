@@ -1,0 +1,699 @@
+{
+  "schema": "agent31-paper-echo-native-count-v1",
+  "enginePin": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+  "preparedBoards": 16,
+  "actualSourceDealtGames": 0,
+  "competitiveQualifiedGames": 0,
+  "native": [
+    {
+      "scenario": "active-two",
+      "seat": 0,
+      "copied": false,
+      "ko": false,
+      "prizes": 0,
+      "damage": 140,
+      "expected": 140,
+      "prompts": [
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ]
+    },
+    {
+      "scenario": "active-two-bench-one",
+      "seat": 0,
+      "copied": false,
+      "ko": false,
+      "prizes": 0,
+      "damage": 280,
+      "expected": 210,
+      "prompts": [
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ]
+    },
+    {
+      "scenario": "active-one-bench-three",
+      "seat": 0,
+      "copied": false,
+      "ko": false,
+      "prizes": 0,
+      "damage": 210,
+      "expected": 280,
+      "prompts": [
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ]
+    },
+    {
+      "scenario": "active-zero-bench-three",
+      "seat": 0,
+      "copied": false,
+      "ko": false,
+      "prizes": 0,
+      "damage": 0,
+      "expected": 210,
+      "prompts": [
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ]
+    },
+    {
+      "scenario": "copy-active-zero-bench-three",
+      "seat": 0,
+      "copied": true,
+      "ko": false,
+      "prizes": 0,
+      "damage": 0,
+      "expected": 210,
+      "prompts": [
+        "ChooseAttackPrompt",
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ]
+    },
+    {
+      "scenario": "copy-active-one-bench-two",
+      "seat": 0,
+      "copied": true,
+      "ko": false,
+      "prizes": 0,
+      "damage": 140,
+      "expected": 210,
+      "prompts": [
+        "ChooseAttackPrompt",
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ]
+    },
+    {
+      "scenario": "temple-physical-count",
+      "seat": 0,
+      "copied": false,
+      "ko": false,
+      "prizes": 0,
+      "damage": 0,
+      "expected": 140,
+      "prompts": [
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ]
+    },
+    {
+      "scenario": "fairy-zone-prize-line",
+      "seat": 0,
+      "copied": false,
+      "ko": true,
+      "prizes": 2,
+      "damage": null,
+      "expected": 280,
+      "prompts": [
+        "WaitPrompt",
+        "ChoosePrizePrompt",
+        "ChoosePokemonPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ]
+    },
+    {
+      "scenario": "active-two",
+      "seat": 1,
+      "copied": false,
+      "ko": false,
+      "prizes": 0,
+      "damage": 140,
+      "expected": 140,
+      "prompts": [
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ]
+    },
+    {
+      "scenario": "active-two-bench-one",
+      "seat": 1,
+      "copied": false,
+      "ko": false,
+      "prizes": 0,
+      "damage": 280,
+      "expected": 210,
+      "prompts": [
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ]
+    },
+    {
+      "scenario": "active-one-bench-three",
+      "seat": 1,
+      "copied": false,
+      "ko": false,
+      "prizes": 0,
+      "damage": 210,
+      "expected": 280,
+      "prompts": [
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ]
+    },
+    {
+      "scenario": "active-zero-bench-three",
+      "seat": 1,
+      "copied": false,
+      "ko": false,
+      "prizes": 0,
+      "damage": 0,
+      "expected": 210,
+      "prompts": [
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ]
+    },
+    {
+      "scenario": "copy-active-zero-bench-three",
+      "seat": 1,
+      "copied": true,
+      "ko": false,
+      "prizes": 0,
+      "damage": 0,
+      "expected": 210,
+      "prompts": [
+        "ChooseAttackPrompt",
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ]
+    },
+    {
+      "scenario": "copy-active-one-bench-two",
+      "seat": 1,
+      "copied": true,
+      "ko": false,
+      "prizes": 0,
+      "damage": 140,
+      "expected": 210,
+      "prompts": [
+        "ChooseAttackPrompt",
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ]
+    },
+    {
+      "scenario": "temple-physical-count",
+      "seat": 1,
+      "copied": false,
+      "ko": false,
+      "prizes": 0,
+      "damage": 0,
+      "expected": 140,
+      "prompts": [
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ]
+    },
+    {
+      "scenario": "fairy-zone-prize-line",
+      "seat": 1,
+      "copied": false,
+      "ko": true,
+      "prizes": 2,
+      "damage": null,
+      "expected": 280,
+      "prompts": [
+        "WaitPrompt",
+        "ChoosePrizePrompt",
+        "ChoosePokemonPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ]
+    }
+  ],
+  "corrected": [
+    {
+      "scenario": "active-two",
+      "seat": 0,
+      "copied": false,
+      "ko": false,
+      "prizes": 0,
+      "damage": 140,
+      "expected": 140,
+      "prompts": [
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ],
+      "audit": {
+        "version": "agent31-paper-meloetta-attached-physical-fse-v1",
+        "correctedEffects": 1,
+        "observations": [
+          {
+            "turn": 5,
+            "playerId": 101,
+            "count": 2,
+            "baseDamage": 140,
+            "attack": "Melodius Echo",
+            "attacker": "Meloetta FST"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "active-two-bench-one",
+      "seat": 0,
+      "copied": false,
+      "ko": false,
+      "prizes": 0,
+      "damage": 210,
+      "expected": 210,
+      "prompts": [
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ],
+      "audit": {
+        "version": "agent31-paper-meloetta-attached-physical-fse-v1",
+        "correctedEffects": 1,
+        "observations": [
+          {
+            "turn": 5,
+            "playerId": 101,
+            "count": 3,
+            "baseDamage": 210,
+            "attack": "Melodius Echo",
+            "attacker": "Meloetta FST"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "active-one-bench-three",
+      "seat": 0,
+      "copied": false,
+      "ko": false,
+      "prizes": 0,
+      "damage": 280,
+      "expected": 280,
+      "prompts": [
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ],
+      "audit": {
+        "version": "agent31-paper-meloetta-attached-physical-fse-v1",
+        "correctedEffects": 1,
+        "observations": [
+          {
+            "turn": 5,
+            "playerId": 101,
+            "count": 4,
+            "baseDamage": 280,
+            "attack": "Melodius Echo",
+            "attacker": "Meloetta FST"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "active-zero-bench-three",
+      "seat": 0,
+      "copied": false,
+      "ko": false,
+      "prizes": 0,
+      "damage": 210,
+      "expected": 210,
+      "prompts": [
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ],
+      "audit": {
+        "version": "agent31-paper-meloetta-attached-physical-fse-v1",
+        "correctedEffects": 1,
+        "observations": [
+          {
+            "turn": 5,
+            "playerId": 101,
+            "count": 3,
+            "baseDamage": 210,
+            "attack": "Melodius Echo",
+            "attacker": "Meloetta FST"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "copy-active-zero-bench-three",
+      "seat": 0,
+      "copied": true,
+      "ko": false,
+      "prizes": 0,
+      "damage": 210,
+      "expected": 210,
+      "prompts": [
+        "ChooseAttackPrompt",
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ],
+      "audit": {
+        "version": "agent31-paper-meloetta-attached-physical-fse-v1",
+        "correctedEffects": 1,
+        "observations": [
+          {
+            "turn": 5,
+            "playerId": 101,
+            "count": 3,
+            "baseDamage": 210,
+            "attack": "Melodius Echo",
+            "attacker": "Mew VMAX FST"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "copy-active-one-bench-two",
+      "seat": 0,
+      "copied": true,
+      "ko": false,
+      "prizes": 0,
+      "damage": 210,
+      "expected": 210,
+      "prompts": [
+        "ChooseAttackPrompt",
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ],
+      "audit": {
+        "version": "agent31-paper-meloetta-attached-physical-fse-v1",
+        "correctedEffects": 1,
+        "observations": [
+          {
+            "turn": 5,
+            "playerId": 101,
+            "count": 3,
+            "baseDamage": 210,
+            "attack": "Melodius Echo",
+            "attacker": "Mew VMAX FST"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "temple-physical-count",
+      "seat": 0,
+      "copied": false,
+      "ko": false,
+      "prizes": 0,
+      "damage": 140,
+      "expected": 140,
+      "prompts": [
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ],
+      "audit": {
+        "version": "agent31-paper-meloetta-attached-physical-fse-v1",
+        "correctedEffects": 1,
+        "observations": [
+          {
+            "turn": 5,
+            "playerId": 101,
+            "count": 2,
+            "baseDamage": 140,
+            "attack": "Melodius Echo",
+            "attacker": "Meloetta FST"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "fairy-zone-prize-line",
+      "seat": 0,
+      "copied": false,
+      "ko": true,
+      "prizes": 2,
+      "damage": null,
+      "expected": 280,
+      "prompts": [
+        "WaitPrompt",
+        "ChoosePrizePrompt",
+        "ChoosePokemonPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ],
+      "audit": {
+        "version": "agent31-paper-meloetta-attached-physical-fse-v1",
+        "correctedEffects": 1,
+        "observations": [
+          {
+            "turn": 5,
+            "playerId": 101,
+            "count": 2,
+            "baseDamage": 140,
+            "attack": "Melodius Echo",
+            "attacker": "Meloetta FST"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "active-two",
+      "seat": 1,
+      "copied": false,
+      "ko": false,
+      "prizes": 0,
+      "damage": 140,
+      "expected": 140,
+      "prompts": [
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ],
+      "audit": {
+        "version": "agent31-paper-meloetta-attached-physical-fse-v1",
+        "correctedEffects": 1,
+        "observations": [
+          {
+            "turn": 5,
+            "playerId": 101,
+            "count": 2,
+            "baseDamage": 140,
+            "attack": "Melodius Echo",
+            "attacker": "Meloetta FST"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "active-two-bench-one",
+      "seat": 1,
+      "copied": false,
+      "ko": false,
+      "prizes": 0,
+      "damage": 210,
+      "expected": 210,
+      "prompts": [
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ],
+      "audit": {
+        "version": "agent31-paper-meloetta-attached-physical-fse-v1",
+        "correctedEffects": 1,
+        "observations": [
+          {
+            "turn": 5,
+            "playerId": 101,
+            "count": 3,
+            "baseDamage": 210,
+            "attack": "Melodius Echo",
+            "attacker": "Meloetta FST"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "active-one-bench-three",
+      "seat": 1,
+      "copied": false,
+      "ko": false,
+      "prizes": 0,
+      "damage": 280,
+      "expected": 280,
+      "prompts": [
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ],
+      "audit": {
+        "version": "agent31-paper-meloetta-attached-physical-fse-v1",
+        "correctedEffects": 1,
+        "observations": [
+          {
+            "turn": 5,
+            "playerId": 101,
+            "count": 4,
+            "baseDamage": 280,
+            "attack": "Melodius Echo",
+            "attacker": "Meloetta FST"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "active-zero-bench-three",
+      "seat": 1,
+      "copied": false,
+      "ko": false,
+      "prizes": 0,
+      "damage": 210,
+      "expected": 210,
+      "prompts": [
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ],
+      "audit": {
+        "version": "agent31-paper-meloetta-attached-physical-fse-v1",
+        "correctedEffects": 1,
+        "observations": [
+          {
+            "turn": 5,
+            "playerId": 101,
+            "count": 3,
+            "baseDamage": 210,
+            "attack": "Melodius Echo",
+            "attacker": "Meloetta FST"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "copy-active-zero-bench-three",
+      "seat": 1,
+      "copied": true,
+      "ko": false,
+      "prizes": 0,
+      "damage": 210,
+      "expected": 210,
+      "prompts": [
+        "ChooseAttackPrompt",
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ],
+      "audit": {
+        "version": "agent31-paper-meloetta-attached-physical-fse-v1",
+        "correctedEffects": 1,
+        "observations": [
+          {
+            "turn": 5,
+            "playerId": 101,
+            "count": 3,
+            "baseDamage": 210,
+            "attack": "Melodius Echo",
+            "attacker": "Mew VMAX FST"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "copy-active-one-bench-two",
+      "seat": 1,
+      "copied": true,
+      "ko": false,
+      "prizes": 0,
+      "damage": 210,
+      "expected": 210,
+      "prompts": [
+        "ChooseAttackPrompt",
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ],
+      "audit": {
+        "version": "agent31-paper-meloetta-attached-physical-fse-v1",
+        "correctedEffects": 1,
+        "observations": [
+          {
+            "turn": 5,
+            "playerId": 101,
+            "count": 3,
+            "baseDamage": 210,
+            "attack": "Melodius Echo",
+            "attacker": "Mew VMAX FST"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "temple-physical-count",
+      "seat": 1,
+      "copied": false,
+      "ko": false,
+      "prizes": 0,
+      "damage": 140,
+      "expected": 140,
+      "prompts": [
+        "WaitPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ],
+      "audit": {
+        "version": "agent31-paper-meloetta-attached-physical-fse-v1",
+        "correctedEffects": 1,
+        "observations": [
+          {
+            "turn": 5,
+            "playerId": 101,
+            "count": 2,
+            "baseDamage": 140,
+            "attack": "Melodius Echo",
+            "attacker": "Meloetta FST"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "fairy-zone-prize-line",
+      "seat": 1,
+      "copied": false,
+      "ko": true,
+      "prizes": 2,
+      "damage": null,
+      "expected": 280,
+      "prompts": [
+        "WaitPrompt",
+        "ChoosePrizePrompt",
+        "ChoosePokemonPrompt",
+        "WaitPrompt",
+        "WaitPrompt"
+      ],
+      "audit": {
+        "version": "agent31-paper-meloetta-attached-physical-fse-v1",
+        "correctedEffects": 1,
+        "observations": [
+          {
+            "turn": 5,
+            "playerId": 101,
+            "count": 2,
+            "baseDamage": 140,
+            "attack": "Melodius Echo",
+            "attacker": "Meloetta FST"
+          }
+        ]
+      }
+    }
+  ]
+}
