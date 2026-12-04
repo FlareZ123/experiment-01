@@ -1,0 +1,49 @@
+name: Agent31 Energy supply and redistribution architecture
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-energy-items.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: historical, cohort: diagnostic, blocks: '1:1186910324'}
+          - {group: mirror-a, cohort: fresh, blocks: '1:2869721570 1:176579022'}
+          - {group: mirror-b, cohort: fresh, blocks: '1:3029441488 1:3467875497'}
+          - {group: dragons, cohort: fresh, blocks: '14:2954270363 21:1468859929 32:2127720903'}
+          - {group: control, cohort: fresh, blocks: '3:2698543017 6:2793082749'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-energy-items.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native paired conversion
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+          COHORT: ${{ matrix.cohort }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent31-energy-items-panel.cjs "$rank" "$seed" "$COHORT" "artifacts/energy-items/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: energy-items-${{ matrix.group }}
+          path: artifacts/energy-items
+          retention-days: 30
