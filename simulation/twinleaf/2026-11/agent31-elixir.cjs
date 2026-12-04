@@ -2,12 +2,17 @@
 // Max Elixir is a physical extra attachment from a six-card revealed window.
 // No hidden deck composition/ordering is consulted to decide whether to play it.
 const path=require('node:path');
-function targetScore(name,energy,stadium,engineCount,hasHeldMax,dragon){
+function targetScore(name,energy,stadium,engineCount,hasHeldMax,dragon,fairy=false){
  const mod=stadium==="Dimension Valley"?-1:stadium.startsWith("Wondrous Labyrinth")?1:0;
  if(name==="Shadow Rider Calyrex V CRE"){
   const need=Math.max(1,3+mod);
   if(energy>=need)return null;
   return 100+Number(hasHeldMax)*45+Number(energy===need-1)*25+Number(engineCount===0)*25-energy;
+ }
+ if(['Galarian Rapidash V CRE','Dragapult V RCL'].includes(name)&&dragon&&fairy){
+  const need=2+Number(stadium.startsWith('Wondrous Labyrinth'));
+  if(energy>=need)return null;
+  return 120+Number(energy===need-1)*60-energy;
  }
  if(name==="Lillie's Clefairy ex JTG"&&dragon){
   const need=Math.max(1,2+mod);
@@ -56,7 +61,7 @@ function installElixir(ai,seat,{energyCopies=12}={}){
  const rows=p=>[p.active,...p.bench].filter(pk);
  const st=s=>StateUtils.getStadiumCard(s)?.name??'';
  const targets=(s,p,o)=>p.bench.map((x,i)=>({x,target:{player:PlayerType.BOTTOM_PLAYER,slot:SlotType.BENCH,index:i},
-  score:targetScore(full(x),nP(x),st(s),rows(p).filter(y=>full(y)===MAX).length,cards(p.hand).some(c=>c.fullName===MAX),rows(o).some(y=>/^Regidrago V/.test(pk(y)?.name??'')))})).filter(r=>pk(r.x)&&r.score!==null);
+  score:targetScore(full(x),nP(x),st(s),rows(p).filter(y=>full(y)===MAX).length,cards(p.hand).some(c=>c.fullName===MAX),rows(o).some(y=>/^Regidrago V/.test(pk(y)?.name??'')),rows(p).some(y=>full(y)===CLEF)&&!['Silent Lab','Path to the Peak'].includes(st(s)))})).filter(r=>pk(r.x)&&r.score!==null);
  const valid=(s,a)=>{try{return !!a&&ai.isValidAction(s,a)}catch{return false}};
  const validate=(q,x,s)=>{try{return q.validate(x,s)===true}catch{return false}};
  let pending=false,turn=-1,tried=new Set();

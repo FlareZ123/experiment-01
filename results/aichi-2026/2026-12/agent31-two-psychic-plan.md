@@ -1,0 +1,15 @@
+# Agent31 — direct two-Psychic Basic knockout route
+
+Rank 10 and 32 are common losses in the 174-game stronger full-field comparison. The first Max Elixir test produced a concrete rank32 reversal but was only 13/20 fresh wins, not a solution. Attack the VMAX-evolution/funding bottleneck directly. Each alternative retains the complete LeanElixir acceleration/12 Psychic/4-4 Shadow Rider shell, replacing Supereffective Glasses with one Psychic Basic V.
+
+- **LeanRapidash:** Galarian Rapidash V CRE 167. Psychic costs PP, deals 60 + 30 per Energy on opposing Active; 3 units (e.g. one functional Double Dragon and one basic) => 150, Fairy Zone => 300, enough for ordinary 280-HP Regidrago VSTAR. Temple suppresses the double unit: two attached cards then produce 120×2=240, not a VSTAR KO. No guarantee under damage reduction or Fairy Zone suppression.
+- **LeanJet:** Dragapult V RCL 92. Jet Assault costs PP; 60+80 if moved Bench→Active that turn => 140, Fairy Zone => 280. Exact threshold means even 10 damage reduction matters. Native movement legality and actual attack resolution are required.
+- Existing Latias Eon Blade costs PPC (PP only with Dimension Valley); Rondo needs six combined Benched Pokémon to reach 140. These alternatives trade conditional Glasses for a new Basic, two-prize liability, Bench occupancy, and an additional attack route without Stadium discount or evolution. Neither attacker is claimed better without games.
+
+Both cards and their text were checked in supplied card-list archive: swsh6-167 and swsh2-92 marked Expanded Legal. The experimental manifests have exactly 60 physical cards and recomputed categories. Native registry/implementation remains to be validated.
+
+The new opt-in arm-specific policy uses only own hand and public board, preserves an already valid active lethal attack, handles visible Fairy Zone suppression/Temple/damage prevention, validates all roots, and allows Fog Crystal tech search only when both manual Psychic and Max Elixir are already in hand with open Bench. The Elixir recipient heuristic recognizes the two techs when a visible Drago and Clefairy exist. Native settlement, not the damage formula or proposed action audit, determines success. Native movement tracking is deliberately limited to observed own-turn Bench→Active transitions; unobserved changes do not assert bonus. No hidden deck/prize inspection outside authorized search.
+
+54 intended attempts: 12 retrospective diagnostics and 42 fresh, both physical seats, three exact 60s aligned to LeanElixir, common v3 Drago/v4 Thorns sources. Four fresh rank10/32 blocks and three negative-control Thorns ranks. Distinguish retrospective alignment from original full-field alignment, package change from policy change, actual first player from physical seat, audit attempts from realized native attacks. Preserve all aborts. No qualified rate. Do not select either list based on this plan alone.
+
+Runner: simulation/twinleaf/2026-11/agent31-two-psychic-panel.cjs; tests: tests/agent31-two-psychic.test.cjs; workflow: .github/workflows/agent31-two-psychic.yml. Pinned Twinleaf a9905a76a6c4103ba4b6cb9a49e86bad795c5c05.
