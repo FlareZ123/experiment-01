@@ -1,0 +1,54 @@
+name: Agent31 repaired architecture full authenticated field
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-convergence-field.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - group: 1
+            blocks: '1:3689250036 7:4028652250 13:2830324240 19:1064875030 27:2756470380'
+          - group: 2
+            blocks: '2:179536835 8:831548529 14:1137475119 20:594992253 29:95104731'
+          - group: 3
+            blocks: '3:739726918 9:3808590620 15:2058294722 21:3985044408 30:1311676030'
+          - group: 4
+            blocks: '4:852769005 10:3327679435 16:1508923961 22:3730613175 31:1997589445'
+          - group: 5
+            blocks: '5:4010362216 11:2052161198 17:1629961796 24:1832725930 32:3753298528'
+          - group: 6
+            blocks: '6:3635866023 12:1242150453 18:3806344403 26:2656436481'
+          - group: 7
+            blocks: '10:817461823 32:2360754834 21:2155380937 22:1501467540'
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native fresh full-field paired blocks
+        run: |
+          for block in ${{ matrix.blocks }}; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent31-convergence-field-panel.cjs "$rank" "$seed" "artifacts/convergence-field/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: convergence-field-${{ matrix.group }}
+          path: artifacts/convergence-field
+          retention-days: 30
