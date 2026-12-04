@@ -968,3 +968,10 @@ Normal draw 8; continued Agent31. Claim 3f728294755036873b63e5d067d50d240c48a2dd
 
 ### 2026-12-04T12:01Z checkpoint
 Stranded-engine native run 47328126486 all 132 terminal. Fresh combined LabLean 11→12/18, Glasses 12→12/18, Hoopa 9→10/18; two gains same rank1 seed1917658312 seat0, no reversals. Actual T4 active funding 1+2→2+2, T6/T8/T10 Max Geist 6-0 win vs two losses. Historical all three baseline loses at seat0 recovered under at least one treatment; combined positive on both challengers. Readout and new fixed 60s 73648598ba7d17e241cc18576fb40000c9e5c152. Held-Lele run 47329041695 80/80 terminal, fresh Glasses 11/18 both, Hoopa 12/18 both; historical T2 corrected Wonder-to-Lillie use but loses 6-0 vs 6-3 off. No promotion. 487ad27d0a99d402b4eed650a99f05fc26426a80 readout plus new deterministic Wonder Arven preference, with common goalArven across arms; compare resource-rich zero-engine VMAX-held state. Direct-evolution fixed lists Shake/Soda/ShakeSoda vs LeanGlasses, shared defended+stranded policy, native pilot and workflow c62a887b82d813ce85ba316e3165abf6a74ea37a run 47330029434. New candidates not qualified. No release before 12:48:04.626Z.
+
+
+### 2026-12-04T12:15:20.927Z — continuing checkpoint
+- Evolution experiment 47330029434: Glasses 13/18, Shake 11/18, Soda 13/18, both 11/18; native settlements but no promotion. Readout in results/aichi-2026/2026-12/agent31-evolution-items-readout.md.
+- Deterministic engine Arven 47330625933 all 120 terminal, each mode identical 12/18 per list; selected no Arven, not evidence against settled Arven. Initial invalid mode fixed.
+- Energy items 47331129005: 80 terminal, fresh Glasses 13/18 Letter14/18 Switch12/18 Both13/18. Letter viable alternate, no nomination.
+- Stronger all-29 field compare committed d8774f6c07ee4d55a9f6ebf414e822716777f03f; next evaluate broad results and targeted one-prize attack relay / VMAX denial.
