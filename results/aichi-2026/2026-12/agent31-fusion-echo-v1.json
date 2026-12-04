@@ -1,0 +1,295 @@
+{
+  "rank": 0,
+  "player": "Agent 31 development candidate",
+  "archetype": "Fusion Strike immediate weakness conversion",
+  "category_counts": {
+    "Pokémon": 16,
+    "Trainer": 36,
+    "Energy": 8
+  },
+  "cards": [
+    {
+      "category": "Pokémon",
+      "count": 3,
+      "name": "Mew V",
+      "printing": {
+        "set": "FST",
+        "number": "113",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 3,
+      "name": "Mew VMAX",
+      "printing": {
+        "set": "FST",
+        "number": "114",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 4,
+      "name": "Genesect V",
+      "printing": {
+        "set": "FST",
+        "number": "185",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Meloetta",
+      "printing": {
+        "set": "FST",
+        "number": "124",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Lillie's Clefairy ex",
+      "printing": {
+        "set": "JTG",
+        "number": "56",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Oricorio",
+      "printing": {
+        "set": "FST",
+        "number": "42",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Tapu Lele-GX",
+      "printing": {
+        "set": "GRI",
+        "number": "60",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 3,
+      "name": "Elesa's Sparkle",
+      "printing": {
+        "set": "FST",
+        "number": "233",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Guzma",
+      "printing": {
+        "set": "BUS",
+        "number": "115",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Iono",
+      "printing": {
+        "set": "PAL",
+        "number": "185",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Pokémon Ranger",
+      "printing": {
+        "set": "STS",
+        "number": "104",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 4,
+      "name": "Quick Ball",
+      "printing": {
+        "set": "FST",
+        "number": "237",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 4,
+      "name": "Ultra Ball",
+      "printing": {
+        "set": "MEG",
+        "number": "131",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 4,
+      "name": "Battle VIP Pass",
+      "printing": {
+        "set": "FST",
+        "number": "225",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 3,
+      "name": "Power Tablet",
+      "printing": {
+        "set": "FST",
+        "number": "236",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Trainers' Mail",
+      "printing": {
+        "set": "ROS",
+        "number": "92",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "VS Seeker",
+      "printing": {
+        "set": "PHF",
+        "number": "109",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Forest Seal Stone",
+      "printing": {
+        "set": "SIT",
+        "number": "156",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Field Blower",
+      "printing": {
+        "set": "GRI",
+        "number": "125",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Prime Catcher",
+      "printing": {
+        "set": "TEF",
+        "number": "157",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Special Charge",
+      "printing": {
+        "set": "STS",
+        "number": "105",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Sky Field",
+      "printing": {
+        "set": "ROS",
+        "number": "89",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Dimension Valley",
+      "printing": {
+        "set": "PHF",
+        "number": "93",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Hisuian Heavy Ball",
+      "printing": {
+        "set": "ASR",
+        "number": "146",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Float Stone",
+      "printing": {
+        "set": "BKT",
+        "number": "137",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Energy",
+      "count": 4,
+      "name": "Fusion Strike Energy",
+      "printing": {
+        "set": "FST",
+        "number": "244",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Energy",
+      "count": 3,
+      "name": "Double Colorless Energy",
+      "printing": {
+        "set": "SUM",
+        "number": "136",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Energy",
+      "count": 1,
+      "name": "Psychic Energy",
+      "printing": {
+        "set": "CRE",
+        "number": "232",
+        "language": "en"
+      }
+    }
+  ],
+  "label": "agent31-fusion-echo-v1",
+  "researchStatus": "Experimental fixed English 60; native implementation and paper legality still to be confirmed",
+  "design": "One-Prize Meloetta pressure on the first attacking turn via Elesa, Dimension Valley and Fairy Zone; Mew VMAX with Genesect engine, native Max Miracle as secondary wall route. Not the rank5 original."
+}
