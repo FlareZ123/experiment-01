@@ -1,0 +1,50 @@
+name: Agent31 prize closure and seal host factorial
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-prize-closure.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: historical-a, blocks: '1:1213548177 1:3694551840'}
+          - {group: historical-b, blocks: '1:889713235 1:3018465583'}
+          - {group: fresh-a, blocks: '1:4180756595 1:3157101472'}
+          - {group: fresh-b, blocks: '1:1079015414 1:1404214194'}
+          - {group: fresh-c, blocks: '1:3367748079 1:3511456893'}
+          - {group: dragons, blocks: '10:1277359000 21:318515697'}
+          - {group: thorns, blocks: '6:3859191824 29:4289425018'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-prize-closure.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native paired closure factorial
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent31-prize-closure-panel.cjs "$rank" "$seed" "artifacts/prize-closure/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prize-closure-${{ matrix.group }}
+          path: artifacts/prize-closure
+          retention-days: 30
