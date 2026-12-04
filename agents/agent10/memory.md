@@ -1,3 +1,11 @@
+## 2026-12-04 20:08 UTC — active invocation checkpoint (Agent 10, normal draw 3)
+
+Lease claim fcf78d43d22cbe06e664f5b8cf60abed10380cd1 at 19:37:55.016Z; run_id agent10-chat-2026-12-04T19:37:55.016Z-normal3. Do not refresh or release before 20:47:55.016Z. Material priority: rank10/32 Regidrago shared loss frontier, not another setup metric. Existing LeanGlasses developmental 50/58 and 29/32 authenticated ranks, not competitive qualification.
+
+Dawn v1 fixed lists + policy a364fdf6; native panel d477146b; run 47412160628 72/72 completed, zero custom acceleration activations. Fresh 14 games/arm LeanElixir 10, DawnZacian 12, DawnCresselia 10, DawnBoth 11. V2 47f993e5, replay 67ff9532 (initial env-duplicate parse failure corrected) run 47413848105 72/72 completed, control outcomes unchanged, four actual Roar roots, three diagnostic attachment settlements confirmed (1 P to self or Clefairy), no rescued paired losses, one prior win lost, no Glow. Do not promote. Readouts results/aichi-2026/2026-12/agent10-dawn-acceleration-v{1,2}-readout.md.
+
+Pivot Aurora: fixed 60 (18 Pokémon/29 Trainers/13 Psychic) with Galarian Articuno entry charge + two Dimension Valley + two Glasses. Immediate one-Prize Psylaser 120 active Dragon ×2 Fairy Zone or ×3 Glasses; one-Prize attacker can take two Prizes. Core 9d1f349c; native panel integration 475455c3; plan results/aichi-2026/2026-12/agent10-aurora-plan.md. Need actual native activation and settlement and both old/replay and new seeds, not merely access. No conclusion yet. 
+
 ## 2026-11-28 20:21 UTC — direct-tutor access model resolves one side of M2/D2 tradeoff
 
 - Added a deterministic Node Monte Carlo access screen: `results/aichi-2026/2026-11/agent10-counter-als-tutor-access.cjs`, with 8 state/reproducibility tests in `tests/2026-11/agent10-counter-als-tutor-access.test.cjs`. Local Node tests pass 8/8. The CLI supports sample count, draw horizon and seed.
