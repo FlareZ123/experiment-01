@@ -92,7 +92,7 @@ function installCopyDenial(ai,seat,{mew=false,capsule=false}={}){
   tactic.useTactic=function(s,p,...args){
    const a=use(s,p,...args);if(p?.id!==id)return a;
    if(capsule&&a?.constructor.name==='PlayCardAction'&&cards(p.hand)[a.handIndex]?.name===CAPSULE)return;
-   if(mew&&a?.constructor.name==='UseAbilityAction'&&a.powerName==='Memories of Dawn')return;
+   if(mew&&a?.constructor.name==='UseAbilityAction'&&a.name==='Memories of Dawn')return;
    return a;
   };
  }
