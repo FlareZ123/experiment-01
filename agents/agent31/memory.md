@@ -999,3 +999,7 @@ Stranded-engine native run 47328126486 all 132 terminal. Fresh combined LabLean 
 ### 2026-12-04T19:59:33.848Z checkpoint
 - Valley packages 74ed4c0b41f880227181a331b1851763dfc269e3/run47412565939: 80/80 terminal; fresh LabLean 13/16, same pilot 13/16, Bridge 11/16, Density 14/16. Density diagnostic rank29 2/2 vs base1/2; fresh +1 rank10. Real Tenacity searches in Thorns only; no proof causal for Dragon. Readout results/aichi-2026/2026-12/agent31-valley-bridge-readout.md. Density next broader fresh screen.
 - Wall exit rescue d6e5429a2a1ea59a3456b9894919ab3adbbbd392/run47413087930: actual rank29 stranded pass pattern targeted with seal→Penny/mobility, VS, idle draw, pickup priority; 78 attempts pending. Lease unchanged.
+
+### 2026-12-04T20:06:04.093Z checkpoint
+- Wall-exit rescue 78/78 terminal, fresh all20/22. Diagnostic rank29 1/2→2/2 both; rank6 forced pickup combined2/2→1/2, escape unchanged. Retain escape only. Readout results/aichi-2026/2026-12/agent31-wall-exit-rescue-readout.md.
+- HalaDensity and TagBridge three-axis package registered d4fc87de88b33bb4a56b6e8ce563a8723d0888d1, 80 attempts pending. Next broad 29-original field compare, not further singleton tuning. Lease unchanged.
