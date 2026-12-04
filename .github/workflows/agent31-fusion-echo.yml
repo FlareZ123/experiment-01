@@ -1,0 +1,84 @@
+name: Agent31 Fusion Echo paired architecture
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-fusion-echo.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - id: drago10
+            blocks: '10:2948803611 10:127361590'
+          - id: drago32
+            blocks: '32:3150890187 32:856510473'
+          - id: thorns
+            blocks: '6:3041132408 24:1833801145 29:749023910'
+          - id: other
+            blocks: '1:4013258001 3:71044891 5:982114003'
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/agent31-fusion-echo.test.cjs
+      - run: |
+          for block in ${{ matrix.blocks }}; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent31-fusion-echo-panel.cjs "$rank" "$seed" "artifacts/fusion-echo/$rank-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fusion-echo-${{ matrix.id }}
+          path: artifacts/fusion-echo
+  publish:
+    needs: panel
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fusion-echo-*
+          path: collected
+      - name: Save compact observations to a run-specific branch
+        env:
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import json,glob,os
+          rows=[]
+          for fn in glob.glob('collected/**/summary.json',recursive=True):
+              x=json.load(open(fn))
+              if isinstance(x,list):
+                  for row in x:
+                      if 'rank' in row and 'arm' in row:
+                          rows.append({k:row.get(k) for k in ('rank','seed','seat','arm','finished','winner','firstTurnSlot','terminal','turns','actions','error','deckHashes','researchSha','twinleafGitlink','prizes','initialBoard','candidateAttacks','opponentAttacks','fusionAudit')})
+          rows.sort(key=lambda x:(x['rank'],x['seed'],x['seat'],x['arm']))
+          dst='results/aichi-2026/2026-12/agent31-fusion-echo-native-observations.json'
+          with open(dst,'w') as f:
+              json.dump({'runId':os.environ['RUN_ID'],'headSha':os.environ['HEAD_SHA'],'expected':60,'observed':len(rows),'rows':rows},f,indent=2)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/aichi-2026/2026-12/agent31-fusion-echo-native-observations.json
+          git commit -m "Agent 31: preserve Fusion Echo native run observations"
+          git push origin HEAD:refs/heads/agent31/fusion-echo-${RUN_ID}-${RUN_ATTEMPT}
