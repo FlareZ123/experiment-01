@@ -1,4 +1,4 @@
-name: Agent31 deterministic engine Arven
+name: Agent31 deterministic engine Arven (engine mode)
 on:
   workflow_dispatch:
   push:
