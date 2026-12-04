@@ -1,0 +1,93 @@
+name: Agent31 corrected Fusion Echo architecture comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-fusion-paper-v3.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {id: drago-10, ranks: '10'}
+          - {id: drago-32, ranks: '32'}
+          - {id: thorns, ranks: '6 24 29'}
+          - {id: other, ranks: '1 3 5'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-paper-fse-hook.test.cjs tests/agent31-fusion-echo-v2.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native rules fixtures before paired full games
+        run: |
+          mkdir -p artifacts
+          node simulation/twinleaf/agent31-paper-fse-native.cjs > artifacts/fse.json
+          node simulation/twinleaf/agent31-paper-meloetta-echo-native.cjs > artifacts/echo.json
+      - name: Native paired fresh games
+        env:
+          RANKS: ${{ matrix.ranks }}
+        run: |
+          for rank in $RANKS; do
+            seeds=$(node -e 'console.log(require("./simulation/twinleaf/2026-11/agent31-fusion-paper-v3-panel.cjs").BLOCKS[process.argv[1]].join(" "))' "$rank")
+            for seed in $seeds; do
+              node simulation/twinleaf/2026-11/agent31-fusion-paper-v3-panel.cjs "$rank" "$seed" "artifacts/fusion-paper-v3/rank-$rank-seed-$seed"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fusion-paper-v3-${{ matrix.id }}
+          path: artifacts
+  publish:
+    needs: panel
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fusion-paper-v3-*
+          path: collected
+      - name: Preserve compact observations in run-specific branch
+        env:
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import json,glob,os
+          rows=[]
+          for fn in glob.glob('collected/**/summary.json',recursive=True):
+              x=json.load(open(fn))
+              if isinstance(x,list):
+                  rows.extend(x)
+          rows.sort(key=lambda x:(x['rank'],x['seed'],x['seat'],x['arm']))
+          fixtures={}
+          for fn in glob.glob('collected/**/fse.json',recursive=True)+glob.glob('collected/**/echo.json',recursive=True):
+              try:
+                  fixtures[fn]=json.load(open(fn))
+              except (ValueError,OSError) as exc:
+                  fixtures[fn]={'error':str(exc)}
+          dst='results/aichi-2026/2026-12/agent31-fusion-paper-v3-observations.json'
+          with open(dst,'w') as f:
+              json.dump({'runId':os.environ['RUN_ID'],'headSha':os.environ['HEAD_SHA'],'expected':72,'observed':len(rows),'fixtures':fixtures,'rows':rows},f,indent=2)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/aichi-2026/2026-12/agent31-fusion-paper-v3-observations.json
+          git commit -m "Agent 31: preserve corrected Fusion Echo native run observations"
+          git push origin HEAD:refs/heads/agent31/fusion-paper-v3-${RUN_ID}-${RUN_ATTEMPT}
