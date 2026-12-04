@@ -24,3 +24,10 @@ test('Treasure does not consume singular essential resources or direct Copycat p
  assert.equal(treasureCost(hand,5,false),null);
  assert.equal(treasureCost([...hand,{name:'Stealthy Hood'}],2,false),'Stealthy Hood');
 });
+
+test('direct held Lele opening rescue expands only the zero-engine cap',()=>{
+ const s={...state,heldLele:true,heldVmax:true,boardEngines:0,handCount:6,heldLeleRescue:true};
+ assert.equal(drawAccessPlan(s),'bench');
+ assert.equal(drawAccessPlan({...s,handCount:8}),'bench');
+ for(const patch of [{handCount:9},{heldLeleRescue:false},{heldLele:false},{boardEngines:1},{turn:5},{heldDraw:true},{canSupport:false},{entryLive:false},{freeSlots:0},{heldV:true,freeSlots:1}])assert.equal(drawAccessPlan({...s,...patch}),null);
+});

@@ -4,8 +4,11 @@
 const path=require('node:path');
 const V='Shadow Rider Calyrex V CRE',MAX='Shadow Rider Calyrex VMAX CRE',LELE='Tapu Lele-GX GRI';
 const DRAW=["Lillie's Determination",'Iono'];
-function drawAccessPlan({turn,handCount,boardEngines,boardMax,ownPrizes,canSupport,freeSlots,entryLive,heldLele,knownLele,copies,heldFog,heldVmax,heldV,heldDraw,liveRaihan,heldArven,energyCount,boardCount,treasureAccess=false,treasureDiscard=null,heldTreasure=false}){
-  const maxHand=treasureAccess&&heldTreasure&&treasureDiscard&&!boardEngines?7:5;
+function drawAccessPlan({turn,handCount,boardEngines,boardMax,ownPrizes,canSupport,freeSlots,entryLive,heldLele,knownLele,copies,heldFog,heldVmax,heldV,heldDraw,liveRaihan,heldArven,energyCount,boardCount,treasureAccess=false,treasureDiscard=null,heldTreasure=false,heldLeleRescue=false}){
+  // A held, zero-engine Lele costs no search/discard and turns excess fuel or
+  // stranded VMAX into a live hand refresh. Do not extend the Fog route.
+  const directRescue=heldLeleRescue&&heldLele&&!boardEngines&&turn<=4&&(!heldV||freeSlots>=2);
+  const maxHand=directRescue?8:treasureAccess&&heldTreasure&&treasureDiscard&&!boardEngines?7:5;
   if(turn<2||turn>6||handCount>maxHand||boardMax>=2||ownPrizes<=2||!canSupport||freeSlots<1||!entryLive||heldDraw||liveRaihan||heldArven)return null;
   if(boardEngines>=2&&energyCount>0)return null;
   if(heldLele)return 'bench';
@@ -29,7 +32,7 @@ function chooseDrawCard(cards,validate,preferred=DRAW){
   for(const name of preferred){const c=cards.find(x=>x.name===name&&validate([x]));if(c)return [c];}
   return validate([])?[]:null;
 }
-function installDrawAccess(ai,seat,audit=[],{leleCopies=1,treasureAccess=false}={}){
+function installDrawAccess(ai,seat,audit=[],{leleCopies=1,treasureAccess=false,heldLeleRescue=false}={}){
   const engine=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -89,7 +92,7 @@ function installDrawAccess(ai,seat,audit=[],{leleCopies=1,treasureAccess=false}=
       const knownLele=own.filter(x=>full(x)===LELE).length+[...cards(p.hand),...cards(p.discard),...cards(p.lostzone)].filter(c=>c.fullName===LELE).length;
       cost=treasureAccess?treasureCost(cards(p.hand),s.turn,own.some(x=>full(x)==='Mimikyu GRI')||cards(p.hand).some(x=>x.fullName==='Mimikyu GRI')):null;
       route=drawAccessPlan({turn:s.turn,handCount:cards(p.hand).length,boardEngines:own.filter(x=>[V,MAX].includes(full(x))).length,boardMax:own.filter(x=>full(x)===MAX).length,ownPrizes:p.getPrizeLeft?.()??6,
-        canSupport:canSupport(s,p),freeSlots:p.bench.filter(x=>!pokemon(x)&&!cards(x).length).length,entryLive:entryLive(s,p,o),heldLele:!!get(p,LELE),knownLele,copies:leleCopies,heldFog:!!get(p,'Fog Crystal')&&!p.cannotPlayItemCards,heldVmax:!!get(p,MAX),heldV:!!get(p,V),heldDraw:DRAW.some(n=>get(p,n)),liveRaihan:!!get(p,'Raihan')&&p.pokemonKnockedOutDuringOpponentsLastTurn===true&&cards(p.discard).some(c=>c.name==='Psychic Energy'),heldArven:!!get(p,'Arven'),energyCount:cards(p.hand).filter(c=>c.name==='Psychic Energy').length,boardCount:own.length,treasureAccess,treasureDiscard:cost,heldTreasure:!!get(p,'Mysterious Treasure')&&!p.cannotPlayItemCards});
+        canSupport:canSupport(s,p),freeSlots:p.bench.filter(x=>!pokemon(x)&&!cards(x).length).length,entryLive:entryLive(s,p,o),heldLele:!!get(p,LELE),knownLele,copies:leleCopies,heldFog:!!get(p,'Fog Crystal')&&!p.cannotPlayItemCards,heldVmax:!!get(p,MAX),heldV:!!get(p,V),heldDraw:DRAW.some(n=>get(p,n)),liveRaihan:!!get(p,'Raihan')&&p.pokemonKnockedOutDuringOpponentsLastTurn===true&&cards(p.discard).some(c=>c.name==='Psychic Energy'),heldArven:!!get(p,'Arven'),energyCount:cards(p.hand).filter(c=>c.name==='Psychic Energy').length,boardCount:own.length,treasureAccess,heldLeleRescue,treasureDiscard:cost,heldTreasure:!!get(p,'Mysterious Treasure')&&!p.cannotPlayItemCards});
       if(!route)return;
       audit.push({turn:s.turn,why:'draw-access-plan',route,knownLele,copies:leleCopies});
     }
