@@ -1,0 +1,48 @@
+name: Agent31 Gate Carmine first-turn factorial
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-gate-opening.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: mirror-a, blocks: '1:1783156521 1:3967741907'}
+          - {group: mirror-b, blocks: '1:2765283108 1:1517293003'}
+          - {group: dragons-a, blocks: '10:369425147 14:1814298855'}
+          - {group: dragons-b, blocks: '21:726133279 32:3066425870'}
+          - {group: control, blocks: '3:910572890 6:3424906880 29:2714851327'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-gate-opening.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native first-turn package factorial
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent31-gate-opening-panel.cjs "$rank" "$seed" "artifacts/gate-opening/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate-opening-${{ matrix.group }}
+          path: artifacts/gate-opening
+          retention-days: 30

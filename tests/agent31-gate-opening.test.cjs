@@ -1,0 +1,11 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {carminePlan,gateSealPlan}=require('../simulation/twinleaf/2026-11/agent31-gate-opening.cjs');
+const c={turn:1,hand:['Carmine','Psychic Energy','Fog Crystal'],hasEngine:true,hasMax:false,gateHeld:false,entryLive:true,freeSlots:4,gate:true};
+test('thin first hand can deliberately use Carmine',()=>assert.equal(carminePlan(c),'draw'));
+test('no discard of held engine, gate or critical tech',()=>{for(const x of ['Shadow Rider Calyrex V','Shadow Rider Calyrex VMAX','Prime Catcher','Forest Seal Stone','Silent Lab'])assert.equal(carminePlan({...c,hand:[...c.hand,x]}),null);assert.equal(carminePlan({...c,gateHeld:true}),null);});
+test('Wonder leaves full Gate bench capacity and respects entry lock',()=>{const p={...c,hand:['Tapu Lele-GX','Psychic Energy']};assert.equal(carminePlan(p),'wonder');assert.equal(carminePlan({...p,freeSlots:3}),null);assert.equal(carminePlan({...p,entryLive:false}),null);assert.equal(carminePlan({...p,gate:false,freeSlots:1}),'wonder');});
+test('not late and not after established Gate',()=>{assert.equal(carminePlan({...c,turn:2}),null);assert.equal(carminePlan({...c,hasMax:true}),null);});
+const g={turn:1,hasMax:false,hasGate:false,gateVisibleUnavailable:false,entryLive:true,freeSlots:3,cheapTreasure:false,usedVstar:false,deckCount:45};
+test('Seal route only when viable Gate and no cheap item route',()=>{assert.equal(gateSealPlan(g),true);for(const x of [{turn:2},{hasGate:true},{gateVisibleUnavailable:true},{entryLive:false},{freeSlots:2},{cheapTreasure:true},{usedVstar:true}])assert.equal(gateSealPlan({...g,...x}),false);});
+for(const f of ['lab-gate','lab-carmine','lab-gate-carmine'])test(f+' fixed 60',()=>{const m=require('../results/aichi-2026/2026-12/agent31-'+f+'-v1.json');assert.equal(m.cards.reduce((s,c)=>s+c.count,0),60);assert.equal(m.cards.filter(c=>c.name==='Radiant Eternatus').reduce((s,c)=>s+c.count,0),f.includes('gate')?1:0);});
