@@ -180,7 +180,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
           if(costlessOpening)costlessOpeningAudit=require('./agent31-costless-opening.cjs').installCostlessOpening(agents[seat],seat);
           if(terminalGust)terminalGustAudit=require('./agent31-terminal-gust.cjs').installTerminalGust(agents[seat],seat);
           if(goalArven)goalArvenAudit=require('./agent31-goal-arven.cjs').installGoalArven(agents[seat],seat,{retreatGuard:goalArven==='engineRetreat'});
-          if(weaknessKit&&['leanGlasses','leanHoopa'].includes(arm))weaknessKitAudit=require('./agent31-weakness-kit.cjs').installWeaknessKit(agents[seat],seat,{hoopa:arm==='leanHoopa'});
+          if(weaknessKit&&['labLean','leanGlasses','leanHoopa'].includes(arm))weaknessKitAudit=require('./agent31-weakness-kit.cjs').installWeaknessKit(agents[seat],seat,{hoopa:arm==='leanHoopa'});
           if(openingConversion)openingConversionAudit=require('./agent31-opening-conversion.cjs').installOpeningConversion(agents[seat],seat);
           if(championPilot)championPilotAudit=require('./agent31-champion-mirror-pilot.cjs').installChampionPilot(agents[1-seat],1-seat,opponent.cardIds,championPilot);
           if(rank26Bridge)rank26Bridge.attachAgent(agents[1-seat]);
