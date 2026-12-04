@@ -1,0 +1,9 @@
+# Three-axis Tag Team bridge
+
+ValleyDensity gained one fresh win, but no early Dragon Tenacity route was exercised. A complete going-second Rondo/Ghost Eye path needs attacker, one effective P under Dimension Valley, plus mobility. Guzma & Hala can search Stadium + Tool + Special Energy with exact two-card cost. Mystery Energy (PHF 112) provides P only on Psychic and reduces retreat cost by two; under Temple it is Colorless. Float Stone enables a real pivot when other legal movement absent. Tag Call can access Hala and another Tag Team Supporter, Mallow & Lana provides distinct healing/switch opportunity. 
+
+HalaDensity: LabLean minus T&D, Silent Lab, one Treasure, one basic P; +2 DV, +Hala, +Mystery; total 3 DV, 11 basic P, 1 Mystery. TagBridge: LabLean minus T&D, Silent Lab, two Treasure, Arven, Raihan, one basic P; +DV, +2 Hala, +2 Tag Call, +Mallow & Lana, +Mystery; total 2 DV. These are fixed 60s with distinct search/economy architectures. Costs: discard burden, Supporter contention, special energy vulnerability, less engine/search/denial flexibility. Native print resolution and attack legality required. 
+
+Pilot uses actual current actor hand, public board and native legal root actions, exact two safe discardable cards (not protected singleton/generic DCI), authorized prompt selection, then real Stadium/energy/tool/pivot, native attack when route actually converted. Mode0 for stadium-only, mode1 only when actual energy/mobility deficit and two safe discards; no hidden-zone inspection before prompt. Mallow & Lana left to existing generic policy. Native search alone not a win. 
+
+80 attempts against same strengthened source pilots: LabLean control, ValleyDensity+prior pilot, HalaDensity+new pilot, TagBridge+new pilot. Two diagnostic blocks and eight fresh, both seats. Rank1 and Thorns negative controls. 
