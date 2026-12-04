@@ -1,0 +1,49 @@
+name: Agent31 guarded Seal search and host correction
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-guarded-seal.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: historical, cohort: diagnostic, blocks: '21:1468859929 10:1899048937 32:1642549835'}
+          - {group: mirror, cohort: fresh, blocks: '1:3729816402 1:1139047856'}
+          - {group: dragons-a, cohort: fresh, blocks: '10:2537102816 21:351960283'}
+          - {group: dragons-b, cohort: fresh, blocks: '14:1647020987 32:2610459821'}
+          - {group: control, cohort: fresh, blocks: '3:315810729 6:3819204857'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-resource-reservation.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native paired conversion
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+          COHORT: ${{ matrix.cohort }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent31-guarded-seal-panel.cjs "$rank" "$seed" "$COHORT" "artifacts/guarded-seal/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: guarded-seal-${{ matrix.group }}
+          path: artifacts/guarded-seal
+          retention-days: 30

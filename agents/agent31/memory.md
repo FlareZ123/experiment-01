@@ -980,3 +980,7 @@ Stranded-engine native run 47328126486 all 132 terminal. Fresh combined LabLean 
 - Deterministic engine Arven 47330625933 all 120 terminal, each mode identical 12/18 per list; selected no Arven, not evidence against settled Arven. Initial invalid mode fixed.
 - Energy items 47331129005: 80 terminal, fresh Glasses 13/18 Letter14/18 Switch12/18 Both13/18. Letter viable alternate, no nomination.
 - Stronger all-29 field compare committed d8774f6c07ee4d55a9f6ebf414e822716777f03f; next evaluate broad results and targeted one-prize attack relay / VMAX denial.
+
+### 2026-12-04T15:00:30.972Z checkpoint
+- Fresh copy/denial, lock-resilience, reservation readout in results/aichi-2026/2026-12/agent31-guarded-seal-readout.md; 216 prior terminal games. Rank21 exact same-60 forced Seal evolution lost a baseline win due to fuel/draw opportunity cost. Implemented host-only and guarded goals, compared against unchanged legacy/off in fresh+diagnostic CI.
+- Direct acceleration run 47358735010: Glasses 11/20, Elixir 13/20 fresh; 9 validated AttachEnergyPrompt choices; rank32 T1 Elixir reversal. Switch arms unresolved FST 237 wrong ID, corrected SVI173 (existing prior native manifest and local archive) and rerun missing arms only. No qualified rates. Continue toward broader candidate comparison and actual settlements; no premature release.

@@ -323,8 +323,8 @@
       "name": "Energy Switch",
       "count": 1,
       "printing": {
-        "set": "FST",
-        "number": "237",
+        "set": "SVI",
+        "number": "173",
         "language": "en"
       }
     }
@@ -339,6 +339,6 @@
     "-1 Silent Lab",
     "-1 Boss's Orders",
     "+2 Max Elixir BKP 102",
-    "+1 Energy Switch FST 237"
+    "+1 Energy Switch SVI 173"
   ]
 }

@@ -13,6 +13,13 @@ function sealGoal({turn,hasV,hasMax,heldMax,heldEnergy,benchCount,knownMax,known
  if(hasMax&&benchCount>0&&!heldEnergy&&knownEnergy<totalEnergy)return 'Psychic Energy';
  return null;
 }
+// Do not force evolution when the one-use search competes with the missing fuel/draw.
+function guardedSealGoal(s){
+ const g=sealGoal(s);
+ if(g===MAX&&(!s.heldEnergy||!s.benchCount||s.heldDraw))return null;
+ if(g==='Psychic Energy'&&s.heldDraw)return null;
+ return g;
+}
 function readyAttack({name,energy,stadium,ownEnergyCount,benchCount}){
  const mod=stadium==='Dimension Valley'?-1:stadium.startsWith('Wondrous Labyrinth')?1:0;
  if(name===V)return energy>=1;
@@ -25,7 +32,7 @@ function readyAttack({name,energy,stadium,ownEnergyCount,benchCount}){
 function reservePrime({turn,dragonReady,readyCount,hasUnpoweredWall,activeReady,activeThreatened}){
  return turn>=3&&dragonReady&&!readyCount&&!activeReady&&!hasUnpoweredWall&&activeThreatened;
 }
-function installResourceReservation(ai,seat,{seal=false,prime=false,energyCopies=12}={}){
+function installResourceReservation(ai,seat,{seal=false,prime=false,sealHost=seal,goalMode=seal?'legacy':'off',energyCopies=12}={}){
  const native=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
  const {PlayCardAction,PlayerType,SlotType}=native('game/store/actions/play-card-action');
  const {UseAbilityAction}=native('game/store/actions/game-actions');
@@ -47,7 +54,7 @@ function installResourceReservation(ai,seat,{seal=false,prime=false,energyCopies
  const lock=(s,p,o)=>['Path to the Peak','Silent Lab','Jamming Tower'].includes(st(s))||p.stadiumAndToolHaveNoEffectTurnsRemaining>0||
    ['Iron Thorns ex','Galarian Weezing','Klefki','Wobbuffet'].includes(pk(o.active)?.name)||
    rows(o).some(x=>pk(x)?.powers?.some(q=>q.name==='Power of Alchemy'||q.name==='Garbotoxin'&&toolCards(x).length>0));
- const goal=(s,p,o)=>sealGoal({turn:s.turn,hasV:rows(p).some(x=>full(x)===V),hasMax:rows(p).some(x=>full(x)===MAX),heldMax:!!hand(p,MAX),heldEnergy:!!hand(p,'Psychic Energy'),benchCount:p.bench.filter(pk).length,knownMax:rows(p).filter(x=>full(x)===MAX).length+[...cards(p.hand),...cards(p.discard),...cards(p.lostzone)].filter(c=>c.fullName===MAX).length,knownEnergy:rows(p).reduce((a,x)=>a+energy(x),0)+[...cards(p.hand),...cards(p.discard),...cards(p.lostzone)].filter(c=>c.name==='Psychic Energy').length,totalEnergy:energyCopies,lock:lock(s,p,o),usedVstar:p.usedVSTAR});
+ const goal=(s,p,o)=>(goalMode==='guarded'?guardedSealGoal:sealGoal)({heldDraw:['Lillie\'s Determination','Iono'].some(n=>!!hand(p,n)),turn:s.turn,hasV:rows(p).some(x=>full(x)===V),hasMax:rows(p).some(x=>full(x)===MAX),heldMax:!!hand(p,MAX),heldEnergy:!!hand(p,'Psychic Energy'),benchCount:p.bench.filter(pk).length,knownMax:rows(p).filter(x=>full(x)===MAX).length+[...cards(p.hand),...cards(p.discard),...cards(p.lostzone)].filter(c=>c.fullName===MAX).length,knownEnergy:rows(p).reduce((a,x)=>a+energy(x),0)+[...cards(p.hand),...cards(p.discard),...cards(p.lostzone)].filter(c=>c.name==='Psychic Energy').length,totalEnergy:energyCopies,lock:lock(s,p,o),usedVstar:p.usedVSTAR});
  const ready=(s,p,o,x)=>readyAttack({name:full(x),energy:energy(x),stadium:st(s),ownEnergyCount:rows(p).reduce((a,x)=>a+energy(x),0),benchCount:p.bench.filter(pk).length+o.bench.filter(pk).length});
  const dragonReady=(s,o)=>rows(o).some(x=>pk(x)?.name==='Regidrago VSTAR'&&apexMissing(cards(x.energies).map(c=>c.name),st(s)==='Temple of Sinnoh')===0);
  const bypass=o=>cards(o.discard).some(c=>c.attacks?.some(a=>['Shred','Phantom Dive','Trifrost'].includes(a.name)));
@@ -60,7 +67,7 @@ function installResourceReservation(ai,seat,{seal=false,prime=false,energyCopies
    const a=use(s,p,...args),o=s.players.find(x=>x.id!==p?.id);
    if(p?.id!==id||!o||a?.constructor.name!=='PlayCardAction')return a;
    const name=cards(p.hand)[a.handIndex]?.name;
-   if(seal&&name===FSS){
+   if(sealHost&&name===FSS){
     const x=a.target?.slot===SlotType.ACTIVE?p.active:p.bench[a.target?.index];
     if(!eligibleSealHost(full(x),x?toolCards(x).length:0,p.usedVSTAR)){
      for(const r of loc(p).filter(r=>eligibleSealHost(full(r.x),toolCards(r.x).length,p.usedVSTAR))){
@@ -88,7 +95,7 @@ function installResourceReservation(ai,seat,{seal=false,prime=false,energyCopies
   if(s.prompts.some(x=>x.result===undefined)||s.phase!==GamePhase.PLAYER_TURN||s.players[s.activePlayer]?.id!==id)return old(s);
   if(turn!==s.turn){turn=s.turn;pending=null;failed=false;}
   if(pending){pending=null;failed=true;}
-  if(seal&&!failed){
+  if(goalMode!=='off'&&!failed){
    const n=goal(s,p,o);
    if(n){
     for(const r of loc(p).filter(r=>[V,MAX].includes(full(r.x))&&toolCards(r.x).some(c=>c.name===FSS))){
@@ -103,4 +110,4 @@ function installResourceReservation(ai,seat,{seal=false,prime=false,energyCopies
  };
  return audit;
 }
-module.exports={eligibleSealHost,sealGoal,readyAttack,reservePrime,installResourceReservation};
+module.exports={eligibleSealHost,sealGoal,guardedSealGoal,readyAttack,reservePrime,installResourceReservation};

@@ -5,7 +5,8 @@ const {classifyTerminal}=require('./agent48-crossed-native-panel.cjs');
 const [rs,ss,cohort,out='artifacts/elixir']=process.argv.slice(2),rank=Number(rs),seed=Number(ss);
 if(![1,3,6,10,14,21,29,32].includes(rank)||!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff||!['diagnostic','fresh'].includes(cohort))throw Error('invalid block');
 const diagnostic=cohort==='diagnostic',rows=[];
-for(const seat of [0,1])for(const mode of ['leanGlasses','leanElixir','leanSwitchBoss','leanElixirSwitch']){
+const modes=process.env.AGENT31_ELIXIR_ARMS==='switch-only'?['leanSwitchBoss','leanElixirSwitch']:['leanGlasses','leanElixir','leanSwitchBoss','leanElixirSwitch'];
+for(const seat of [0,1])for(const mode of modes){
  const dir=path.join(out,'seat-'+seat,mode);
  const r=runPanel({rank,seed,seat,arms:[mode],pressurePolicy:'v15',connectorV16:true,regidragoTempoV17:true,regidragoTempoV19:true,wallRecursionV18:true,wallEscapeV20:true,wallFirstV23:true,thinOpeningRescue:true,exitToolPriority:true,thinDenial:true,drawAccess:true,regidragoPilot:[10,14,21,32].includes(rank)?'v3':false,thornsPilot:[6,29].includes(rank)?'v4':false,championPilot:rank===1?'wall':false,energyPromptRepair:true,labPilot:true,wallResponse:true,rondoPassRescue:true,terminalGust:true,weaknessKit:'defended',strandedEngine:'combined',elixirPilot:true,energyItems:true,alignCandidateTo:'leanGlasses',maxActions:950,outDir:dir,captureTrace:diagnostic,quiet:true});
  for(const o of r.outcomes){

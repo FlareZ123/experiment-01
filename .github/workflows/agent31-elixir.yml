@@ -34,6 +34,7 @@ jobs:
         run: npm ci --no-audit --no-fund && npm run compile
       - name: Native paired acceleration
         env:
+          AGENT31_ELIXIR_ARMS: switch-only
           BLOCKS: ${{ matrix.blocks }}
           COHORT: ${{ matrix.cohort }}
         run: |
