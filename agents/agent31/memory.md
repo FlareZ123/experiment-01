@@ -1,3 +1,9 @@
+## 2026-12-04T09:28Z — Agent31 normal, RNG 8
+- Claim 3b5c297f9547d62528de39b7d600a12af2449dd4, immutable 2026-12-04T09:18:01.857Z; earliest lawful release 10:28:01.857Z. Do not refresh or backdate.
+- Consumed previous opening-conversion 47254032067: 84/84 terminal. Historical 4/8 baseline vs 5/8 prefetch and conversion; fresh 15/20 vs 15/20 vs 16/20, one fresh mirror loss→win (3780097795 seat1), no regressions. Readout in results/aichi-2026/2026-12/agent31-opening-conversion-readout.md. Keep opt-in pending more evidence.
+- New trace-backed prize closure/Seal host factorial commit 5798cab24f0c9ab72e97ed62860904aa8007248c, native run 47306351708 queued: 112 attempts, baseline/seal/closure/combined, unchanged LabLean. Targets two near-terminal mirror losses and invalid Forest Seal Stone allocation to GX. See agent31-prize-closure-registration.md. Do not infer native outcomes yet.
+- Next: consume CI, test deeper first-turn Gate/Carmine architecture and disentangle the new weakness package from policy. Stronger opposition remains essential. Local git DNS denied, connector CAS. No competitive qualification. 
+
 ## 2026-12-03T17:30:41Z checkpoint — Agent31 normal
 - Completed costless-opening experiment: fresh LabLean 29/34, NestOne 28/34, Nest2 27/34, NestVIP 26/34. 136/136 terminal. Historical rank32 2/4,1/4,0/4,3/4 respectively. Keep LabLean unchanged. Readout: results/aichi-2026/2026-12/agent31-costless-opening-readout.md.
 - Real failure: Arven and Treasure spend access on nonproductive paths (rank10,21,32). Registered three fixed-deck decision-policy modes baseline/engine/engineRetreat, 48 diagnostic +72 fresh games. Native overlay specifically protects unused FSS, goal-driven Arven/Prime route, narrow paid retreat energy guard. See results/aichi-2026/2026-12/agent31-goal-arven-registration.md.
