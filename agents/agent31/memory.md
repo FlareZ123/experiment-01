@@ -1003,3 +1003,7 @@ Stranded-engine native run 47328126486 all 132 terminal. Fresh combined LabLean 
 ### 2026-12-04T20:06:04.093Z checkpoint
 - Wall-exit rescue 78/78 terminal, fresh all20/22. Diagnostic rank29 1/2→2/2 both; rank6 forced pickup combined2/2→1/2, escape unchanged. Retain escape only. Readout results/aichi-2026/2026-12/agent31-wall-exit-rescue-readout.md.
 - HalaDensity and TagBridge three-axis package registered d4fc87de88b33bb4a56b6e8ce563a8723d0888d1, 80 attempts pending. Next broad 29-original field compare, not further singleton tuning. Lease unchanged.
+
+### 2026-12-04T20:09:55.687Z checkpoint
+- Hala/Tag run47414588992 80/80 terminal. Fresh LabLean12/16, ValleyDensity11/16, HalaDensity10/16, TagBridge8/16. Native T2 three-axis route at rank24 proven, no incremental win; reject promotion. Readout results/aichi-2026/2026-12/agent31-hala-bridge-readout.md.
+- Four-arm full-field convergence 4b30601d84de569cc1040df2dac30a46b7deb3d3/run47415270169: 264 attempts, 29 originals and 4 extra hard rank seeds, LeanGlasses base+repair, LabLean repair, ValleyDensity repair; pending. No qualified rate. Lease unchanged.
