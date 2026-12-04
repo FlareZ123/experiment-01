@@ -34,7 +34,6 @@ jobs:
         env:
           BLOCKS: ${{ matrix.blocks }}
           COHORT: ${{ matrix.cohort }}
-        env:
           DAWN_POLICY: v2
         run: |
           for block in $BLOCKS; do
