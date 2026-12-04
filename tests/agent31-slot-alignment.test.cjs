@@ -1,0 +1,12 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {alignSlots}=require('../simulation/twinleaf/2026-11/agent31-slot-alignment.cjs');
+const {estimate,applyDefense,chooseDamage}=require('../simulation/twinleaf/2026-11/agent31-weakness-kit.cjs');
+test('one slot replacement does not shift any shared cards',()=>assert.deepEqual(alignSlots(['A','B','B','C','D'],['B','B','C','D','X']),['X','B','B','C','D']));
+test('duplicate copies and arbitrary row order retain minimal Hamming distance',()=>assert.deepEqual(alignSlots(['A','B','A','C','D'],['D','B','Y','X','A']),['A','B','Y','X','D']));
+test('same multiset restores exact reference order',()=>assert.deepEqual(alignSlots(['A','A','B','C'],['C','B','A','A']),['A','A','B','C']));
+test('invalid input fails closed',()=>assert.throws(()=>alignSlots(['A'],['A','B'])));
+const raw=estimate({attacker:"Lillie's Clefairy ex JTG",benchCount:8,abilityCount:0,target:'Regidrago VSTAR',remaining:280,fairy:true});
+test('Covert Flight makes otherwise lethal Rondo zero',()=>{const q=applyDefense(raw,{prevented:true},280);assert.equal(q.damage,0);assert.equal(q.lethal,false);});
+test('Rolling Iron reduces post-weakness damage; Hood/noWeakness removes multiplier',()=>{assert.equal(applyDefense(raw,{reduction:80},280).damage,280);assert.equal(applyDefense(raw,{noWeakness:true},280).damage,180);assert.equal(applyDefense(raw,{noWeakness:true},280).lethal,false);});
+test('do not report x3 or attach Glasses if x2 already takes the KO',()=>{const a=applyDefense(raw,{},280),b={...a,mult:3,damage:540};assert.deepEqual(chooseDamage(a,b,true),{estimate:a,needsGlass:false});assert.equal(chooseDamage({...a,lethal:false},b,true).needsGlass,true);});

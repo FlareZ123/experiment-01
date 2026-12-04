@@ -60,7 +60,7 @@ function resolveOne(deck, label) {
   return resolved;
 }
 
-function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/agent48-mew-relay',arms=Object.keys(files),pressurePolicy=false,captureTrace=true,thornsPilot=false,regidragoPilot=false,energyPromptRepair=false,stallOpponent=false,connectorV16=false,regidragoTempoV17=false,regidragoTempoV19=false,wallRecursionV18=false,wallEscapeV20=false,openingDenialV22=false,wallFirstV23=false,openingEngineV24=false,thinOpeningRescue=false,exitToolPriority=false,thinPreserveFloat=false,thinDenial=false,drawAccess=false,drawAccessTreasure=false,earlyControl=false,openingWonder=false,rank26Pilot=false,rank30Tactics=false,setupEntryReserve=false,rondoPassRescue=false,wallResponse=false,labPilot=false,denialPenny=false,thornsWallClock=false,terminalGust=false,costlessOpening=false,championPilot=false,goalArven=false,weaknessKit=false,openingConversion=false,prizeClosure=false,quiet=false}={}) {
+function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/agent48-mew-relay',arms=Object.keys(files),pressurePolicy=false,captureTrace=true,thornsPilot=false,regidragoPilot=false,energyPromptRepair=false,stallOpponent=false,connectorV16=false,regidragoTempoV17=false,regidragoTempoV19=false,wallRecursionV18=false,wallEscapeV20=false,openingDenialV22=false,wallFirstV23=false,openingEngineV24=false,thinOpeningRescue=false,exitToolPriority=false,thinPreserveFloat=false,thinDenial=false,drawAccess=false,drawAccessTreasure=false,earlyControl=false,openingWonder=false,rank26Pilot=false,rank30Tactics=false,setupEntryReserve=false,rondoPassRescue=false,wallResponse=false,labPilot=false,denialPenny=false,thornsWallClock=false,terminalGust=false,costlessOpening=false,championPilot=false,goalArven=false,weaknessKit=false,openingConversion=false,prizeClosure=false,alignCandidateTo=false,quiet=false}={}) {
   if(![0,1].includes(seat)||!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff||
      !Number.isSafeInteger(maxActions)||maxActions<1||maxActions>1200)
     throw new Error('Invalid bounded panel parameters');
@@ -100,7 +100,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
   const opponent=resolveOne(source,'Aichi original rank '+rank);
   const outcomes=[];
   const metadata={evidenceClass:'developmental generic-bot games, not competitive inference',
-    researchSha:git(['rev-parse','HEAD']),twinleafGitlink:pin,rank,seed,candidateSeat:seat,maxActions,arms,pressurePolicy,captureTrace,thornsPilot,regidragoPilot,energyPromptRepair,stallOpponent,connectorV16,regidragoTempoV17,regidragoTempoV19,wallRecursionV18,wallEscapeV20,openingDenialV22,wallFirstV23,openingEngineV24,thinOpeningRescue,exitToolPriority,thinPreserveFloat,thinDenial,drawAccess,drawAccessTreasure,earlyControl,openingWonder,rank26Pilot,rank30Tactics,setupEntryReserve,rondoPassRescue,wallResponse,labPilot,denialPenny,thornsWallClock,terminalGust,costlessOpening,championPilot,goalArven,weaknessKit,openingConversion,prizeClosure};
+    researchSha:git(['rev-parse','HEAD']),twinleafGitlink:pin,rank,seed,candidateSeat:seat,maxActions,arms,pressurePolicy,captureTrace,thornsPilot,regidragoPilot,energyPromptRepair,stallOpponent,connectorV16,regidragoTempoV17,regidragoTempoV19,wallRecursionV18,wallEscapeV20,openingDenialV22,wallFirstV23,openingEngineV24,thinOpeningRescue,exitToolPriority,thinPreserveFloat,thinDenial,drawAccess,drawAccessTreasure,earlyControl,openingWonder,rank26Pilot,rank30Tactics,setupEntryReserve,rondoPassRescue,wallResponse,labPilot,denialPenny,thornsWallClock,terminalGust,costlessOpening,championPilot,goalArven,weaknessKit,openingConversion,prizeClosure,alignCandidateTo};
   for(const arm of arms) {
     const armFile=files[arm]||experimentalFiles[arm];
     if(!armFile)throw new Error('Unknown arm '+arm);
@@ -112,6 +112,15 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
       if(rank26Pilot)rank26Bridge=require('../2026-12/agent21-rank26-headless-bridge.cjs').createRank26HeadlessBridge({native:rank26Native,enginePin:pin,seat:1-seat,seed});
       const manifest=read(armFile);
       const candidate=resolveOne(manifest,arm);
+      if(alignCandidateTo){
+        const refFile=files[alignCandidateTo]||experimentalFiles[alignCandidateTo];
+        if(!refFile)throw Error('Unknown alignment reference '+alignCandidateTo);
+        const reference=resolveOne(read(refFile),alignCandidateTo).cardIds;
+        const {alignSlots}=require('./agent31-slot-alignment.cjs');
+        const aligned=alignSlots(reference,candidate.cardIds);
+        record.candidateSlotAlignment={reference:alignCandidateTo,changedSlots:aligned.reduce((n,x,i)=>n+Number(x!==reference[i]),0)};
+        candidate.cardIds=aligned;
+      }
       if(['solarLine','solarGate'].includes(arm))solarFix=require('./agent31-solar-revelation.cjs').installSolarRevelationCorrection();
       const opts={
         deckA:seat===0?candidate.cardIds:opponent.cardIds,
@@ -180,7 +189,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
           if(costlessOpening)costlessOpeningAudit=require('./agent31-costless-opening.cjs').installCostlessOpening(agents[seat],seat);
           if(terminalGust)terminalGustAudit=require('./agent31-terminal-gust.cjs').installTerminalGust(agents[seat],seat);
           if(goalArven)goalArvenAudit=require('./agent31-goal-arven.cjs').installGoalArven(agents[seat],seat,{retreatGuard:goalArven==='engineRetreat'});
-          if(weaknessKit&&['labLean','leanGlasses','leanHoopa'].includes(arm))weaknessKitAudit=require('./agent31-weakness-kit.cjs').installWeaknessKit(agents[seat],seat,{hoopa:arm==='leanHoopa'});
+          if(weaknessKit&&['labLean','leanGlasses','leanHoopa'].includes(arm))weaknessKitAudit=require('./agent31-weakness-kit.cjs').installWeaknessKit(agents[seat],seat,{hoopa:arm==='leanHoopa',defended:weaknessKit==='defended'});
           if(openingConversion)openingConversionAudit=require('./agent31-opening-conversion.cjs').installOpeningConversion(agents[seat],seat);
           if(prizeClosure)prizeClosureAudit=require('./agent31-prize-closure.cjs').installPrizeClosure(agents[seat],seat,{seal:['seal','combined'].includes(prizeClosure),closure:['closure','combined'].includes(prizeClosure)});
           if(['labGate','labCarmine','labGateCarmine'].includes(arm))gateOpeningAudit=require('./agent31-gate-opening.cjs').installGateOpening(agents[seat],seat,{gate:arm!=='labCarmine',carmine:arm!=='labGate'});

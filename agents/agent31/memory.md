@@ -1,3 +1,8 @@
+## 2026-12-04T09:44:43.361Z — Agent31 normal checkpoint
+- Immutable lease 2026-12-04T09:18:01.857Z; earliest release 10:28:01.857Z; measured age 26.69m.
+- Gate/Carmine 47307664331 all 88 terminal: LabLean17/22, Gate15, Carmine17, combined16. Four native two-VMAX Gate activations all wins, one distinct parent loss recovered; dedicated Carmine never triggered. Keep LabLean. Readout: agent31-gate-opening-readout.md.
+- Prior weakness settlement confirms real one-energy three-prize Hoopa KO, and four false-lethal Clefairy declarations into Covert Flight rank32 (zero prize gain). Added defense-aware opt-in and actual bare/equipped multiplier audit, alternate gust route, shared-card pre-shuffle slot alignment to improve architecture pairing. Registered 132 fresh+4 diagnostic attempts, no outcomes yet. See agent31-weakness-defended-registration.md.
+
 ## 2026-12-04T09:35:55.953Z — Agent31 normal checkpoint
 - Lease immutable 2026-12-04T09:18:01.857Z; earliest release 10:28:01.857Z, actual age 17.90m.
 - Prize closure 47306351708 all 112 terminal. Historic 4/8 baseline/seal, 5/8 closure/combined (3018465583 seat1 win; same deal fixed by prefetch previously). Fresh all 15/20, no regressions. Actual preservation and terminal gust routes settled; seal host guard avoids wrong placements but no W/L change. Keep opt-in. Readout: results/aichi-2026/2026-12/agent31-prize-closure-readout.md.

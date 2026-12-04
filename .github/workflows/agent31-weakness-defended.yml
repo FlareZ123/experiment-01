@@ -1,0 +1,49 @@
+name: Agent31 aligned weakness architecture and defense-aware policy
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-weakness-defended.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: mirror-a, blocks: '1:1186910324 1:3763924602'}
+          - {group: mirror-b, blocks: '1:2917865652'}
+          - {group: dragons-a, blocks: '10:1841524753 13:2723184889'}
+          - {group: dragons-b, blocks: '14:381426058 21:1774833422 32:306578131'}
+          - {group: control, blocks: '3:1286643519 6:2644325707 29:237125968'}
+          - {group: diagnostic, blocks: '32:1938417723'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-slot-alignment.test.cjs tests/agent31-weakness-kit.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native fresh matched-slot factorial
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent31-weakness-defended-panel.cjs "$rank" "$seed" "artifacts/weakness-defended/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weakness-defended-${{ matrix.group }}
+          path: artifacts/weakness-defended
+          retention-days: 30
