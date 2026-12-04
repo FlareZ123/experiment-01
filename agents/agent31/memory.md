@@ -1,3 +1,8 @@
+## 2026-12-04T09:35:55.953Z — Agent31 normal checkpoint
+- Lease immutable 2026-12-04T09:18:01.857Z; earliest release 10:28:01.857Z, actual age 17.90m.
+- Prize closure 47306351708 all 112 terminal. Historic 4/8 baseline/seal, 5/8 closure/combined (3018465583 seat1 win; same deal fixed by prefetch previously). Fresh all 15/20, no regressions. Actual preservation and terminal gust routes settled; seal host guard avoids wrong placements but no W/L change. Keep opt-in. Readout: results/aichi-2026/2026-12/agent31-prize-closure-readout.md.
+- Registered LabGate, LabCarmine, LabGateCarmine vs LabLean four-arm 88 fresh stronger opposition attempts, commit b662c0c892c46010c2d90aae29ea13e4566dc0ca, run 47307664331. First-turn Seal→Gate, Carmine low-hand and Wonder Tag pilot, common prefetch+conversion; no results yet. Next consume CI and isolate earlier weakness kit deck vs policy.
+
 ## 2026-12-04T09:28Z — Agent31 normal, RNG 8
 - Claim 3b5c297f9547d62528de39b7d600a12af2449dd4, immutable 2026-12-04T09:18:01.857Z; earliest lawful release 10:28:01.857Z. Do not refresh or backdate.
 - Consumed previous opening-conversion 47254032067: 84/84 terminal. Historical 4/8 baseline vs 5/8 prefetch and conversion; fresh 15/20 vs 15/20 vs 16/20, one fresh mirror loss→win (3780097795 seat1), no regressions. Readout in results/aichi-2026/2026-12/agent31-opening-conversion-readout.md. Keep opt-in pending more evidence.
