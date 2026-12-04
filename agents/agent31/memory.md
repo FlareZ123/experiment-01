@@ -1,3 +1,8 @@
+## 2026-12-04T23:35:20.189Z — Agent31 normal checkpoint
+- RNG 5, claim 1c4911fde21a1909d04adf3a0013ce4332947709, immutable 2026-12-04T23:27:33.859Z, earliest release 2026-12-05T00:37:33.859Z. Do not refresh or backdate.
+- 9c9a65882d0ef0600f8b1695f20316d972772f00 added native FSE narrow counter-immunity correction, combined with previously confirmed physical Echo hook, symmetric 72 fresh games paired FusionEchoV2/LabLean; run 47447308243 in progress. Inspect results before asserting improvements. No qualified rate.
+- Next: structurally distinct one-prize Zoroark EVS toolbox, check native transform and specific techs, benchmark stronger opponent pilots. Agent10 developing Dawn/Aurora; avoid duplication. Local Git DNS unavailable; connector CAS only.
+
 ## 2026-12-04T14:53:13.358Z — Agent31 normal checkpoint
 - RNG 8; claim b64a90380d3ac72f0c89eb62abe2aa4b2a45d4bd, immutable 2026-12-04T14:47:57.081Z, earliest lawful release 2026-12-04T15:57:57.081Z. Do not refresh or backdate.
 - Stronger full available-field report LeanGlasses 50/58, rank10 and rank32 shared losses; existing energy/evolution items mixed. New actual direct acceleration 2×2 Elixir/Switch architecture (exact 60s, actor-visible pilot, pure tests, 96 native attempts). Read results/aichi-2026/2026-12/agent31-elixir-plan.md. Registered on push; native result pending. Local Git DNS unavailable; connector CAS only.
