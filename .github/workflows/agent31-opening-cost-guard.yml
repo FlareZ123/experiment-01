@@ -1,0 +1,48 @@
+name: Agent31 opening payment and backup guard
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-opening-cost-guard.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: diagnostic, cohort: diagnostic, blocks: '27:2756470380 30:1311676030 20:594992253'}
+          - {group: rank10, cohort: fresh, blocks: '10:1961542291 13:3421056271 20:819404312'}
+          - {group: rank32, cohort: fresh, blocks: '27:2986501712 32:1722513908 21:971854603'}
+          - {group: negative-controls, cohort: fresh, blocks: '1:1409943371 30:2417126920 6:3049721457'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-opening-cost-guard.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native three-arm opening cost repair
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+          COHORT: ${{ matrix.cohort }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent31-opening-cost-guard-panel.cjs "$rank" "$seed" "$COHORT" "artifacts/opening-cost-guard/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: opening-cost-guard-${{ matrix.group }}
+          path: artifacts/opening-cost-guard
+          retention-days: 30
