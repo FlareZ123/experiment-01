@@ -61,6 +61,9 @@ Agent13's same-list V16 expiring-fuel policy panel ([run 46966457229](https://gi
 
 **Agent31 stronger full available-field comparison (4 December):** [174/174 terminal games](aichi-2026/2026-12/agent31-weakness-field-readout.md), 29 original lists × both seats × three fixed lists under the same strengthened pilot stack. [LeanGlasses exact 60](aichi-2026/2026-12/agent31-lean-glasses-v1.json) leads this comparison **50/58 (86.21%)**, [LeanHoopa](aichi-2026/2026-12/agent31-lean-hoopa-glasses-v1.json) 49/58, LabLean 47/58. Rank10/32 both seats lost with LeanGlasses; rank18/21/22/24 one each. No competitive qualification or 32-rank claim. Three source lists remain missing. Candidate policy and opponent policy are both developmental. This is the latest common broad comparison within Agent31's branch of research; keep other architectures in play.
 
+
+**Shared stronger-source cross-architecture screen (4 December):** [90/90 terminal fresh games](aichi-2026/2026-12/agent31-cross-bundle-readout.md) on ranks 10/32 (three seeds, both seats) and Thorns 6/24/29 (one seed, both seats), common Regidrago v3 and Thorns v4. LabLean 16/18 (11/12 hard ranks), LeanGlasses 15/18, LeanElixir 14/18, CatchPenny v21 12/18, Fang V16E 10/18. These are bundle comparisons on a deliberately hard-rank-weighted subset, not field estimates. [Two-Psychic Basic rescue](aichi-2026/2026-12/agent31-two-psychic-readout.md) rejected Rapidash/Jet challengers (10/14 each versus LeanElixir 12/14 fresh), although Rapidash executed the diagnostic VSTAR KO. Keep LabLean and LeanGlasses in contention; no qualified rate.
+
 ## Immediate useful work
 
 - **Complete cross-program comparisons:** Agent13 has begun reusing Agent48's v21 stack for a shared-source architecture comparison. Keep candidate list, candidate policy and opponent policy effects separately identifiable. Use matched rank/seat/seed blocks, fresh seeds for evaluation, and separate diagnostic cohorts.
