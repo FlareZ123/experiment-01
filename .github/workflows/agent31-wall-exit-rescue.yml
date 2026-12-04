@@ -1,0 +1,48 @@
+name: Agent31 forced-gust wall rescue
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-wall-exit-rescue.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: diagnostic, cohort: diagnostic, blocks: '29:3763981171 6:3904916482'}
+          - {group: thorns6, cohort: fresh, blocks: '6:1137629173 6:2671038332 6:390486631'}
+          - {group: thorns24, cohort: fresh, blocks: '24:2657610921 24:3978005813 24:117638289'}
+          - {group: thorns29-controls, cohort: fresh, blocks: '29:3445971809 29:602167822 29:2214789421 10:404119560 32:1668000111'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-wall-exit-rescue.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native wall closure comparison
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+          COHORT: ${{ matrix.cohort }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent31-wall-exit-rescue-panel.cjs "$rank" "$seed" "$COHORT" "artifacts/wall-exit-rescue/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wall-exit-rescue-${{ matrix.group }}
+          path: artifacts/wall-exit-rescue
+          retention-days: 30
