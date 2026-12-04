@@ -995,3 +995,7 @@ Stranded-engine native run 47328126486 all 132 terminal. Fresh combined LabLean 
 
 ### 2026-12-04T19:46:50.573Z checkpoint
 - Held draw 48/48 and first-attack 52/52 terminal; detailed paired readout results/aichi-2026/2026-12/agent31-first-attack-held-draw-readout.md. Held-draw diagnostic reversal, fresh 16/22 both/no triggers. First-attack fresh 14→15/22 with one rank10 reversal, no Thorns changes; historical triggering loss worsened. Opt-in only. Continue structural early attack/payability and wall closure. Lease unchanged.
+
+### 2026-12-04T19:59:33.848Z checkpoint
+- Valley packages 74ed4c0b41f880227181a331b1851763dfc269e3/run47412565939: 80/80 terminal; fresh LabLean 13/16, same pilot 13/16, Bridge 11/16, Density 14/16. Density diagnostic rank29 2/2 vs base1/2; fresh +1 rank10. Real Tenacity searches in Thorns only; no proof causal for Dragon. Readout results/aichi-2026/2026-12/agent31-valley-bridge-readout.md. Density next broader fresh screen.
+- Wall exit rescue d6e5429a2a1ea59a3456b9894919ab3adbbbd392/run47413087930: actual rank29 stranded pass pattern targeted with seal→Penny/mobility, VS, idle draw, pickup priority; 78 attempts pending. Lease unchanged.
