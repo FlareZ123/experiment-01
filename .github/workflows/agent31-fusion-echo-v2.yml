@@ -1,0 +1,83 @@
+name: Agent31 Fusion Echo v2 replay and fresh paired
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-fusion-echo-v2.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - id: replay-drago
+            blocks: 'replay:10:2948803611 replay:10:127361590 replay:32:3150890187 replay:32:856510473'
+          - id: replay-controls
+            blocks: 'replay:6:3041132408 replay:24:1833801145 replay:29:749023910 replay:1:4013258001 replay:3:71044891 replay:5:982114003'
+          - id: fresh-drago-other
+            blocks: 'fresh:10:3837124164 fresh:32:1807527231 fresh:1:2169430221 fresh:5:3938114231'
+          - id: fresh-thorns-stall
+            blocks: 'fresh:6:1274902862 fresh:24:318920799 fresh:29:2510914437 fresh:3:155976337'
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/agent31-fusion-echo.test.cjs tests/agent31-fusion-echo-v2.test.cjs
+      - run: |
+          for block in ${{ matrix.blocks }}; do
+            IFS=: read -r cohort rank seed <<< "$block"
+            node simulation/twinleaf/2026-11/agent31-fusion-echo-v2-panel.cjs "$cohort" "$rank" "$seed" "artifacts/fusion-echo-v2/$cohort-$rank-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fusion-echo-v2-${{ matrix.id }}
+          path: artifacts/fusion-echo-v2
+  publish:
+    needs: panel
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fusion-echo-v2-*
+          path: collected
+      - name: Save compact observations to a run-specific branch
+        env:
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import json,glob,os
+          rows=[]
+          for fn in glob.glob('collected/**/summary.json',recursive=True):
+              x=json.load(open(fn))
+              if isinstance(x,list):
+                  for row in x:
+                      if 'rank' in row and 'arm' in row:
+                          rows.append({k:row.get(k) for k in ('cohort','rank','seed','seat','arm','finished','winner','firstTurnSlot','terminal','turns','actions','error','deckHashes','researchSha','twinleafGitlink','prizes','initialBoard','candidateAttacks','opponentAttacks','fusionAudit')})
+          rows.sort(key=lambda x:(x['rank'],x['seed'],x['seat'],x['arm']))
+          dst='results/aichi-2026/2026-12/agent31-fusion-echo-v2-native-observations.json'
+          with open(dst,'w') as f:
+              json.dump({'runId':os.environ['RUN_ID'],'headSha':os.environ['HEAD_SHA'],'expected':68,'observed':len(rows),'rows':rows},f,indent=2)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/aichi-2026/2026-12/agent31-fusion-echo-v2-native-observations.json
+          git commit -m "Agent 31: preserve Fusion Echo v2 native run observations"
+          git push origin HEAD:refs/heads/agent31/fusion-echo-v2-${RUN_ID}-${RUN_ATTEMPT}
