@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
-const {drawAccessPlan,chooseDrawCard,treasureCost}=require('../simulation/twinleaf/2026-11/agent31-draw-access.cjs');
+const {drawAccessPlan,chooseDrawCard,treasureCost,engineArvenPreference}=require('../simulation/twinleaf/2026-11/agent31-draw-access.cjs');
 const state={turn:2,handCount:4,boardEngines:1,boardMax:0,ownPrizes:6,canSupport:true,freeSlots:3,entryLive:true,heldLele:false,knownLele:0,copies:1,heldFog:true,heldVmax:false,heldV:false,heldDraw:false,liveRaihan:false,heldArven:false,energyCount:1,boardCount:1};
 test('live Fog to missing Lele',()=>assert.equal(drawAccessPlan(state),'fog'));
 test('second copy enables route when first is active',()=>assert.equal(drawAccessPlan({...state,knownLele:1,copies:2}),'fog'));
@@ -31,3 +31,5 @@ test('direct held Lele opening rescue expands only the zero-engine cap',()=>{
  assert.equal(drawAccessPlan({...s,handCount:8}),'bench');
  for(const patch of [{handCount:9},{heldLeleRescue:false},{heldLele:false},{boardEngines:1},{turn:5},{heldDraw:true},{canSupport:false},{entryLive:false},{freeSlots:0},{heldV:true,freeSlots:1}])assert.equal(drawAccessPlan({...s,...patch}),null);
 });
+
+test('deterministic early host search requires held evolution and fuel',()=>{const s={turn:2,boardEngines:0,heldVmax:true,heldV:false,energyCount:2,itemsLive:true};assert.equal(engineArvenPreference(s),true);for(const patch of [{turn:1},{turn:5},{boardEngines:1},{heldVmax:false},{heldV:true},{energyCount:0},{itemsLive:false}])assert.equal(engineArvenPreference({...s,...patch}),false);});

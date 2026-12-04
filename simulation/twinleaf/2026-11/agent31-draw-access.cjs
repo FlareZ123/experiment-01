@@ -28,11 +28,14 @@ function treasureCost(hand,turn,copycatLive){
   if(turn<=4&&!copycatLive&&names.includes('Battle Compressor'))return 'Battle Compressor';
   return null;
 }
+function engineArvenPreference({turn,boardEngines,heldVmax,heldV,energyCount,itemsLive}){
+  return turn>=2&&turn<=4&&boardEngines===0&&heldVmax&&!heldV&&energyCount>=1&&itemsLive;
+}
 function chooseDrawCard(cards,validate,preferred=DRAW){
   for(const name of preferred){const c=cards.find(x=>x.name===name&&validate([x]));if(c)return [c];}
   return validate([])?[]:null;
 }
-function installDrawAccess(ai,seat,audit=[],{leleCopies=1,treasureAccess=false,heldLeleRescue=false}={}){
+function installDrawAccess(ai,seat,audit=[],{leleCopies=1,treasureAccess=false,heldLeleRescue=false,engineArvenRescue=false}={}){
   const engine=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -76,12 +79,16 @@ function installDrawAccess(ai,seat,audit=[],{leleCopies=1,treasureAccess=false,h
       else route='bench';
       return new ResolvePromptAction(q.id,[chosen]);
     }
-    const selected=chooseDrawCard(cards(q.cards),x=>q.validate(x,s),[...DRAW,'Arven']);
-    attempted=true;route=selected?.some(c=>DRAW.includes(c.name))?'draw':null;
+    const deterministic=engineArvenRescue&&engineArvenPreference({turn:s.turn,boardEngines:rows(p).filter(x=>[V,MAX].includes(full(x))).length,heldVmax:!!get(p,MAX),heldV:!!get(p,V),energyCount:cards(p.hand).filter(c=>c.name==='Psychic Energy').length,itemsLive:!p.cannotPlayItemCards});
+    const selected=chooseDrawCard(cards(q.cards),x=>q.validate(x,s),deterministic?['Arven',...DRAW]:[...DRAW,'Arven']);
+    attempted=true;route=selected?.some(c=>DRAW.includes(c.name))?'draw':deterministic&&selected?.some(c=>c.name==='Arven')?'arven':null;
     if(selected){audit.push({turn:s.turn,why:'draw-access-wonder-search',selected:selected.map(c=>c.fullName)});return new ResolvePromptAction(q.id,selected);}
   }
   function root(s,p,o){
     if(!canSupport(s,p)||s.turn>6)return;
+    if(route==='arven'){
+      const a=play(s,p,'Arven','deterministic-engine-supporter');route=null;if(a)return a;
+    }
     if(route==='draw'){
       for(const n of DRAW){const a=play(s,p,n,'supporter');if(a){route=null;return a;}}
       route=null;return;
@@ -118,4 +125,4 @@ function installDrawAccess(ai,seat,audit=[],{leleCopies=1,treasureAccess=false,h
   };
   return audit;
 }
-module.exports={drawAccessPlan,chooseDrawCard,treasureCost,installDrawAccess};
+module.exports={drawAccessPlan,chooseDrawCard,treasureCost,engineArvenPreference,installDrawAccess};

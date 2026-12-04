@@ -1,0 +1,49 @@
+name: Agent31 deterministic engine Arven
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-engine-arven.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: historical, cohort: diagnostic, blocks: '1:2917865652'}
+          - {group: mirror-a, cohort: fresh, blocks: '1:2947693194 1:124718093'}
+          - {group: mirror-b, cohort: fresh, blocks: '1:1034139952 1:3391257345'}
+          - {group: dragons, cohort: fresh, blocks: '14:3591838234 21:2387591233 32:234908167'}
+          - {group: control, cohort: fresh, blocks: '3:2530114373 6:117592877'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-draw-access.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native paired conversion
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+          COHORT: ${{ matrix.cohort }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent31-engine-arven-panel.cjs "$rank" "$seed" "$COHORT" "artifacts/engine-arven/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: engine-arven-${{ matrix.group }}
+          path: artifacts/engine-arven
+          retention-days: 30
