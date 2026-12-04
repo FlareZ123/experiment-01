@@ -1,0 +1,48 @@
+name: Agent31 one-energy early control relay
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-early-disrupt.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: diagnostic, cohort: diagnostic, blocks: '10:941815583 32:1364528917'}
+          - {group: rank10, cohort: fresh, blocks: '10:1911076230 10:2867357419 10:341119285'}
+          - {group: rank32, cohort: fresh, blocks: '32:1127281321 32:2704196032 32:3786102492'}
+          - {group: negative-controls, cohort: fresh, blocks: '1:403120917 6:2670148630 24:4137290541 29:313016859'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-early-disrupt.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native three-arm early disruption comparison
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+          COHORT: ${{ matrix.cohort }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent31-early-disrupt-panel.cjs "$rank" "$seed" "$COHORT" "artifacts/early-disrupt/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: early-disrupt-${{ matrix.group }}
+          path: artifacts/early-disrupt
+          retention-days: 30
