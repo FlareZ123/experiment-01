@@ -26,7 +26,7 @@ function installOpeningConversion(ai,seat){
  const {GamePhase}=native('game/store/state/state');
  const {GameMessage}=native('game/game-message');
  const {StateUtils}=native('game/store/state-utils');
- const {toolCards,controlResourceProtected}=require('./agent48-control-mobility.cjs');
+ const {toolCards}=require('./agent48-control-mobility.cjs');
  const {controlSeen}=require('./agent48-stall-resilience.cjs');
  const id=seat===0?101:202,old=ai.decodeNextAction.bind(ai),audit=[];
  const st=s=>StateUtils.getStadiumCard(s)?.name??'';
@@ -59,7 +59,7 @@ function installOpeningConversion(ai,seat){
     if(a?.constructor.name==='ResolvePromptAction'&&a.result?.some(c=>c.name===FSS)){
      const n=replaceSealDiscard({turn:s.turn,usedVstar:p.usedVSTAR,handNames:cards(p.hand).map(c=>c.name),enemyTool:rows(o).some(x=>toolCards(x).length>0),enemyStadium:cards(o.stadium).length>0,enemyControl:control(s,p,o),drawHeld:DRAW.some(n=>hand(p,n)),energyCount:cards(p.hand).filter(c=>c.name==='Psychic Energy').length});
      const c=n&&cards(q.cards).find(c=>c.name===n&&q.validate([c],s));
-     if(c&&!controlResourceProtected(c,false)){audit.push({turn:s.turn,why:'opening-seal-preserve',instead:c.fullName});return new ResolvePromptAction(q.id,[c]);}
+     if(c){audit.push({turn:s.turn,why:'opening-seal-preserve',instead:c.fullName});return new ResolvePromptAction(q.id,[c]);}
     }
     return a;
    }
