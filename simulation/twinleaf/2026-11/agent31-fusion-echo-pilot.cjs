@@ -116,14 +116,14 @@ function installFusionEcho(ai,seat,{aggressive=true}={}){
  }
  function desired(s,p){
    const o=other(s,p),dragon=dragonBoard(o),rs=rows(p),names=[];
-   if(!has(p,MV)&&!count(p,MX))names.push(MV);
-   if(!has(p,G))names.push(G);
+   if(!count(p,MV)&&!count(p,MX))names.push(MV);
+   if(!count(p,G))names.push(G);
    if(s.turn>=3&&count(p,MV)&&!get(p,MX))names.push(MX);
-   if(!has(p,M)&&s.turn<=4)names.push(M);
-   if(dragon&&!has(p,C))names.push(C);
-   if(count(p,G)+held(p,G)<2)names.push(G);
-   if(count(p,MV)+count(p,MX)+held(p,MV)<2)names.push(MV);
-   if(count(p,G)+held(p,G)<3&&rs.filter(r=>FS.has(name(r.x))).length<5)names.push(G);
+   if(!count(p,M)&&s.turn<=4)names.push(M);
+   if(dragon&&!count(p,C))names.push(C);
+   if(count(p,G)<2)names.push(G);
+   if(count(p,MV)+count(p,MX)<2)names.push(MV);
+   if(count(p,G)<3&&rs.filter(r=>FS.has(name(r.x))).length<5)names.push(G);
    return [...new Set(names)];
  }
  function discardScore(s,p,c){
@@ -209,6 +209,10 @@ function installFusionEcho(ai,seat,{aggressive=true}={}){
      const sel=chooseList(q,s,[...new Set(cs)],1);
      if(sel!==undefined){if(!sel.length&&pending.kind==='search')failed.add('target:'+wanted[0]);audit.push({turn:s.turn,why:'echo-search-choice',requested:wanted,selected:sel.map(c=>c.fullName)});return new ResolvePromptAction(q.id,sel);}
    }
+   if(pending?.kind==='charge'&&q.cards===p.discard){
+     const sel=chooseList(q,s,cards(q.cards).filter(c=>c.name===FSE||c.name===DCE).sort((a,b)=>Number(b.name===FSE)-Number(a.name===FSE)),2);
+     if(sel!==undefined)return new ResolvePromptAction(q.id,sel);
+   }
    if(pending?.kind==='vs'&&q.cards===p.discard&&q.message===GameMessage.CHOOSE_CARD_TO_HAND){
      const sel=chooseList(q,s,cards(q.cards).filter(c=>c.name===ES),1);
      if(sel!==undefined)return new ResolvePromptAction(q.id,sel);
@@ -238,12 +242,36 @@ function installFusionEcho(ai,seat,{aggressive=true}={}){
    if(!plan||s.turn<=1)return;
    return emit(s,new AttackAction(id,plan.attack),'echo-attack',{attack:plan.attack,copy:plan.copy,projected:plan.damage,projectedKO:plan.ko});
  }
+ function tryGust(s,p,rs,cur){
+   if(!aggressive||s.turn<=1)return;
+   const o=other(s,p);if(!o.bench.some(occupied))return;
+   const options=[];
+   for(const r of rs.filter(r=>!r.active))for(let i=0;i<o.bench.length;i++){
+     const x=o.bench[i];if(!occupied(x))continue;
+     const a=attackRows(s,p,r,x)[0];
+     if(a?.ko&&a.prizes>(cur?.prizes??0))options.push({r,x,i,a});
+     // A free-retreat Mew can be the compulsory switch-in, then retreat
+     // back to the currently funded attacker. This is not a double retreat.
+     if([MV,MX].includes(name(r.x))&&p.retreatedTurn<s.turn&&rs[0]){
+       const a2=attackRows(s,p,rs[0],x)[0];
+       if(a2?.ko&&a2.prizes>(cur?.prizes??0))options.push({r,x,i,a:a2,pivot:true});
+     }
+   }
+   options.sort((a,b)=>b.a.prizes-a.a.prizes||Number(!!a.pivot)-Number(!!b.pivot)||Number(name(b.r.x)===M)-Number(name(a.r.x)===M));
+   if(!options.length)return;
+   const q=options[0];
+   for(const n of ['Prime Catcher','Guzma']){
+     if(n==='Guzma'&&!support(s,p)||n==='Prime Catcher'&&p.cannotPlayItemCards)continue;
+     const a=playN(s,p,n,'echo-funded-gust');if(a){pending={kind:'gust',own:q.r.t.index,opp:q.i};return a;}
+   }
+ }
  function plan(s,p){
    const o=other(s,p),rs=rows(p),ar=rs[0],dragon=dragonBoard(o);
    if(!ar||!occupied(o.active))return;
    const cur=attackRows(s,p,ar,o.active)[0],canAttack=s.turn>1;
    // Preserve the immediate known knockout before spending more resources.
    if(canAttack&&cur?.ko&&!(name(ar.x)===MV&&!p.bench.some(occupied))){
+     if(cur.prizes<(p.getPrizeLeft?.()??6)){const g=tryGust(s,p,rs,cur);if(g)return g;}
      const a=doAttack(s,p,cur);if(a)return a;
    }
    // Explicitly stage a one-Prize attack or evolving line rather than a
@@ -302,6 +330,9 @@ function installFusionEcho(ai,seat,{aggressive=true}={}){
      for(const q of options){const a=play(s,p,q.e,q.r.t,'echo-manual');if(a){audit.push({turn:s.turn,why:'echo-manual-target',target:name(q.r.x),score:q.score});return a;}}
    }
    const remaining=seenFusionAvailable(p);
+   if(!p.cannotPlayItemCards&&cards(p.discard).filter(c=>c.name===FSE).length>=2&&fusionEnergy(p)<3){
+     const a=playN(s,p,'Special Charge','echo-recycle-fusion');if(a){pending={kind:'charge'};return a;}
+   }
    if(support(s,p)&&fusionCount>=2&&remaining>0&&fusionEnergy(p)<4){
      const a=playN(s,p,ES,'echo-elesa');if(a){pending={kind:'elesa'};return a;}
      if(!get(p,ES)&&cards(p.discard).some(c=>c.name===ES)&&!p.cannotPlayItemCards){
@@ -310,7 +341,7 @@ function installFusionEcho(ai,seat,{aggressive=true}={}){
    }
    // Draw only from unspent physically present Genesect. A valid action is
    // not an assumption that an ability lock is bypassed.
-   if(cards(p.hand).length<fusionCount&&p.deck.cards.length>2){
+   if(cards(p.hand).length<fusionCount&&p.deck.cards.length>fusionCount-cards(p.hand).length){
      for(const r of rs.filter(r=>name(r.x)===G&&!usedGenesect.has(pk(r.x)))){
        const a=emit(s,new UseAbilityAction(id,'Fusion Strike System',r.t),'echo-fusion-draw');
        if(a){usedGenesect.add(pk(r.x));return a;}
@@ -340,22 +371,7 @@ function installFusionEcho(ai,seat,{aggressive=true}={}){
      bench.sort((a,b)=>b.a.prizes-a.a.prizes||Number(name(b.r.x)===M)-Number(name(a.r.x)===M));
      for(const q of bench){const a=emit(s,new RetreatAction(id,q.r.t.index),'echo-pivot-ko',{target:name(q.r.x),projected:q.a.damage});if(a)return a;}
    }
-   if(aggressive&&canAttack&&o.bench.some(occupied)){
-     const choices=[];
-     for(const r of rs.filter(r=>!r.active))for(let i=0;i<o.bench.length;i++){
-       const x=o.bench[i];if(!occupied(x))continue;
-       const a=attackRows(s,p,r,x)[0];
-       if(a?.ko&&a.prizes>(cur?.prizes??0))choices.push({r,x,i,a});
-     }
-     choices.sort((a,b)=>b.a.prizes-a.a.prizes||Number(name(b.r.x)===M)-Number(name(a.r.x)===M));
-     if(choices.length){
-       const q=choices[0];
-       for(const n of ['Prime Catcher','Guzma']){
-         if(n==='Guzma'&&!support(s,p)||n==='Prime Catcher'&&p.cannotPlayItemCards)continue;
-         const a=playN(s,p,n,'echo-funded-gust');if(a){pending={kind:'gust',own:q.r.t.index,opp:q.i};return a;}
-       }
-     }
-   }
+   const gust=tryGust(s,p,rs,cur);if(gust)return gust;
    if(canAttack&&cur&&cur.damage>=70&&!(name(ar.x)===MV&&!p.bench.some(occupied))){
      const a=doAttack(s,p,cur);if(a)return a;
    }
