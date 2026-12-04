@@ -60,7 +60,7 @@ function resolveOne(deck, label) {
   return resolved;
 }
 
-function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/agent48-mew-relay',arms=Object.keys(files),pressurePolicy=false,captureTrace=true,thornsPilot=false,regidragoPilot=false,energyPromptRepair=false,stallOpponent=false,connectorV16=false,regidragoTempoV17=false,regidragoTempoV19=false,wallRecursionV18=false,wallEscapeV20=false,openingDenialV22=false,wallFirstV23=false,openingEngineV24=false,thinOpeningRescue=false,exitToolPriority=false,thinPreserveFloat=false,thinDenial=false,drawAccess=false,drawAccessTreasure=false,earlyControl=false,openingWonder=false,rank26Pilot=false,rank30Tactics=false,setupEntryReserve=false,rondoPassRescue=false,wallResponse=false,labPilot=false,denialPenny=false,thornsWallClock=false,terminalGust=false,costlessOpening=false,championPilot=false,goalArven=false,weaknessKit=false,quiet=false}={}) {
+function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/agent48-mew-relay',arms=Object.keys(files),pressurePolicy=false,captureTrace=true,thornsPilot=false,regidragoPilot=false,energyPromptRepair=false,stallOpponent=false,connectorV16=false,regidragoTempoV17=false,regidragoTempoV19=false,wallRecursionV18=false,wallEscapeV20=false,openingDenialV22=false,wallFirstV23=false,openingEngineV24=false,thinOpeningRescue=false,exitToolPriority=false,thinPreserveFloat=false,thinDenial=false,drawAccess=false,drawAccessTreasure=false,earlyControl=false,openingWonder=false,rank26Pilot=false,rank30Tactics=false,setupEntryReserve=false,rondoPassRescue=false,wallResponse=false,labPilot=false,denialPenny=false,thornsWallClock=false,terminalGust=false,costlessOpening=false,championPilot=false,goalArven=false,weaknessKit=false,openingConversion=false,quiet=false}={}) {
   if(![0,1].includes(seat)||!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff||
      !Number.isSafeInteger(maxActions)||maxActions<1||maxActions>1200)
     throw new Error('Invalid bounded panel parameters');
@@ -100,14 +100,14 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
   const opponent=resolveOne(source,'Aichi original rank '+rank);
   const outcomes=[];
   const metadata={evidenceClass:'developmental generic-bot games, not competitive inference',
-    researchSha:git(['rev-parse','HEAD']),twinleafGitlink:pin,rank,seed,candidateSeat:seat,maxActions,arms,pressurePolicy,captureTrace,thornsPilot,regidragoPilot,energyPromptRepair,stallOpponent,connectorV16,regidragoTempoV17,regidragoTempoV19,wallRecursionV18,wallEscapeV20,openingDenialV22,wallFirstV23,openingEngineV24,thinOpeningRescue,exitToolPriority,thinPreserveFloat,thinDenial,drawAccess,drawAccessTreasure,earlyControl,openingWonder,rank26Pilot,rank30Tactics,setupEntryReserve,rondoPassRescue,wallResponse,labPilot,denialPenny,thornsWallClock,terminalGust,costlessOpening,championPilot,goalArven,weaknessKit};
+    researchSha:git(['rev-parse','HEAD']),twinleafGitlink:pin,rank,seed,candidateSeat:seat,maxActions,arms,pressurePolicy,captureTrace,thornsPilot,regidragoPilot,energyPromptRepair,stallOpponent,connectorV16,regidragoTempoV17,regidragoTempoV19,wallRecursionV18,wallEscapeV20,openingDenialV22,wallFirstV23,openingEngineV24,thinOpeningRescue,exitToolPriority,thinPreserveFloat,thinDenial,drawAccess,drawAccessTreasure,earlyControl,openingWonder,rank26Pilot,rank30Tactics,setupEntryReserve,rondoPassRescue,wallResponse,labPilot,denialPenny,thornsWallClock,terminalGust,costlessOpening,championPilot,goalArven,weaknessKit,openingConversion};
   for(const arm of arms) {
     const armFile=files[arm]||experimentalFiles[arm];
     if(!armFile)throw new Error('Unknown arm '+arm);
     const label=arm+'-rank'+rank+'-seed'+seed+'-seat'+seat;
     let record={label,arm,rank,seed,candidateSeat:seat,sourceFile:armFile};
     let earlyControlAudit=[],restartAudit=[],stallOpponentAudit=[],connectorV16Audit=[],regidragoTempoV17Audit=[],wallRecursionV18Audit=[],wallEscapeV20Audit=[],wallFirstV23Audit=[],diancieAudit=[],pressureAudit=[],thornsAudit=[],engineAudit=[],enduranceAudit=[],closureAudit=[],closureV7Audit=[],regidragoAudit=[],controlAudit=[],tempoAudit=[],energyPromptAudit=[],absolAudit=[],stallAudit=[],mobilityAudit=[],rangerBreakAudit=[];
-    let rank26Bridge=null,setupEntryAudit=[],rank30TacticsAudit=[],rank30EngineAudit=[],rondoPassRescueAudit=[],wallResponseAudit=[],labPilotAudit=[],solarAudit=[],solarFix=null,thornsWallClockAudit=[],terminalGustAudit=[],costlessOpeningAudit=[],championPilotAudit=null,goalArvenAudit=[],weaknessKitAudit=[];
+    let rank26Bridge=null,setupEntryAudit=[],rank30TacticsAudit=[],rank30EngineAudit=[],rondoPassRescueAudit=[],wallResponseAudit=[],labPilotAudit=[],solarAudit=[],solarFix=null,thornsWallClockAudit=[],terminalGustAudit=[],costlessOpeningAudit=[],championPilotAudit=null,goalArvenAudit=[],weaknessKitAudit=[],openingConversionAudit=[];
     try {
       if(rank26Pilot)rank26Bridge=require('../2026-12/agent21-rank26-headless-bridge.cjs').createRank26HeadlessBridge({native:rank26Native,enginePin:pin,seat:1-seat,seed});
       const manifest=read(armFile);
@@ -145,7 +145,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
         captureHorrorHouseRootResolution:true,
         capturePoltergeistEffectTrace:true,
         ...(rank26Bridge?{onRootStoreCreated:rank26Bridge.attachStore,onRootActionDispatched:rank26Bridge.onDispatched}:{}),
-        ...((pressurePolicy||thornsPilot||regidragoPilot||energyPromptRepair||stallOpponent||experimentalFiles[arm]||rank26Bridge||rank30Tactics||setupEntryReserve||costlessOpening||championPilot||goalArven||weaknessKit)?{onRootAgentsCreated:agents=>{
+        ...((pressurePolicy||thornsPilot||regidragoPilot||energyPromptRepair||stallOpponent||experimentalFiles[arm]||rank26Bridge||rank30Tactics||setupEntryReserve||costlessOpening||championPilot||goalArven||weaknessKit||openingConversion)?{onRootAgentsCreated:agents=>{
           if(pressurePolicy)pressureAudit=pressure.installOpeningPressurePolicy(agents[seat],seat,candidate.cardIds,{protectControl:['v13','v14','v15'].includes(policyName)});
           if(['v4','v5','v6','v7','v8','v9','v10','v11','v12','v13','v14','v15'].includes(policyName))engineAudit=installEnginePilot(agents[seat],seat,candidate.cardIds,{tempo:['v10','v12','v13','v14','v15'].includes(policyName),stallResilience:['v12','v13','v14','v15'].includes(policyName),protectControl:['v13','v14','v15'].includes(policyName),regidragoTempoV17,radiantGateSearch:arm==='dualGate'||arm==='solarGate'});
           if(['v5','v6','v7','v8','v9','v10','v11','v12','v13','v14','v15'].includes(policyName))enduranceAudit=installWallEndurancePilot(agents[seat],seat);
@@ -181,6 +181,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
           if(terminalGust)terminalGustAudit=require('./agent31-terminal-gust.cjs').installTerminalGust(agents[seat],seat);
           if(goalArven)goalArvenAudit=require('./agent31-goal-arven.cjs').installGoalArven(agents[seat],seat,{retreatGuard:goalArven==='engineRetreat'});
           if(weaknessKit&&['leanGlasses','leanHoopa'].includes(arm))weaknessKitAudit=require('./agent31-weakness-kit.cjs').installWeaknessKit(agents[seat],seat,{hoopa:arm==='leanHoopa'});
+          if(openingConversion)openingConversionAudit=require('./agent31-opening-conversion.cjs').installOpeningConversion(agents[seat],seat);
           if(championPilot)championPilotAudit=require('./agent31-champion-mirror-pilot.cjs').installChampionPilot(agents[1-seat],1-seat,opponent.cardIds,championPilot);
           if(rank26Bridge)rank26Bridge.attachAgent(agents[1-seat]);
           if(rank30Tactics){
@@ -193,7 +194,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
       const game=runMatch(opts);
       closureAudit=[...closureAudit,...closureV7Audit].sort((a,b)=>a.turn-b.turn);
       const {fullStateTrace,fullStateTraceText,...rest}=game;
-      fs.writeFileSync(path.join(outDir,label+'.game.json'),JSON.stringify({...rest,pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,mobilityAudit,stallOpponentAudit,connectorV16Audit,regidragoTempoV17Audit,wallRecursionV18Audit,wallEscapeV20Audit,wallFirstV23Audit,diancieAudit,rangerBreakAudit,restartAudit,earlyControlAudit,...(rondoPassRescue?{rondoPassRescueAudit}:{}),...(wallResponse?{wallResponseAudit}:{}),...(labPilot?{labPilotAudit}:{}),...(solarFix?{solarAudit,solarRevelationAudit:solarFix.audit}:{}),...(thornsWallClock?{thornsWallClockAudit}:{}),...(terminalGust?{terminalGustAudit}:{}),...(costlessOpening?{costlessOpeningAudit}:{}),...(championPilot?{championPilotAudit}:{}),...(goalArven?{goalArvenAudit}:{}),...(weaknessKit?{weaknessKitAudit}:{}),...(rank30Tactics?{rank30TacticsAudit,rank30EngineAudit}:{})},null,2)+'\n');
+      fs.writeFileSync(path.join(outDir,label+'.game.json'),JSON.stringify({...rest,pressureAudit,thornsAudit,engineAudit,enduranceAudit,closureAudit,regidragoAudit,controlAudit,tempoAudit,energyPromptAudit,absolAudit,stallAudit,mobilityAudit,stallOpponentAudit,connectorV16Audit,regidragoTempoV17Audit,wallRecursionV18Audit,wallEscapeV20Audit,wallFirstV23Audit,diancieAudit,rangerBreakAudit,restartAudit,earlyControlAudit,...(rondoPassRescue?{rondoPassRescueAudit}:{}),...(wallResponse?{wallResponseAudit}:{}),...(labPilot?{labPilotAudit}:{}),...(solarFix?{solarAudit,solarRevelationAudit:solarFix.audit}:{}),...(thornsWallClock?{thornsWallClockAudit}:{}),...(terminalGust?{terminalGustAudit}:{}),...(costlessOpening?{costlessOpeningAudit}:{}),...(championPilot?{championPilotAudit}:{}),...(goalArven?{goalArvenAudit}:{}),...(weaknessKit?{weaknessKitAudit}:{}),...(openingConversion?{openingConversionAudit}:{}),...(rank30Tactics?{rank30TacticsAudit,rank30EngineAudit}:{})},null,2)+'\n');
       if(typeof fullStateTraceText==='string')
         fs.writeFileSync(path.join(outDir,label+'.trace.txt'),fullStateTraceText);
       if(fullStateTrace)
@@ -225,6 +226,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
       if(championPilot)record.championPilotAudit=championPilotAudit;
       if(goalArven)record.goalArvenAudit=goalArvenAudit;
       if(weaknessKit)record.weaknessKitAudit=weaknessKitAudit;
+      if(openingConversion)record.openingConversionAudit=openingConversionAudit;
       if(setupEntryReserve||['kangaskhan','trolley','trolleyIncense'].includes(arm))record.setupEntryAudit=setupEntryAudit;
       if(rank26Bridge){record.rank26PilotVersion=rank26Bridge.version;record.rank26PilotAudit=rank26Bridge.audit;rank26Bridge.close();}
     }
