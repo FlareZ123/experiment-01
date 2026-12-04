@@ -1,0 +1,52 @@
+name: Agent31 defended weakness architecture stronger full authenticated field
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-weakness-field.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - group: 1
+            blocks: '1:793768850 7:3411306524 13:3390523904 19:3338202805 27:1968435776'
+          - group: 2
+            blocks: '2:2807893801 8:1207466431 14:1632488944 20:3837615860 29:3837812608'
+          - group: 3
+            blocks: '3:2627297158 9:894201540 15:113656650 21:80036308 30:1773472796'
+          - group: 4
+            blocks: '4:3461315079 10:1899048937 16:3629385895 22:3637844700 31:926272647'
+          - group: 5
+            blocks: '5:3750767914 11:973338686 17:1744102816 24:3169391250 32:1642549835'
+          - group: 6
+            blocks: '6:1131707001 12:3228676918 18:3905565195 26:1871538388'
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native fresh full-field paired blocks
+        run: |
+          for block in ${{ matrix.blocks }}; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent31-weakness-field-panel.cjs "$rank" "$seed" "artifacts/weakness-field/rank-$rank"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weakness-field-${{ matrix.group }}
+          path: artifacts/weakness-field
+          retention-days: 30
