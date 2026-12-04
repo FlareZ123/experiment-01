@@ -1,0 +1,8 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {planEvolutionItem,chooseEvolutionCard,chooseHost}=require('../simulation/twinleaf/2026-11/agent31-evolution-items.cjs');
+const state={turn:1,held:['Boost Shake','Evosoda'],hasV:true,hasMax:false,knownMax:1,eligibleV:true,ending:true};
+test('turn-ending item only on own opening pass boundary',()=>{assert.equal(planEvolutionItem(state),'Boost Shake');assert.equal(planEvolutionItem({...state,turn:2}),'Boost Shake');for(const patch of [{ending:false},{hasV:false},{hasMax:true},{knownMax:4},{activeLock:true}])assert.equal(planEvolutionItem({...state,...patch}),null);});
+test('Evosoda only later with eligible host, no known all VMAX or held VMAX',()=>{assert.equal(planEvolutionItem({...state,turn:3,ending:false}),'Evosoda');assert.equal(planEvolutionItem({...state,turn:3,eligibleV:false}),null);assert.equal(planEvolutionItem({...state,turn:3,held:['Evosoda','Shadow Rider Calyrex VMAX CRE']}),null);assert.equal(planEvolutionItem({...state,turn:7,hasMax:true}),null);});
+test('authorized actual VMAX choice, fail search when absent',()=>{const v={fullName:'Shadow Rider Calyrex VMAX CRE'},w={fullName:'Garbodor EVS'};assert.deepEqual(chooseEvolutionCard([w,v],()=>true),[v]);assert.deepEqual(chooseEvolutionCard([w],xs=>xs.length===0),[]);});
+test('native target validation and energy ordering',()=>{const mk=n=>({getPokemonCard:()=>({fullName:'Shadow Rider Calyrex V CRE'}),energies:{cards:Array.from({length:n},()=>({name:'Psychic Energy'}))}});const a=mk(1),b=mk(2);assert.equal(chooseHost([{x:a,active:true},{x:b,active:false}],()=>true),b);assert.equal(chooseHost([{x:a,active:true},{x:b,active:false}],xs=>xs[0]===a),a);});

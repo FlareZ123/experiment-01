@@ -1,0 +1,49 @@
+name: Agent31 direct evolution item architecture
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-evolution-items.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: historical, cohort: diagnostic, blocks: '1:2917865652'}
+          - {group: mirror-a, cohort: fresh, blocks: '1:971275309 1:398712928'}
+          - {group: mirror-b, cohort: fresh, blocks: '1:3037500163 1:2785479143'}
+          - {group: dragons, cohort: fresh, blocks: '14:391792657 21:3025132850 32:3827694281'}
+          - {group: control, cohort: fresh, blocks: '3:163913749 6:2913470262'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-evolution-items.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native paired conversion
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+          COHORT: ${{ matrix.cohort }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent31-evolution-items-panel.cjs "$rank" "$seed" "$COHORT" "artifacts/evolution-items/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evolution-items-${{ matrix.group }}
+          path: artifacts/evolution-items
+          retention-days: 30
