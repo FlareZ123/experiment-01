@@ -1,0 +1,48 @@
+name: Agent31 first-attack denial redirect
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-first-attack-denial.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: diagnostic, cohort: diagnostic, blocks: '10:941815583 32:1642549835'}
+          - {group: rank10, cohort: fresh, blocks: '10:1891235019 10:2645938103 10:3891353765 10:739531846'}
+          - {group: rank32, cohort: fresh, blocks: '32:177413892 32:2794112370 32:3261954687 32:4183942016'}
+          - {group: negative-controls, cohort: fresh, blocks: '6:1328773459 24:2105676831 29:3058736421'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-first-attack-denial.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native paired first-attack denial
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+          COHORT: ${{ matrix.cohort }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent31-first-attack-denial-panel.cjs "$rank" "$seed" "$COHORT" "artifacts/first-attack-denial/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: first-attack-denial-${{ matrix.group }}
+          path: artifacts/first-attack-denial
+          retention-days: 30
