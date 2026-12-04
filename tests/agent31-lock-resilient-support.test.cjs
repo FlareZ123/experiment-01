@@ -1,0 +1,5 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {supportGoal,chooseKlara}=require('../simulation/twinleaf/2026-11/agent31-lock-resilient-support.cjs');
+test('Supporter supply only during visible Item lock and real shortage',()=>{const s={turn:5,itemLock:true,engineCount:1,benchCount:2,heldEnergy:0,activeShort:2,discardEnergy:1,discardMax:0,knownEnergy:2,totalEnergy:12,deckSize:30};assert.deepEqual(supportGoal(s),['Lady','Klara']);assert.deepEqual(supportGoal({...s,itemLock:false}),[]);assert.deepEqual(supportGoal({...s,heldEnergy:2}),[]);assert.deepEqual(supportGoal({...s,discardEnergy:2}),['Klara','Lady']);assert.deepEqual(supportGoal({...s,heldDraw:true}),['Klara']);});
+test('recover physical Energy and eligible evolution without category overflow',()=>{const e1={name:'Psychic Energy'},e2={name:'Psychic Energy'},v={fullName:'Shadow Rider Calyrex V CRE',attacks:[{}]},m={fullName:'Shadow Rider Calyrex VMAX CRE',attacks:[{}]};const x=chooseKlara([e1,e2,v,m],a=>a.length<=4,{hasV:true,freeBench:true});assert.deepEqual(x,[e1,e2,m,v]);});
