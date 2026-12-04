@@ -110,7 +110,8 @@ function installAurora(ai,seat,{deps=null}={}){
    const existing=own(p).filter(r=>full(r.x)===A);
    const h=get(p,A),search=!!get(p,'Fog Crystal')||!!get(p,'Mysterious Treasure')&&!!entryCost(cards(p.hand),need);
    const choices=[...existing];
-   if(!existing.length&&empty(s,p,field)>=0&&(h||!searched&&!p.cannotPlayItemCards&&search)&&!abilityBlocked(s,p,o,field,false))choices.push(null);
+   const knownA=existing.length+[...cards(p.hand),...cards(p.discard),...cards(p.lostzone)].filter(c=>c.fullName===A).length;
+   if(empty(s,p,field)>=0&&(h||knownA<2&&!searched&&!p.cannotPlayItemCards&&search)&&!abilityBlocked(s,p,o,field,false))choices.push(null);
    for(const r of choices){
     const isNew=!r,attached=r?energy(r.x):0;
     if(!canFund({already:attached,held:held(p),manual:manual(s,p),entry:isNew,need}))continue;
