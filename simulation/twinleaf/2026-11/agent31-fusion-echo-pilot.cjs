@@ -8,6 +8,8 @@ const MV='Mew V',MX='Mew VMAX',G='Genesect V',M='Meloetta',C="Lillie's Clefairy 
 const FSE='Fusion Strike Energy',DCE='Double Colorless Energy',P='Psychic Energy',DV='Dimension Valley',SF='Sky Field',ES="Elesa's Sparkle";
 const FS=new Set([MV,MX,G,M,O]);
 const isFSE=n=>n===FSE,psychic=n=>n===P||n==='Basic Psychic Energy';
+function canonicalAttack(n){return n==='Melodius Echo'?'Melodious Echo':n;}
+function nativeAttackName(attacks,wanted){return attacks.find(a=>canonicalAttack(a.name)===canonicalAttack(wanted))?.name??wanted;}
 function funding(names,stadium) {
   const temple=stadium==='Temple of Sinnoh';
   return {units:names.reduce((s,n)=>s+(n===DCE&&!temple?2:1),0),
@@ -30,6 +32,7 @@ function forecast({name,energies,stadium,boardFusionEnergy,bench,benchCount,targ
    out.push({attack,copy,damage:d,ko:d>=targetHP,prizes:d>=targetHP?targetPrizes:0,ignoreEffects});
  };
  if(name===M&&costOK(f,1,1,stadium))push('Melodious Echo',70*boardFusionEnergy);
+ if(name===G&&stadium!=='Temple of Sinnoh'&&f.fusion>=2&&f.units>=3)push('Techno Blast',210,{ruleBox:true});
  if(name===MX){
    if(costOK(f,0,2,stadium)){
      if(bench.includes(G))push('Cross Fusion Strike',210,{copy:'Techno Blast',ruleBox:true});
@@ -42,10 +45,10 @@ function forecast({name,energies,stadium,boardFusionEnergy,bench,benchCount,targ
  if(name===C&&costOK(f,1,1,stadium))push('Full Moon Rondo',20+20*benchCount,{ruleBox:true,fusionAttacker:false});
  return out.sort((a,b)=>b.prizes-a.prizes||b.damage-a.damage||Number(a.copy==='Techno Blast')-Number(b.copy==='Techno Blast'));
 }
-function installFusionEcho(ai,seat,{aggressive=true}={}){
+function installFusionEcho(ai,seat,{aggressive=true,repair=false}={}){
  const native=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
  const {PlayCardAction,PlayerType,SlotType}=native('game/store/actions/play-card-action');
- const {AttackAction,UseAbilityAction,RetreatAction}=native('game/store/actions/game-actions');
+ const {AttackAction,UseAbilityAction,RetreatAction,PassTurnAction}=native('game/store/actions/game-actions');
  const {ResolvePromptAction}=native('game/store/actions/resolve-prompt-action');
  const {ChooseCardsPrompt}=native('game/store/prompts/choose-cards-prompt');
  const {ChoosePokemonPrompt}=native('game/store/prompts/choose-pokemon-prompt');
@@ -75,14 +78,14 @@ function installFusionEcho(ai,seat,{aggressive=true}={}){
  const prizes=x=>/VMAX|Mega | & /.test(name(x))?3:/ VSTAR$| V$|-GX$| ex$|-EX$/.test(name(x))?2:1;
  const safe=(q,x,s)=>{try{return q.validate(x,s)===true}catch{return false}};
  const valid=(s,a)=>{try{return !!a&&ai.isValidAction(s,a)}catch{return false}};
- let turn=-1,pending=null,failed=new Set(),usedGenesect=new Set(),tablets=0,searches=0;
+ let turn=-1,pending=null,failed=new Set(),usedGenesect=new Set(),tablets=0,searches=0,supportSpent=false,knownNoFse=false;
  const emit=(s,a,why,extra={})=>{if(valid(s,a)){audit.push({turn:s.turn,why,...extra});return a;}};
  const play=(s,p,c,t,why)=>c&&emit(s,new PlayCardAction(id,cards(p.hand).indexOf(c),t),why,{card:c.fullName});
  const playN=(s,p,n,why,t=board)=>{if(failed.has(n))return;const c=get(p,n);if(!c)return;const a=play(s,p,c,t,why);if(!a)failed.add(n);return a;};
  const manual=(s,p)=>p.energyPlayedTurn<s.turn&&!p.cannotPlayEnergyCards;
- const support=(s,p)=>s.turn>1&&p.supporterTurn<s.turn&&!p.cannotPlaySupporterCards;
+ const support=(s,p)=>s.turn>1&&p.supporterTurn<s.turn&&!p.cannotPlaySupporterCards&&(!repair||!supportSpent);
  const stadiumPlayable=(s,p)=>p.stadiumPlayedTurn<s.turn&&!p.cannotPlayStadiumCards;
- const seenFusionAvailable=p=>4-fusionEnergy(p)-held(p,FSE)-cards(p.discard).filter(c=>c.name===FSE).length-cards(p.lostZone).filter(c=>c.name===FSE).length;
+ const seenFusionAvailable=p=>repair&&knownNoFse?0:4-fusionEnergy(p)-held(p,FSE)-cards(p.discard).filter(c=>c.name===FSE).length-cards(p.lostZone).filter(c=>c.name===FSE).length;
  const attachRank=(s,p,r)=>{
    const n=name(r.x),f=funding(en(r.x),st(s)),o=other(s,p),dragon=dragonBoard(o);
    if(n===M)return (f.psychic===0?150:0)+(costOK(f,1,1,st(s))?0:100)+(s.turn<=2?60:0)+(r.active?35:0)+(dragon?25:0);
@@ -102,9 +105,10 @@ function installFusionEcho(ai,seat,{aggressive=true}={}){
  }
  function attackRows(s,p,r,target,{added=[],stadium=st(s),tabletCount=tablets}={}){
    const o=other(s,p),c=pk(target);
-   const w=(c?.weakness??[]).find(w=>w.type===CardType.PSYCHIC);
-   const rs=(c?.resistance??[]).find(w=>w.type===CardType.PSYCHIC);
-   const weakness=target.noWeaknessNextTurn?1:fairy(s,p,target)?2:w?(w.value??2):1;
+   const type=repair?(pk(r.x)?.cardType?.[0]??CardType.PSYCHIC):CardType.PSYCHIC;
+   const w=(c?.weakness??[]).find(w=>w.type===type);
+   const rs=(c?.resistance??[]).find(w=>w.type===type);
+   const weakness=target.noWeaknessNextTurn?1:type===CardType.PSYCHIC&&fairy(s,p,target)?2:w?(w.value??2):1;
    const resistance=Math.abs(rs?.value??0);
    const safeguard=c?.fullName==='Mimikyu PAL'&&!target.noAbilities&&st(s)!=='Silent Lab';
    const bench=p.bench.filter(x=>occupied(x)&&x!==r.x).map(name);
@@ -166,9 +170,24 @@ function installFusionEcho(ai,seat,{aggressive=true}={}){
    }
    if(q instanceof ChooseAttackPrompt&&name(p.active)===MX){
      const plan=attackRows(s,p,rows(p)[0],other(s,p).active).filter(a=>a.copy);
-     for(const a of plan){for(const c of q.cards??[])for(const v of c.attacks??[]){if(v.name===a.copy&&q.validate(v)){
+     for(const a of plan){for(const c of q.cards??[])for(const v of c.attacks??[]){if((repair?canonicalAttack(v.name):v.name)===a.copy&&q.validate(v)){
        audit.push({turn:s.turn,why:'echo-copy',copy:v.name,projected:a.damage});return new ResolvePromptAction(q.id,v);
      }}}
+   }
+   if(repair&&pending?.kind==='mix'){
+     if(q instanceof AttachEnergyPrompt&&q.playerType!==PlayerType.TOP_PLAYER){
+       const rs=rows(p).filter(r=>FS.has(name(r.x))&&q.slots.includes(r.t.slot)).sort((a,b)=>attachRank(s,p,b)-attachRank(s,p,a));
+       const es=cards(q.cardList).filter(c=>c.name===FSE);
+       const pool=rs.flatMap(r=>es.map(c=>({to:r.t,card:c})));
+       const sel=chooseAssignments(pool,q.options,'to',a=>safe(q,a,s),pool.slice(0,1));
+       if(sel!==undefined){if(!es.length)knownNoFse=true;audit.push({turn:s.turn,why:'echo-mix-attach',size:sel?.length??0});return new ResolvePromptAction(q.id,sel);}
+     }
+     if(q instanceof ChooseCardsPrompt&&q.cards===p.deck){
+       const es=cards(q.cards).filter(c=>c.name===FSE);
+       if(!es.length)knownNoFse=true;
+       const sel=chooseList(q,s,es,1);
+       if(sel!==undefined&&sel.length)return new ResolvePromptAction(q.id,sel);
+     }
    }
    if(pending?.kind==='elesa'){
      if(q instanceof ChoosePokemonPrompt&&q.playerType!==PlayerType.TOP_PLAYER){
@@ -185,10 +204,12 @@ function installFusionEcho(ai,seat,{aggressive=true}={}){
        const opts={...q.options,differentTargets:true};
        const prefer=rs.slice(0,Math.min(2,es.length)).map((r,i)=>({to:r.t,card:es[i]}));
        const sel=chooseAssignments(pool,opts,'to',a=>safe(q,a,s),prefer);
-       if(sel!==undefined){audit.push({turn:s.turn,why:'echo-elesa-attach',size:sel?.length??0});return new ResolvePromptAction(q.id,sel);}
+       if(sel!==undefined){if(repair&&es.length===0)knownNoFse=true;audit.push({turn:s.turn,why:'echo-elesa-attach',size:sel?.length??0,eligible:es.length,targets:sel?.map(x=>x.to)??[]});return new ResolvePromptAction(q.id,sel);}
      }
      if(q instanceof ChooseCardsPrompt&&q.cards===p.deck){
-       const sel=chooseList(q,s,cards(q.cards).filter(c=>c.name===FSE),2);
+       const es=cards(q.cards).filter(c=>c.name===FSE);
+       if(repair&&es.length===0)knownNoFse=true;
+       const sel=chooseList(q,s,es,2);
        if(sel!==undefined)return new ResolvePromptAction(q.id,sel);
      }
    }
@@ -238,9 +259,10 @@ function installFusionEcho(ai,seat,{aggressive=true}={}){
    if(!c||i<0)return;
    return play(s,p,c,tgt(SlotType.BENCH,i),'echo-deploy');
  }
+ function attackAction(p,plan){return new AttackAction(id,repair?nativeAttackName(pk(p.active)?.attacks??[],plan.attack):plan.attack);}
  function doAttack(s,p,plan){
    if(!plan||s.turn<=1)return;
-   return emit(s,new AttackAction(id,plan.attack),'echo-attack',{attack:plan.attack,copy:plan.copy,projected:plan.damage,projectedKO:plan.ko});
+   return emit(s,attackAction(p,plan),'echo-attack',{attack:plan.attack,copy:plan.copy,projected:plan.damage,projectedKO:plan.ko});
  }
  function tryGust(s,p,rs,cur){
    if(!aggressive||s.turn<=1)return;
@@ -268,7 +290,8 @@ function installFusionEcho(ai,seat,{aggressive=true}={}){
  function plan(s,p){
    const o=other(s,p),rs=rows(p),ar=rs[0],dragon=dragonBoard(o);
    if(!ar||!occupied(o.active))return;
-   const cur=attackRows(s,p,ar,o.active)[0],canAttack=s.turn>1;
+   const candidates=attackRows(s,p,ar,o.active),canAttack=s.turn>1;
+   const cur=repair&&canAttack?candidates.find(a=>valid(s,attackAction(p,a))):candidates[0];
    // Preserve the immediate known knockout before spending more resources.
    if(canAttack&&cur?.ko&&!(name(ar.x)===MV&&!p.bench.some(occupied))){
      if(cur.prizes<(p.getPrizeLeft?.()??6)){const g=tryGust(s,p,rs,cur);if(g)return g;}
@@ -295,7 +318,7 @@ function installFusionEcho(ai,seat,{aggressive=true}={}){
    if(free(p)>=0&&count(p,G)<3&&get(p,G)&&(!dragon||has(p,C)||p.bench.filter(x=>!occupied(x)).length>=2)){
      const a=deploy(s,p,G);if(a)return a;
    }
-   if(free(p)>=0&&get(p,SF)&&stadiumPlayable(s,p)&&st(s)!==SF&&st(s)!==DV&&fusionCount<5&&p.bench.filter(occupied).length>=4){
+   if((repair||free(p)>=0)&&get(p,SF)&&stadiumPlayable(s,p)&&st(s)!==SF&&st(s)!==DV&&fusionCount<5&&p.bench.filter(occupied).length>=4){
      const a=playN(s,p,SF,'echo-expand-engine');if(a)return a;
    }
    // Restore Special Energy's printed provision or remove stadium ability
@@ -323,7 +346,7 @@ function installFusionEcho(ai,seat,{aggressive=true}={}){
        if(name(r.x)===G&&e.name===FSE&&name(o.active)==='Iron Thorns ex'&&!en(r.x).includes(FSE))score+=120;
        if(name(r.x)===C&&e.name===P&&dragon)score+=35;
        if(e.name===FSE&&name(r.x)!==M&&name(r.x)!==G&&held(p,ES)&&s.turn<=2)score-=50;
-       if(name(r.x)===G&&e.name!==FSE)score=-100;
+       if(name(r.x)===G&&e.name!==FSE&&(!repair||funding(en(r.x),st(s)).fusion<2))score=-100;
        if(score>0)options.push({r,e,score});
      }
      options.sort((a,b)=>b.score-a.score);
@@ -331,7 +354,7 @@ function installFusionEcho(ai,seat,{aggressive=true}={}){
    }
    const remaining=seenFusionAvailable(p);
    if(!p.cannotPlayItemCards&&cards(p.discard).filter(c=>c.name===FSE).length>=2&&fusionEnergy(p)<3){
-     const a=playN(s,p,'Special Charge','echo-recycle-fusion');if(a){pending={kind:'charge'};return a;}
+     const a=playN(s,p,'Special Charge','echo-recycle-fusion');if(a){if(repair)knownNoFse=false;pending={kind:'charge'};return a;}
    }
    if(support(s,p)&&fusionCount>=2&&remaining>0&&fusionEnergy(p)<4){
      const a=playN(s,p,ES,'echo-elesa');if(a){pending={kind:'elesa'};return a;}
@@ -372,6 +395,17 @@ function installFusionEcho(ai,seat,{aggressive=true}={}){
      for(const q of bench){const a=emit(s,new RetreatAction(id,q.r.t.index),'echo-pivot-ko',{target:name(q.r.x),projected:q.a.damage});if(a)return a;}
    }
    const gust=tryGust(s,p,rs,cur);if(gust)return gust;
+   if(repair&&canAttack&&!cur?.ko&&p.retreatedTurn!==s.turn){
+     // If the Active is underfunded or Techno Blast cooldown blocks it,
+     // a legal pivot into a meaningful attack is preferable to a pass.
+     const q=rs.filter(r=>!r.active).map(r=>({r,a:attackRows(s,p,r,o.active)[0]}))
+       .filter(x=>x.a&&x.a.damage>=70&&x.a.damage>(cur?.damage??0))
+       .sort((a,b)=>b.a.damage-a.a.damage)[0];
+     if(q){const a=emit(s,new RetreatAction(id,q.r.t.index),'echo-pivot-pressure',{target:name(q.r.x),projected:q.a.damage});if(a)return a;}
+   }
+   if(repair&&canAttack&&name(ar.x)===MV&&!cur?.ko&&seenFusionAvailable(p)>0&&s.turn<=5&&funding(en(ar.x),st(s)).psychic>=1){
+     const a=emit(s,new AttackAction(id,'Energy Mix'),'echo-energy-mix');if(a){pending={kind:'mix'};return a;}
+   }
    if(canAttack&&cur&&cur.damage>=70&&!(name(ar.x)===MV&&!p.bench.some(occupied))){
      const a=doAttack(s,p,cur);if(a)return a;
    }
@@ -379,9 +413,11 @@ function installFusionEcho(ai,seat,{aggressive=true}={}){
  // Keep the generic policy as fallback, but do not let an inert off-axis
  // basic consume the last space before a known needed Fusion/Dragon role.
  for(const t of ai.tactics??[]){
-   if(t.constructor.name!=='PlayBasicTactic'||!t.useTactic)continue;
+   if(!t.useTactic||(!repair&&t.constructor.name!=='PlayBasicTactic'))continue;
    const prev=t.useTactic.bind(t);
    t.useTactic=function(s,p){const a=prev(s,p),c=cards(p.hand)[a?.handIndex];if(!a||!c)return a;
+     if(repair&&p.id===id&&supportSpent&&a.constructor.name==='PlayCardAction'&&c.trainerType===TrainerType.SUPPORTER)return undefined;
+     if(t.constructor.name!=='PlayBasicTactic')return a;
      const slots=p.bench.filter(x=>!occupied(x)&&cards(x).length===0).length;
      if(slots===1&&c.name===L&&(!has(p,G)||!has(p,MV)&&!count(p,MX)||dragonBoard(other(s,p))&&!has(p,C)))return undefined;
      return a;
@@ -389,13 +425,22 @@ function installFusionEcho(ai,seat,{aggressive=true}={}){
  }
  ai.decodeNextAction=function(s){
    const p=s.players.find(x=>x.id===id);if(!p)return old(s);
-   if(turn!==s.turn){turn=s.turn;pending=null;failed=new Set();usedGenesect=new Set();tablets=0;searches=0;}
+   if(turn!==s.turn){turn=s.turn;pending=null;failed=new Set();usedGenesect=new Set();tablets=0;searches=0;supportSpent=false;}
    const q=s.prompts.find(x=>x.playerId===id&&x.result===undefined);
    if(q)return choose(s,p,q)||old(s);
    if(s.prompts.some(x=>x.result===undefined)||s.phase!==GamePhase.PLAYER_TURN||s.players[s.activePlayer]?.id!==id)return old(s);
    pending=null;
-   return plan(s,p)||old(s);
+   const a=plan(s,p)||old(s);
+   if(repair&&a?.constructor.name==='PlayCardAction'){
+     const c=cards(p.hand)[a.handIndex];
+     if(c?.trainerType===TrainerType.SUPPORTER){
+       if(supportSpent){audit.push({turn:s.turn,why:'echo-block-second-supporter',card:c.name});return new PassTurnAction(id);}
+       supportSpent=true;
+     }
+     if(c?.name==='Special Charge'||c?.name==='Iono')knownNoFse=false;
+   }
+   return a;
  };
  return audit;
 }
-module.exports={funding,costOK,damageAfter,forecast,installFusionEcho};
+module.exports={funding,costOK,damageAfter,forecast,canonicalAttack,nativeAttackName,installFusionEcho};
