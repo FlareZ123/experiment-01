@@ -1,0 +1,49 @@
+name: Agent31 stranded engine conversion
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-stranded-engine.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: historical, cohort: diagnostic, blocks: '1:1186910324'}
+          - {group: mirror-a, cohort: fresh, blocks: '1:2930847152 1:806142993'}
+          - {group: mirror-b, cohort: fresh, blocks: '1:1917658312 1:3900245817'}
+          - {group: dragons, cohort: fresh, blocks: '14:850294716 21:2731456092 32:1937460215'}
+          - {group: control, cohort: fresh, blocks: '6:3476290811 29:1096432872'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-stranded-engine.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native paired conversion
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+          COHORT: ${{ matrix.cohort }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent31-stranded-engine-panel.cjs "$rank" "$seed" "$COHORT" "artifacts/stranded-engine/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stranded-engine-${{ matrix.group }}
+          path: artifacts/stranded-engine
+          retention-days: 30
