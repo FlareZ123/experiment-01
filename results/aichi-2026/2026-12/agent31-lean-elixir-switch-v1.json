@@ -1,0 +1,344 @@
+{
+  "rank": 0,
+  "player": "Agent 31 development candidate",
+  "archetype": "Shadow Rider direct acceleration",
+  "category_counts": {
+    "Pokémon": 17,
+    "Trainer": 31,
+    "Energy": 12
+  },
+  "cards": [
+    {
+      "category": "Pokémon",
+      "count": 4,
+      "name": "Shadow Rider Calyrex V",
+      "printing": {
+        "set": "CRE",
+        "number": "74",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 4,
+      "name": "Shadow Rider Calyrex VMAX",
+      "printing": {
+        "set": "CRE",
+        "number": "75",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Lillie's Clefairy ex",
+      "printing": {
+        "set": "JTG",
+        "number": "56",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Tapu Lele-GX",
+      "printing": {
+        "set": "GRI",
+        "number": "60",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Latias ex",
+      "printing": {
+        "set": "SSP",
+        "number": "76",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Girafarig",
+      "printing": {
+        "set": "LOT",
+        "number": "94",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Marshadow",
+      "printing": {
+        "set": "UNB",
+        "number": "81",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 3,
+      "name": "Lillie's Determination",
+      "printing": {
+        "set": "MEG",
+        "number": "119",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Iono",
+      "printing": {
+        "set": "PAL",
+        "number": "185",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Raihan",
+      "printing": {
+        "set": "EVS",
+        "number": "152",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Penny",
+      "printing": {
+        "set": "SVI",
+        "number": "183",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Guzma",
+      "printing": {
+        "set": "BUS",
+        "number": "115",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Mysterious Treasure",
+      "printing": {
+        "set": "FLI",
+        "number": "113",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 4,
+      "name": "Fog Crystal",
+      "printing": {
+        "set": "CRE",
+        "number": "140",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "VS Seeker",
+      "printing": {
+        "set": "PHF",
+        "number": "109",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Hisuian Heavy Ball",
+      "printing": {
+        "set": "ASR",
+        "number": "146",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Field Blower",
+      "printing": {
+        "set": "GRI",
+        "number": "125",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Night Stretcher",
+      "printing": {
+        "set": "ASC",
+        "number": "196",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Prime Catcher",
+      "printing": {
+        "set": "TEF",
+        "number": "157",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Float Stone",
+      "printing": {
+        "set": "BKT",
+        "number": "137",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Forest Seal Stone",
+      "printing": {
+        "set": "SIT",
+        "number": "156",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Sky Field",
+      "printing": {
+        "set": "ROS",
+        "number": "89",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Dimension Valley",
+      "printing": {
+        "set": "PHF",
+        "number": "93",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Energy",
+      "count": 12,
+      "name": "Psychic Energy",
+      "printing": {
+        "set": "CRE",
+        "number": "232",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Stealthy Hood",
+      "printing": {
+        "set": "UNB",
+        "number": "186",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Arven",
+      "printing": {
+        "set": "SVI",
+        "number": "166",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Wobbuffet",
+      "printing": {
+        "set": "PHF",
+        "number": "36",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Temple of Sinnoh",
+      "printing": {
+        "set": "ASR",
+        "number": "155",
+        "language": "en"
+      }
+    },
+    {
+      "name": "Mimikyu",
+      "count": 2,
+      "category": "Pokémon",
+      "printing": {
+        "set": "PAL",
+        "number": "97",
+        "language": "en"
+      }
+    },
+    {
+      "name": "Supereffective Glasses",
+      "category": "Trainer",
+      "count": 1,
+      "printing": {
+        "set": "ASR",
+        "number": "152",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "name": "Max Elixir",
+      "count": 2,
+      "printing": {
+        "set": "BKP",
+        "number": "102",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "name": "Energy Switch",
+      "count": 1,
+      "printing": {
+        "set": "FST",
+        "number": "237",
+        "language": "en"
+      }
+    }
+  ],
+  "label": "agent31-lean-elixir-switch-v1",
+  "researchStatus": "Experimental fixed English 60; not qualified",
+  "parents": [
+    "results/aichi-2026/2026-12/agent31-lean-glasses-v1.json"
+  ],
+  "deltasFromParent": [
+    "-1 Mysterious Treasure",
+    "-1 Silent Lab",
+    "-1 Boss's Orders",
+    "+2 Max Elixir BKP 102",
+    "+1 Energy Switch FST 237"
+  ]
+}

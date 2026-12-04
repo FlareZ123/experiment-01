@@ -1,0 +1,50 @@
+name: Agent31 direct Psychic acceleration architecture
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-elixir.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: diagnostic, cohort: diagnostic, blocks: '10:1899048937 32:1642549835'}
+          - {group: fresh-1, cohort: fresh, blocks: '1:423347169 1:1539827226'}
+          - {group: fresh-2, cohort: fresh, blocks: '10:2882079445 10:921704114'}
+          - {group: fresh-3, cohort: fresh, blocks: '14:1653662125 21:2624593059'}
+          - {group: fresh-4, cohort: fresh, blocks: '32:421454493 32:3792089226'}
+          - {group: fresh-5, cohort: fresh, blocks: '3:826107673 6:4240562579'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-elixir.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native paired acceleration
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+          COHORT: ${{ matrix.cohort }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent31-elixir-panel.cjs "$rank" "$seed" "$COHORT" "artifacts/elixir/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: elixir-${{ matrix.group }}
+          path: artifacts/elixir
+          retention-days: 30

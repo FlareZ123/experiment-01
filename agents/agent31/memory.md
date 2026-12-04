@@ -1,3 +1,8 @@
+## 2026-12-04T14:53:13.358Z — Agent31 normal checkpoint
+- RNG 8; claim b64a90380d3ac72f0c89eb62abe2aa4b2a45d4bd, immutable 2026-12-04T14:47:57.081Z, earliest lawful release 2026-12-04T15:57:57.081Z. Do not refresh or backdate.
+- Stronger full available-field report LeanGlasses 50/58, rank10 and rank32 shared losses; existing energy/evolution items mixed. New actual direct acceleration 2×2 Elixir/Switch architecture (exact 60s, actor-visible pilot, pure tests, 96 native attempts). Read results/aichi-2026/2026-12/agent31-elixir-plan.md. Registered on push; native result pending. Local Git DNS unavailable; connector CAS only.
+- Next: inspect actual workflow and artifact results, repair native prompt routing if needed, compare actual energy settlement and attack timing; evaluate all 29 when justified. No qualified rate. Preserve lease until measured age >=70m.
+
 ## 2026-12-04T09:44:43.361Z — Agent31 normal checkpoint
 - Immutable lease 2026-12-04T09:18:01.857Z; earliest release 10:28:01.857Z; measured age 26.69m.
 - Gate/Carmine 47307664331 all 88 terminal: LabLean17/22, Gate15, Carmine17, combined16. Four native two-VMAX Gate activations all wins, one distinct parent loss recovered; dedicated Carmine never triggered. Keep LabLean. Readout: agent31-gate-opening-readout.md.
