@@ -1,0 +1,44 @@
+name: Agent31 selected shared-loss native traces
+on:
+  push:
+    paths:
+      - .github/workflows/agent31-common-loss.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trace:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [0,1,2,3]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Selected traces
+        shell: bash
+        run: |
+          set -e
+          for i in $(seq 0 6); do
+            if [ $((i%4)) = ${{ matrix.group }} ]; then
+              node simulation/twinleaf/2026-12/agent31-common-loss-panel.cjs "$i" "artifacts/common-loss/$i"
+            fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: common-loss-${{ matrix.group }}
+          path: |
+            artifacts/common-loss/**/registration.json
+            artifacts/common-loss/**/*.game.json
+            artifacts/common-loss/**/*.trace.json.gz
+          retention-days: 30
