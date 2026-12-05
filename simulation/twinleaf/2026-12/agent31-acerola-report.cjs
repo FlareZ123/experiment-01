@@ -8,7 +8,7 @@ const keys=new Set(),ranks={},totals={},pairs={};
 for(const r of rows){
  const key=[r.rank,r.seed,r.seat,r.arm].join('/');if(keys.has(key))throw Error('duplicate '+key);keys.add(key);
  for(const g of [(ranks[r.rank]??={})[r.arm]??=( {win:0,loss:0,unresolved:0,other:0,plays:0,cards:0}),totals[r.arm]??={win:0,loss:0,unresolved:0,other:0,plays:0,cards:0}]){
-  g[status(r)]++;g.plays+=r.acerolaAudit.filter(a=>a.why==='acerola-denial-intent').length;g.cards+=r.acerolaAudit.filter(a=>a.why==='horror-fund'||a.why==='horror-pivot').length;
+  g[status(r)]++;g.plays+=r.acerolaAudit.filter(a=>a.why==='acerola-denial-intent').length;g.cards+=r.acerolaAudit.filter(a=>a.why==='acerola-bounce-target'||a.why==='acerola-replacement').length;
  }
 }
 const ix=new Map(rows.map(r=>[[r.rank,r.seed,r.seat,r.arm].join('/'),r]));

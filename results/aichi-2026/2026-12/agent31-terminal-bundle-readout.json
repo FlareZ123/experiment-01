@@ -1,0 +1,112 @@
+{
+  "run": 47553753294,
+  "expected": 64,
+  "actual": 64,
+  "totals": {
+    "diagnostic": {
+      "labLean": {
+        "loss": 7,
+        "win": 9
+      },
+      "leanTerminalBundle": {
+        "loss": 7,
+        "win": 9
+      }
+    },
+    "fresh": {
+      "labLean": {
+        "win": 11,
+        "loss": 5
+      },
+      "leanTerminalBundle": {
+        "win": 11,
+        "loss": 5
+      }
+    }
+  },
+  "pairs": {
+    "diagnostic": {
+      "loss->loss": 7,
+      "win->win": 9
+    },
+    "fresh": {
+      "win->win": 11,
+      "loss->loss": 5
+    }
+  },
+  "byRank": {
+    "1": {
+      "labLean": {
+        "win": 1,
+        "loss": 1
+      },
+      "leanTerminalBundle": {
+        "win": 1,
+        "loss": 1
+      }
+    },
+    "2": {
+      "labLean": {
+        "win": 2
+      },
+      "leanTerminalBundle": {
+        "win": 2
+      }
+    },
+    "10": {
+      "labLean": {
+        "loss": 2,
+        "win": 4
+      },
+      "leanTerminalBundle": {
+        "loss": 2,
+        "win": 4
+      }
+    },
+    "21": {
+      "labLean": {
+        "loss": 2,
+        "win": 4
+      },
+      "leanTerminalBundle": {
+        "loss": 2,
+        "win": 4
+      }
+    },
+    "22": {
+      "labLean": {
+        "win": 2
+      },
+      "leanTerminalBundle": {
+        "win": 2
+      }
+    },
+    "30": {
+      "labLean": {
+        "loss": 4,
+        "win": 4
+      },
+      "leanTerminalBundle": {
+        "loss": 4,
+        "win": 4
+      }
+    },
+    "32": {
+      "labLean": {
+        "win": 3,
+        "loss": 3
+      },
+      "leanTerminalBundle": {
+        "win": 3,
+        "loss": 3
+      }
+    }
+  },
+  "audit": {
+    "bundle-attack": 8,
+    "bundle-retreat": 1,
+    "bundle-gust": 2,
+    "bundle-gust-choice": 2,
+    "bundle-switch-choice": 1
+  }
+}
