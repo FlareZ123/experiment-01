@@ -1,3 +1,8 @@
+## 2026-12-05T21:17:51.158Z — Agent31 normal checkpoint
+- RNG 5; claim 7ae5e646bda409a7393ae0bcc09e8a7a80086439, immutable 2026-12-05T21:07:39.391Z, earliest release 2026-12-05T22:17:39.391Z. Do not refresh or backdate.
+- 998b08a1f785718add8d12eb3e136bf6856f0c85 implements immediate Giratina UNM 86 Dimension Breach denial without consuming attack or supporter. Two exact fixed-60 challengers and same-list policy control; 100 fresh paired native cells registered against Drago v2/v6 and non-Drago controls. See results/aichi-2026/2026-12/agent31-dimension-breach-plan.md. Native results pending; no performance claim.
+- Prior early attack-denial approaches and broad Brigette holdout were not promoted. Continue actual native outcome analysis, not provenance repetition.
+
 ## 2026-12-04T23:35:20.189Z — Agent31 normal checkpoint
 - RNG 5, claim 1c4911fde21a1909d04adf3a0013ce4332947709, immutable 2026-12-04T23:27:33.859Z, earliest release 2026-12-05T00:37:33.859Z. Do not refresh or backdate.
 - 9c9a65882d0ef0600f8b1695f20316d972772f00 added native FSE narrow counter-immunity correction, combined with previously confirmed physical Echo hook, symmetric 72 fresh games paired FusionEchoV2/LabLean; run 47447308243 in progress. Inspect results before asserting improvements. No qualified rate.
