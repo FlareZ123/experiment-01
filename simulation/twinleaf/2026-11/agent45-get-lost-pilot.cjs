@@ -73,7 +73,7 @@ function installGetLostPilot(ai,seat,{aggressive=false}={}){
   const {StateUtils}=engine('game/store/state-utils');
   const id=seat===0?101:202,old=ai.decodeNextAction.bind(ai),audit=[];
   const target=(slot,index=0)=>({player:PlayerType.BOTTOM_PLAYER,slot,index});
-  let turn=-1,tried=new Set(),pending=false;
+  let turn=-1,tried=new Set(),pending=false,pendingFog=false;
   const valid=(s,a)=>{try{return !!a&&ai.isValidAction(s,a)}catch{return false}};
   const get=(p,n)=>cards(p.hand).find(c=>c.fullName===n||c.name===n);
   const ownGX=p=>!!(p.usedGX||p.gxUsed||p.usedGx);
@@ -89,7 +89,7 @@ function installGetLostPilot(ai,seat,{aggressive=false}={}){
   }
   function root(s,p,o,a){
     const typ=a?.constructor?.name,attack=a?.name??a?.attackName,plan=cut(p,o),act=pc(p.active),g=act?.fullName===GIR;
-    if(!plan||plan.score<100)return a;
+    if(s.turn<=1||!plan||plan.score<100)return a;
     if(g&&getLostThreshold({score:plan.score,oldType:typ,oldAttack:attack,opponentHP:hp(o.active),activeGirafarig:true})){
       if(typ==='AttackAction'&&attack==='Get Lost'){pending=true;return a;}
       const b=emit(s,new AttackAction(id,'Get Lost'),'get-lost-denial',plan);if(b){pending=true;return b;}
@@ -104,15 +104,20 @@ function installGetLostPilot(ai,seat,{aggressive=false}={}){
     // is actually spent on the retreat.
     const wall=act?.fullName===WALL;
     if(!g&&(typ==='PassTurnAction'||aggressive&&wall&&typ==='AttackAction'&&attack==='Ghost Eye'&&hp(o.active)>70)&&plan.score>=200&&cards(p.active.energies).length===0&&!tried.has('pivot')){
-      const gir=p.bench.findIndex(x=>pc(x)?.fullName===GIR);
-      if(gir>=0){tried.add('pivot');const b=emit(s,new RetreatAction(id,gir),'get-lost-pivot',plan);if(b)return b;}
-      // For a held Basic, require a visible free-retreat provider and a
-      // nonfull bench, not hypothetical future search or energy attachment.
       const stadium=StateUtils.getStadiumCard(s)?.name??'';
+      const need=stadium==='Dimension Valley'?0:stadium==='Wondrous Labyrinth Prism Star'?2:1;
+      const attachPossible=!p.cannotPlayEnergyCards&&p.energyPlayedTurn!==s.turn&&cards(p.hand).some(c=>/Psychic Energy$/.test(c.name));
+      const gir=p.bench.findIndex(x=>pc(x)?.fullName===GIR);
+      if(gir>=0&&cards(p.bench[gir].energies).length+Number(attachPossible)>=need){tried.add('pivot');const b=emit(s,new RetreatAction(id,gir),'get-lost-pivot',plan);if(b)return b;}
+      // For a held or searchable Basic, require a visible free-retreat
+      // provider, real payment capacity, and a nonfull bench.
       const freeProvider=cards(p.active.tools).some(c=>c.name==='Float Stone')||rows(p).some(x=>pc(x).name==='Latias ex')&&act?.stage===Stage.BASIC&&!['Silent Lab','Path to the Peak','Power Plant'].includes(stadium)&&!['Iron Thorns ex','Galarian Weezing','Klefki'].includes(pc(o.active)?.name);
       const c=get(p,GIR),i=p.bench.findIndex(x=>!pc(x)&&cards(x).length===0);
-      if(aggressive&&c&&i>=0&&freeProvider&&!tried.has('bench')){
+      if(aggressive&&c&&i>=0&&freeProvider&&Number(attachPossible)>=need&&!tried.has('bench')){
         tried.add('bench');const b=emit(s,new PlayCardAction(id,p.hand.cards.indexOf(c),target(SlotType.BENCH,i)),'get-lost-stage-held',plan);if(b)return b;
+      }
+      if(aggressive&&!c&&gir<0&&i>=0&&freeProvider&&Number(attachPossible)>=need&&!p.cannotPlayItemCards&&!tried.has('fog')&&![...cards(p.discard),...cards(p.lostzone)].some(c=>c.fullName===GIR)){
+        const fog=get(p,'Fog Crystal');tried.add('fog');if(fog){const b=emit(s,new PlayCardAction(id,p.hand.cards.indexOf(fog),target(SlotType.BOARD)),'get-lost-fog-access',plan);if(b){pendingFog=true;return b;}}
       }
     }
     if(g&&typ==='AttackAction'&&attack==='Get Lost')pending=true;
@@ -120,9 +125,13 @@ function installGetLostPilot(ai,seat,{aggressive=false}={}){
   }
   ai.decodeNextAction=function(s){
     const p=s.players.find(x=>x.id===id),o=s.players.find(x=>x.id!==id);if(!p||!o)return old(s);
-    if(s.turn!==turn){turn=s.turn;tried=new Set();pending=false;}
+    if(s.turn!==turn){turn=s.turn;tried=new Set();pending=false;pendingFog=false;}
     const q=s.prompts.find(x=>x.playerId===id&&x.result===undefined);
     if(q){
+      if(pendingFog&&q instanceof ChooseCardsPrompt&&q.message===GameMessage.CHOOSE_CARD_TO_HAND&&q.cards===p.deck){
+        const c=cards(q.cards).find(c=>c.fullName===GIR&&q.validate([c],s))??cards(q.cards).find(c=>/Psychic Energy$/.test(c.name)&&q.validate([c],s));
+        const chosen=c?[c]:[];if(q.validate(chosen,s)){pendingFog=false;audit.push({turn:s.turn,why:'get-lost-fog-search',selected:chosen.map(c=>c.fullName)});return new ResolvePromptAction(q.id,chosen);}
+      }
       // An actual exact-printing Get Lost root (own policy or fallback) is
       // the sole authority to inspect this public opponent discard prompt.
       if(pending&&pc(p.active)?.fullName===GIR&&q instanceof ChooseCardsPrompt&&q.message===GameMessage.CHOOSE_CARD_TO_DISCARD&&q.cards===o.discard){
@@ -132,7 +141,7 @@ function installGetLostPilot(ai,seat,{aggressive=false}={}){
       return old(s);
     }
     if(s.prompts.some(x=>x.result===undefined)||s.phase!==GamePhase.PLAYER_TURN||s.players[s.activePlayer]?.id!==id)return old(s);
-    pending=false;const a=old(s);
+    pending=false;pendingFog=false;const a=old(s);
     if(pc(p.active)?.fullName===GIR&&a?.constructor?.name==='AttackAction'&&(a.name??a.attackName)==='Get Lost')pending=true;
     return root(s,p,o,a);
   };
