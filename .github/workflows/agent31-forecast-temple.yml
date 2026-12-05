@@ -1,0 +1,45 @@
+name: Agent31 anticipatory Temple denial
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-forecast-temple.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {cohort: diagnostic, rank: 10}
+          - {cohort: fresh, rank: 10}
+          - {cohort: fresh, rank: 32}
+          - {cohort: fresh, rank: 14}
+          - {cohort: fresh, rank: 20}
+          - {cohort: control, rank: 24}
+          - {cohort: control, rank: 29}
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/agent31-forecast-temple.test.cjs
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - env:
+          COHORT: ${{ matrix.cohort }}
+          RANK: ${{ matrix.rank }}
+        run: node simulation/twinleaf/2026-11/agent31-forecast-temple-panel.cjs "$COHORT" "$RANK" "artifacts/forecast/$COHORT-$RANK"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forecast-${{ matrix.cohort }}-${{ matrix.rank }}
+          path: artifacts/forecast
+          retention-days: 30
