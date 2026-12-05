@@ -1,0 +1,61 @@
+name: Agent31 first-attack denial against Regidrago v5
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-first-attack-v5.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - {cohort: development, rank: 10}
+          - {cohort: development, rank: 32}
+          - {cohort: validation, rank: 10}
+          - {cohort: validation, rank: 32}
+          - {cohort: control, rank: 24}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-first-attack-denial.test.cjs tests/agent31-first-attack-v5.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Paired native first-attack policy
+        env:
+          COHORT: ${{ matrix.cohort }}
+          RANK: ${{ matrix.rank }}
+        run: node simulation/twinleaf/2026-12/agent31-first-attack-v5-panel.cjs "$COHORT" "$RANK" "artifacts/first-attack-v5/$COHORT-$RANK"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: first-attack-v5-${{ matrix.cohort }}-${{ matrix.rank }}
+          path: artifacts/first-attack-v5
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: panel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: first-attack-v5-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-first-attack-v5-report.cjs collected first-attack-v5-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: first-attack-v5-readout
+          path: first-attack-v5-readout.json
+          retention-days: 30
