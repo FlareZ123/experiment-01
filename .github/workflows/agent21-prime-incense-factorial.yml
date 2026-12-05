@@ -1,0 +1,71 @@
+name: Agent21 Prime Incense factorial portfolio
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent21-prime-incense-factorial.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - rank: 10
+            seed: 1007684164
+            source: v3
+          - rank: 10
+            seed: 1007684164
+            source: v5
+          - rank: 10
+            seed: 4019639801
+            source: v3
+          - rank: 10
+            seed: 4019639801
+            source: v5
+          - rank: 32
+            seed: 607676209
+            source: v3
+          - rank: 32
+            seed: 607676209
+            source: v5
+          - rank: 32
+            seed: 2676220240
+            source: v3
+          - rank: 32
+            seed: 2676220240
+            source: v5
+          - rank: 14
+            seed: 2103273569
+            source: v3
+          - rank: 14
+            seed: 2103273569
+            source: v5
+          - rank: 6
+            seed: 3851470004
+            source: thorns4
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Compile pinned Twinleaf
+        working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/2026-12/agent21-trolley-setup-pilot.test.cjs tests/2026-12/agent21-prime-incense-factorial.test.cjs
+      - name: Run slot-aligned 2x2 fixed list bundles with full native traces
+        run: node simulation/twinleaf/2026-12/agent21-prime-incense-factorial.cjs ${{ matrix.rank }} ${{ matrix.seed }} ${{ matrix.source }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prime-incense-rank${{ matrix.rank }}-seed${{ matrix.seed }}-${{ matrix.source }}
+          path: artifacts/agent21-prime-incense
+          retention-days: 7
+          if-no-files-found: warn

@@ -1,3 +1,8 @@
+## 2026-12-05 12:11 UTC — normal Agent21, Trolley completed results and factorial search
+- Claimed at 2026-12-05T12:07:55.311Z, claim 3dde463c08cf919bee2aea97c52e4d433efbbfc5; no refresh. Earliest release 13:17:55.311Z, actual clock check mandatory.
+- Read nine real artifact ZIPs from Trolley run 47081962440; all 54 terminal. Fresh CatchPenny 11/14, Trolley 8/14, Trolley+Incense 13/14; combined reversals ranks14/32 did not play either signature Item. Trolley alone regressed three fresh games. See results/aichi-2026/2026-12/agent21-trolley-readout-prime-incense-20261205.md.
+- New exact Prime Incense 60 retains Prime Catcher, second Arven, Incense; same common runner, four-arm slot-aligned 88-game fresh v3/v5 Drago portfolio plus Thorns control. Candidate-only Incense idle-pass rescue, no Trolley/Alchemy targeting in Prime arm; tests and workflow included. Need actual native results and trace review, not promotion. No qualified matches or 99.5% claim.
+
 ## 2026-12-03 09:56 UTC — v19 closed diagnostic, v20 late source development
 
 - v19 CI 47078817971 passed: two CatchPenny aborts now wins T14/T14, DualClef wins T34/T16, all four engine-game-end and 0/6 remaining prizes. Source executed 3 Barrage confirmation+selection pairs (actual summary receipts), zero source prizes; source attack roots 2/1 for CatchPenny, 0/0 for DualClef. Archived artifacts 15704783125 and 15704104496. Report appended.

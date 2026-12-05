@@ -36,7 +36,13 @@ function chooseTargets(ordered,authorized,limit,validate){
  }
  return validate(selected)?selected:null;
 }
-function installTrolleySetup(ai,seat){
+function arvenItemOrder({trolleyEnabled=true,needsEvolution=false}={}){
+ return [...(trolleyEnabled?['Precious Trolley']:[]),...(needsEvolution?['Evolution Incense']:[]),'Fog Crystal','Mysterious Treasure'];
+}
+function shouldTryIncenseArven({trolleyEnabled,needsEvolution,itemBlocked,heldArven,heldIncense,spentIncense,ending}){
+ return !trolleyEnabled&&needsEvolution&&!itemBlocked&&heldArven&&!heldIncense&&!spentIncense&&ending;
+}
+function installTrolleySetup(ai,seat,{trolleyEnabled=true}={}){
  const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
  const {UseAbilityAction}=engine('game/store/actions/game-actions');
  const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -101,10 +107,10 @@ function installTrolleySetup(ai,seat){
    return;
   }
   if(pending==='arven'&&q.message===GameMessage.CHOOSE_ONE_ITEM_AND_ONE_TOOL_TO_HAND){
-   const info=statePlan(s,p),xs=cards(q.cards),names=['Precious Trolley',...(needEvolution(s,p)?['Evolution Incense']:[]),'Fog Crystal','Mysterious Treasure'];
+   const info=statePlan(s,p),xs=cards(q.cards),names=arvenItemOrder({trolleyEnabled,needsEvolution:needEvolution(s,p)});
    const toolNames=toolOrder(p,info),tools=xs.filter(c=>c.trainerType===TrainerType.TOOL);
    pending=null;
-   if(!xs.some(c=>c.name==='Precious Trolley'))missedTrolley=true;
+   if(trolleyEnabled&&!xs.some(c=>c.name==='Precious Trolley'))missedTrolley=true;
    for(const name of names){
     const item=xs.find(c=>c.name===name&&c.trainerType===TrainerType.ITEM);
     if(!item)continue;
@@ -122,13 +128,13 @@ function installTrolleySetup(ai,seat){
   if(s.prompts.some(x=>x.result===undefined)||s.phase!==GamePhase.PLAYER_TURN||s.players[s.activePlayer]?.id!==id)return original(s);
   if(turn!==s.turn){turn=s.turn;attempted=new Set();pending=null;const pr=p.getPrizeLeft?.()??null;if(pr!==lastPrizes){lastPrizes=pr;missedTrolley=false;}}
   const info=statePlan(s,p),need=targetNeeded(s,p,info);
-  if(!p.cannotPlayItemCards&&need&&hasTrolley(p)&&!attempted.has('play-trolley')){
+  if(trolleyEnabled&&!p.cannotPlayItemCards&&need&&hasTrolley(p)&&!attempted.has('play-trolley')){
    const a=play(s,p,'Precious Trolley','play-trolley');if(a){pending='trolley';return a;}
   }
   if(!p.cannotPlayItemCards&&needEvolution(s,p)&&get(p,'Evolution Incense')&&!attempted.has('play-incense')){
    const a=play(s,p,'Evolution Incense','play-incense');if(a){pending='incense';return a;}
   }
-  if(need&&!hasTrolley(p)&&!trolleyGone(p)&&!missedTrolley&&!p.cannotPlayItemCards&&s.turn<=4){
+  if(trolleyEnabled&&need&&!hasTrolley(p)&&!trolleyGone(p)&&!missedTrolley&&!p.cannotPlayItemCards&&s.turn<=4){
    // A supporter is not consumed by an impossible turn-one play: native validation.
    if(get(p,'Arven')&&!attempted.has('arven-trolley')){
     const a=play(s,p,'Arven','arven-trolley');if(a){pending='arven';return a;}
@@ -147,8 +153,15 @@ function installTrolleySetup(ai,seat){
     }
    }
   }
-  return original(s);
+  const a=original(s);
+  // Prime Catcher arm: never spend Star Alchemy searching an absent ACE SPEC.
+  // Only rescue a real idle pass, after the common policy has had its chance.
+  const spentIncense=[...cards(p.discard),...cards(p.lostZone??p.lostzone)].some(c=>c.name==='Evolution Incense');
+  if(shouldTryIncenseArven({trolleyEnabled,needsEvolution:needEvolution(s,p),itemBlocked:p.cannotPlayItemCards,heldArven:!!get(p,'Arven'),heldIncense:!!get(p,'Evolution Incense'),spentIncense,ending:a?.constructor.name==='PassTurnAction'})&&!attempted.has('arven-incense')){
+   const b=play(s,p,'Arven','arven-incense');if(b){pending='arven';return b;}
+  }
+  return a;
  };
  return audit;
 }
-module.exports={targetPlan,chooseTargets,installTrolleySetup};
+module.exports={targetPlan,chooseTargets,arvenItemOrder,shouldTryIncenseArven,installTrolleySetup};
