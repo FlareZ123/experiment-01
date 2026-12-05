@@ -1117,3 +1117,6 @@ New fixed 60 at results/aichi-2026/2026-12/agent31-phantom-fang-v1.json with one
 - Terminal bundle same-deck 64/64 run 47553753294: 9/16 diagnostic, 11/16 fresh, both same as baseline; zero flips. Eight attack intents, one retreat, two gust and two opponent selection prompts, one own switch. Working planner, no improvement. Do not promote.
 - Acerola BUS112 replacing Penny (fixed 60) plus guarded damaged-VMAX denial pilot committed fb5924620be47733300c0e3151008a969e615ec6; run 47554229158 queued. Native bounce/promote selection and funded backup required. Report cards field currently mistakenly counts old Horror audit names; do not infer actual bounce count from it. Fix for future use; retained raw rows allow recovery without replay.
 - Lease claim still 2026-12-05T17:27:43.001Z; release only >=18:37:43.001Z.
+
+## 18:34 UTC checkpoint
+Parallel independent 47553926601 finished 232/232: LabLean 91/116, Parallel 90/116, one L→W rank32, two W→L rank1. Rank30 2/4 both; two proactive stadium intents (rank5 and30), no outcome gain. Reject promotion. Full data and research map updated. Additional loss-priority artifact-only classifier 47554455743 pending; 116 LabLean cells from completed 348-game field, no rerun. Acerola 47554229158 in progress. Do not equate any developmental rate with paper qualification. No claim time changes.
