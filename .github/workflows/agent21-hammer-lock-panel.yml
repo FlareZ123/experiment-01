@@ -1,0 +1,57 @@
+name: Agent21 HammerLock vs FabaLoop vs LabLean
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent21-hammer-lock-panel.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - rank: 10
+            seed: 696819660
+          - rank: 14
+            seed: 1194327718
+          - rank: 21
+            seed: 2687749730
+          - rank: 32
+            seed: 2914222979
+          - rank: 12
+            seed: 3097874497
+          - rank: 18
+            seed: 1564231898
+          - rank: 6
+            seed: 73750299
+          - rank: 24
+            seed: 1353167485
+          - rank: 29
+            seed: 4148728439
+          - rank: 8
+            seed: 1034038503
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Compile pinned Twinleaf
+        working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/2026-12/agent21-hammer-lock.test.cjs tests/agent29-actor-hammer-pinned-native.test.cjs
+      - run: node simulation/twinleaf/2026-12/agent21-hammer-lock-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hammer-lock-rank${{ matrix.rank }}-seed${{ matrix.seed }}
+          path: artifacts/agent21-hammer-lock
+          retention-days: 7
+          if-no-files-found: warn

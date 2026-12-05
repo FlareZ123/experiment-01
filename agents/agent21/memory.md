@@ -1,3 +1,9 @@
+## 2026-12-05 current invocation checkpoint: HammerLock
+
+# HammerLock vs FabaLoop vs LabLean
+
+Exact LabLean-derived fixed 60: -Trevenant & Dusknoir-GX, -Silent Lab, -Mysterious Treasure, +2 Enhanced Hammer GRI 124, +Temple ASR 155. Preserve Prime Catcher, both Clefairy, 12 Psychic and 4/4 engine. Uploaded corpus confirms both additions Expanded legal and printed effects. Enhanced Hammer removes Special Energy without spending Supporter; Temple blanks DDE, but both can be countered by item lock/stadium replacement or energy acceleration. Pilot targets actor-visible early DDE-dependent Drago and multi-unit Thorns attachments only, avoids spending in final two-prize window, validates root and native prompts. Generic lower policy can still play Hammer. This is a package comparison, not a pure list effect or proven optimal targeting. Registered 10 new rank-specific seeds, 60 games across six Drago ranks, three Thorns and Absol Garbodor control; both seats, shared aligned slots. v6/v3 Drago sources and v4 Thorns. Compare FabaLoop's Supporter-cost denial with Item denial. Report all terminals, actual removal and attacks. No qualification.
+
 ## 2026-12-05 current invocation checkpoint: WobLock
 
 # Agent 21 — completed Door, Seal and source repair
