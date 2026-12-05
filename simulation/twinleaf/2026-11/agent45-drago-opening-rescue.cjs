@@ -15,8 +15,8 @@ const missingEngine=(boardNames,handNames)=>!boardNames.some(n=>n===V||n===STAR)
   !boardNames.includes(STAR)&&!handNames.includes(STAR);
 function canDraw({kind,turn,deckRemaining,handSize,boardNames,handNames,abilityLive}){
   if(!DRAW.includes(kind)||!abilityLive||deckRemaining<6||!missingEngine(boardNames,handNames))return false;
-  if(kind===SQUAWK)return turn<=2&&handSize>0;
-  if(kind===DEDE)return handSize>0;
+  if(kind===SQUAWK)return turn<=2&&handSize>=0;
+  if(kind===DEDE)return handSize>=0;
   return handSize<=4; // Dark Asset draws at least two after benching.
 }
 function needsSurvivalBody({turn,boardCount,activeName,activeHP,oppClefairy}){
@@ -24,11 +24,10 @@ function needsSurvivalBody({turn,boardCount,activeName,activeHP,oppClefairy}){
   const dragon=[V,STAR].includes(activeName);
   return activeHP<=80||oppClefairy&&dragon||turn<=2&&!dragon&&activeHP<=180;
 }
-function chooseSurvivalBasic(hand){
-  const priority=n=>n===V?1000:n==='Latias ex'?500:n==='Wobbuffet'?400:n==='Marshadow'?350:n==='Budew'?300:
-    DRAW.includes(n)?200:DONORS.has(n)?0:100;
-  return hand.slice().sort((a,b)=>priority(b.name)-priority(a.name)||(b.hp??0)-(a.hp??0))[0];
-}
+const survivalPriority=n=>n===V?1000:n==='Latias ex'?500:n==='Wobbuffet'?400:n==='Marshadow'?350:n==='Budew'?300:
+  DRAW.includes(n)?200:DONORS.has(n)?0:100;
+const survivalOrder=(a,b)=>survivalPriority(b.name)-survivalPriority(a.name)||(b.hp??0)-(a.hp??0);
+function chooseSurvivalBasic(hand){return hand.slice().sort(survivalOrder)[0];}
 function shouldLaser({activeName,oldAction,oldAttack,legal,targetWall,benchDamageTarget}){
   return activeName===V&&legal&&(oldAction==='PassTurnAction'||oldAction==='AttackAction'&&oldAttack==='Celestial Roar')&&
     (!targetWall||benchDamageTarget);
@@ -90,7 +89,7 @@ function installDragoOpeningRescue(ai,seat,audit=[]){
     }
     if(s.prompts.some(x=>x.result===undefined)||s.phase!==GamePhase.PLAYER_TURN||s.players[s.activePlayer]?.id!==id)return old(s);
     pending=null;
-    const a=old(s),typ=a?.constructor?.name,attack=a?.attackName??a?.attack;
+    const a=old(s),typ=a?.constructor?.name,attack=a?.attackName??a?.attack?.name??a?.attack;
     // The existing generic AI may bench Dedenne but decline its on-play
     // ability even when its hand cannot reach an evolution. Capture the
     // exact selected on-play root; do not activate an unrelated prompt.
@@ -125,7 +124,7 @@ function installDragoOpeningRescue(ai,seat,audit=[]){
     if(needsSurvivalBody({turn:s.turn,boardCount:all(p).length,activeName:name(p.active),activeHP:activeHP(p.active),
       oppClefairy:all(o).some(x=>name(x)==="Lillie's Clefairy ex")})){
       const bs=cards(p.hand).filter(c=>c.superType===SuperType.POKEMON&&c.stage===Stage.BASIC);
-      for(const c of bs.slice().sort((x,y)=>chooseSurvivalBasic([x,y])===x?-1:1)){
+      for(const c of bs.slice().sort(survivalOrder)){
         const key='survive:'+c.name;if(attempted.has(key))continue;attempted.add(key);
         const b=playBasic(s,p,c,'survival-bench',a);if(b)return b;
       }
