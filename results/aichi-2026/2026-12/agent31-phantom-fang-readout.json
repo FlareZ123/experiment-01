@@ -1,0 +1,285 @@
+{
+  "expected": 108,
+  "actual": 96,
+  "groups": {
+    "dragon/10/labLean": {
+      "games": 4,
+      "win": 2,
+      "loss": 2,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 0,
+      "settled": 0
+    },
+    "dragon/10/phantomFangBase": {
+      "games": 4,
+      "win": 0,
+      "loss": 4,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 9,
+      "settled": 9
+    },
+    "dragon/10/phantomFang": {
+      "games": 4,
+      "win": 0,
+      "loss": 4,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 2,
+      "settled": 2
+    },
+    "dragon/21/labLean": {
+      "games": 4,
+      "win": 3,
+      "loss": 1,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 0,
+      "settled": 0
+    },
+    "dragon/21/phantomFangBase": {
+      "games": 4,
+      "win": 1,
+      "loss": 3,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 2,
+      "settled": 2
+    },
+    "dragon/21/phantomFang": {
+      "games": 4,
+      "win": 1,
+      "loss": 3,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 19,
+      "settled": 19
+    },
+    "dragon/32/labLean": {
+      "games": 4,
+      "win": 3,
+      "loss": 1,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 0,
+      "settled": 0
+    },
+    "dragon/32/phantomFangBase": {
+      "games": 4,
+      "win": 0,
+      "loss": 4,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 9,
+      "settled": 9
+    },
+    "dragon/32/phantomFang": {
+      "games": 4,
+      "win": 0,
+      "loss": 4,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 25,
+      "settled": 25
+    },
+    "mixed/1/labLean": {
+      "games": 4,
+      "win": 3,
+      "loss": 1,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 0,
+      "settled": 0
+    },
+    "mixed/1/phantomFangBase": {
+      "games": 4,
+      "win": 0,
+      "loss": 4,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 6,
+      "settled": 6
+    },
+    "mixed/1/phantomFang": {
+      "games": 4,
+      "win": 1,
+      "loss": 3,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 18,
+      "settled": 18
+    },
+    "mixed/22/labLean": {
+      "games": 4,
+      "win": 3,
+      "loss": 1,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 0,
+      "settled": 0
+    },
+    "mixed/22/phantomFangBase": {
+      "games": 4,
+      "win": 1,
+      "loss": 3,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 76,
+      "settled": 76
+    },
+    "mixed/22/phantomFang": {
+      "games": 4,
+      "win": 1,
+      "loss": 3,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 39,
+      "settled": 39
+    },
+    "mixed/29/labLean": {
+      "games": 4,
+      "win": 4,
+      "loss": 0,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 0,
+      "settled": 0
+    },
+    "mixed/29/phantomFangBase": {
+      "games": 4,
+      "win": 1,
+      "loss": 3,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 83,
+      "settled": 83
+    },
+    "mixed/29/phantomFang": {
+      "games": 4,
+      "win": 0,
+      "loss": 4,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 170,
+      "settled": 170
+    },
+    "stall/3/labLean": {
+      "games": 4,
+      "win": 4,
+      "loss": 0,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 0,
+      "settled": 0
+    },
+    "stall/3/phantomFangBase": {
+      "games": 4,
+      "win": 0,
+      "loss": 4,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 163,
+      "settled": 163
+    },
+    "stall/3/phantomFang": {
+      "games": 4,
+      "win": 1,
+      "loss": 3,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 128,
+      "settled": 128
+    },
+    "stall/7/labLean": {
+      "games": 4,
+      "win": 4,
+      "loss": 0,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 0,
+      "settled": 0
+    },
+    "stall/7/phantomFangBase": {
+      "games": 4,
+      "win": 2,
+      "loss": 1,
+      "unresolved": 1,
+      "other": 0,
+      "transforms": 253,
+      "settled": 253
+    },
+    "stall/7/phantomFang": {
+      "games": 4,
+      "win": 3,
+      "loss": 1,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 20,
+      "settled": 20
+    }
+  },
+  "totals": {
+    "labLean": {
+      "games": 32,
+      "win": 26,
+      "loss": 6,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 0,
+      "settled": 0
+    },
+    "phantomFangBase": {
+      "games": 32,
+      "win": 5,
+      "loss": 26,
+      "unresolved": 1,
+      "other": 0,
+      "transforms": 601,
+      "settled": 601
+    },
+    "phantomFang": {
+      "games": 32,
+      "win": 7,
+      "loss": 25,
+      "unresolved": 0,
+      "other": 0,
+      "transforms": 421,
+      "settled": 421
+    }
+  },
+  "attacks": {
+    "phantomFang/Resolute Spite": 21,
+    "labLean/Shadow Mist": 20,
+    "labLean/Full Moon Rondo": 33,
+    "phantomFang/Energy Drive": 7,
+    "phantomFang/Tapu Cure-GX": 4,
+    "labLean/Max Geist": 42,
+    "phantomFangBase/Eon Blade": 20,
+    "phantomFang/Eon Blade": 6,
+    "phantomFang/Ghost Eye": 14,
+    "phantomFang/Full Moon Rondo": 11,
+    "phantomFang/Wild Tackle": 6,
+    "labLean/Get Lost": 14,
+    "labLean/Mind Shock": 11,
+    "phantomFangBase/Full Moon Rondo": 9,
+    "phantomFang/Chaos Wheel": 14,
+    "phantomFang/Super Fang": 2,
+    "phantomFangBase/Stampede": 7,
+    "labLean/Eon Blade": 1,
+    "phantomFang/Night Daze": 4,
+    "phantomFangBase/Tapu Cure-GX": 3,
+    "phantomFangBase/Night Daze": 13,
+    "phantomFangBase/Resolute Spite": 7,
+    "phantomFang/Stampede": 6,
+    "labLean/Pale Moon-GX": 2,
+    "labLean/Night Watch": 8,
+    "phantomFang/Eerie Light": 7,
+    "labLean/Ghost Eye": 56,
+    "phantomFangBase/Energy Drive": 3,
+    "phantomFang/Will-O-Wisp": 1,
+    "phantomFang/Trashalanche": 7,
+    "phantomFangBase/Eerie Light": 3
+  },
+  "errors": {}
+}

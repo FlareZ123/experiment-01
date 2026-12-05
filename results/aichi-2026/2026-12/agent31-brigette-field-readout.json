@@ -1,0 +1,713 @@
+{
+  "expected": 348,
+  "actual": 348,
+  "totals": {
+    "leanGlasses": {
+      "win": 102,
+      "loss": 14,
+      "unresolved": 0,
+      "other": 0,
+      "plays": 0,
+      "cards": 0
+    },
+    "labLean": {
+      "win": 103,
+      "loss": 13,
+      "unresolved": 0,
+      "other": 0,
+      "plays": 0,
+      "cards": 0
+    },
+    "leanBrigette": {
+      "win": 99,
+      "loss": 17,
+      "unresolved": 0,
+      "other": 0,
+      "plays": 27,
+      "cards": 66
+    }
+  },
+  "pairs": {
+    "labLean": {
+      "win->loss": 7,
+      "win->win": 96,
+      "loss->win": 3,
+      "loss->loss": 10
+    },
+    "leanGlasses": {
+      "loss->loss": 9,
+      "win->win": 94,
+      "loss->win": 5,
+      "win->loss": 8
+    }
+  },
+  "byRank": {
+    "1": {
+      "leanGlasses": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        2,
+        2,
+        0,
+        0,
+        1
+      ]
+    },
+    "2": {
+      "leanGlasses": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        4,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "3": {
+      "leanGlasses": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        4,
+        0,
+        0,
+        0,
+        3
+      ]
+    },
+    "4": {
+      "leanGlasses": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        4,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "5": {
+      "leanGlasses": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "6": {
+      "leanGlasses": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "7": {
+      "leanGlasses": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        4,
+        0,
+        0,
+        0,
+        3
+      ]
+    },
+    "8": {
+      "leanGlasses": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "9": {
+      "leanGlasses": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "10": {
+      "leanGlasses": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "11": {
+      "leanGlasses": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        3,
+        1,
+        0,
+        0,
+        2
+      ]
+    },
+    "12": {
+      "leanGlasses": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        3,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    "13": {
+      "leanGlasses": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        3,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    "14": {
+      "leanGlasses": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        2,
+        2,
+        0,
+        0,
+        2
+      ]
+    },
+    "15": {
+      "leanGlasses": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        4,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "16": {
+      "leanGlasses": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "17": {
+      "leanGlasses": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        4,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "18": {
+      "leanGlasses": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        3,
+        1,
+        0,
+        0,
+        2
+      ]
+    },
+    "19": {
+      "leanGlasses": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        4,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "20": {
+      "leanGlasses": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        4,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    "21": {
+      "leanGlasses": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        1,
+        3,
+        0,
+        0,
+        1
+      ]
+    },
+    "22": {
+      "leanGlasses": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "24": {
+      "leanGlasses": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "26": {
+      "leanGlasses": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "27": {
+      "leanGlasses": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        3,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    "29": {
+      "leanGlasses": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        4,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "30": {
+      "leanGlasses": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        2,
+        2,
+        0,
+        0,
+        1
+      ]
+    },
+    "31": {
+      "leanGlasses": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "32": {
+      "leanGlasses": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "labLean": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        3,
+        1,
+        0,
+        0,
+        1
+      ]
+    }
+  }
+}

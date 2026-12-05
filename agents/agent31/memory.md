@@ -1097,3 +1097,10 @@ Support evolution repaired run 47549558804: 64/64 resolved; Brigette 11/16 vs La
 
 ## Phantom Fang structural branch
 New fixed 60 at results/aichi-2026/2026-12/agent31-phantom-fang-v1.json with one-Prize Banette, Trashalanche, Chaos Wheel, Mightyena, Slowbro, poison Super Fang; exact-stage Phantom Transformation correction, native pilot, 108-game panel. Check native resolution and win/loss before promotion. Brigette 348-game field workflow 47550254943 pending. Lease unchanged.
+
+
+## 18:12 UTC checkpoint: field holdout and rejected challenger
+- Field run 47550254943, recovery 47551721974: all 348 terminal, LabLean 103/116, Glasses 102/116, Brigette 99/116. Brigette versus LabLean 3 recoveries and 7 regressions. Do not promote. Whitelist omitted weakness-kit on Brigette, so bundle comparison only. Full rank data and raw summary committed at results/aichi-2026/2026-12/agent31-brigette-field-readout.{md,json}.
+- Zoroark Fang partial run 47550761123: 96/108 returned, 95 terminal; rank26 setup needs independent process, generic stall unresolved. LabLean 26/32, generic Zoroark 5/32 (1 unresolved), custom 7/32. Both Zoroark arms 1/12 Drago vs 8/12 LabLean. Reject present architecture; preserve corrected transformation hook with audit caveat. Readout in agent31-phantom-fang-readout.{md,json}.
+- Role-v2 96-game original finished; recovery started too early (72/96). Retry artifact-only recovery, not games.
+- Direct Horror House vs LabLean: commit 07b662ae5f27e13cb9226cef35e51d325507ad8b, 96 planned cells. New direct one-Psychic GX alternative to Shadow Mist; not duplicating earlier New Moon Perfection research. Policy must preserve native legality and not equate lock intent with resolution. Lease unchanged; release no earlier than 18:37:43.001Z.

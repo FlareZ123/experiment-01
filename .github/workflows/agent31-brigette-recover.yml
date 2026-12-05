@@ -1,4 +1,4 @@
-name: Agent31 recover completed Brigette panels
+name: Agent31 recover completed Brigette role panel
 on:
   workflow_dispatch:
   push:
@@ -14,8 +14,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - kind: field
-            run: '47550254943'
           - kind: role
             run: '47551286789'
     steps:
