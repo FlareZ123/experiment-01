@@ -22,6 +22,19 @@ function apexFunding(names,temple=false){
   const missing=Math.max(0,2-g)+Math.max(0,1-f);
   return {ready:missing<=d,missing:Math.max(0,missing-d),g,f,d};
 }
+// Opt-in v7: colored requirements consume flexible DDE before generic
+// tax; Temple suppresses DDE's colors/extra unit but leaves one C.
+function taxedApexFunding(names,temple=false,tax=0){
+  const g=names.filter(x=>x==='Grass Energy').length,f=names.filter(x=>x==='Fire Energy').length;
+  const dde=names.filter(x=>x==='Double Dragon Energy').length,d=temple?0:2*dde;
+  const colored=Math.max(0,2-g)+Math.max(0,1-f),coloredMissing=Math.max(0,colored-d);
+  const generic=Math.max(0,g-2)+Math.max(0,f-1)+Math.max(0,d-colored)+(temple?dde:0)+names.filter(x=>/^(Water|Lightning|Psychic|Fighting|Darkness|Metal|Fairy) Energy$/.test(x)).length;
+  const missing=coloredMissing+Math.max(0,tax-generic);
+  return {ready:missing===0,missing,g,f,d,tax,generic};
+}
+function publicTaxAmount({ariados=false,espathra=false,goomy=false,wondrous=false,extra=0}={}){
+  return Number(ariados)+Number(espathra)+Number(goomy)+Number(wondrous)+Math.max(0,Number(extra)||0);
+}
 function prizeValue(s){const n=name(s);return /VMAX|Mega | & /.test(n)?3:/ VSTAR$| V$|-GX$| ex$|-EX$/.test(n)?2:1;}
 function pickApexScore({attack,damage=0,targetHP=280,targetPrizes=2,remainingPrizes=6,wall=false,benchPrizes=0,ownGX=false,ownHP=280,opponentAttackThreat=180,basicTarget=false,opponentHand=5}){
   // Shred explicitly ignores effects on the defending Pokemon, including Safeguard.
@@ -40,7 +53,7 @@ function pickApexScore({attack,damage=0,targetHP=280,targetPrizes=2,remainingPri
   if(attack==='Overclock')return opponentHand>=4?40:60;
   return 300*total+(blocked?0:damage);
 }
-function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false,engineV3=false}={}){
+function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false,engineV3=false,taxV7=false}={}){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,UseAbilityAction,RetreatAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -58,7 +71,29 @@ function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false,engineV3=false}=
   let turn=-1,pending=null,failed=new Set(),searches=0;
   const other=(s,p)=>s.players.find(x=>x.id!==p.id);
   const st=s=>StateUtils.getStadiumCard(s)?.name??'';
-  const power=(s,x,added=[])=>apexFunding([...energy(x),...added].map(c=>c.name),st(s)==='Temple of Sinnoh');
+  const full=x=>pokemon(x)?.fullName;
+  const taxToolCards=x=>Array.isArray(x?.tools)?x.tools:(x?.tools?.cards??[]);
+  const taxRows=p=>[p.active,...p.bench].filter(occupied);
+  const taxLive=(s,p,o,x)=>{
+    if(!x||!occupied(x)||x.noAbilities)return false;
+    const c=pokemon(x),n=name(x),hood=taxToolCards(x).some(c=>c.name==='Stealthy Hood');
+    if(st(s)==='Silent Lab'&&c.stage===Stage.BASIC)return false;
+    if(st(s)==='Path to the Peak'&&n==='Espathra ex')return false;
+    if(taxRows(p).concat(taxRows(o)).some(y=>pokemon(y)?.powers?.some(a=>a.name==='Garbotoxin')&&taxToolCards(y).length>0))return false;
+    if(!hood&&['Galarian Weezing','Wobbuffet'].includes(name(p.active)))return false;
+    if(!hood&&n==='Espathra ex'&&name(p.active)==='Iron Thorns ex')return false;
+    return true;
+  };
+  function taxAt(s,x){
+    const p=s.players.find(p=>p.id===id),o=p&&other(s,p);if(!p||!o)return 0;
+    return publicTaxAmount({ariados:taxRows(o).some(y=>full(y)==='Ariados SIT'&&taxLive(s,p,o,y)),
+      espathra:full(o.active)==='Espathra ex PAF'&&taxLive(s,p,o,o.active),
+      goomy:full(o.active)==='Goomy FLI'&&taxLive(s,p,o,o.active),
+      wondrous:st(s).startsWith('Wondrous Labyrinth'),
+      extra:(Number(x?.attackCostIncreaseNextTurn)||0)+(Number(x?.attackCostIncreaseWhileActive)||0)});
+  }
+  const power=(s,x,added=[])=>{const names=[...energy(x),...added].map(c=>c.name),temple=st(s)==='Temple of Sinnoh';
+    return taxV7?taxedApexFunding(names,temple,taxAt(s,x)):apexFunding(names,temple);};
   const board={player:PlayerType.ANY,slot:SlotType.BOARD,index:0};
   const slot=(s,i=0)=>({player:PlayerType.BOTTOM_PLAYER,slot:s,index:i});
   const rows=p=>[{s:p.active,t:slot(SlotType.ACTIVE)},...p.bench.map((s,i)=>({s,t:slot(SlotType.BENCH,i)}))].filter(x=>occupied(x.s));
@@ -178,7 +213,7 @@ function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false,engineV3=false}=
   function v3Temple(s,p,best){
     if(!best||st(s)!=='Temple of Sinnoh'||power(s,best.s).ready)return;
     const names=energy(best.s).map(c=>c.name);
-    if(!names.includes('Double Dragon Energy')||apexFunding(names,false).missing>=power(s,best.s).missing)return;
+    if(!names.includes('Double Dragon Energy')||(taxV7?taxedApexFunding(names,false,taxAt(s,best.s)):apexFunding(names,false)).missing>=power(s,best.s).missing)return;
     for(const n of ['Megaton Blower','Field Blower']){
       const a=playable(s,p,n,'drago-v3-remove-temple-item');if(a){pending={kind:'v3-temple-item'};return a;}
     }
@@ -190,6 +225,26 @@ function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false,engineV3=false}=
     }
     for(const c of p.hand.cards.filter(c=>c.trainerType===TrainerType.STADIUM&&c.name!=='Temple of Sinnoh')){
       const a=playable(s,p,c.name,'drago-v3-replace-temple');if(a)return a;
+    }
+  }
+  // Source counterplay to active attachment denial; no hidden opponent
+  // information. Native actions/prompt custody are final authority.
+  function v7HandBlock(s,p,best){
+    if(!taxV7||!best||power(s,best.s).ready||!get(p,'Double Dragon Energy')||p.energyPlayedTurn>=s.turn||p.cannotPlayEnergyCards)return;
+    const o=other(s,p),stadium=StateUtils.getStadiumCard(s);
+    if(!stadium||!o.stadium.cards.includes(stadium)||!taxRows(o).some(x=>full(x)==='Barbaracle FCO'&&taxLive(s,p,o,x)))return;
+    if(power(s,best.s,[get(p,'Double Dragon Energy')]).missing>=power(s,best.s).missing&&stadium.name!=='Temple of Sinnoh')return;
+    for(const c of p.hand.cards.filter(c=>c.trainerType===TrainerType.STADIUM&&c.name!==stadium.name)){
+      const a=playable(s,p,c.name,'drago-v7-replace-hand-block-stadium');if(a)return a;
+    }
+    for(const n of ['Megaton Blower','Field Blower']){
+      const a=playable(s,p,n,'drago-v7-remove-hand-block-stadium');if(a){pending={kind:'v7-hand-block-item',stadium};return a;}
+    }
+    const m=rows(p).find(r=>r.s!==p.active&&full(r.s)==='Marshadow UNB');
+    if(m){const a=emit(s,new UseAbilityAction(id,'Resetting Hole',m.t),'drago-v7-reset-hand-block-stadium');if(a)return a;}
+    if(free(p)>=0){
+      const a=benchPlay(s,p,'Marshadow','drago-v7-bench-hand-block-answer');if(a)return a;
+      if(!m&&!have(p,'Marshadow')){const a2=search(s,p,'Marshadow');if(a2)return a2;}
     }
   }
   function v3Support(s,p,best){
@@ -246,6 +301,11 @@ function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false,engineV3=false}=
   }
   function choose(s,p,prompt){
     const opp=other(s,p),act=p.active;
+    if(taxV7&&pending?.kind==='v7-hand-block-item'&&prompt instanceof ChooseCardsPrompt){
+      const pool=Array.isArray(prompt.cards)?prompt.cards:prompt.cards?.cards??[];
+      const target=pool.find(c=>c===pending.stadium||c.id===pending.stadium.id);
+      if(target&&prompt.validate([target],s)){audit.push({turn:s.turn,why:'drago-v7-select-hand-block-stadium',card:target.fullName});return new ResolvePromptAction(prompt.id,[target]);}
+    }
     if(engineV3&&pending&&prompt instanceof ConfirmPrompt&&prompt.message===GameMessage.WANT_TO_USE_ABILITY&&['v3-wonder','v3-draw-basic'].includes(pending.kind)){
       return new ResolvePromptAction(prompt.id,true);
     }
@@ -408,6 +468,7 @@ function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false,engineV3=false}=
       if(!get(p,STAR)&&ds.some(x=>name(x.s)===V)&&count(p,STAR)<2){const a=search(s,p,STAR);if(a)return a;}}
     if(!p.cannotPlayItemCards&&need<2&&!failed.has('compressor')){const a=playable(s,p,'Battle Compressor','drago-compress');if(a){pending={kind:'compressor'};failed.add('compressor');return a;}}
     if(engineV3){
+      const handBlock=v7HandBlock(s,p,best);if(handBlock)return handBlock;
       const temple=v3Temple(s,p,best);if(temple)return temple;
       if(need===0&&hand.some(c=>donors.includes(c.name))&&!p.cannotPlayItemCards){
         const desired=[...(count(p,V)+count(p,STAR)<2?[V]:[]),...(count(p,V)&&!get(p,STAR)?[STAR]:[]),...(!have(p,LATIAS)?[LATIAS]:[]),...(!have(p,LELE)?[LELE]:[]),V,STAR];
@@ -493,4 +554,4 @@ function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false,engineV3=false}=
   };
   return audit;
 }
-module.exports={installRegidragoPilot,apexFunding,pickApexScore};
+module.exports={installRegidragoPilot,apexFunding,taxedApexFunding,publicTaxAmount,pickApexScore};
