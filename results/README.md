@@ -110,3 +110,6 @@ The primary challenge uses the original Japanese Extra lists unchanged and one E
 ## Historical context
 
 The [complete previous decision board (30 November snapshot)](https://github.com/FlareZ123/experiment-01/blob/9e9f88e097b7fc3da2530b260367c8a93b65aa7d/results/README.md) retains earlier source, card, policy, gate, adapter and run details and the old rank-by-rank table. Its procedural restrictions are superseded. Older [24 November archive](archive/fixed-60-decision-board-history-20261124.md) is also retained. Link research findings here only when useful; keep this board short.
+
+
+[Compact Espathra fixed-60 challenger and paired developmental evidence](aichi-2026/2026-12/agent45-invocation-synthesis.md) (not nominated).
