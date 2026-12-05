@@ -52,7 +52,7 @@ function summarize(rows){
   const mismatches=[];
   for(const e of exp){
     const r=seen.get(key(e));
-    if(r&&!r.deckHashes)mismatches.push(key(e)+':missing-deck-hash');
+    if(r&&r.status!=='unresolved'&&!r.deckHashes)mismatches.push(key(e)+':missing-deck-hash');
   }
   if(mismatches.length)throw Error('missing deck hashes: '+mismatches.join(','));
   const groups=[];
