@@ -1,0 +1,7 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {expected,report,blocks,arms}=require('../simulation/twinleaf/2026-12/agent31-breach-field-design.cjs');
+function rows(){return expected().map(x=>({...x,status:x.arm==='labLean'?'loss':'win',researchSha:'r',twinleafGitlink:'t',firstTurnSlot:0,deckHashes:x.seat===0?[x.arm.startsWith('breachTwo')?'c':'a','s']:['s',x.arm.startsWith('breachTwo')?'c':'a']}));}
+test('independent 464-field plus 32 alternate cells',()=>{assert.equal(blocks.length,62);assert.equal(expected().length,496);const r=report(rows());assert.equal(r.cohorts.field.breachTwo.win,116);assert.equal(r.cohorts.alternate.breachTwo.win,8);assert.equal(r.pairs.field['labLean vs breachTwo']['loss>win'],116);assert.equal(r.pairs.field['breachTwoGeneric vs breachTwo']['win>win'],116);});
+test('refuse duplicate or cross-policy source/start or same-list mismatch',()=>{const r=rows();assert.throws(()=>report([...r,r[0]]),/duplicate/);const i=r.findIndex(x=>x.arm==='breachTwo');const z=[...r];z[i]={...z[i],firstTurnSlot:1};assert.throws(()=>report(z),/source\/start/);const zz=[...r];zz[i]={...zz[i],deckHashes:['wrong','s']};assert.throws(()=>report(zz),/same-list/);});
+test('unresolved not win and missing separately reported',()=>{const r=rows();r[0].status='unresolved';const z=report(r.slice(0,-1));assert.equal(z.missing.length,1);assert.equal(z.cohorts.field.labLean.unresolved,1);assert.equal(z.cohorts.field.labLean.win,0);});

@@ -1,0 +1,433 @@
+{
+  "expected": 100,
+  "observed": 100,
+  "missing": [],
+  "researchSha": "998b08a1f785718add8d12eb3e136bf6856f0c85",
+  "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+  "groups": [
+    {
+      "block": "d10v2",
+      "rank": 10,
+      "source": "v2",
+      "byArm": {
+        "labLean": {
+          "win": 3,
+          "loss": 1,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 3,
+            "loss>loss": 1
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        },
+        "leanGlasses": {
+          "win": 4,
+          "loss": 0,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 3,
+            "loss>win": 1
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        },
+        "breachGeneric": {
+          "win": 3,
+          "loss": 1,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 3,
+            "loss>loss": 1
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        },
+        "breachOne": {
+          "win": 3,
+          "loss": 1,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 3,
+            "loss>loss": 1
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        },
+        "breachTwo": {
+          "win": 4,
+          "loss": 0,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 3,
+            "loss>win": 1
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        }
+      }
+    },
+    {
+      "block": "d10v6",
+      "rank": 10,
+      "source": "v6",
+      "byArm": {
+        "labLean": {
+          "win": 2,
+          "loss": 2,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 2,
+            "loss>loss": 2
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        },
+        "leanGlasses": {
+          "win": 2,
+          "loss": 2,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 2,
+            "loss>loss": 2
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        },
+        "breachGeneric": {
+          "win": 2,
+          "loss": 2,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 2,
+            "loss>loss": 2
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        },
+        "breachOne": {
+          "win": 2,
+          "loss": 2,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 2,
+            "loss>loss": 2
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        },
+        "breachTwo": {
+          "win": 4,
+          "loss": 0,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 2,
+            "loss>win": 2
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        }
+      }
+    },
+    {
+      "block": "d32v2",
+      "rank": 32,
+      "source": "v2",
+      "byArm": {
+        "labLean": {
+          "win": 3,
+          "loss": 1,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 3,
+            "loss>loss": 1
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        },
+        "leanGlasses": {
+          "win": 3,
+          "loss": 1,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 3,
+            "loss>loss": 1
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        },
+        "breachGeneric": {
+          "win": 3,
+          "loss": 1,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 3,
+            "loss>loss": 1
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        },
+        "breachOne": {
+          "win": 3,
+          "loss": 1,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 3,
+            "loss>loss": 1
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 1
+        },
+        "breachTwo": {
+          "win": 4,
+          "loss": 0,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 3,
+            "loss>win": 1
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        }
+      }
+    },
+    {
+      "block": "d32v6",
+      "rank": 32,
+      "source": "v6",
+      "byArm": {
+        "labLean": {
+          "win": 2,
+          "loss": 2,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 2,
+            "loss>loss": 2
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        },
+        "leanGlasses": {
+          "win": 3,
+          "loss": 1,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 2,
+            "loss>loss": 1,
+            "loss>win": 1
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        },
+        "breachGeneric": {
+          "win": 3,
+          "loss": 1,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 2,
+            "loss>loss": 1,
+            "loss>win": 1
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        },
+        "breachOne": {
+          "win": 3,
+          "loss": 1,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 3,
+            "loss>loss": 1
+          },
+          "settledCells": 1,
+          "settlements": 1,
+          "unsettledDeclarations": 1
+        },
+        "breachTwo": {
+          "win": 4,
+          "loss": 0,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 2,
+            "loss>win": 2
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        }
+      }
+    },
+    {
+      "block": "thorns",
+      "rank": 6,
+      "source": "thorns-v4",
+      "byArm": {
+        "labLean": {
+          "win": 2,
+          "loss": 0,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 2
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        },
+        "leanGlasses": {
+          "win": 2,
+          "loss": 0,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 2
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        },
+        "breachGeneric": {
+          "win": 2,
+          "loss": 0,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 2
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        },
+        "breachOne": {
+          "win": 2,
+          "loss": 0,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 2
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        },
+        "breachTwo": {
+          "win": 2,
+          "loss": 0,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 2
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        }
+      }
+    },
+    {
+      "block": "absol",
+      "rank": 22,
+      "source": "generic",
+      "byArm": {
+        "labLean": {
+          "win": 2,
+          "loss": 0,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 2
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        },
+        "leanGlasses": {
+          "win": 2,
+          "loss": 0,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 2
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        },
+        "breachGeneric": {
+          "win": 2,
+          "loss": 0,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 2
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 0
+        },
+        "breachOne": {
+          "win": 2,
+          "loss": 0,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 2
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 1
+        },
+        "breachTwo": {
+          "win": 2,
+          "loss": 0,
+          "unresolved": 0,
+          "other-terminal": 0,
+          "paired": {
+            "win>win": 2
+          },
+          "settledCells": 0,
+          "settlements": 0,
+          "unsettledDeclarations": 1
+        }
+      }
+    }
+  ]
+}

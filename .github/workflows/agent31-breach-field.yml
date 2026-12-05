@@ -1,0 +1,72 @@
+name: Agent31 BreachTwo independent available-field holdout
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-breach-field.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - group: 1
+            blocks: 'field:1:2124210957:champion-wall field:5:509008103:generic field:9:466875802:generic field:13:1387204090:v6 field:17:1786952134:generic field:21:2954161189:v6 field:29:919971138:thorns-v4'
+          - group: 2
+            blocks: 'field:1:1907407934:champion-wall field:5:2484488367:generic field:9:339747069:generic field:13:4078652207:v6 field:17:3659300032:generic field:21:3945208076:v6 field:29:1584459869:thorns-v4'
+          - group: 3
+            blocks: 'field:2:3771593801:generic field:6:3578921108:thorns-v4 field:10:1423937355:v6 alternate:10:1423937355:v2 field:14:3806273787:v6 field:18:336043893:v6 field:22:4146270311:generic field:26:3560384631:rank26-native field:30:954760151:rank30-engine'
+          - group: 4
+            blocks: 'field:2:74918653:generic field:6:4182554955:thorns-v4 field:10:3060523998:v6 alternate:10:3060523998:v2 field:14:525091488:v6 field:18:1841301621:v6 field:22:738690510:generic field:26:1072146824:rank26-native field:30:1536701380:rank30-engine'
+          - group: 5
+            blocks: 'field:3:286123618:stall-v1 field:7:1414000000:stall-v1 field:11:2863137218:generic field:15:1124145982:generic field:19:2032471382:generic field:27:4149709064:v6 field:31:2737707357:generic'
+          - group: 6
+            blocks: 'field:3:748606559:stall-v1 field:7:3276891158:stall-v1 field:11:2706805339:generic field:15:826243170:generic field:19:937472474:generic field:27:3308744142:v6 field:31:1169124782:generic'
+          - group: 7
+            blocks: 'field:4:2231347291:generic field:8:1431188358:generic field:12:3330207295:v6 field:16:3507188551:generic field:20:564565240:v6 field:24:2648699615:thorns-v4 field:32:3843342571:v6 alternate:32:3843342571:v2'
+          - group: 8
+            blocks: 'field:4:4161203284:generic field:8:3469613151:generic field:12:2272786893:v6 field:16:701901804:generic field:20:1823402157:v6 field:24:3231766436:thorns-v4 field:32:2970769872:v6 alternate:32:2970769872:v2'
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-breach-field.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native paired blocks
+        run: |
+          for block in ${{ matrix.blocks }}; do
+            node simulation/twinleaf/2026-12/agent31-breach-field-panel.cjs "$block" "artifacts/breach-field/$block"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: breach-field-${{ matrix.group }}
+          path: artifacts/breach-field/**/registration.json
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: panel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: breach-field-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-breach-field-report.cjs collected breach-field-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: breach-field-readout
+          path: breach-field-readout.json
+          retention-days: 30
