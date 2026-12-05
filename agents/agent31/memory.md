@@ -1094,3 +1094,6 @@ Common-loss rescue run 47548276846 completed 104/104; 72 comparisons, no activat
 
 ## 17:51 UTC checkpoint
 Support evolution repaired run 47549558804: 64/64 resolved; Brigette 11/16 vs LabLean 9/16, two fresh recovered losses, no regression. Breeder never activates; combined 9/16. TM run 47549457055: 72/72, base & priority 13/18, TM 10/18, bridge 11/18. Do not promote TM. Fresh 348-game field screen preregistered for Brigette vs LabLean and LeanGlasses, v6 and rank-specific pilots. Lease immutable, release >=18:37:43.001 UTC.
+
+## Phantom Fang structural branch
+New fixed 60 at results/aichi-2026/2026-12/agent31-phantom-fang-v1.json with one-Prize Banette, Trashalanche, Chaos Wheel, Mightyena, Slowbro, poison Super Fang; exact-stage Phantom Transformation correction, native pilot, 108-game panel. Check native resolution and win/loss before promotion. Brigette 348-game field workflow 47550254943 pending. Lease unchanged.

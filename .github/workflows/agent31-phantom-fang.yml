@@ -1,0 +1,55 @@
+name: Agent31 one-Prize Phantom Fang development panel
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-phantom-fang.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        cohort: [dragon, mixed, stall]
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-phantom-fang.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native Phantom Fang challenger
+        env:
+          COHORT: ${{ matrix.cohort }}
+        run: node simulation/twinleaf/2026-12/agent31-phantom-fang-panel.cjs "$COHORT" "artifacts/phantom-fang/$COHORT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phantom-fang-${{ matrix.cohort }}
+          path: artifacts/phantom-fang
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: panel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: phantom-fang-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-phantom-fang-report.cjs collected phantom-fang-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phantom-fang-readout
+          path: phantom-fang-readout.json
+          retention-days: 30

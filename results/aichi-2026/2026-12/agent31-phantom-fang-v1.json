@@ -1,0 +1,346 @@
+{
+  "rank": 0,
+  "player": "Agent 31 development candidate",
+  "archetype": "Zoroark Phantom Toolbox / Banette / poison Super Fang",
+  "category_counts": {
+    "Pokémon": 21,
+    "Trainer": 29,
+    "Energy": 10
+  },
+  "cards": [
+    {
+      "category": "Pokémon",
+      "count": 4,
+      "name": "Zorua",
+      "printing": {
+        "set": "SFA",
+        "number": "31",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 4,
+      "name": "Zoroark",
+      "printing": {
+        "set": "EVS",
+        "number": "103",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Banette",
+      "printing": {
+        "set": "CRE",
+        "number": "63",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Shuppet",
+      "printing": {
+        "set": "CRE",
+        "number": "62",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Garbodor",
+      "printing": {
+        "set": "GRI",
+        "number": "51",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Mismagius",
+      "printing": {
+        "set": "CIN",
+        "number": "40",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Mightyena",
+      "printing": {
+        "set": "ASR",
+        "number": "96",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Alolan Raticate",
+      "printing": {
+        "set": "PGO",
+        "number": "42",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Slowbro",
+      "printing": {
+        "set": "PGO",
+        "number": "20",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Lillie's Clefairy ex",
+      "printing": {
+        "set": "JTG",
+        "number": "56",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Latias ex",
+      "printing": {
+        "set": "SSP",
+        "number": "76",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Tapu Lele-GX",
+      "printing": {
+        "set": "GRI",
+        "number": "60",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Mimikyu",
+      "printing": {
+        "set": "PAL",
+        "number": "97",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 3,
+      "name": "Battle Compressor",
+      "printing": {
+        "set": "PHF",
+        "number": "92",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 4,
+      "name": "Ultra Ball",
+      "printing": {
+        "set": "BRS",
+        "number": "150",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 3,
+      "name": "Level Ball",
+      "printing": {
+        "set": "BST",
+        "number": "129",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Fog Crystal",
+      "printing": {
+        "set": "CRE",
+        "number": "140",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 3,
+      "name": "Lillie's Determination",
+      "printing": {
+        "set": "MEG",
+        "number": "119",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Professor's Research",
+      "printing": {
+        "set": "BRS",
+        "number": "147",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Iono",
+      "printing": {
+        "set": "PAL",
+        "number": "185",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "VS Seeker",
+      "printing": {
+        "set": "PHF",
+        "number": "109",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Hypnotoxic Laser",
+      "printing": {
+        "set": "PLS",
+        "number": "123",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Prime Catcher",
+      "printing": {
+        "set": "TEF",
+        "number": "157",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Guzma",
+      "printing": {
+        "set": "BUS",
+        "number": "115",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Boss's Orders",
+      "printing": {
+        "set": "RCL",
+        "number": "154",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Float Stone",
+      "printing": {
+        "set": "BKT",
+        "number": "137",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Dimension Valley",
+      "printing": {
+        "set": "PHF",
+        "number": "93",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Choice Belt",
+      "printing": {
+        "set": "BRS",
+        "number": "135",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Night Stretcher",
+      "printing": {
+        "set": "ASC",
+        "number": "196",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Rescue Stretcher",
+      "printing": {
+        "set": "GRI",
+        "number": "130",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Energy",
+      "count": 6,
+      "name": "Psychic Energy",
+      "printing": {
+        "set": "CRE",
+        "number": "232",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Energy",
+      "count": 2,
+      "name": "Reversal Energy",
+      "printing": {
+        "set": "PAL",
+        "number": "192",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Energy",
+      "count": 2,
+      "name": "Triple Acceleration Energy",
+      "printing": {
+        "set": "UNB",
+        "number": "190",
+        "language": "en"
+      }
+    }
+  ],
+  "label": "agent31-phantom-fang-v1",
+  "researchStatus": "Experimental fixed English 60; not qualified",
+  "parents": [],
+  "notes": "A genuine one-Prize architecture. High-discard-value Stage 1 payloads and shared access via Phantom Transformation; direct Shuppet route available. Raticate plus Laser plus triple energy is an alternate instant-KO axis. Clefairy exposes Dragon weakness for psychic one-Prize attacks. No list alteration per matchup."
+}
