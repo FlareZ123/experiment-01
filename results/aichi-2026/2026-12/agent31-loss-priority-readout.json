@@ -1,0 +1,962 @@
+{
+  "run": 47554455743,
+  "sourceRun": 47550254943,
+  "expected": 116,
+  "actual": 116,
+  "losses": 13,
+  "flags": {
+    "no_max_geist": 6,
+    "opponent_attack_count_ahead_2plus": 6,
+    "first_attack_turn5_or_later": 5,
+    "one_two_prizes_left": 3,
+    "double_opening_mist": 4,
+    "zero_attacks": 1,
+    "no_prizes_taken": 3,
+    "first_attack_after_opponent": 3
+  },
+  "byRank": {
+    "1": {
+      "games": 4,
+      "wins": 3,
+      "losses": 1,
+      "unresolved": 0,
+      "flags": {
+        "double_opening_mist": 1
+      }
+    },
+    "2": {
+      "games": 4,
+      "wins": 3,
+      "losses": 1,
+      "unresolved": 0,
+      "flags": {
+        "first_attack_turn5_or_later": 1,
+        "first_attack_after_opponent": 1,
+        "one_two_prizes_left": 1
+      }
+    },
+    "3": {
+      "games": 4,
+      "wins": 4,
+      "losses": 0,
+      "unresolved": 0,
+      "flags": {}
+    },
+    "4": {
+      "games": 4,
+      "wins": 4,
+      "losses": 0,
+      "unresolved": 0,
+      "flags": {}
+    },
+    "5": {
+      "games": 4,
+      "wins": 4,
+      "losses": 0,
+      "unresolved": 0,
+      "flags": {}
+    },
+    "6": {
+      "games": 4,
+      "wins": 4,
+      "losses": 0,
+      "unresolved": 0,
+      "flags": {}
+    },
+    "7": {
+      "games": 4,
+      "wins": 4,
+      "losses": 0,
+      "unresolved": 0,
+      "flags": {}
+    },
+    "8": {
+      "games": 4,
+      "wins": 4,
+      "losses": 0,
+      "unresolved": 0,
+      "flags": {}
+    },
+    "9": {
+      "games": 4,
+      "wins": 4,
+      "losses": 0,
+      "unresolved": 0,
+      "flags": {}
+    },
+    "10": {
+      "games": 4,
+      "wins": 2,
+      "losses": 2,
+      "unresolved": 0,
+      "flags": {
+        "zero_attacks": 1,
+        "no_max_geist": 1,
+        "opponent_attack_count_ahead_2plus": 1,
+        "no_prizes_taken": 1
+      }
+    },
+    "11": {
+      "games": 4,
+      "wins": 3,
+      "losses": 1,
+      "unresolved": 0,
+      "flags": {
+        "no_prizes_taken": 1
+      }
+    },
+    "12": {
+      "games": 4,
+      "wins": 3,
+      "losses": 1,
+      "unresolved": 0,
+      "flags": {
+        "first_attack_turn5_or_later": 1,
+        "first_attack_after_opponent": 1,
+        "double_opening_mist": 1,
+        "no_max_geist": 1,
+        "opponent_attack_count_ahead_2plus": 1,
+        "no_prizes_taken": 1
+      }
+    },
+    "13": {
+      "games": 4,
+      "wins": 3,
+      "losses": 1,
+      "unresolved": 0,
+      "flags": {
+        "no_max_geist": 1,
+        "opponent_attack_count_ahead_2plus": 1
+      }
+    },
+    "14": {
+      "games": 4,
+      "wins": 3,
+      "losses": 1,
+      "unresolved": 0,
+      "flags": {
+        "first_attack_turn5_or_later": 1,
+        "first_attack_after_opponent": 1,
+        "no_max_geist": 1,
+        "one_two_prizes_left": 1
+      }
+    },
+    "15": {
+      "games": 4,
+      "wins": 4,
+      "losses": 0,
+      "unresolved": 0,
+      "flags": {}
+    },
+    "16": {
+      "games": 4,
+      "wins": 4,
+      "losses": 0,
+      "unresolved": 0,
+      "flags": {}
+    },
+    "17": {
+      "games": 4,
+      "wins": 4,
+      "losses": 0,
+      "unresolved": 0,
+      "flags": {}
+    },
+    "18": {
+      "games": 4,
+      "wins": 4,
+      "losses": 0,
+      "unresolved": 0,
+      "flags": {}
+    },
+    "19": {
+      "games": 4,
+      "wins": 4,
+      "losses": 0,
+      "unresolved": 0,
+      "flags": {}
+    },
+    "20": {
+      "games": 4,
+      "wins": 4,
+      "losses": 0,
+      "unresolved": 0,
+      "flags": {}
+    },
+    "21": {
+      "games": 4,
+      "wins": 2,
+      "losses": 2,
+      "unresolved": 0,
+      "flags": {
+        "first_attack_turn5_or_later": 2,
+        "opponent_attack_count_ahead_2plus": 1,
+        "one_two_prizes_left": 1
+      }
+    },
+    "22": {
+      "games": 4,
+      "wins": 4,
+      "losses": 0,
+      "unresolved": 0,
+      "flags": {}
+    },
+    "24": {
+      "games": 4,
+      "wins": 4,
+      "losses": 0,
+      "unresolved": 0,
+      "flags": {}
+    },
+    "26": {
+      "games": 4,
+      "wins": 4,
+      "losses": 0,
+      "unresolved": 0,
+      "flags": {}
+    },
+    "27": {
+      "games": 4,
+      "wins": 4,
+      "losses": 0,
+      "unresolved": 0,
+      "flags": {}
+    },
+    "29": {
+      "games": 4,
+      "wins": 4,
+      "losses": 0,
+      "unresolved": 0,
+      "flags": {}
+    },
+    "30": {
+      "games": 4,
+      "wins": 2,
+      "losses": 2,
+      "unresolved": 0,
+      "flags": {
+        "double_opening_mist": 2,
+        "opponent_attack_count_ahead_2plus": 1,
+        "no_max_geist": 1
+      }
+    },
+    "31": {
+      "games": 4,
+      "wins": 4,
+      "losses": 0,
+      "unresolved": 0,
+      "flags": {}
+    },
+    "32": {
+      "games": 4,
+      "wins": 3,
+      "losses": 1,
+      "unresolved": 0,
+      "flags": {
+        "no_max_geist": 1,
+        "opponent_attack_count_ahead_2plus": 1
+      }
+    }
+  },
+  "lossCells": [
+    {
+      "rank": 1,
+      "seed": 2372234788,
+      "seat": 0,
+      "turns": 15,
+      "firstTurnSlot": 1,
+      "terminal": "prizes",
+      "prizes": [
+        3,
+        0
+      ],
+      "flags": [
+        "double_opening_mist"
+      ],
+      "ownAttacks": [
+        [
+          2,
+          "Shadow Mist"
+        ],
+        [
+          4,
+          "Shadow Mist"
+        ],
+        [
+          6,
+          "Shadow Mist"
+        ],
+        [
+          10,
+          "Max Geist"
+        ],
+        [
+          12,
+          "Max Geist"
+        ],
+        [
+          14,
+          "Eon Blade"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          7,
+          "Max Geist"
+        ],
+        [
+          9,
+          "Max Geist"
+        ],
+        [
+          11,
+          "Max Geist"
+        ],
+        [
+          13,
+          "Max Geist"
+        ],
+        [
+          15,
+          "Max Geist"
+        ]
+      ]
+    },
+    {
+      "rank": 2,
+      "seed": 731703253,
+      "seat": 0,
+      "turns": 22,
+      "firstTurnSlot": 1,
+      "terminal": "deck-out",
+      "prizes": [
+        1,
+        6
+      ],
+      "flags": [
+        "first_attack_turn5_or_later",
+        "first_attack_after_opponent",
+        "one_two_prizes_left"
+      ],
+      "ownAttacks": [
+        [
+          12,
+          "Max Geist"
+        ],
+        [
+          14,
+          "Max Geist"
+        ],
+        [
+          16,
+          "Max Geist"
+        ],
+        [
+          18,
+          "Max Geist"
+        ],
+        [
+          20,
+          "Max Geist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          7,
+          "Burrow"
+        ],
+        [
+          9,
+          "Burrow"
+        ],
+        [
+          13,
+          "Burrow"
+        ],
+        [
+          17,
+          "Itchy Pollen"
+        ]
+      ]
+    },
+    {
+      "rank": 10,
+      "seed": 492352861,
+      "seat": 1,
+      "turns": 12,
+      "firstTurnSlot": 1,
+      "terminal": "prizes",
+      "prizes": [
+        0,
+        3
+      ],
+      "flags": [],
+      "ownAttacks": [
+        [
+          3,
+          "Full Moon Rondo"
+        ],
+        [
+          7,
+          "Full Moon Rondo"
+        ],
+        [
+          11,
+          "Max Geist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          4,
+          "Apex Dragon"
+        ],
+        [
+          8,
+          "Apex Dragon"
+        ],
+        [
+          10,
+          "Apex Dragon"
+        ],
+        [
+          12,
+          "Apex Dragon"
+        ]
+      ]
+    },
+    {
+      "rank": 10,
+      "seed": 2540497638,
+      "seat": 0,
+      "turns": 9,
+      "firstTurnSlot": 1,
+      "terminal": "prizes",
+      "prizes": [
+        6,
+        0
+      ],
+      "flags": [
+        "zero_attacks",
+        "no_max_geist",
+        "opponent_attack_count_ahead_2plus",
+        "no_prizes_taken"
+      ],
+      "ownAttacks": [],
+      "opponentAttacks": [
+        [
+          3,
+          "Itchy Pollen"
+        ],
+        [
+          5,
+          "Apex Dragon"
+        ],
+        [
+          7,
+          "Apex Dragon"
+        ],
+        [
+          9,
+          "Apex Dragon"
+        ]
+      ]
+    },
+    {
+      "rank": 11,
+      "seed": 899966103,
+      "seat": 1,
+      "turns": 7,
+      "firstTurnSlot": 0,
+      "terminal": "prizes",
+      "prizes": [
+        0,
+        6
+      ],
+      "flags": [
+        "no_prizes_taken"
+      ],
+      "ownAttacks": [
+        [
+          2,
+          "Shadow Mist"
+        ],
+        [
+          4,
+          "Max Geist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          3,
+          "Terminal Period"
+        ],
+        [
+          5,
+          "Claw of Darkness"
+        ],
+        [
+          7,
+          "Claw of Darkness"
+        ]
+      ]
+    },
+    {
+      "rank": 12,
+      "seed": 3554401864,
+      "seat": 1,
+      "turns": 16,
+      "firstTurnSlot": 0,
+      "terminal": "prizes",
+      "prizes": [
+        0,
+        6
+      ],
+      "flags": [
+        "first_attack_turn5_or_later",
+        "first_attack_after_opponent",
+        "double_opening_mist",
+        "no_max_geist",
+        "opponent_attack_count_ahead_2plus",
+        "no_prizes_taken"
+      ],
+      "ownAttacks": [
+        [
+          13,
+          "Shadow Mist"
+        ],
+        [
+          15,
+          "Shadow Mist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          3,
+          "Apex Dragon"
+        ],
+        [
+          4,
+          "Apex Dragon"
+        ],
+        [
+          6,
+          "Apex Dragon"
+        ],
+        [
+          8,
+          "Apex Dragon"
+        ],
+        [
+          10,
+          "Apex Dragon"
+        ],
+        [
+          12,
+          "Apex Dragon"
+        ],
+        [
+          14,
+          "Apex Dragon"
+        ],
+        [
+          16,
+          "Apex Dragon"
+        ]
+      ]
+    },
+    {
+      "rank": 13,
+      "seed": 1913870329,
+      "seat": 1,
+      "turns": 7,
+      "firstTurnSlot": 1,
+      "terminal": "prizes",
+      "prizes": [
+        0,
+        4
+      ],
+      "flags": [
+        "no_max_geist",
+        "opponent_attack_count_ahead_2plus"
+      ],
+      "ownAttacks": [
+        [
+          3,
+          "Pale Moon-GX"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          2,
+          "Celestial Roar"
+        ],
+        [
+          4,
+          "Apex Dragon"
+        ],
+        [
+          6,
+          "Apex Dragon"
+        ],
+        [
+          7,
+          "Apex Dragon"
+        ]
+      ]
+    },
+    {
+      "rank": 14,
+      "seed": 2520161313,
+      "seat": 0,
+      "turns": 17,
+      "firstTurnSlot": 0,
+      "terminal": "prizes",
+      "prizes": [
+        2,
+        0
+      ],
+      "flags": [
+        "first_attack_turn5_or_later",
+        "first_attack_after_opponent",
+        "no_max_geist",
+        "one_two_prizes_left"
+      ],
+      "ownAttacks": [
+        [
+          6,
+          "Full Moon Rondo"
+        ],
+        [
+          10,
+          "Full Moon Rondo"
+        ],
+        [
+          12,
+          "Full Moon Rondo"
+        ],
+        [
+          14,
+          "Full Moon Rondo"
+        ],
+        [
+          16,
+          "Full Moon Rondo"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          2,
+          "Celestial Roar"
+        ],
+        [
+          4,
+          "Apex Dragon"
+        ],
+        [
+          5,
+          "Apex Dragon"
+        ],
+        [
+          7,
+          "Apex Dragon"
+        ],
+        [
+          9,
+          "Apex Dragon"
+        ],
+        [
+          17,
+          "Dragon Laser"
+        ]
+      ]
+    },
+    {
+      "rank": 21,
+      "seed": 1674519937,
+      "seat": 0,
+      "turns": 13,
+      "firstTurnSlot": 1,
+      "terminal": "prizes",
+      "prizes": [
+        2,
+        0
+      ],
+      "flags": [
+        "first_attack_turn5_or_later",
+        "opponent_attack_count_ahead_2plus",
+        "one_two_prizes_left"
+      ],
+      "ownAttacks": [
+        [
+          6,
+          "Full Moon Rondo"
+        ],
+        [
+          12,
+          "Max Geist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          5,
+          "Apex Dragon"
+        ],
+        [
+          7,
+          "Apex Dragon"
+        ],
+        [
+          9,
+          "Apex Dragon"
+        ],
+        [
+          13,
+          "Apex Dragon"
+        ]
+      ]
+    },
+    {
+      "rank": 21,
+      "seed": 3921342456,
+      "seat": 1,
+      "turns": 14,
+      "firstTurnSlot": 1,
+      "terminal": "prizes",
+      "prizes": [
+        0,
+        3
+      ],
+      "flags": [
+        "first_attack_turn5_or_later"
+      ],
+      "ownAttacks": [
+        [
+          5,
+          "Red Knuckles"
+        ],
+        [
+          7,
+          "Full Moon Rondo"
+        ],
+        [
+          9,
+          "Max Geist"
+        ],
+        [
+          11,
+          "Max Geist"
+        ],
+        [
+          13,
+          "Max Geist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          6,
+          "Apex Dragon"
+        ],
+        [
+          8,
+          "Apex Dragon"
+        ],
+        [
+          10,
+          "Apex Dragon"
+        ],
+        [
+          12,
+          "Itchy Pollen"
+        ],
+        [
+          14,
+          "Apex Dragon"
+        ]
+      ]
+    },
+    {
+      "rank": 30,
+      "seed": 4089605306,
+      "seat": 0,
+      "turns": 13,
+      "firstTurnSlot": 1,
+      "terminal": "prizes",
+      "prizes": [
+        4,
+        0
+      ],
+      "flags": [
+        "double_opening_mist",
+        "opponent_attack_count_ahead_2plus"
+      ],
+      "ownAttacks": [
+        [
+          4,
+          "Shadow Mist"
+        ],
+        [
+          6,
+          "Shadow Mist"
+        ],
+        [
+          10,
+          "Max Geist"
+        ],
+        [
+          12,
+          "Max Geist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          3,
+          "Full Moon Rondo"
+        ],
+        [
+          5,
+          "Full Moon Rondo"
+        ],
+        [
+          7,
+          "Full Moon Rondo"
+        ],
+        [
+          9,
+          "Full Moon Rondo"
+        ],
+        [
+          11,
+          "Full Moon Rondo"
+        ],
+        [
+          13,
+          "Full Moon Rondo"
+        ]
+      ]
+    },
+    {
+      "rank": 30,
+      "seed": 4089605306,
+      "seat": 1,
+      "turns": 16,
+      "firstTurnSlot": 1,
+      "terminal": "prizes",
+      "prizes": [
+        0,
+        4
+      ],
+      "flags": [
+        "double_opening_mist",
+        "no_max_geist"
+      ],
+      "ownAttacks": [
+        [
+          3,
+          "Shadow Mist"
+        ],
+        [
+          5,
+          "Shadow Mist"
+        ],
+        [
+          7,
+          "Shadow Mist"
+        ],
+        [
+          9,
+          "Astral Barrage"
+        ],
+        [
+          11,
+          "Astral Barrage"
+        ],
+        [
+          13,
+          "Astral Barrage"
+        ],
+        [
+          15,
+          "Shadow Mist"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          4,
+          "Full Moon Rondo"
+        ],
+        [
+          6,
+          "Full Moon Rondo"
+        ],
+        [
+          8,
+          "Full Moon Rondo"
+        ],
+        [
+          10,
+          "Full Moon Rondo"
+        ],
+        [
+          12,
+          "Full Moon Rondo"
+        ],
+        [
+          14,
+          "Full Moon Rondo"
+        ],
+        [
+          16,
+          "Full Moon Rondo"
+        ]
+      ]
+    },
+    {
+      "rank": 32,
+      "seed": 3055364755,
+      "seat": 0,
+      "turns": 10,
+      "firstTurnSlot": 1,
+      "terminal": "prizes",
+      "prizes": [
+        3,
+        0
+      ],
+      "flags": [
+        "no_max_geist",
+        "opponent_attack_count_ahead_2plus"
+      ],
+      "ownAttacks": [
+        [
+          4,
+          "Full Moon Rondo"
+        ],
+        [
+          9,
+          "Full Moon Rondo"
+        ]
+      ],
+      "opponentAttacks": [
+        [
+          3,
+          "Itchy Pollen"
+        ],
+        [
+          5,
+          "Apex Dragon"
+        ],
+        [
+          7,
+          "Apex Dragon"
+        ],
+        [
+          8,
+          "Apex Dragon"
+        ],
+        [
+          10,
+          "Apex Dragon"
+        ]
+      ]
+    }
+  ]
+}

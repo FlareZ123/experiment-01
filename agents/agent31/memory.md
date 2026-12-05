@@ -1120,3 +1120,6 @@ New fixed 60 at results/aichi-2026/2026-12/agent31-phantom-fang-v1.json with one
 
 ## 18:34 UTC checkpoint
 Parallel independent 47553926601 finished 232/232: LabLean 91/116, Parallel 90/116, one L→W rank32, two W→L rank1. Rank30 2/4 both; two proactive stadium intents (rank5 and30), no outcome gain. Reject promotion. Full data and research map updated. Additional loss-priority artifact-only classifier 47554455743 pending; 116 LabLean cells from completed 348-game field, no rerun. Acerola 47554229158 in progress. Do not equate any developmental rate with paper qualification. No claim time changes.
+
+## Loss-priority readout
+47554455743 artifact-only 116 original LabLean cells, 13 losses: no Max Geist 6; opponent attack-count deficit >=2 in 6; first attack T5+ in 5; repeated initial Mist in 4; 3 no prizes; 3 one/two prizes left; 1 zero attacks. Rank30 both losses repeated Mist (seed 4089605306), rank10 no attack seed 2540497638 seat0, rank12 first attack T13 seed3554401864 seat1, rank2 deck-out 731703253 seat0 with one prize left, rank11 zero prize despite attacks 899966103 seat1. Use exact cells and full traces for next meaningful root policy. No further widening old first-attack guards. See agent31-loss-priority-readout.{md,json}.
