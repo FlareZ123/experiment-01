@@ -1,0 +1,46 @@
+name: Agent47 paper-corrected Fang architecture panel
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent47-fang-paper-panel.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: base
+            arms: v16e,v16a
+          - label: resilience
+            arms: v16ar,v16r
+          - label: mobility
+            arms: v16ac,v16m
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Build pinned engine
+        working-directory: vendor/twinleaf/ptcg-server
+        run: |
+          npm ci --no-audit --no-fund
+          npm run compile
+      - name: Native rules and policy tests
+        run: node --test tests/agent47-fang-counters-paper.native.test.cjs tests/agent47-fang-conversion.test.cjs tests/agent13-fang-policy.test.cjs tests/discard-energy-prompt-resolver.test.cjs
+      - name: Matched source v6 developmental comparison
+        run: node simulation/twinleaf/2026-12/agent13-fang-native-sweep.cjs "${{ matrix.arms }}" 1,10,21,22,24,32 221100173,3714942759 500 decorrelated v6 paper-counters
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent47-fang-paper-${{ matrix.label }}
+          path: artifacts/agent13-fang-sweep/
+          if-no-files-found: warn
+          retention-days: 30
