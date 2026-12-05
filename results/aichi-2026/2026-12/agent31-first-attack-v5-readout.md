@@ -6,7 +6,7 @@ Twinleaf: `a9905a76a6c4103ba4b6cb9a49e86bad795c5c05`
 
 ## Coverage and integrity
 
-All **72/72 games terminated** with no missing cells or runner errors: 64 Drago games (ranks 10/32, two independent two-seed cohorts, both seats, LabLean/FabaLoop, redirect off/on) and eight separate rank-24 Thorns controls. The off/on pairs preserved deck hashes and first-turn slots. The only two policy activations were the same seed/seat/candidate opening across the two candidate lists; no validation or rank-32 cell activated.
+All **72/72 games terminated** with no missing cells or runner errors: 64 Drago games (ranks 10/32, two independent two-seed cohorts, both seats, LabLean/FabaLoop, redirect off/on) and eight separate rank-24 Thorns controls. The off/on pairs preserved deck hashes and first-turn slots. The only two policy activations occurred on the same seed/seat opening across the two candidate lists; no validation or rank-32 cell activated.
 
 ## Results
 
@@ -36,7 +36,7 @@ The paired LabLean opening also used Shadow Mist on turn 2, but both off and on 
 ## Interpretation
 
 - The redirect is a credible **opening-specific countermeasure**: it converted one fresh FabaLoop loss to a win and caused no observed regressions.
-- Its opportunity rate was low: two activations among 32 candidate/seed/seat combinations in the Drago development cohort, and none among the 32 validation combinations. Rank 32 and the Thorns control never activated.
+- Its opportunity rate was low: two activations among 16 candidate/seed/seat combinations in the Drago development cohort, and none among the 16 validation combinations. Rank 32 and the Thorns control never activated.
 - **Do not promote it as a general v5 solution yet.** The one loss-to-win is development evidence, not independent validation. The validation set is too small to conclude the policy has no value either; it simply did not encounter the trigger.
 - The test covers LabLean and FabaLoop, but omits LeanGlasses, which leads the latest broad available-field comparison. A follow-up should include LeanGlasses and more pre-registered rank-10 seeds, preserving separate validation seeds and paired deck/first-turn checks.
 - No decklist changed, and this is not a full-field result or a 99.5% claim.
