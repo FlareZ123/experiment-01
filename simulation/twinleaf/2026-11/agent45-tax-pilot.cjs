@@ -17,7 +17,11 @@ function chooseSearch(x,mode){const c=CONFIG[mode];if(!c||!x.want||!x.core||!x.s
  if(x.basic&&!x.evo&&!x.heldEvo&&x.evoUnknown>0)return {card:c.searchEvo,target:c.evo};
  return null;
 }
-function installTax(ai,seat,mode,{copies=2,compact=false}={}){
+function activeTaxPivot({pass,visibleDrago,sourceUnits,free,activeTax,benchTax,benchBasic,shake,firstOwn}){
+ if(!pass||!visibleDrago||sourceUnits>3||!free||activeTax)return null;
+ return benchTax?'evolved':benchBasic&&shake&&firstOwn?'shake':null;
+}
+function installTax(ai,seat,mode,{copies=2,compact=false,activeTax=false}={}){
  const cfg=CONFIG[mode];if(!cfg)throw Error('tax mode');
  const native=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
  const {PlayCardAction,PlayerType,SlotType}=native('game/store/actions/play-card-action');
@@ -26,7 +30,7 @@ function installTax(ai,seat,mode,{copies=2,compact=false}={}){
  const {ChooseCardsPrompt}=native('game/store/prompts/choose-cards-prompt');
  const {ChoosePokemonPrompt}=native('game/store/prompts/choose-pokemon-prompt');
  const {GamePhase}=native('game/store/state/state');
- const {CardType}=native('game/store/card/card-types');
+ const {CardType,Stage}=native('game/store/card/card-types');
  const {StateUtils}=native('game/store/state-utils');
  const {toolCards}=require('./agent48-control-mobility.cjs');
  const id=seat===0?101:202,old=ai.decodeNextAction.bind(ai),audit=[];
@@ -90,6 +94,16 @@ function installTax(ai,seat,mode,{copies=2,compact=false}={}){
    }
   }
   const a=old(s);
+  if(activeTax&&mode==='espathra'&&x.want&&x.core&&a?.constructor.name==='PassTurnAction'){
+   const stadium=StateUtils.getStadiumCard(s)?.name??'',activeTools=toolCards(p.active);
+   const enemy=rows(o).filter(y=>/^Regidrago V(?:STAR)?$/.test(pk(y)?.name??''));
+   const units=y=>cards(y.energies).reduce((n,c)=>n+(c.name==='Double Dragon Energy'&&stadium!=='Temple of Sinnoh'?2:1),0);
+   const freeRetreat=p.retreatedTurn!==s.turn&&!(p.active?.cannotRetreatNextTurn||p.active?.specialConditions?.length)&&!toolCards(o.active).some(c=>c.name==='Tool Jammer')&&((pk(p.active)?.retreat?.length??99)===0||(stadium!=='Jamming Tower'&&activeTools.some(c=>c.name==='Float Stone'))||(pk(p.active)?.stage===Stage.BASIC&&!['Silent Lab','Path to the Peak'].includes(stadium)&&rows(p).some(y=>full(y)==='Latias ex SSP')));
+   const benchEvo=rs.find(r=>!r.active&&full(r.x)===cfg.evo),benchBase=rs.find(r=>!r.active&&full(r.x)===cfg.basic);
+   const plan=activeTaxPivot({pass:true,visibleDrago:enemy.length>0,sourceUnits:enemy.length?Math.max(...enemy.map(units)):99,free:freeRetreat,activeTax:full(p.active)===cfg.evo,benchTax:!!benchEvo,benchBasic:!!benchBase,shake:items&&!!hand(p,'Boost Shake')&&x.evoUnknown>0,firstOwn:s.turn<=2});
+   const r=plan==='evolved'?benchEvo:plan==='shake'?benchBase:null;
+   if(r){const b=emit(s,new RetreatAction(id,r.t.index),'active-tax-pivot','tax-active-before-pass',null,{mode:plan,sourceUnits:Math.max(...enemy.map(units))});if(b)return b;}
+  }
   if(a?.constructor.name==='PassTurnAction'&&s.turn<=2&&items&&hand(p,'Boost Shake')){
    const target=x.want&&x.core&&x.basic&&!x.evo&&x.evoUnknown>0?cfg.evo:rs.some(r=>full(r.x)===V)&&!rs.some(r=>full(r.x)===MAX)&&known(p,MAX)<4?MAX:null;
    if(target){const b=play(s,p,'Boost Shake',board,'tax-shake',{kind:'shake',target});if(b)return b;}
@@ -103,4 +117,4 @@ function observeTax(store,seat,ordinal,action,turnBefore,out,mode){
  const x={tax:rows(p).filter(r=>full(r)===CONFIG[mode].evo).length,active:full(p.active),sourceActive:full(o.active),sourceEnergy:rows(o).map(r=>[full(r),cards(r.energies).map(c=>c.fullName)])};
  if(JSON.stringify(out.at(-1)?.public)!==JSON.stringify(x))out.push({ordinal,turnBefore,turnAfter:s.turn,action:action?.constructor.name,public:x});
 }
-module.exports={targetTax,chooseSearch,installTax,observeTax,CONFIG};
+module.exports={targetTax,chooseSearch,activeTaxPivot,installTax,observeTax,CONFIG};
