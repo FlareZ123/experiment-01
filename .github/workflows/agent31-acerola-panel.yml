@@ -1,0 +1,66 @@
+name: Agent31 Acerola damaged-engine prize denial
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-acerola-panel.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - group: 1
+            blocks: '1:54120341 10:54120342 21:54120343 30:54120344'
+          - group: 2
+            blocks: '1:54120345 10:54120346 21:54120347 30:54120348'
+          - group: 3
+            blocks: '5:54120349 12:54120350 22:54120351 32:54120352'
+          - group: 4
+            blocks: '5:54120353 12:54120354 22:54120355 32:54120356'
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/agent31-acerola-denial.test.cjs
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native fresh paired blocks
+        run: |
+          for block in ${{ matrix.blocks }}; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-12/agent31-acerola-panel.cjs "$rank" "$seed" "artifacts/acerola/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acerola-${{ matrix.group }}
+          path: artifacts/acerola/**/summary.json
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: panel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: acerola-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-acerola-report.cjs collected acerola-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acerola-readout
+          path: acerola-readout.json
+          retention-days: 30
