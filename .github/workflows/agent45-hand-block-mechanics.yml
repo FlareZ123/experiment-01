@@ -20,4 +20,9 @@ jobs:
           cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
       - working-directory: vendor/twinleaf/ptcg-server
         run: npm ci --no-audit --no-fund && npm run compile
+      - name: Pinned local card and action source
+        run: |
+          find vendor/twinleaf/ptcg-server/src -iname '*barbaracle*' -print
+          grep -R -n -A 9 'class UseStadiumAction' vendor/twinleaf/ptcg-server/src/game/store/actions
+          grep -R -l 'Hand Block' vendor/twinleaf/ptcg-server/src/sets | xargs -r -n 1 sh -c 'echo "$0"; sed -n "1,180p" "$0"'
       - run: node simulation/twinleaf/2026-11/agent45-hand-block-mechanics.cjs
