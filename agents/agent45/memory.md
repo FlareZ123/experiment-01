@@ -867,3 +867,5 @@ The first dispatch of `.github/workflows/agent10-strict-vip-attribution-v2-pure.
 
 ## 2026-12-05 Hand Block checkpoint
 Claim agent45-normal3-2026-12-05T21:48:09.265Z. FabaLoop late activation fails against v6 on rank 10. New structural candidate and paired six-rank native discovery workflow in agent45-hand-block-plan.md; no outcome yet. Inspect native card support, ownership, lock timing, pilot actions and counterplay before performance claims. Keep lease unchanged.
+
+Hand Block v1 run 47574182952 complete (36/36), totals {"labLean":{"wins":9,"losses":3},"barbGeneric":{"wins":10,"losses":2},"barbLock":{"wins":10,"losses":2}}. No audited early evolution, no proven denial. Mechanics workflow committed 941e8fab1afa727e470913f9f2135f541b969377. Next optimize actual early route or pivot if ceiling poor. Full raw compact results saved.

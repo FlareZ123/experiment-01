@@ -1,0 +1,2662 @@
+{
+  "run": 47574182952,
+  "artifacts": [
+    {
+      "name": "hand-block-21",
+      "id": 15956150268,
+      "size": 31028619
+    },
+    {
+      "name": "hand-block-5",
+      "id": 15955766244,
+      "size": 29505559
+    },
+    {
+      "name": "hand-block-32",
+      "id": 15955547111,
+      "size": 31520328
+    },
+    {
+      "name": "hand-block-6",
+      "id": 15955139317,
+      "size": 43525412
+    },
+    {
+      "name": "hand-block-10",
+      "id": 15955033588,
+      "size": 28265265
+    },
+    {
+      "name": "hand-block-22",
+      "id": 15954874956,
+      "size": 29367559
+    }
+  ],
+  "results": [
+    {
+      "rank": 5,
+      "seed": 728401539,
+      "seat": 0,
+      "arm": "barbGeneric",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 18,
+      "actions": 194,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f",
+        "3467f7297dac361df88c17893811a5b8f41d2ad9a469a13b8881f629bce1c193"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [],
+      "candidateAttacks": [
+        [
+          12,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          16,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          18,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 5,
+      "seed": 728401539,
+      "seat": 0,
+      "arm": "barbLock",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 16,
+      "actions": 142,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f",
+        "3467f7297dac361df88c17893811a5b8f41d2ad9a469a13b8881f629bce1c193"
+      ],
+      "barbAudit": [
+        {
+          "turn": 2,
+          "why": "deploy-basic",
+          "card": "Binacle LOR",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 0
+          }
+        }
+      ],
+      "sourceAttacks": [],
+      "candidateAttacks": [
+        [
+          12,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          14,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          16,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 5,
+      "seed": 728401539,
+      "seat": 0,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 28,
+      "actions": 254,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "3467f7297dac361df88c17893811a5b8f41d2ad9a469a13b8881f629bce1c193"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          5,
+          "Mew VMAX",
+          "Cross Fusion Strike"
+        ],
+        [
+          9,
+          "Mew VMAX",
+          "Cross Fusion Strike"
+        ],
+        [
+          13,
+          "Mew VMAX",
+          "Cross Fusion Strike"
+        ],
+        [
+          17,
+          "Mew VMAX",
+          "Cross Fusion Strike"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          20,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          22,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          24,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          26,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          28,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 5,
+      "seed": 728401539,
+      "seat": 1,
+      "arm": "barbGeneric",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 16,
+      "actions": 96,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "3467f7297dac361df88c17893811a5b8f41d2ad9a469a13b8881f629bce1c193",
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          4,
+          "Mew VMAX",
+          "Cross Fusion Strike"
+        ],
+        [
+          8,
+          "Mew VMAX",
+          "Cross Fusion Strike"
+        ],
+        [
+          12,
+          "Mew VMAX",
+          "Cross Fusion Strike"
+        ],
+        [
+          16,
+          "Mew VMAX",
+          "Cross Fusion Strike"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          13,
+          "Tapu Lele-GX",
+          "Energy Drive"
+        ],
+        [
+          15,
+          "Tapu Lele-GX",
+          "Energy Drive"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 5,
+      "seed": 728401539,
+      "seat": 1,
+      "arm": "barbLock",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 16,
+      "actions": 96,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "3467f7297dac361df88c17893811a5b8f41d2ad9a469a13b8881f629bce1c193",
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f"
+      ],
+      "barbAudit": [
+        {
+          "turn": 1,
+          "why": "deploy-basic",
+          "card": "Binacle LOR",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 0
+          }
+        },
+        {
+          "turn": 5,
+          "why": "own-stadium",
+          "card": "Dimension Valley PHF",
+          "target": {
+            "player": 0,
+            "slot": 0,
+            "index": 0
+          }
+        }
+      ],
+      "sourceAttacks": [
+        [
+          4,
+          "Mew VMAX",
+          "Cross Fusion Strike"
+        ],
+        [
+          8,
+          "Mew VMAX",
+          "Cross Fusion Strike"
+        ],
+        [
+          12,
+          "Mew VMAX",
+          "Cross Fusion Strike"
+        ],
+        [
+          16,
+          "Mew VMAX",
+          "Cross Fusion Strike"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          13,
+          "Tapu Lele-GX",
+          "Energy Drive"
+        ],
+        [
+          15,
+          "Tapu Lele-GX",
+          "Energy Drive"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 5,
+      "seed": 728401539,
+      "seat": 1,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 30,
+      "actions": 223,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "3467f7297dac361df88c17893811a5b8f41d2ad9a469a13b8881f629bce1c193",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          4,
+          "Mew VMAX",
+          "Cross Fusion Strike"
+        ],
+        [
+          8,
+          "Mew VMAX",
+          "Cross Fusion Strike"
+        ],
+        [
+          12,
+          "Mew VMAX",
+          "Cross Fusion Strike"
+        ],
+        [
+          16,
+          "Mew VMAX",
+          "Cross Fusion Strike"
+        ],
+        [
+          20,
+          "Mew VMAX",
+          "Cross Fusion Strike"
+        ],
+        [
+          26,
+          "Mew VMAX",
+          "Cross Fusion Strike"
+        ],
+        [
+          30,
+          "Mew VMAX",
+          "Cross Fusion Strike"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          23,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          25,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          27,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          29,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 6,
+      "seed": 415307681,
+      "seat": 0,
+      "arm": "barbGeneric",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 23,
+      "actions": 168,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f",
+        "b50e4cf27c449653cf9c61e4e830b7a3d61f9b1c7e42a7dfd2d781a1c6e6895a"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          7,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          11,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          15,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          17,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          21,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ],
+        [
+          23,
+          "Iron Thorns ex",
+          "Volt Cyclone"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          18,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          20,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          22,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 6,
+      "seed": 415307681,
+      "seat": 0,
+      "arm": "barbLock",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 32,
+      "actions": 205,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f",
+        "b50e4cf27c449653cf9c61e4e830b7a3d61f9b1c7e42a7dfd2d781a1c6e6895a"
+      ],
+      "barbAudit": [
+        {
+          "turn": 2,
+          "why": "deploy-basic",
+          "card": "Binacle LOR",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 0
+          }
+        },
+        {
+          "turn": 2,
+          "why": "own-stadium",
+          "card": "Brooklet Hill GRI",
+          "target": {
+            "player": 0,
+            "slot": 0,
+            "index": 0
+          }
+        }
+      ],
+      "sourceAttacks": [],
+      "candidateAttacks": [
+        [
+          2,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          4,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          6,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          8,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          18,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          24,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          26,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          28,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          30,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          32,
+          "Mimikyu",
+          "Ghost Eye"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 6,
+      "seed": 415307681,
+      "seat": 0,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 40,
+      "actions": 257,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "b50e4cf27c449653cf9c61e4e830b7a3d61f9b1c7e42a7dfd2d781a1c6e6895a"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [],
+      "candidateAttacks": [
+        [
+          18,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          20,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          22,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          24,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          26,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          28,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          30,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          32,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          34,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          36,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          38,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          40,
+          "Mimikyu",
+          "Ghost Eye"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 6,
+      "seed": 415307681,
+      "seat": 1,
+      "arm": "barbGeneric",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 41,
+      "actions": 261,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "b50e4cf27c449653cf9c61e4e830b7a3d61f9b1c7e42a7dfd2d781a1c6e6895a",
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [],
+      "candidateAttacks": [
+        [
+          9,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          11,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          15,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          19,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          21,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          23,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          25,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          27,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          29,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          31,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          39,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          41,
+          "Mimikyu",
+          "Ghost Eye"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 6,
+      "seed": 415307681,
+      "seat": 1,
+      "arm": "barbLock",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 41,
+      "actions": 261,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "b50e4cf27c449653cf9c61e4e830b7a3d61f9b1c7e42a7dfd2d781a1c6e6895a",
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [],
+      "candidateAttacks": [
+        [
+          9,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          11,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          15,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          19,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          21,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          23,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          25,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          27,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          29,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          31,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          39,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          41,
+          "Mimikyu",
+          "Ghost Eye"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 6,
+      "seed": 415307681,
+      "seat": 1,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 55,
+      "actions": 356,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "b50e4cf27c449653cf9c61e4e830b7a3d61f9b1c7e42a7dfd2d781a1c6e6895a",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [],
+      "candidateAttacks": [
+        [
+          31,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          33,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          35,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          37,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          39,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          43,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          45,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          47,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          49,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          51,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          53,
+          "Mimikyu",
+          "Ghost Eye"
+        ],
+        [
+          55,
+          "Mimikyu",
+          "Ghost Eye"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 2389127401,
+      "seat": 0,
+      "arm": "barbGeneric",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 12,
+      "actions": 130,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          3,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          11,
+          "Regidrago V",
+          "Celestial Roar"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          2,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          6,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          8,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          10,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          12,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 2389127401,
+      "seat": 0,
+      "arm": "barbLock",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 12,
+      "actions": 130,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "barbAudit": [
+        {
+          "turn": 2,
+          "why": "deploy-basic",
+          "card": "Binacle LOR",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 0
+          }
+        }
+      ],
+      "sourceAttacks": [
+        [
+          3,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          11,
+          "Regidrago V",
+          "Celestial Roar"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          2,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          6,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          8,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          10,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          12,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 2389127401,
+      "seat": 0,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 13,
+      "actions": 124,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          3,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          9,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          13,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ]
+      ],
+      "candidateAttacks": [],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 2389127401,
+      "seat": 1,
+      "arm": "barbGeneric",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 17,
+      "actions": 172,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          2,
+          "Budew",
+          "Itchy Pollen"
+        ],
+        [
+          4,
+          "Budew",
+          "Itchy Pollen"
+        ],
+        [
+          10,
+          "Regidrago V",
+          "Dragon Laser"
+        ],
+        [
+          12,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          14,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          16,
+          "Regidrago V",
+          "Celestial Roar"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          13,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          15,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          17,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 2389127401,
+      "seat": 1,
+      "arm": "barbLock",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 16,
+      "actions": 140,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          2,
+          "Budew",
+          "Itchy Pollen"
+        ],
+        [
+          4,
+          "Budew",
+          "Itchy Pollen"
+        ],
+        [
+          6,
+          "Budew",
+          "Itchy Pollen"
+        ],
+        [
+          8,
+          "Budew",
+          "Itchy Pollen"
+        ],
+        [
+          10,
+          "Regidrago V",
+          "Dragon Laser"
+        ],
+        [
+          12,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          14,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          16,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          3,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          5,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 2389127401,
+      "seat": 1,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 21,
+      "actions": 216,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          2,
+          "Budew",
+          "Itchy Pollen"
+        ],
+        [
+          4,
+          "Budew",
+          "Itchy Pollen"
+        ],
+        [
+          6,
+          "Budew",
+          "Itchy Pollen"
+        ],
+        [
+          8,
+          "Budew",
+          "Itchy Pollen"
+        ],
+        [
+          10,
+          "Regidrago V",
+          "Dragon Laser"
+        ],
+        [
+          12,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          14,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          16,
+          "Budew",
+          "Itchy Pollen"
+        ],
+        [
+          18,
+          "Budew",
+          "Itchy Pollen"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          3,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          5,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          13,
+          "Wobbuffet",
+          "Psychic Assault"
+        ],
+        [
+          15,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          17,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          19,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          21,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 3095638107,
+      "seat": 0,
+      "arm": "barbGeneric",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 10,
+      "actions": 112,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f",
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          5,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          4,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          6,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          8,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          10,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 3095638107,
+      "seat": 0,
+      "arm": "barbLock",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 10,
+      "actions": 112,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f",
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          5,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          4,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          6,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          8,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          10,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 3095638107,
+      "seat": 0,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 16,
+      "actions": 211,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          5,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          7,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          4,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          6,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          8,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          16,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 3095638107,
+      "seat": 1,
+      "arm": "barbGeneric",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 15,
+      "actions": 201,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6",
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          2,
+          "Regidrago V",
+          "Celestial Roar"
+        ],
+        [
+          4,
+          "Regidrago V",
+          "Dragon Laser"
+        ],
+        [
+          6,
+          "Regidrago V",
+          "Dragon Laser"
+        ],
+        [
+          8,
+          "Regidrago V",
+          "Dragon Laser"
+        ],
+        [
+          12,
+          "Budew",
+          "Itchy Pollen"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          9,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          11,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          13,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          15,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 3095638107,
+      "seat": 1,
+      "arm": "barbLock",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 13,
+      "actions": 180,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6",
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          2,
+          "Regidrago V",
+          "Celestial Roar"
+        ],
+        [
+          4,
+          "Regidrago V",
+          "Celestial Roar"
+        ],
+        [
+          6,
+          "Regidrago V",
+          "Dragon Laser"
+        ],
+        [
+          8,
+          "Budew",
+          "Itchy Pollen"
+        ],
+        [
+          10,
+          "Budew",
+          "Itchy Pollen"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          3,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          5,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          7,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          9,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          11,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          13,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 3095638107,
+      "seat": 1,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 7,
+      "actions": 131,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          2,
+          "Regidrago V",
+          "Celestial Roar"
+        ],
+        [
+          4,
+          "Regidrago V",
+          "Celestial Roar"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          3,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          5,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          7,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 22,
+      "seed": 3659012837,
+      "seat": 0,
+      "arm": "barbGeneric",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 11,
+      "actions": 121,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f",
+        "3fe3eb796e7420b2ca58ac2061fb04d9f9719c97030442e7e3e81faca3b1f621"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          4,
+          "Vikavolt V",
+          "Paralyzing Bolt"
+        ],
+        [
+          10,
+          "Mega Absol ex",
+          "Terminal Period"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          5,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          7,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          9,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          11,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 22,
+      "seed": 3659012837,
+      "seat": 0,
+      "arm": "barbLock",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 11,
+      "actions": 121,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f",
+        "3fe3eb796e7420b2ca58ac2061fb04d9f9719c97030442e7e3e81faca3b1f621"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          4,
+          "Vikavolt V",
+          "Paralyzing Bolt"
+        ],
+        [
+          10,
+          "Mega Absol ex",
+          "Terminal Period"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          5,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          7,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          9,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          11,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 22,
+      "seed": 3659012837,
+      "seat": 0,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 11,
+      "actions": 137,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "3fe3eb796e7420b2ca58ac2061fb04d9f9719c97030442e7e3e81faca3b1f621"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          4,
+          "Vikavolt V",
+          "Paralyzing Bolt"
+        ],
+        [
+          10,
+          "Vikavolt V",
+          "Paralyzing Bolt"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          5,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          7,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          9,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          11,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 22,
+      "seed": 3659012837,
+      "seat": 1,
+      "arm": "barbGeneric",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 24,
+      "actions": 219,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "3fe3eb796e7420b2ca58ac2061fb04d9f9719c97030442e7e3e81faca3b1f621",
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          11,
+          "Vikavolt V",
+          "Paralyzing Bolt"
+        ],
+        [
+          13,
+          "Vikavolt V",
+          "Paralyzing Bolt"
+        ],
+        [
+          15,
+          "Vikavolt V",
+          "Paralyzing Bolt"
+        ],
+        [
+          17,
+          "Vikavolt V",
+          "Paralyzing Bolt"
+        ],
+        [
+          19,
+          "Vikavolt V",
+          "Paralyzing Bolt"
+        ],
+        [
+          23,
+          "Mega Absol ex",
+          "Claw of Darkness"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          20,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          22,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          24,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 22,
+      "seed": 3659012837,
+      "seat": 1,
+      "arm": "barbLock",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 24,
+      "actions": 217,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "3fe3eb796e7420b2ca58ac2061fb04d9f9719c97030442e7e3e81faca3b1f621",
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          11,
+          "Vikavolt V",
+          "Paralyzing Bolt"
+        ],
+        [
+          13,
+          "Vikavolt V",
+          "Paralyzing Bolt"
+        ],
+        [
+          15,
+          "Vikavolt V",
+          "Paralyzing Bolt"
+        ],
+        [
+          17,
+          "Vikavolt V",
+          "Paralyzing Bolt"
+        ],
+        [
+          19,
+          "Vikavolt V",
+          "Paralyzing Bolt"
+        ],
+        [
+          23,
+          "Mega Absol ex",
+          "Terminal Period"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          2,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          4,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          6,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          8,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          10,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          12,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          14,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          16,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          18,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          20,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          22,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          24,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 22,
+      "seed": 3659012837,
+      "seat": 1,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 24,
+      "actions": 205,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "3fe3eb796e7420b2ca58ac2061fb04d9f9719c97030442e7e3e81faca3b1f621",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          11,
+          "Vikavolt V",
+          "Paralyzing Bolt"
+        ],
+        [
+          13,
+          "Vikavolt V",
+          "Paralyzing Bolt"
+        ],
+        [
+          15,
+          "Vikavolt V",
+          "Paralyzing Bolt"
+        ],
+        [
+          17,
+          "Vikavolt V",
+          "Paralyzing Bolt"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          2,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          4,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          6,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          8,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          10,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          12,
+          "Shadow Rider Calyrex V",
+          "Astral Barrage"
+        ],
+        [
+          14,
+          "Shadow Rider Calyrex V",
+          "Astral Barrage"
+        ],
+        [
+          16,
+          "Shadow Rider Calyrex V",
+          "Astral Barrage"
+        ],
+        [
+          18,
+          "Shadow Rider Calyrex V",
+          "Shadow Mist"
+        ],
+        [
+          20,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          22,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ],
+        [
+          24,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 1918435273,
+      "seat": 0,
+      "arm": "barbGeneric",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 14,
+      "actions": 172,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f",
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          2,
+          "Regidrago V",
+          "Celestial Roar"
+        ],
+        [
+          4,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          5,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          9,
+          "Budew",
+          "Itchy Pollen"
+        ],
+        [
+          11,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          8,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          10,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          12,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          14,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 1918435273,
+      "seat": 0,
+      "arm": "barbLock",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 14,
+      "actions": 172,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f",
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          2,
+          "Regidrago V",
+          "Celestial Roar"
+        ],
+        [
+          4,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          5,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          9,
+          "Budew",
+          "Itchy Pollen"
+        ],
+        [
+          11,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          8,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          10,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          12,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          14,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 1918435273,
+      "seat": 0,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 24,
+      "actions": 249,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          4,
+          "Regidrago V",
+          "Celestial Roar"
+        ],
+        [
+          6,
+          "Regidrago V",
+          "Dragon Laser"
+        ],
+        [
+          8,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          10,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          12,
+          "Budew",
+          "Itchy Pollen"
+        ],
+        [
+          14,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          16,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          18,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          20,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          22,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          24,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          5,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          7,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          11,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          13,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 1918435273,
+      "seat": 1,
+      "arm": "barbGeneric",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 12,
+      "actions": 155,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246",
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          3,
+          "Regidrago VSTAR",
+          "Apex Dragon"
+        ],
+        [
+          11,
+          "Regidrago V",
+          "Dragon Laser"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          4,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          8,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          10,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          12,
+          "Shadow Rider Calyrex VMAX",
+          "Max Geist"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 1918435273,
+      "seat": 1,
+      "arm": "barbLock",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 10,
+      "actions": 118,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246",
+        "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f"
+      ],
+      "barbAudit": [
+        {
+          "turn": 4,
+          "why": "deploy-basic",
+          "card": "Binacle LOR",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 2
+          }
+        }
+      ],
+      "sourceAttacks": [
+        [
+          9,
+          "Regidrago V",
+          "Celestial Roar"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          4,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          6,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          8,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          10,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 1918435273,
+      "seat": 1,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 10,
+      "actions": 129,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "barbAudit": [],
+      "sourceAttacks": [
+        [
+          5,
+          "Regidrago V",
+          "Celestial Roar"
+        ]
+      ],
+      "candidateAttacks": [
+        [
+          4,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          6,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          8,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ],
+        [
+          10,
+          "Lillie's Clefairy ex",
+          "Full Moon Rondo"
+        ]
+      ],
+      "researchSha": "ca7a47fabb9ead693ba30b42853cbec381630649",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    }
+  ],
+  "totals": {
+    "labLean": {
+      "wins": 9,
+      "losses": 3
+    },
+    "barbGeneric": {
+      "wins": 10,
+      "losses": 2
+    },
+    "barbLock": {
+      "wins": 10,
+      "losses": 2
+    }
+  },
+  "perRank": {
+    "5": {
+      "labLean": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "barbGeneric": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "barbLock": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      }
+    },
+    "6": {
+      "labLean": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "barbGeneric": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "barbLock": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      }
+    },
+    "10": {
+      "labLean": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "barbGeneric": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "barbLock": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      }
+    },
+    "21": {
+      "labLean": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "barbGeneric": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "barbLock": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      }
+    },
+    "22": {
+      "labLean": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "barbGeneric": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "barbLock": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      }
+    },
+    "32": {
+      "labLean": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "barbGeneric": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "barbLock": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      }
+    }
+  }
+}
