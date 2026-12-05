@@ -15,11 +15,14 @@ function key(r){return [r.cohort,r.rank,r.seed,r.seat,r.arm].join(':');}
 function options(cohort,rank,seed,seat,arm,outDir){
   if(!seeds[cohort]?.[rank]?.includes(seed)||![0,1].includes(seat)||!ARMS.includes(arm))
     throw Error('unregistered source-portfolio v6 cell');
-  return {
+  const common={
     rank,seed,seat,arms:[arm],crossArchitecture:true,
     regidragoPilot:'v6',thornsPilot:false,energyPromptRepair:true,
-    maxActions:950,outDir,captureTrace:true,quiet:true,
-    pressurePolicy:'v15',connectorV16:true,regidragoTempoV17:true,
+    maxActions:950,outDir,captureTrace:true,quiet:true
+  };
+  if(arm==='fangV16e')return common;
+  return {
+    ...common,pressurePolicy:'v15',connectorV16:true,regidragoTempoV17:true,
     regidragoTempoV19:true,wallRecursionV18:true,wallEscapeV20:true,
     wallFirstV23:true,thinOpeningRescue:true,exitToolPriority:true,
     thinDenial:true,drawAccess:true,labPilot:true,wallResponse:true,
