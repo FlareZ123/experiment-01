@@ -1,7 +1,7 @@
 # First-attack v1 expansion against Regidrago v5 — readout
 
 Workflow: [47522052199](https://github.com/FlareZ123/experiment-01/actions/runs/47522052199)  
-Research revision: `3f4a8f3e7d5f8c7c2d7a4c3b9f1e7a5d6c8b9a10`  
+Research revision: `9d5eef9e4303185555908c6934fce95e5c427140`  
 Twinleaf: `a9905a76a6c4103ba4b6cb9a49e86bad795c5c05`
 
 ## Coverage
