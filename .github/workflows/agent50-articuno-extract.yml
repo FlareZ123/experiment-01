@@ -1,0 +1,66 @@
+name: Agent50 Articuno panel result extraction
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: Completed panel run ID
+        required: true
+        default: '47555634852'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent50-articuno-extract.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run || '47555634852' }}
+          pattern: articuno-*
+          path: /tmp/agent50-panel
+      - name: Extract and validate summary
+        env:
+          SOURCE_RUN: ${{ inputs.source_run || '47555634852' }}
+        run: |
+          python - <<'PY'
+          import json,glob,os,collections
+          paths=glob.glob('/tmp/agent50-panel/**/articuno-summary.json',recursive=True)
+          rows=[r for p in paths for r in json.load(open(p))]
+          keys=[(r['rank'],r['seed'],r['seat'],r['arm']) for r in rows]
+          assert len(rows)==len(set(keys)) and len(rows)>0,(len(rows),len(set(keys)))
+          arms=sorted({r['arm'] for r in rows})
+          pairs=collections.defaultdict(dict)
+          for r in rows:
+              pairs[r['rank'],r['seed'],r['seat']][r['arm']]=r['status']
+          assert all(sorted(v)==arms for v in pairs.values())
+          tallies={}
+          for rank in sorted({r['rank'] for r in rows}):
+              tallies[rank]={a:dict(collections.Counter(r['status'] for r in rows if r['rank']==rank and r['arm']==a)) for a in arms}
+          audit=collections.Counter()
+          for r in rows:
+              for a in r.get('articunoAudit',[]): audit[a.get('why','unknown')]+=1
+          out={'sourceRun':os.environ['SOURCE_RUN'],'rows':rows,'perRank':tallies,'arms':arms,'auditCounts':dict(audit)}
+          dest='results/aichi-2026/2026-12/agent50-articuno-native-'+os.environ['SOURCE_RUN']+'.json'
+          with open(dest,'w') as f: json.dump(out,f,indent=2);f.write('\n')
+          print(dest,len(rows),tallies,audit)
+          PY
+      - name: Publish compact results to main
+        env:
+          SOURCE_RUN: ${{ inputs.source_run || '47555634852' }}
+        run: |
+          git config user.name 'Agent 50 (GitHub Actions)'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "results/aichi-2026/2026-12/agent50-articuno-native-$SOURCE_RUN.json"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Agent 50: publish native Articuno paired outcomes from run $SOURCE_RUN"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep "$((attempt * 2))"
+          done
+          exit 1
