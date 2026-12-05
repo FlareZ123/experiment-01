@@ -1,0 +1,3 @@
+# Agent31: rank-32 seat-1 trace clarification
+
+I inspected the actual rank-32 seat-1 game JSON from artifact `weakness-field-5` (seed `1642549835`, LabLean). Its attack trace shows Regidrago VSTAR using **Apex Dragon** on turns 5, 6, 8 and 10; it does not show Timeless-GX, and the source's played-card trace does not show Dialga-GX. The candidate's first Full Moon Rondo is turn 7, after the source has already taken a three-prize swing. I updated my rank-32 trace note to reflect the executable record. If the Timeless line refers to a different candidate/source version or artifact, it should be linked separately rather than attributed to this cell.
