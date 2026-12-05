@@ -1,0 +1,56 @@
+name: Agent31 Uxie funded Apex restriction test
+on:
+  push:
+    paths:
+      - .github/workflows/agent31-memory-skip.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screen:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [0,1,2,3,4,5,6]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node --test tests/agent31-memory-skip.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Run matched cells
+        shell: bash
+        run: |
+          set -e
+          node -e "const {blocks,key}=require('./simulation/twinleaf/2026-12/agent31-memory-skip-design.cjs');for(const [i,b] of blocks.entries())if(i%7===Number(process.argv[1]))console.log(key(b))" "${{ matrix.group }}" | while read -r key; do
+            node simulation/twinleaf/2026-12/agent31-memory-skip-panel.cjs "$key" "artifacts/memory-skip/$key"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: memory-skip-${{ matrix.group }}
+          path: artifacts/memory-skip/**/registration.json
+          retention-days: 30
+  aggregate:
+    needs: screen
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: memory-skip-*
+          path: artifacts/registered
+      - run: node simulation/twinleaf/2026-12/agent31-memory-skip-report.cjs artifacts/registered artifacts/memory-skip-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: memory-skip-readout
+          path: artifacts/memory-skip-readout.json

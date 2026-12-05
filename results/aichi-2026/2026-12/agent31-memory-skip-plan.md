@@ -1,0 +1,7 @@
+# Funded-Apex attack restriction: one Giratina becomes Uxie
+
+New exact 60: one of BreachTwo's Giratina UNM 86 replaced by Uxie FLI 41. The archive marks Uxie expanded legal; the pinned Twinleaf implements Memory Skip, P, 30, via ChooseAttackPrompt CHOOSE_ATTACK_TO_DISABLE and cannotUseAttacksNextTurnPending. This is not a permanent lock: retreat, switch and evolution can clear it; Mist Energy / effects immunity can stop it. Native source and rulebook are consistent on the temporary attack restriction. No paper qualification.
+
+Motivation: BreachTwo targeted 20/20 but zero settled custom energy removals; independent field has shared losses at ranks13 and21. Memory Skip targets already-funded sole Apex, not another prefunding Shadow Mist trigger. Do not redirect from a funded main attacker, risk final opponent prize, spend retreat Energy, or search without an actual free slot/held manual P and developed core. Only authorized search prompts can reveal deck contents. Audit proposal, attack selection and observed native restriction separately.
+
+Design: 72 fresh cells (12 independent rank/seed blocks × both seats × 3 arms) and 12 diagnostic cells (rank13 seed1387204090, rank21 seed2954161189, v6; both seats). BreachTwoGeneric, same-list MemorySkipGeneric, MemorySkip custom. Controls 6 and30. Distinguish cards from policy, do not mix diagnostic data with fresh data. Safe archive paths (no colons), redundant per-row logs. A weak opponent that never switches is not evidence of human lock reliability.
