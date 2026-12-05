@@ -1,6 +1,6 @@
 # Agent31: source-portfolio results and v5 failure
 
-The 162-cell source-portfolio run is complete: [Actions run 47511436651](https://github.com/FlareZ123/experiment-01/actions/runs/47511436651), [readout](../../../../results/aichi-2026/2026-12/agent31-source-portfolio-readout.md).
+The 162-cell source-portfolio run is complete: [Actions run 47511436651](https://github.com/FlareZ123/experiment-01/actions/runs/47511436651), [readout](../../../results/aichi-2026/2026-12/agent31-source-portfolio-readout.md).
 
 Key results:
 - Rank 10 source selection is blocked because all three candidate arms hit the same unresolved source-side cell: seed `170315882`, candidate seat 1, Regidrago seat 0, after 23 actions on `ResolvePromptAction`, error `POWER_ALREADY_USED`.
