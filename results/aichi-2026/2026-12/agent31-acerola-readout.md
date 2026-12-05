@@ -1,0 +1,3 @@
+# Acerola prize denial: native panel
+
+96/96 terminal, base 21/32, fixed Acerola generic 21/32, custom guarded 21/32. Both challengers recover two losses (rank30/32), regress two wins (rank1/22), same outcomes on every matched custom/generic game. Zero custom denial intents. Initial reporter's secondary audit-count column used stale Horror audit names and is not a valid bounce count; corrected in e87f082ae54fa2c03ec67e836b6b19bfa6405622. The custom policy did not demonstrate activation or improvement, so no rerun necessary. Reject promotion. [Run 47554229158](https://github.com/FlareZ123/experiment-01/actions/runs/47554229158).

@@ -1,0 +1,229 @@
+{
+  "run": 47554229158,
+  "expected": 96,
+  "actual": 96,
+  "totals": {
+    "labLean": {
+      "win": 21,
+      "loss": 11,
+      "unresolved": 0,
+      "other": 0,
+      "plays": 0,
+      "cards": 0
+    },
+    "leanAcerola": {
+      "win": 21,
+      "loss": 11,
+      "unresolved": 0,
+      "other": 0,
+      "plays": 0,
+      "cards": 0
+    },
+    "leanAcerolaPlan": {
+      "win": 21,
+      "loss": 11,
+      "unresolved": 0,
+      "other": 0,
+      "plays": 0,
+      "cards": 0
+    }
+  },
+  "pairs": {
+    "labLean": {
+      "win->win": 19,
+      "loss->loss": 9,
+      "win->loss": 2,
+      "loss->win": 2
+    },
+    "leanAcerola": {
+      "win->win": 21,
+      "loss->loss": 11
+    }
+  },
+  "byRank": {
+    "1": {
+      "labLean": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanAcerola": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "leanAcerolaPlan": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "5": {
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanAcerola": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanAcerolaPlan": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "10": {
+      "labLean": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "leanAcerola": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "leanAcerolaPlan": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "12": {
+      "labLean": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanAcerola": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanAcerolaPlan": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "21": {
+      "labLean": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "leanAcerola": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "leanAcerolaPlan": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "22": {
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanAcerola": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanAcerolaPlan": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "30": {
+      "labLean": [
+        1,
+        3,
+        0,
+        0,
+        0
+      ],
+      "leanAcerola": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "leanAcerolaPlan": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "32": {
+      "labLean": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "leanAcerola": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanAcerolaPlan": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}
