@@ -1,0 +1,47 @@
+name: Agent45 attack tax native panel
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/agent45-tax-native.yml'
+permissions:
+  contents: read
+jobs:
+  mechanics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+        working-directory: vendor/twinleaf/ptcg-server
+      - run: npm run build
+        working-directory: vendor/twinleaf/ptcg-server
+      - run: node --test tests/2026-12/agent45-tax-pilot.test.cjs
+      - run: node simulation/twinleaf/2026-11/agent45-tax-mechanics.cjs
+  native:
+    needs: mechanics
+    strategy:
+      fail-fast: false
+      matrix:
+        rank: [10, 21, 32, 6, 22, 5, 9]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+        working-directory: vendor/twinleaf/ptcg-server
+      - run: npm run build
+        working-directory: vendor/twinleaf/ptcg-server
+      - run: node simulation/twinleaf/2026-11/agent45-tax-panel.cjs ${{ matrix.rank }} artifacts/tax
+      - run: cat artifacts/tax/tax-summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tax-${{ matrix.rank }}
+          path: artifacts/tax
