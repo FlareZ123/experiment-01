@@ -1,0 +1,6 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const {decide}=require('../simulation/twinleaf/2026-11/agent31-beach-lastchance.cjs');
+const view={globalTurn:2,decisionKind:'owner-root',ownPublic:{active:'Shadow Rider Calyrex V CRE',stadium:['Tropical Beach BWP'],deckCount:42},opponentPublic:{stadium:[]},ownTurnResources:{stadiumUsedTurn:0,stadiumPlayedTurn:0,stadiumPlayLocked:false},ownHand:['Psychic Energy CRE','Fog Crystal CRE','Float Stone BKT']};
+test('last-chance actual pass, not legal attack or other action',()=>{assert.equal(decide({action:'PassTurnAction',legalAttack:false,view}).cardsToDraw,4);assert.equal(decide({action:'PassTurnAction',legalAttack:true,view}),null);assert.equal(decide({action:'AttackAction',legalAttack:false,view}),null);});
+test('held Beach when empty Stadium, no destructive replacement',()=>{const v={...view,ownPublic:{...view.ownPublic,stadium:[]},ownHand:['Tropical Beach BWP','Fog Crystal CRE','Psychic Energy CRE']};assert.equal(decide({action:'PassTurnAction',legalAttack:false,view:v}).kind,'play-tropical-beach');assert.equal(decide({action:'PassTurnAction',legalAttack:false,view:{...v,ownPublic:{...v.ownPublic,stadium:['Sky Field ROS']}}}),null);});
