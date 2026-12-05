@@ -1,0 +1,7 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {reductionAllowed}=require('../simulation/twinleaf/2026-11/agent31-loving-veil.cjs');
+const {guardOpportunity,charmOpportunity}=require('../simulation/twinleaf/2026-11/agent31-attack-resilience.cjs');
+test('Loving Veil exclusively reduces opposing V attack damage to own in-play board',()=>{const x={radiantInPlay:true,defenderIsOwner:true,attackerIsOwner:false,attackerV:true,blocked:false,damage:150};assert.equal(reductionAllowed(x),true);for(const [k,v] of Object.entries({radiantInPlay:false,defenderIsOwner:false,attackerIsOwner:true,attackerV:false,blocked:true,damage:0}))assert.equal(reductionAllowed({...x,[k]:v}),false,k);assert.equal(150-20+200-20,310);});
+test('guard reserves bench when core and threat visible, not under suppression',()=>{const x={enemyV:true,locked:false,core:1,benchSpace:true,hasGuard:false,handFuel:true,turn:2};assert.equal(guardOpportunity(x),true);assert.equal(guardOpportunity({...x,locked:true}),false);assert.equal(guardOpportunity({...x,core:0}),false);});
+test('charm does not occupy essential tool slot or unpowered basic',()=>{const x={enemyV:true,enemyClef:false,host:'Shadow Rider Calyrex V CRE',toolEmpty:true,locked:false,core:1,energy:1,turn:2};assert.equal(charmOpportunity(x),true);assert.equal(charmOpportunity({...x,energy:0}),false);assert.equal(charmOpportunity({...x,toolEmpty:false}),false);});

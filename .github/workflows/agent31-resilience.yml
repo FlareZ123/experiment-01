@@ -1,0 +1,66 @@
+name: Agent31 V-attack survival factorial
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-resilience.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - group: 1
+            blocks: '1:1190716269 5:1219382407 10:410981271 21:1390529031'
+          - group: 2
+            blocks: '1:3109536003 5:3508847711 10:3619082117 21:2766394029'
+          - group: 3
+            blocks: '12:3701953311 22:167691936 30:507481151 32:232570837'
+          - group: 4
+            blocks: '12:981749123 22:4149265159 30:3907185173 32:3099368713'
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/agent31-attack-resilience.test.cjs
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native fresh paired blocks
+        run: |
+          for block in ${{ matrix.blocks }}; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-12/agent31-resilience-panel.cjs "$rank" "$seed" "artifacts/resilience/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resilience-${{ matrix.group }}
+          path: artifacts/resilience/**/summary.json
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: panel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: resilience-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-resilience-report.cjs collected resilience-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resilience-readout
+          path: resilience-readout.json
+          retention-days: 30
