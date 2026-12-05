@@ -72,6 +72,8 @@ const arms={
  v16ao:{file:'direct-fang-v16-poison-hybrid-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true},
  v16e:{file:'direct-fang-v16-poison-hybrid-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true},
  v16a:{absoluteFile:'results/decks/2026-12/agent47/direct-fang-v16-arven-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true},
+ v16ac:{absoluteFile:'results/decks/2026-12/agent47/direct-fang-v16-arven-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true,directConversion:true},
+ v16m:{absoluteFile:'results/decks/2026-12/agent47/direct-fang-v16-mobility-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true,directConversion:true},
  v16ar:{absoluteFile:'results/decks/2026-12/agent47/direct-fang-v16-arven-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true,directResilient:true},
  v16r:{absoluteFile:'results/decks/2026-12/agent47/direct-fang-v16-resilient-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true,directResilient:true},
  v15e:{file:'direct-fang-v15-piers-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directEconomy:true}
@@ -151,6 +153,7 @@ for(const rank of ranks){
      economyPasses:ownAudit.filter(x=>x.why==='fang-economy-pass').length,
      discardEnergyPromptFallbackEvents:game.discardEnergyPromptFallbackEvents??[],
      discardEnergyPromptFallbacks:game.discardEnergyPromptFallbackEvents?.length??0,
+     conversionActions:ownAudit.filter(x=>x.why.startsWith('fang-convert-')),
      resilienceActions:ownAudit.filter(x=>x.why.startsWith('fang-resilient-')),
      arvenUses:ownAudit.filter(x=>x.why==='fang-arven-item-tool-bundle').length,
      piersUses:ownAudit.filter(x=>x.why==='fang-piers-dark-energy-bundle').length,
