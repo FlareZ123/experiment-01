@@ -53,24 +53,24 @@ function installArticuno(ai,seat){
  const emit=(s,a,why,extra={})=>{if(valid(s,a)){audit.push({turn:s.turn,why,...extra});return a;}return null;};
  const play=(s,p,n,t,why)=>{const c=hand(p,n);return c&&emit(s,new PlayCardAction(id,cards(p.hand).indexOf(c),t),why,{card:c.fullName});};
  const hasPower=(x,n)=>pk(x)?.powers?.some(q=>q.name===n);
- const broadLock=(s,p,o)=>st(s)==='Silent Lab'||hasPower(p.active,'Mischievous Lock')||hasPower(o.active,'Mischievous Lock')||hasPower(o.active,'Neutralizing Gas')||[...rows(p),...rows(o)].some(x=>hasPower(x,'Power of Alchemy')||hasPower(x,'Garbotoxin')&&toolCards(x).length>0);
- const fairy=(s,p,o)=>rows(p).some(x=>full(x)===CLEF)&&!broadLock(s,p,o)&&st(s)!=='Path to the Peak'&&!hasPower(o.active,'Initialization');
- function freePivot(s,p,o){
+ const broadLock=(s,p,o,stadium=st(s))=>stadium==='Silent Lab'||hasPower(p.active,'Mischievous Lock')||hasPower(o.active,'Mischievous Lock')||hasPower(o.active,'Neutralizing Gas')||[...rows(p),...rows(o)].some(x=>hasPower(x,'Power of Alchemy')||hasPower(x,'Garbotoxin')&&toolCards(x).length>0);
+ const fairy=(s,p,o,stadium=st(s))=>rows(p).some(x=>full(x)===CLEF)&&!broadLock(s,p,o,stadium)&&stadium!=='Path to the Peak'&&!hasPower(o.active,'Initialization');
+ function freePivot(s,p,o,stadium=st(s)){
   const a=pk(p.active);if(!a||p.retreatedTurn===s.turn||p.active.asleep||p.active.paralyzed)return false;
   if((a.retreat??[]).length===0)return true;
-  if(a.stage===Stage.BASIC&&rows(p).some(x=>pk(x)?.name==='Latias ex')&&!broadLock(s,p,o)&&st(s)!=='Path to the Peak'&&!hasPower(o.active,'Initialization'))return true;
-  return st(s)!=='Jamming Tower'&&toolCards(p.active).some(c=>c.name==='Float Stone')&&!toolCards(o.active).some(c=>c.name==='Tool Jammer');
+  if(a.stage===Stage.BASIC&&rows(p).some(x=>pk(x)?.name==='Latias ex')&&!broadLock(s,p,o,stadium)&&stadium!=='Path to the Peak'&&!hasPower(o.active,'Initialization'))return true;
+  return stadium!=='Jamming Tower'&&toolCards(p.active).some(c=>c.name==='Float Stone')&&!toolCards(o.active).some(c=>c.name==='Tool Jammer');
  }
  const remaining=x=>(Number(pk(x)?.hp)||Infinity)+Math.max(0,Number(x.hpBonus)||0)-(Number(x.damage)||0);
  const safeTools=x=>toolCards(x).every(c=>['Forest Seal Stone','Float Stone','Air Balloon','Muscle Band','Choice Band','Choice Belt','Supereffective Glasses','Stealthy Hood'].includes(c.name));
- const prizes=x=>/VMAX|TAG TEAM|Mega .* ex/.test(pk(x)?.name??'')?3:/ V(?:STAR)?$| ex$|-GX$/.test(pk(x)?.name??'')?2:1;
- function targetRows(s,p,o){
-  const benchGuard=rows(o).some(x=>['Wave Veil','Bench Barrier','Flower Curtain','Safeguard','Sky Pillar'].some(n=>hasPower(x,n))&&pk(x)?.name!=='Mimikyu');
+ const prizes=x=>/VMAX|TAG TEAM|&.*-GX|Mega .* ex/.test(pk(x)?.name??'')?3:/ V(?:STAR)?$| ex$|-GX$/.test(pk(x)?.name??'')?2:1;
+ function targetRows(s,p,o,stadium=st(s)){
+  const benchGuard=rows(o).some(x=>['Wave Veil','Bench Barrier','Flower Curtain','Sky Pillar'].some(n=>hasPower(x,n))&&pk(x)?.name!=='Mimikyu');
   return [{x:o.active,active:true,index:-1},...o.bench.map((x,index)=>({x,active:false,index}))].filter(r=>pk(r.x)).map(r=>{
    const name=pk(r.x).name,dragon=/^Regidrago V(?:STAR)?$/.test(name);
    const otherModifier=!safeTools(r.x)||(!r.active&&benchGuard)||(!dragon&&r.active&&(pk(r.x)?.resistance??[]).length>0);
    return {...r,prizes:prizes(r.x),pressure:dragon?100:/(Budew|Dedenne|Crobat|Squawkabilly|Tapu Lele)/.test(name)?50:0,
-    projection:projection({active:r.active,dragon,fairy:fairy(s,p,o)&&!r.x.noWeaknessNextTurn,remaining:remaining(r.x),reduction:Number(r.x.damageReductionNextTurn)||0,prevented:!!r.x.preventDamageNextTurn,otherModifier})};
+    projection:projection({active:r.active,dragon,fairy:fairy(s,p,o,stadium)&&!r.x.noWeaknessNextTurn,remaining:remaining(r.x),reduction:Number(r.x.damageReductionNextTurn)||0,prevented:!!r.x.preventDamageNextTurn,otherModifier})};
   });
  }
  function existingLethal(s,p,o){
@@ -84,12 +84,15 @@ function installArticuno(ai,seat){
  let pending=null,turn=-1,tried=new Set();
  const canAttack=s=>s.turn>1;
  function getPlan(s,p,o){
-  const t=pickTarget(targetRows(s,p,o)),pivot=full(p.active)===BIRD||freePivot(s,p,o);
-  const here=st(s),canValley=here!=='Dimension Valley'&&here!=='Temple of Sinnoh'&&p.bench.filter(pk).length<=5&&o.bench.filter(pk).length<=5&&!!hand(p,'Dimension Valley');
+  const here=st(s),valley=hand(p,'Dimension Valley');
+  const canValley=here!=='Dimension Valley'&&here!=='Temple of Sinnoh'&&p.bench.filter(pk).length<=5&&o.bench.filter(pk).length<=5&&!!valley&&valid(s,new PlayCardAction(id,cards(p.hand).indexOf(valley),board));
   const possibleStadium=canValley?'Dimension Valley':here;
-  const live=!broadLock(s,p,o);
-  const direct=immediate({held:held(p),manual:manual(s,p),stadium:possibleStadium,pivot,attackAllowed:canAttack(s),lethal:!!t,abilityLive:live});
-  return {t,pivot,live,direct,possibleStadium,canValley};
+  const forStadium=stadium=>{
+   const t=pickTarget(targetRows(s,p,o,stadium)),pivot=full(p.active)===BIRD||freePivot(s,p,o,stadium),live=!broadLock(s,p,o,stadium);
+   return {t,pivot,live,direct:immediate({held:held(p),manual:manual(s,p),stadium,pivot,attackAllowed:canAttack(s),lethal:!!t,abilityLive:live})};
+  };
+  const actual=forStadium(here),possible=forStadium(possibleStadium);
+  return {...possible,actual,possibleStadium,canValley};
  }
  ai.decodeNextAction=function(s){
   const p=s.players.find(x=>x.id===id),o=s.players.find(x=>x.id!==id);if(!p||!o)return old(s);
@@ -133,6 +136,8 @@ function installArticuno(ai,seat){
   if(canAttack(s)&&plan.t&&!existing){
    // First consume an already established bird if it has a legal KO route.
    for(const r of birdRows){
+    if(plan.canValley&&!plan.actual.t&&plan.t&&nP(r.x)+Number(manual(s,p)&&held(p)>0)>=cost('Dimension Valley')){const a=play(s,p,'Dimension Valley',board,'bird-valley-unlock');if(a)return a;}
+    if(!plan.actual.t)continue;
     const pivot=r.active||freePivot(s,p,o);
     if(!pivot)continue;
     const c=cost(st(s)),e=nP(r.x),need=Math.max(0,c-e);
@@ -143,7 +148,7 @@ function installArticuno(ai,seat){
      const a=play(s,p,'Psychic Energy',target(r.active?SlotType.ACTIVE:SlotType.BENCH,r.index),'bird-manual');if(a)return a;
     }
     if(need===0){
-     if(r.active){const a=emit(s,new AttackAction(id,'Psylaser'),'psylaser-attack',{target:pk(plan.t.x)?.name,projected:plan.t.projection.damage});if(a){pending={kind:'attack',active:plan.t.active,index:plan.t.index};return a;}}
+     if(r.active){const a=emit(s,new AttackAction(id,'Psylaser'),'psylaser-attack',{target:pk(plan.actual.t.x)?.name,projected:plan.actual.t.projection.damage});if(a){pending={kind:'attack',active:plan.actual.t.active,index:plan.actual.t.index};return a;}}
      else{const a=emit(s,new RetreatAction(id,r.index),'bird-pivot');if(a)return a;}
     }
    }
@@ -155,7 +160,7 @@ function installArticuno(ai,seat){
      tried.add('letter');const a=play(s,p,"Professor's Letter",board,'bird-letter');if(a){pending={kind:'letter'};return a;}
     }
     if(plan.direct){
-     if(plan.canValley&&cost(st(s))>held(p)){const a=play(s,p,'Dimension Valley',board,'bird-valley');if(a)return a;}
+     if(plan.canValley&&!plan.actual.direct){const a=play(s,p,'Dimension Valley',board,'bird-valley');if(a)return a;return old(s);}
      if(techInHand){const a=play(s,p,BIRD,target(SlotType.BENCH,free),'bird-deploy-for-ko');if(a){pending={kind:'bird'};return a;}}
      if(fog&&!tried.has('fog')&&!p.cannotPlayItemCards){tried.add('fog');const a=play(s,p,'Fog Crystal',board,'bird-fog');if(a){pending={kind:'fog'};return a;}}
     }
@@ -163,13 +168,14 @@ function installArticuno(ai,seat){
   }
   // Bank extra energy for Max Geist, without stealing the core's manual
   // attachment or using the last Bench slot. This is not a Psylaser claim.
-  if(turn<=5&&free>=0&&p.bench.filter(pk).length<(st(s)==='Sky Field'?7:4)&&!birdRows.length&&techInHand&&plan.live&&held(p)>=2+Number(manual(s,p))&&rows(p).some(x=>full(x)===V||full(x)===MAX)&&!existing){
+  if(turn<=5&&free>=0&&p.bench.filter(pk).length<(st(s)==='Sky Field'?7:4)&&!birdRows.length&&techInHand&&!broadLock(s,p,o)&&held(p)>=2+Number(manual(s,p))&&rows(p).some(x=>full(x)===V||full(x)===MAX)&&!existing){
    const a=play(s,p,BIRD,target(SlotType.BENCH,free),'bird-bank-energy');if(a){pending={kind:'bird'};return a;}
   }
   const a=old(s);
   // A generic play of Articuno still owns its immediate optional trigger.
   // Never respond to an unrelated confirmation or choice.
   if(a?.constructor.name==='PlayCardAction'&&cards(p.hand)[a.handIndex]?.fullName===BIRD)pending={kind:'bird'};
+  if(a?.constructor.name==='AttackAction'&&full(p.active)===BIRD){const t=pickTarget(targetRows(s,p,o));if(t)pending={kind:'attack',active:t.active,index:t.index};}
   return a;
  };
  return audit;

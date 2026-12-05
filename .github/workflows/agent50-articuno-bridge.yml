@@ -1,0 +1,48 @@
+name: Agent50 Articuno self-funding bridge
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent50-articuno-bridge.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: diagnostic, cohort: diagnostic, blocks: '10:2850703325 32:1642549835'}
+          - {group: rank10, cohort: fresh, blocks: '10:2058807412 10:3134459185'}
+          - {group: rank32-21, cohort: fresh, blocks: '32:1246077497 32:206346939 21:3429540111'}
+          - {group: controls, cohort: control, blocks: '22:8838725 24:48726200 29:11642167'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent50-articuno-bridge.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native paired Articuno comparison
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+          COHORT: ${{ matrix.cohort }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent50-articuno-panel.cjs "$rank" "$seed" "$COHORT" "artifacts/articuno/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: articuno-${{ matrix.group }}
+          path: artifacts/articuno
+          retention-days: 30
