@@ -1,0 +1,27 @@
+name: Agent31 existing field attack-loss priority
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-loss-priority.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '47550254943'
+          pattern: brigette-field-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-loss-priority.cjs collected loss-priority.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent31-loss-priority
+          path: loss-priority.json
+          retention-days: 30
