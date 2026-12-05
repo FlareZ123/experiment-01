@@ -1,0 +1,66 @@
+name: Agent31 Horror House direct tempo factorial
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-horror-panel.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - group: 1
+            blocks: '1:390471520 10:137590786 21:312459772 32:1438364581'
+          - group: 2
+            blocks: '1:3984693121 10:2831297711 21:811414772 32:1721499781'
+          - group: 3
+            blocks: '2:473813391 6:170436415 22:1503752589 30:1895776973'
+          - group: 4
+            blocks: '2:2979216192 6:2887216320 22:4027067930 30:399177653'
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/agent31-horror-tempo.test.cjs
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native fresh paired blocks
+        run: |
+          for block in ${{ matrix.blocks }}; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-12/agent31-horror-panel.cjs "$rank" "$seed" "artifacts/horror/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: horror-${{ matrix.group }}
+          path: artifacts/horror/**/summary.json
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: panel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: horror-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-horror-report.cjs collected horror-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: horror-readout
+          path: horror-readout.json
+          retention-days: 30
