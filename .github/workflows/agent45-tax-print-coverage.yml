@@ -1,0 +1,28 @@
+name: Agent45 tax exact print coverage
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent45-tax-print-coverage.yml']
+permissions:
+  contents: read
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: |
+          node - <<'NODE'
+          const {initializeCards}=require('./simulation/twinleaf/headless.cjs');
+          const m=initializeCards();
+          const c=m.getAllCards().filter(c=>['Ariados','Spinarak','Espathra ex','Flittle','Level Ball','Evolution Incense','Boost Shake'].includes(c.name));
+          console.log(JSON.stringify(c.map(x=>({name:x.name,fullName:x.fullName,set:x.set,number:x.setNumber,hp:x.hp,retreat:x.retreat,powers:x.powers,attacks:x.attacks})),null,2));
+          NODE

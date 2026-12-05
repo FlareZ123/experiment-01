@@ -1,0 +1,36 @@
+name: Agent45 pre-attack engine conversion paired panel
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent45-pre-attack-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        rank: [10, 21, 32, 6, 22, 5, 9]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/2026-12/agent45-pre-attack-engine.test.cjs tests/2026-12/agent45-drago-tax-funding.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node simulation/twinleaf/2026-11/agent45-pre-attack-panel.cjs ${{ matrix.rank }} artifacts/pre-attack
+      - run: cat artifacts/pre-attack/pre-attack-summary.json
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pre-attack-${{ matrix.rank }}
+          path: artifacts/pre-attack
