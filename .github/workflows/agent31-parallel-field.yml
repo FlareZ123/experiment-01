@@ -1,0 +1,74 @@
+name: Agent31 Parallel City independent available-field
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-parallel-field.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - group: 1
+            blocks: '1:1351316668 5:3379125120 9:1111966276 13:3139774728 17:872615884 21:2900424336 27:1647169718 32:2034446635'
+          - group: 2
+            blocks: '1:3598139187 5:1330980343 9:3358788795 13:1091629951 17:3119438403 21:852279559 27:3893992237 32:4281269154'
+          - group: 3
+            blocks: '2:4005752429 6:1738593585 10:3766402037 14:1499243193 18:3527051645 22:1259892801 29:2661073944'
+          - group: 4
+            blocks: '2:1957607652 6:3985416104 10:1718257260 14:3746065712 18:1478906868 22:3506715320 29:612929167'
+          - group: 5
+            blocks: '3:2365220894 7:98062050 11:2125870502 15:4153678954 19:1886520110 24:2273797027 30:1020542409'
+          - group: 6
+            blocks: '3:317076117 7:2344884569 11:77725725 15:2105534177 19:4133342629 24:225652250 30:3267364928'
+          - group: 7
+            blocks: '4:724689359 8:2752497811 12:485338967 16:2513147419 20:245988575 26:3287701253 31:3674978170'
+          - group: 8
+            blocks: '4:2971511878 8:704353034 12:2732161486 16:465002642 20:2492811094 26:1239556476 31:1626833393'
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/agent31-rondo-defense.test.cjs
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native fresh paired blocks
+        run: |
+          for block in ${{ matrix.blocks }}; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-12/agent31-parallel-field-panel.cjs "$rank" "$seed" "artifacts/parallel-field/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parallel-field-${{ matrix.group }}
+          path: artifacts/parallel-field/**/summary.json
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: panel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: parallel-field-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-parallel-field-report.cjs collected parallel-field-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parallel-field-readout
+          path: parallel-field-readout.json
+          retention-days: 30

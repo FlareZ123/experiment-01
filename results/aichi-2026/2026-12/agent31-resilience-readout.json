@@ -1,0 +1,276 @@
+{
+  "run": 47553106917,
+  "expected": 128,
+  "actual": 128,
+  "totals": {
+    "leanResilienceBase": {
+      "win": 21,
+      "loss": 11,
+      "unresolved": 0,
+      "other": 0,
+      "bench": 0,
+      "charm": 0,
+      "veilCalls": 0,
+      "veilGames": 0
+    },
+    "leanGardevoir": {
+      "win": 21,
+      "loss": 11,
+      "unresolved": 0,
+      "other": 0,
+      "bench": 6,
+      "charm": 0,
+      "veilCalls": 49,
+      "veilGames": 8
+    },
+    "leanCharm": {
+      "win": 21,
+      "loss": 11,
+      "unresolved": 0,
+      "other": 0,
+      "bench": 0,
+      "charm": 2,
+      "veilCalls": 0,
+      "veilGames": 0
+    },
+    "leanResilient": {
+      "win": 19,
+      "loss": 13,
+      "unresolved": 0,
+      "other": 0,
+      "bench": 3,
+      "charm": 2,
+      "veilCalls": 42,
+      "veilGames": 9
+    }
+  },
+  "pairs": {
+    "leanGardevoir": {
+      "loss->loss": 10,
+      "win->win": 20,
+      "loss->win": 1,
+      "win->loss": 1
+    },
+    "leanCharm": {
+      "loss->loss": 10,
+      "win->win": 20,
+      "win->loss": 1,
+      "loss->win": 1
+    },
+    "leanResilient": {
+      "loss->loss": 11,
+      "win->win": 19,
+      "win->loss": 2
+    }
+  },
+  "byRank": {
+    "1": {
+      "leanResilienceBase": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "leanGardevoir": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "leanCharm": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "leanResilient": [
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    "5": {
+      "leanResilienceBase": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "leanGardevoir": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "leanCharm": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "leanResilient": [
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    "10": {
+      "leanResilienceBase": [
+        3,
+        1,
+        0,
+        0
+      ],
+      "leanGardevoir": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "leanCharm": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "leanResilient": [
+        1,
+        3,
+        0,
+        0
+      ]
+    },
+    "12": {
+      "leanResilienceBase": [
+        3,
+        1,
+        0,
+        0
+      ],
+      "leanGardevoir": [
+        3,
+        1,
+        0,
+        0
+      ],
+      "leanCharm": [
+        3,
+        1,
+        0,
+        0
+      ],
+      "leanResilient": [
+        3,
+        1,
+        0,
+        0
+      ]
+    },
+    "21": {
+      "leanResilienceBase": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "leanGardevoir": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "leanCharm": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "leanResilient": [
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    "22": {
+      "leanResilienceBase": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "leanGardevoir": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "leanCharm": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "leanResilient": [
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    "30": {
+      "leanResilienceBase": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "leanGardevoir": [
+        1,
+        3,
+        0,
+        0
+      ],
+      "leanCharm": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "leanResilient": [
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    "32": {
+      "leanResilienceBase": [
+        1,
+        3,
+        0,
+        0
+      ],
+      "leanGardevoir": [
+        1,
+        3,
+        0,
+        0
+      ],
+      "leanCharm": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "leanResilient": [
+        1,
+        3,
+        0,
+        0
+      ]
+    }
+  }
+}

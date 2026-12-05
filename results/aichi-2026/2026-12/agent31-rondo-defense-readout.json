@@ -1,0 +1,183 @@
+{
+  "run": 47553199120,
+  "expected": 96,
+  "actual": 96,
+  "totals": {
+    "labLean": {
+      "win": 19,
+      "loss": 13,
+      "unresolved": 0,
+      "other": 0,
+      "plays": 0,
+      "cards": 0
+    },
+    "leanRondoDefense": {
+      "win": 19,
+      "loss": 13,
+      "unresolved": 0,
+      "other": 0,
+      "plays": 0,
+      "cards": 3
+    },
+    "leanParallel": {
+      "win": 20,
+      "loss": 12,
+      "unresolved": 0,
+      "other": 0,
+      "plays": 0,
+      "cards": 3
+    }
+  },
+  "pairs": {
+    "labLean": {
+      "win->win": 19,
+      "loss->loss": 12,
+      "loss->win": 1
+    },
+    "leanRondoDefense": {
+      "win->win": 19,
+      "loss->loss": 12,
+      "loss->win": 1
+    }
+  },
+  "byRank": {
+    "1": {
+      "labLean": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanRondoDefense": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanParallel": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "5": {
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanRondoDefense": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanParallel": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "10": {
+      "labLean": [
+        1,
+        3,
+        0,
+        0,
+        0
+      ],
+      "leanRondoDefense": [
+        1,
+        3,
+        0,
+        0,
+        0
+      ],
+      "leanParallel": [
+        1,
+        3,
+        0,
+        0,
+        0
+      ]
+    },
+    "21": {
+      "labLean": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanRondoDefense": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanParallel": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "22": {
+      "labLean": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanRondoDefense": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanParallel": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "30": {
+      "labLean": [
+        5,
+        7,
+        0,
+        0,
+        0
+      ],
+      "leanRondoDefense": [
+        5,
+        7,
+        0,
+        0,
+        0
+      ],
+      "leanParallel": [
+        6,
+        6,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}
