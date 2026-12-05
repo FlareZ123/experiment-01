@@ -32,7 +32,9 @@ function shouldLaser({activeName,oldAction,oldAttack,legal,targetWall,benchDamag
   return activeName===V&&legal&&(oldAction==='PassTurnAction'||oldAction==='AttackAction'&&oldAttack==='Celestial Roar')&&
     (!targetWall||benchDamageTarget);
 }
-function installDragoOpeningRescue(ai,seat,audit=[]){
+function installDragoOpeningRescue(ai,seat,audit=[],{version='v4'}={}){
+  if(!['v4','v5'].includes(version))throw Error('unknown Drago rescue version');
+  const prefix='drago-'+version+'-';
   const engine=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {UseAbilityAction,AttackAction}=engine('game/store/actions/game-actions');
@@ -70,7 +72,7 @@ function installDragoOpeningRescue(ai,seat,audit=[]){
     const a=new PlayCardAction(id,p.hand.cards.indexOf(c),slot(SlotType.BENCH,i));
     if(!valid(s,a))return;
     if([DEDE,CROBAT].includes(c.name)&&why==='draw-bench')pending={kind:c.name,turn:s.turn};
-    audit.push({turn:s.turn,why:'drago-v4-'+why,card:c.fullName??c.name,replaces:oldAction?.constructor?.name??null});
+    audit.push({turn:s.turn,why:prefix+why,card:c.fullName??c.name,replaces:oldAction?.constructor?.name??null});
     return a;
   }
   const wall=x=>x?.getPokemonCard?.()?.fullName==='Mimikyu PAL';
@@ -83,13 +85,13 @@ function installDragoOpeningRescue(ai,seat,audit=[]){
     if(q){
       if(pending&&pending.turn===s.turn&&q instanceof ConfirmPrompt&&q.message===GameMessage.WANT_TO_USE_ABILITY){
         const kind=pending.kind;pending=null;
-        if(live(s,p,o,kind)&&q.validate(true,s)){audit.push({turn:s.turn,why:'drago-v4-confirm-draw',card:kind});return new ResolvePromptAction(q.id,true);}
+        if(live(s,p,o,kind)&&q.validate(true,s)){audit.push({turn:s.turn,why:prefix+'confirm-draw',card:kind});return new ResolvePromptAction(q.id,true);}
       }
       return old(s);
     }
     if(s.prompts.some(x=>x.result===undefined)||s.phase!==GamePhase.PLAYER_TURN||s.players[s.activePlayer]?.id!==id)return old(s);
     pending=null;
-    const a=old(s),typ=a?.constructor?.name,attack=a?.attackName??a?.attack?.name??a?.attack;
+    const a=old(s),typ=a?.constructor?.name,attack=version==='v5'?(a?.name??a?.attackName??a?.attack?.name??a?.attack):(a?.attackName??a?.attack?.name??a?.attack);
     // The existing generic AI may bench Dedenne but decline its on-play
     // ability even when its hand cannot reach an evolution. Capture the
     // exact selected on-play root; do not activate an unrelated prompt.
@@ -97,7 +99,7 @@ function installDragoOpeningRescue(ai,seat,audit=[]){
       const c=p.hand.cards[a.handIndex];
       if(c&&[DEDE,CROBAT].includes(c.name)&&canDraw(context(s,p,o,c.name,true))){
         pending={kind:c.name,turn:s.turn};
-        audit.push({turn:s.turn,why:'drago-v4-draw-root-selected',card:c.fullName??c.name});
+        audit.push({turn:s.turn,why:prefix+'draw-root-selected',card:c.fullName??c.name});
       }
       return a;
     }
@@ -112,7 +114,7 @@ function installDragoOpeningRescue(ai,seat,audit=[]){
         attempted.add('squawk-power');
         const t=sq===p.active?slot(SlotType.ACTIVE):slot(SlotType.BENCH,p.bench.indexOf(sq));
         const b=new UseAbilityAction(id,'Squawk and Seize',t);
-        if(valid(s,b)){audit.push({turn:s.turn,why:'drago-v4-squawk-power',replaces:attack??typ});return b;}
+        if(valid(s,b)){audit.push({turn:s.turn,why:prefix+'squawk-power',replaces:attack??typ});return b;}
       }
       for(const kind of DRAW){
         const c=get(p,kind);
@@ -133,7 +135,7 @@ function installDragoOpeningRescue(ai,seat,audit=[]){
       const b=new AttackAction(id,'Dragon Laser');
       if(shouldLaser({activeName:V,oldAction:typ,oldAttack:attack,legal:valid(s,b),
         targetWall:wall(o.active)&&st(s)!=='Silent Lab',benchDamageTarget:o.bench.some(x=>occupied(x)&&!wall(x)&&activeHP(x)<=30)})){
-        audit.push({turn:s.turn,why:'drago-v4-laser-instead-of-roar-or-pass',replaces:attack??typ});return b;
+        audit.push({turn:s.turn,why:prefix+'laser-instead-of-roar-or-pass',replaces:attack??typ});return b;
       }
     }
     return a;
