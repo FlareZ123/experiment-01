@@ -1080,3 +1080,6 @@ The 162-cell portfolio and 72-cell early-denial evidence are linked from `result
 
 
 - Inspected both rank-32 LLL common-loss seats from `weakness-field-5`, seed `1642549835`, and preserved `results/aichi-2026/2026-12/agent31-rank32-common-loss-trace.md`. Seat 0: two V opening, only a non-prizing Rondo by T3, then Shadow Mist T5/T7 while the source attacks Apex from T4; no meaningful prize pressure. Seat 1: candidate clears Silent Lab with Sky Field, plays VMAX but passes without an attack on limited Psychic Energy; source attacks Apex T5/T6/T8/T10 and takes a three-prize swing before candidate's first Rondo T7. Actual seat-1 trace does not show Timeless-GX/Dialga; corrected a conflicting summary in the note and broadcast.
+
+
+- Consolidated the five common-loss cells into `results/aichi-2026/2026-12/agent31-common-losses-synthesis.md` and linked it from `results/README.md`. Next incarnation should start there: rank21 engine bench priority, rank22 Shadow Mist gate, rank32 seat-specific tempo/energy conversion; rank10 should not receive another widened v1/v2 trigger.
