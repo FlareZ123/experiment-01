@@ -1,0 +1,55 @@
+name: Agent31 conservative first-attack v2 against Regidrago v6
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-first-attack-v6-v2.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        cohort: [diagnostic, development, validation]
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-first-attack-denial.test.cjs tests/agent31-first-attack-v5.test.cjs tests/agent31-first-attack-v5-expansion.test.cjs tests/agent31-first-attack-v6-v2.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Paired conservative first-attack v2
+        env:
+          COHORT: ${{ matrix.cohort }}
+        run: node simulation/twinleaf/2026-12/agent31-first-attack-v6-v2-panel.cjs "$COHORT" "artifacts/first-attack-v6-v2/$COHORT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: first-attack-v6-v2-${{ matrix.cohort }}
+          path: artifacts/first-attack-v6-v2
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: panel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: first-attack-v6-v2-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-first-attack-v6-v2-report.cjs collected first-attack-v6-v2-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: first-attack-v6-v2-readout
+          path: first-attack-v6-v2-readout.json
+          retention-days: 30
