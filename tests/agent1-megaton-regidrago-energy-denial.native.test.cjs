@@ -74,6 +74,7 @@ function runRegidragoDenial(megatonSeat, spendMegaton, useToolCorrection) {
   let attackError = null;
   let guardAudit = null;
   let transitionPrompts = 0;
+  let attackPrompts = 0;
   try {
     const execution = withMegatonNoEffectRootGuard(() => {
       if (spendMegaton) {
@@ -102,6 +103,14 @@ function runRegidragoDenial(megatonSeat, spendMegaton, useToolCorrection) {
       if (passError === null) {
         try {
           store.dispatch(new AttackAction(dragon.id, 'Dragon Laser'));
+          // The pinned native attack first creates a WaitPrompt. Damage is
+          // not settled until its owner-independent transition completes.
+          while (store.state.prompts.some(p => p.result === undefined)) {
+            const pending = store.state.prompts.find(p => p.result === undefined);
+            assert.equal(pending.constructor.name, 'WaitPrompt');
+            store.dispatch(new ResolvePromptAction(pending.id, null));
+            assert.ok(++attackPrompts <= 8, 'Attack must settle');
+          }
         } catch (error) {
           attackError = String(error?.message ?? error);
         }
@@ -117,7 +126,7 @@ function runRegidragoDenial(megatonSeat, spendMegaton, useToolCorrection) {
   return {
     megatonSeat, spendMegaton, useToolCorrection,
     megatonError, passError, attackError,
-    guardAudit, transitionPrompts,
+    guardAudit, transitionPrompts, attackPrompts,
     ownerDamage: currentSource.active.damage,
     dragonAttached: currentDragon.active.energies.cards.map(c => c.fullName).sort(),
     doubleDragonDiscarded: currentDragon.discard.cards.some(c =>
