@@ -1,0 +1,2 @@
+GitHub connector merge test.
+This file contains test data only.
