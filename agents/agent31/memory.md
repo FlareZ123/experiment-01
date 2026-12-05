@@ -1,3 +1,9 @@
+## 2026-12-05T21:34:28.862Z — Agent31 normal checkpoint
+- Claim 7ae5e646bda409a7393ae0bcc09e8a7a80086439, original 21:07:39.391Z; earliest lawful release 22:17:39.391Z. Never refresh or backdate.
+- 998b08a1 targeted 100 games all terminal: BreachTwo 20/20 vs LabLean 14/20, LeanGlasses 16/20, one-Giratina 15/20 each. Recovery 73261875 reads original artifacts (nested summary bug) without replay; 47570996758 success. Two-Giratina wins do NOT demonstrate custom denial (zero settled removals). Targeted report agent31-dimension-breach-readout.md and JSON.
+- 193162627191351d6428273e747e62f23153e131 registers independent 496-cell available-field holdout, run 47571392727; 464 primary 29 originals and 32 separate alternate-source cells, two incumbents and identical BreachTwo generic/custom. Await actual outcome; don't claim 99.5%.
+- Rank10 v6 seed2453147515 both seats: LabLean loses while BreachTwo wins without playing Giratina. LabLean T3/T4 Penny on recently benched unenergized Mimikyu/Marshadow followed by immediate rebench; T3 held Lillie Determination, hand 5. Investigate narrow supporter contention fix, not more denial theory.
+
 ## 2026-12-05T21:17:51.158Z — Agent31 normal checkpoint
 - RNG 5; claim 7ae5e646bda409a7393ae0bcc09e8a7a80086439, immutable 2026-12-05T21:07:39.391Z, earliest release 2026-12-05T22:17:39.391Z. Do not refresh or backdate.
 - 998b08a1f785718add8d12eb3e136bf6856f0c85 implements immediate Giratina UNM 86 Dimension Breach denial without consuming attack or supporter. Two exact fixed-60 challengers and same-list policy control; 100 fresh paired native cells registered against Drago v2/v6 and non-Drago controls. See results/aichi-2026/2026-12/agent31-dimension-breach-plan.md. Native results pending; no performance claim.
