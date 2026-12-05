@@ -9,7 +9,7 @@ Why did all three candidate lists lose rank 21 seat 1 in the 174-game available-
 - Original screen: [workflow 47331872500](https://github.com/FlareZ123/experiment-01/actions/runs/47331872500), seed `80036308`, rank 21, candidate seat 1, Regidrago source seat 0.
 - All three candidates (LabLean, LeanGlasses, LeanHoopa) lose by turn 13. Source uses Budew's Itchy Pollen on turns 2/4/6, then Regidrago VSTAR's Apex Dragon on turns 8/10/11/13, taking all six prizes.
 - In the LabLean opening hand at the candidate's first turn, the candidate has Shadow Rider Calyrex V, Tapu Lele-GX, Stealthy Hood, two Float Stone and Raihan. It plays Tapu Lele-GX, Stealthy Hood and Float Stone, then passes; it does **not** bench the Shadow Rider V. On turn 3 it plays Latias ex and Float Stone, retreats, then passes again. The candidate never attacks in the game and never establishes Underworld Door. The other two candidate traces follow the same source attack sequence and also lose.
-- The source uses Legacy Star on turn 6 and begins Apex Dragon attacks on turn 8. Its Double Dragon Energy is therefore not the first or only candidate-side bottleneck.
+- The source uses Legacy Star on turn 6 and begins Apex Dragon attacks on turn 8. The candidate's failure to establish its engine precedes any meaningful attack/denial decision; the source's DDE/Legacy Star route becomes relevant only after Budew has constrained the setup window.
 
 ## Interpretation
 
