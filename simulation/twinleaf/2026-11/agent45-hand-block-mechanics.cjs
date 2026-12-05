@@ -35,11 +35,13 @@ function runArm(seat,stadiumOwner,special,suppress=false){
  const expected=!(stadiumOwner==='owner'&&special&&!suppress);
  return {seat,stadiumOwner,special,suppress,before,attached,retained,error,expected,pass:expected?attached:retained};
 }
+const fix=require('./agent45-hand-block-paper-hook.cjs').installHandBlockPaperHook();
 const rows=[];
 for(const seat of [0,1])for(const st of ['owner','source','none'])for(const special of [true,false]){
  try{rows.push(runArm(seat,st,special));}catch(e){rows.push({seat,stadiumOwner:st,special,pass:false,error:String(e?.stack??e)});}
 }
 for(const seat of [0,1]){try{rows.push(runArm(seat,'owner',true,true));}catch(e){rows.push({seat,suppress:true,pass:false,error:String(e?.stack??e)});}}
-const result={schema:'hand-block-manual-attachment-native-v1',scope:'constructed Store positions, not complete games',passed:rows.filter(r=>r.pass).length,attempted:rows.length,rows,gameActions:Object.keys(native('game/store/actions/game-actions')).filter(x=>/stadium|ability/i.test(x))};
+fix.restore();
+const result={hookAudit:fix.audit,schema:'hand-block-manual-attachment-native-v1',scope:'constructed Store positions, not complete games',passed:rows.filter(r=>r.pass).length,attempted:rows.length,rows,gameActions:Object.keys(native('game/store/actions/game-actions')).filter(x=>/stadium|ability/i.test(x))};
 process.stdout.write(JSON.stringify(result,null,2)+'\n');
 if(result.passed!==rows.length)process.exitCode=1;
