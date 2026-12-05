@@ -32,8 +32,11 @@ function shouldLaser({activeName,oldAction,oldAttack,legal,targetWall,benchDamag
   return activeName===V&&legal&&(oldAction==='PassTurnAction'||oldAction==='AttackAction'&&oldAttack==='Celestial Roar')&&
     (!targetWall||benchDamageTarget);
 }
+// The native root validator can accept Squawk's root, then reject its
+// deferred ShuffleDeckPrompt because the player's actual marker is spent.
+function isSpentSquawk(p,a){return p?.usedSquawkAndSeizeThisTurn===true&&a?.constructor?.name==='UseAbilityAction'&&a.name==='Squawk and Seize';}
 function installDragoOpeningRescue(ai,seat,audit=[],{version='v4'}={}){
-  if(!['v4','v5'].includes(version))throw Error('unknown Drago rescue version');
+  if(!['v4','v5','v6'].includes(version))throw Error('unknown Drago rescue version');
   const prefix='drago-'+version+'-';
   const engine=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
@@ -45,6 +48,25 @@ function installDragoOpeningRescue(ai,seat,audit=[],{version='v4'}={}){
   const {SuperType,Stage}=engine('game/store/card/card-types');
   const {StateUtils}=engine('game/store/state-utils');
   const id=seat===0?101:202,old=ai.decodeNextAction.bind(ai);
+  if(version==='v6'){
+    const originalValid=ai.isValidAction.bind(ai);
+    ai.isValidAction=function(s,a,...args){
+      const p=s.players.find(x=>x.id===id);
+      if(isSpentSquawk(p,a))return false;
+      return originalValid(s,a,...args);
+    };
+    // Some generic tactics preselect an action before final validation.
+    // Suppress only the demonstrably spent power, preserving other tactics.
+    for(const tactic of ai.tactics??[]){
+      if(typeof tactic.useTactic!=='function')continue;
+      const use=tactic.useTactic.bind(tactic);
+      tactic.useTactic=function(s,p,...args){
+        const a=use(s,p,...args);
+        if(p?.id===id&&isSpentSquawk(p,a)){audit.push({turn:s.turn,why:prefix+'spent-squawk-veto'});return undefined;}
+        return a;
+      };
+    }
+  }
   let turn=-1,attempted=new Set(),pending=null;
   const slot=(s,i=0)=>({player:PlayerType.BOTTOM_PLAYER,slot:s,index:i});
   const valid=(s,a)=>{try{return ai.isValidAction(s,a)===true;}catch{return false;}};
@@ -56,6 +78,7 @@ function installDragoOpeningRescue(ai,seat,audit=[],{version='v4'}={}){
   const toolCount=x=>Array.isArray(x?.tools)?x.tools.length:cards(x?.tools).length;
   function live(s,p,o,kind){
     const stadium=st(s);
+    if(version==='v6'&&kind===SQUAWK&&p.usedSquawkAndSeizeThisTurn===true)return false;
     if(['Silent Lab','Path to the Peak'].includes(stadium)||kind===DEDE&&stadium==='Power Plant')return false;
     if([p.active,o.active].some(x=>['Iron Thorns ex','Klefki','Wobbuffet'].includes(name(x))))return false;
     if(name(o.active)==='Galarian Weezing')return false;
@@ -91,7 +114,7 @@ function installDragoOpeningRescue(ai,seat,audit=[],{version='v4'}={}){
     }
     if(s.prompts.some(x=>x.result===undefined)||s.phase!==GamePhase.PLAYER_TURN||s.players[s.activePlayer]?.id!==id)return old(s);
     pending=null;
-    const a=old(s),typ=a?.constructor?.name,attack=version==='v5'?(a?.name??a?.attackName??a?.attack?.name??a?.attack):(a?.attackName??a?.attack?.name??a?.attack);
+    const a=old(s),typ=a?.constructor?.name,attack=version!=='v4'?(a?.name??a?.attackName??a?.attack?.name??a?.attack):(a?.attackName??a?.attack?.name??a?.attack);
     // The existing generic AI may bench Dedenne but decline its on-play
     // ability even when its hand cannot reach an evolution. Capture the
     // exact selected on-play root; do not activate an unrelated prompt.
@@ -142,4 +165,4 @@ function installDragoOpeningRescue(ai,seat,audit=[],{version='v4'}={}){
   };
   return audit;
 }
-module.exports={installDragoOpeningRescue,missingEngine,canDraw,needsSurvivalBody,chooseSurvivalBasic,shouldLaser};
+module.exports={installDragoOpeningRescue,missingEngine,canDraw,needsSurvivalBody,chooseSurvivalBasic,shouldLaser,isSpentSquawk};

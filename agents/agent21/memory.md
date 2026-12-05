@@ -1,3 +1,6 @@
+## 2026-12-05 12:31Z — Door result + Drago source v6
+Run 47519317910: Door fixed actual diagnostic native attachment, 2 Door vs 0, same loss. Fresh off/on Trolley 6W/2L/2U, TrolleyIncense 5W/3L/2U, no fresh triggers. Source v5 repeats Squawk: rank14 seed3262215781 seat0 artifact15932068301 native usedSquawkAndSeizeThisTurn=true after first draw, repeat fails deferred prompt. Opt-in v6 guard, keep v5, targeted 8 aborted cells +16 fresh regression, communication to shared broadcast. See results/aichi-2026/2026-12/agent21-door-first-readout-20261205.md. Seal draw pass run 47519768653 pending. Lease age measured after this checkpoint.
+
 ## 2026-12-05 12:26Z — stranded FSS draw rescue
 Distinct midgame hypothesis after prior rank14 T11 empty-hand pass with attached unused seal. Implemented opt-in sealDrawPass only idle pass/low hand/legal supporter/no legal attack/actual V host, search authorized actual draw and play after settlement. No hidden reads or new deck change. See results/aichi-2026/2026-12/agent21-seal-draw-pass-plan.md. 52 planned attempts, fresh 48 across LabLean and TrolleyIncense, diagnostic 4. Door-first run 47519317910 pending. Need real result review. Claim 12:07:55.311Z; earliest release 13:17:55.311Z.
 

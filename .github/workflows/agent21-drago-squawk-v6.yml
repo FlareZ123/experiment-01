@@ -1,0 +1,62 @@
+name: Agent21 Drago v6 spent Squawk repair
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent21-drago-squawk-v6.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - rank: 10
+            seed: 3790217821
+            seat: 1
+            cohort: failed-door-cell
+          - rank: 14
+            seed: 3262215781
+            seat: 0
+            cohort: failed-door-cell
+          - rank: 10
+            seed: 3367078254
+            seat: 0
+            cohort: fresh
+          - rank: 10
+            seed: 3367078254
+            seat: 1
+            cohort: fresh
+          - rank: 14
+            seed: 2354988780
+            seat: 0
+            cohort: fresh
+          - rank: 14
+            seed: 2354988780
+            seat: 1
+            cohort: fresh
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Compile pinned Twinleaf
+        working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/2026-12/agent21-drago-squawk-v6.test.cjs tests/agent45-drago-opening-rescue.native.test.cjs
+      - name: Replay only failed cells and fresh source regression
+        run: node simulation/twinleaf/2026-12/agent21-drago-squawk-v6-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} ${{ matrix.seat }} ${{ matrix.cohort }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drago-v6-${{ matrix.cohort }}-rank${{ matrix.rank }}-seed${{ matrix.seed }}-seat${{ matrix.seat }}
+          path: artifacts/agent21-drago-squawk-v6
+          retention-days: 7
+          if-no-files-found: warn
