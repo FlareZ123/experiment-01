@@ -1,0 +1,66 @@
+name: Agent31 Rondo reply budget and Parallel City
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-rondo-defense.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - group: 1
+            blocks: '30:4089605306 30:59368029 30:724870371 1:20261205'
+          - group: 2
+            blocks: '30:2710835061 30:3379018433 30:3982401160 1:383928306'
+          - group: 3
+            blocks: '5:161093086 5:20261206 10:519477216 21:4089063292'
+          - group: 4
+            blocks: '10:20261208 21:904830128 22:1509375260 22:271847594'
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/agent31-rondo-defense-tempo.test.cjs
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native fresh paired blocks
+        run: |
+          for block in ${{ matrix.blocks }}; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-12/agent31-rondo-defense-panel.cjs "$rank" "$seed" "artifacts/rondo-defense/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rondo-defense-${{ matrix.group }}
+          path: artifacts/rondo-defense/**/summary.json
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: panel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rondo-defense-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-rondo-defense-report.cjs collected rondo-defense-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rondo-defense-readout
+          path: rondo-defense-readout.json
+          retention-days: 30

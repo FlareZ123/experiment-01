@@ -1,0 +1,6 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {rondoCeiling,crossesBenchKO,backupIndex,chooseStadium}=require('../simulation/twinleaf/2026-11/agent31-rondo-defense.cjs');
+test('7th own bench crosses healthy VMAX threshold with 8 opposing benches',()=>{assert.equal(rondoCeiling(6,8),300);assert.equal(rondoCeiling(7,8),320);const x={ownBench:6,enemyBenchCap:8,remaining:320,optional:true,activeReady:true,rondoThreat:true};assert.equal(crossesBenchKO(x),true);assert.equal(crossesBenchKO({...x,optional:false}),false);assert.equal(crossesBenchKO({...x,enemyBenchCap:5}),false);});
+test('3+3 independent attackers before excess concentration',()=>{const bench=[{i:0,vmax:true,energy:1},{i:1,vmax:true,energy:2},{i:2,vmax:false,energy:2}];assert.equal(backupIndex({activeEnergy:3,bench}),1);assert.equal(backupIndex({activeEnergy:2,bench}),-1);});
+test('parallel only into developed public threat, never unpower active VMAX',()=>{const x={current:'Sky Field',held:['Parallel City','Temple of Sinnoh'],activeEnergy:3,opponentBench:6,ownBench:7,remaining:320,rondoThreat:true};assert.equal(chooseStadium(x),'Parallel City');assert.equal(chooseStadium({...x,activeEnergy:2}),null);assert.equal(chooseStadium({...x,held:['Temple of Sinnoh']}),'Temple of Sinnoh');assert.equal(chooseStadium({...x,rondoThreat:false}),null);});
