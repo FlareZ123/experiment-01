@@ -1,0 +1,5 @@
+# Common-loss rescue: completed negative result
+
+Native run [47548276846](https://github.com/FlareZ123/experiment-01/actions/runs/47548276846), exact commit 5739e7a6d18852bd09475491178795cb9a509a1d, engine a9905a76a6c4103ba4b6cb9a49e86bad795c5c05. Summary job 145763678363 completed successfully; 104/104 observed, no missing rows. Across 32 baseline cells and 72 treatment comparisons, **zero recorded intervention activations**, all W/L status unchanged. No promotion or improvement claim. Baseline cells: diagnostic 3/8 wins, fresh 12/16 wins, controls 3/8 wins (18/32 overall, not a population rate). Repeated terminal guards and over-conservative pressure eligibility are not enough; this is a failure of the intervention to reach the intended states, not proof that earlier bench priority or offensive selection cannot help.
+
+[Readout artifact](https://github.com/FlareZ123/experiment-01/actions/runs/47548276846/artifacts/15943833881), full diagnostic/fresh/control traces in workflow artifacts. Retire this version from further broad screens. New root-first core priority / TM package experiment is committed at 003c9ba922af6ea567abe80121fa7add16231bbc. 

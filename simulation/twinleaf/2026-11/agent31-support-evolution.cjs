@@ -33,6 +33,7 @@ function chooseMature(rows,validate,turn){
 function installSupportEvolution(ai,seat){
  const native=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
  const {PlayCardAction,PlayerType,SlotType}=native('game/store/actions/play-card-action');
+ const {PassTurnAction}=native('game/store/actions/game-actions');
  const {ResolvePromptAction}=native('game/store/actions/resolve-prompt-action');
  const {ChooseCardsPrompt}=native('game/store/prompts/choose-cards-prompt');
  const {ChoosePokemonPrompt}=native('game/store/prompts/choose-pokemon-prompt');
@@ -97,7 +98,7 @@ function installSupportEvolution(ai,seat){
    const n=cards(p.hand)[a.handIndex]?.name;
    if(n==='Tapu Lele-GX')source='Wonder';
    // If another overlay proposed this card, guard its native play as well.
-   if([B,N].includes(n)&&(!support(s,p)||!setupGoal(info(s,p)).includes(n)))return undefined;
+   if([B,N].includes(n)&&(!support(s,p)||!setupGoal(info(s,p)).includes(n))){audit.push({turn:s.turn,why:'blocked-generic-setup-proposal',card:n});return new PassTurnAction(id);}
    if([B,N].includes(n))source=n;
   }
   if(a?.constructor.name==='UseAbilityAction'&&a.name==='Wonder Tag')source='Wonder';
