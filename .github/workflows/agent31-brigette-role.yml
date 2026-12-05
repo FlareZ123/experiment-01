@@ -1,0 +1,66 @@
+name: Agent31 Brigette public role-aware decision policy
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-brigette-role.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - group: 1
+            blocks: '1:443220701 6:830497618 21:1992328369 29:1752977977'
+          - group: 2
+            blocks: '1:2690043220 6:3077320137 21:4239150888 29:3999800496'
+          - group: 3
+            blocks: '2:3097656462 10:2858306070 22:351796834 32:1126350668'
+          - group: 4
+            blocks: '2:1049511685 10:810161293 22:2598619353 32:3373173187'
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-brigette-role-policy.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native fresh paired blocks
+        run: |
+          for block in ${{ matrix.blocks }}; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-12/agent31-brigette-role-panel.cjs "$rank" "$seed" "artifacts/brigette-role/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brigette-role-${{ matrix.group }}
+          path: artifacts/brigette-role/**/summary.json
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: panel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: brigette-role-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-brigette-role-report.cjs collected brigette-role-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brigette-role-readout
+          path: brigette-role-readout.json
+          retention-days: 30

@@ -1,0 +1,8 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {desiredBasics,chooseRoles,shouldSpendSupport}=require('../simulation/twinleaf/2026-11/agent31-brigette-role-policy.cjs');
+const x={turn:2,room:3,supportUsed:false,thorns:false,stall:false,dragon:true,ruleBoxThreat:true,core:0,heldCore:0,knownCore:0,clef:0,heldClef:0,knownClef:0,mimikyu:0,heldMimikyu:0,knownMimikyu:0,latias:0,heldLatias:0,knownLatias:0,mobilityNeeded:false,itemLock:false,heldMax:false,fuel:true,heldDraw:true};
+test('Dragon role allocation prioritizes two V and Clefairy',()=>{assert.deepEqual(desiredBasics(x),['Shadow Rider Calyrex V','Shadow Rider Calyrex V',"Lillie's Clefairy ex"]);assert.equal(shouldSpendSupport(x,desiredBasics(x)),true);});
+test('Thorns only takes one-Prize walls; stall avoids liabilities',()=>{assert.deepEqual(desiredBasics({...x,thorns:true}),['Mimikyu','Mimikyu']);assert.deepEqual(desiredBasics({...x,stall:true}),['Shadow Rider Calyrex V']);assert.deepEqual(desiredBasics({...x,stall:true,core:1}),[]);});
+test('held V and held Clef do not consume search targets',()=>{assert.deepEqual(desiredBasics({...x,core:1,heldCore:1,heldClef:1}),[]);assert.deepEqual(desiredBasics({...x,turn:1}),[]);assert.deepEqual(desiredBasics({...x,supportUsed:true}),[]);});
+test('authorized search chooses distinct copies and allows partial failure',()=>{const a={name:'Shadow Rider Calyrex V'},b={name:'Shadow Rider Calyrex V'},c={name:"Lillie's Clefairy ex"};assert.deepEqual(chooseRoles([a,b,c],desiredBasics(x),v=>v.length<=2),[a,b]);assert.deepEqual(chooseRoles([c],desiredBasics(x),v=>v.length<=3),[c]);});
