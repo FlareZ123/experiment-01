@@ -1,0 +1,73 @@
+name: Agent31 Brigette fresh available field
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-brigette-field.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - group: 1
+            blocks: '1:125412269 5:2153220721 9:4181029173 13:1913870329 17:3941678781 21:1674519937 27:421265319 32:808542236'
+          - group: 2
+            blocks: '1:2372234788 5:105075944 9:2132884396 13:4160692848 17:1893534004 21:3921342456 27:2668087838 32:3055364755'
+          - group: 3
+            blocks: '2:2779848030 6:512689186 10:2540497638 14:273338794 18:2301147246 22:33988402 29:1435169545'
+          - group: 4
+            blocks: '2:731703253 6:2759511705 10:492352861 14:2520161313 18:253002469 22:2280810921 29:3681992064'
+          - group: 5
+            blocks: '3:1139316495 7:3167124947 11:899966103 15:2927774555 19:660615711 24:1047892628 30:4089605306'
+          - group: 6
+            blocks: '3:3386139014 7:1118980170 11:3146788622 15:879629778 19:2907438230 24:3294715147 30:2041460529'
+          - group: 7
+            blocks: '4:3793752256 8:1526593412 12:3554401864 16:1287243020 20:3315051472 26:2061796854 31:2449073771'
+          - group: 8
+            blocks: '4:1745607479 8:3773415931 12:1506257087 16:3534065539 20:1266906695 26:13652077 31:400928994'
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native fresh paired blocks
+        run: |
+          for block in ${{ matrix.blocks }}; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-12/agent31-brigette-field-panel.cjs "$rank" "$seed" "artifacts/brigette-field/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brigette-field-${{ matrix.group }}
+          path: artifacts/brigette-field/**/summary.json
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: panel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: brigette-field-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-brigette-field-report.cjs collected brigette-field-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brigette-field-readout
+          path: brigette-field-readout.json
+          retention-days: 30

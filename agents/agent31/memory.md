@@ -1091,3 +1091,6 @@ Claim 628bff707f18a71db15183c7c7671056fe9e99b0, RNG 8, run agent31-2026-12-05T17
 
 ### 2026-12-05 17:43 UTC — negative result and new architecture
 Common-loss rescue run 47548276846 completed 104/104; 72 comparisons, no activation or changed W/L. Negative reachability, not superiority. Do not rerun this version. Fixed Supporter-based item-lock bypass lists Brigette/Breeder/combined + hook at b195c8e88bdfd51295912f16f796eda166781d80; first CI 47549047586 failed after initial games on stale log variable; repaired in this checkpoint and workflow retriggered. Root-first direct priority and Technical Machine Evolution 2-copy package, optional Arven/DV bridge at 003c9ba922af6ea567abe80121fa7add16231bbc; CI 47549457055. Compare on historical and fresh source v6 rank21/32, rank1/10/22 controls. Do not promote absent actual gains. Lease active.
+
+## 17:51 UTC checkpoint
+Support evolution repaired run 47549558804: 64/64 resolved; Brigette 11/16 vs LabLean 9/16, two fresh recovered losses, no regression. Breeder never activates; combined 9/16. TM run 47549457055: 72/72, base & priority 13/18, TM 10/18, bridge 11/18. Do not promote TM. Fresh 348-game field screen preregistered for Brigette vs LabLean and LeanGlasses, v6 and rank-specific pilots. Lease immutable, release >=18:37:43.001 UTC.

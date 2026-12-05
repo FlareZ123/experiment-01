@@ -1,0 +1,3 @@
+# Fresh full available field: Brigette
+
+Pre-registered 348 games across 29 authenticated lists (2 distinct deterministic seeds per rank x both candidate seats x LabLean, LeanGlasses and LeanBrigette fixed decks). Missing ranks 23/25/28 remain missing, never imputed. Use stronger v6 Drago pilot and existing rank-specific source pilots, identical candidate stack apart from the Brigette supporter policy, seed alignment and unchanged deck manifests. Report unresolved explicitly, by-rank paired results and activations. This is a new development comparison, not evidence of qualification. The targeted 64-game experiment's two recovered losses motivate this screen; no claim of general improvement until observed.
