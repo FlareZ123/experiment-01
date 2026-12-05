@@ -29,7 +29,8 @@ jobs:
       - run: node --test tests/agent45-drago-opening-rescue.test.cjs tests/agent45-regidrago-native-tactics-v2.test.cjs
       - working-directory: vendor/twinleaf/ptcg-server
         run: npm ci --no-audit --no-fund && npm run compile
-      - run: node --test tests/agent45-drago-opening-rescue.native.test.cjs
+      - name: Require actual native AttackAction and populated Bench fixture
+        run: node --test tests/agent45-drago-opening-rescue.native.test.cjs
       - name: Run matched source-policy crossover
         env:
           BLOCKS: ${{ matrix.blocks }}
