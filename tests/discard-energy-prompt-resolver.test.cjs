@@ -35,16 +35,16 @@ function player(id,activeCards,benchCards=[]){
 function fixture(targetHp=90){
   const owner=player(202,[
     {name:'Raging Bolt ex',superType:1,hp:240},
-    {name:'Lightning Energy',superType:'ENERGY',energyType:'BASIC'},
-    {name:'Fighting Energy',superType:'ENERGY',energyType:'BASIC'}
+    {name:'Lightning Energy',superType:3,energyType:0},
+    {name:'Fighting Energy',superType:3,energyType:0}
   ],[[
-    {name:'Machop',superType:'POKEMON',hp:70},
-    {name:'Fire Energy',superType:'ENERGY',energyType:'BASIC'},
-    {name:'Water Energy',superType:'ENERGY',energyType:'BASIC'},
-    {name:'Psychic Energy',superType:'ENERGY',energyType:'BASIC'}
+    {name:'Machop',superType:1,hp:70},
+    {name:'Fire Energy',superType:3,energyType:0},
+    {name:'Water Energy',superType:3,energyType:0},
+    {name:'Psychic Energy',superType:3,energyType:0}
   ]]);
   const opponent=player(101,[
-    {name:'Alolan Raticate',superType:'POKEMON',hp:targetHp}
+    {name:'Alolan Raticate',superType:1,hp:targetHp}
   ]);
   const state={players:[opponent,owner]};
   const prompt=new DiscardEnergyPrompt();
@@ -91,12 +91,15 @@ test('discard-energy validator accepts zero for min-zero and rejects cancellatio
 });
 
 test('discard-energy validator rejects duplicate, blocked, non-energy and out-of-range selections',()=>{
-  const {state,prompt}=fixture(90);
+  const {state,prompt,owner}=fixture(90);
+  // Match native numeric superType / energyType; a special Energy is not Basic.
+  owner.bench[0].cards.push({name:'Double Colorless Energy',superType:3,energyType:1});
   const target={player:2,slot:1,index:0};
   const valid={from:target,index:1};
   assert.equal(validDiscardEnergyPromptResult(state,prompt,[valid]),true);
   assert.equal(validDiscardEnergyPromptResult(state,prompt,[valid,valid]),false);
   assert.equal(validDiscardEnergyPromptResult(state,prompt,[{from:target,index:0}]),false);
+  assert.equal(validDiscardEnergyPromptResult(state,prompt,[{from:target,index:4}]),false);
   assert.equal(validDiscardEnergyPromptResult(state,prompt,[{from:target,index:99}]),false);
   prompt.options.blockedMap=[{source:target,blocked:[1]}];
   assert.equal(validDiscardEnergyPromptResult(state,prompt,[valid]),false);
