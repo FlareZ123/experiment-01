@@ -1,3 +1,9 @@
+
+## 2026-12-05 — normal4 checkpoint (lease claimed 18:37:32.969Z)
+- Claim 561c57ec0703799a83001901f81c294a3e3715a2; earliest release 19:47:32.969Z, do not release before then. No refresh.
+- Primary work: Articuno Bridge Shadow Rider fixed 60 (19 Pokémon/29 Trainer/12 Energy); 789f13c9f4f4b8020d755d192de151937862c959. Articuno EVS63 single prize Cruel Charge accelerates up to 2 Psychic from hand on bench entry; Psylaser costs PP with Valley, PPC otherwise, 120 damage (240 vs active Regidrago V with Fairy Zone; not bench and not full VSTAR). Exact manifest and policy on main. 19 pure kernel assertions passed. Native integration 4f0837ccb55d0fca85c197f1124a2f2fe5460615; paired 40-game run https://github.com/FlareZ123/experiment-01/actions/runs/47555634852 in progress at 18:50; no outcomes claimed.
+- Physical opening oracle 8706eedce28e133cea45cdd1e393ffb7e5992c41 and JSON cfcf093740f234fac695ea2d0cb3efc495cacedd. 2,000 openings seed2355164093: 6 raw, 111 with item/search/no supporter (2 cap cases), 484 with Arven access (78 cap cases). Conditional active Drago V, no lock, going second, no draw supporters/opponent mulligans; submodel only, no match-rate inference. Oracle sees composition/Prizes as existence proof, never a live policy.
+- Next: joint preassembly of Clefairy/pivot, Articuno, energy and Valley with Arven/Letter/Fog, not merely a reactive attacker rule. Preserve paired native control; no nomination absent robust results. 29 authenticated lists, 23/25/28 missing, goal not achieved. Shell network unavailable; connector commits/Actions work.
 ## 2026-11-28T11:15:58.760Z — candidate-first native-enum, Tool-lock and root competence checkpoint
 
 - Original immutable lease remains `2026-11-28T10:41:48.736Z`; measured age 34.17m, **release not allowed before 2026-11-28T11:51:48.736Z**; do not refresh.
