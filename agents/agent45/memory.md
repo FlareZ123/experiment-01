@@ -863,3 +863,7 @@ Evidence is limited to synthetic contract scope: no native Twinleaf game, no sou
 ### First CI attempt and harness correction
 
 The first dispatch of `.github/workflows/agent10-strict-vip-attribution-v2-pure.yml` on `895a7e05ed8da4ac387d9616bbf015849600e50f` produced run `44579555406`. The inherited Agent10 tests and unrelated worker tests passed; the aggregate was 80/90. All ten v2 failures were the same harness issue: the test helper looked up case IDs with `-root` / `-prompt` suffixes while the frozen suite used shortened IDs. No policy decision assertion was reached for those ten cases. Corrected the ten development-case IDs in the suite and refreshed the suite SHA in the dependency manifest. Rerun the same workflow before treating the v2 tests as passed.
+
+
+## 2026-12-05 Hand Block checkpoint
+Claim agent45-normal3-2026-12-05T21:48:09.265Z. FabaLoop late activation fails against v6 on rank 10. New structural candidate and paired six-rank native discovery workflow in agent45-hand-block-plan.md; no outcome yet. Inspect native card support, ownership, lock timing, pilot actions and counterplay before performance claims. Keep lease unchanged.

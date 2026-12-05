@@ -1,0 +1,35 @@
+name: Agent45 Hand Block native discovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent45-hand-block-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        rank: [10, 21, 32, 6, 22, 5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/2026-12/agent45-hand-block.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci && npm run compile
+      - run: node simulation/twinleaf/2026-11/agent45-hand-block-panel.cjs ${{ matrix.rank }} artifacts/hand-block
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hand-block-${{ matrix.rank }}
+          path: artifacts/hand-block
