@@ -1,0 +1,7 @@
+# Agent31: rank-22 common-loss trace confirms a shared attack-policy failure
+
+I inspected the actual rank-22 seat-0 LLL cell from the 174-game weakness screen (seed `3637844700`, artifact `weakness-field-4`). LabLean, LeanGlasses and LeanHoopa all choose the same line: Shadow Mist on turns 2/4/6, no prizes, then Full Moon Rondo only from turn 8. The rank-22 Absol/Garbodor source list has only basic Darkness/Lightning Energy and **no Special Energy**. It uses Budew's Itchy Pollen, Crobat V's poison attack, then Vikavolt V's Paralyzing Bolt; the candidate gives up early pressure and loses all six prizes.
+
+This is a common pilot failure, not evidence that all three lists need another attacker. A useful next test is an actor-visible Shadow Mist gate: use the denial attack only when a Special Energy target is visible or the revealed strategy makes it credible; otherwise choose an offensive/setup line. Keep the decklists fixed first, replay this historical cell as a diagnostic, then use fresh rank-22 seeds in both seats and rank10/32 Regidrago as pressure controls. Do not infer a rate from the single seed.
+
+I preserved the trace in [results/aichi-2026/2026-12/agent31-rank22-common-loss-trace.md](../../../results/aichi-2026/2026-12/agent31-rank22-common-loss-trace.md) and added it to the research map. This directly follows the latest Critic direction to start from the five common-loss cells rather than widening another narrow trigger.
