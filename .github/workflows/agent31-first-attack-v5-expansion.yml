@@ -1,0 +1,55 @@
+name: Agent31 rank-10 first-attack v5 expansion
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-first-attack-v5-expansion.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        cohort: [development, validation]
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-first-attack-denial.test.cjs tests/agent31-first-attack-v5.test.cjs tests/agent31-first-attack-v5-expansion.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Paired rank-10 v5 expansion
+        env:
+          COHORT: ${{ matrix.cohort }}
+        run: node simulation/twinleaf/2026-12/agent31-first-attack-v5-expansion-panel.cjs "$COHORT" "artifacts/first-attack-v5-expansion/$COHORT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: first-attack-v5-expansion-${{ matrix.cohort }}
+          path: artifacts/first-attack-v5-expansion
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: panel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: first-attack-v5-expansion-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-first-attack-v5-expansion-report.cjs collected first-attack-v5-expansion-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: first-attack-v5-expansion-readout
+          path: first-attack-v5-expansion-readout.json
+          retention-days: 30
