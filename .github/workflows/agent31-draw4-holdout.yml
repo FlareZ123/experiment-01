@@ -1,0 +1,56 @@
+name: Agent31 fourth Lillie independent 29-source holdout
+on:
+  push:
+    paths:
+      - .github/workflows/agent31-draw4-holdout.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screen:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [0,1,2,3,4,5,6,7]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node --test tests/agent31-draw4-holdout.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Run matched cells
+        shell: bash
+        run: |
+          set -e
+          node -e "const {blocks,key}=require('./simulation/twinleaf/2026-12/agent31-draw4-holdout-design.cjs');for(const [i,b] of blocks.entries())if(i%8===Number(process.argv[1]))console.log(key(b))" "${{ matrix.group }}" | while read -r key; do
+            node simulation/twinleaf/2026-12/agent31-draw4-holdout-panel.cjs "$key" "artifacts/draw4-holdout/$key"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: draw4-holdout-${{ matrix.group }}
+          path: artifacts/draw4-holdout/**/registration.json
+          retention-days: 30
+  aggregate:
+    needs: screen
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: draw4-holdout-*
+          path: artifacts/registered
+      - run: node simulation/twinleaf/2026-12/agent31-draw4-holdout-report.cjs artifacts/registered artifacts/draw4-holdout-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: draw4-holdout-readout
+          path: artifacts/draw4-holdout-readout.json
