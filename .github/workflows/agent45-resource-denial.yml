@@ -1,0 +1,46 @@
+name: Agent45 fixed Faba and Megaton package crossover
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/agent45-resource-denial.yml'
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - {group: dragon-a, blocks: '10:2031307946 32:2078876929'}
+          - {group: dragon-b, blocks: '13:4135598379 8:1681143466'}
+          - {group: garbotoxin, blocks: '11:2558838654 16:1914172117 22:2977019458'}
+          - {group: thorns, blocks: '6:1559872159 24:2252506508 29:2083808489'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+      - run: node --test tests/agent45-resource-denial.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/agent1-megaton-regidrago-energy-denial.native.test.cjs
+      - name: Run matched fixed-list comparison
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+        run: |
+          for b in $BLOCKS; do
+            IFS=: read -r rank seed <<< "$b"
+            node simulation/twinleaf/2026-11/agent45-resource-denial-panel.cjs "$rank" "$seed" "artifacts/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resource-denial-${{ matrix.group }}
+          path: artifacts
+          retention-days: 7
