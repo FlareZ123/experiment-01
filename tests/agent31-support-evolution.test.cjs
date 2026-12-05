@@ -1,0 +1,7 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {setupGoal,chooseBrigette,chooseMature}=require('../simulation/twinleaf/2026-11/agent31-support-evolution.cjs');
+const base={turn:3,heldV:0,core:1,benchV:1,free:3,knownV:1,mature:1,heldMax:0,knownMax:0,engine:0,itemLock:true,fuel:true,heldDraw:false,canEvolve:true};
+test('supporter evolution respects first turn and manual evolution',()=>{assert.equal(setupGoal(base)[0],"Pokémon Breeder's Nurturing");assert.deepEqual(setupGoal({...base,turn:1}),[]);assert.ok(!setupGoal({...base,turn:2}).includes("Pokémon Breeder's Nurturing"));assert.deepEqual(setupGoal({...base,heldMax:1}),[]);assert.ok(!setupGoal({...base,knownMax:4}).includes("Pokémon Breeder's Nurturing"));});
+test('Brigette selects distinct physical copies and respects prompt',()=>{const v1={fullName:'Shadow Rider Calyrex V CRE'},v2={...v1},c={fullName:"Lillie's Clefairy ex JTG"};assert.deepEqual(chooseBrigette([v1,v2,c],a=>a.length<=3),[v1,v2,c]);assert.deepEqual(chooseBrigette([v1,v2,c],a=>a.length<=1),[v1]);assert.deepEqual(chooseBrigette([v1,v2,c],()=>true,{free:1}),[v1]);});
+test('Breeder never selects newly benched targets',()=>{const mk=t=>({getPokemonCard:()=>({fullName:'Shadow Rider Calyrex V CRE'}),pokemonPlayedTurn:t});const a=mk(1),b=mk(2),c=mk(3);assert.deepEqual(chooseMature([a,b,c],()=>true,3),[a,b]);assert.equal(chooseMature([c],()=>true,3),null);});

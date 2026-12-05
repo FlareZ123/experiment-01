@@ -1,0 +1,55 @@
+name: Agent31 lock-resilient Supporter evolution
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-support-evolution.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        cohort: [diagnostic, fresh, control]
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-support-evolution.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Paired structural setup
+        env:
+          COHORT: ${{ matrix.cohort }}
+        run: node simulation/twinleaf/2026-12/agent31-support-evolution-panel.cjs "$COHORT" "artifacts/support-evolution/$COHORT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: support-evolution-${{ matrix.cohort }}
+          path: artifacts/support-evolution
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: panel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: support-evolution-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-support-evolution-report.cjs collected support-evolution-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: support-evolution-readout
+          path: support-evolution-readout.json
+          retention-days: 30

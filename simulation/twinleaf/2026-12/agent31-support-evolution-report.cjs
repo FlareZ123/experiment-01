@@ -1,0 +1,7 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const [dir,out]=process.argv.slice(2),rows=[];
+function walk(p){for(const e of fs.readdirSync(p,{withFileTypes:true})){const f=path.join(p,e.name);if(e.isDirectory())walk(f);else if(e.name==='summary.json'){const v=JSON.parse(fs.readFileSync(f));if(Array.isArray(v))rows.push(...v);}}}walk(dir);
+const groups={};const keys=new Set();for(const r of rows){const k=[r.cohort,r.rank,r.seed,r.seat,r.arm].join('/');if(keys.has(k))throw Error('duplicate '+k);keys.add(k);const g=groups[[r.cohort,r.rank,r.arm].join('/')]??={games:0,win:0,loss:0,unresolved:0,other:0,played:0,brigetteCards:0,breederEvolutions:0};g.games++;g[r.status==='other-terminal'?'other':r.status]++;if(r.audit.some(a=>a.why==='setup-support-play'))g.played++;for(const a of r.audit){if(a.why==='brigette-search')g.brigetteCards+=a.selected.length;if(a.why==='breeder-search')g.breederEvolutions+=a.selected.length;}}
+const lookup=new Map(rows.map(r=>[[r.cohort,r.rank,r.seed,r.seat,r.arm].join('/'),r]));const paired={};for(const r of rows.filter(r=>r.arm!=='labLean')){const b=lookup.get([r.cohort,r.rank,r.seed,r.seat,'labLean'].join('/'));if(!b)continue;const g=paired[[r.cohort,r.rank,r.arm].join('/')]??={};const k=b.status+'->'+r.status;g[k]=(g[k]??0)+1;}
+const summary={expected:64,actual:rows.length,groups,paired};console.log(JSON.stringify(summary,null,2));fs.writeFileSync(out,JSON.stringify({...summary,rows},null,2));if(rows.length!==64)process.exitCode=1;
