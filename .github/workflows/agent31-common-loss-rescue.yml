@@ -1,0 +1,55 @@
+name: Agent31 common-loss engine and pressure rescue
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-common-loss-rescue.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        cohort: [diagnostic, fresh, control]
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-common-loss-rescue.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Paired common-loss rescue
+        env:
+          COHORT: ${{ matrix.cohort }}
+        run: node simulation/twinleaf/2026-12/agent31-common-loss-rescue-panel.cjs "$COHORT" "artifacts/common-loss-rescue/$COHORT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: common-loss-rescue-${{ matrix.cohort }}
+          path: artifacts/common-loss-rescue
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: panel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: common-loss-rescue-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-common-loss-rescue-report.cjs collected common-loss-rescue-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: common-loss-rescue-readout
+          path: common-loss-rescue-readout.json
+          retention-days: 30
