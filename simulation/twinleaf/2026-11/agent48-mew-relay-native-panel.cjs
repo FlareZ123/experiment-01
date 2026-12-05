@@ -169,8 +169,8 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
           if(['v9','v10','v12','v13','v14','v15'].includes(policyName))tempoAudit=installPrizeTempoPilot(agents[seat],seat,candidate.cardIds,{singleDoorPath:['v10','v12','v13','v14','v15'].includes(policyName),protectControl:['v13','v14','v15'].includes(policyName),regidragoTempoV17});
           if(stallOpponent&&[3,7].includes(rank))stallOpponentAudit=installStallOpponent(agents[1-seat],1-seat,rank,opponent.cardIds);
           if(regidragoPilot&&[10,12,13,14,18,20,21,27,32].includes(rank)){
-            regidragoAudit=installRegidragoPilot(agents[1-seat],1-seat,opponent.cardIds,{tacticsV2:['v2','v3','v4'].includes(regidragoPilot),engineV3:['v3','v4'].includes(regidragoPilot)});
-            if(regidragoPilot==='v4')require('./agent45-drago-opening-rescue.cjs').installDragoOpeningRescue(agents[1-seat],1-seat,regidragoAudit);
+            regidragoAudit=installRegidragoPilot(agents[1-seat],1-seat,opponent.cardIds,{tacticsV2:['v2','v3','v4','v5'].includes(regidragoPilot),engineV3:['v3','v4','v5'].includes(regidragoPilot)});
+            if(['v4','v5'].includes(regidragoPilot))require('./agent45-drago-opening-rescue.cjs').installDragoOpeningRescue(agents[1-seat],1-seat,regidragoAudit,{version:regidragoPilot});
           }
           if(policyName==='v11')absolAudit=installAbsolWall(agents[seat],seat,candidate.cardIds);
           if(['v12','v13','v14','v15'].includes(policyName))stallAudit=installStallResilience(agents[seat],seat);
