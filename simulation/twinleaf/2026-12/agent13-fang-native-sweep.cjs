@@ -72,12 +72,14 @@ const arms={
  v16ao:{file:'direct-fang-v16-poison-hybrid-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true},
  v16e:{file:'direct-fang-v16-poison-hybrid-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true},
  v16a:{absoluteFile:'results/decks/2026-12/agent47/direct-fang-v16-arven-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true},
+ v16ar:{absoluteFile:'results/decks/2026-12/agent47/direct-fang-v16-arven-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true,directResilient:true},
+ v16r:{absoluteFile:'results/decks/2026-12/agent47/direct-fang-v16-resilient-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true,directResilient:true},
  v15e:{file:'direct-fang-v15-piers-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directEconomy:true}
 };
 const ranks=args[1]==='known'||!args[1]?field.decks.map(x=>x.rank):args[1].split(',').map(Number);
-const seeds=(args[2]||'580314927').split(',').map(Number),cap=Number(args[3]||350),rankSeedMode=args[4]||'shared';
+const seeds=(args[2]||'580314927').split(',').map(Number),cap=Number(args[3]||350),rankSeedMode=args[4]||'shared',dragoSource=args[5]||'v1';
 const rankSeed=(base,rank)=>rankSeedMode==='decorrelated'?crypto.createHash('sha256').update('agent13-fang-v1:'+base+':'+rank).digest().readUInt32BE(0):base;
-if(!['shared','decorrelated'].includes(rankSeedMode)||!variants.length||variants.length>2||variants.some(x=>!arms[x])||
+if(!['v1','v6'].includes(dragoSource)||!['shared','decorrelated'].includes(rankSeedMode)||!variants.length||variants.length>2||variants.some(x=>!arms[x])||
    ranks.some(x=>!field.decks.some(d=>d.rank===x))||new Set(ranks).size!==ranks.length||
    !seeds.length||seeds.length>4||seeds.some(x=>!Number.isSafeInteger(x)||x<0||x>0xffffffff)||
    ranks.length*seeds.length*variants.length*2>120||!Number.isSafeInteger(cap)||cap<20||cap>900)
@@ -85,7 +87,7 @@ if(!['shared','decorrelated'].includes(rankSeedMode)||!variants.length||variants
 const pin=git(['rev-parse','HEAD:vendor/twinleaf']);
 if(git(['-C','vendor/twinleaf','rev-parse','HEAD'])!==pin)throw Error('Wrong submodule checkout');
 const outDir='artifacts/agent13-fang-sweep';fs.mkdirSync(outDir,{recursive:true});
-const result={researchSha:git(['rev-parse','HEAD']),twinleafGitlink:pin,variants,ranks,seeds,rankSeedMode,cap,unknownRanks:[23,25,28],evidenceClass:'developmental only; not qualified',outcomes:[]};
+const result={researchSha:git(['rev-parse','HEAD']),twinleafGitlink:pin,variants,ranks,seeds,rankSeedMode,dragoSource,cap,unknownRanks:[23,25,28],evidenceClass:'developmental only; not qualified',outcomes:[]};
 function save(){fs.writeFileSync(path.join(outDir,'summary.json'),JSON.stringify(result,null,2)+'\n');}
 function resolve(deck,label){
  const d=resolveManifest({source:label,decks:[{...deck,cards:deck.cards.map(c=>({...c,name:c.nativeName||c.name}))}]},{allowEquivalentBasicEnergies:true,allowJapanesePromoHooks:true}).decks[0];
@@ -97,7 +99,7 @@ function opponentPolicy(rank){
  if([6,24,29].includes(rank))return {label:'agent48-thorns-v4',install:(ai,seat)=>installThornsPilot(ai,seat)};
  if(rank===1)return {label:'agent48-shadow-rider-engine',install:(ai,seat,ids)=>installEnginePilot(ai,seat,ids,{tempo:true,stallResilience:true,protectControl:true})};
  if([8,11,16,22].includes(rank))return {label:'agent48-absol-wall',install:installAbsolWall};
- if([10,12,13,14,18,20,21,27,32].includes(rank))return {label:'agent48-regidrago-native',install:installRegidragoPilot};
+ if([10,12,13,14,18,20,21,27,32].includes(rank))return dragoSource==='v6'?{label:'agent48-regidrago-v6',install:(ai,seat,ids)=>{const a=installRegidragoPilot(ai,seat,ids,{tacticsV2:true,engineV3:true});require('../2026-11/agent45-drago-opening-rescue.cjs').installDragoOpeningRescue(ai,seat,a,{version:'v6'});return a;}}:{label:'agent48-regidrago-native',install:installRegidragoPilot};
  return {label:'generic native (weak baseline)',install:()=>[]};
 }
 const decks=new Map();
@@ -149,6 +151,7 @@ for(const rank of ranks){
      economyPasses:ownAudit.filter(x=>x.why==='fang-economy-pass').length,
      discardEnergyPromptFallbackEvents:game.discardEnergyPromptFallbackEvents??[],
      discardEnergyPromptFallbacks:game.discardEnergyPromptFallbackEvents?.length??0,
+     resilienceActions:ownAudit.filter(x=>x.why.startsWith('fang-resilient-')),
      arvenUses:ownAudit.filter(x=>x.why==='fang-arven-item-tool-bundle').length,
      piersUses:ownAudit.filter(x=>x.why==='fang-piers-dark-energy-bundle').length,
      chipKnockoutProposals:ownAudit.filter(x=>['fang-small-active-gnaw-ko','fang-chip-ghost-eye-ko','fang-free-poison-ko-pass','fang-free-poison-ko-search'].includes(x.why)).length,
