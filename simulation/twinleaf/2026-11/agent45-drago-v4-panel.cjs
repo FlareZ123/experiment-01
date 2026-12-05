@@ -11,16 +11,18 @@ function cohort(rank,seed){
  throw Error('unregistered rank/seed');
 }
 function options(rank,seed,seat,arm,pilot,outDir){
- if(![0,1].includes(seat)||!ARMS.includes(arm)||!PILOTS.includes(pilot))throw Error('invalid source v4 cell');
+ if(![0,1].includes(seat)||!ARMS.includes(arm)||![...PILOTS,'v5'].includes(pilot))throw Error('invalid source v4 cell');
  const common={rank,seed,seat,arms:[arm],crossArchitecture:true,regidragoPilot:pilot,energyPromptRepair:true,maxActions:950,outDir,captureTrace:cohort(rank,seed)==='diagnostic'&&arm==='labLean',quiet:true};
  if(arm==='fangV16e')return common;
  return {...common,pressurePolicy:'v15',connectorV16:true,regidragoTempoV17:true,regidragoTempoV19:true,wallRecursionV18:true,wallEscapeV20:true,wallFirstV23:true,thinOpeningRescue:true,exitToolPriority:true,thinDenial:true,drawAccess:true,labPilot:true,wallResponse:true,rondoPassRescue:true,terminalGust:true,weaknessKit:'defended',strandedEngine:'combined'};
 }
 function main(){
- const [rs,ss,out='artifacts/drago-v4']=process.argv.slice(2),rank=Number(rs),seed=Number(ss),label=cohort(rank,seed);
+ const [rs,ss,out='artifacts/drago-v4',variant='v4']=process.argv.slice(2),rank=Number(rs),seed=Number(ss),label=cohort(rank,seed);
  fs.mkdirSync(out,{recursive:true});
  const rows=[];
- for(const seat of [0,1])for(const arm of ARMS)for(const pilot of PILOTS){
+ if(!['v4','v5'].includes(variant))throw Error('unknown crossover variant');
+ const pilots=variant==='v5'?['v4','v5']:PILOTS;
+ for(const seat of [0,1])for(const arm of ARMS)for(const pilot of pilots){
   const dir=path.join(out,'seat-'+seat,arm,pilot),opts=options(rank,seed,seat,arm,pilot,dir);
   const r=runPanel(opts),o=r.outcomes[0];
   const g=o.finished?JSON.parse(fs.readFileSync(path.join(dir,o.label+'.game.json'),'utf8')):null;
