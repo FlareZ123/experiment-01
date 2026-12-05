@@ -1,0 +1,7 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {decide}=require('../simulation/twinleaf/2026-11/agent31-penny-opportunity.cjs');
+const base={turn:3,hand:["Lillie's Determination","Penny","VS Seeker","Guzma","Shadow Rider Calyrex VMAX"],deck:42,ownPrizes:6,oppPrizes:6,visibleDrago:true,canSupport:true,selected:'Penny',benchSlots:3,activeCanAttack:true,activeCanRetreat:false,benchReady:false,stadium:'',basics:[{name:'Shadow Rider Calyrex V',active:true,damage:0,energy:1,tools:0},{name:'Mimikyu',active:false,damage:0,energy:0,tools:0}]};
+test('early no-op pickup loses to real draw opportunity',()=>assert.equal(decide(base),true));
+test('preserve practical pickups and late games',()=>{for(const x of [{turn:7},{oppPrizes:3},{benchSlots:0},{visibleDrago:false},{activeCanAttack:false,benchReady:true},{selected:'Guzma'},{hand:['Penny']},{canSupport:false},{deck:11},{ownPrizes:4}])assert.equal(decide({...base,...x}),false,JSON.stringify(x));});
+test('preserve damage, resources, entry and stadium replay',()=>{for(const b of [{name:'Mimikyu',damage:10},{name:'Mimikyu',energy:1},{name:'Mimikyu',tools:1},{name:'Giratina'},{name:'Tapu Lele-GX'}])assert.equal(decide({...base,basics:[base.basics[0],{...base.basics[1],...b}]}),false);assert.equal(decide({...base,stadium:'Silent Lab',basics:[base.basics[0],{...base.basics[1],name:'Marshadow'}]}),false);});

@@ -1,0 +1,54 @@
+name: Agent31 Penny opportunity matched policy test
+on:
+  push:
+    paths:
+      - .github/workflows/agent31-penny-opportunity.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screen:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0,1,2,3,4,5,6]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node --test tests/agent31-penny-opportunity.test.cjs
+      - run: npm ci --prefix vendor/twinleaf/ptcg-server
+      - run: npm run build --prefix vendor/twinleaf/ptcg-server
+      - name: Run matched cells
+        shell: bash
+        run: |
+          set -e
+          node -e "const {blocks,key}=require('./simulation/twinleaf/2026-12/agent31-penny-opportunity-design.cjs');for(const [i,b] of blocks.entries())if(i%7===Number(process.argv[1]))console.log(key(b))" "${{ matrix.group }}" | while read -r key; do
+            node simulation/twinleaf/2026-12/agent31-penny-opportunity-panel.cjs "$key" "artifacts/penny-opportunity/$key"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: penny-opportunity-${{ matrix.group }}
+          path: artifacts/penny-opportunity/**/registration.json
+          retention-days: 7
+  aggregate:
+    needs: screen
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: penny-opportunity-*
+          path: artifacts/registered
+      - run: node simulation/twinleaf/2026-12/agent31-penny-opportunity-report.cjs artifacts/registered artifacts/penny-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: penny-opportunity-readout
+          path: artifacts/penny-readout.json

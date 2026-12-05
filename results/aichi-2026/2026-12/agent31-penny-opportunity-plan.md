@@ -1,0 +1,5 @@
+# Early Penny opportunity cost, fixed-list policy contrast
+
+Targeted evidence: rank10 v6 seed2453147515 seat0 incumbent T3 plays Penny with Lillie's Determination, VS Seeker, VMAX and Guzma in hand; picks up freshly benched Mimikyu and immediately rebenches it, then Shadow Mist. Both BreachTwo wins on this seed occurred without playing Giratina. Seat1 T4 similarly retrieves and rebenches Marshadow. No causal claim about the Giratina ability follows.
+
+Test the generic Supporter scorer only: early visible Regidrago, spare Bench, no relevant damage, reusable entry, resources or stuck Active, hand <=5 and a held Lillie with at least three net cards. Replace generic Penny with legal Lillie; preserve specialized wall and entry planning, no hidden zones. Same exact decks paired: LabLean and BreachTwo generic, each with and without guard. Diagnostic pair separately, 13 independent fresh rank/seed blocks (10,21,32,6,30), both seats, 112 total cells (104 fresh +8 diagnostic). Non-Drago controls should be invariant. Record native legality and actual activation, not assumptions. This is developmental evidence, not a 99.5% qualification.
