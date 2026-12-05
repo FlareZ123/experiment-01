@@ -17,7 +17,7 @@ function chooseSearch(x,mode){const c=CONFIG[mode];if(!c||!x.want||!x.core||!x.s
  if(x.basic&&!x.evo&&!x.heldEvo&&x.evoUnknown>0)return {card:c.searchEvo,target:c.evo};
  return null;
 }
-function installTax(ai,seat,mode){
+function installTax(ai,seat,mode,{copies=2,compact=false}={}){
  const cfg=CONFIG[mode];if(!cfg)throw Error('tax mode');
  const native=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
  const {PlayCardAction,PlayerType,SlotType}=native('game/store/actions/play-card-action');
@@ -46,7 +46,7 @@ function installTax(ai,seat,mode){
   const rs=rows(p),enemy=rows(o);
   const blocked=[...rs,...enemy].some(y=>pk(y)?.powers?.some(q=>q.name==='Garbotoxin')&&toolCards(y).length)||['Galarian Weezing','Wobbuffet','Klefki'].includes(pk(o.active)?.name)||mode==='espathra'&&pk(o.active)?.name==='Iron Thorns ex';
   const core=rs.filter(r=>[V,MAX].includes(full(r))).length;
-  return {want:targetTax(mode,{enemyNames:enemy.map(y=>pk(y).name),grassWeak:enemy.some(weak),turn:s.turn,blocked}),core:core>0,space:open(s,p).length>=(core>1?1:2),basic:rs.some(r=>full(r)===cfg.basic),evo:rs.some(r=>full(r)===cfg.evo),heldBasic:!!hand(p,cfg.basic),heldEvo:!!hand(p,cfg.evo),basicUnknown:2-known(p,cfg.basic),evoUnknown:2-known(p,cfg.evo)};
+  return {want:compact?(!blocked&&s.turn<=8&&enemy.some(weak)):targetTax(mode,{enemyNames:enemy.map(y=>pk(y).name),grassWeak:enemy.some(weak),turn:s.turn,blocked}),core:core>0,space:open(s,p).length>=(core>1?1:2),basic:rs.some(r=>full(r)===cfg.basic),evo:rs.some(r=>full(r)===cfg.evo),heldBasic:!!hand(p,cfg.basic),heldEvo:!!hand(p,cfg.evo),basicUnknown:copies-known(p,cfg.basic),evoUnknown:copies-known(p,cfg.evo)};
  }
  function resolve(s,p,q){
   if(!pending)return null;
