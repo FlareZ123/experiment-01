@@ -1,0 +1,46 @@
+name: Agent47 Fang conversion and mobility comparison
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent47-fang-conversion-panel.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Build pinned engine
+        working-directory: vendor/twinleaf/ptcg-server
+        run: |
+          npm ci --no-audit --no-fund
+          npm run compile
+      - name: Candidate and rules tests
+        run: node --test tests/agent13-regidrago-shred-policy.test.cjs tests/agent13-fang-policy.test.cjs tests/agent47-fang-conversion.test.cjs tests/agent13-phantom-fang-paper-hooks.native.test.cjs tests/prompt-integrity.test.cjs tests/discard-energy-prompt-resolver.test.cjs
+      - name: Same-list conversion and mobility package comparison
+        run: |
+          mkdir -p artifacts/agent47-fang-conversion
+          compare() {
+            local label=$1 arms=$2 ranks=$3 seeds=$4 mode=$5
+            node simulation/twinleaf/2026-12/agent13-fang-native-sweep.cjs "$arms" "$ranks" "$seeds" 500 "$mode" v6
+            mv artifacts/agent13-fang-sweep "artifacts/agent47-fang-conversion/$label"
+          }
+          compare diagnostic-r10 v16a,v16ac 10 1010092843,4248272000 shared
+          compare diagnostic-r21 v16a,v16ac 21 1777306651 shared
+          compare diagnostic-r32 v16a,v16ac 32 3897473410 shared
+          compare fresh v16ac,v16m 10,21,22,32,24,1 994582017,1947218305 decorrelated
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent47-fang-conversion-panel
+          path: artifacts/agent47-fang-conversion/
+          if-no-files-found: warn
+          retention-days: 30
