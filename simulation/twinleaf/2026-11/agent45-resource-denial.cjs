@@ -55,7 +55,6 @@ function chooseDenial({targets,own,stadium='',mega=false}){
   actions.sort((a,b)=>b.score-a.score);
   if(!mega)return actions[0]?.score>=85?actions[0]:null;
   // Do not sacrifice a good stadium solely for weak incidental targets.
-  const exposed=targets.filter(t=>DRAGO.test(t.name)&&dragoDeficit(t.energies.filter(n=>basicEnergy.test(n)),false)===0&&dragoDeficit(t.energies,true)>0);
   if(temple&&ds.some(t=>dragoDeficit(t.energies,true)===0)&&!actions.some(a=>a.reason==='restore-engine'||a.reason==='restore-dragon-weakness'))return null;
   if(stadium==='Dimension Valley'&&own.rondoReady&&own.activePsychic===1&&!actions.some(a=>a.reason==='restore-engine'))return null;
   const distinct=new Set(actions.filter(a=>a.score>=70).map(a=>a.index+':'+a.kind));
@@ -65,7 +64,7 @@ function chooseDenial({targets,own,stadium='',mega=false}){
   // Temple can suppress DDE today; remove multiple physical copies anyway
   // so the opponent cannot simply replace the Stadium and regain funding.
   const dde=ds.reduce((n,t)=>n+t.energies.filter(x=>x==='Double Dragon Energy').length,0);
-  if(temple&&dde>=2&&!exposed.length)return {kind:'mega',score:95,count,reason:'permanent-multiple-dde',targets:actions};
+  if(temple&&dde>=2)return {kind:'mega',score:95,count,reason:'permanent-multiple-dde',targets:actions};
   return null;
 }
 function installResourceDenial(ai,seat){
@@ -77,7 +76,6 @@ function installResourceDenial(ai,seat){
   const {SelectPrompt}=engine('game/store/prompts/select-prompt');
   const {GamePhase}=engine('game/store/state/state');
   const {GameMessage}=engine('game/game-message');
-  const {Stage}=engine('game/store/card/card-types');
   const {StateUtils}=engine('game/store/state-utils');
   const id=seat===0?101:202,old=ai.decodeNextAction.bind(ai),audit=[];
   const board={player:PlayerType.ANY,slot:SlotType.BOARD,index:0};
@@ -133,9 +131,9 @@ function installResourceDenial(ai,seat){
     const v=view(s,p,o),mega=chooseDenial({...v,mega:true});
     // A visible immediate knockout is not traded for speculative denial.
     const alreadyKO=v.own.activeRondoKO&&valid(s,new AttackAction(id,'Full Moon Rondo'));
-    if(!alreadyKO&&mega&&!p.cannotPlayItemCards){const a=emit(s,p,'Megaton Blower',mega);if(a)return a;}
+    if((!alreadyKO||mega?.reason==='legacy-prize')&&mega&&!p.cannotPlayItemCards){const a=emit(s,p,'Megaton Blower',mega);if(a)return a;}
     const plan=chooseDenial(v);
-    if(!alreadyKO&&plan&&s.turn>1&&!p.supporterTurn&&!p.cannotPlaySupporterCards){
+    if((!alreadyKO||plan?.reason==='legacy-prize')&&plan&&s.turn>1&&!p.supporterTurn&&!p.cannotPlaySupporterCards){
       const a=emit(s,p,'Faba',plan);if(a){pending={kind:'faba',plan};return a;}
       if(!get(p,'Faba')&&!p.cannotPlayItemCards&&cards(p.discard).some(c=>c.name==='Faba')){
         const a=emit(s,p,'VS Seeker',plan);if(a){pending={kind:'seeker'};return a;}
