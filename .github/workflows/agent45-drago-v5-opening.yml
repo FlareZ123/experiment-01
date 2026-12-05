@@ -1,0 +1,46 @@
+name: Agent45 Regidrago v4 versus corrected v5 opening crossover
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/agent45-drago-v5-opening.yml'
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: diagnostic-A, blocks: '10:1429823487 32:3395202433'}
+          - {group: diagnostic-B, blocks: '32:1402238485'}
+          - {group: fresh-A, blocks: '10:2850703325 13:633009972'}
+          - {group: fresh-B, blocks: '14:2642472125 20:3531587475 32:1777728283'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+      - run: node --test tests/agent45-drago-opening-rescue.test.cjs tests/agent45-regidrago-native-tactics-v2.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/agent45-drago-opening-rescue.native.test.cjs
+      - name: Run matched source-policy crossover
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+        run: |
+          for b in $BLOCKS; do
+            IFS=: read -r rank seed <<< "$b"
+            node simulation/twinleaf/2026-11/agent45-drago-v4-panel.cjs "$rank" "$seed" "artifacts/rank-$rank-seed-$seed" v5
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drago-v5-${{ matrix.group }}
+          path: artifacts
+          retention-days: 7
