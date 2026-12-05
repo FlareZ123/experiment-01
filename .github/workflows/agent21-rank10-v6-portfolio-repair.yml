@@ -1,0 +1,30 @@
+name: Agent21 exact rank10 portfolio v6 repair
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent21-rank10-v6-portfolio-repair.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node simulation/twinleaf/2026-12/agent21-rank10-v6-portfolio-repair.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rank10-v6-portfolio-repair
+          path: artifacts/agent21-rank10-v6-portfolio-repair
+          retention-days: 7
+          if-no-files-found: warn
