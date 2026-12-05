@@ -2,7 +2,8 @@
 const fs=require('node:fs'),path=require('node:path');
 const {blocks,arms,key:blockKey}=require('./agent31-penny-opportunity-design.cjs');
 const {runPanel}=require('../2026-11/agent48-mew-relay-native-panel.cjs');
-const [key,out]=process.argv.slice(2),b=blocks.find(b=>blockKey(b)===key);
+const [key,rawOut]=process.argv.slice(2),b=blocks.find(b=>blockKey(b)===key);
+const out=rawOut?.replaceAll(':','_');
 if(!b||!out)throw Error('unregistered block '+key);
 const {rank,seed,source}=b;
 const rows=[];fs.mkdirSync(out,{recursive:true});
