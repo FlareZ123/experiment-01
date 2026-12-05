@@ -1,0 +1,53 @@
+name: Agent21 fresh denial portfolio vs LeanGlasses
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent21-wob-hammer-panel.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - rank: 10
+            seed: 1850729431
+          - rank: 32
+            seed: 3192716084
+          - rank: 10
+            seed: 276459127
+          - rank: 32
+            seed: 1408836972
+          - rank: 14
+            seed: 3866103201
+          - rank: 6
+            seed: 2598191471
+          - rank: 24
+            seed: 1005732087
+          - rank: 29
+            seed: 329697021
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Compile pinned Twinleaf
+        working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/2026-12/agent21-hammer-lock.test.cjs tests/agent29-actor-hammer-pinned-native.test.cjs
+      - run: node simulation/twinleaf/2026-12/agent21-wob-hammer-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wob-hammer-rank${{ matrix.rank }}-seed${{ matrix.seed }}
+          path: artifacts/agent21-wob-hammer
+          retention-days: 7
+          if-no-files-found: warn
