@@ -25,7 +25,7 @@ jobs:
             blocks: '10:20261208 21:904830128 22:1509375260 22:271847594'
     steps:
       - uses: actions/checkout@v4
-      - run: node --test tests/agent31-rondo-defense-tempo.test.cjs
+      - run: node --test tests/agent31-rondo-defense.test.cjs
       - run: git submodule update --init --depth=1 vendor/twinleaf
       - uses: actions/setup-node@v4
         with:

@@ -1104,3 +1104,9 @@ New fixed 60 at results/aichi-2026/2026-12/agent31-phantom-fang-v1.json with one
 - Zoroark Fang partial run 47550761123: 96/108 returned, 95 terminal; rank26 setup needs independent process, generic stall unresolved. LabLean 26/32, generic Zoroark 5/32 (1 unresolved), custom 7/32. Both Zoroark arms 1/12 Drago vs 8/12 LabLean. Reject present architecture; preserve corrected transformation hook with audit caveat. Readout in agent31-phantom-fang-readout.{md,json}.
 - Role-v2 96-game original finished; recovery started too early (72/96). Retry artifact-only recovery, not games.
 - Direct Horror House vs LabLean: commit 07b662ae5f27e13cb9226cef35e51d325507ad8b, 96 planned cells. New direct one-Psychic GX alternative to Shadow Mist; not duplicating earlier New Moon Perfection research. Policy must preserve native legality and not equate lock intent with resolution. Lease unchanged; release no earlier than 18:37:43.001Z.
+
+## 18:21 UTC checkpoint: direct tempo and role holdouts
+- Horror 96/96: base 28/32, Gengar generic and custom both 27/32. One custom GX lock intent; no pair flips. Reject narrow direct Gengar package. Run 47552070352, full readout committed.
+- Brigette role 96/96: LabLean 29/32, v1 19/32, v2 22/32. v2 recovers 3 v1 losses, but seven worse than base; no promotion. Artifact-only recovery 47552226094. Whitelist limitation as above.
+- Rondo defense/Parallel City commit 336e5cd25a3cfbff7ac8cf71265792943db2781f first workflow 47552639991 failed before any games because wrong unit test filename. Corrected now. Candidate policy based on Agent20's prior reply budget; actual native action changes.
+- Gardevoir/Charm factorial commit eeb8b6cb285c178af69cf244d901f12e318976b6, run 47553106917. Correct pinned Loving Veil owner check in scoped reducer, not vendor mutation. Four fixed variants, 128 planned cells. Important survival axis 150+200 minus 2*20 =310 vs 320. No outcome yet.

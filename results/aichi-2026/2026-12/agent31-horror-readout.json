@@ -1,0 +1,227 @@
+{
+  "expected": 96,
+  "actual": 96,
+  "totals": {
+    "labLean": {
+      "win": 28,
+      "loss": 4,
+      "unresolved": 0,
+      "other": 0,
+      "plays": 0,
+      "cards": 0
+    },
+    "leanHorror": {
+      "win": 27,
+      "loss": 5,
+      "unresolved": 0,
+      "other": 0,
+      "plays": 0,
+      "cards": 0
+    },
+    "leanHorrorPlan": {
+      "win": 27,
+      "loss": 5,
+      "unresolved": 0,
+      "other": 0,
+      "plays": 1,
+      "cards": 1
+    }
+  },
+  "pairs": {
+    "labLean": {
+      "loss->loss": 4,
+      "win->loss": 1,
+      "win->win": 27
+    },
+    "leanHorror": {
+      "loss->loss": 5,
+      "win->win": 27
+    }
+  },
+  "byRank": {
+    "1": {
+      "labLean": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanHorror": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "leanHorrorPlan": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "2": {
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanHorror": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanHorrorPlan": [
+        4,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "6": {
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanHorror": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanHorrorPlan": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "10": {
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanHorror": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanHorrorPlan": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "21": {
+      "labLean": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanHorror": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanHorrorPlan": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "22": {
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanHorror": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanHorrorPlan": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "30": {
+      "labLean": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanHorror": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanHorrorPlan": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "32": {
+      "labLean": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanHorror": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanHorrorPlan": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

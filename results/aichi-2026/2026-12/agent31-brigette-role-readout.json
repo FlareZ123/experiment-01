@@ -1,0 +1,228 @@
+{
+  "expected": 96,
+  "actual": 96,
+  "totals": {
+    "labLean": {
+      "win": 29,
+      "loss": 3,
+      "unresolved": 0,
+      "other": 0,
+      "plays": 0,
+      "cards": 0
+    },
+    "leanBrigette": {
+      "win": 19,
+      "loss": 13,
+      "unresolved": 0,
+      "other": 0,
+      "plays": 6,
+      "cards": 16
+    },
+    "leanBrigetteRoles": {
+      "win": 22,
+      "loss": 10,
+      "unresolved": 0,
+      "other": 0,
+      "plays": 8,
+      "cards": 17
+    }
+  },
+  "pairs": {
+    "labLean": {
+      "win->loss": 7,
+      "win->win": 22,
+      "loss->loss": 3
+    },
+    "leanBrigette": {
+      "loss->loss": 10,
+      "win->win": 19,
+      "loss->win": 3
+    }
+  },
+  "byRank": {
+    "1": {
+      "labLean": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        1,
+        3,
+        0,
+        0,
+        0
+      ],
+      "leanBrigetteRoles": [
+        1,
+        3,
+        0,
+        0,
+        0
+      ]
+    },
+    "2": {
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigetteRoles": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "6": {
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "leanBrigetteRoles": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "10": {
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        1,
+        3,
+        0,
+        0,
+        2
+      ],
+      "leanBrigetteRoles": [
+        2,
+        2,
+        0,
+        0,
+        2
+      ]
+    },
+    "21": {
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        2,
+        2,
+        0,
+        0,
+        2
+      ],
+      "leanBrigetteRoles": [
+        3,
+        1,
+        0,
+        0,
+        3
+      ]
+    },
+    "22": {
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        4,
+        0,
+        0,
+        0,
+        1
+      ],
+      "leanBrigetteRoles": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "29": {
+      "labLean": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        3,
+        1,
+        0,
+        0,
+        1
+      ],
+      "leanBrigetteRoles": [
+        4,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    "32": {
+      "labLean": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "leanBrigette": [
+        1,
+        3,
+        0,
+        0,
+        0
+      ],
+      "leanBrigetteRoles": [
+        1,
+        3,
+        0,
+        0,
+        1
+      ]
+    }
+  }
+}
