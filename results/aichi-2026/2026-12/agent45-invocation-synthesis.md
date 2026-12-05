@@ -9,7 +9,7 @@
 - [Attack tax](agent45-tax-native-readout.md): 26/26 mechanics, 70 terminal; large 7-slot Ariados 10/14, Espathra 11/14 dedicated vs 12/14 baseline. Initial missing exact-print gate resolved explicitly. Source v7 tax-aware.
 - [Lethal breakpoint](agent45-breakpoint-native-readout.md): 56 terminal, no net wins or regressions on reused diagnostic; not adopt by default.
 - [Compact fresh](agent45-compact-native-readout.md): 64 terminal, 14/16 each compact policy. Both rank32 seats won without Espathra evolution: no direct causal claim.
-- [Active tax pivot](https://github.com/FlareZ123/experiment-01/actions/runs/47579321879): 36 attempted, pending as of this checkpoint.
+- [Active tax pivot](agent45-active-tax-native-readout.md): 36/36 terminal; labLean 7/12, espathraTax 5/12, espathraActiveTax 6/12. Separate v2 manifest.
 - [Remaining 21 authenticated ranks](https://github.com/FlareZ123/experiment-01/actions/runs/47579433915): 84 attempted, pending as of this checkpoint. Same immutable compact list and LeanGlasses; each opponent two seats on a distinct seed; no matchup swaps. Raw logs/artifacts and commit 50ddfab4cf7eca02376018e6b0570dac7cab0cb0.
 
 ## Current compact coverage

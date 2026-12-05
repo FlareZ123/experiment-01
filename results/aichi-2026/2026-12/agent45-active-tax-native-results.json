@@ -1,0 +1,1399 @@
+{
+  "run": 47579321879,
+  "tally": [
+    {
+      "arm": "labLean",
+      "n": 12,
+      "wins": 7,
+      "loss": 5,
+      "pivots": 0,
+      "active": 0
+    },
+    {
+      "arm": "espathraTax",
+      "n": 12,
+      "wins": 5,
+      "loss": 7,
+      "pivots": 0,
+      "active": 1
+    },
+    {
+      "arm": "espathraActiveTax",
+      "n": 12,
+      "wins": 6,
+      "loss": 6,
+      "pivots": 1,
+      "active": 2
+    }
+  ],
+  "rows": [
+    {
+      "rank": 10,
+      "seed": 128547301,
+      "seat": 0,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 11,
+      "actions": 155,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "taxAudit": [],
+      "placed": null,
+      "lock": null,
+      "sourceApex": 5,
+      "sourceFirst": 5,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 128547301,
+      "seat": 0,
+      "arm": "espathraTax",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 11,
+      "actions": 127,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "taxAudit": [
+        {
+          "turn": 2,
+          "why": "tax-search",
+          "card": "Fog Crystal CRE",
+          "target": {
+            "player": 0,
+            "slot": 0,
+            "index": 0
+          }
+        },
+        {
+          "turn": 2,
+          "why": "tax-prompt",
+          "kind": "search",
+          "selected": [
+            "Flittle PAR"
+          ]
+        },
+        {
+          "turn": 2,
+          "why": "tax-deploy-basic",
+          "card": "Flittle PAR",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 0
+          }
+        },
+        {
+          "turn": 2,
+          "why": "tax-shake",
+          "card": "Boost Shake EVS",
+          "target": {
+            "player": 0,
+            "slot": 0,
+            "index": 0
+          }
+        },
+        {
+          "turn": 2,
+          "why": "tax-prompt",
+          "kind": "shake",
+          "selected": [
+            "Espathra ex PAF"
+          ]
+        },
+        {
+          "turn": 2,
+          "why": "tax-prompt",
+          "kind": "shake",
+          "selected": [
+            "Flittle PAR"
+          ]
+        }
+      ],
+      "placed": {
+        "turnBefore": 2,
+        "turnAfter": 2,
+        "ordinal": 37
+      },
+      "lock": {
+        "turnBefore": 9,
+        "turnAfter": 9,
+        "ordinal": 120
+      },
+      "sourceApex": 9,
+      "sourceFirst": 9,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 128547301,
+      "seat": 0,
+      "arm": "espathraActiveTax",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 11,
+      "actions": 127,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "taxAudit": [
+        {
+          "turn": 2,
+          "why": "tax-search",
+          "card": "Fog Crystal CRE",
+          "target": {
+            "player": 0,
+            "slot": 0,
+            "index": 0
+          }
+        },
+        {
+          "turn": 2,
+          "why": "tax-prompt",
+          "kind": "search",
+          "selected": [
+            "Flittle PAR"
+          ]
+        },
+        {
+          "turn": 2,
+          "why": "tax-deploy-basic",
+          "card": "Flittle PAR",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 0
+          }
+        },
+        {
+          "turn": 2,
+          "why": "tax-shake",
+          "card": "Boost Shake EVS",
+          "target": {
+            "player": 0,
+            "slot": 0,
+            "index": 0
+          }
+        },
+        {
+          "turn": 2,
+          "why": "tax-prompt",
+          "kind": "shake",
+          "selected": [
+            "Espathra ex PAF"
+          ]
+        },
+        {
+          "turn": 2,
+          "why": "tax-prompt",
+          "kind": "shake",
+          "selected": [
+            "Flittle PAR"
+          ]
+        }
+      ],
+      "placed": {
+        "turnBefore": 2,
+        "turnAfter": 2,
+        "ordinal": 37
+      },
+      "lock": {
+        "turnBefore": 9,
+        "turnAfter": 9,
+        "ordinal": 120
+      },
+      "sourceApex": 9,
+      "sourceFirst": 9,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 128547301,
+      "seat": 1,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 5,
+      "actions": 77,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "taxAudit": [],
+      "placed": null,
+      "lock": null,
+      "sourceApex": null,
+      "sourceFirst": 2,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 128547301,
+      "seat": 1,
+      "arm": "espathraTax",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 7,
+      "actions": 79,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328"
+      ],
+      "taxAudit": [],
+      "placed": null,
+      "lock": null,
+      "sourceApex": null,
+      "sourceFirst": 2,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 128547301,
+      "seat": 1,
+      "arm": "espathraActiveTax",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 7,
+      "actions": 79,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328"
+      ],
+      "taxAudit": [],
+      "placed": null,
+      "lock": null,
+      "sourceApex": null,
+      "sourceFirst": 2,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 2577268828,
+      "seat": 0,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 14,
+      "actions": 173,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "taxAudit": [],
+      "placed": null,
+      "lock": null,
+      "sourceApex": 5,
+      "sourceFirst": 3,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 2577268828,
+      "seat": 0,
+      "arm": "espathraTax",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 12,
+      "actions": 158,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "taxAudit": [
+        {
+          "turn": 2,
+          "why": "tax-deploy-basic",
+          "card": "Flittle PAR",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 2
+          }
+        },
+        {
+          "turn": 2,
+          "why": "tax-search",
+          "card": "Evolution Incense SSH",
+          "target": {
+            "player": 0,
+            "slot": 0,
+            "index": 0
+          }
+        },
+        {
+          "turn": 2,
+          "why": "tax-prompt",
+          "kind": "search",
+          "selected": [
+            "Espathra ex PAF"
+          ]
+        },
+        {
+          "turn": 4,
+          "why": "tax-natural-evolve",
+          "card": "Espathra ex PAF",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 2
+          }
+        }
+      ],
+      "placed": {
+        "turnBefore": 4,
+        "turnAfter": 4,
+        "ordinal": 44
+      },
+      "lock": null,
+      "sourceApex": 5,
+      "sourceFirst": 3,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 2577268828,
+      "seat": 0,
+      "arm": "espathraActiveTax",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 13,
+      "actions": 150,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "taxAudit": [
+        {
+          "turn": 2,
+          "why": "tax-deploy-basic",
+          "card": "Flittle PAR",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 2
+          }
+        },
+        {
+          "turn": 2,
+          "why": "tax-search",
+          "card": "Evolution Incense SSH",
+          "target": {
+            "player": 0,
+            "slot": 0,
+            "index": 0
+          }
+        },
+        {
+          "turn": 2,
+          "why": "tax-prompt",
+          "kind": "search",
+          "selected": [
+            "Espathra ex PAF"
+          ]
+        },
+        {
+          "turn": 4,
+          "why": "tax-natural-evolve",
+          "card": "Espathra ex PAF",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 2
+          }
+        },
+        {
+          "turn": 4,
+          "why": "tax-active-before-pass",
+          "mode": "evolved",
+          "sourceUnits": 3
+        }
+      ],
+      "placed": {
+        "turnBefore": 4,
+        "turnAfter": 4,
+        "ordinal": 44
+      },
+      "lock": {
+        "turnBefore": 4,
+        "turnAfter": 4,
+        "ordinal": 45
+      },
+      "sourceApex": 5,
+      "sourceFirst": 3,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 2577268828,
+      "seat": 1,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 11,
+      "actions": 143,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "taxAudit": [],
+      "placed": null,
+      "lock": null,
+      "sourceApex": null,
+      "sourceFirst": 4,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 2577268828,
+      "seat": 1,
+      "arm": "espathraTax",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 11,
+      "actions": 142,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328"
+      ],
+      "taxAudit": [
+        {
+          "turn": 3,
+          "why": "tax-natural-evolve",
+          "card": "Espathra ex PAF",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 1
+          }
+        }
+      ],
+      "placed": {
+        "turnBefore": 3,
+        "turnAfter": 3,
+        "ordinal": 36
+      },
+      "lock": null,
+      "sourceApex": null,
+      "sourceFirst": 4,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 2577268828,
+      "seat": 1,
+      "arm": "espathraActiveTax",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 11,
+      "actions": 142,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328"
+      ],
+      "taxAudit": [
+        {
+          "turn": 3,
+          "why": "tax-natural-evolve",
+          "card": "Espathra ex PAF",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 1
+          }
+        }
+      ],
+      "placed": {
+        "turnBefore": 3,
+        "turnAfter": 3,
+        "ordinal": 36
+      },
+      "lock": null,
+      "sourceApex": null,
+      "sourceFirst": 4,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 2177798439,
+      "seat": 0,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 12,
+      "actions": 184,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+      ],
+      "taxAudit": [],
+      "placed": null,
+      "lock": null,
+      "sourceApex": 3,
+      "sourceFirst": 3,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 2177798439,
+      "seat": 0,
+      "arm": "espathraTax",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 9,
+      "actions": 167,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328",
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+      ],
+      "taxAudit": [
+        {
+          "turn": 2,
+          "why": "tax-deploy-basic",
+          "card": "Flittle PAR",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 1
+          }
+        },
+        {
+          "turn": 2,
+          "why": "tax-search",
+          "card": "Evolution Incense SSH",
+          "target": {
+            "player": 0,
+            "slot": 0,
+            "index": 0
+          }
+        },
+        {
+          "turn": 2,
+          "why": "tax-prompt",
+          "kind": "search",
+          "selected": [
+            "Espathra ex PAF"
+          ]
+        },
+        {
+          "turn": 4,
+          "why": "tax-search",
+          "card": "Evolution Incense SSH",
+          "target": {
+            "player": 0,
+            "slot": 0,
+            "index": 0
+          }
+        },
+        {
+          "turn": 4,
+          "why": "tax-prompt",
+          "kind": "search",
+          "selected": [
+            "Espathra ex PAF"
+          ]
+        },
+        {
+          "turn": 4,
+          "why": "tax-natural-evolve",
+          "card": "Espathra ex PAF",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 1
+          }
+        }
+      ],
+      "placed": {
+        "turnBefore": 4,
+        "turnAfter": 4,
+        "ordinal": 107
+      },
+      "lock": null,
+      "sourceApex": 5,
+      "sourceFirst": 5,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 2177798439,
+      "seat": 0,
+      "arm": "espathraActiveTax",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 9,
+      "actions": 167,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328",
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+      ],
+      "taxAudit": [
+        {
+          "turn": 2,
+          "why": "tax-deploy-basic",
+          "card": "Flittle PAR",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 1
+          }
+        },
+        {
+          "turn": 2,
+          "why": "tax-search",
+          "card": "Evolution Incense SSH",
+          "target": {
+            "player": 0,
+            "slot": 0,
+            "index": 0
+          }
+        },
+        {
+          "turn": 2,
+          "why": "tax-prompt",
+          "kind": "search",
+          "selected": [
+            "Espathra ex PAF"
+          ]
+        },
+        {
+          "turn": 4,
+          "why": "tax-search",
+          "card": "Evolution Incense SSH",
+          "target": {
+            "player": 0,
+            "slot": 0,
+            "index": 0
+          }
+        },
+        {
+          "turn": 4,
+          "why": "tax-prompt",
+          "kind": "search",
+          "selected": [
+            "Espathra ex PAF"
+          ]
+        },
+        {
+          "turn": 4,
+          "why": "tax-natural-evolve",
+          "card": "Espathra ex PAF",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 1
+          }
+        }
+      ],
+      "placed": {
+        "turnBefore": 4,
+        "turnAfter": 4,
+        "ordinal": 107
+      },
+      "lock": null,
+      "sourceApex": 5,
+      "sourceFirst": 5,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 2177798439,
+      "seat": 1,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 9,
+      "actions": 114,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "taxAudit": [],
+      "placed": null,
+      "lock": null,
+      "sourceApex": 6,
+      "sourceFirst": 2,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 2177798439,
+      "seat": 1,
+      "arm": "espathraTax",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 10,
+      "actions": 111,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246",
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328"
+      ],
+      "taxAudit": [],
+      "placed": null,
+      "lock": null,
+      "sourceApex": 4,
+      "sourceFirst": 2,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 2177798439,
+      "seat": 1,
+      "arm": "espathraActiveTax",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 10,
+      "actions": 111,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246",
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328"
+      ],
+      "taxAudit": [],
+      "placed": null,
+      "lock": null,
+      "sourceApex": 4,
+      "sourceFirst": 2,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 536471710,
+      "seat": 0,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 13,
+      "actions": 120,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+      ],
+      "taxAudit": [],
+      "placed": null,
+      "lock": null,
+      "sourceApex": 5,
+      "sourceFirst": 3,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 536471710,
+      "seat": 0,
+      "arm": "espathraTax",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 11,
+      "actions": 102,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328",
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+      ],
+      "taxAudit": [
+        {
+          "turn": 4,
+          "why": "tax-deploy-basic",
+          "card": "Flittle PAR",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 2
+          }
+        }
+      ],
+      "placed": null,
+      "lock": null,
+      "sourceApex": 5,
+      "sourceFirst": 3,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 536471710,
+      "seat": 0,
+      "arm": "espathraActiveTax",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 11,
+      "actions": 102,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328",
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+      ],
+      "taxAudit": [
+        {
+          "turn": 4,
+          "why": "tax-deploy-basic",
+          "card": "Flittle PAR",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 2
+          }
+        }
+      ],
+      "placed": null,
+      "lock": null,
+      "sourceApex": 5,
+      "sourceFirst": 3,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 536471710,
+      "seat": 1,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 19,
+      "actions": 183,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "taxAudit": [],
+      "placed": null,
+      "lock": null,
+      "sourceApex": 4,
+      "sourceFirst": 2,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 536471710,
+      "seat": 1,
+      "arm": "espathraTax",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 19,
+      "actions": 191,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246",
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328"
+      ],
+      "taxAudit": [],
+      "placed": null,
+      "lock": null,
+      "sourceApex": 4,
+      "sourceFirst": 2,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 536471710,
+      "seat": 1,
+      "arm": "espathraActiveTax",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 19,
+      "actions": 191,
+      "firstTurnSlot": 1,
+      "traceComplete": true,
+      "deckHashes": [
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246",
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328"
+      ],
+      "taxAudit": [],
+      "placed": null,
+      "lock": null,
+      "sourceApex": 4,
+      "sourceFirst": 2,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 3680014757,
+      "seat": 0,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 12,
+      "actions": 146,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6"
+      ],
+      "taxAudit": [],
+      "placed": null,
+      "lock": null,
+      "sourceApex": 6,
+      "sourceFirst": 2,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 3680014757,
+      "seat": 0,
+      "arm": "espathraTax",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 13,
+      "actions": 159,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328",
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6"
+      ],
+      "taxAudit": [],
+      "placed": null,
+      "lock": null,
+      "sourceApex": 6,
+      "sourceFirst": 2,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 3680014757,
+      "seat": 0,
+      "arm": "espathraActiveTax",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 13,
+      "actions": 159,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328",
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6"
+      ],
+      "taxAudit": [],
+      "placed": null,
+      "lock": null,
+      "sourceApex": 6,
+      "sourceFirst": 2,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 3680014757,
+      "seat": 1,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 12,
+      "actions": 174,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "taxAudit": [],
+      "placed": null,
+      "lock": null,
+      "sourceApex": null,
+      "sourceFirst": 7,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 3680014757,
+      "seat": 1,
+      "arm": "espathraTax",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 10,
+      "actions": 136,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6",
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328"
+      ],
+      "taxAudit": [
+        {
+          "turn": 2,
+          "why": "tax-deploy-basic",
+          "card": "Flittle PAR",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 2
+          }
+        }
+      ],
+      "placed": null,
+      "lock": null,
+      "sourceApex": null,
+      "sourceFirst": null,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 3680014757,
+      "seat": 1,
+      "arm": "espathraActiveTax",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 10,
+      "actions": 136,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6",
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328"
+      ],
+      "taxAudit": [
+        {
+          "turn": 2,
+          "why": "tax-deploy-basic",
+          "card": "Flittle PAR",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 2
+          }
+        }
+      ],
+      "placed": null,
+      "lock": null,
+      "sourceApex": null,
+      "sourceFirst": null,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 1164961820,
+      "seat": 0,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 11,
+      "actions": 147,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6"
+      ],
+      "taxAudit": [],
+      "placed": null,
+      "lock": null,
+      "sourceApex": null,
+      "sourceFirst": 2,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 1164961820,
+      "seat": 0,
+      "arm": "espathraTax",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 12,
+      "actions": 143,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328",
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6"
+      ],
+      "taxAudit": [
+        {
+          "turn": 3,
+          "why": "tax-deploy-basic",
+          "card": "Flittle PAR",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 2
+          }
+        },
+        {
+          "turn": 5,
+          "why": "tax-natural-evolve",
+          "card": "Espathra ex PAF",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 2
+          }
+        }
+      ],
+      "placed": {
+        "turnBefore": 5,
+        "turnAfter": 5,
+        "ordinal": 67
+      },
+      "lock": null,
+      "sourceApex": 8,
+      "sourceFirst": 2,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 1164961820,
+      "seat": 0,
+      "arm": "espathraActiveTax",
+      "finished": true,
+      "winner": 1,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 12,
+      "actions": 143,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328",
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6"
+      ],
+      "taxAudit": [
+        {
+          "turn": 3,
+          "why": "tax-deploy-basic",
+          "card": "Flittle PAR",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 2
+          }
+        },
+        {
+          "turn": 5,
+          "why": "tax-natural-evolve",
+          "card": "Espathra ex PAF",
+          "target": {
+            "player": 2,
+            "slot": 2,
+            "index": 2
+          }
+        }
+      ],
+      "placed": {
+        "turnBefore": 5,
+        "turnAfter": 5,
+        "ordinal": 67
+      },
+      "lock": null,
+      "sourceApex": 8,
+      "sourceFirst": 2,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 1164961820,
+      "seat": 1,
+      "arm": "labLean",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 9,
+      "actions": 110,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "taxAudit": [],
+      "placed": null,
+      "lock": null,
+      "sourceApex": 3,
+      "sourceFirst": 3,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 1164961820,
+      "seat": 1,
+      "arm": "espathraTax",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 9,
+      "actions": 111,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6",
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328"
+      ],
+      "taxAudit": [],
+      "placed": null,
+      "lock": null,
+      "sourceApex": 3,
+      "sourceFirst": 3,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 1164961820,
+      "seat": 1,
+      "arm": "espathraActiveTax",
+      "finished": true,
+      "winner": 0,
+      "error": null,
+      "reason": "engine-game-end",
+      "turns": 9,
+      "actions": 111,
+      "firstTurnSlot": 0,
+      "traceComplete": true,
+      "deckHashes": [
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6",
+        "d7ea075fee31baa62b014f49bb2a960af5b711d942fa60db910fe5bc3a795328"
+      ],
+      "taxAudit": [],
+      "placed": null,
+      "lock": null,
+      "sourceApex": 3,
+      "sourceFirst": 3,
+      "researchSha": "c1c17d5d5b2b2a6d6345c360395a0a347faeff89",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    }
+  ]
+}
