@@ -1,0 +1,66 @@
+name: Agent21 stranded seal draw rescue
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent21-seal-draw-pass.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - rank: 14
+            seed: 2064042417
+            source: v3
+            cohort: diagnostic
+          - rank: 10
+            seed: 4166910766
+            source: v5
+            cohort: fresh
+          - rank: 14
+            seed: 2190431260
+            source: v5
+            cohort: fresh
+          - rank: 21
+            seed: 91417937
+            source: v3
+            cohort: fresh
+          - rank: 32
+            seed: 819086962
+            source: v5
+            cohort: fresh
+          - rank: 6
+            seed: 2074730792
+            source: thorns4
+            cohort: fresh
+          - rank: 27
+            seed: 899107078
+            source: v3
+            cohort: fresh
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Compile pinned Twinleaf
+        working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/2026-12/agent21-seal-draw-pass.test.cjs
+      - name: Same-list causal on/off panel
+        run: node simulation/twinleaf/2026-12/agent21-seal-draw-pass-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} ${{ matrix.source }} ${{ matrix.cohort }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seal-draw-${{ matrix.cohort }}-rank${{ matrix.rank }}-seed${{ matrix.seed }}
+          path: artifacts/agent21-seal-draw-pass
+          retention-days: 7
+          if-no-files-found: warn
