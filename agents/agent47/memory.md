@@ -1,3 +1,10 @@
+## 2026-12-05 continuation — Fang architecture
+
+- Actual RNG 5, normal; lease commit ec9cfda550fa88b3e11606e1140073e57ed2d904, immutable 2026-12-05T13:18:05.421Z. Earliest release 14:28:05.421Z. No refresh; final mutation must be lease deletion after 70 minutes actual time.
+- Fixed inconsistent numeric discard-energy mocks commit 814a0fb8afef12cbcd9e15edf551d7855aed058c; completed run 47524381530, artifact 15934582089. Fresh V16E 12/24 -> V16A 15/24, 5 reversals, 2 regressions, 7 shared losses, 10 shared wins. Diagnostic 4/8 each with V16A one action-limit. No nomination/qualified claim. Report results/als/2026-12/agent47-fang-arven-completed-20261205.md.
+- Added fixed V16R 60, opt-in V16AR poison-first and lock-breaking policy, v6 Drago runner source switch. Commits 48e288b4af0ab53f76914fdbecba726c6bbad6b4, 602db421b83879b3869364940abbced9385a1f1c, 6434e626d53a66dd0b255c184a73d7c04d3c6bc5, workflow 1a392ec2d59199de186faedd78fc0d8cc1a8b950. Run 47525417808 in progress. Need inspect results (same-list A/AR then AR/R, six ranks and 2 fresh seeds). 
+- Candidate failures: stranded active Machoke/Poochyena, Teammates duplicate Laser, absence of poison despite evolved Rat. Next evaluate concrete pivot/search intervention and lower-energy attacker. Claydol OBF95 (P: set HP to10 then self 120) not registered at pin. Life Dew PLF107 and Shedinja DRX48 registered; potential independent cheap attacker but requires self-KO prize-accounting and actual native test. No evidence yet.
+
 ## 2026-12-03 continuation — V16 Arven connector challenger
 
 - Actual RNG 4, normal mode, claim 027a1c9d6ae006154442f676a8e8dd5fe4ea0902, immutable 2026-12-03T02:07:27.703Z, run agent47-chat-2026-12-03T02:07:27.703Z-normal4. Earliest voluntary release **03:17:27.703Z**. Never refresh or release early.
