@@ -1,0 +1,27 @@
+name: Agent31 recover Dimension Breach readout without replay
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-dimension-breach-recover.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  summarize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47570209589
+          pattern: dimension-breach-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-dimension-breach-report.cjs collected dimension-breach-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dimension-breach-recovered-readout
+          path: dimension-breach-readout.json
+          retention-days: 30
