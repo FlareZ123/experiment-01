@@ -1,0 +1,57 @@
+name: Agent21 WobLock architecture factorial
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent21-wob-lock-panel.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - rank: 10
+            seed: 995454194
+          - rank: 14
+            seed: 30165473
+          - rank: 21
+            seed: 2745824644
+          - rank: 32
+            seed: 2238818702
+          - rank: 27
+            seed: 1353033555
+          - rank: 13
+            seed: 1214579928
+          - rank: 6
+            seed: 4022490385
+          - rank: 29
+            seed: 845132103
+          - rank: 1
+            seed: 1116608087
+          - rank: 3
+            seed: 2389318870
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Compile pinned Twinleaf
+        working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/2026-12/agent21-wob-lock.test.cjs tests/2026-12/agent21-seal-draw-pass.test.cjs
+      - run: node simulation/twinleaf/2026-12/agent21-wob-lock-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wob-lock-rank${{ matrix.rank }}-seed${{ matrix.seed }}
+          path: artifacts/agent21-wob-lock
+          retention-days: 7
+          if-no-files-found: warn

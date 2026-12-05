@@ -13,7 +13,13 @@ const V='Shadow Rider Calyrex V CRE',VMAX='Shadow Rider Calyrex VMAX CRE',WALL='
   CLEF="Lillie's Clefairy ex JTG";
 const pokemon=s=>s?.getPokemonCard?.(),name=c=>c?.fullName;
 const isP=c=>c?.name==='Psychic Energy',nP=s=>(s?.energies?.cards??[]).filter(isP).length;
-function installEnginePilot(ai,seat,deckIds,{tempo=false,stallResilience=false,protectControl=false,regidragoTempoV17=false,radiantGateSearch=false}={}) {
+// Face-down setup: own hand only. Require independent engine and exit routes.
+function preferWobStarter(names){
+ const has=n=>names.includes(n),fog=names.filter(n=>n==='Fog Crystal CRE').length;
+ const mobility=has('Float Stone BKT')||has('Latias ex SSP');
+ return has('Wobbuffet PHF')&&(has(V)&&(mobility||fog>=1)||fog>=2||fog>=1&&mobility);
+}
+function installEnginePilot(ai,seat,deckIds,{tempo=false,stallResilience=false,protectControl=false,regidragoTempoV17=false,radiantGateSearch=false,wobOpening=false}={}) {
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,UseAbilityAction,RetreatAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -69,7 +75,7 @@ function installEnginePilot(ai,seat,deckIds,{tempo=false,stallResilience=false,p
       const bs=p.hand.cards.filter(c=>c.superType===SuperType.POKEMON&&c.stage===Stage.BASIC);
       // Starter decision is made before opposing facedown cards are known.
       const prio=[V,MEW,G,WALL,CLEF,'Wobbuffet PHF','Mimikyu GRI','Girafarig LOT','Latias ex SSP','Tapu Lele-GX GRI',RAD];
-      const active=prio.map(n=>bs.find(c=>name(c)===n)).find(Boolean)??bs[0];
+      const active=wobOpening&&preferWobStarter(p.hand.cards.map(name))?bs.find(c=>name(c)==='Wobbuffet PHF'):prio.map(n=>bs.find(c=>name(c)===n)).find(Boolean)??bs[0];
       if(active){
         // Keep Wonder Tag/Climactic Gate entry triggers in hand. Bench
         // additional V only; a non-V starter is already a live receiver.
@@ -255,4 +261,4 @@ function installEnginePilot(ai,seat,deckIds,{tempo=false,stallResilience=false,p
   };
   return audit;
 }
-module.exports={installEnginePilot};
+module.exports={installEnginePilot,preferWobStarter};

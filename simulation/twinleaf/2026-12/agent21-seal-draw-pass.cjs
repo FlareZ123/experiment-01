@@ -13,6 +13,7 @@ function eligibleDrawNames({copies,publicNames,ownPrizes}){
 function sealDrawGoal({action,turn,handCount,deckCount,canSupport,heldDraw,hasSeal,usedVstar,toolSuppressed,activeAttackLegal,visibleDrago,ownPrizes,oppPrizes,names}){
  return action==='PassTurnAction'&&turn>=2&&handCount<=2&&deckCount>=12&&canSupport&&!heldDraw&&hasSeal&&!usedVstar&&!toolSuppressed&&!activeAttackLegal&&visibleDrago&&ownPrizes>=1&&oppPrizes>=1&&names.length>0;
 }
+function canSpendSupporter(s,p){return s.turn>1&&p.supporterTurn===0&&!p.cannotPlaySupporterCards;}
 function installSealDrawPass(ai,seat,manifestCards){
  const native=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
  const {PlayCardAction,PlayerType,SlotType}=native('game/store/actions/play-card-action');
@@ -26,7 +27,7 @@ function installSealDrawPass(ai,seat,manifestCards){
  const id=seat===0?101:202,old=ai.decodeNextAction.bind(ai),audit=[];
  const copies=Object.fromEntries([LILLIE,IONO].map(n=>[n,manifestCards.filter(c=>c.name===n).reduce((a,c)=>a+c.count,0)]));
  const valid=(s,a)=>{try{return ai.isValidAction(s,a)===true;}catch{return false;}};
- const support=(s,p)=>s.turn>1&&p.supporterTurn<s.turn&&!p.cannotPlaySupporterCards;
+ const support=canSpendSupporter;
  const target=(slot,index=0)=>({player:PlayerType.BOTTOM_PLAYER,slot,index});
  const loc=p=>[{x:p.active,t:target(SlotType.ACTIVE)},...p.bench.map((x,i)=>({x,t:target(SlotType.BENCH,i)}))].filter(r=>pk(r.x));
  const hosts=p=>loc(p).filter(r=>/ V(?:MAX|STAR)?$/.test(pk(r.x)?.name??'')&&toolCards(r.x).some(c=>c.name===FSS));
@@ -75,4 +76,4 @@ function installSealDrawPass(ai,seat,manifestCards){
  };
  return audit;
 }
-module.exports={eligibleDrawNames,sealDrawGoal,installSealDrawPass};
+module.exports={eligibleDrawNames,sealDrawGoal,canSpendSupporter,installSealDrawPass};

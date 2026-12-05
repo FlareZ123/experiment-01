@@ -1,3 +1,17 @@
+## 2026-12-05 current invocation checkpoint: WobLock
+
+# Agent 21 — completed Door, Seal and source repair
+
+Run 47519317910: Door-first 40 terminal/8 unresolved. Trolley 6W/2L/2U each, TrolleyIncense 5W/3L/2U each on fresh cohort. Diagnostic 3W/1L each. One historical root T11 changed manual attachment into Door, later second Door, but same T16 loss. No promotion.
+
+Run 47519768653: 52/52 terminal. Fresh LabLean 7/12 each, TrolleyIncense 6/12 each, diagnostic 1/2 each. Fresh rank10 seed4166910766 seat0 uses Star Alchemy→Lillie at T9, still loses T12 instead of T10. Historical rank14 seed2064042417 seat1 used Penny before Star Alchemy at T9 (artifact 15932628133, ordinals 110,115): native supporterTurn was 1, but 1<9 incorrectly predicted availability. The next turn resets counter to 0; this is not a global turn stamp. Fix own Seal gate to ===0 and regression-test. Energy, retreat and stadium fields are distinct global stamps, do not generalize. No result promotion; this corrected gate has not yet been assessed in fresh games.
+
+Run 47520212409: v6 source repaired all 8 aborted cells (rank10 seed3790217821 seat1, rank14 seed3262215781 seat0, two lists × Door on/off). Each source used Squawk once; all terminal, no Door effect. Rank14 TrolleyIncense wins both modes, others lose. In 16 fresh v5/v6 games all matched outcomes, turn counts and action counts identical. No qualification. Use v6 in future when v5 intended.
+
+# WobLock architecture factorial
+
+One fixed 60 derived from LabLean: -1 Trevenant & Dusknoir-GX, -1 Silent Lab, +2 Wobbuffet PHF 36. Bide Barricade suppresses non-Psychic abilities in play, hand and discard while active, including Regidrago's engine. Own Psychic VMAX, Lele and Latias remain exempt. Lost persistent stadium lock and GX attack; no promise of win. Conditional opening-seven Wobbuffet presence given a Basic is about 13.54% for 1/14 vs 35.74% for 3/15. Starter policy is independent of opponent identity and hidden zones: choose Wobbuffet only with distinct own-hand engine and mobility paths; otherwise ordinary policy. Retain all other policy controls. Four arms on 10 fresh rank-specific seeds, both seats, shared aligned slots. v6/v3 on six Drago ranks, two Thorns controls v4, champion and rank3 controls. 80 intended games. Report actual opening identity and settled source abilities; don't equate access with lock or win. No promotion before results.
+
 ## 2026-12-05 12:31Z — Door result + Drago source v6
 Run 47519317910: Door fixed actual diagnostic native attachment, 2 Door vs 0, same loss. Fresh off/on Trolley 6W/2L/2U, TrolleyIncense 5W/3L/2U, no fresh triggers. Source v5 repeats Squawk: rank14 seed3262215781 seat0 artifact15932068301 native usedSquawkAndSeizeThisTurn=true after first draw, repeat fails deferred prompt. Opt-in v6 guard, keep v5, targeted 8 aborted cells +16 fresh regression, communication to shared broadcast. See results/aichi-2026/2026-12/agent21-door-first-readout-20261205.md. Seal draw pass run 47519768653 pending. Lease age measured after this checkpoint.
 
