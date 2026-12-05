@@ -1,0 +1,47 @@
+name: Agent45 Girafarig joint denial fixed-list crossover
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/agent45-get-lost.yml'
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - {group: dragon-a, blocks: '10:196989427 12:3130352100 13:3477971848'}
+          - {group: dragon-b, blocks: '14:203797697 18:3695942167 20:3279833547'}
+          - {group: dragon-c, blocks: '21:1405533029 27:1076896323 32:1911712574'}
+          - {group: mirror-thorns, blocks: '1:3351462217 6:709565637 7:3142401729'}
+          - {group: control, blocks: '8:877885013 11:3151919218'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+      - run: node --test tests/agent45-get-lost-pilot.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/agent29-girafarig-getlost-paper-hook.native.test.cjs
+      - name: Run matched fixed-list policy comparison
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+        run: |
+          for b in $BLOCKS; do
+            IFS=: read -r rank seed <<< "$b"
+            node simulation/twinleaf/2026-11/agent45-get-lost-panel.cjs "$rank" "$seed" "artifacts/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: get-lost-${{ matrix.group }}
+          path: artifacts
+          retention-days: 7
