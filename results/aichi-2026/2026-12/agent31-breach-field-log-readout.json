@@ -1,0 +1,6677 @@
+{
+  "schema": "agent31-log-only-readout-v1",
+  "run_id": 47571392727,
+  "researchSha": "193162627191351d6428273e747e62f23153e131",
+  "expected": 496,
+  "observed": 496,
+  "missing": [],
+  "missingRanks": [
+    23,
+    25,
+    28
+  ],
+  "limitations": [
+    "Native game steps succeeded; colon characters in directory paths caused upload-artifact failure.",
+    "Recovered exact registered outcome lines from failed job logs, no replay.",
+    "Deck-hash/start receipts and intervention audit were in rejected archives and unavailable; cannot claim verified matching or activation."
+  ],
+  "counts": {
+    "field:labLean": {
+      "win": 93,
+      "loss": 23,
+      "unresolved": 0,
+      "other-terminal": 0
+    },
+    "field:leanGlasses": {
+      "win": 89,
+      "loss": 27,
+      "unresolved": 0,
+      "other-terminal": 0
+    },
+    "field:breachTwoGeneric": {
+      "win": 92,
+      "loss": 24,
+      "unresolved": 0,
+      "other-terminal": 0
+    },
+    "field:breachTwo": {
+      "win": 92,
+      "loss": 24,
+      "unresolved": 0,
+      "other-terminal": 0
+    },
+    "alternate:labLean": {
+      "win": 7,
+      "loss": 1,
+      "unresolved": 0,
+      "other-terminal": 0
+    },
+    "alternate:leanGlasses": {
+      "win": 6,
+      "loss": 2,
+      "unresolved": 0,
+      "other-terminal": 0
+    },
+    "alternate:breachTwoGeneric": {
+      "win": 5,
+      "loss": 3,
+      "unresolved": 0,
+      "other-terminal": 0
+    },
+    "alternate:breachTwo": {
+      "win": 5,
+      "loss": 3,
+      "unresolved": 0,
+      "other-terminal": 0
+    }
+  },
+  "pairs": {
+    "field": {
+      "labLean vs leanGlasses": {
+        "win>win": 82,
+        "loss>loss": 16,
+        "loss>win": 7,
+        "win>loss": 11
+      },
+      "labLean vs breachTwoGeneric": {
+        "win>win": 83,
+        "loss>loss": 14,
+        "loss>win": 9,
+        "win>loss": 10
+      },
+      "labLean vs breachTwo": {
+        "win>win": 82,
+        "loss>loss": 13,
+        "loss>win": 10,
+        "win>loss": 11
+      },
+      "leanGlasses vs breachTwo": {
+        "win>win": 80,
+        "loss>loss": 15,
+        "loss>win": 12,
+        "win>loss": 9
+      },
+      "breachTwoGeneric vs breachTwo": {
+        "win>win": 91,
+        "loss>loss": 23,
+        "loss>win": 1,
+        "win>loss": 1
+      }
+    },
+    "alternate": {
+      "labLean vs leanGlasses": {
+        "win>win": 6,
+        "loss>loss": 1,
+        "win>loss": 1
+      },
+      "labLean vs breachTwoGeneric": {
+        "win>win": 5,
+        "win>loss": 2,
+        "loss>loss": 1
+      },
+      "labLean vs breachTwo": {
+        "win>win": 5,
+        "win>loss": 2,
+        "loss>loss": 1
+      },
+      "leanGlasses vs breachTwo": {
+        "win>win": 5,
+        "win>loss": 1,
+        "loss>loss": 2
+      },
+      "breachTwoGeneric vs breachTwo": {
+        "win>win": 5,
+        "loss>loss": 3
+      }
+    }
+  },
+  "byRank": {
+    "field:1": {
+      "labLean": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 2,
+        "loss": 2,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 2,
+        "loss": 2,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 2,
+        "loss": 2,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:5": {
+      "labLean": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:9": {
+      "labLean": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:13": {
+      "labLean": {
+        "win": 1,
+        "loss": 3,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 0,
+        "loss": 4,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 2,
+        "loss": 2,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 2,
+        "loss": 2,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:17": {
+      "labLean": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:21": {
+      "labLean": {
+        "win": 1,
+        "loss": 3,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 1,
+        "loss": 3,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 2,
+        "loss": 2,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 2,
+        "loss": 2,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:29": {
+      "labLean": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:3": {
+      "labLean": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:7": {
+      "labLean": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:11": {
+      "labLean": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 2,
+        "loss": 2,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:15": {
+      "labLean": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:19": {
+      "labLean": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:27": {
+      "labLean": {
+        "win": 2,
+        "loss": 2,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:31": {
+      "labLean": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:2": {
+      "labLean": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:6": {
+      "labLean": {
+        "win": 1,
+        "loss": 3,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:10": {
+      "labLean": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "alternate:10": {
+      "labLean": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:14": {
+      "labLean": {
+        "win": 2,
+        "loss": 2,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 2,
+        "loss": 2,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 2,
+        "loss": 2,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:18": {
+      "labLean": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:22": {
+      "labLean": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:26": {
+      "labLean": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:30": {
+      "labLean": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 2,
+        "loss": 2,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 2,
+        "loss": 2,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:4": {
+      "labLean": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:8": {
+      "labLean": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:12": {
+      "labLean": {
+        "win": 2,
+        "loss": 2,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 2,
+        "loss": 2,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 1,
+        "loss": 3,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 1,
+        "loss": 3,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:16": {
+      "labLean": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:20": {
+      "labLean": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 1,
+        "loss": 3,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 2,
+        "loss": 2,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 2,
+        "loss": 2,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:24": {
+      "labLean": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "field:32": {
+      "labLean": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 2,
+        "loss": 2,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 1,
+        "loss": 3,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    },
+    "alternate:32": {
+      "labLean": {
+        "win": 4,
+        "loss": 0,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "leanGlasses": {
+        "win": 3,
+        "loss": 1,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwoGeneric": {
+        "win": 2,
+        "loss": 2,
+        "unresolved": 0,
+        "other-terminal": 0
+      },
+      "breachTwo": {
+        "win": 2,
+        "loss": 2,
+        "unresolved": 0,
+        "other-terminal": 0
+      }
+    }
+  },
+  "pairByRank": {
+    "field": {
+      "1": {
+        "labLean vs leanGlasses": {
+          "win>win": 2,
+          "loss>loss": 1,
+          "win>loss": 1
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>win": 2,
+          "loss>loss": 1,
+          "win>loss": 1
+        },
+        "labLean vs breachTwo": {
+          "win>win": 2,
+          "loss>loss": 1,
+          "win>loss": 1
+        },
+        "leanGlasses vs breachTwo": {
+          "win>win": 2,
+          "loss>loss": 2
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "win>win": 2,
+          "loss>loss": 2
+        }
+      },
+      "2": {
+        "labLean vs leanGlasses": {
+          "win>win": 3,
+          "loss>win": 1
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>win": 3,
+          "loss>win": 1
+        },
+        "labLean vs breachTwo": {
+          "win>win": 3,
+          "loss>win": 1
+        },
+        "leanGlasses vs breachTwo": {
+          "win>win": 4
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "win>win": 4
+        }
+      },
+      "3": {
+        "labLean vs leanGlasses": {
+          "win>win": 3,
+          "loss>win": 1
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>win": 3,
+          "loss>win": 1
+        },
+        "labLean vs breachTwo": {
+          "win>win": 3,
+          "loss>win": 1
+        },
+        "leanGlasses vs breachTwo": {
+          "win>win": 4
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "win>win": 4
+        }
+      },
+      "4": {
+        "labLean vs leanGlasses": {
+          "win>win": 4
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>win": 4
+        },
+        "labLean vs breachTwo": {
+          "win>win": 4
+        },
+        "leanGlasses vs breachTwo": {
+          "win>win": 4
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "win>win": 4
+        }
+      },
+      "5": {
+        "labLean vs leanGlasses": {
+          "win>win": 4
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>win": 4
+        },
+        "labLean vs breachTwo": {
+          "win>win": 4
+        },
+        "leanGlasses vs breachTwo": {
+          "win>win": 4
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "win>win": 4
+        }
+      },
+      "6": {
+        "labLean vs leanGlasses": {
+          "loss>loss": 1,
+          "win>win": 1,
+          "loss>win": 2
+        },
+        "labLean vs breachTwoGeneric": {
+          "loss>loss": 1,
+          "win>win": 1,
+          "loss>win": 2
+        },
+        "labLean vs breachTwo": {
+          "loss>loss": 1,
+          "win>win": 1,
+          "loss>win": 2
+        },
+        "leanGlasses vs breachTwo": {
+          "loss>loss": 1,
+          "win>win": 3
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "loss>loss": 1,
+          "win>win": 3
+        }
+      },
+      "7": {
+        "labLean vs leanGlasses": {
+          "win>win": 4
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>win": 3,
+          "win>loss": 1
+        },
+        "labLean vs breachTwo": {
+          "win>win": 3,
+          "win>loss": 1
+        },
+        "leanGlasses vs breachTwo": {
+          "win>win": 3,
+          "win>loss": 1
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "win>win": 3,
+          "loss>loss": 1
+        }
+      },
+      "8": {
+        "labLean vs leanGlasses": {
+          "win>win": 4
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>win": 4
+        },
+        "labLean vs breachTwo": {
+          "win>win": 4
+        },
+        "leanGlasses vs breachTwo": {
+          "win>win": 4
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "win>win": 4
+        }
+      },
+      "9": {
+        "labLean vs leanGlasses": {
+          "win>win": 4
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>win": 4
+        },
+        "labLean vs breachTwo": {
+          "win>win": 4
+        },
+        "leanGlasses vs breachTwo": {
+          "win>win": 4
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "win>win": 4
+        }
+      },
+      "10": {
+        "labLean vs leanGlasses": {
+          "win>win": 3,
+          "loss>loss": 1
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>win": 3,
+          "loss>loss": 1
+        },
+        "labLean vs breachTwo": {
+          "win>win": 3,
+          "loss>loss": 1
+        },
+        "leanGlasses vs breachTwo": {
+          "win>win": 3,
+          "loss>loss": 1
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "win>win": 3,
+          "loss>loss": 1
+        }
+      },
+      "11": {
+        "labLean vs leanGlasses": {
+          "win>win": 2,
+          "win>loss": 2
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>win": 4
+        },
+        "labLean vs breachTwo": {
+          "win>win": 4
+        },
+        "leanGlasses vs breachTwo": {
+          "win>win": 2,
+          "loss>win": 2
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "win>win": 4
+        }
+      },
+      "12": {
+        "labLean vs leanGlasses": {
+          "loss>loss": 2,
+          "win>win": 2
+        },
+        "labLean vs breachTwoGeneric": {
+          "loss>loss": 2,
+          "win>win": 1,
+          "win>loss": 1
+        },
+        "labLean vs breachTwo": {
+          "loss>loss": 2,
+          "win>win": 1,
+          "win>loss": 1
+        },
+        "leanGlasses vs breachTwo": {
+          "loss>loss": 2,
+          "win>win": 1,
+          "win>loss": 1
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "loss>loss": 3,
+          "win>win": 1
+        }
+      },
+      "13": {
+        "labLean vs leanGlasses": {
+          "loss>loss": 3,
+          "win>loss": 1
+        },
+        "labLean vs breachTwoGeneric": {
+          "loss>loss": 2,
+          "loss>win": 1,
+          "win>win": 1
+        },
+        "labLean vs breachTwo": {
+          "loss>loss": 2,
+          "loss>win": 1,
+          "win>win": 1
+        },
+        "leanGlasses vs breachTwo": {
+          "loss>loss": 2,
+          "loss>win": 2
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "loss>loss": 2,
+          "win>win": 2
+        }
+      },
+      "14": {
+        "labLean vs leanGlasses": {
+          "loss>win": 2,
+          "win>win": 1,
+          "win>loss": 1
+        },
+        "labLean vs breachTwoGeneric": {
+          "loss>loss": 2,
+          "win>win": 2
+        },
+        "labLean vs breachTwo": {
+          "loss>loss": 2,
+          "win>win": 2
+        },
+        "leanGlasses vs breachTwo": {
+          "win>loss": 2,
+          "win>win": 1,
+          "loss>win": 1
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "loss>loss": 2,
+          "win>win": 2
+        }
+      },
+      "15": {
+        "labLean vs leanGlasses": {
+          "win>win": 3,
+          "win>loss": 1
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>win": 4
+        },
+        "labLean vs breachTwo": {
+          "win>win": 4
+        },
+        "leanGlasses vs breachTwo": {
+          "win>win": 3,
+          "loss>win": 1
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "win>win": 4
+        }
+      },
+      "16": {
+        "labLean vs leanGlasses": {
+          "loss>loss": 1,
+          "win>win": 3
+        },
+        "labLean vs breachTwoGeneric": {
+          "loss>loss": 1,
+          "win>win": 3
+        },
+        "labLean vs breachTwo": {
+          "loss>loss": 1,
+          "win>win": 3
+        },
+        "leanGlasses vs breachTwo": {
+          "loss>loss": 1,
+          "win>win": 3
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "loss>loss": 1,
+          "win>win": 3
+        }
+      },
+      "17": {
+        "labLean vs leanGlasses": {
+          "win>win": 3,
+          "win>loss": 1
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>win": 4
+        },
+        "labLean vs breachTwo": {
+          "win>win": 4
+        },
+        "leanGlasses vs breachTwo": {
+          "win>win": 3,
+          "loss>win": 1
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "win>win": 4
+        }
+      },
+      "18": {
+        "labLean vs leanGlasses": {
+          "win>win": 3,
+          "win>loss": 1
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>win": 3,
+          "win>loss": 1
+        },
+        "labLean vs breachTwo": {
+          "win>win": 3,
+          "win>loss": 1
+        },
+        "leanGlasses vs breachTwo": {
+          "win>win": 3,
+          "loss>loss": 1
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "win>win": 3,
+          "loss>loss": 1
+        }
+      },
+      "19": {
+        "labLean vs leanGlasses": {
+          "win>win": 4
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>win": 4
+        },
+        "labLean vs breachTwo": {
+          "win>win": 4
+        },
+        "leanGlasses vs breachTwo": {
+          "win>win": 4
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "win>win": 4
+        }
+      },
+      "20": {
+        "labLean vs leanGlasses": {
+          "win>loss": 2,
+          "win>win": 1,
+          "loss>loss": 1
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>loss": 2,
+          "loss>win": 1,
+          "win>win": 1
+        },
+        "labLean vs breachTwo": {
+          "win>loss": 2,
+          "loss>win": 1,
+          "win>win": 1
+        },
+        "leanGlasses vs breachTwo": {
+          "loss>loss": 1,
+          "win>loss": 1,
+          "loss>win": 2
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "loss>loss": 2,
+          "win>win": 2
+        }
+      },
+      "21": {
+        "labLean vs leanGlasses": {
+          "loss>loss": 3,
+          "win>win": 1
+        },
+        "labLean vs breachTwoGeneric": {
+          "loss>loss": 2,
+          "loss>win": 1,
+          "win>win": 1
+        },
+        "labLean vs breachTwo": {
+          "loss>loss": 2,
+          "loss>win": 1,
+          "win>win": 1
+        },
+        "leanGlasses vs breachTwo": {
+          "loss>loss": 2,
+          "loss>win": 1,
+          "win>win": 1
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "loss>loss": 2,
+          "win>win": 2
+        }
+      },
+      "22": {
+        "labLean vs leanGlasses": {
+          "win>win": 4
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>win": 4
+        },
+        "labLean vs breachTwo": {
+          "win>win": 4
+        },
+        "leanGlasses vs breachTwo": {
+          "win>win": 4
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "win>win": 4
+        }
+      },
+      "24": {
+        "labLean vs leanGlasses": {
+          "win>win": 4
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>win": 4
+        },
+        "labLean vs breachTwo": {
+          "win>win": 4
+        },
+        "leanGlasses vs breachTwo": {
+          "win>win": 4
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "win>win": 4
+        }
+      },
+      "26": {
+        "labLean vs leanGlasses": {
+          "win>win": 4
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>win": 4
+        },
+        "labLean vs breachTwo": {
+          "win>win": 4
+        },
+        "leanGlasses vs breachTwo": {
+          "win>win": 4
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "win>win": 4
+        }
+      },
+      "27": {
+        "labLean vs leanGlasses": {
+          "loss>win": 1,
+          "win>win": 2,
+          "loss>loss": 1
+        },
+        "labLean vs breachTwoGeneric": {
+          "loss>loss": 1,
+          "win>win": 2,
+          "loss>win": 1
+        },
+        "labLean vs breachTwo": {
+          "loss>win": 2,
+          "win>win": 2
+        },
+        "leanGlasses vs breachTwo": {
+          "win>win": 3,
+          "loss>win": 1
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "loss>win": 1,
+          "win>win": 3
+        }
+      },
+      "29": {
+        "labLean vs leanGlasses": {
+          "win>win": 4
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>win": 4
+        },
+        "labLean vs breachTwo": {
+          "win>win": 4
+        },
+        "leanGlasses vs breachTwo": {
+          "win>win": 4
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "win>win": 4
+        }
+      },
+      "30": {
+        "labLean vs leanGlasses": {
+          "win>win": 3,
+          "loss>loss": 1
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>loss": 2,
+          "win>win": 1,
+          "loss>win": 1
+        },
+        "labLean vs breachTwo": {
+          "win>loss": 2,
+          "win>win": 1,
+          "loss>win": 1
+        },
+        "leanGlasses vs breachTwo": {
+          "win>loss": 2,
+          "win>win": 1,
+          "loss>win": 1
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "loss>loss": 2,
+          "win>win": 2
+        }
+      },
+      "31": {
+        "labLean vs leanGlasses": {
+          "win>win": 3,
+          "loss>loss": 1
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>win": 3,
+          "loss>loss": 1
+        },
+        "labLean vs breachTwo": {
+          "win>win": 3,
+          "loss>loss": 1
+        },
+        "leanGlasses vs breachTwo": {
+          "win>win": 3,
+          "loss>loss": 1
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "win>win": 3,
+          "loss>loss": 1
+        }
+      },
+      "32": {
+        "labLean vs leanGlasses": {
+          "win>win": 3,
+          "win>loss": 1
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>loss": 2,
+          "win>win": 2
+        },
+        "labLean vs breachTwo": {
+          "win>loss": 3,
+          "win>win": 1
+        },
+        "leanGlasses vs breachTwo": {
+          "win>loss": 2,
+          "win>win": 1,
+          "loss>loss": 1
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "loss>loss": 2,
+          "win>loss": 1,
+          "win>win": 1
+        }
+      }
+    },
+    "alternate": {
+      "10": {
+        "labLean vs leanGlasses": {
+          "win>win": 3,
+          "loss>loss": 1
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>win": 3,
+          "loss>loss": 1
+        },
+        "labLean vs breachTwo": {
+          "win>win": 3,
+          "loss>loss": 1
+        },
+        "leanGlasses vs breachTwo": {
+          "win>win": 3,
+          "loss>loss": 1
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "win>win": 3,
+          "loss>loss": 1
+        }
+      },
+      "32": {
+        "labLean vs leanGlasses": {
+          "win>win": 3,
+          "win>loss": 1
+        },
+        "labLean vs breachTwoGeneric": {
+          "win>loss": 2,
+          "win>win": 2
+        },
+        "labLean vs breachTwo": {
+          "win>loss": 2,
+          "win>win": 2
+        },
+        "leanGlasses vs breachTwo": {
+          "win>loss": 1,
+          "win>win": 2,
+          "loss>loss": 1
+        },
+        "breachTwoGeneric vs breachTwo": {
+          "loss>loss": 2,
+          "win>win": 2
+        }
+      }
+    }
+  },
+  "commonLoss": [
+    {
+      "cohort": "field",
+      "rank": 13,
+      "seed": 1387204090,
+      "source": "v6",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 21,
+      "seed": 2954161189,
+      "source": "v6",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 21,
+      "seed": 2954161189,
+      "source": "v6",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 31,
+      "seed": 2737707357,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 6,
+      "seed": 4182554955,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 12,
+      "seed": 2272786893,
+      "source": "v6",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 16,
+      "seed": 701901804,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 1,
+      "seed": 1907407934,
+      "source": "champion-wall",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 13,
+      "seed": 4078652207,
+      "source": "v6",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 10,
+      "seed": 1423937355,
+      "source": "v6",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "alternate",
+      "rank": 10,
+      "seed": 1423937355,
+      "source": "v2",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 12,
+      "seed": 3330207295,
+      "source": "v6",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827462
+    }
+  ],
+  "rows": [
+    {
+      "cohort": "field",
+      "rank": 1,
+      "seed": 2124210957,
+      "source": "champion-wall",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 1,
+      "seed": 2124210957,
+      "source": "champion-wall",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 1,
+      "seed": 2124210957,
+      "source": "champion-wall",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 1,
+      "seed": 2124210957,
+      "source": "champion-wall",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 1,
+      "seed": 2124210957,
+      "source": "champion-wall",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 1,
+      "seed": 2124210957,
+      "source": "champion-wall",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 1,
+      "seed": 2124210957,
+      "source": "champion-wall",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 1,
+      "seed": 2124210957,
+      "source": "champion-wall",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 5,
+      "seed": 509008103,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 5,
+      "seed": 509008103,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 5,
+      "seed": 509008103,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 5,
+      "seed": 509008103,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 5,
+      "seed": 509008103,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 5,
+      "seed": 509008103,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 5,
+      "seed": 509008103,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 5,
+      "seed": 509008103,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 9,
+      "seed": 466875802,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 9,
+      "seed": 466875802,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 9,
+      "seed": 466875802,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 9,
+      "seed": 466875802,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 9,
+      "seed": 466875802,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 9,
+      "seed": 466875802,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 9,
+      "seed": 466875802,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 9,
+      "seed": 466875802,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 13,
+      "seed": 1387204090,
+      "source": "v6",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 13,
+      "seed": 1387204090,
+      "source": "v6",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 13,
+      "seed": 1387204090,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 13,
+      "seed": 1387204090,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 13,
+      "seed": 1387204090,
+      "source": "v6",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 13,
+      "seed": 1387204090,
+      "source": "v6",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 13,
+      "seed": 1387204090,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 13,
+      "seed": 1387204090,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 17,
+      "seed": 1786952134,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 17,
+      "seed": 1786952134,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 17,
+      "seed": 1786952134,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 17,
+      "seed": 1786952134,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 17,
+      "seed": 1786952134,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 17,
+      "seed": 1786952134,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 17,
+      "seed": 1786952134,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 17,
+      "seed": 1786952134,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 21,
+      "seed": 2954161189,
+      "source": "v6",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 21,
+      "seed": 2954161189,
+      "source": "v6",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 21,
+      "seed": 2954161189,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 21,
+      "seed": 2954161189,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 21,
+      "seed": 2954161189,
+      "source": "v6",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 21,
+      "seed": 2954161189,
+      "source": "v6",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 21,
+      "seed": 2954161189,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 21,
+      "seed": 2954161189,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 29,
+      "seed": 919971138,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 29,
+      "seed": 919971138,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 29,
+      "seed": 919971138,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 29,
+      "seed": 919971138,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 29,
+      "seed": 919971138,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 29,
+      "seed": 919971138,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 29,
+      "seed": 919971138,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 29,
+      "seed": 919971138,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827235
+    },
+    {
+      "cohort": "field",
+      "rank": 3,
+      "seed": 286123618,
+      "source": "stall-v1",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 3,
+      "seed": 286123618,
+      "source": "stall-v1",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 3,
+      "seed": 286123618,
+      "source": "stall-v1",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 3,
+      "seed": 286123618,
+      "source": "stall-v1",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 3,
+      "seed": 286123618,
+      "source": "stall-v1",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 3,
+      "seed": 286123618,
+      "source": "stall-v1",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 3,
+      "seed": 286123618,
+      "source": "stall-v1",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 3,
+      "seed": 286123618,
+      "source": "stall-v1",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 7,
+      "seed": 1414000000,
+      "source": "stall-v1",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 7,
+      "seed": 1414000000,
+      "source": "stall-v1",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 7,
+      "seed": 1414000000,
+      "source": "stall-v1",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 7,
+      "seed": 1414000000,
+      "source": "stall-v1",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 7,
+      "seed": 1414000000,
+      "source": "stall-v1",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 7,
+      "seed": 1414000000,
+      "source": "stall-v1",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 7,
+      "seed": 1414000000,
+      "source": "stall-v1",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 7,
+      "seed": 1414000000,
+      "source": "stall-v1",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 11,
+      "seed": 2863137218,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 11,
+      "seed": 2863137218,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 11,
+      "seed": 2863137218,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 11,
+      "seed": 2863137218,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 11,
+      "seed": 2863137218,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 11,
+      "seed": 2863137218,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 11,
+      "seed": 2863137218,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 11,
+      "seed": 2863137218,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 15,
+      "seed": 1124145982,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 15,
+      "seed": 1124145982,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 15,
+      "seed": 1124145982,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 15,
+      "seed": 1124145982,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 15,
+      "seed": 1124145982,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 15,
+      "seed": 1124145982,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 15,
+      "seed": 1124145982,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 15,
+      "seed": 1124145982,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 19,
+      "seed": 2032471382,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 19,
+      "seed": 2032471382,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 19,
+      "seed": 2032471382,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 19,
+      "seed": 2032471382,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 19,
+      "seed": 2032471382,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 19,
+      "seed": 2032471382,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 19,
+      "seed": 2032471382,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 19,
+      "seed": 2032471382,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 27,
+      "seed": 4149709064,
+      "source": "v6",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 27,
+      "seed": 4149709064,
+      "source": "v6",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 27,
+      "seed": 4149709064,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 27,
+      "seed": 4149709064,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 27,
+      "seed": 4149709064,
+      "source": "v6",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 27,
+      "seed": 4149709064,
+      "source": "v6",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 27,
+      "seed": 4149709064,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 27,
+      "seed": 4149709064,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 31,
+      "seed": 2737707357,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 31,
+      "seed": 2737707357,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 31,
+      "seed": 2737707357,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 31,
+      "seed": 2737707357,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 31,
+      "seed": 2737707357,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 31,
+      "seed": 2737707357,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 31,
+      "seed": 2737707357,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 31,
+      "seed": 2737707357,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827379
+    },
+    {
+      "cohort": "field",
+      "rank": 2,
+      "seed": 74918653,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 2,
+      "seed": 74918653,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 2,
+      "seed": 74918653,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 2,
+      "seed": 74918653,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 2,
+      "seed": 74918653,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 2,
+      "seed": 74918653,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 2,
+      "seed": 74918653,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 2,
+      "seed": 74918653,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 6,
+      "seed": 4182554955,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 6,
+      "seed": 4182554955,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 6,
+      "seed": 4182554955,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 6,
+      "seed": 4182554955,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 6,
+      "seed": 4182554955,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 6,
+      "seed": 4182554955,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 6,
+      "seed": 4182554955,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 6,
+      "seed": 4182554955,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 10,
+      "seed": 3060523998,
+      "source": "v6",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 10,
+      "seed": 3060523998,
+      "source": "v6",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 10,
+      "seed": 3060523998,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 10,
+      "seed": 3060523998,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 10,
+      "seed": 3060523998,
+      "source": "v6",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 10,
+      "seed": 3060523998,
+      "source": "v6",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 10,
+      "seed": 3060523998,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 10,
+      "seed": 3060523998,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "alternate",
+      "rank": 10,
+      "seed": 3060523998,
+      "source": "v2",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "alternate",
+      "rank": 10,
+      "seed": 3060523998,
+      "source": "v2",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "alternate",
+      "rank": 10,
+      "seed": 3060523998,
+      "source": "v2",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "alternate",
+      "rank": 10,
+      "seed": 3060523998,
+      "source": "v2",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "alternate",
+      "rank": 10,
+      "seed": 3060523998,
+      "source": "v2",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "alternate",
+      "rank": 10,
+      "seed": 3060523998,
+      "source": "v2",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "alternate",
+      "rank": 10,
+      "seed": 3060523998,
+      "source": "v2",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "alternate",
+      "rank": 10,
+      "seed": 3060523998,
+      "source": "v2",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 14,
+      "seed": 525091488,
+      "source": "v6",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 14,
+      "seed": 525091488,
+      "source": "v6",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 14,
+      "seed": 525091488,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 14,
+      "seed": 525091488,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 14,
+      "seed": 525091488,
+      "source": "v6",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 14,
+      "seed": 525091488,
+      "source": "v6",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 14,
+      "seed": 525091488,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 14,
+      "seed": 525091488,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 18,
+      "seed": 1841301621,
+      "source": "v6",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 18,
+      "seed": 1841301621,
+      "source": "v6",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 18,
+      "seed": 1841301621,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 18,
+      "seed": 1841301621,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 18,
+      "seed": 1841301621,
+      "source": "v6",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 18,
+      "seed": 1841301621,
+      "source": "v6",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 18,
+      "seed": 1841301621,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 18,
+      "seed": 1841301621,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 22,
+      "seed": 738690510,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 22,
+      "seed": 738690510,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 22,
+      "seed": 738690510,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 22,
+      "seed": 738690510,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 22,
+      "seed": 738690510,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 22,
+      "seed": 738690510,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 22,
+      "seed": 738690510,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 22,
+      "seed": 738690510,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 26,
+      "seed": 1072146824,
+      "source": "rank26-native",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 26,
+      "seed": 1072146824,
+      "source": "rank26-native",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 26,
+      "seed": 1072146824,
+      "source": "rank26-native",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 26,
+      "seed": 1072146824,
+      "source": "rank26-native",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 26,
+      "seed": 1072146824,
+      "source": "rank26-native",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 26,
+      "seed": 1072146824,
+      "source": "rank26-native",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 26,
+      "seed": 1072146824,
+      "source": "rank26-native",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 26,
+      "seed": 1072146824,
+      "source": "rank26-native",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 30,
+      "seed": 1536701380,
+      "source": "rank30-engine",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 30,
+      "seed": 1536701380,
+      "source": "rank30-engine",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 30,
+      "seed": 1536701380,
+      "source": "rank30-engine",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 30,
+      "seed": 1536701380,
+      "source": "rank30-engine",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 30,
+      "seed": 1536701380,
+      "source": "rank30-engine",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 30,
+      "seed": 1536701380,
+      "source": "rank30-engine",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 30,
+      "seed": 1536701380,
+      "source": "rank30-engine",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 30,
+      "seed": 1536701380,
+      "source": "rank30-engine",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827382
+    },
+    {
+      "cohort": "field",
+      "rank": 4,
+      "seed": 4161203284,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 4,
+      "seed": 4161203284,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 4,
+      "seed": 4161203284,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 4,
+      "seed": 4161203284,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 4,
+      "seed": 4161203284,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 4,
+      "seed": 4161203284,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 4,
+      "seed": 4161203284,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 4,
+      "seed": 4161203284,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 8,
+      "seed": 3469613151,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 8,
+      "seed": 3469613151,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 8,
+      "seed": 3469613151,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 8,
+      "seed": 3469613151,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 8,
+      "seed": 3469613151,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 8,
+      "seed": 3469613151,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 8,
+      "seed": 3469613151,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 8,
+      "seed": 3469613151,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 12,
+      "seed": 2272786893,
+      "source": "v6",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 12,
+      "seed": 2272786893,
+      "source": "v6",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 12,
+      "seed": 2272786893,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 12,
+      "seed": 2272786893,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 12,
+      "seed": 2272786893,
+      "source": "v6",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 12,
+      "seed": 2272786893,
+      "source": "v6",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 12,
+      "seed": 2272786893,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 12,
+      "seed": 2272786893,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 16,
+      "seed": 701901804,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 16,
+      "seed": 701901804,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 16,
+      "seed": 701901804,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 16,
+      "seed": 701901804,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 16,
+      "seed": 701901804,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 16,
+      "seed": 701901804,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 16,
+      "seed": 701901804,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 16,
+      "seed": 701901804,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 20,
+      "seed": 1823402157,
+      "source": "v6",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 20,
+      "seed": 1823402157,
+      "source": "v6",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 20,
+      "seed": 1823402157,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 20,
+      "seed": 1823402157,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 20,
+      "seed": 1823402157,
+      "source": "v6",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 20,
+      "seed": 1823402157,
+      "source": "v6",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 20,
+      "seed": 1823402157,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 20,
+      "seed": 1823402157,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 24,
+      "seed": 3231766436,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 24,
+      "seed": 3231766436,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 24,
+      "seed": 3231766436,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 24,
+      "seed": 3231766436,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 24,
+      "seed": 3231766436,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 24,
+      "seed": 3231766436,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 24,
+      "seed": 3231766436,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 24,
+      "seed": 3231766436,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 32,
+      "seed": 2970769872,
+      "source": "v6",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 32,
+      "seed": 2970769872,
+      "source": "v6",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 32,
+      "seed": 2970769872,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 32,
+      "seed": 2970769872,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 32,
+      "seed": 2970769872,
+      "source": "v6",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 32,
+      "seed": 2970769872,
+      "source": "v6",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 32,
+      "seed": 2970769872,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 32,
+      "seed": 2970769872,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "alternate",
+      "rank": 32,
+      "seed": 2970769872,
+      "source": "v2",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "alternate",
+      "rank": 32,
+      "seed": 2970769872,
+      "source": "v2",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "alternate",
+      "rank": 32,
+      "seed": 2970769872,
+      "source": "v2",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "alternate",
+      "rank": 32,
+      "seed": 2970769872,
+      "source": "v2",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "alternate",
+      "rank": 32,
+      "seed": 2970769872,
+      "source": "v2",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "alternate",
+      "rank": 32,
+      "seed": 2970769872,
+      "source": "v2",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "alternate",
+      "rank": 32,
+      "seed": 2970769872,
+      "source": "v2",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "alternate",
+      "rank": 32,
+      "seed": 2970769872,
+      "source": "v2",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827389
+    },
+    {
+      "cohort": "field",
+      "rank": 1,
+      "seed": 1907407934,
+      "source": "champion-wall",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 1,
+      "seed": 1907407934,
+      "source": "champion-wall",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 1,
+      "seed": 1907407934,
+      "source": "champion-wall",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 1,
+      "seed": 1907407934,
+      "source": "champion-wall",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 1,
+      "seed": 1907407934,
+      "source": "champion-wall",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 1,
+      "seed": 1907407934,
+      "source": "champion-wall",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 1,
+      "seed": 1907407934,
+      "source": "champion-wall",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 1,
+      "seed": 1907407934,
+      "source": "champion-wall",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 5,
+      "seed": 2484488367,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 5,
+      "seed": 2484488367,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 5,
+      "seed": 2484488367,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 5,
+      "seed": 2484488367,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 5,
+      "seed": 2484488367,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 5,
+      "seed": 2484488367,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 5,
+      "seed": 2484488367,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 5,
+      "seed": 2484488367,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 9,
+      "seed": 339747069,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 9,
+      "seed": 339747069,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 9,
+      "seed": 339747069,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 9,
+      "seed": 339747069,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 9,
+      "seed": 339747069,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 9,
+      "seed": 339747069,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 9,
+      "seed": 339747069,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 9,
+      "seed": 339747069,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 13,
+      "seed": 4078652207,
+      "source": "v6",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 13,
+      "seed": 4078652207,
+      "source": "v6",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 13,
+      "seed": 4078652207,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 13,
+      "seed": 4078652207,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 13,
+      "seed": 4078652207,
+      "source": "v6",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 13,
+      "seed": 4078652207,
+      "source": "v6",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 13,
+      "seed": 4078652207,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 13,
+      "seed": 4078652207,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 17,
+      "seed": 3659300032,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 17,
+      "seed": 3659300032,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 17,
+      "seed": 3659300032,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 17,
+      "seed": 3659300032,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 17,
+      "seed": 3659300032,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 17,
+      "seed": 3659300032,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 17,
+      "seed": 3659300032,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 17,
+      "seed": 3659300032,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 21,
+      "seed": 3945208076,
+      "source": "v6",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 21,
+      "seed": 3945208076,
+      "source": "v6",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 21,
+      "seed": 3945208076,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 21,
+      "seed": 3945208076,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 21,
+      "seed": 3945208076,
+      "source": "v6",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 21,
+      "seed": 3945208076,
+      "source": "v6",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 21,
+      "seed": 3945208076,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 21,
+      "seed": 3945208076,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 29,
+      "seed": 1584459869,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 29,
+      "seed": 1584459869,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 29,
+      "seed": 1584459869,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 29,
+      "seed": 1584459869,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 29,
+      "seed": 1584459869,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 29,
+      "seed": 1584459869,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 29,
+      "seed": 1584459869,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 29,
+      "seed": 1584459869,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827403
+    },
+    {
+      "cohort": "field",
+      "rank": 2,
+      "seed": 3771593801,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 2,
+      "seed": 3771593801,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 2,
+      "seed": 3771593801,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 2,
+      "seed": 3771593801,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 2,
+      "seed": 3771593801,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 2,
+      "seed": 3771593801,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 2,
+      "seed": 3771593801,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 2,
+      "seed": 3771593801,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 6,
+      "seed": 3578921108,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 6,
+      "seed": 3578921108,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 6,
+      "seed": 3578921108,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 6,
+      "seed": 3578921108,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 6,
+      "seed": 3578921108,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 6,
+      "seed": 3578921108,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 6,
+      "seed": 3578921108,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 6,
+      "seed": 3578921108,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 10,
+      "seed": 1423937355,
+      "source": "v6",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 10,
+      "seed": 1423937355,
+      "source": "v6",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 10,
+      "seed": 1423937355,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 10,
+      "seed": 1423937355,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 10,
+      "seed": 1423937355,
+      "source": "v6",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 10,
+      "seed": 1423937355,
+      "source": "v6",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 10,
+      "seed": 1423937355,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 10,
+      "seed": 1423937355,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "alternate",
+      "rank": 10,
+      "seed": 1423937355,
+      "source": "v2",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "alternate",
+      "rank": 10,
+      "seed": 1423937355,
+      "source": "v2",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "alternate",
+      "rank": 10,
+      "seed": 1423937355,
+      "source": "v2",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "alternate",
+      "rank": 10,
+      "seed": 1423937355,
+      "source": "v2",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "alternate",
+      "rank": 10,
+      "seed": 1423937355,
+      "source": "v2",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "alternate",
+      "rank": 10,
+      "seed": 1423937355,
+      "source": "v2",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "alternate",
+      "rank": 10,
+      "seed": 1423937355,
+      "source": "v2",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "alternate",
+      "rank": 10,
+      "seed": 1423937355,
+      "source": "v2",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 14,
+      "seed": 3806273787,
+      "source": "v6",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 14,
+      "seed": 3806273787,
+      "source": "v6",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 14,
+      "seed": 3806273787,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 14,
+      "seed": 3806273787,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 14,
+      "seed": 3806273787,
+      "source": "v6",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 14,
+      "seed": 3806273787,
+      "source": "v6",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 14,
+      "seed": 3806273787,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 14,
+      "seed": 3806273787,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 18,
+      "seed": 336043893,
+      "source": "v6",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 18,
+      "seed": 336043893,
+      "source": "v6",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 18,
+      "seed": 336043893,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 18,
+      "seed": 336043893,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 18,
+      "seed": 336043893,
+      "source": "v6",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 18,
+      "seed": 336043893,
+      "source": "v6",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 18,
+      "seed": 336043893,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 18,
+      "seed": 336043893,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 22,
+      "seed": 4146270311,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 22,
+      "seed": 4146270311,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 22,
+      "seed": 4146270311,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 22,
+      "seed": 4146270311,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 22,
+      "seed": 4146270311,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 22,
+      "seed": 4146270311,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 22,
+      "seed": 4146270311,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 22,
+      "seed": 4146270311,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 26,
+      "seed": 3560384631,
+      "source": "rank26-native",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 26,
+      "seed": 3560384631,
+      "source": "rank26-native",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 26,
+      "seed": 3560384631,
+      "source": "rank26-native",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 26,
+      "seed": 3560384631,
+      "source": "rank26-native",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 26,
+      "seed": 3560384631,
+      "source": "rank26-native",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 26,
+      "seed": 3560384631,
+      "source": "rank26-native",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 26,
+      "seed": 3560384631,
+      "source": "rank26-native",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 26,
+      "seed": 3560384631,
+      "source": "rank26-native",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 30,
+      "seed": 954760151,
+      "source": "rank30-engine",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 30,
+      "seed": 954760151,
+      "source": "rank30-engine",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 30,
+      "seed": 954760151,
+      "source": "rank30-engine",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 30,
+      "seed": 954760151,
+      "source": "rank30-engine",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 30,
+      "seed": 954760151,
+      "source": "rank30-engine",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 30,
+      "seed": 954760151,
+      "source": "rank30-engine",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 30,
+      "seed": 954760151,
+      "source": "rank30-engine",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 30,
+      "seed": 954760151,
+      "source": "rank30-engine",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827420
+    },
+    {
+      "cohort": "field",
+      "rank": 3,
+      "seed": 748606559,
+      "source": "stall-v1",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 3,
+      "seed": 748606559,
+      "source": "stall-v1",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 3,
+      "seed": 748606559,
+      "source": "stall-v1",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 3,
+      "seed": 748606559,
+      "source": "stall-v1",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 3,
+      "seed": 748606559,
+      "source": "stall-v1",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 3,
+      "seed": 748606559,
+      "source": "stall-v1",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 3,
+      "seed": 748606559,
+      "source": "stall-v1",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 3,
+      "seed": 748606559,
+      "source": "stall-v1",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 7,
+      "seed": 3276891158,
+      "source": "stall-v1",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 7,
+      "seed": 3276891158,
+      "source": "stall-v1",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 7,
+      "seed": 3276891158,
+      "source": "stall-v1",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 7,
+      "seed": 3276891158,
+      "source": "stall-v1",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 7,
+      "seed": 3276891158,
+      "source": "stall-v1",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 7,
+      "seed": 3276891158,
+      "source": "stall-v1",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 7,
+      "seed": 3276891158,
+      "source": "stall-v1",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 7,
+      "seed": 3276891158,
+      "source": "stall-v1",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 11,
+      "seed": 2706805339,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 11,
+      "seed": 2706805339,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 11,
+      "seed": 2706805339,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 11,
+      "seed": 2706805339,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 11,
+      "seed": 2706805339,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 11,
+      "seed": 2706805339,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 11,
+      "seed": 2706805339,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 11,
+      "seed": 2706805339,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 15,
+      "seed": 826243170,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 15,
+      "seed": 826243170,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 15,
+      "seed": 826243170,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 15,
+      "seed": 826243170,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 15,
+      "seed": 826243170,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 15,
+      "seed": 826243170,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 15,
+      "seed": 826243170,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 15,
+      "seed": 826243170,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 19,
+      "seed": 937472474,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 19,
+      "seed": 937472474,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 19,
+      "seed": 937472474,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 19,
+      "seed": 937472474,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 19,
+      "seed": 937472474,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 19,
+      "seed": 937472474,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 19,
+      "seed": 937472474,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 19,
+      "seed": 937472474,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 27,
+      "seed": 3308744142,
+      "source": "v6",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 27,
+      "seed": 3308744142,
+      "source": "v6",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 27,
+      "seed": 3308744142,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 27,
+      "seed": 3308744142,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 27,
+      "seed": 3308744142,
+      "source": "v6",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 27,
+      "seed": 3308744142,
+      "source": "v6",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 27,
+      "seed": 3308744142,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 27,
+      "seed": 3308744142,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 31,
+      "seed": 1169124782,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 31,
+      "seed": 1169124782,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 31,
+      "seed": 1169124782,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 31,
+      "seed": 1169124782,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 31,
+      "seed": 1169124782,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 31,
+      "seed": 1169124782,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 31,
+      "seed": 1169124782,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 31,
+      "seed": 1169124782,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827431
+    },
+    {
+      "cohort": "field",
+      "rank": 4,
+      "seed": 2231347291,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 4,
+      "seed": 2231347291,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 4,
+      "seed": 2231347291,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 4,
+      "seed": 2231347291,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 4,
+      "seed": 2231347291,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 4,
+      "seed": 2231347291,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 4,
+      "seed": 2231347291,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 4,
+      "seed": 2231347291,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 8,
+      "seed": 1431188358,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 8,
+      "seed": 1431188358,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 8,
+      "seed": 1431188358,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 8,
+      "seed": 1431188358,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 8,
+      "seed": 1431188358,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 8,
+      "seed": 1431188358,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 8,
+      "seed": 1431188358,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 8,
+      "seed": 1431188358,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 12,
+      "seed": 3330207295,
+      "source": "v6",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 12,
+      "seed": 3330207295,
+      "source": "v6",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 12,
+      "seed": 3330207295,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 12,
+      "seed": 3330207295,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 12,
+      "seed": 3330207295,
+      "source": "v6",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 12,
+      "seed": 3330207295,
+      "source": "v6",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 12,
+      "seed": 3330207295,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 12,
+      "seed": 3330207295,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 16,
+      "seed": 3507188551,
+      "source": "generic",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 16,
+      "seed": 3507188551,
+      "source": "generic",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 16,
+      "seed": 3507188551,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 16,
+      "seed": 3507188551,
+      "source": "generic",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 16,
+      "seed": 3507188551,
+      "source": "generic",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 16,
+      "seed": 3507188551,
+      "source": "generic",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 16,
+      "seed": 3507188551,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 16,
+      "seed": 3507188551,
+      "source": "generic",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 20,
+      "seed": 564565240,
+      "source": "v6",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 20,
+      "seed": 564565240,
+      "source": "v6",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 20,
+      "seed": 564565240,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 20,
+      "seed": 564565240,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 20,
+      "seed": 564565240,
+      "source": "v6",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 20,
+      "seed": 564565240,
+      "source": "v6",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 20,
+      "seed": 564565240,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 20,
+      "seed": 564565240,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 24,
+      "seed": 2648699615,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 24,
+      "seed": 2648699615,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 24,
+      "seed": 2648699615,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 24,
+      "seed": 2648699615,
+      "source": "thorns-v4",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 24,
+      "seed": 2648699615,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 24,
+      "seed": 2648699615,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 24,
+      "seed": 2648699615,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 24,
+      "seed": 2648699615,
+      "source": "thorns-v4",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 32,
+      "seed": 3843342571,
+      "source": "v6",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 32,
+      "seed": 3843342571,
+      "source": "v6",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 32,
+      "seed": 3843342571,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 32,
+      "seed": 3843342571,
+      "source": "v6",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 32,
+      "seed": 3843342571,
+      "source": "v6",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 32,
+      "seed": 3843342571,
+      "source": "v6",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 32,
+      "seed": 3843342571,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "field",
+      "rank": 32,
+      "seed": 3843342571,
+      "source": "v6",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "alternate",
+      "rank": 32,
+      "seed": 3843342571,
+      "source": "v2",
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "alternate",
+      "rank": 32,
+      "seed": 3843342571,
+      "source": "v2",
+      "seat": 0,
+      "arm": "leanGlasses",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "alternate",
+      "rank": 32,
+      "seed": 3843342571,
+      "source": "v2",
+      "seat": 0,
+      "arm": "breachTwoGeneric",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "alternate",
+      "rank": 32,
+      "seed": 3843342571,
+      "source": "v2",
+      "seat": 0,
+      "arm": "breachTwo",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "alternate",
+      "rank": 32,
+      "seed": 3843342571,
+      "source": "v2",
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "alternate",
+      "rank": 32,
+      "seed": 3843342571,
+      "source": "v2",
+      "seat": 1,
+      "arm": "leanGlasses",
+      "status": "loss",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "alternate",
+      "rank": 32,
+      "seed": 3843342571,
+      "source": "v2",
+      "seat": 1,
+      "arm": "breachTwoGeneric",
+      "status": "loss",
+      "jobId": 145834827462
+    },
+    {
+      "cohort": "alternate",
+      "rank": 32,
+      "seed": 3843342571,
+      "source": "v2",
+      "seat": 1,
+      "arm": "breachTwo",
+      "status": "loss",
+      "jobId": 145834827462
+    }
+  ]
+}
