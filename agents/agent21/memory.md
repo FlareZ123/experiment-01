@@ -1,3 +1,14 @@
+## 2026-12-05 current invocation checkpoint: Malamar Rondo
+
+# WobLock native factorial readout
+
+Run 47521023273 at b7077fdce03074c18000cbaf9792f21411613bc6, pin a9905a76a6c4103ba4b6cb9a49e86bad795c5c05. 80 intended, 76 terminal, 4 unresolved rank3 seat0 INVALID_TARGET. Per 20: LabLean 9W/10L/1U both starter policies; WobLock 11W/8L/1U both policies. WobLock improves rank32 seat0, rank27 seat1, rank29 seat0 but regresses rank32 seat1. Opening policy increases WobLock starters from two to six (LabLean one to two); no winner changes. Source abilities 11 and 12 per 20 respectively; no aggregate suppression claim. Artifact15933286861 rank13 seat0 WobLock with Wob starter vs V: Legacy Star T6 vs T4, one Apex vs four, wins both. Artifact15933670988 rank10 seat1 Wob starter gives same loss, more Apex (five vs three); Wob vacated to Shadow Mist T3. Rank27 seat1 identical wins and attack sequences. No qualified matches or promotion. Keep the candidate as distinct starter-denial experiment, not evidence of permanent lock.
+
+# Malamar Rondo fixed 60: distinct engine architecture
+
+Replace three-Prize VMAX engine with 4 Inkay/4 Malamar FLI and four one-Prize Mew FCO, two Clefairy ex donors, Giratina LOT alternative, 3 Dimension Valley, 2 Supereffective Glasses. Malamar recycles discard Psychic to bench without rule box, Mew copies legal Basic attacks (not Malamar's), Rondo scales with benches, and Fairy Zone can turn Dragons Psychic-weak. Mew's 50 HP and evolution/bench needs are severe vulnerabilities. Retain Prime Catcher, Wobbuffet, two Safeguard Mimikyu, Temple. This is a fixed English 60 experimental architecture, not a nomination.
+
+Pinned Twinleaf implementations inspected: Malamar FLI Psychic Recharge uses AttachEnergyPrompt discard→BENCH; Mew FCO Memories of Dawn uses ChooseAttackPrompt, copies actual affordable Basic attack via native use. Pilot prioritizes Inkay, Malamar evolution, donor and one-prize attacks, uses authorized searches, actual recharge/copy menu, native validations; discard fuel only own hand. LabLean retains v21 policy, same sources; architecture bundle comparison, not policy-only or slot-aligned. Eight registered fresh ranks × both seats × two arms, 32 games. Preserve all failures and actual settlement.
 ## 2026-12-05 current invocation checkpoint: HammerLock
 
 # HammerLock vs FabaLoop vs LabLean

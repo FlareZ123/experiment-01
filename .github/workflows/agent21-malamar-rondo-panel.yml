@@ -1,0 +1,53 @@
+name: Agent21 Malamar single-prize Rondo architecture
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent21-malamar-rondo-panel.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - rank: 10
+            seed: 2265783848
+          - rank: 14
+            seed: 709584034
+          - rank: 32
+            seed: 2022437907
+          - rank: 13
+            seed: 1037215997
+          - rank: 6
+            seed: 1888664948
+          - rank: 29
+            seed: 3837396446
+          - rank: 8
+            seed: 2148048408
+          - rank: 1
+            seed: 1150092138
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Compile pinned Twinleaf
+        working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/2026-12/agent21-malamar-rondo.test.cjs
+      - run: node simulation/twinleaf/2026-12/agent21-malamar-rondo-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: malamar-rondo-rank${{ matrix.rank }}-seed${{ matrix.seed }}
+          path: artifacts/agent21-malamar-rondo
+          retention-days: 7
+          if-no-files-found: warn
