@@ -6,6 +6,7 @@ const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_pro
 const {resolveManifest}=require('../resolve-field.cjs');
 const {runMatch}=require('../headless.cjs');
 const {installFangPilot}=require('./agent13-fang-native-pilot.cjs');
+const {installFangCountersPaperHook,registerClaydol}=require('./agent47-fang-counters-paper-hook.cjs');
 const {installPhantomFangPaperHooks}=require('./agent13-phantom-fang-paper-hooks.cjs');
 const {installRegidragoPilot}=require('../2026-11/agent48-regidrago-native-pilot.cjs');
 const {installThornsPilot}=require('../2026-11/agent48-native-thorns-pilot-v4.cjs');
@@ -79,9 +80,9 @@ const arms={
  v15e:{file:'direct-fang-v15-piers-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directEconomy:true}
 };
 const ranks=args[1]==='known'||!args[1]?field.decks.map(x=>x.rank):args[1].split(',').map(Number);
-const seeds=(args[2]||'580314927').split(',').map(Number),cap=Number(args[3]||350),rankSeedMode=args[4]||'shared',dragoSource=args[5]||'v1';
+const seeds=(args[2]||'580314927').split(',').map(Number),cap=Number(args[3]||350),rankSeedMode=args[4]||'shared',dragoSource=args[5]||'v1',fangSemantics=args[6]||'paper-counters';
 const rankSeed=(base,rank)=>rankSeedMode==='decorrelated'?crypto.createHash('sha256').update('agent13-fang-v1:'+base+':'+rank).digest().readUInt32BE(0):base;
-if(!['v1','v6'].includes(dragoSource)||!['shared','decorrelated'].includes(rankSeedMode)||!variants.length||variants.length>2||variants.some(x=>!arms[x])||
+if(!['paper-counters','legacy-damage'].includes(fangSemantics)||!['v1','v6'].includes(dragoSource)||!['shared','decorrelated'].includes(rankSeedMode)||!variants.length||variants.length>2||variants.some(x=>!arms[x])||
    ranks.some(x=>!field.decks.some(d=>d.rank===x))||new Set(ranks).size!==ranks.length||
    !seeds.length||seeds.length>4||seeds.some(x=>!Number.isSafeInteger(x)||x<0||x>0xffffffff)||
    ranks.length*seeds.length*variants.length*2>120||!Number.isSafeInteger(cap)||cap<20||cap>900)
@@ -89,7 +90,7 @@ if(!['v1','v6'].includes(dragoSource)||!['shared','decorrelated'].includes(rankS
 const pin=git(['rev-parse','HEAD:vendor/twinleaf']);
 if(git(['-C','vendor/twinleaf','rev-parse','HEAD'])!==pin)throw Error('Wrong submodule checkout');
 const outDir='artifacts/agent13-fang-sweep';fs.mkdirSync(outDir,{recursive:true});
-const result={researchSha:git(['rev-parse','HEAD']),twinleafGitlink:pin,variants,ranks,seeds,rankSeedMode,dragoSource,cap,unknownRanks:[23,25,28],evidenceClass:'developmental only; not qualified',outcomes:[]};
+const result={researchSha:git(['rev-parse','HEAD']),twinleafGitlink:pin,variants,ranks,seeds,rankSeedMode,dragoSource,fangSemantics,cap,unknownRanks:[23,25,28],evidenceClass:'developmental only; not qualified',outcomes:[]};
 function save(){fs.writeFileSync(path.join(outDir,'summary.json'),JSON.stringify(result,null,2)+'\n');}
 function resolve(deck,label){
  const d=resolveManifest({source:label,decks:[{...deck,cards:deck.cards.map(c=>({...c,name:c.nativeName||c.name}))}]},{allowEquivalentBasicEnergies:true,allowJapanesePromoHooks:true}).decks[0];
@@ -105,6 +106,7 @@ function opponentPolicy(rank){
  return {label:'generic native (weak baseline)',install:()=>[]};
 }
 const decks=new Map();
+if(variants.some(v=>arms[v].claydol))registerClaydol();
 for(const variant of variants){
  try{decks.set(variant,resolve(read(arms[variant].absoluteFile||'results/decks/2026-12/agent13/'+arms[variant].file),variant));}
  catch(e){result.outcomes.push({variant,resolutionError:String(e)});}
@@ -116,9 +118,10 @@ for(const rank of ranks){
   const seed=rankSeed(baseSeed,rank);
   const own=decks.get(variant);if(!own)continue;
   const label=variant+'-r'+rank+'-s'+seed+'-seat'+seat;
-  let ownAudit=[],opponentAudit=[],restore=()=>{},row={label,variant,rank,archetype:source.archetype,seed,baseSeed,seat,opponentPolicy:policy.label};
+  let ownAudit=[],opponentAudit=[],restores=[],row={label,variant,rank,archetype:source.archetype,seed,baseSeed,seat,opponentPolicy:policy.label};
   try{
-   if(arms[variant].phantom||arms[variant].bonnetOnly||arms[variant].directVessel)restore=installPhantomFangPaperHooks({tempo:!!arms[variant].tempo});
+   if(fangSemantics==='paper-counters')restores.push(installFangCountersPaperHook());
+   if(arms[variant].phantom||arms[variant].bonnetOnly||arms[variant].directVessel)restores.push(installPhantomFangPaperHooks({tempo:!!arms[variant].tempo}));
    // Full synthetic trace on one focal game per variant; smaller auditable
    // root/decision/public transitions on the rest to control artifact size.
    const full=baseSeed===seeds[0]&&((rank===10&&seat===0)||(rank===32&&arms[variant].directAware));
@@ -168,7 +171,7 @@ for(const rank of ranks){
    fs.writeFileSync(path.join(outDir,label+'.game.json.gz'),zlib.gzipSync(JSON.stringify({...small,ownAudit,opponentAudit})));
    if(fullStateTraceText)fs.writeFileSync(path.join(outDir,label+'.full-state.txt.gz'),zlib.gzipSync(fullStateTraceText));
   }catch(e){row={...row,finished:false,error:String(e?.stack||e),ownAudit,opponentAudit};}
-  finally{restore();}
+  finally{for(const restore of restores.reverse())restore();}
   result.outcomes.push(row);save();console.log(JSON.stringify(row));
  }
 }
