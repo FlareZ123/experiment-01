@@ -1,0 +1,20 @@
+# Dimension Breach: hand-entry denial, not another attack diversion
+
+## Why this differs from the prior failures
+Regidrago v2/v6 remains a hard opponent. Faba's observed denial arrived after several Apex attacks; first-attack redirection v1 regressed wins and v2 had no fresh activations. Shuppet's Bleh uses the turn's attack. Giratina UNM 86 uses neither the Supporter nor attack: when played from hand onto Bench, it may discard one Special Energy from the opponent's Active. It cannot reach a benched Dragon, does not work if its ability is disabled, and benching prematurely consumes the one-time trigger. Against DDE+Grass on active Drago, the three-unit Apex cost is funded before removal and missing two units after; against a lone DDE, deficit changes 1→3. Reattachment/pivot/evolution and supporter/Item lines still exist; this is a tempo opportunity, not a guaranteed lock.
+
+Source: English archive sm11-86 (Expanded Legal); pinned Twinleaf a9905a76a6c4103ba4b6cb9a49e86bad795c5c05, ptcg-server/src/sets/08-sun-and-moon/set-unified-minds/giratina.ts. Native source contains the exact on-play confirmation and opponent-active special-energy selection. No upstream change. The rest of each list is inherited from LabLean. Structural validity checked during generation, native resolution in CI; no independent paper qualification.
+
+## Fixed lists and policy factorial
+- LabLean and LeanGlasses incumbent controls.
+- BreachGeneric and BreachOne use the **same** 60: -Trevenant & Dusknoir-GX +1 Giratina UNM 86; generic vs guarded entry policy.
+- BreachTwo removes Silent Lab as well, adds second Giratina. This is a joint density/stadium trade-off, not an isolated causal estimate for the second copy.
+- Retain both Safeguard Mimikyu, normal energy engine, both Stealthy Hood and all search resources. A third removal or Penny replay is deferred until the first mechanism settles. Generic early bench is a separate hypothesis; the treatment reserves tech when there is a sufficient board, checks visible funding/alternative attackers, does not redirect an already possible KO, and searches only with established engine and a spare Bench slot. No hidden hand/deck reads except the actual authorized search prompt. No claim that every opponent energy or ability lock is modeled.
+
+## Registered native experiment
+100 fresh cells: ranks 10 and 32 each two independently drawn seeds × both physical seats × both v2/v6 source policies × five arms = 80; rank 6 (Thorns v4) and rank 22 (generic Absol) one seed × both seats × five arms =20 controls. Seed values fixed in the design. Hold out source-policy sensitivity; do not aggregate these deliberately enriched hard ranks into a field estimate. Compare BreachGeneric vs BreachOne exact deck and first-turn identity, then compare fixed lists vs LabLean, report unresolved separately. Same-source hashes and firstTurnSlot checked; candidate common-slot alignment is pre-shuffle only. Preserve both players' full synthetic game and decisions. Record native selection and actual settled removal separately from proposed actions; use a fresh independent cohort before any promotion. No 99.5% claim.
+
+## Anticipated failure modes
+Giratina can be Prized, forced Active at setup, held without an active DDE target, blocked by Silent Lab or other broad locks, stranded by full Bench, or searched at cost of engine access. Native entry may not resolve as expected; do not count a declaration as actual removal. Regidrago may attach a new DDE, switch to another attacker, or KO support; a settled discard alone isn't a win. Iron Thorns is a control for damage/slot tradeoffs and recognizes only common double-Colorless routes. No opponent hidden hand or exact source deck composition is used to choose live moves. Run records need review before drawing conclusions.
+
+Files: agent31-breach-one-v1.json, agent31-breach-two-v1.json; simulation/twinleaf/2026-11/agent31-dimension-breach.cjs; simulation/twinleaf/2026-12/agent31-dimension-breach-{design,panel,report}.cjs; tests/agent31-dimension-breach*.test.cjs; .github/workflows/agent31-dimension-breach.yml.

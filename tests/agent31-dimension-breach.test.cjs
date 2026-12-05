@@ -1,0 +1,14 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {missing,thornsMissing,chooseBreach,allowSearch}=require('../simulation/twinleaf/2026-11/agent31-dimension-breach.cjs');
+const D='Double Dragon Energy',G='Grass Energy',F='Fire Energy',C='Double Colorless Energy';
+const d=(energies,name='Regidrago VSTAR')=>({name,energies});
+const p=(active,extra={})=>chooseBreach({active,...extra});
+test('Apex deficit uses typed basic Energy and DDE exactly once',()=>{assert.equal(missing([D,G]),0);assert.equal(missing([G]),2);assert.equal(missing([D,F]),0);assert.equal(missing([D],true),3);});
+test('active funded and nearly funded Dragon are distinct removal opportunities',()=>{assert.deepEqual(p(d([D,G])),{card:D,before:0,after:2,reason:'apex-funding'});assert.deepEqual(p(d([D],'Regidrago V')),{card:D,before:1,after:3,reason:'apex-funding'});});
+test('second DDE can be consumed without treating one remaining DDE as two cards',()=>{assert.deepEqual(p(d([D,D])),{card:D,before:0,after:1,reason:'apex-funding'});});
+test('no removal when another funded VSTAR exists',()=>assert.equal(p(d([D,G]),{bench:[d([D,F])]}),null));
+test('Temple, blocked entry, no bench and current potential KO preserve the resource',()=>{for(const opts of [{stadium:'Temple of Sinnoh'},{abilityBlocked:true},{freeSlots:0},{ownLethal:true}])assert.equal(p(d([D,G]),opts),null);});
+test('cannot choose a benched or unrelated special energy',()=>{assert.equal(p(d([G]),{bench:[d([D,G])]}),null);assert.equal(p({name:'Budew',energies:[D]}),null);});
+test('Thorns removal uses actual double-colorless funding',()=>{const a={name:'Iron Thorns ex',energies:[C,'Lightning Energy']};assert.equal(thornsMissing(a.energies,''),0);assert.deepEqual(p(a),{card:C,before:0,after:2,reason:'thorns-funding'});assert.equal(p(a,{bench:[a]}),null);});
+test('search reserves a slot and needs established engine and energy supply',()=>{assert.equal(allowSearch({freeSlots:2,hosts:1,vmax:1,energyInHand:1,energyInPlay:0}),true);for(const opts of [{freeSlots:1,hosts:2,vmax:1,energyInHand:2,energyInPlay:0},{freeSlots:2,hosts:1,vmax:0,energyInHand:1,energyInPlay:1},{freeSlots:2,hosts:2,vmax:1,energyInHand:0,energyInPlay:0}])assert.equal(allowSearch(opts),false);});
