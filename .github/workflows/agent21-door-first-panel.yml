@@ -1,0 +1,66 @@
+name: Agent21 same-target Underworld Door panel
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent21-door-first-panel.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - rank: 14
+            seed: 2064042417
+            source: v3
+            cohort: diagnostic
+          - rank: 14
+            seed: 2103273569
+            source: v5
+            cohort: diagnostic
+          - rank: 14
+            seed: 3262215781
+            source: v5
+            cohort: fresh
+          - rank: 32
+            seed: 1967642580
+            source: v5
+            cohort: fresh
+          - rank: 10
+            seed: 3790217821
+            source: v5
+            cohort: fresh
+          - rank: 21
+            seed: 2943019162
+            source: v3
+            cohort: fresh
+          - rank: 6
+            seed: 4102671680
+            source: thorns4
+            cohort: fresh
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Compile pinned Twinleaf
+        working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/2026-12/agent21-door-first.test.cjs
+      - name: Run matched same-list on/off panel
+        run: node simulation/twinleaf/2026-12/agent21-door-first-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} ${{ matrix.source }} ${{ matrix.cohort }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: door-first-${{ matrix.cohort }}-rank${{ matrix.rank }}-seed${{ matrix.seed }}
+          path: artifacts/agent21-door-first
+          retention-days: 7
+          if-no-files-found: warn

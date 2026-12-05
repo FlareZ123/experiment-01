@@ -2,7 +2,7 @@
 // Candidate-side public attack planner. Native actions are validated and
 // dispatched by the existing Store; estimates are ordering heuristics only.
 const path=require('node:path');
-const {controlSeen,earlyControlSeen}=require('./agent48-stall-resilience.cjs');
+const {controlSeen,earlyControlSeen,allowDoor}=require('./agent48-stall-resilience.cjs');
 const {controlResourceProtected,toolCards}=require('./agent48-control-mobility.cjs');
 const {shouldSkipDenialPivot,visibleMaxDragoUnits,protectLiveRaihan}=require('./agent48-regidrago-tempo-v17.cjs');
 const engine=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
@@ -41,7 +41,13 @@ function attackEstimate({attacker,energy,psychic,fieldPsychic,benchCount,targetH
   const ready=energy>=Math.max(required,cost)&&psychic>=required;
   return {a,damage,ko,ready,cost:Math.max(required,cost),required,missing:Math.max(0,cost-energy,required-psychic),score:(ko?1000*targetPrizes:0)+Math.min(damage,targetHP)+bonus};
 }
-function installPrizeTempoPilot(ai,seat,deckIds,{singleDoorPath=false,protectControl=false,regidragoTempoV17=false}={}){
+// The tempo layer must not consume the sole Psychic Energy manually before
+// the engine layer can attach that same Energy to the same legal bench target
+// through Door. Preserve historical singleDoorPath unless explicitly enabled.
+function preferSameTargetDoor({enabled,bench,psychic,held,manualAvailable,deckCount,control}){
+  return !!(enabled&&bench&&psychic&&held&&manualAvailable&&deckCount>2&&allowDoor({deck:deckCount,control}));
+}
+function installPrizeTempoPilot(ai,seat,deckIds,{singleDoorPath=false,protectControl=false,regidragoTempoV17=false,doorFirstFunding=false}={}){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,RetreatAction,UseAbilityAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -152,10 +158,13 @@ function installPrizeTempoPilot(ai,seat,deckIds,{singleDoorPath=false,protectCon
     // If no attacker is ready yet, improve the best one-turn target.
     const funding=rows.filter(x=>!x.est.ready&&x.est.missing===1&&x.est.score>=80).sort((a,b)=>b.est.score-a.est.score||Number(b.x===p.active)-Number(a.x===p.active))[0];
     if(funding&&(!best||funding.est.score>best.est.score+75)){
-      if(!singleDoorPath&&funding.x!==p.active&&cards(p.hand).some(c=>c.name==='Psychic Energy')){
+      const held=!!get(p,'Psychic Energy');
+      const sameTarget=preferSameTargetDoor({enabled:singleDoorPath&&doorFirstFunding,bench:funding.x!==p.active,psychic:pokemon(funding.x)?.cardType?.includes(CardType.PSYCHIC),held,manualAvailable:p.energyPlayedTurn<s.turn&&!p.cannotPlayEnergyCards,deckCount:cards(p.deck).length,control:controlSeen(s,p)});
+      if(sameTarget||(!singleDoorPath&&funding.x!==p.active&&held)){
         for(const [i,x] of own(p).entries())if(name(x)===MAX&&!doorTried.has(pokemon(x))){
+          if(sameTarget&&(abilityLock(s,p,x)||p.marker?.hasMarker?.('UNDERWORLD_DOOR_MARKER',pokemon(x))))continue;
           doorTried.add(pokemon(x));const t=x===p.active?tgt(SlotType.ACTIVE):tgt(SlotType.BENCH,p.bench.indexOf(x));
-          const q=emit(s,new UseAbilityAction(id,'Underworld Door',t),'tempo-accelerate-attack-target',{recipient:funding.n});
+          const q=emit(s,new UseAbilityAction(id,'Underworld Door',t),sameTarget?'tempo-door-before-manual':'tempo-accelerate-attack-target',{recipient:funding.n,target:funding.t.index,handCount:cards(p.hand).length,deckCount:cards(p.deck).length});
           if(q){pending={kind:'door',target:funding.t};return q;}
         }
       }
@@ -209,4 +218,4 @@ function installPrizeTempoPilot(ai,seat,deckIds,{singleDoorPath=false,protectCon
   };
   return audit;
 }
-module.exports={installPrizeTempoPilot,attackEstimate,prizeValue};
+module.exports={installPrizeTempoPilot,attackEstimate,prizeValue,preferSameTargetDoor};
