@@ -1,0 +1,49 @@
+name: Agent21 Malamar compressor engine iteration
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent21-malamar-v2-panel.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - rank: 10
+            seed: 2371780459
+          - rank: 32
+            seed: 230733602
+          - rank: 14
+            seed: 4026826385
+          - rank: 6
+            seed: 362766564
+          - rank: 29
+            seed: 714701299
+          - rank: 1
+            seed: 1077830195
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Compile pinned Twinleaf
+        working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/2026-12/agent21-malamar-rondo.test.cjs
+      - run: node simulation/twinleaf/2026-12/agent21-malamar-v2-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: malamar-v2-rank${{ matrix.rank }}-seed${{ matrix.seed }}
+          path: artifacts/agent21-malamar-v2
+          retention-days: 7
+          if-no-files-found: warn

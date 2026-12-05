@@ -1,0 +1,304 @@
+{
+  "rank": 0,
+  "player": "Agent 21 development candidate",
+  "archetype": "Malamar Mew Rondo",
+  "category_counts": {
+    "Pokémon": 17,
+    "Trainer": 32,
+    "Energy": 11
+  },
+  "cards": [
+    {
+      "category": "Pokémon",
+      "count": 3,
+      "name": "Inkay",
+      "printing": {
+        "set": "FLI",
+        "number": "50",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 3,
+      "name": "Malamar",
+      "printing": {
+        "set": "FLI",
+        "number": "51",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 3,
+      "name": "Mew",
+      "printing": {
+        "set": "FCO",
+        "number": "29",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Lillie's Clefairy ex",
+      "printing": {
+        "set": "JTG",
+        "number": "56",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Mimikyu",
+      "printing": {
+        "set": "PAL",
+        "number": "97",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Wobbuffet",
+      "printing": {
+        "set": "PHF",
+        "number": "36",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Latias ex",
+      "printing": {
+        "set": "SSP",
+        "number": "76",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Tapu Lele-GX",
+      "printing": {
+        "set": "GRI",
+        "number": "60",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Giratina",
+      "printing": {
+        "set": "LOT",
+        "number": "97",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 4,
+      "name": "Fog Crystal",
+      "printing": {
+        "set": "CRE",
+        "number": "140",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 4,
+      "name": "Mysterious Treasure",
+      "printing": {
+        "set": "FLI",
+        "number": "113",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 4,
+      "name": "Lillie's Determination",
+      "printing": {
+        "set": "MEG",
+        "number": "119",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Iono",
+      "printing": {
+        "set": "PAL",
+        "number": "185",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Guzma",
+      "printing": {
+        "set": "BUS",
+        "number": "115",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Boss's Orders",
+      "printing": {
+        "set": "RCL",
+        "number": "154",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Penny",
+      "printing": {
+        "set": "SVI",
+        "number": "183",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Raihan",
+      "printing": {
+        "set": "EVS",
+        "number": "152",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Arven",
+      "printing": {
+        "set": "SVI",
+        "number": "166",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Float Stone",
+      "printing": {
+        "set": "BKT",
+        "number": "137",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Stealthy Hood",
+      "printing": {
+        "set": "UNB",
+        "number": "186",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Supereffective Glasses",
+      "printing": {
+        "set": "ASR",
+        "number": "152",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 3,
+      "name": "Dimension Valley",
+      "printing": {
+        "set": "PHF",
+        "number": "93",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Sky Field",
+      "printing": {
+        "set": "ROS",
+        "number": "89",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Temple of Sinnoh",
+      "printing": {
+        "set": "ASR",
+        "number": "155",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Field Blower",
+      "printing": {
+        "set": "GRI",
+        "number": "125",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Prime Catcher",
+      "printing": {
+        "set": "TEF",
+        "number": "157",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Energy",
+      "count": 11,
+      "name": "Psychic Energy",
+      "printing": {
+        "set": "CRE",
+        "number": "232",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Battle Compressor",
+      "printing": {
+        "set": "PHF",
+        "number": "92",
+        "language": "en"
+      }
+    }
+  ],
+  "label": "agent21-malamar-rondo-v2",
+  "researchStatus": "Experimental fixed English 60; not qualified",
+  "parents": [
+    "results/aichi-2026/2026-12/agent21-malamar-rondo-v1.json"
+  ],
+  "deltasFromParent": [
+    "-1 Inkay FLI",
+    "-1 Malamar FLI",
+    "-1 Mew FCO",
+    "+2 Battle Compressor PHF",
+    "+1 Lillie's Determination MEG"
+  ]
+}

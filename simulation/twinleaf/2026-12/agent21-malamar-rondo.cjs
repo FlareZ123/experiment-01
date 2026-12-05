@@ -25,7 +25,7 @@ function pickDiscard(names,wanted){
  const excess=names.find(n=>n!==wanted&&((n===MAL||n===INK||n===MEW)&&count(n)>=3||n===CLEF&&count(n)>=2||n==='Dimension Valley PHF'&&count(n)>=2||n==='Mysterious Treasure FLI'&&count(n)>=2||n==='Stealthy Hood UNB'&&count(n)>=2));
  return excess??null;
 }
-function installMalamarRondo(ai,seat){
+function installMalamarRondo(ai,seat,{v2=false}={}){
  const native=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
  const {PlayCardAction,PlayerType,SlotType}=native('game/store/actions/play-card-action');
  const {AttackAction,RetreatAction,UseAbilityAction}=native('game/store/actions/game-actions');
@@ -76,7 +76,11 @@ function installMalamarRondo(ai,seat){
    const b=cards(p.hand).filter(c=>c.superType===SuperType.POKEMON&&c.stage===Stage.BASIC);
    const prefer=[MEW,WOB,WALL,CLEF,GIRA,INK,LAT,'Tapu Lele-GX GRI'];
    const a=prefer.map(n=>b.find(c=>c.fullName===n)).find(Boolean)??b[0];
-   if(a){const selected=[a,...b.filter(c=>c!==a&&c.fullName===INK).slice(0,full(a)===INK?1:2)].slice(0,q.options.max);if(q.validate(selected,s)){audit.push({turn:s.turn,why:'malamar-start',active:a.fullName,bench:selected.slice(1).map(c=>c.fullName)});return new ResolvePromptAction(q.id,selected);}}
+   if(a){const selected=[a,...b.filter(c=>c!==a&&c.fullName===INK).slice(0,(v2?a.fullName:full(a))===INK?1:2)].slice(0,q.options.max);if(q.validate(selected,s)){audit.push({turn:s.turn,why:'malamar-start',active:a.fullName,bench:selected.slice(1).map(c=>c.fullName)});return new ResolvePromptAction(q.id,selected);}}
+  }
+  if(v2&&pending?.kind==='compress'&&q instanceof ChooseCardsPrompt&&q.cards===p.deck&&q.message===GameMessage.CHOOSE_CARD_TO_DISCARD){
+   pending=null;const fuel=cards(q.cards).filter(c=>c.name==='Psychic Energy').slice(0,Math.max(0,3-cards(p.discard).filter(c=>c.name==='Psychic Energy').length));
+   if(q.validate(fuel,s)){audit.push({turn:s.turn,why:'malamar-compressor-result',count:fuel.length});return new ResolvePromptAction(q.id,fuel);}
   }
   if(pending?.kind==='search'&&q instanceof ChooseCardsPrompt){
    if(q.cards===p.hand&&q.message===GameMessage.CHOOSE_CARD_TO_DISCARD&&pending.discard&&q.validate([pending.discard],s)){audit.push({turn:s.turn,why:'malamar-search-discard',card:pending.discard.fullName});return new ResolvePromptAction(q.id,[pending.discard]);}
@@ -108,10 +112,13 @@ function installMalamarRondo(ai,seat){
   const deploy=n=>free(p)>=0&&play(s,p,n,'malamar-deploy',tgt(SlotType.BENCH,free(p)));
   for(const r of rs.filter(r=>full(r.x)===INK)){const a=play(s,p,MAL,'malamar-evolve',r.t);if(a)return a;}
   if(engine<2){const a=deploy(INK);if(a)return a;if(!engine||s.turn<=5){const x=search(s,p,INK);if(x)return x;}}
-  if(s.turn>=3&&all.includes(INK)&&!get(p,MAL)&&!all.includes(MAL)){const a=search(s,p,MAL);if(a)return a;}
+  if(s.turn>=3&&all.includes(INK)&&!get(p,MAL)&&(v2?all.filter(n=>n===MAL).length<2:!all.includes(MAL))){const a=search(s,p,MAL);if(a)return a;}
   if(!all.includes(CLEF)&&free(p)>=0&&(all.includes(MEW)||rows(o).some(dragon))){const a=deploy(CLEF)||search(s,p,CLEF);if(a)return a;}
   if(!all.includes(MEW)&&free(p)>=0){const a=deploy(MEW)||search(s,p,MEW);if(a)return a;}
   if(all.filter(n=>n===MEW).length<2&&engine>=1&&free(p)>=0){const a=deploy(MEW);if(a)return a;}
+  if(v2&&all.includes(MAL)&&!p.cannotPlayItemCards&&cards(p.discard).filter(c=>c.name==='Psychic Energy').length<2){
+   const c=get(p,'Battle Compressor');if(c&&!tried.has(c)){tried.add(c);const a=play(s,p,'Battle Compressor','malamar-compressor');if(a){pending={kind:'compress'};return a;}}
+  }
   if(!all.includes(GIRA)&&free(p)>=0&&all.includes(MAL)&&!all.includes(CLEF)){const a=deploy(GIRA);if(a)return a;}
   // Use Valley only when needed and no active Temple suppression is being
   // sacrificed. Preserve Sky Field when its extra bench drives Rondo.
@@ -136,7 +143,12 @@ function installMalamarRondo(ai,seat){
    }
    if(top.missing===0&&!candidate.active&&s.turn>1){const a=emit(s,new RetreatAction(id,candidate.t.index),'malamar-pivot',{recipient:full(candidate.x)});if(a)return a;}
   }
-  if(support(s,p)&&cards(p.hand).length<=3){const a=play(s,p,"Lillie's Determination",'malamar-draw')||play(s,p,'Iono','malamar-draw');if(a)return a;}
+  if(support(s,p)&&cards(p.hand).length<=(v2?4:3)){const a=play(s,p,"Lillie's Determination",'malamar-draw')||play(s,p,'Iono','malamar-draw');if(a)return a;}
+  if(v2&&s.turn>1&&st(s)!=='Dimension Valley'&&st(s)!=='Temple of Sinnoh'&&p.stadiumPlayedTurn<s.turn&&!p.cannotPlayStadiumCards&&get(p,'Dimension Valley')){
+   const r=ranked.find(r=>r.active);if(r&&r.choices[0].missing===1&&attackCost(r.choices[0].attack,'Dimension Valley')<=pEnergy(r.x)){
+    const a=play(s,p,'Dimension Valley','malamar-valley-conversion');if(a)return a;
+   }
+  }
   if(s.turn>1){
    const r=ranked.find(r=>r.active);
    if(r){
