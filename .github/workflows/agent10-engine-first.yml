@@ -1,0 +1,49 @@
+name: Agent10 engine-first cross-list paired native
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent10-engine-first.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: diagnostic32, cohort: diagnostic, blocks: '32:1146239573 32:1642549835'}
+          - {group: diagnostic10, cohort: diagnostic, blocks: '10:2747618290'}
+          - {group: fresh10, cohort: fresh, blocks: '10:3298376101 10:1095038267'}
+          - {group: fresh32, cohort: fresh, blocks: '32:2820315761 32:713805419'}
+          - {group: control, cohort: control, blocks: '29:3876259121'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent31-goal-arven.test.cjs tests/agent10-aurora.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Paired native engine-first experiment
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+          COHORT: ${{ matrix.cohort }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent10-engine-first-panel.cjs "$rank" "$seed" "$COHORT" "artifacts/engine-first/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: engine-first-${{ matrix.group }}
+          path: artifacts/engine-first
+          retention-days: 30

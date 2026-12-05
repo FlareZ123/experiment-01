@@ -89,7 +89,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
   if(pin!==actualPin)throw new Error('Submodule does not match research gitlink');
   if(arms.some(a=>['fusionEcho','fusionEchoBase','fusionEchoV2'].includes(a))&&(!crossArchitecture||pressurePolicy||alignCandidateTo))throw Error('Fusion Echo requires cross-architecture mode without Shadow Rider policy or slot alignment');
   if(arms.includes('fangV16e')&&(!crossArchitecture||pressurePolicy||alignCandidateTo))throw Error('Fang requires explicit cross-architecture mode without Shadow Rider policy or slot alignment');
-  if(goalArven&&!['engine','engineRetreat'].includes(goalArven))throw Error('Unknown goal Arven mode');
+  if(goalArven&&!['engine','engineRetreat','engineFirst'].includes(goalArven))throw Error('Unknown goal Arven mode');
   if(championPilot&&(!['transfer','wall'].includes(championPilot)||rank!==1))throw Error('Champion pilot requires original rank 1 and valid mode');
   if(rank30Tactics&&rank!==30)throw Error('Rank30 tactics requires exact source rank 30');
   let rank26Native=null;
@@ -201,7 +201,7 @@ function runPanel({rank=6,seed=20261130,seat=0,maxActions=450,outDir='artifacts/
           if(thornsWallClock)thornsWallClockAudit=require('./agent31-thorns-wall-clock.cjs').installThornsWallClock(agents[seat],seat);
           if(costlessOpening)costlessOpeningAudit=require('./agent31-costless-opening.cjs').installCostlessOpening(agents[seat],seat);
           if(terminalGust)terminalGustAudit=require('./agent31-terminal-gust.cjs').installTerminalGust(agents[seat],seat);
-          if(goalArven)goalArvenAudit=require('./agent31-goal-arven.cjs').installGoalArven(agents[seat],seat,{retreatGuard:goalArven==='engineRetreat'});
+          if(goalArven)goalArvenAudit=require('./agent31-goal-arven.cjs').installGoalArven(agents[seat],seat,{retreatGuard:goalArven==='engineRetreat',prioritizeHost:goalArven==='engineFirst'});
           if(weaknessKit&&['fabaLoop','megatonFabaLoop','earlyDisrupt','earlyJelly','halaDensity','tagBridge','valleyBridge','valleyDensity','labLean','leanGlasses','leanHoopa','leanShake','leanSoda','leanShakeSoda','leanLetter','leanEnergySwitch','leanLetterSwitch','leanMewRondo','leanCapsule','leanMewCapsule','leanLady','leanKlara','leanLadyKlara','leanElixir','leanElixirSwitch','leanSwitchBoss','leanRapidash','leanJet','dawnZacian','dawnCresselia','dawnBoth','aurora'].includes(arm))weaknessKitAudit=require('./agent31-weakness-kit.cjs').installWeaknessKit(agents[seat],seat,{hoopa:arm==='leanHoopa',defended:weaknessKit==='defended'});
           if(openingConversion)openingConversionAudit=require('./agent31-opening-conversion.cjs').installOpeningConversion(agents[seat],seat);
           if(prizeClosure)prizeClosureAudit=require('./agent31-prize-closure.cjs').installPrizeClosure(agents[seat],seat,{seal:['seal','combined'].includes(prizeClosure),closure:['closure','combined'].includes(prizeClosure)});

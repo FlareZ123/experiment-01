@@ -33,6 +33,12 @@ function arvenGoal({turn,engineCount,hasV,hasMax,heldV,heldMax,heldFog,freeSlots
  }
  return null;
 }
+// A paid engine search beats speculative gust on a stranded opening.
+// Require the actor to hold the evolution payoff and have neither a host,
+// direct Fog access, a ready attack, nor a competing draw line.
+function earlyEngineFirstGoal({turn,engineCount,heldV,heldMax,heldFog,heldArven,heldDraw,itemsLive,supporterLive,freeSlots,activeAttackLegal,paidGustPlan,activeWall}){
+ return turn>=2&&turn<=4&&engineCount===0&&!heldV&&heldMax&&!heldFog&&heldArven&&!heldDraw&&itemsLive&&supporterLive&&freeSlots>0&&!activeAttackLegal&&!paidGustPlan&&!activeWall;
+}
 function safeSealDiscard(hand,{turn,usedVstar,opponentStadium,ownDraw,ownV}){
  if(turn>6||usedVstar)return [];
  const names=hand.map(c=>c.name);
@@ -49,7 +55,7 @@ function vetoPaidRetreat({active,activeEnergy,activeDamage,retreatFree,target,ta
  if(target===MAX)return targetEnergy<(stadium==='Dimension Valley'?2:3);
  return false;
 }
-function installGoalArven(ai,seat,{retreatGuard=false}={}){
+function installGoalArven(ai,seat,{retreatGuard=false,prioritizeHost=false}={}){
  const native=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
  const {PlayCardAction,PlayerType,SlotType}=native('game/store/actions/play-card-action');
  const {AttackAction,PassTurnAction,UseAbilityAction}=native('game/store/actions/game-actions');
@@ -203,6 +209,14 @@ function installGoalArven(ai,seat,{retreatGuard=false}={}){
   source=null;
   if(pending){pending=null;route=null;failed=true;}
   let a=root(s,p,o);
+  if(!a&&prioritizeHost&&earlyEngineFirstGoal({
+   turn:s.turn,engineCount:rows(p).filter(x=>[V,MAX].includes(full(x))).length,
+   heldV:!!hand(p,V),heldMax:!!hand(p,MAX),heldFog:!!hand(p,'Fog Crystal'),heldArven:!!hand(p,'Arven'),
+   heldDraw:!!(hand(p,"Lillie's Determination")||hand(p,'Iono')||hand(p,"Professor's Research")||hand(p,'N')||hand(p,'Marnie')),
+   itemsLive:!p.cannotPlayItemCards,supporterLive:p.supporterTurn<s.turn&&!p.cannotPlaySupporterCards,
+   freeSlots:free(s,p)>=0?1:0,activeAttackLegal:(pk(p.active)?.attacks??[]).some(x=>valid(s,new AttackAction(id,x.name))),
+   paidGustPlan:!!primePlan(s,p,o),activeWall:full(p.active)===WALL
+  }))a=play(s,p,'Arven','engine-first-arven');
   if(!a)a=old(s);
   if(retreatGuard&&a?.constructor.name==='RetreatAction'){
    const x=p.bench[a.benchIndex],stadium=st(s),r=pk(p.active)?.retreat?.length??99;
@@ -218,4 +232,4 @@ function installGoalArven(ai,seat,{retreatGuard=false}={}){
  };
  return audit;
 }
-module.exports={rondoBenchPlan,arvenGoal,safeSealDiscard,vetoPaidRetreat,installGoalArven};
+module.exports={rondoBenchPlan,arvenGoal,earlyEngineFirstGoal,safeSealDiscard,vetoPaidRetreat,installGoalArven};

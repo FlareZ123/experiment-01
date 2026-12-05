@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
-const {rondoBenchPlan,arvenGoal,safeSealDiscard,vetoPaidRetreat}=require('../simulation/twinleaf/2026-11/agent31-goal-arven.cjs');
+const {rondoBenchPlan,arvenGoal,earlyEngineFirstGoal,safeSealDiscard,vetoPaidRetreat}=require('../simulation/twinleaf/2026-11/agent31-goal-arven.cjs');
 const V='Shadow Rider Calyrex V CRE',C="Lillie's Clefairy ex JTG",L='Tapu Lele-GX GRI';
 test('Arven goals prioritize paid prize conversion then missing host/evolution',()=>{
  const b={turn:2,engineCount:0,heldV:false,heldMax:true,heldFog:false,freeSlots:1,itemsLive:true};
@@ -32,4 +32,12 @@ test('do not burn last Clefairy energy pivoting to unfunded multiprize while dra
  assert.equal(vetoPaidRetreat({...x,dragonReady:true}),false);
  assert.equal(vetoPaidRetreat({...x,targetEnergy:2}),false);
  assert.equal(vetoPaidRetreat({...x,retreatFree:true}),false);
+});
+
+test('proactive Arven only preempts speculative gust when the held evolution lacks its host',()=>{
+ const b={turn:2,engineCount:0,heldV:false,heldMax:true,heldFog:false,heldArven:true,heldDraw:false,itemsLive:true,supporterLive:true,freeSlots:1,activeAttackLegal:false,paidGustPlan:false,activeWall:false};
+ assert.equal(earlyEngineFirstGoal(b),true);
+ assert.equal(earlyEngineFirstGoal({...b,turn:4}),true);
+ for(const x of [{turn:1},{turn:5},{engineCount:1},{heldV:true},{heldMax:false},{heldFog:true},{heldArven:false},{heldDraw:true},{itemsLive:false},{supporterLive:false},{freeSlots:0},{activeAttackLegal:true},{paidGustPlan:true},{activeWall:true}])
+  assert.equal(earlyEngineFirstGoal({...b,...x}),false,JSON.stringify(x));
 });
