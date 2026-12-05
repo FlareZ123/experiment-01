@@ -17,8 +17,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
+      - run: git submodule update --init --depth=1 vendor/twinleaf
       - uses: actions/setup-node@v4
         with:
           node-version: '20.19.0'
@@ -26,8 +25,10 @@ jobs:
           cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
       - run: node --test tests/2026-12/agent45-hand-block.test.cjs
       - working-directory: vendor/twinleaf/ptcg-server
-        run: npm ci && npm run compile
+        run: npm ci --no-audit --no-fund && npm run compile
       - run: node simulation/twinleaf/2026-11/agent45-hand-block-panel.cjs ${{ matrix.rank }} artifacts/hand-block
+      - run: cat artifacts/hand-block/hand-block-summary.json
+        if: always()
       - uses: actions/upload-artifact@v4
         if: always()
         with:
