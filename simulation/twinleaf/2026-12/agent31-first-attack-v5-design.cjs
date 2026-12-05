@@ -19,7 +19,6 @@ function expected(){
 }
 function key(r){return [r.cohort,r.rank,r.seed,r.seat,r.arm,r.mode].join(':');}
 function options(cohort,rank,seed,seat,arm,mode,outDir){
-  const source=cohort==='control'?'thorns-v4':'v5';
   if(!seeds[cohort]?.[rank]?.includes(seed)||![0,1].includes(seat)||
      !ARMS.includes(arm)||!MODES.includes(mode))
     throw Error('unregistered first-attack v5 cell');
@@ -31,7 +30,7 @@ function options(cohort,rank,seed,seat,arm,mode,outDir){
     energyPromptRepair:true,maxActions:950,outDir,
     captureTrace:true,quiet:true,firstAttackDenial:mode==='on'
   };
-  return control?common:{
+  return {
     ...common,pressurePolicy:'v15',connectorV16:true,
     regidragoTempoV17:true,regidragoTempoV19:true,
     wallRecursionV18:true,wallEscapeV20:true,wallFirstV23:true,
