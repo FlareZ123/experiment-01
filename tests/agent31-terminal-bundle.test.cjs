@@ -1,0 +1,10 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {routes}=require('../simulation/twinleaf/2026-11/agent31-terminal-bundle.cjs');
+const a={name:'Shadow Rider Calyrex VMAX CRE',active:false,index:0,energy:2};
+const t={name:'Regidrago VSTAR',active:false,index:1,remaining:280,dragon:true};
+const x={left:2,attackers:[a],targets:[t],manual:true,fieldP:5,benchCount:6,stadium:'',held:['Guzma','Prime Catcher'],discard:[],support:true,items:true,freeRetreat:false,fairy:true,globalBlocked:false};
+test('manual plus two-sided gust terminal is reachable without retreat',()=>{const p=routes(x);assert.equal(p[0].missing,1);assert.equal(p[0].n,'Prime Catcher');assert.ok(p[0].lower>=280);assert.equal(routes({...x,manual:false}).length,0);});
+test('recovery can fetch Guzma but not Boss when bench attacker cannot retreat',()=>{const p=routes({...x,held:['VS Seeker'],discard:['Guzma',"Boss's Orders"]});assert.equal(p.length,1);assert.equal(p[0].n,'Guzma');});
+test('no target with damage prevention, inadequate prizes, suppressed fairy or HP beyond bound',()=>{for(const y of [{left:3},{fairy:false},{targets:[{...t,blocked:true}]},{targets:[{...t,noWeakness:true}]},{globalBlocked:true},{stadium:'Unknown Stadium'}])assert.equal(routes({...x,...y}).length,0);});
+test('direct winning attack prioritized and free pivot only',()=>{const b={...a,active:true,energy:3};const q={...t,active:true};assert.equal(routes({...x,attackers:[b,a],targets:[q,t]})[0].kind,'direct');assert.equal(routes({...x,targets:[q],freeRetreat:false}).length,0);assert.equal(routes({...x,targets:[q],freeRetreat:true})[0].kind,'retreat');});

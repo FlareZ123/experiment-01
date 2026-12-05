@@ -1,0 +1,66 @@
+name: Agent31 terminal bundle paired closure
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-terminal-bundle-panel.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - group: 1
+            blocks: '10:2540497638 21:1674519937 30:4089605306 32:808542236'
+          - group: 2
+            blocks: '10:492352861 21:3921342456 30:2041460529 32:3055364755'
+          - group: 3
+            blocks: '1:42055641 2:42055642 21:42055643 30:42055644'
+          - group: 4
+            blocks: '10:42055645 22:42055646 30:42055647 32:42055648'
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/agent31-terminal-bundle.test.cjs
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native fresh paired blocks
+        run: |
+          for block in ${{ matrix.blocks }}; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-12/agent31-terminal-bundle-panel.cjs "$rank" "$seed" "artifacts/terminal-bundle/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: terminal-bundle-${{ matrix.group }}
+          path: artifacts/terminal-bundle/**/summary.json
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: panel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: terminal-bundle-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-terminal-bundle-report.cjs collected terminal-bundle-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: terminal-bundle-readout
+          path: terminal-bundle-readout.json
+          retention-days: 30
