@@ -1,0 +1,35 @@
+name: Agent31 recover completed Brigette panels
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-brigette-recover.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - kind: field
+            run: '47550254943'
+          - kind: role
+            run: '47551286789'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ matrix.run }}
+          pattern: brigette-${{ matrix.kind }}-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-brigette-${{ matrix.kind }}-report.cjs collected readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovered-brigette-${{ matrix.kind }}
+          path: readout.json
+          retention-days: 30

@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const [dir,out]=process.argv.slice(2),rows=[];
-function walk(p){for(const e of fs.readdirSync(p,{withFileTypes:true})){const f=path.join(p,e.name);if(e.isDirectory())walk(f);else if(e.name==='summary.json')rows.push(...JSON.parse(fs.readFileSync(f)));}}
+function walk(p){for(const e of fs.readdirSync(p,{withFileTypes:true})){const f=path.join(p,e.name);if(e.isDirectory())walk(f);else if(e.name==='summary.json'){const value=JSON.parse(fs.readFileSync(f));if(Array.isArray(value)&&value.every(r=>r&&Number.isInteger(r.rank)&&Number.isInteger(r.seed)&&Number.isInteger(r.seat)&&typeof r.arm==='string'))rows.push(...value);};}}
 walk(dir);
 const status=r=>!r.finished?'unresolved':r.winner===r.seat?'win':r.winner===1-r.seat?'loss':'other';
 const keys=new Set(),ranks={},totals={},pairs={};
