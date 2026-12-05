@@ -1,0 +1,6558 @@
+{
+  "sourceRun": "47555634852",
+  "rows": [
+    {
+      "cohort": "fresh",
+      "rank": 32,
+      "seed": 206346939,
+      "seat": 0,
+      "arm": "labLean",
+      "finished": true,
+      "status": "win",
+      "winner": 0,
+      "firstTurnSlot": 1,
+      "terminal": "board-out",
+      "turns": 8,
+      "actions": 106,
+      "error": null,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 0
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        2,
+        4
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 2,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 4,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 6,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            4,
+            6
+          ],
+          "prizeCountAfter": [
+            4,
+            6
+          ]
+        },
+        {
+          "turn": 8,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            4,
+            4
+          ],
+          "prizeCountAfter": [
+            4,
+            4
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 5,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            4,
+            6
+          ],
+          "prizeCountAfter": [
+            4,
+            6
+          ]
+        },
+        {
+          "turn": 7,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            4,
+            6
+          ],
+          "prizeCountAfter": [
+            4,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "fresh",
+      "rank": 32,
+      "seed": 206346939,
+      "seat": 0,
+      "arm": "articunoBridge",
+      "finished": true,
+      "status": "win",
+      "winner": 0,
+      "firstTurnSlot": 1,
+      "terminal": "prizes",
+      "turns": 14,
+      "actions": 170,
+      "error": null,
+      "deckHashes": [
+        "3bedc4637f2f7dbb45b674e0444505f305a16f1619c540d32d20c48df95c3e60",
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 4
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        0,
+        4
+      ],
+      "traceComplete": true,
+      "articunoAudit": [
+        {
+          "turn": 2,
+          "why": "cruel-charge-confirm",
+          "count": 1
+        },
+        {
+          "turn": 2,
+          "why": "cruel-charge-choice",
+          "count": 1
+        },
+        {
+          "turn": 10,
+          "why": "bird-manual",
+          "card": "Psychic Energy CRE"
+        },
+        {
+          "turn": 10,
+          "why": "bird-pivot"
+        },
+        {
+          "turn": 10,
+          "why": "psylaser-attack",
+          "target": "Regidrago VSTAR",
+          "projected": 120
+        },
+        {
+          "turn": 10,
+          "why": "psylaser-target",
+          "name": "Regidrago VSTAR",
+          "active": true,
+          "damage": 120
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 2,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 4,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 6,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            4,
+            6
+          ],
+          "prizeCountAfter": [
+            4,
+            6
+          ]
+        },
+        {
+          "turn": 10,
+          "seat": 0,
+          "activePokemon": "Galarian Articuno",
+          "attack": "Psylaser",
+          "prizeCountBefore": [
+            4,
+            4
+          ],
+          "prizeCountAfter": [
+            4,
+            4
+          ]
+        },
+        {
+          "turn": 12,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            2,
+            4
+          ],
+          "prizeCountAfter": [
+            2,
+            4
+          ]
+        },
+        {
+          "turn": 14,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            2,
+            4
+          ],
+          "prizeCountAfter": [
+            2,
+            4
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 5,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            4,
+            6
+          ],
+          "prizeCountAfter": [
+            4,
+            6
+          ]
+        },
+        {
+          "turn": 7,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            4,
+            6
+          ],
+          "prizeCountAfter": [
+            4,
+            6
+          ]
+        },
+        {
+          "turn": 9,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            4,
+            4
+          ],
+          "prizeCountAfter": [
+            4,
+            4
+          ]
+        },
+        {
+          "turn": 11,
+          "seat": 1,
+          "activePokemon": "Regidrago V",
+          "attack": "Celestial Roar",
+          "prizeCountBefore": [
+            2,
+            4
+          ],
+          "prizeCountAfter": [
+            2,
+            4
+          ]
+        },
+        {
+          "turn": 13,
+          "seat": 1,
+          "activePokemon": "Regidrago V",
+          "attack": "Dragon Laser",
+          "prizeCountBefore": [
+            2,
+            4
+          ],
+          "prizeCountAfter": [
+            2,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "fresh",
+      "rank": 32,
+      "seed": 206346939,
+      "seat": 1,
+      "arm": "labLean",
+      "finished": true,
+      "status": "win",
+      "winner": 1,
+      "firstTurnSlot": 1,
+      "terminal": "prizes",
+      "turns": 17,
+      "actions": 180,
+      "error": null,
+      "deckHashes": [
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 0
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        1,
+        0
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 5,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            5
+          ],
+          "prizeCountAfter": [
+            6,
+            5
+          ]
+        },
+        {
+          "turn": 7,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            5
+          ],
+          "prizeCountAfter": [
+            6,
+            5
+          ]
+        },
+        {
+          "turn": 9,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            3
+          ],
+          "prizeCountAfter": [
+            6,
+            3
+          ]
+        },
+        {
+          "turn": 13,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            1,
+            3
+          ],
+          "prizeCountAfter": [
+            1,
+            3
+          ]
+        },
+        {
+          "turn": 15,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            1,
+            1
+          ],
+          "prizeCountAfter": [
+            1,
+            1
+          ]
+        },
+        {
+          "turn": 17,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            1,
+            1
+          ],
+          "prizeCountAfter": [
+            1,
+            1
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "seat": 0,
+          "activePokemon": "Budew",
+          "attack": "Itchy Pollen",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 10,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            6,
+            3
+          ],
+          "prizeCountAfter": [
+            6,
+            3
+          ]
+        },
+        {
+          "turn": 12,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            4,
+            3
+          ],
+          "prizeCountAfter": [
+            4,
+            3
+          ]
+        },
+        {
+          "turn": 16,
+          "seat": 0,
+          "activePokemon": "Regidrago V",
+          "attack": "Dragon Laser",
+          "prizeCountBefore": [
+            1,
+            1
+          ],
+          "prizeCountAfter": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "fresh",
+      "rank": 32,
+      "seed": 206346939,
+      "seat": 1,
+      "arm": "articunoBridge",
+      "finished": true,
+      "status": "win",
+      "winner": 1,
+      "firstTurnSlot": 1,
+      "terminal": "prizes",
+      "turns": 17,
+      "actions": 180,
+      "error": null,
+      "deckHashes": [
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246",
+        "3bedc4637f2f7dbb45b674e0444505f305a16f1619c540d32d20c48df95c3e60"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 4
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        1,
+        0
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 5,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            5
+          ],
+          "prizeCountAfter": [
+            6,
+            5
+          ]
+        },
+        {
+          "turn": 7,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            5
+          ],
+          "prizeCountAfter": [
+            6,
+            5
+          ]
+        },
+        {
+          "turn": 9,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            3
+          ],
+          "prizeCountAfter": [
+            6,
+            3
+          ]
+        },
+        {
+          "turn": 13,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            1,
+            3
+          ],
+          "prizeCountAfter": [
+            1,
+            3
+          ]
+        },
+        {
+          "turn": 15,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            1,
+            1
+          ],
+          "prizeCountAfter": [
+            1,
+            1
+          ]
+        },
+        {
+          "turn": 17,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            1,
+            1
+          ],
+          "prizeCountAfter": [
+            1,
+            1
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "seat": 0,
+          "activePokemon": "Budew",
+          "attack": "Itchy Pollen",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 10,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            6,
+            3
+          ],
+          "prizeCountAfter": [
+            6,
+            3
+          ]
+        },
+        {
+          "turn": 12,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            4,
+            3
+          ],
+          "prizeCountAfter": [
+            4,
+            3
+          ]
+        },
+        {
+          "turn": 16,
+          "seat": 0,
+          "activePokemon": "Regidrago V",
+          "attack": "Dragon Laser",
+          "prizeCountBefore": [
+            1,
+            1
+          ],
+          "prizeCountAfter": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "fresh",
+      "rank": 21,
+      "seed": 3429540111,
+      "seat": 0,
+      "arm": "labLean",
+      "finished": true,
+      "status": "win",
+      "winner": 0,
+      "firstTurnSlot": 0,
+      "terminal": "prizes-and-board-out",
+      "turns": 9,
+      "actions": 117,
+      "error": null,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 0
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        0,
+        6
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 5,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            4,
+            6
+          ],
+          "prizeCountAfter": [
+            4,
+            6
+          ]
+        },
+        {
+          "turn": 7,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            4,
+            6
+          ],
+          "prizeCountAfter": [
+            4,
+            6
+          ]
+        },
+        {
+          "turn": 9,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            2,
+            6
+          ],
+          "prizeCountAfter": [
+            2,
+            6
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "seat": 1,
+          "activePokemon": "Regidrago V",
+          "attack": "Celestial Roar",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "fresh",
+      "rank": 21,
+      "seed": 3429540111,
+      "seat": 0,
+      "arm": "articunoBridge",
+      "finished": true,
+      "status": "win",
+      "winner": 0,
+      "firstTurnSlot": 0,
+      "terminal": "prizes",
+      "turns": 17,
+      "actions": 189,
+      "error": null,
+      "deckHashes": [
+        "3bedc4637f2f7dbb45b674e0444505f305a16f1619c540d32d20c48df95c3e60",
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 4
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        0,
+        4
+      ],
+      "traceComplete": true,
+      "articunoAudit": [
+        {
+          "turn": 1,
+          "why": "cruel-charge-confirm",
+          "count": 1
+        },
+        {
+          "turn": 1,
+          "why": "cruel-charge-choice",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex V",
+          "attack": "Shadow Mist",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 5,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex V",
+          "attack": "Shadow Mist",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 7,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex V",
+          "attack": "Shadow Mist",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 9,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            4
+          ],
+          "prizeCountAfter": [
+            6,
+            4
+          ]
+        },
+        {
+          "turn": 11,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            4,
+            4
+          ],
+          "prizeCountAfter": [
+            4,
+            4
+          ]
+        },
+        {
+          "turn": 13,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            2,
+            4
+          ],
+          "prizeCountAfter": [
+            2,
+            4
+          ]
+        },
+        {
+          "turn": 15,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            2,
+            4
+          ],
+          "prizeCountAfter": [
+            2,
+            4
+          ]
+        },
+        {
+          "turn": 17,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            2,
+            4
+          ],
+          "prizeCountAfter": [
+            2,
+            4
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "seat": 1,
+          "activePokemon": "Regidrago V",
+          "attack": "Celestial Roar",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 4,
+          "seat": 1,
+          "activePokemon": "Regidrago V",
+          "attack": "Celestial Roar",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 6,
+          "seat": 1,
+          "activePokemon": "Regidrago V",
+          "attack": "Dragon Laser",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 8,
+          "seat": 1,
+          "activePokemon": "Regidrago V",
+          "attack": "Dragon Laser",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 10,
+          "seat": 1,
+          "activePokemon": "Regidrago V",
+          "attack": "Celestial Roar",
+          "prizeCountBefore": [
+            4,
+            4
+          ],
+          "prizeCountAfter": [
+            4,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "fresh",
+      "rank": 21,
+      "seed": 3429540111,
+      "seat": 1,
+      "arm": "labLean",
+      "finished": true,
+      "status": "win",
+      "winner": 1,
+      "firstTurnSlot": 0,
+      "terminal": "prizes",
+      "turns": 10,
+      "actions": 141,
+      "error": null,
+      "deckHashes": [
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 0
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        6,
+        0
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 6,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            4
+          ],
+          "prizeCountAfter": [
+            6,
+            4
+          ]
+        },
+        {
+          "turn": 8,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            2
+          ],
+          "prizeCountAfter": [
+            6,
+            2
+          ]
+        },
+        {
+          "turn": 10,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            2
+          ],
+          "prizeCountAfter": [
+            6,
+            2
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "seat": 0,
+          "activePokemon": "Regidrago V",
+          "attack": "Celestial Roar",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 5,
+          "seat": 0,
+          "activePokemon": "Regidrago V",
+          "attack": "Celestial Roar",
+          "prizeCountBefore": [
+            6,
+            4
+          ],
+          "prizeCountAfter": [
+            6,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "fresh",
+      "rank": 21,
+      "seed": 3429540111,
+      "seat": 1,
+      "arm": "articunoBridge",
+      "finished": true,
+      "status": "win",
+      "winner": 1,
+      "firstTurnSlot": 0,
+      "terminal": "prizes",
+      "turns": 18,
+      "actions": 163,
+      "error": null,
+      "deckHashes": [
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6",
+        "3bedc4637f2f7dbb45b674e0444505f305a16f1619c540d32d20c48df95c3e60"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 4
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        5,
+        0
+      ],
+      "traceComplete": true,
+      "articunoAudit": [
+        {
+          "turn": 2,
+          "why": "cruel-charge-confirm",
+          "count": 1
+        },
+        {
+          "turn": 2,
+          "why": "cruel-charge-choice",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 6,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            5,
+            6
+          ],
+          "prizeCountAfter": [
+            5,
+            6
+          ]
+        },
+        {
+          "turn": 8,
+          "seat": 1,
+          "activePokemon": "Tapu Lele-GX",
+          "attack": "Tapu Cure-GX",
+          "prizeCountBefore": [
+            5,
+            4
+          ],
+          "prizeCountAfter": [
+            5,
+            4
+          ]
+        },
+        {
+          "turn": 16,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            5,
+            4
+          ],
+          "prizeCountAfter": [
+            5,
+            4
+          ]
+        },
+        {
+          "turn": 18,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            5,
+            2
+          ],
+          "prizeCountAfter": [
+            5,
+            2
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "seat": 0,
+          "activePokemon": "Regidrago V",
+          "attack": "Celestial Roar",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 5,
+          "seat": 0,
+          "activePokemon": "Regidrago V",
+          "attack": "Dragon Laser",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 17,
+          "seat": 0,
+          "activePokemon": "Regidrago V",
+          "attack": "Celestial Roar",
+          "prizeCountBefore": [
+            5,
+            2
+          ],
+          "prizeCountAfter": [
+            5,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "fresh",
+      "rank": 32,
+      "seed": 1246077497,
+      "seat": 0,
+      "arm": "labLean",
+      "finished": true,
+      "status": "win",
+      "winner": 0,
+      "firstTurnSlot": 1,
+      "terminal": "prizes",
+      "turns": 10,
+      "actions": 154,
+      "error": null,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 0
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        0,
+        4
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 6,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            4,
+            6
+          ],
+          "prizeCountAfter": [
+            4,
+            6
+          ]
+        },
+        {
+          "turn": 8,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex V",
+          "attack": "Shadow Mist",
+          "prizeCountBefore": [
+            2,
+            4
+          ],
+          "prizeCountAfter": [
+            2,
+            4
+          ]
+        },
+        {
+          "turn": 10,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            2,
+            4
+          ],
+          "prizeCountAfter": [
+            2,
+            4
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "seat": 1,
+          "activePokemon": "Regidrago V",
+          "attack": "Dragon Laser",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 7,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            2,
+            6
+          ],
+          "prizeCountAfter": [
+            2,
+            6
+          ]
+        },
+        {
+          "turn": 9,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            2,
+            4
+          ],
+          "prizeCountAfter": [
+            2,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "fresh",
+      "rank": 32,
+      "seed": 1246077497,
+      "seat": 0,
+      "arm": "articunoBridge",
+      "finished": true,
+      "status": "win",
+      "winner": 0,
+      "firstTurnSlot": 1,
+      "terminal": "prizes",
+      "turns": 12,
+      "actions": 169,
+      "error": null,
+      "deckHashes": [
+        "3bedc4637f2f7dbb45b674e0444505f305a16f1619c540d32d20c48df95c3e60",
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 4
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        0,
+        4
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 6,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            4,
+            6
+          ],
+          "prizeCountAfter": [
+            4,
+            6
+          ]
+        },
+        {
+          "turn": 8,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            4,
+            4
+          ],
+          "prizeCountAfter": [
+            4,
+            4
+          ]
+        },
+        {
+          "turn": 10,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            2,
+            4
+          ],
+          "prizeCountAfter": [
+            2,
+            4
+          ]
+        },
+        {
+          "turn": 12,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            2,
+            4
+          ],
+          "prizeCountAfter": [
+            2,
+            4
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "seat": 1,
+          "activePokemon": "Regidrago V",
+          "attack": "Dragon Laser",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 7,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            4,
+            6
+          ],
+          "prizeCountAfter": [
+            4,
+            6
+          ]
+        },
+        {
+          "turn": 9,
+          "seat": 1,
+          "activePokemon": "Regidrago V",
+          "attack": "Celestial Roar",
+          "prizeCountBefore": [
+            2,
+            4
+          ],
+          "prizeCountAfter": [
+            2,
+            4
+          ]
+        },
+        {
+          "turn": 11,
+          "seat": 1,
+          "activePokemon": "Regidrago V",
+          "attack": "Dragon Laser",
+          "prizeCountBefore": [
+            2,
+            4
+          ],
+          "prizeCountAfter": [
+            2,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "fresh",
+      "rank": 32,
+      "seed": 1246077497,
+      "seat": 1,
+      "arm": "labLean",
+      "finished": true,
+      "status": "loss",
+      "winner": 0,
+      "firstTurnSlot": 1,
+      "terminal": "prizes",
+      "turns": 13,
+      "actions": 127,
+      "error": null,
+      "deckHashes": [
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 0
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        0,
+        4
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 5,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 8,
+          "seat": 1,
+          "activePokemon": "Shadow Rider Calyrex V",
+          "attack": "Shadow Mist",
+          "prizeCountBefore": [
+            4,
+            4
+          ],
+          "prizeCountAfter": [
+            4,
+            4
+          ]
+        },
+        {
+          "turn": 10,
+          "seat": 1,
+          "activePokemon": "Shadow Rider Calyrex V",
+          "attack": "Shadow Mist",
+          "prizeCountBefore": [
+            2,
+            4
+          ],
+          "prizeCountAfter": [
+            2,
+            4
+          ]
+        },
+        {
+          "turn": 12,
+          "seat": 1,
+          "activePokemon": "Shadow Rider Calyrex V",
+          "attack": "Shadow Mist",
+          "prizeCountBefore": [
+            2,
+            4
+          ],
+          "prizeCountAfter": [
+            2,
+            4
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 4,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 6,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            6,
+            4
+          ],
+          "prizeCountAfter": [
+            6,
+            4
+          ]
+        },
+        {
+          "turn": 7,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            4,
+            4
+          ],
+          "prizeCountAfter": [
+            4,
+            4
+          ]
+        },
+        {
+          "turn": 9,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            4,
+            4
+          ],
+          "prizeCountAfter": [
+            4,
+            4
+          ]
+        },
+        {
+          "turn": 11,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            2,
+            4
+          ],
+          "prizeCountAfter": [
+            2,
+            4
+          ]
+        },
+        {
+          "turn": 13,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            2,
+            4
+          ],
+          "prizeCountAfter": [
+            2,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "fresh",
+      "rank": 32,
+      "seed": 1246077497,
+      "seat": 1,
+      "arm": "articunoBridge",
+      "finished": true,
+      "status": "win",
+      "winner": 1,
+      "firstTurnSlot": 1,
+      "terminal": "board-out",
+      "turns": 9,
+      "actions": 141,
+      "error": null,
+      "deckHashes": [
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246",
+        "3bedc4637f2f7dbb45b674e0444505f305a16f1619c540d32d20c48df95c3e60"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 4
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        6,
+        2
+      ],
+      "traceComplete": true,
+      "articunoAudit": [
+        {
+          "turn": 1,
+          "why": "bird-bank-energy",
+          "card": "Galarian Articuno EVS"
+        },
+        {
+          "turn": 1,
+          "why": "cruel-charge-confirm",
+          "count": 2
+        },
+        {
+          "turn": 1,
+          "why": "cruel-charge-choice",
+          "count": 2
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "seat": 1,
+          "activePokemon": "Shadow Rider Calyrex V",
+          "attack": "Shadow Mist",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 5,
+          "seat": 1,
+          "activePokemon": "Shadow Rider Calyrex V",
+          "attack": "Shadow Mist",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 7,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 9,
+          "seat": 1,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            6,
+            4
+          ],
+          "prizeCountAfter": [
+            6,
+            4
+          ]
+        }
+      ],
+      "opponentAttacks": []
+    },
+    {
+      "cohort": "fresh",
+      "rank": 10,
+      "seed": 2058807412,
+      "seat": 0,
+      "arm": "labLean",
+      "finished": true,
+      "status": "win",
+      "winner": 0,
+      "firstTurnSlot": 1,
+      "terminal": "prizes",
+      "turns": 12,
+      "actions": 188,
+      "error": null,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 0
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        0,
+        1
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            6,
+            4
+          ],
+          "prizeCountAfter": [
+            6,
+            4
+          ]
+        },
+        {
+          "turn": 6,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            5,
+            4
+          ],
+          "prizeCountAfter": [
+            5,
+            4
+          ]
+        },
+        {
+          "turn": 8,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            5,
+            1
+          ],
+          "prizeCountAfter": [
+            5,
+            1
+          ]
+        },
+        {
+          "turn": 10,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            3,
+            1
+          ],
+          "prizeCountAfter": [
+            3,
+            1
+          ]
+        },
+        {
+          "turn": 12,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            1,
+            1
+          ],
+          "prizeCountAfter": [
+            1,
+            1
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 5,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            5,
+            4
+          ],
+          "prizeCountAfter": [
+            5,
+            4
+          ]
+        },
+        {
+          "turn": 7,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            5,
+            4
+          ],
+          "prizeCountAfter": [
+            5,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "fresh",
+      "rank": 10,
+      "seed": 2058807412,
+      "seat": 0,
+      "arm": "articunoBridge",
+      "finished": true,
+      "status": "win",
+      "winner": 0,
+      "firstTurnSlot": 1,
+      "terminal": "prizes",
+      "turns": 12,
+      "actions": 187,
+      "error": null,
+      "deckHashes": [
+        "3bedc4637f2f7dbb45b674e0444505f305a16f1619c540d32d20c48df95c3e60",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 4
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        0,
+        3
+      ],
+      "traceComplete": true,
+      "articunoAudit": [
+        {
+          "turn": 6,
+          "why": "cruel-charge-confirm",
+          "count": 0
+        },
+        {
+          "turn": 6,
+          "why": "cruel-charge-confirm",
+          "count": 0
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            5
+          ],
+          "prizeCountAfter": [
+            6,
+            5
+          ]
+        },
+        {
+          "turn": 6,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            6,
+            3
+          ],
+          "prizeCountAfter": [
+            6,
+            3
+          ]
+        },
+        {
+          "turn": 8,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            4,
+            3
+          ],
+          "prizeCountAfter": [
+            4,
+            3
+          ]
+        },
+        {
+          "turn": 10,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            3,
+            3
+          ],
+          "prizeCountAfter": [
+            3,
+            3
+          ]
+        },
+        {
+          "turn": 12,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            2,
+            3
+          ],
+          "prizeCountAfter": [
+            2,
+            3
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 5,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            6,
+            5
+          ],
+          "prizeCountAfter": [
+            6,
+            5
+          ]
+        },
+        {
+          "turn": 7,
+          "seat": 1,
+          "activePokemon": "Budew",
+          "attack": "Itchy Pollen",
+          "prizeCountBefore": [
+            4,
+            3
+          ],
+          "prizeCountAfter": [
+            4,
+            3
+          ]
+        },
+        {
+          "turn": 9,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            3,
+            3
+          ],
+          "prizeCountAfter": [
+            3,
+            3
+          ]
+        },
+        {
+          "turn": 11,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            2,
+            3
+          ],
+          "prizeCountAfter": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "fresh",
+      "rank": 10,
+      "seed": 2058807412,
+      "seat": 1,
+      "arm": "labLean",
+      "finished": true,
+      "status": "win",
+      "winner": 1,
+      "firstTurnSlot": 1,
+      "terminal": "prizes",
+      "turns": 12,
+      "actions": 189,
+      "error": null,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 0
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        5,
+        0
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 6,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            5,
+            6
+          ],
+          "prizeCountAfter": [
+            5,
+            6
+          ]
+        },
+        {
+          "turn": 8,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            5,
+            4
+          ],
+          "prizeCountAfter": [
+            5,
+            4
+          ]
+        },
+        {
+          "turn": 10,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            5,
+            3
+          ],
+          "prizeCountAfter": [
+            5,
+            3
+          ]
+        },
+        {
+          "turn": 12,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            5,
+            1
+          ],
+          "prizeCountAfter": [
+            5,
+            1
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "seat": 0,
+          "activePokemon": "Regidrago V",
+          "attack": "Celestial Roar",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 4,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 5,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 7,
+          "seat": 0,
+          "activePokemon": "Budew",
+          "attack": "Itchy Pollen",
+          "prizeCountBefore": [
+            5,
+            4
+          ],
+          "prizeCountAfter": [
+            5,
+            4
+          ]
+        },
+        {
+          "turn": 9,
+          "seat": 0,
+          "activePokemon": "Budew",
+          "attack": "Itchy Pollen",
+          "prizeCountBefore": [
+            5,
+            3
+          ],
+          "prizeCountAfter": [
+            5,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "fresh",
+      "rank": 10,
+      "seed": 2058807412,
+      "seat": 1,
+      "arm": "articunoBridge",
+      "finished": true,
+      "status": "win",
+      "winner": 1,
+      "firstTurnSlot": 1,
+      "terminal": "prizes",
+      "turns": 14,
+      "actions": 194,
+      "error": null,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "3bedc4637f2f7dbb45b674e0444505f305a16f1619c540d32d20c48df95c3e60"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 4
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        2,
+        0
+      ],
+      "traceComplete": true,
+      "articunoAudit": [
+        {
+          "turn": 10,
+          "why": "cruel-charge-confirm",
+          "count": 0
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 6,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            5,
+            6
+          ],
+          "prizeCountAfter": [
+            5,
+            6
+          ]
+        },
+        {
+          "turn": 8,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            5,
+            4
+          ],
+          "prizeCountAfter": [
+            5,
+            4
+          ]
+        },
+        {
+          "turn": 10,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            5,
+            3
+          ],
+          "prizeCountAfter": [
+            5,
+            3
+          ]
+        },
+        {
+          "turn": 12,
+          "seat": 1,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            3,
+            2
+          ],
+          "prizeCountAfter": [
+            3,
+            2
+          ]
+        },
+        {
+          "turn": 14,
+          "seat": 1,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            2,
+            2
+          ],
+          "prizeCountAfter": [
+            2,
+            2
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "seat": 0,
+          "activePokemon": "Regidrago V",
+          "attack": "Celestial Roar",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 4,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 5,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 7,
+          "seat": 0,
+          "activePokemon": "Budew",
+          "attack": "Itchy Pollen",
+          "prizeCountBefore": [
+            5,
+            4
+          ],
+          "prizeCountAfter": [
+            5,
+            4
+          ]
+        },
+        {
+          "turn": 9,
+          "seat": 0,
+          "activePokemon": "Budew",
+          "attack": "Itchy Pollen",
+          "prizeCountBefore": [
+            5,
+            3
+          ],
+          "prizeCountAfter": [
+            5,
+            3
+          ]
+        },
+        {
+          "turn": 11,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            5,
+            2
+          ],
+          "prizeCountAfter": [
+            5,
+            2
+          ]
+        },
+        {
+          "turn": 13,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            3,
+            2
+          ],
+          "prizeCountAfter": [
+            3,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "fresh",
+      "rank": 10,
+      "seed": 3134459185,
+      "seat": 0,
+      "arm": "labLean",
+      "finished": true,
+      "status": "win",
+      "winner": 0,
+      "firstTurnSlot": 1,
+      "terminal": "prizes",
+      "turns": 8,
+      "actions": 104,
+      "error": null,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 0
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        0,
+        6
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 6,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            4,
+            6
+          ],
+          "prizeCountAfter": [
+            4,
+            6
+          ]
+        },
+        {
+          "turn": 8,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            2,
+            6
+          ],
+          "prizeCountAfter": [
+            2,
+            6
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 7,
+          "seat": 1,
+          "activePokemon": "Regidrago V",
+          "attack": "Dragon Laser",
+          "prizeCountBefore": [
+            2,
+            6
+          ],
+          "prizeCountAfter": [
+            2,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "fresh",
+      "rank": 10,
+      "seed": 3134459185,
+      "seat": 0,
+      "arm": "articunoBridge",
+      "finished": true,
+      "status": "win",
+      "winner": 0,
+      "firstTurnSlot": 1,
+      "terminal": "prizes",
+      "turns": 8,
+      "actions": 104,
+      "error": null,
+      "deckHashes": [
+        "3bedc4637f2f7dbb45b674e0444505f305a16f1619c540d32d20c48df95c3e60",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 4
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        0,
+        6
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 6,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            4,
+            6
+          ],
+          "prizeCountAfter": [
+            4,
+            6
+          ]
+        },
+        {
+          "turn": 8,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            2,
+            6
+          ],
+          "prizeCountAfter": [
+            2,
+            6
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 7,
+          "seat": 1,
+          "activePokemon": "Regidrago V",
+          "attack": "Dragon Laser",
+          "prizeCountBefore": [
+            2,
+            6
+          ],
+          "prizeCountAfter": [
+            2,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "fresh",
+      "rank": 10,
+      "seed": 3134459185,
+      "seat": 1,
+      "arm": "labLean",
+      "finished": true,
+      "status": "win",
+      "winner": 1,
+      "firstTurnSlot": 1,
+      "terminal": "prizes",
+      "turns": 13,
+      "actions": 163,
+      "error": null,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 0
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        2,
+        0
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 5,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            5,
+            6
+          ],
+          "prizeCountAfter": [
+            5,
+            6
+          ]
+        },
+        {
+          "turn": 7,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            5,
+            4
+          ],
+          "prizeCountAfter": [
+            5,
+            4
+          ]
+        },
+        {
+          "turn": 9,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            5,
+            3
+          ],
+          "prizeCountAfter": [
+            5,
+            3
+          ]
+        },
+        {
+          "turn": 13,
+          "seat": 1,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            2,
+            1
+          ],
+          "prizeCountAfter": [
+            2,
+            1
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 4,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 6,
+          "seat": 0,
+          "activePokemon": "Budew",
+          "attack": "Itchy Pollen",
+          "prizeCountBefore": [
+            5,
+            4
+          ],
+          "prizeCountAfter": [
+            5,
+            4
+          ]
+        },
+        {
+          "turn": 10,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            5,
+            1
+          ],
+          "prizeCountAfter": [
+            5,
+            1
+          ]
+        },
+        {
+          "turn": 12,
+          "seat": 0,
+          "activePokemon": "Budew",
+          "attack": "Itchy Pollen",
+          "prizeCountBefore": [
+            2,
+            1
+          ],
+          "prizeCountAfter": [
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "fresh",
+      "rank": 10,
+      "seed": 3134459185,
+      "seat": 1,
+      "arm": "articunoBridge",
+      "finished": true,
+      "status": "win",
+      "winner": 1,
+      "firstTurnSlot": 1,
+      "terminal": "prizes",
+      "turns": 12,
+      "actions": 191,
+      "error": null,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "3bedc4637f2f7dbb45b674e0444505f305a16f1619c540d32d20c48df95c3e60"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 4
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        1,
+        0
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 6,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            3,
+            4
+          ],
+          "prizeCountAfter": [
+            3,
+            4
+          ]
+        },
+        {
+          "turn": 8,
+          "seat": 1,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            3,
+            3
+          ],
+          "prizeCountAfter": [
+            3,
+            3
+          ]
+        },
+        {
+          "turn": 10,
+          "seat": 1,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            3,
+            3
+          ],
+          "prizeCountAfter": [
+            3,
+            3
+          ]
+        },
+        {
+          "turn": 12,
+          "seat": 1,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            1,
+            1
+          ],
+          "prizeCountAfter": [
+            1,
+            1
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 4,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            6,
+            4
+          ],
+          "prizeCountAfter": [
+            6,
+            4
+          ]
+        },
+        {
+          "turn": 5,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            6,
+            4
+          ],
+          "prizeCountAfter": [
+            6,
+            4
+          ]
+        },
+        {
+          "turn": 11,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            3,
+            1
+          ],
+          "prizeCountAfter": [
+            3,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "control",
+      "rank": 22,
+      "seed": 8838725,
+      "seat": 0,
+      "arm": "labLean",
+      "finished": true,
+      "status": "win",
+      "winner": 0,
+      "firstTurnSlot": 0,
+      "terminal": "prizes",
+      "turns": 35,
+      "actions": 225,
+      "error": null,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "3fe3eb796e7420b2ca58ac2061fb04d9f9719c97030442e7e3e81faca3b1f621"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 0
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        0,
+        3
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 25,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            3
+          ],
+          "prizeCountAfter": [
+            6,
+            3
+          ]
+        },
+        {
+          "turn": 27,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            3
+          ],
+          "prizeCountAfter": [
+            6,
+            3
+          ]
+        },
+        {
+          "turn": 29,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            4,
+            3
+          ],
+          "prizeCountAfter": [
+            4,
+            3
+          ]
+        },
+        {
+          "turn": 31,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            3,
+            3
+          ],
+          "prizeCountAfter": [
+            3,
+            3
+          ]
+        },
+        {
+          "turn": 33,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            2,
+            3
+          ],
+          "prizeCountAfter": [
+            2,
+            3
+          ]
+        },
+        {
+          "turn": 35,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            2,
+            3
+          ],
+          "prizeCountAfter": [
+            2,
+            3
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 12,
+          "seat": 1,
+          "activePokemon": "Vikavolt V",
+          "attack": "Paralyzing Bolt",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 14,
+          "seat": 1,
+          "activePokemon": "Vikavolt V",
+          "attack": "Paralyzing Bolt",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 16,
+          "seat": 1,
+          "activePokemon": "Vikavolt V",
+          "attack": "Paralyzing Bolt",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 18,
+          "seat": 1,
+          "activePokemon": "Vikavolt V",
+          "attack": "Paralyzing Bolt",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 20,
+          "seat": 1,
+          "activePokemon": "Vikavolt V",
+          "attack": "Paralyzing Bolt",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 22,
+          "seat": 1,
+          "activePokemon": "Vikavolt V",
+          "attack": "Paralyzing Bolt",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 24,
+          "seat": 1,
+          "activePokemon": "Vikavolt V",
+          "attack": "Paralyzing Bolt",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 26,
+          "seat": 1,
+          "activePokemon": "Vikavolt V",
+          "attack": "Paralyzing Bolt",
+          "prizeCountBefore": [
+            6,
+            3
+          ],
+          "prizeCountAfter": [
+            6,
+            3
+          ]
+        },
+        {
+          "turn": 30,
+          "seat": 1,
+          "activePokemon": "Budew",
+          "attack": "Itchy Pollen",
+          "prizeCountBefore": [
+            3,
+            3
+          ],
+          "prizeCountAfter": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "control",
+      "rank": 22,
+      "seed": 8838725,
+      "seat": 0,
+      "arm": "articunoBridge",
+      "finished": true,
+      "status": "win",
+      "winner": 0,
+      "firstTurnSlot": 0,
+      "terminal": "prizes",
+      "turns": 33,
+      "actions": 207,
+      "error": null,
+      "deckHashes": [
+        "3bedc4637f2f7dbb45b674e0444505f305a16f1619c540d32d20c48df95c3e60",
+        "3fe3eb796e7420b2ca58ac2061fb04d9f9719c97030442e7e3e81faca3b1f621"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 4
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        0,
+        3
+      ],
+      "traceComplete": true,
+      "articunoAudit": [
+        {
+          "turn": 9,
+          "why": "cruel-charge-confirm",
+          "count": 0
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 25,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            3
+          ],
+          "prizeCountAfter": [
+            6,
+            3
+          ]
+        },
+        {
+          "turn": 27,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            3
+          ],
+          "prizeCountAfter": [
+            6,
+            3
+          ]
+        },
+        {
+          "turn": 29,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            4,
+            3
+          ],
+          "prizeCountAfter": [
+            4,
+            3
+          ]
+        },
+        {
+          "turn": 31,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            3,
+            3
+          ],
+          "prizeCountAfter": [
+            3,
+            3
+          ]
+        },
+        {
+          "turn": 33,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            2,
+            3
+          ],
+          "prizeCountAfter": [
+            2,
+            3
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 12,
+          "seat": 1,
+          "activePokemon": "Vikavolt V",
+          "attack": "Paralyzing Bolt",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 14,
+          "seat": 1,
+          "activePokemon": "Vikavolt V",
+          "attack": "Paralyzing Bolt",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 16,
+          "seat": 1,
+          "activePokemon": "Vikavolt V",
+          "attack": "Paralyzing Bolt",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 18,
+          "seat": 1,
+          "activePokemon": "Vikavolt V",
+          "attack": "Paralyzing Bolt",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 20,
+          "seat": 1,
+          "activePokemon": "Vikavolt V",
+          "attack": "Paralyzing Bolt",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 22,
+          "seat": 1,
+          "activePokemon": "Vikavolt V",
+          "attack": "Paralyzing Bolt",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 24,
+          "seat": 1,
+          "activePokemon": "Vikavolt V",
+          "attack": "Paralyzing Bolt",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 26,
+          "seat": 1,
+          "activePokemon": "Vikavolt V",
+          "attack": "Paralyzing Bolt",
+          "prizeCountBefore": [
+            6,
+            3
+          ],
+          "prizeCountAfter": [
+            6,
+            3
+          ]
+        },
+        {
+          "turn": 30,
+          "seat": 1,
+          "activePokemon": "Budew",
+          "attack": "Itchy Pollen",
+          "prizeCountBefore": [
+            3,
+            3
+          ],
+          "prizeCountAfter": [
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "control",
+      "rank": 22,
+      "seed": 8838725,
+      "seat": 1,
+      "arm": "labLean",
+      "finished": true,
+      "status": "win",
+      "winner": 1,
+      "firstTurnSlot": 0,
+      "terminal": "prizes",
+      "turns": 16,
+      "actions": 186,
+      "error": null,
+      "deckHashes": [
+        "3fe3eb796e7420b2ca58ac2061fb04d9f9719c97030442e7e3e81faca3b1f621",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 0
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        6,
+        0
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 6,
+          "seat": 1,
+          "activePokemon": "Trevenant & Dusknoir-GX",
+          "attack": "Pale Moon-GX",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 10,
+          "seat": 1,
+          "activePokemon": "Trevenant & Dusknoir-GX",
+          "attack": "Night Watch",
+          "prizeCountBefore": [
+            6,
+            5
+          ],
+          "prizeCountAfter": [
+            6,
+            5
+          ]
+        },
+        {
+          "turn": 12,
+          "seat": 1,
+          "activePokemon": "Trevenant & Dusknoir-GX",
+          "attack": "Night Watch",
+          "prizeCountBefore": [
+            6,
+            5
+          ],
+          "prizeCountAfter": [
+            6,
+            5
+          ]
+        },
+        {
+          "turn": 14,
+          "seat": 1,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            6,
+            3
+          ],
+          "prizeCountAfter": [
+            6,
+            3
+          ]
+        },
+        {
+          "turn": 16,
+          "seat": 1,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            6,
+            1
+          ],
+          "prizeCountAfter": [
+            6,
+            1
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 11,
+          "seat": 0,
+          "activePokemon": "Vikavolt V",
+          "attack": "Paralyzing Bolt",
+          "prizeCountBefore": [
+            6,
+            5
+          ],
+          "prizeCountAfter": [
+            6,
+            5
+          ]
+        },
+        {
+          "turn": 15,
+          "seat": 0,
+          "activePokemon": "Mega Absol ex",
+          "attack": "Terminal Period",
+          "prizeCountBefore": [
+            6,
+            1
+          ],
+          "prizeCountAfter": [
+            6,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "control",
+      "rank": 22,
+      "seed": 8838725,
+      "seat": 1,
+      "arm": "articunoBridge",
+      "finished": true,
+      "status": "win",
+      "winner": 1,
+      "firstTurnSlot": 0,
+      "terminal": "prizes",
+      "turns": 12,
+      "actions": 202,
+      "error": null,
+      "deckHashes": [
+        "3fe3eb796e7420b2ca58ac2061fb04d9f9719c97030442e7e3e81faca3b1f621",
+        "3bedc4637f2f7dbb45b674e0444505f305a16f1619c540d32d20c48df95c3e60"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 4
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        6,
+        0
+      ],
+      "traceComplete": true,
+      "articunoAudit": [
+        {
+          "turn": 6,
+          "why": "cruel-charge-confirm",
+          "count": 0
+        },
+        {
+          "turn": 6,
+          "why": "cruel-charge-confirm",
+          "count": 0
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 2,
+          "seat": 1,
+          "activePokemon": "Shadow Rider Calyrex V",
+          "attack": "Shadow Mist",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 6,
+          "seat": 1,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 8,
+          "seat": 1,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            6,
+            5
+          ],
+          "prizeCountAfter": [
+            6,
+            5
+          ]
+        },
+        {
+          "turn": 10,
+          "seat": 1,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            6,
+            3
+          ],
+          "prizeCountAfter": [
+            6,
+            3
+          ]
+        },
+        {
+          "turn": 12,
+          "seat": 1,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            6,
+            1
+          ],
+          "prizeCountAfter": [
+            6,
+            1
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "seat": 0,
+          "activePokemon": "Squawkabilly ex",
+          "attack": "Motivate",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 9,
+          "seat": 0,
+          "activePokemon": "Crobat V",
+          "attack": "Venomous Fang",
+          "prizeCountBefore": [
+            6,
+            3
+          ],
+          "prizeCountAfter": [
+            6,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "control",
+      "rank": 29,
+      "seed": 11642167,
+      "seat": 0,
+      "arm": "labLean",
+      "finished": true,
+      "status": "win",
+      "winner": 0,
+      "firstTurnSlot": 0,
+      "terminal": "deck-out",
+      "turns": 50,
+      "actions": 284,
+      "error": null,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "cd2d65fa5ebc1ba4711d5ab4417f90538b8d2c81b4954d903201975b40a8c194"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 0
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        6,
+        6
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 5,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 39,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 41,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        }
+      ],
+      "opponentAttacks": []
+    },
+    {
+      "cohort": "control",
+      "rank": 29,
+      "seed": 11642167,
+      "seat": 0,
+      "arm": "articunoBridge",
+      "finished": true,
+      "status": "win",
+      "winner": 0,
+      "firstTurnSlot": 0,
+      "terminal": "deck-out",
+      "turns": 40,
+      "actions": 255,
+      "error": null,
+      "deckHashes": [
+        "3bedc4637f2f7dbb45b674e0444505f305a16f1619c540d32d20c48df95c3e60",
+        "cd2d65fa5ebc1ba4711d5ab4417f90538b8d2c81b4954d903201975b40a8c194"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 4
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        4,
+        6
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 27,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 29,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 33,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 35,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 37,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            6
+          ],
+          "prizeCountAfter": [
+            4,
+            6
+          ]
+        },
+        {
+          "turn": 39,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            6
+          ],
+          "prizeCountAfter": [
+            4,
+            6
+          ]
+        }
+      ],
+      "opponentAttacks": []
+    },
+    {
+      "cohort": "control",
+      "rank": 29,
+      "seed": 11642167,
+      "seat": 1,
+      "arm": "labLean",
+      "finished": true,
+      "status": "win",
+      "winner": 1,
+      "firstTurnSlot": 0,
+      "terminal": "deck-out",
+      "turns": 69,
+      "actions": 386,
+      "error": null,
+      "deckHashes": [
+        "cd2d65fa5ebc1ba4711d5ab4417f90538b8d2c81b4954d903201975b40a8c194",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 0
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        6,
+        4
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 2,
+          "seat": 1,
+          "activePokemon": "Shadow Rider Calyrex V",
+          "attack": "Shadow Mist",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 50,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 52,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 54,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 56,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 31,
+          "seat": 0,
+          "activePokemon": "Iron Thorns ex",
+          "attack": "Volt Cyclone",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 33,
+          "seat": 0,
+          "activePokemon": "Iron Thorns ex",
+          "attack": "Volt Cyclone",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "control",
+      "rank": 29,
+      "seed": 11642167,
+      "seat": 1,
+      "arm": "articunoBridge",
+      "finished": true,
+      "status": "win",
+      "winner": 1,
+      "firstTurnSlot": 0,
+      "terminal": "prizes-and-board-out",
+      "turns": 56,
+      "actions": 350,
+      "error": null,
+      "deckHashes": [
+        "cd2d65fa5ebc1ba4711d5ab4417f90538b8d2c81b4954d903201975b40a8c194",
+        "3bedc4637f2f7dbb45b674e0444505f305a16f1619c540d32d20c48df95c3e60"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 4
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        4,
+        0
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 2,
+          "seat": 1,
+          "activePokemon": "Shadow Rider Calyrex V",
+          "attack": "Shadow Mist",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 24,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 36,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            6
+          ],
+          "prizeCountAfter": [
+            4,
+            6
+          ]
+        },
+        {
+          "turn": 38,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            6
+          ],
+          "prizeCountAfter": [
+            4,
+            6
+          ]
+        },
+        {
+          "turn": 40,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            6
+          ],
+          "prizeCountAfter": [
+            4,
+            6
+          ]
+        },
+        {
+          "turn": 42,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            4
+          ],
+          "prizeCountAfter": [
+            4,
+            4
+          ]
+        },
+        {
+          "turn": 44,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            4
+          ],
+          "prizeCountAfter": [
+            4,
+            4
+          ]
+        },
+        {
+          "turn": 46,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            4
+          ],
+          "prizeCountAfter": [
+            4,
+            4
+          ]
+        },
+        {
+          "turn": 48,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            4
+          ],
+          "prizeCountAfter": [
+            4,
+            4
+          ]
+        },
+        {
+          "turn": 50,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            2
+          ],
+          "prizeCountAfter": [
+            4,
+            2
+          ]
+        },
+        {
+          "turn": 52,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            2
+          ],
+          "prizeCountAfter": [
+            4,
+            2
+          ]
+        },
+        {
+          "turn": 54,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            2
+          ],
+          "prizeCountAfter": [
+            4,
+            2
+          ]
+        },
+        {
+          "turn": 56,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            2
+          ],
+          "prizeCountAfter": [
+            4,
+            2
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 31,
+          "seat": 0,
+          "activePokemon": "Iron Thorns ex",
+          "attack": "Volt Cyclone",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 33,
+          "seat": 0,
+          "activePokemon": "Iron Thorns ex",
+          "attack": "Volt Cyclone",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 35,
+          "seat": 0,
+          "activePokemon": "Iron Thorns ex",
+          "attack": "Volt Cyclone",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "control",
+      "rank": 24,
+      "seed": 48726200,
+      "seat": 0,
+      "arm": "labLean",
+      "finished": true,
+      "status": "win",
+      "winner": 0,
+      "firstTurnSlot": 0,
+      "terminal": "prizes",
+      "turns": 31,
+      "actions": 249,
+      "error": null,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "6c0ac12669bf4fd2efe143fcbddb455c9baee85124516ef946981cc42a65fe73"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 0
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        0,
+        2
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 9,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            5
+          ],
+          "prizeCountAfter": [
+            6,
+            5
+          ]
+        },
+        {
+          "turn": 11,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            5
+          ],
+          "prizeCountAfter": [
+            6,
+            5
+          ]
+        },
+        {
+          "turn": 13,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            5
+          ],
+          "prizeCountAfter": [
+            6,
+            5
+          ]
+        },
+        {
+          "turn": 15,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            5
+          ],
+          "prizeCountAfter": [
+            6,
+            5
+          ]
+        },
+        {
+          "turn": 17,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            5
+          ],
+          "prizeCountAfter": [
+            4,
+            5
+          ]
+        },
+        {
+          "turn": 19,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            5
+          ],
+          "prizeCountAfter": [
+            4,
+            5
+          ]
+        },
+        {
+          "turn": 21,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            5
+          ],
+          "prizeCountAfter": [
+            4,
+            5
+          ]
+        },
+        {
+          "turn": 23,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            5
+          ],
+          "prizeCountAfter": [
+            4,
+            5
+          ]
+        },
+        {
+          "turn": 25,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            2
+          ],
+          "prizeCountAfter": [
+            4,
+            2
+          ]
+        },
+        {
+          "turn": 27,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            2
+          ],
+          "prizeCountAfter": [
+            4,
+            2
+          ]
+        },
+        {
+          "turn": 29,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            2,
+            2
+          ],
+          "prizeCountAfter": [
+            2,
+            2
+          ]
+        },
+        {
+          "turn": 31,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            2,
+            2
+          ],
+          "prizeCountAfter": [
+            2,
+            2
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 6,
+          "seat": 1,
+          "activePokemon": "Iron Thorns ex",
+          "attack": "Volt Cyclone",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 8,
+          "seat": 1,
+          "activePokemon": "Iron Thorns ex",
+          "attack": "Volt Cyclone",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 16,
+          "seat": 1,
+          "activePokemon": "Iron Thorns ex",
+          "attack": "Volt Cyclone",
+          "prizeCountBefore": [
+            4,
+            5
+          ],
+          "prizeCountAfter": [
+            4,
+            5
+          ]
+        },
+        {
+          "turn": 18,
+          "seat": 1,
+          "activePokemon": "Iron Thorns ex",
+          "attack": "Volt Cyclone",
+          "prizeCountBefore": [
+            4,
+            5
+          ],
+          "prizeCountAfter": [
+            4,
+            5
+          ]
+        },
+        {
+          "turn": 20,
+          "seat": 1,
+          "activePokemon": "Iron Thorns ex",
+          "attack": "Volt Cyclone",
+          "prizeCountBefore": [
+            4,
+            5
+          ],
+          "prizeCountAfter": [
+            4,
+            5
+          ]
+        },
+        {
+          "turn": 22,
+          "seat": 1,
+          "activePokemon": "Iron Thorns ex",
+          "attack": "Volt Cyclone",
+          "prizeCountBefore": [
+            4,
+            5
+          ],
+          "prizeCountAfter": [
+            4,
+            5
+          ]
+        },
+        {
+          "turn": 24,
+          "seat": 1,
+          "activePokemon": "Iron Thorns ex",
+          "attack": "Volt Cyclone",
+          "prizeCountBefore": [
+            4,
+            5
+          ],
+          "prizeCountAfter": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "control",
+      "rank": 24,
+      "seed": 48726200,
+      "seat": 0,
+      "arm": "articunoBridge",
+      "finished": true,
+      "status": "win",
+      "winner": 0,
+      "firstTurnSlot": 0,
+      "terminal": "prizes",
+      "turns": 31,
+      "actions": 249,
+      "error": null,
+      "deckHashes": [
+        "3bedc4637f2f7dbb45b674e0444505f305a16f1619c540d32d20c48df95c3e60",
+        "6c0ac12669bf4fd2efe143fcbddb455c9baee85124516ef946981cc42a65fe73"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 4
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        0,
+        2
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 9,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            5
+          ],
+          "prizeCountAfter": [
+            6,
+            5
+          ]
+        },
+        {
+          "turn": 11,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            5
+          ],
+          "prizeCountAfter": [
+            6,
+            5
+          ]
+        },
+        {
+          "turn": 13,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            5
+          ],
+          "prizeCountAfter": [
+            6,
+            5
+          ]
+        },
+        {
+          "turn": 15,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            5
+          ],
+          "prizeCountAfter": [
+            6,
+            5
+          ]
+        },
+        {
+          "turn": 17,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            5
+          ],
+          "prizeCountAfter": [
+            4,
+            5
+          ]
+        },
+        {
+          "turn": 19,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            5
+          ],
+          "prizeCountAfter": [
+            4,
+            5
+          ]
+        },
+        {
+          "turn": 21,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            5
+          ],
+          "prizeCountAfter": [
+            4,
+            5
+          ]
+        },
+        {
+          "turn": 23,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            5
+          ],
+          "prizeCountAfter": [
+            4,
+            5
+          ]
+        },
+        {
+          "turn": 25,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            2
+          ],
+          "prizeCountAfter": [
+            4,
+            2
+          ]
+        },
+        {
+          "turn": 27,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            4,
+            2
+          ],
+          "prizeCountAfter": [
+            4,
+            2
+          ]
+        },
+        {
+          "turn": 29,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            2,
+            2
+          ],
+          "prizeCountAfter": [
+            2,
+            2
+          ]
+        },
+        {
+          "turn": 31,
+          "seat": 0,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            2,
+            2
+          ],
+          "prizeCountAfter": [
+            2,
+            2
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 6,
+          "seat": 1,
+          "activePokemon": "Iron Thorns ex",
+          "attack": "Volt Cyclone",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 8,
+          "seat": 1,
+          "activePokemon": "Iron Thorns ex",
+          "attack": "Volt Cyclone",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 16,
+          "seat": 1,
+          "activePokemon": "Iron Thorns ex",
+          "attack": "Volt Cyclone",
+          "prizeCountBefore": [
+            4,
+            5
+          ],
+          "prizeCountAfter": [
+            4,
+            5
+          ]
+        },
+        {
+          "turn": 18,
+          "seat": 1,
+          "activePokemon": "Iron Thorns ex",
+          "attack": "Volt Cyclone",
+          "prizeCountBefore": [
+            4,
+            5
+          ],
+          "prizeCountAfter": [
+            4,
+            5
+          ]
+        },
+        {
+          "turn": 20,
+          "seat": 1,
+          "activePokemon": "Iron Thorns ex",
+          "attack": "Volt Cyclone",
+          "prizeCountBefore": [
+            4,
+            5
+          ],
+          "prizeCountAfter": [
+            4,
+            5
+          ]
+        },
+        {
+          "turn": 22,
+          "seat": 1,
+          "activePokemon": "Iron Thorns ex",
+          "attack": "Volt Cyclone",
+          "prizeCountBefore": [
+            4,
+            5
+          ],
+          "prizeCountAfter": [
+            4,
+            5
+          ]
+        },
+        {
+          "turn": 24,
+          "seat": 1,
+          "activePokemon": "Iron Thorns ex",
+          "attack": "Volt Cyclone",
+          "prizeCountBefore": [
+            4,
+            5
+          ],
+          "prizeCountAfter": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "control",
+      "rank": 24,
+      "seed": 48726200,
+      "seat": 1,
+      "arm": "labLean",
+      "finished": true,
+      "status": "win",
+      "winner": 1,
+      "firstTurnSlot": 0,
+      "terminal": "prizes-and-board-out",
+      "turns": 40,
+      "actions": 232,
+      "error": null,
+      "deckHashes": [
+        "6c0ac12669bf4fd2efe143fcbddb455c9baee85124516ef946981cc42a65fe73",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 0
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        6,
+        0
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 18,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 20,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 22,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 24,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 26,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            4
+          ],
+          "prizeCountAfter": [
+            6,
+            4
+          ]
+        },
+        {
+          "turn": 28,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            4
+          ],
+          "prizeCountAfter": [
+            6,
+            4
+          ]
+        },
+        {
+          "turn": 30,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            4
+          ],
+          "prizeCountAfter": [
+            6,
+            4
+          ]
+        },
+        {
+          "turn": 32,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            4
+          ],
+          "prizeCountAfter": [
+            6,
+            4
+          ]
+        },
+        {
+          "turn": 34,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            2
+          ],
+          "prizeCountAfter": [
+            6,
+            2
+          ]
+        },
+        {
+          "turn": 36,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            2
+          ],
+          "prizeCountAfter": [
+            6,
+            2
+          ]
+        },
+        {
+          "turn": 38,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            2
+          ],
+          "prizeCountAfter": [
+            6,
+            2
+          ]
+        },
+        {
+          "turn": 40,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            2
+          ],
+          "prizeCountAfter": [
+            6,
+            2
+          ]
+        }
+      ],
+      "opponentAttacks": []
+    },
+    {
+      "cohort": "control",
+      "rank": 24,
+      "seed": 48726200,
+      "seat": 1,
+      "arm": "articunoBridge",
+      "finished": true,
+      "status": "win",
+      "winner": 1,
+      "firstTurnSlot": 0,
+      "terminal": "prizes-and-board-out",
+      "turns": 32,
+      "actions": 188,
+      "error": null,
+      "deckHashes": [
+        "6c0ac12669bf4fd2efe143fcbddb455c9baee85124516ef946981cc42a65fe73",
+        "3bedc4637f2f7dbb45b674e0444505f305a16f1619c540d32d20c48df95c3e60"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 4
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        6,
+        0
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 10,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 12,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 14,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 16,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 18,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            4
+          ],
+          "prizeCountAfter": [
+            6,
+            4
+          ]
+        },
+        {
+          "turn": 20,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            4
+          ],
+          "prizeCountAfter": [
+            6,
+            4
+          ]
+        },
+        {
+          "turn": 22,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            4
+          ],
+          "prizeCountAfter": [
+            6,
+            4
+          ]
+        },
+        {
+          "turn": 24,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            4
+          ],
+          "prizeCountAfter": [
+            6,
+            4
+          ]
+        },
+        {
+          "turn": 26,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            2
+          ],
+          "prizeCountAfter": [
+            6,
+            2
+          ]
+        },
+        {
+          "turn": 28,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            2
+          ],
+          "prizeCountAfter": [
+            6,
+            2
+          ]
+        },
+        {
+          "turn": 30,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            2
+          ],
+          "prizeCountAfter": [
+            6,
+            2
+          ]
+        },
+        {
+          "turn": 32,
+          "seat": 1,
+          "activePokemon": "Mimikyu",
+          "attack": "Ghost Eye",
+          "prizeCountBefore": [
+            6,
+            2
+          ],
+          "prizeCountAfter": [
+            6,
+            2
+          ]
+        }
+      ],
+      "opponentAttacks": []
+    },
+    {
+      "cohort": "diagnostic",
+      "rank": 32,
+      "seed": 1642549835,
+      "seat": 0,
+      "arm": "labLean",
+      "finished": true,
+      "status": "loss",
+      "winner": 1,
+      "firstTurnSlot": 0,
+      "terminal": "prizes-and-board-out",
+      "turns": 8,
+      "actions": 76,
+      "error": null,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 0
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        5,
+        0
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 5,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex V",
+          "attack": "Shadow Mist",
+          "prizeCountBefore": [
+            5,
+            4
+          ],
+          "prizeCountAfter": [
+            5,
+            4
+          ]
+        },
+        {
+          "turn": 7,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex V",
+          "attack": "Shadow Mist",
+          "prizeCountBefore": [
+            5,
+            2
+          ],
+          "prizeCountAfter": [
+            5,
+            2
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "seat": 1,
+          "activePokemon": "Budew",
+          "attack": "Itchy Pollen",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 4,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            5,
+            6
+          ],
+          "prizeCountAfter": [
+            5,
+            6
+          ]
+        },
+        {
+          "turn": 6,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            5,
+            4
+          ],
+          "prizeCountAfter": [
+            5,
+            4
+          ]
+        },
+        {
+          "turn": 8,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            5,
+            2
+          ],
+          "prizeCountAfter": [
+            5,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "diagnostic",
+      "rank": 32,
+      "seed": 1642549835,
+      "seat": 0,
+      "arm": "articunoBridge",
+      "finished": true,
+      "status": "loss",
+      "winner": 1,
+      "firstTurnSlot": 0,
+      "terminal": "prizes",
+      "turns": 8,
+      "actions": 74,
+      "error": null,
+      "deckHashes": [
+        "3bedc4637f2f7dbb45b674e0444505f305a16f1619c540d32d20c48df95c3e60",
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 4
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        6,
+        0
+      ],
+      "traceComplete": true,
+      "articunoAudit": [
+        {
+          "turn": 1,
+          "why": "bird-bank-energy",
+          "card": "Galarian Articuno EVS"
+        },
+        {
+          "turn": 1,
+          "why": "cruel-charge-confirm",
+          "count": 2
+        },
+        {
+          "turn": 1,
+          "why": "cruel-charge-choice",
+          "count": 2
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 5,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            4
+          ],
+          "prizeCountAfter": [
+            6,
+            4
+          ]
+        },
+        {
+          "turn": 7,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex V",
+          "attack": "Shadow Mist",
+          "prizeCountBefore": [
+            6,
+            2
+          ],
+          "prizeCountAfter": [
+            6,
+            2
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "seat": 1,
+          "activePokemon": "Budew",
+          "attack": "Itchy Pollen",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 4,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 6,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            6,
+            4
+          ],
+          "prizeCountAfter": [
+            6,
+            4
+          ]
+        },
+        {
+          "turn": 8,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            6,
+            2
+          ],
+          "prizeCountAfter": [
+            6,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "diagnostic",
+      "rank": 32,
+      "seed": 1642549835,
+      "seat": 1,
+      "arm": "labLean",
+      "finished": true,
+      "status": "loss",
+      "winner": 0,
+      "firstTurnSlot": 0,
+      "terminal": "prizes",
+      "turns": 10,
+      "actions": 90,
+      "error": null,
+      "deckHashes": [
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 0
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        0,
+        6
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 7,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            3,
+            6
+          ],
+          "prizeCountAfter": [
+            3,
+            6
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 5,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 6,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 8,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            3,
+            6
+          ],
+          "prizeCountAfter": [
+            3,
+            6
+          ]
+        },
+        {
+          "turn": 10,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            1,
+            6
+          ],
+          "prizeCountAfter": [
+            1,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "diagnostic",
+      "rank": 32,
+      "seed": 1642549835,
+      "seat": 1,
+      "arm": "articunoBridge",
+      "finished": true,
+      "status": "loss",
+      "winner": 0,
+      "firstTurnSlot": 0,
+      "terminal": "prizes",
+      "turns": 20,
+      "actions": 235,
+      "error": null,
+      "deckHashes": [
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246",
+        "3bedc4637f2f7dbb45b674e0444505f305a16f1619c540d32d20c48df95c3e60"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 4
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        0,
+        3
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 19,
+          "seat": 1,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            2,
+            5
+          ],
+          "prizeCountAfter": [
+            2,
+            5
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "seat": 0,
+          "activePokemon": "Budew",
+          "attack": "Itchy Pollen",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 5,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            6,
+            5
+          ],
+          "prizeCountAfter": [
+            6,
+            5
+          ]
+        },
+        {
+          "turn": 6,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            6,
+            5
+          ],
+          "prizeCountAfter": [
+            6,
+            5
+          ]
+        },
+        {
+          "turn": 12,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            3,
+            5
+          ],
+          "prizeCountAfter": [
+            3,
+            5
+          ]
+        },
+        {
+          "turn": 20,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            2,
+            3
+          ],
+          "prizeCountAfter": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "diagnostic",
+      "rank": 10,
+      "seed": 2850703325,
+      "seat": 0,
+      "arm": "labLean",
+      "finished": true,
+      "status": "loss",
+      "winner": 1,
+      "firstTurnSlot": 0,
+      "terminal": "prizes",
+      "turns": 11,
+      "actions": 168,
+      "error": null,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 0
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        3,
+        0
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 5,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            5,
+            4
+          ],
+          "prizeCountAfter": [
+            5,
+            4
+          ]
+        },
+        {
+          "turn": 8,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            5,
+            1
+          ],
+          "prizeCountAfter": [
+            5,
+            1
+          ]
+        },
+        {
+          "turn": 10,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            5,
+            1
+          ],
+          "prizeCountAfter": [
+            5,
+            1
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "seat": 1,
+          "activePokemon": "Budew",
+          "attack": "Itchy Pollen",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 4,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            5,
+            6
+          ],
+          "prizeCountAfter": [
+            5,
+            6
+          ]
+        },
+        {
+          "turn": 6,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            5,
+            4
+          ],
+          "prizeCountAfter": [
+            5,
+            4
+          ]
+        },
+        {
+          "turn": 7,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            5,
+            4
+          ],
+          "prizeCountAfter": [
+            5,
+            4
+          ]
+        },
+        {
+          "turn": 9,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            5,
+            1
+          ],
+          "prizeCountAfter": [
+            5,
+            1
+          ]
+        },
+        {
+          "turn": 11,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            3,
+            1
+          ],
+          "prizeCountAfter": [
+            3,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "diagnostic",
+      "rank": 10,
+      "seed": 2850703325,
+      "seat": 0,
+      "arm": "articunoBridge",
+      "finished": true,
+      "status": "loss",
+      "winner": 1,
+      "firstTurnSlot": 0,
+      "terminal": "prizes",
+      "turns": 11,
+      "actions": 178,
+      "error": null,
+      "deckHashes": [
+        "3bedc4637f2f7dbb45b674e0444505f305a16f1619c540d32d20c48df95c3e60",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 4
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        2,
+        0
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 5,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            5,
+            4
+          ],
+          "prizeCountAfter": [
+            5,
+            4
+          ]
+        },
+        {
+          "turn": 7,
+          "seat": 0,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            3,
+            4
+          ],
+          "prizeCountAfter": [
+            3,
+            4
+          ]
+        },
+        {
+          "turn": 9,
+          "seat": 0,
+          "activePokemon": "Shadow Rider Calyrex VMAX",
+          "attack": "Max Geist",
+          "prizeCountBefore": [
+            2,
+            2
+          ],
+          "prizeCountAfter": [
+            2,
+            2
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "seat": 1,
+          "activePokemon": "Budew",
+          "attack": "Itchy Pollen",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 4,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            5,
+            6
+          ],
+          "prizeCountAfter": [
+            5,
+            6
+          ]
+        },
+        {
+          "turn": 6,
+          "seat": 1,
+          "activePokemon": "Budew",
+          "attack": "Itchy Pollen",
+          "prizeCountBefore": [
+            3,
+            4
+          ],
+          "prizeCountAfter": [
+            3,
+            4
+          ]
+        },
+        {
+          "turn": 8,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            2,
+            4
+          ],
+          "prizeCountAfter": [
+            2,
+            4
+          ]
+        },
+        {
+          "turn": 10,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            2,
+            2
+          ],
+          "prizeCountAfter": [
+            2,
+            2
+          ]
+        },
+        {
+          "turn": 11,
+          "seat": 1,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            2,
+            2
+          ],
+          "prizeCountAfter": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "diagnostic",
+      "rank": 10,
+      "seed": 2850703325,
+      "seat": 1,
+      "arm": "labLean",
+      "finished": true,
+      "status": "loss",
+      "winner": 0,
+      "firstTurnSlot": 0,
+      "terminal": "prizes",
+      "turns": 11,
+      "actions": 152,
+      "error": null,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 0
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        0,
+        4
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 6,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 7,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            6,
+            4
+          ],
+          "prizeCountAfter": [
+            6,
+            4
+          ]
+        },
+        {
+          "turn": 9,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            4,
+            4
+          ],
+          "prizeCountAfter": [
+            4,
+            4
+          ]
+        },
+        {
+          "turn": 11,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            3,
+            4
+          ],
+          "prizeCountAfter": [
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "diagnostic",
+      "rank": 10,
+      "seed": 2850703325,
+      "seat": 1,
+      "arm": "articunoBridge",
+      "finished": true,
+      "status": "loss",
+      "winner": 0,
+      "firstTurnSlot": 0,
+      "terminal": "prizes",
+      "turns": 11,
+      "actions": 115,
+      "error": null,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "3bedc4637f2f7dbb45b674e0444505f305a16f1619c540d32d20c48df95c3e60"
+      ],
+      "alignment": {
+        "reference": "labLean",
+        "changedSlots": 4
+      },
+      "researchSha": "4f0837ccb55d0fca85c197f1124a2f2fe5460615",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "prizes": [
+        0,
+        4
+      ],
+      "traceComplete": true,
+      "articunoAudit": [],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        },
+        {
+          "turn": 6,
+          "seat": 1,
+          "activePokemon": "Lillie's Clefairy ex",
+          "attack": "Full Moon Rondo",
+          "prizeCountBefore": [
+            6,
+            6
+          ],
+          "prizeCountAfter": [
+            6,
+            6
+          ]
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 7,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            6,
+            4
+          ],
+          "prizeCountAfter": [
+            6,
+            4
+          ]
+        },
+        {
+          "turn": 9,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            4,
+            4
+          ],
+          "prizeCountAfter": [
+            4,
+            4
+          ]
+        },
+        {
+          "turn": 11,
+          "seat": 0,
+          "activePokemon": "Regidrago VSTAR",
+          "attack": "Apex Dragon",
+          "prizeCountBefore": [
+            4,
+            4
+          ],
+          "prizeCountAfter": [
+            4,
+            4
+          ]
+        }
+      ]
+    }
+  ],
+  "perRank": {
+    "10": {
+      "articunoBridge": {
+        "win": 4,
+        "loss": 2
+      },
+      "labLean": {
+        "win": 4,
+        "loss": 2
+      }
+    },
+    "21": {
+      "articunoBridge": {
+        "win": 2
+      },
+      "labLean": {
+        "win": 2
+      }
+    },
+    "22": {
+      "articunoBridge": {
+        "win": 2
+      },
+      "labLean": {
+        "win": 2
+      }
+    },
+    "24": {
+      "articunoBridge": {
+        "win": 2
+      },
+      "labLean": {
+        "win": 2
+      }
+    },
+    "29": {
+      "articunoBridge": {
+        "win": 2
+      },
+      "labLean": {
+        "win": 2
+      }
+    },
+    "32": {
+      "articunoBridge": {
+        "win": 4,
+        "loss": 2
+      },
+      "labLean": {
+        "win": 3,
+        "loss": 3
+      }
+    }
+  },
+  "arms": [
+    "articunoBridge",
+    "labLean"
+  ],
+  "auditCounts": {
+    "cruel-charge-confirm": 11,
+    "cruel-charge-choice": 5,
+    "bird-manual": 1,
+    "bird-pivot": 1,
+    "psylaser-attack": 1,
+    "psylaser-target": 1,
+    "bird-bank-energy": 2
+  }
+}
