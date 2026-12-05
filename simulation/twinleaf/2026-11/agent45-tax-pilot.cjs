@@ -6,7 +6,7 @@ const V='Shadow Rider Calyrex V CRE',MAX='Shadow Rider Calyrex VMAX CRE';
 const cards=x=>Array.isArray(x)?x:x?.cards??[],pk=x=>x?.getPokemonCard?.(),full=x=>pk(x)?.fullName;
 const rows=p=>[p.active,...p.bench].filter(pk);
 const same=(c,n)=>c?.fullName===n||c?.name===n;
-const CONFIG={ariados:{basic:'Spinarak SIT',evo:'Ariados SIT',searchBasic:'Level Ball',searchEvo:'Level Ball'},espathra:{basic:'Flittle SCR',evo:'Espathra ex PAF',searchBasic:'Fog Crystal',searchEvo:'Evolution Incense'}};
+const CONFIG={ariados:{basic:'Spinarak SIT 3',evo:'Ariados SIT 4',searchBasic:'Level Ball',searchEvo:'Level Ball'},espathra:{basic:'Flittle PAR',evo:'Espathra ex PAF',searchBasic:'Fog Crystal',searchEvo:'Evolution Incense'}};
 function targetTax(mode,{enemyNames,grassWeak,turn,blocked}){
  if(blocked)return false;
  return mode==='ariados'?turn<=6&&enemyNames.some(n=>/Regidrago V(?:STAR)?$| VSTAR$/.test(n)):

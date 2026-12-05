@@ -20,7 +20,7 @@ function stage(seat,mode,taxes,units,suppress=false,basic=false,own=false){
  for(let i=0;i<taxes;i++){
   const t=mode==='espathra'&&i===0?owner.active:new PokemonCardList();
   if(mode==='espathra'&&i===0)t.cards.length=0;
-  t.cards.push(card(mode==='ariados'?'Spinarak SIT':'Flittle SCR'),card(mode==='ariados'?'Ariados SIT':'Espathra ex PAF'));t.pokemonPlayedTurn=1;
+  t.cards.push(card(mode==='ariados'?'Spinarak SIT 3':'Flittle PAR'),card(mode==='ariados'?'Ariados SIT 4':'Espathra ex PAF'));t.pokemonPlayedTurn=1;
   if(t!==owner.active)taxOwner.bench.push(t);
  }
  if(suppress){const g=new PokemonCardList(),tr=card('Trubbish BKP'),ga=card('Garbodor BKP'),tool=card('Float Stone BKT');g.cards.push(tr,ga,tool);g.tools.push(tool);g.pokemonPlayedTurn=1;source.bench.push(g);}

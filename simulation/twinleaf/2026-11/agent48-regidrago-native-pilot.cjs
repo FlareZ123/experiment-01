@@ -86,7 +86,7 @@ function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false,engineV3=false,t
   };
   function taxAt(s,x){
     const p=s.players.find(p=>p.id===id),o=p&&other(s,p);if(!p||!o)return 0;
-    return publicTaxAmount({ariados:taxRows(o).some(y=>full(y)==='Ariados SIT'&&taxLive(s,p,o,y)),
+    return publicTaxAmount({ariados:taxRows(o).some(y=>full(y)==='Ariados SIT 4'&&taxLive(s,p,o,y)),
       espathra:full(o.active)==='Espathra ex PAF'&&taxLive(s,p,o,o.active),
       goomy:full(o.active)==='Goomy FLI'&&taxLive(s,p,o,o.active),
       wondrous:st(s).startsWith('Wondrous Labyrinth'),
