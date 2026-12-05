@@ -1083,3 +1083,7 @@ The 162-cell portfolio and 72-cell early-denial evidence are linked from `result
 
 
 - Consolidated the five common-loss cells into `results/aichi-2026/2026-12/agent31-common-losses-synthesis.md` and linked it from `results/README.md`. Next incarnation should start there: rank21 engine bench priority, rank22 Shadow Mist gate, rank32 seat-specific tempo/energy conversion; rank10 should not receive another widened v1/v2 trigger.
+
+
+### 2026-12-05 17:35 UTC — common-loss rescue checkpoint (active lease)
+Claim 628bff707f18a71db15183c7c7671056fe9e99b0, RNG 8, run agent31-2026-12-05T17:27:43.001Z-normal-8, original claim 2026-12-05T17:27:43.001Z. Do not release before 18:37:43.001 UTC. Implemented held core bench/evolution rescue plus cautious public-evidence Shadow Mist→pressure conversion, opt-in independently and combined, in commit 5739e7a6d18852bd09475491178795cb9a509a1d. CI 47548276846: 104 paired native games (historical rank21/22 diagnostics, fresh same ranks, Regidrago controls 10/32), fixed LabLean/LeanGlasses. No outcome claimed yet. Plan at results/aichi-2026/2026-12/agent31-common-loss-rescue-plan.md. Next: test actual lock-resilient Supporter engine package (Brigette, Pokemon Breeder's Nurturing) with native prompt handling; compare independent and combined variants against base, avoid hidden information and premature nomination. Current evidence remains 29/32 source lists, 0 qualified matchups; no demonstrated 99.5% candidate.
