@@ -869,3 +869,6 @@ The first dispatch of `.github/workflows/agent10-strict-vip-attribution-v2-pure.
 Claim agent45-normal3-2026-12-05T21:48:09.265Z. FabaLoop late activation fails against v6 on rank 10. New structural candidate and paired six-rank native discovery workflow in agent45-hand-block-plan.md; no outcome yet. Inspect native card support, ownership, lock timing, pilot actions and counterplay before performance claims. Keep lease unchanged.
 
 Hand Block v1 run 47574182952 complete (36/36), totals {"labLean":{"wins":9,"losses":3},"barbGeneric":{"wins":10,"losses":2},"barbLock":{"wins":10,"losses":2}}. No audited early evolution, no proven denial. Mechanics workflow committed 941e8fab1afa727e470913f9f2135f541b969377. Next optimize actual early route or pivot if ceiling poor. Full raw compact results saved.
+
+
+2026-12-05 current continuation: corrected FCO Stadium ownership hook 14/14; v2 opening model 31.32% route vs 9.67% v1, exact v2 Secret Box list. Paired corrected run 47576327859: labLean 10/12, v1 generic 9/12, v2 generic and dedicated 9/12, both lose rank32 twice. No promotion. One first-own-turn settled lock in 12 dedicated games. Investigate smaller VSTAR tax or actual source counterplay, not more copies blindly.

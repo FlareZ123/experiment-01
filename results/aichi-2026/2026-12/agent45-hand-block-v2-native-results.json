@@ -1,0 +1,1898 @@
+[
+  {
+    "rank": 10,
+    "seed": 128547301,
+    "seat": 0,
+    "arm": "labLean",
+    "finished": true,
+    "winner": 0,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 11,
+    "actions": 155,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+      "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": 5,
+    "sourceFirst": 5,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 10,
+    "seed": 128547301,
+    "seat": 0,
+    "arm": "barbGeneric",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 12,
+    "actions": 164,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f",
+      "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": 5,
+    "sourceFirst": 5,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 10,
+    "seed": 128547301,
+    "seat": 0,
+    "arm": "barbSecretGeneric",
+    "finished": true,
+    "winner": 0,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 17,
+    "actions": 219,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7",
+      "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": 7,
+    "sourceFirst": 7,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 10,
+    "seed": 128547301,
+    "seat": 0,
+    "arm": "barbSecret",
+    "finished": true,
+    "winner": 0,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 11,
+    "actions": 162,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7",
+      "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+    ],
+    "barbAudit": [
+      {
+        "turn": 2,
+        "why": "v2-stadium",
+        "card": "Brooklet Hill GRI",
+        "target": {
+          "player": 0,
+          "slot": 0,
+          "index": 0
+        }
+      },
+      {
+        "turn": 2,
+        "why": "v2-brooklet-search"
+      },
+      {
+        "turn": 2,
+        "why": "v2-prompt",
+        "kind": "brooklet",
+        "selected": [
+          "Binacle LOR"
+        ]
+      },
+      {
+        "turn": 2,
+        "why": "v2-box",
+        "card": "Secret Box TWM",
+        "target": {
+          "player": 0,
+          "slot": 0,
+          "index": 0
+        }
+      },
+      {
+        "turn": 2,
+        "why": "v2-prompt",
+        "kind": "box",
+        "selected": [
+          "Boost Shake EVS",
+          "Forest Seal Stone SIT",
+          "Temple of Sinnoh ASR",
+          "Lillie's Determination M1L"
+        ]
+      },
+      {
+        "turn": 2,
+        "why": "v2-seal",
+        "target": "Boost Shake"
+      },
+      {
+        "turn": 2,
+        "why": "v2-prompt",
+        "kind": "seal",
+        "selected": [
+          "Boost Shake EVS"
+        ]
+      },
+      {
+        "turn": 2,
+        "why": "v2-core-energy",
+        "card": "Psychic Energy CRE",
+        "target": {
+          "player": 2,
+          "slot": 1,
+          "index": 0
+        }
+      },
+      {
+        "turn": 4,
+        "why": "v2-natural-evolve",
+        "card": "Barbaracle FCO",
+        "target": {
+          "player": 2,
+          "slot": 2,
+          "index": 0
+        }
+      }
+    ],
+    "barbPaperAudit": [],
+    "placed": {
+      "turnBefore": 4,
+      "turnAfter": 4,
+      "ordinal": 84
+    },
+    "lock": {
+      "turnBefore": 4,
+      "turnAfter": 4,
+      "ordinal": 84
+    },
+    "sourceApex": null,
+    "sourceFirst": null,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 10,
+    "seed": 128547301,
+    "seat": 1,
+    "arm": "labLean",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 5,
+    "actions": 77,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+      "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": 2,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 10,
+    "seed": 128547301,
+    "seat": 1,
+    "arm": "barbGeneric",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 5,
+    "actions": 76,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+      "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": 2,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 10,
+    "seed": 128547301,
+    "seat": 1,
+    "arm": "barbSecretGeneric",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 13,
+    "actions": 167,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": 2,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 10,
+    "seed": 128547301,
+    "seat": 1,
+    "arm": "barbSecret",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 7,
+    "actions": 79,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": 2,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 21,
+    "seed": 3680014757,
+    "seat": 0,
+    "arm": "labLean",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 12,
+    "actions": 146,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+      "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": 6,
+    "sourceFirst": 2,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 21,
+    "seed": 3680014757,
+    "seat": 0,
+    "arm": "barbGeneric",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 11,
+    "actions": 110,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f",
+      "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": 6,
+    "sourceFirst": 2,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 21,
+    "seed": 3680014757,
+    "seat": 0,
+    "arm": "barbSecretGeneric",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 15,
+    "actions": 190,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7",
+      "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": {
+      "turnBefore": 3,
+      "turnAfter": 3,
+      "ordinal": 27
+    },
+    "lock": {
+      "turnBefore": 3,
+      "turnAfter": 3,
+      "ordinal": 27
+    },
+    "sourceApex": 6,
+    "sourceFirst": 2,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 21,
+    "seed": 3680014757,
+    "seat": 0,
+    "arm": "barbSecret",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 17,
+    "actions": 169,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7",
+      "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6"
+    ],
+    "barbAudit": [
+      {
+        "turn": 3,
+        "why": "v2-natural-evolve",
+        "card": "Barbaracle FCO",
+        "target": {
+          "player": 2,
+          "slot": 1,
+          "index": 0
+        }
+      },
+      {
+        "turn": 5,
+        "why": "v2-stadium",
+        "card": "Brooklet Hill GRI",
+        "target": {
+          "player": 0,
+          "slot": 0,
+          "index": 0
+        }
+      },
+      {
+        "turn": 5,
+        "why": "v2-core-basic",
+        "card": "Shadow Rider Calyrex V CRE",
+        "target": {
+          "player": 2,
+          "slot": 2,
+          "index": 1
+        }
+      }
+    ],
+    "barbPaperAudit": [],
+    "placed": {
+      "turnBefore": 3,
+      "turnAfter": 3,
+      "ordinal": 26
+    },
+    "lock": {
+      "turnBefore": 3,
+      "turnAfter": 3,
+      "ordinal": 26
+    },
+    "sourceApex": 6,
+    "sourceFirst": 2,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 21,
+    "seed": 3680014757,
+    "seat": 1,
+    "arm": "labLean",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 12,
+    "actions": 174,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6",
+      "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": 7,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 21,
+    "seed": 3680014757,
+    "seat": 1,
+    "arm": "barbGeneric",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 16,
+    "actions": 176,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6",
+      "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": 5,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 21,
+    "seed": 3680014757,
+    "seat": 1,
+    "arm": "barbSecretGeneric",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 16,
+    "actions": 163,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6",
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": 5,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 21,
+    "seed": 3680014757,
+    "seat": 1,
+    "arm": "barbSecret",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 15,
+    "actions": 199,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6",
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7"
+    ],
+    "barbAudit": [
+      {
+        "turn": 2,
+        "why": "v2-stadium",
+        "card": "Brooklet Hill GRI",
+        "target": {
+          "player": 0,
+          "slot": 0,
+          "index": 0
+        }
+      },
+      {
+        "turn": 2,
+        "why": "v2-brooklet-search"
+      },
+      {
+        "turn": 2,
+        "why": "v2-prompt",
+        "kind": "brooklet",
+        "selected": [
+          "Binacle LOR"
+        ]
+      },
+      {
+        "turn": 2,
+        "why": "v2-box",
+        "card": "Secret Box TWM",
+        "target": {
+          "player": 0,
+          "slot": 0,
+          "index": 0
+        }
+      },
+      {
+        "turn": 2,
+        "why": "v2-prompt",
+        "kind": "box",
+        "selected": [
+          "Boost Shake EVS",
+          "Forest Seal Stone SIT",
+          "Brooklet Hill GRI",
+          "Lillie's Determination M1L"
+        ]
+      },
+      {
+        "turn": 2,
+        "why": "v2-seal",
+        "target": "Boost Shake"
+      },
+      {
+        "turn": 2,
+        "why": "v2-prompt",
+        "kind": "seal",
+        "selected": [
+          "Boost Shake EVS"
+        ]
+      },
+      {
+        "turn": 2,
+        "why": "v2-shake-lock",
+        "card": "Boost Shake EVS",
+        "target": {
+          "player": 0,
+          "slot": 0,
+          "index": 0
+        }
+      },
+      {
+        "turn": 2,
+        "why": "v2-prompt",
+        "kind": "shake",
+        "selected": [
+          "Barbaracle FCO"
+        ]
+      },
+      {
+        "turn": 2,
+        "why": "v2-prompt",
+        "kind": "shake",
+        "selected": [
+          "Binacle LOR"
+        ]
+      },
+      {
+        "turn": 11,
+        "why": "v2-stadium",
+        "card": "Temple of Sinnoh ASR",
+        "target": {
+          "player": 0,
+          "slot": 0,
+          "index": 0
+        }
+      }
+    ],
+    "barbPaperAudit": [],
+    "placed": {
+      "turnBefore": 2,
+      "turnAfter": 2,
+      "ordinal": 46
+    },
+    "lock": {
+      "turnBefore": 2,
+      "turnAfter": 2,
+      "ordinal": 46
+    },
+    "sourceApex": 7,
+    "sourceFirst": 5,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 5,
+    "seed": 372208125,
+    "seat": 0,
+    "arm": "labLean",
+    "finished": true,
+    "winner": 0,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 25,
+    "actions": 215,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+      "3467f7297dac361df88c17893811a5b8f41d2ad9a469a13b8881f629bce1c193"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": 22,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 5,
+    "seed": 372208125,
+    "seat": 0,
+    "arm": "barbGeneric",
+    "finished": true,
+    "winner": 0,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 17,
+    "actions": 144,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f",
+      "3467f7297dac361df88c17893811a5b8f41d2ad9a469a13b8881f629bce1c193"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": {
+      "turnBefore": 15,
+      "turnAfter": 15,
+      "ordinal": 126
+    },
+    "lock": {
+      "turnBefore": 15,
+      "turnAfter": 15,
+      "ordinal": 126
+    },
+    "sourceApex": null,
+    "sourceFirst": null,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 5,
+    "seed": 372208125,
+    "seat": 0,
+    "arm": "barbSecretGeneric",
+    "finished": true,
+    "winner": 0,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 19,
+    "actions": 162,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7",
+      "3467f7297dac361df88c17893811a5b8f41d2ad9a469a13b8881f629bce1c193"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": {
+      "turnBefore": 15,
+      "turnAfter": 15,
+      "ordinal": 121
+    },
+    "lock": {
+      "turnBefore": 15,
+      "turnAfter": 15,
+      "ordinal": 124
+    },
+    "sourceApex": null,
+    "sourceFirst": null,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 5,
+    "seed": 372208125,
+    "seat": 0,
+    "arm": "barbSecret",
+    "finished": true,
+    "winner": 0,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 11,
+    "actions": 123,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7",
+      "3467f7297dac361df88c17893811a5b8f41d2ad9a469a13b8881f629bce1c193"
+    ],
+    "barbAudit": [
+      {
+        "turn": 1,
+        "why": "v2-bin-basic",
+        "card": "Binacle LOR",
+        "target": {
+          "player": 2,
+          "slot": 2,
+          "index": 0
+        }
+      },
+      {
+        "turn": 1,
+        "why": "v2-shake-core",
+        "card": "Boost Shake EVS",
+        "target": {
+          "player": 0,
+          "slot": 0,
+          "index": 0
+        }
+      },
+      {
+        "turn": 1,
+        "why": "v2-prompt",
+        "kind": "shake",
+        "selected": [
+          "Shadow Rider Calyrex VMAX CRE"
+        ]
+      },
+      {
+        "turn": 1,
+        "why": "v2-prompt",
+        "kind": "shake",
+        "selected": [
+          "Shadow Rider Calyrex V CRE"
+        ]
+      },
+      {
+        "turn": 3,
+        "why": "v2-natural-evolve",
+        "card": "Barbaracle FCO",
+        "target": {
+          "player": 2,
+          "slot": 2,
+          "index": 0
+        }
+      },
+      {
+        "turn": 5,
+        "why": "v2-stadium",
+        "card": "Brooklet Hill GRI",
+        "target": {
+          "player": 0,
+          "slot": 0,
+          "index": 0
+        }
+      }
+    ],
+    "barbPaperAudit": [],
+    "placed": {
+      "turnBefore": 3,
+      "turnAfter": 3,
+      "ordinal": 54
+    },
+    "lock": {
+      "turnBefore": 5,
+      "turnAfter": 5,
+      "ordinal": 64
+    },
+    "sourceApex": null,
+    "sourceFirst": null,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 5,
+    "seed": 372208125,
+    "seat": 1,
+    "arm": "labLean",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 14,
+    "actions": 109,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "3467f7297dac361df88c17893811a5b8f41d2ad9a469a13b8881f629bce1c193",
+      "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": null,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 5,
+    "seed": 372208125,
+    "seat": 1,
+    "arm": "barbGeneric",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 14,
+    "actions": 98,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "3467f7297dac361df88c17893811a5b8f41d2ad9a469a13b8881f629bce1c193",
+      "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": null,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 5,
+    "seed": 372208125,
+    "seat": 1,
+    "arm": "barbSecretGeneric",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 14,
+    "actions": 96,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "3467f7297dac361df88c17893811a5b8f41d2ad9a469a13b8881f629bce1c193",
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": null,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 5,
+    "seed": 372208125,
+    "seat": 1,
+    "arm": "barbSecret",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 14,
+    "actions": 96,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "3467f7297dac361df88c17893811a5b8f41d2ad9a469a13b8881f629bce1c193",
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": null,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 6,
+    "seed": 1823375186,
+    "seat": 0,
+    "arm": "labLean",
+    "finished": true,
+    "winner": 0,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 44,
+    "actions": 261,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+      "b50e4cf27c449653cf9c61e4e830b7a3d61f9b1c7e42a7dfd2d781a1c6e6895a"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": null,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 6,
+    "seed": 1823375186,
+    "seat": 0,
+    "arm": "barbGeneric",
+    "finished": true,
+    "winner": 0,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 40,
+    "actions": 246,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f",
+      "b50e4cf27c449653cf9c61e4e830b7a3d61f9b1c7e42a7dfd2d781a1c6e6895a"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": null,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 6,
+    "seed": 1823375186,
+    "seat": 0,
+    "arm": "barbSecretGeneric",
+    "finished": true,
+    "winner": 0,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 31,
+    "actions": 182,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7",
+      "b50e4cf27c449653cf9c61e4e830b7a3d61f9b1c7e42a7dfd2d781a1c6e6895a"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": null,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 6,
+    "seed": 1823375186,
+    "seat": 0,
+    "arm": "barbSecret",
+    "finished": true,
+    "winner": 0,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 33,
+    "actions": 277,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7",
+      "b50e4cf27c449653cf9c61e4e830b7a3d61f9b1c7e42a7dfd2d781a1c6e6895a"
+    ],
+    "barbAudit": [
+      {
+        "turn": 1,
+        "why": "v2-vip-search",
+        "card": "Battle VIP Pass FST",
+        "target": {
+          "player": 0,
+          "slot": 0,
+          "index": 0
+        }
+      },
+      {
+        "turn": 1,
+        "why": "v2-prompt",
+        "kind": "vip",
+        "selected": [
+          "Shadow Rider Calyrex V CRE",
+          "Binacle LOR"
+        ]
+      },
+      {
+        "turn": 1,
+        "why": "v2-shake-core",
+        "card": "Boost Shake EVS",
+        "target": {
+          "player": 0,
+          "slot": 0,
+          "index": 0
+        }
+      },
+      {
+        "turn": 1,
+        "why": "v2-prompt",
+        "kind": "shake",
+        "selected": [
+          "Shadow Rider Calyrex VMAX CRE"
+        ]
+      },
+      {
+        "turn": 1,
+        "why": "v2-prompt",
+        "kind": "shake",
+        "selected": [
+          "Shadow Rider Calyrex V CRE"
+        ]
+      }
+    ],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": 10,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 6,
+    "seed": 1823375186,
+    "seat": 1,
+    "arm": "labLean",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 28,
+    "actions": 214,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "b50e4cf27c449653cf9c61e4e830b7a3d61f9b1c7e42a7dfd2d781a1c6e6895a",
+      "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": null,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 6,
+    "seed": 1823375186,
+    "seat": 1,
+    "arm": "barbGeneric",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 28,
+    "actions": 176,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "b50e4cf27c449653cf9c61e4e830b7a3d61f9b1c7e42a7dfd2d781a1c6e6895a",
+      "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": null,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 6,
+    "seed": 1823375186,
+    "seat": 1,
+    "arm": "barbSecretGeneric",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 32,
+    "actions": 250,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "b50e4cf27c449653cf9c61e4e830b7a3d61f9b1c7e42a7dfd2d781a1c6e6895a",
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": 27,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 6,
+    "seed": 1823375186,
+    "seat": 1,
+    "arm": "barbSecret",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 28,
+    "actions": 229,
+    "firstTurnSlot": 0,
+    "traceComplete": true,
+    "deckHashes": [
+      "b50e4cf27c449653cf9c61e4e830b7a3d61f9b1c7e42a7dfd2d781a1c6e6895a",
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7"
+    ],
+    "barbAudit": [
+      {
+        "turn": 2,
+        "why": "v2-box",
+        "card": "Secret Box TWM",
+        "target": {
+          "player": 0,
+          "slot": 0,
+          "index": 0
+        }
+      },
+      {
+        "turn": 2,
+        "why": "v2-prompt",
+        "kind": "box",
+        "selected": [
+          "Boost Shake EVS",
+          "Forest Seal Stone SIT",
+          "Brooklet Hill GRI",
+          "Lillie's Determination M1L"
+        ]
+      },
+      {
+        "turn": 4,
+        "why": "v2-shake-lock",
+        "card": "Boost Shake EVS",
+        "target": {
+          "player": 0,
+          "slot": 0,
+          "index": 0
+        }
+      },
+      {
+        "turn": 4,
+        "why": "v2-prompt",
+        "kind": "shake",
+        "selected": [
+          "Barbaracle FCO"
+        ]
+      },
+      {
+        "turn": 4,
+        "why": "v2-prompt",
+        "kind": "shake",
+        "selected": [
+          "Binacle LOR"
+        ]
+      },
+      {
+        "turn": 6,
+        "why": "v2-stadium",
+        "card": "Brooklet Hill GRI",
+        "target": {
+          "player": 0,
+          "slot": 0,
+          "index": 0
+        }
+      }
+    ],
+    "barbPaperAudit": [
+      {
+        "turn": 13,
+        "ownerId": 202,
+        "sourceId": 101,
+        "stadium": "Tropical Beach BWP 50",
+        "energy": "Capture Energy RCL",
+        "why": "opponent-owned-stadium-no-hand-block"
+      },
+      {
+        "turn": 13,
+        "ownerId": 202,
+        "sourceId": 101,
+        "stadium": "Tropical Beach BWP 50",
+        "energy": "Capture Energy RCL",
+        "why": "opponent-owned-stadium-no-hand-block"
+      },
+      {
+        "turn": 15,
+        "ownerId": 202,
+        "sourceId": 101,
+        "stadium": "Tropical Beach BWP 50",
+        "energy": "Capture Energy RCL",
+        "why": "opponent-owned-stadium-no-hand-block"
+      },
+      {
+        "turn": 15,
+        "ownerId": 202,
+        "sourceId": 101,
+        "stadium": "Tropical Beach BWP 50",
+        "energy": "Capture Energy RCL",
+        "why": "opponent-owned-stadium-no-hand-block"
+      },
+      {
+        "turn": 21,
+        "ownerId": 202,
+        "sourceId": 101,
+        "stadium": "Tropical Beach BWP 50",
+        "energy": "Speed Lightning Energy RCL",
+        "why": "opponent-owned-stadium-no-hand-block"
+      },
+      {
+        "turn": 21,
+        "ownerId": 202,
+        "sourceId": 101,
+        "stadium": "Tropical Beach BWP 50",
+        "energy": "Speed Lightning Energy RCL",
+        "why": "opponent-owned-stadium-no-hand-block"
+      }
+    ],
+    "placed": {
+      "turnBefore": 4,
+      "turnAfter": 4,
+      "ordinal": 66
+    },
+    "lock": {
+      "turnBefore": 4,
+      "turnAfter": 4,
+      "ordinal": 66
+    },
+    "sourceApex": null,
+    "sourceFirst": 27,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 32,
+    "seed": 2177798439,
+    "seat": 0,
+    "arm": "labLean",
+    "finished": true,
+    "winner": 0,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 12,
+    "actions": 184,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+      "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": 3,
+    "sourceFirst": 3,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 32,
+    "seed": 2177798439,
+    "seat": 0,
+    "arm": "barbGeneric",
+    "finished": true,
+    "winner": 0,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 16,
+    "actions": 231,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f",
+      "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": {
+      "turnBefore": 4,
+      "turnAfter": 4,
+      "ordinal": 68
+    },
+    "lock": null,
+    "sourceApex": 9,
+    "sourceFirst": 9,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 32,
+    "seed": 2177798439,
+    "seat": 0,
+    "arm": "barbSecretGeneric",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 15,
+    "actions": 179,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7",
+      "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": {
+      "turnBefore": 12,
+      "turnAfter": 12,
+      "ordinal": 155
+    },
+    "lock": {
+      "turnBefore": 12,
+      "turnAfter": 12,
+      "ordinal": 155
+    },
+    "sourceApex": 9,
+    "sourceFirst": 9,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 32,
+    "seed": 2177798439,
+    "seat": 0,
+    "arm": "barbSecret",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 15,
+    "actions": 171,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7",
+      "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+    ],
+    "barbAudit": [
+      {
+        "turn": 2,
+        "why": "v2-bin-basic",
+        "card": "Binacle LOR",
+        "target": {
+          "player": 2,
+          "slot": 2,
+          "index": 1
+        }
+      },
+      {
+        "turn": 2,
+        "why": "v2-stadium",
+        "card": "Brooklet Hill GRI",
+        "target": {
+          "player": 0,
+          "slot": 0,
+          "index": 0
+        }
+      }
+    ],
+    "barbPaperAudit": [],
+    "placed": {
+      "turnBefore": 12,
+      "turnAfter": 12,
+      "ordinal": 155
+    },
+    "lock": {
+      "turnBefore": 12,
+      "turnAfter": 12,
+      "ordinal": 155
+    },
+    "sourceApex": 9,
+    "sourceFirst": 9,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 32,
+    "seed": 2177798439,
+    "seat": 1,
+    "arm": "labLean",
+    "finished": true,
+    "winner": 0,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 9,
+    "actions": 114,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246",
+      "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": 6,
+    "sourceFirst": 2,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 32,
+    "seed": 2177798439,
+    "seat": 1,
+    "arm": "barbGeneric",
+    "finished": true,
+    "winner": 0,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 23,
+    "actions": 218,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246",
+      "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": {
+      "turnBefore": 5,
+      "turnAfter": 5,
+      "ordinal": 89
+    },
+    "lock": null,
+    "sourceApex": 6,
+    "sourceFirst": 2,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 32,
+    "seed": 2177798439,
+    "seat": 1,
+    "arm": "barbSecretGeneric",
+    "finished": true,
+    "winner": 0,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 8,
+    "actions": 83,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246",
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": 4,
+    "sourceFirst": 2,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 32,
+    "seed": 2177798439,
+    "seat": 1,
+    "arm": "barbSecret",
+    "finished": true,
+    "winner": 0,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 11,
+    "actions": 132,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246",
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7"
+    ],
+    "barbAudit": [
+      {
+        "turn": 1,
+        "why": "v2-fog-core",
+        "card": "Fog Crystal CRE",
+        "target": {
+          "player": 0,
+          "slot": 0,
+          "index": 0
+        }
+      },
+      {
+        "turn": 1,
+        "why": "v2-prompt",
+        "kind": "fog",
+        "selected": [
+          "Shadow Rider Calyrex V CRE"
+        ]
+      },
+      {
+        "turn": 1,
+        "why": "v2-core-basic",
+        "card": "Shadow Rider Calyrex V CRE",
+        "target": {
+          "player": 2,
+          "slot": 2,
+          "index": 0
+        }
+      },
+      {
+        "turn": 3,
+        "why": "v2-arven",
+        "card": "Arven SVI",
+        "target": {
+          "player": 0,
+          "slot": 0,
+          "index": 0
+        }
+      },
+      {
+        "turn": 3,
+        "why": "v2-prompt",
+        "kind": "arven",
+        "selected": [
+          "Boost Shake EVS",
+          "Forest Seal Stone SIT"
+        ]
+      },
+      {
+        "turn": 3,
+        "why": "v2-seal-tool",
+        "card": "Forest Seal Stone SIT",
+        "target": {
+          "player": 2,
+          "slot": 2,
+          "index": 0
+        }
+      },
+      {
+        "turn": 3,
+        "why": "v2-seal",
+        "target": "Brooklet Hill"
+      },
+      {
+        "turn": 3,
+        "why": "v2-prompt",
+        "kind": "seal",
+        "selected": [
+          "Brooklet Hill GRI"
+        ]
+      },
+      {
+        "turn": 3,
+        "why": "v2-stadium",
+        "card": "Brooklet Hill GRI",
+        "target": {
+          "player": 0,
+          "slot": 0,
+          "index": 0
+        }
+      },
+      {
+        "turn": 3,
+        "why": "v2-brooklet-search"
+      },
+      {
+        "turn": 3,
+        "why": "v2-prompt",
+        "kind": "brooklet",
+        "selected": [
+          "Binacle LOR"
+        ]
+      }
+    ],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": 6,
+    "sourceFirst": 2,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 22,
+    "seed": 917360411,
+    "seat": 0,
+    "arm": "labLean",
+    "finished": true,
+    "winner": 0,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 12,
+    "actions": 152,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+      "3fe3eb796e7420b2ca58ac2061fb04d9f9719c97030442e7e3e81faca3b1f621"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": null,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 22,
+    "seed": 917360411,
+    "seat": 0,
+    "arm": "barbGeneric",
+    "finished": true,
+    "winner": 0,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 14,
+    "actions": 163,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f",
+      "3fe3eb796e7420b2ca58ac2061fb04d9f9719c97030442e7e3e81faca3b1f621"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": null,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 22,
+    "seed": 917360411,
+    "seat": 0,
+    "arm": "barbSecretGeneric",
+    "finished": true,
+    "winner": 0,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 14,
+    "actions": 163,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7",
+      "3fe3eb796e7420b2ca58ac2061fb04d9f9719c97030442e7e3e81faca3b1f621"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": null,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 22,
+    "seed": 917360411,
+    "seat": 0,
+    "arm": "barbSecret",
+    "finished": true,
+    "winner": 0,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 10,
+    "actions": 140,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7",
+      "3fe3eb796e7420b2ca58ac2061fb04d9f9719c97030442e7e3e81faca3b1f621"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": {
+      "turnBefore": 8,
+      "turnAfter": 8,
+      "ordinal": 112
+    },
+    "lock": {
+      "turnBefore": 8,
+      "turnAfter": 8,
+      "ordinal": 112
+    },
+    "sourceApex": null,
+    "sourceFirst": null,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 22,
+    "seed": 917360411,
+    "seat": 1,
+    "arm": "labLean",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 11,
+    "actions": 174,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "3fe3eb796e7420b2ca58ac2061fb04d9f9719c97030442e7e3e81faca3b1f621",
+      "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": null,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 22,
+    "seed": 917360411,
+    "seat": 1,
+    "arm": "barbGeneric",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 19,
+    "actions": 157,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "3fe3eb796e7420b2ca58ac2061fb04d9f9719c97030442e7e3e81faca3b1f621",
+      "f12a2dbf1e0d90ea083dd2344f77e04b66956bc864f4c0ab47de5299e858664f"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": 12,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 22,
+    "seed": 917360411,
+    "seat": 1,
+    "arm": "barbSecretGeneric",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 11,
+    "actions": 135,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "3fe3eb796e7420b2ca58ac2061fb04d9f9719c97030442e7e3e81faca3b1f621",
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7"
+    ],
+    "barbAudit": [],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": null,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  },
+  {
+    "rank": 22,
+    "seed": 917360411,
+    "seat": 1,
+    "arm": "barbSecret",
+    "finished": true,
+    "winner": 1,
+    "error": null,
+    "reason": "engine-game-end",
+    "turns": 11,
+    "actions": 135,
+    "firstTurnSlot": 1,
+    "traceComplete": true,
+    "deckHashes": [
+      "3fe3eb796e7420b2ca58ac2061fb04d9f9719c97030442e7e3e81faca3b1f621",
+      "c85699bc677200fae0a5b88938bf872756d2065b2027b2319fd480fb8b61c6d7"
+    ],
+    "barbAudit": [
+      {
+        "turn": 1,
+        "why": "v2-shake-core",
+        "card": "Boost Shake EVS",
+        "target": {
+          "player": 0,
+          "slot": 0,
+          "index": 0
+        }
+      },
+      {
+        "turn": 1,
+        "why": "v2-prompt",
+        "kind": "shake",
+        "selected": [
+          "Shadow Rider Calyrex VMAX CRE"
+        ]
+      },
+      {
+        "turn": 1,
+        "why": "v2-prompt",
+        "kind": "shake",
+        "selected": [
+          "Shadow Rider Calyrex V CRE"
+        ]
+      }
+    ],
+    "barbPaperAudit": [],
+    "placed": null,
+    "lock": null,
+    "sourceApex": null,
+    "sourceFirst": null,
+    "researchSha": "a5f3c8c93d6d07d137c8bf8c2c6e113b7dcfcb54",
+    "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+  }
+]
