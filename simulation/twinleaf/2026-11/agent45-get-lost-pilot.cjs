@@ -68,6 +68,7 @@ function installGetLostPilot(ai,seat,{aggressive=false}={}){
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
   const {ChooseCardsPrompt}=engine('game/store/prompts/choose-cards-prompt');
   const {GamePhase}=engine('game/store/state/state');
+  const {Stage}=engine('game/store/card/card-types');
   const {GameMessage}=engine('game/game-message');
   const {StateUtils}=engine('game/store/state-utils');
   const id=seat===0?101:202,old=ai.decodeNextAction.bind(ai),audit=[];
@@ -108,7 +109,7 @@ function installGetLostPilot(ai,seat,{aggressive=false}={}){
       // For a held Basic, require a visible free-retreat provider and a
       // nonfull bench, not hypothetical future search or energy attachment.
       const stadium=StateUtils.getStadiumCard(s)?.name??'';
-      const freeProvider=cards(p.active.tools).some(c=>c.name==='Float Stone')||rows(p).some(x=>pc(x).name==='Latias ex')&&act?.stage===0&&!['Silent Lab','Path to the Peak','Power Plant'].includes(stadium)&&!['Iron Thorns ex','Galarian Weezing','Klefki'].includes(pc(o.active)?.name);
+      const freeProvider=cards(p.active.tools).some(c=>c.name==='Float Stone')||rows(p).some(x=>pc(x).name==='Latias ex')&&act?.stage===Stage.BASIC&&!['Silent Lab','Path to the Peak','Power Plant'].includes(stadium)&&!['Iron Thorns ex','Galarian Weezing','Klefki'].includes(pc(o.active)?.name);
       const c=get(p,GIR),i=p.bench.findIndex(x=>!pc(x)&&cards(x).length===0);
       if(aggressive&&c&&i>=0&&freeProvider&&!tried.has('bench')){
         tried.add('bench');const b=emit(s,new PlayCardAction(id,p.hand.cards.indexOf(c),target(SlotType.BENCH,i)),'get-lost-stage-held',plan);if(b)return b;
