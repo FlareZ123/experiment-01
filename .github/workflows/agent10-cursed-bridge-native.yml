@@ -1,0 +1,72 @@
+name: Agent10 fixed 60 Cursed Blast structural package
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent10-cursed-bridge-native.yml'
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - rank: 10
+            seed: 3200437801
+            cohort: diagnostic
+          - rank: 10
+            seed: 2431622088
+            cohort: fresh
+          - rank: 21
+            seed: 1709176153
+            cohort: diagnostic
+          - rank: 21
+            seed: 3277081509
+            cohort: fresh
+          - rank: 22
+            seed: 3895153431
+            cohort: diagnostic
+          - rank: 22
+            seed: 1879432096
+            cohort: fresh
+          - rank: 32
+            seed: 1394173659
+            cohort: diagnostic
+          - rank: 32
+            seed: 2968471529
+            cohort: fresh
+          - rank: 31
+            seed: 2083760599
+            cohort: diagnostic
+          - rank: 31
+            seed: 1881496353
+            cohort: fresh
+          - rank: 6
+            seed: 2055137291
+            cohort: diagnostic
+          - rank: 6
+            seed: 344361782
+            cohort: fresh
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/agent10-cursed-bridge.test.cjs
+      - run: node simulation/twinleaf/2026-11/agent10-cursed-bridge-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} ${{ matrix.cohort }} artifacts/curse-bridge
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: curse-bridge-${{ matrix.rank }}-${{ matrix.seed }}
+          path: artifacts/curse-bridge
+          retention-days: 7

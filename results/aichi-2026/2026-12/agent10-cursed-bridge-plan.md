@@ -1,0 +1,7 @@
+# Compact Cursed Blast fixed-60 challenger
+
+Parent: agent45-espathra-compact-v1 (52/58 developmental paired field result; no qualification). Replace Flittle and Espathra ex with Duskull PRE 35 / Dusclops PRE 36. Curse2 retains Evolution Incense; Curse3 replaces Incense with Dusknoir PRE 37. Neither list changes by rank or seat. Same 12 Psychic Energy.
+
+Hypothesis: use zero-Energy Ability damage to cross a real KO breakpoint or remove active low-HP lock/wall, while developing the core Calyrex engine first. Post-sacrifice Rondo loses a bench body and Max Geist loses attached Psychic Energy. Native legal actions and prompt targets only; no hidden opponent information. Protect the opponent's last prize, own last body, Hood targets, and existing attack KOs. Unknown attack defenses are excluded from combined-KO projection.
+
+Screen: ranks 10,21,22,32,31,6; two seeds each, both seats, three fixed deck arms; 72 games. Historical diagnostic cohort and independently selected fresh seed cohort separate. Rank31 V5 guarded source; Regidrago v7 and Thorns v4 for their respective ranks; shared v15/connector/tempo/wall/weakness stack. Existing Compact tax policy retained. This is a package plus corresponding policy comparison, not a pure one-card causal attribution. Evaluate positive-prize trade, actual blast target resolutions, follow-on KOs, lock-removal progress, prize liability, and paired W/L. Do not select by diagnostic wins alone or claim field win rate.
