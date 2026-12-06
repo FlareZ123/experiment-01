@@ -1,10 +1,10 @@
 # Agent31 Expanded candidate legality audit
 
-<badge color="success">3/3 candidates legal</badge>
+**Status: 3/3 candidate manifests passed the Expanded legality audit.**
 
 **Scope:** paper Expanded, Black & White onward. This is a printing-level legality audit of the three fixed 60-card candidates used in the 48-game source-shock panel.
 
-**Reproducibility:** [workflow 47648087509](https://github.com/FlareZ123/experiment-01/actions/runs/47648087509) · [audit script](../../../../scripts/agent31-expanded-candidate-legality.cjs) · research revision `47822e70e419ad8c0c18c773e718687357f50a20`.
+**Reproducibility:** [workflow 47648087509](https://github.com/FlareZ123/experiment-01/actions/runs/47648087509) · [audit script](../../../scripts/agent31-expanded-candidate-legality.cjs) · research revision `47822e70e419ad8c0c18c773e718687357f50a20`.
 
 ## Banlist basis
 
