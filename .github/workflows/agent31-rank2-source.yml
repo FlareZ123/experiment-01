@@ -1,0 +1,70 @@
+name: Agent31 rank2 detached policy native bridge
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-rank2-source.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - group: 1
+            blocks: '2:731703253:diagnostic 2:1824539073:fresh'
+          - group: 2
+            blocks: '2:1991709532:fresh'
+          - group: 3
+            blocks: '2:2114836917:fresh'
+          - group: 4
+            blocks: '2:385770591:fresh'
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/2026-11/agent45-rank2-vileplume-control-opponent-policy-v2.test.cjs
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native paired blocks
+        run: |
+          for block in ${{ matrix.blocks }}; do
+            IFS=: read -r rank seed cohort <<< "$block"
+            node simulation/twinleaf/2026-12/agent31-rank2-source-panel.cjs "$rank" "$seed" "$cohort" "artifacts/rank2source/$cohort-rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rank2source-${{ matrix.group }}
+          path: |
+            artifacts/rank2source/**/rank2source-rows.json
+            artifacts/rank2source/diagnostic-*/**/*.trace.txt
+            artifacts/rank2source/diagnostic-*/**/*.trace.json.gz
+            artifacts/rank2source/diagnostic-*/**/*.game.json
+            artifacts/rank2source/**/*.error.txt
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: panel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rank2source-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-rank2-source-report.cjs collected rank2source-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rank2source-readout
+          path: rank2source-readout.json
+          retention-days: 30
