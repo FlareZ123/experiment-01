@@ -22,7 +22,7 @@ const mon=x=>x?.getPokemonCard?.(),name=x=>mon(x)?.name;
 const basic=c=>['Psychic Energy','Basic Psychic Energy'].includes(c?.name);
 const energies=x=>(x?.energies?.cards??[]).filter(basic).length;
 const tools=x=>Array.isArray(x?.tools)?x.tools:(x?.tools?.cards??[]);
-function installPatchRondo(ai,seat){
+function installPatchRondo(ai,seat,{deferAttack=false,connector=false}={}){
  const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
  const {AttackAction,RetreatAction}=engine('game/store/actions/game-actions');
  const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -45,7 +45,7 @@ function installPatchRondo(ai,seat){
  const manual=(s,p)=>p.energyPlayedTurn<s.turn&&!p.cannotPlayEnergyCards;
  const psychic=x=>mon(x)?.cardType?.includes(CardType.PSYCHIC);
  const safePivot=(s,p,i)=>i>=0&&(p.active.energies?.cards??[]).length===0&&p.retreatedTurn!==s.turn&&valid(s,new RetreatAction(id,i));
- let turn=-1,pending=null,tried=new Set(),committed=null;
+ let turn=-1,pending=null,tried=new Set(),committed=null,recoveryTarget=null;
  const log=(s,why,extra={})=>audit.push({turn:s.turn,why,...extra});
  function play(s,p,c,t,kind,extra={}){
   if(!c||tried.has(c))return;
@@ -56,6 +56,20 @@ function installPatchRondo(ai,seat){
  function choose(s,p,q){
   if(!pending)return;
   const z=pending;
+  if(connector&&z.kind==='draw-compress'&&q instanceof ChooseCardsPrompt&&q.cards===p.deck&&q.message===GameMessage.CHOOSE_CARD_TO_DISCARD){
+   let xs=[];const spt=q.cards.cards.find(c=>c.name==="Lillie's Determination"&&ok(q,[c],s))??q.cards.cards.find(c=>c.name==='Iono'&&ok(q,[c],s));
+   if(spt)xs.push(spt);
+   for(const c of q.cards.cards.filter(basic)){if(xs.length>=3)break;if(ok(q,[...xs,c],s))xs.push(c)}
+   if(ok(q,xs,s)){pending=null;recoveryTarget=spt?.name??null;log(s,'patch-rondo-draw-compressed',{supporter:recoveryTarget,energy:xs.filter(basic).length});return new ResolvePromptAction(q.id,xs)}
+  }
+  if(connector&&z.kind==='recover-draw'&&q instanceof ChooseCardsPrompt&&q.cards===p.discard&&q.message===GameMessage.CHOOSE_CARD_TO_HAND){
+   const c=q.cards.cards.find(c=>c.name===recoveryTarget&&ok(q,[c],s));
+   if(c){pending=null;log(s,'patch-rondo-draw-recovered',{supporter:c.name});return new ResolvePromptAction(q.id,[c])}
+  }
+  if(connector&&z.kind==='treasure-fuel'&&q instanceof ChooseCardsPrompt&&q.cards===p.hand&&q.message===GameMessage.CHOOSE_CARD_TO_DISCARD){
+   const e=q.cards.cards.filter(basic);
+   if(e.length>Number(manual(s,p))&&ok(q,[e[0]],s)){pending=null;log(s,'patch-rondo-treasure-fuel',{});return new ResolvePromptAction(q.id,[e[0]])}
+  }
   if(z.kind==='compress'&&q instanceof ChooseCardsPrompt&&q.cards===p.deck&&q.message===GameMessage.CHOOSE_CARD_TO_DISCARD){
    let xs=[];for(const c of q.cards.cards.filter(basic)){if(xs.length>=z.n)break;if(ok(q,[...xs,c],s))xs.push(c)}
    if(ok(q,xs,s)){pending=null;log(s,'patch-rondo-compressed',{n:xs.length});return new ResolvePromptAction(q.id,xs)}
@@ -69,7 +83,7 @@ function installPatchRondo(ai,seat){
    if(c){pending=null;log(s,'patch-rondo-moved',{from:z.from,to:z.to});return new ResolvePromptAction(q.id,[{from:slot(z.from),to:slot(z.to),card:c}])}
   }
  }
- function plan(s,p){
+ function plan(s,p,{allowAttack=true,terminalOnly=false}={}){
   const o=s.players.find(x=>x.id!==p.id),stadium=st(s),rs=rows(p),os=rows(o);
   const target=mon(o.active);if(!target)return;
   const fairy=rs.some(r=>name(r.x)===CLEF&&!r.x.noAbilities)&&!['Silent Lab','Path to the Peak'].includes(stadium)&&!os.some(r=>['Garbodor','Galarian Weezing','Alolan Muk','Iron Thorns ex','Klefki'].includes(name(r.x)));
@@ -82,14 +96,28 @@ function installPatchRondo(ai,seat){
   const attackName=r=>name(r.x)===CLEF?'Full Moon Rondo':'Max Geist';
   const core=rs.filter(r=>[CLEF,MAX].includes(name(r.x))&&(r.i===-1||safePivot(s,p,r.i))&&!r.x.cannotAttackNextTurn&&!r.x.cannotAttack);
   const ready=core.filter(r=>energies(r.x)>=attackCost(name(r.x),stadium));
-  if(committed!==null&&canAttack&&!blocked&&dragon&&fairy&&!hood){
+  if(allowAttack&&committed!==null&&canAttack&&!blocked&&dragon&&fairy&&!hood){
    const r=ready.find(r=>r.i===committed);
    if(r&&getDamage(r,0)>=remaining){
     const a=r.i===-1?new AttackAction(id,attackName(r)):new RetreatAction(id,r.i);
     if(valid(s,a)){committed=-1;log(s,r.i===-1?'patch-rondo-attack':'patch-rondo-pivot',{attack:attackName(r)});return a}
    }
   }
-  if(p.cannotPlayItemCards)return;
+  if(terminalOnly||p.cannotPlayItemCards)return;
+  // Compressor + Seeker is a deterministic access chain, not draw luck.
+  // Reserve existing legal draw/Arven options and require a thin hand.
+  const support=s.turn>1&&p.supporterTurn<s.turn&&!p.cannotPlaySupporterCards;
+  const drawNames=["Lillie's Determination",'Iono'];
+  if(connector&&support){
+   if(recoveryTarget&&p.discard.cards.some(c=>c.name===recoveryTarget)&&get(p,'VS Seeker')){
+    const a=play(s,p,get(p,'VS Seeker'),board,'recover-draw');if(a)return a
+   }
+   if(!recoveryTarget&&p.hand.cards.length<=6&&get(p,'VS Seeker')&&get(p,BC)&&
+      !p.hand.cards.some(c=>drawNames.includes(c.name)||c.name==='Arven')&&
+      !p.discard.cards.some(c=>drawNames.includes(c.name)||c.name==='Arven')){
+    const a=play(s,p,get(p,BC),board,'draw-compress');if(a)return a
+   }
+  }
   const held=p.hand.cards.filter(basic).length,patches=count(p,PATCH),discard=p.discard.cards.filter(basic).length;
   const switches=count(p,SWITCH),compressor=!!get(p,BC);
   const donors=rs.filter(r=>r.i>=0&&psychic(r.x)&&![CLEF,MAX,V].includes(name(r.x)));
@@ -124,10 +152,23 @@ function installPatchRondo(ai,seat){
  }
  ai.decodeNextAction=s=>{
   const p=s.players.find(x=>x.id===id);if(!p)return old(s);
-  if(turn!==s.turn){turn=s.turn;tried=new Set();pending=null;committed=null}
+  if(turn!==s.turn){turn=s.turn;tried=new Set();pending=null;committed=null;recoveryTarget=null}
   const q=s.prompts.find(x=>x.playerId===id&&x.result===undefined);if(q)return choose(s,p,q)||old(s);
   if(s.prompts.some(x=>x.result===undefined)||s.phase!==GamePhase.PLAYER_TURN||s.players[s.activePlayer]?.id!==id)return old(s);
-  pending=null;return plan(s,p)||old(s);
+  pending=null;
+  const early=plan(s,p,{allowAttack:!deferAttack});if(early)return early;
+  const a=old(s);
+  // Never preempt productive setup for an early projected KO. At the
+  // attack/pass boundary the opponent cannot respond before the attack.
+  if(deferAttack&&committed!==null&&['AttackAction','PassTurnAction'].includes(a?.constructor?.name)){
+   const finish=plan(s,p,{allowAttack:true,terminalOnly:true});if(finish)return finish
+  }
+  if(connector&&a?.constructor?.name==='PlayCardAction'&&p.hand.cards[a.handIndex]?.name==='Mysterious Treasure'&&
+     !p.cannotPlayItemCards&&get(p,PATCH)&&!p.discard.cards.some(basic)&&p.hand.cards.filter(basic).length>Number(manual(s,p))&&
+     rows(p).some(r=>r.i>=0&&psychic(r.x)&&[CLEF,MAX,V].includes(name(r.x)))){
+   pending={kind:'treasure-fuel'};
+  }
+  return a;
  };
  return audit;
 }
