@@ -71,14 +71,17 @@ function plans(ctx){
      const r=damage(a,t,ctx,{added,extraBench:fills.length});
      if(!r||r.damage<t.hp||t.hp<=0)continue;
      const prize=Math.max(0,t.prizes-Number(t.prizeReduction||false));
-     const terminal=prize>=ctx.prizes||ctx.opp.length===1;
+     const reflectedKO=!!ctx.reflectionAware&&t.key==='a'&&t.reflectArmed&&r.damage>=a.hp;
+     // Reflective Barrier is cleared by gusting the target out of Active. If the attacker also falls,
+     // account for its own prizes. A simultaneous prize finish is not a clean terminal win.
+     const terminal=(prize>=ctx.prizes||ctx.opp.length===1)&&!(reflectedKO&&(a.prizes>=ctx.oppPrizes||ctx.own.length===1));
      const liability=fills.reduce((n,f)=>n+Math.max(0,f.prizes-1),0);
      if(liability&&!terminal)continue;
      // Prize first, then use fewer resources and preserve one-prize
      // attacker when equivalent. A terminal route dominates all.
      const cost=added.length*7+Number(gust)*12+Number(a.key!=='a'&&!gust)*5+fills.length*6+liability*10;
-     const score=Number(terminal)*100000+prize*1000-cost-a.prizes*2+Math.min(5,r.damage-t.hp)/100;
-     out.push({attacker:a.key,target:t.key,attack:r.attack,damage:r.damage,prize,terminal,added,fills:fills.map(x=>x.name),score});
+     const score=Number(terminal)*100000+prize*1000-(reflectedKO?a.prizes*1000:0)-cost-a.prizes*2+Math.min(5,r.damage-t.hp)/100;
+     out.push({attacker:a.key,target:t.key,attack:r.attack,damage:r.damage,prize,terminal,reflectedKO,added,fills:fills.map(x=>x.name),score});
      break;
     }
    }
@@ -105,7 +108,7 @@ function carrierPlan(ctx,recoverable,freeSlots){
  }
  return null;
 }
-function installRank30Tactics(ai,seat,{beforeAttack,recoveryV3=false}={}){
+function installRank30Tactics(ai,seat,{beforeAttack,recoveryV3=false,reflectionAware=false}={}){
  const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
  const {AttackAction,RetreatAction}=engine('game/store/actions/game-actions');
  const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -154,6 +157,7 @@ function installRank30Tactics(ai,seat,{beforeAttack,recoveryV3=false}={}){
     uncertainOutgoing:!!(x.attackDamageReductionNextTurnFilter||x.outgoingAttackDamageBonusNextTurnFilter),
     outgoingBonus:(x.whileActiveAttackDamageBonus??0)+(x.outgoingAttackDamageBonusNextTurn??0),
     outgoingReduction:x.attackDamageReductionNextTurn??0,
+    reflectArmed:!!x.retaliateOnDamageNextTurn?.reflect,
     prizeReduction:tools(x).some(z=>z.name==='Life Dew')&&stadium!=='Jamming Tower'||es.includes('Legacy Energy')&&stadium!=='Temple of Sinnoh'||!!x.denyPrizesIfKnockedOutNextTurn};
   };
   const maxBench=stadium==='Sky Field'?8:5;
@@ -167,7 +171,7 @@ function installRank30Tactics(ai,seat,{beforeAttack,recoveryV3=false}={}){
   // Latias/Float can be played from hand first (handled by native checks).
   const pivot=ow.some(r=>r.key!=='a'&&legalRetreat(s,p,r.key));
   return {own:ow.map(r=>row(r,true)),opp:op.map(r=>row(r,false)),ownBench:ow.length-1,oppBench:op.length-1,
-   prizes:nPrizes(p),stadium,fairyLive:liveFairy,manual:p.energyPlayedTurn<s.turn&&!p.cannotPlayEnergyCards,
+   prizes:nPrizes(p),oppPrizes:nPrizes(o),reflectionAware,stadium,fairyLive:liveFairy,manual:p.energyPlayedTurn<s.turn&&!p.cannotPlayEnergyCards,
    handEnergy:p.hand.cards.map(c=>c.name).filter(n=>psychicNames.includes(n)),
    gust:support(s,p)&&(!!get(p,'Guzma')||!p.cannotPlayItemCards&&!!get(p,'VS Seeker')&&p.discard.cards.some(c=>c.name==='Guzma')),
    fillers,pivot};
