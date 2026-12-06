@@ -1,0 +1,50 @@
+name: Agent8 rank30 Safeguard counter paired screen
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent8-rank30-counter.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - seed: 833443687
+            cohort: fresh
+          - seed: 2156296439
+            cohort: fresh
+          - seed: 3736995841
+            cohort: fresh
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent8-rank30-native-tactics.test.cjs tests/agent8-rank30-native-engine.test.cjs tests/agent8-rank30-reserve-v2.test.cjs tests/agent8-rank30-counter.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native paired screen
+        env:
+          SEED: ${{ matrix.seed }}
+          COHORT: ${{ matrix.cohort }}
+        run: |
+          for seat in 0 1; do
+            for mode in engine2 engine2counter; do
+              node simulation/twinleaf/2026-12/agent8-rank30-reserve-panel.cjs "$SEED" "$seat" "$mode" "$COHORT" "artifacts/rank30-counter/$COHORT/$SEED/seat-$seat/$mode"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rank30-counter-${{ matrix.cohort }}-${{ matrix.seed }}
+          path: artifacts/rank30-counter
+          retention-days: 30
