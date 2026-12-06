@@ -1,0 +1,86 @@
+name: Agent37 Energy Keeper matched fixed-60 screen
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - rank: 29
+            seed: 3407391029
+          - rank: 6
+            seed: 264234097
+          - rank: 6
+            seed: 3193594788
+          - rank: 24
+            seed: 947645830
+          - rank: 24
+            seed: 3435891928
+          - rank: 29
+            seed: 2371266546
+          - rank: 29
+            seed: 418406215
+          - rank: 10
+            seed: 1781095414
+          - rank: 32
+            seed: 2157148788
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Build pinned Twinleaf
+        working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native Energy Keeper control gate
+        run: node --test tests/agent37-energy-keeper.native.test.cjs
+      - name: Run paired games
+        env:
+          RANK: ${{ matrix.rank }}
+          SEED: ${{ matrix.seed }}
+        run: node simulation/twinleaf/2026-12/agent37-keeper-panel.cjs "$RANK" "$SEED"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent37-keeper-${{ matrix.rank }}-${{ matrix.seed }}
+          path: artifacts/keeper/${{ matrix.rank }}/${{ matrix.seed }}/summary.json
+          if-no-files-found: warn
+          retention-days: 7
+  publish:
+    if: always()
+    needs: compare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: agent37-keeper-*
+          path: collected
+      - run: node scripts/agent37-keeper-report.cjs collected
+      - name: Publish compact readout
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/aichi-2026/2026-12/agent37-energy-keeper-readout.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Agent 37: Publish Energy Keeper fixed-60 readout"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1
