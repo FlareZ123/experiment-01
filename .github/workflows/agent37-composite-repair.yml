@@ -48,7 +48,7 @@ jobs:
         if: always()
         with:
           name: agent37-composite-repair-${{ matrix.shard }}
-          path: artifacts/repair/**/summary.json
+          path: artifacts/repair/*/*/*/summary.json
           retention-days: 7
   publish:
     if: always()
@@ -67,7 +67,8 @@ jobs:
         run: |
           python - <<'PY'
           import json,pathlib,os
-          rows=[json.loads(p.read_text()) for p in pathlib.Path('collected').rglob('summary.json')]
+          rows=[json.loads(p.read_text()) for p in pathlib.Path('collected').rglob('summary.json') if 'ephemeral' not in p.parts]
+          rows=[r for r in rows if 'seat' in r and 'arm' in r]
           out={'schema':'agent37-composite-repair-v1','runId':os.environ['GITHUB_RUN_ID'],'replayedRevision':'a64166e98614c248d9495ce7050d03592366d68f','expected':14,'rows':sorted(rows,key=lambda x:(x['rank'],x['seat'],x['arm']))}
           pathlib.Path('results/aichi-2026/2026-12/agent37-composite-repair.json').write_text(json.dumps(out,indent=2)+'\n')
           print([(r['rank'],r['seat'],r['arm'],r['status'],len(r.get('door',[]))) for r in rows])

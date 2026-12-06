@@ -69,8 +69,8 @@ function installDirectEngine(ai,seat){
     const hosts=mature(s,p).sort((a,b)=>Number(b!==p.active)-Number(a!==p.active)||(a.damage??0)-(b.damage??0)||nP(b)-nP(a));
     for(const z of hosts){const t=z===p.active?loc(SlotType.ACTIVE):loc(SlotType.BENCH,p.bench.indexOf(z));const a=play(s,p,h(p,MAX),t,'evolve:'+JSON.stringify(t),'direct-engine-evolve',{target:t.slot});if(a)return a;}
    }
-   if(h(p,'Psychic Energy')&&p.bench.some(z=>pk(z)?.cardType?.includes(CardType.PSYCHIC))){
-    for(const z of rows(p).filter(z=>full(z)===MAX)){
+   if(cards(p.deck).length>=2&&h(p,'Psychic Energy')&&p.bench.some(z=>pk(z)?.cardType?.includes(CardType.PSYCHIC))){
+    for(const z of rows(p).filter(z=>full(z)===MAX&&!p.marker.hasMarker('UNDERWORLD_DOOR_MARKER',pk(z)))){
      const t=z===p.active?loc(SlotType.ACTIVE):loc(SlotType.BENCH,p.bench.indexOf(z));const a=emit(s,new UseAbilityAction(id,'Underworld Door',t),'door:'+JSON.stringify(t),'direct-engine-door');if(a)return a;
     }
    }

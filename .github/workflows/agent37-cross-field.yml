@@ -31,7 +31,7 @@ jobs:
         if: always()
         with:
           name: agent37-cross-field-${{ matrix.shard }}
-          path: artifacts/cross-field/**/summary.json
+          path: artifacts/cross-field/*/*/*/*/summary.json
           if-no-files-found: warn
           retention-days: 7
   publish:

@@ -1,0 +1,50 @@
+name: Agent37 recover completed summaries
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47668200130
+          pattern: agent37-composite-repair-*
+          path: repair-collected
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47668386677
+          pattern: agent37-cross-field-*
+          path: cross-collected
+      - name: Recover original 14 replay cells
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          rows=[json.loads(p.read_text()) for p in pathlib.Path('repair-collected').rglob('summary.json') if 'ephemeral' not in p.parts]
+          rows=[r for r in rows if 'seat' in r and 'arm' in r]
+          assert len(rows)==14 and len({(r['rank'],r['seed'],r['seat'],r['arm']) for r in rows})==14
+          out={'schema':'agent37-composite-repair-v1','runId':'47668200130','replayedRevision':'a64166e98614c248d9495ce7050d03592366d68f','expected':14,'rows':sorted(rows,key=lambda x:(x['rank'],x['seat'],x['arm']))}
+          pathlib.Path('results/aichi-2026/2026-12/agent37-composite-repair.json').write_text(json.dumps(out,indent=2)+'\n')
+          print([(r['rank'],r['seat'],r['arm'],r['status'],len(r.get('door',[]))) for r in rows])
+          PY
+      - run: node scripts/agent37-cross-field-report.cjs cross-collected
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/aichi-2026/2026-12/agent37-composite-repair.json results/aichi-2026/2026-12/agent37-cross-field-readout.json
+          git commit -m "Agent 37: Recover original replay and cross-field summaries without rerunning games"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1
