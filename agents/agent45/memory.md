@@ -1,3 +1,7 @@
+## 00:50 checkpoint — insurance recovery and Thorns mixed
+
+Board insurance run47589119643 32/32 terminal; diagnostic rank14/3992926859 seat1 legal second Clefairy T11, T12 board-out -> T19 prize win; fresh 11/12 unchanged, no fresh triggers. Retain opt-in boardInsurance. Thorns run47589342123 48/48 terminal; clock+exit diagnostic rank29/2797556776 seat0 T46 loss -> T45 win, prolonged Shadow Mist T3-25, one opponent attack, late Penny pickups; fresh rank29/144678906 seat0 T47 win -> T83 deck-out after early FSS/Penny and funding. New frontier no activations; reject full combined policy; isolate holdMist boundary. All result files saved. No qualification. Next source and candidate fresh independent panel; no repeating prior seed grid as fresh.
+
 ## 00:47 checkpoint — confirmed native Safeguard repair
 
 Run 47588706100 48/48 terminal and full traces. Diagnostic 3/4 baseline -> 4/4 Lab-only and combined. Fresh 11/12 baseline and Lab-only (no new triggers), combined 9/12, both fresh rank7 seed4100474306 regressions by deckout. Reject combined reserve; next holdout may use opt-in labPilot:'electrike', retaining wallResponse:true. Rank7 seed427020018 seat0 exact repair T18 Silent Lab, Max Geist, T22 win instead of T64 deck-out. Readout and paired JSON saved. Board insurance 7d718cec run 47589119643, Thorns frontier 97d689e6 run 47589342123 pending. No new fixed-list qualification.
