@@ -1,0 +1,693 @@
+{
+  "schema": "agent37-stock-readout-v1",
+  "expected": 48,
+  "fresh": {
+    "labLean": {
+      "stockInterventions": 0,
+      "wins": 0,
+      "losses": 0,
+      "unresolved": 10,
+      "shieldGames": 0,
+      "beltGames": 0,
+      "earlyBeltGames": 0,
+      "wallShieldGames": 0,
+      "intents": 0
+    },
+    "leanStockWall": {
+      "stockInterventions": 0,
+      "wins": 0,
+      "losses": 0,
+      "unresolved": 10,
+      "shieldGames": 0,
+      "beltGames": 0,
+      "earlyBeltGames": 0,
+      "wallShieldGames": 0,
+      "intents": 0
+    },
+    "leanRecyclerGeneric": {
+      "stockInterventions": 0,
+      "wins": 0,
+      "losses": 0,
+      "unresolved": 10,
+      "shieldGames": 0,
+      "beltGames": 0,
+      "earlyBeltGames": 0,
+      "wallShieldGames": 0,
+      "intents": 0
+    },
+    "leanRecycler": {
+      "stockInterventions": 0,
+      "wins": 0,
+      "losses": 0,
+      "unresolved": 10,
+      "shieldGames": 0,
+      "beltGames": 0,
+      "earlyBeltGames": 0,
+      "wallShieldGames": 0,
+      "intents": 0
+    }
+  },
+  "diagnostic": {
+    "labLean": {
+      "stockInterventions": 0,
+      "wins": 0,
+      "losses": 0,
+      "unresolved": 2,
+      "shieldGames": 0,
+      "beltGames": 0,
+      "earlyBeltGames": 0,
+      "wallShieldGames": 0,
+      "intents": 0
+    },
+    "leanStockWall": {
+      "stockInterventions": 0,
+      "wins": 0,
+      "losses": 0,
+      "unresolved": 2,
+      "shieldGames": 0,
+      "beltGames": 0,
+      "earlyBeltGames": 0,
+      "wallShieldGames": 0,
+      "intents": 0
+    },
+    "leanRecyclerGeneric": {
+      "stockInterventions": 0,
+      "wins": 0,
+      "losses": 0,
+      "unresolved": 2,
+      "shieldGames": 0,
+      "beltGames": 0,
+      "earlyBeltGames": 0,
+      "wallShieldGames": 0,
+      "intents": 0
+    },
+    "leanRecycler": {
+      "stockInterventions": 0,
+      "wins": 0,
+      "losses": 0,
+      "unresolved": 2,
+      "shieldGames": 0,
+      "beltGames": 0,
+      "earlyBeltGames": 0,
+      "wallShieldGames": 0,
+      "intents": 0
+    }
+  },
+  "byRank": {
+    "6": {
+      "labLean": {
+        "stockInterventions": 0,
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "shieldGames": 0,
+        "beltGames": 0,
+        "earlyBeltGames": 0,
+        "wallShieldGames": 0,
+        "intents": 0
+      },
+      "leanStockWall": {
+        "stockInterventions": 0,
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "shieldGames": 0,
+        "beltGames": 0,
+        "earlyBeltGames": 0,
+        "wallShieldGames": 0,
+        "intents": 0
+      },
+      "leanRecyclerGeneric": {
+        "stockInterventions": 0,
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "shieldGames": 0,
+        "beltGames": 0,
+        "earlyBeltGames": 0,
+        "wallShieldGames": 0,
+        "intents": 0
+      },
+      "leanRecycler": {
+        "stockInterventions": 0,
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "shieldGames": 0,
+        "beltGames": 0,
+        "earlyBeltGames": 0,
+        "wallShieldGames": 0,
+        "intents": 0
+      }
+    },
+    "10": {
+      "labLean": {
+        "stockInterventions": 0,
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "shieldGames": 0,
+        "beltGames": 0,
+        "earlyBeltGames": 0,
+        "wallShieldGames": 0,
+        "intents": 0
+      },
+      "leanStockWall": {
+        "stockInterventions": 0,
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "shieldGames": 0,
+        "beltGames": 0,
+        "earlyBeltGames": 0,
+        "wallShieldGames": 0,
+        "intents": 0
+      },
+      "leanRecyclerGeneric": {
+        "stockInterventions": 0,
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "shieldGames": 0,
+        "beltGames": 0,
+        "earlyBeltGames": 0,
+        "wallShieldGames": 0,
+        "intents": 0
+      },
+      "leanRecycler": {
+        "stockInterventions": 0,
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "shieldGames": 0,
+        "beltGames": 0,
+        "earlyBeltGames": 0,
+        "wallShieldGames": 0,
+        "intents": 0
+      }
+    },
+    "24": {
+      "labLean": {
+        "stockInterventions": 0,
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "shieldGames": 0,
+        "beltGames": 0,
+        "earlyBeltGames": 0,
+        "wallShieldGames": 0,
+        "intents": 0
+      },
+      "leanStockWall": {
+        "stockInterventions": 0,
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "shieldGames": 0,
+        "beltGames": 0,
+        "earlyBeltGames": 0,
+        "wallShieldGames": 0,
+        "intents": 0
+      },
+      "leanRecyclerGeneric": {
+        "stockInterventions": 0,
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "shieldGames": 0,
+        "beltGames": 0,
+        "earlyBeltGames": 0,
+        "wallShieldGames": 0,
+        "intents": 0
+      },
+      "leanRecycler": {
+        "stockInterventions": 0,
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "shieldGames": 0,
+        "beltGames": 0,
+        "earlyBeltGames": 0,
+        "wallShieldGames": 0,
+        "intents": 0
+      }
+    },
+    "29": {
+      "labLean": {
+        "stockInterventions": 0,
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 4,
+        "shieldGames": 0,
+        "beltGames": 0,
+        "earlyBeltGames": 0,
+        "wallShieldGames": 0,
+        "intents": 0
+      },
+      "leanStockWall": {
+        "stockInterventions": 0,
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 4,
+        "shieldGames": 0,
+        "beltGames": 0,
+        "earlyBeltGames": 0,
+        "wallShieldGames": 0,
+        "intents": 0
+      },
+      "leanRecyclerGeneric": {
+        "stockInterventions": 0,
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 4,
+        "shieldGames": 0,
+        "beltGames": 0,
+        "earlyBeltGames": 0,
+        "wallShieldGames": 0,
+        "intents": 0
+      },
+      "leanRecycler": {
+        "stockInterventions": 0,
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 4,
+        "shieldGames": 0,
+        "beltGames": 0,
+        "earlyBeltGames": 0,
+        "wallShieldGames": 0,
+        "intents": 0
+      }
+    }
+  },
+  "paired": {
+    "leanStockWall": {
+      "gain": 0,
+      "loss": 0,
+      "unresolved": 10
+    },
+    "leanRecyclerGeneric": {
+      "gain": 0,
+      "loss": 0,
+      "unresolved": 10
+    },
+    "leanRecycler": {
+      "gain": 0,
+      "loss": 0,
+      "unresolved": 10
+    }
+  },
+  "rows": [
+    {
+      "rank": 6,
+      "seed": 4259288823,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 6,
+      "seed": 4259288823,
+      "seat": 0,
+      "arm": "leanRecycler",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 6,
+      "seed": 4259288823,
+      "seat": 0,
+      "arm": "leanRecyclerGeneric",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 6,
+      "seed": 4259288823,
+      "seat": 0,
+      "arm": "leanStockWall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 6,
+      "seed": 4259288823,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 6,
+      "seed": 4259288823,
+      "seat": 1,
+      "arm": "leanRecycler",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 6,
+      "seed": 4259288823,
+      "seat": 1,
+      "arm": "leanRecyclerGeneric",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 6,
+      "seed": 4259288823,
+      "seat": 1,
+      "arm": "leanStockWall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 3396619686,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 3396619686,
+      "seat": 0,
+      "arm": "leanRecycler",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 3396619686,
+      "seat": 0,
+      "arm": "leanRecyclerGeneric",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 3396619686,
+      "seat": 0,
+      "arm": "leanStockWall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 3396619686,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 3396619686,
+      "seat": 1,
+      "arm": "leanRecycler",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 3396619686,
+      "seat": 1,
+      "arm": "leanRecyclerGeneric",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 3396619686,
+      "seat": 1,
+      "arm": "leanStockWall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 24,
+      "seed": 3993550168,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 24,
+      "seed": 3993550168,
+      "seat": 0,
+      "arm": "leanRecycler",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 24,
+      "seed": 3993550168,
+      "seat": 0,
+      "arm": "leanRecyclerGeneric",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 24,
+      "seed": 3993550168,
+      "seat": 0,
+      "arm": "leanStockWall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 24,
+      "seed": 3993550168,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 24,
+      "seed": 3993550168,
+      "seat": 1,
+      "arm": "leanRecycler",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 24,
+      "seed": 3993550168,
+      "seat": 1,
+      "arm": "leanRecyclerGeneric",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 24,
+      "seed": 3993550168,
+      "seat": 1,
+      "arm": "leanStockWall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 732895666,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 732895666,
+      "seat": 0,
+      "arm": "leanRecycler",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 732895666,
+      "seat": 0,
+      "arm": "leanRecyclerGeneric",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 732895666,
+      "seat": 0,
+      "arm": "leanStockWall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 732895666,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 732895666,
+      "seat": 1,
+      "arm": "leanRecycler",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 732895666,
+      "seat": 1,
+      "arm": "leanRecyclerGeneric",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 732895666,
+      "seat": 1,
+      "arm": "leanStockWall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 2026290164,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 2026290164,
+      "seat": 0,
+      "arm": "leanRecycler",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 2026290164,
+      "seat": 0,
+      "arm": "leanRecyclerGeneric",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 2026290164,
+      "seat": 0,
+      "arm": "leanStockWall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 2026290164,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 2026290164,
+      "seat": 1,
+      "arm": "leanRecycler",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 2026290164,
+      "seat": 1,
+      "arm": "leanRecyclerGeneric",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 2026290164,
+      "seat": 1,
+      "arm": "leanStockWall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 3407391029,
+      "diagnostic": true,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 3407391029,
+      "diagnostic": true,
+      "seat": 0,
+      "arm": "leanRecycler",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 3407391029,
+      "diagnostic": true,
+      "seat": 0,
+      "arm": "leanRecyclerGeneric",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 3407391029,
+      "diagnostic": true,
+      "seat": 0,
+      "arm": "leanStockWall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 3407391029,
+      "diagnostic": true,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 3407391029,
+      "diagnostic": true,
+      "seat": 1,
+      "arm": "leanRecycler",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 3407391029,
+      "diagnostic": true,
+      "seat": 1,
+      "arm": "leanRecyclerGeneric",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 29,
+      "seed": 3407391029,
+      "diagnostic": true,
+      "seat": 1,
+      "arm": "leanStockWall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    }
+  ]
+}
