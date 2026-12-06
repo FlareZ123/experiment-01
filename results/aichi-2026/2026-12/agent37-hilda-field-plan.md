@@ -1,0 +1,3 @@
+# Hilda field extension
+
+Following the separate direct engine factorial (2 fresh paired gains, 0 resolved regression, 1 unresolved), extend the fixed Hilda-for-T&D list and guarded direct engine pilot to the common 29-authenticated-rank matrix plus four hard extras. This is a new opponent/seed panel for Hilda, but the control results already exist and are not a blinded holdout. 66 isolated cells, matched source hashes and first-turn slots against the original LabLean control or rank26 isolated repair. Treat any unplayed/unresolved as unresolved, not as wins. Do not select on terminal-only rates. Report changes by rank and paid Hilda/Underworld Door interventions.
