@@ -1,0 +1,11 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {selectStart,targetPlan}=require('../simulation/twinleaf/2026-12/agent8-azelf-abduction.cjs');
+const A={name:'Azelf',fullName:'Azelf FLI'},V={name:'Shadow Rider Calyrex V',fullName:'Shadow Rider Calyrex V CRE'},E={name:'Psychic Energy'};
+const x=(key,name,units=0,retreat=1)=>({key,name,units,retreat});
+test('only going second with engine and fuel',()=>{assert.equal(selectStart([A,V,E],()=>true,false),null);assert.equal(selectStart([A,E],()=>true,true),null);assert.equal(selectStart([A,V],()=>true,true),null);assert.deepEqual(selectStart([A,V,E],()=>true,true),[A,V]);});
+test('remove only benched engine even without investment',()=>assert.equal(targetPlan([x('a','Tapu Lele-GX'),x('b0','Regidrago V')]).target,'b0'));
+test('gust invested active engine then abduction',()=>{const a=[x('a','Regidrago V',2),x('b0','Tapu Lele-GX'),x('b1','Crobat V',1)];assert.equal(targetPlan(a),null);assert.deepEqual(targetPlan(a,{canGust:true}),{target:'a',score:150,gust:'b0',name:'Regidrago V'});});
+test('ignore redundant unfunded body, effect shield, and zero-fuel clef',()=>{assert.equal(targetPlan([x('a','Regidrago V'),x('b0','Regidrago V')]),null);assert.equal(targetPlan([x('a','Tapu Lele-GX'),{...x('b0','Regidrago V',2),effectProtected:true}]),null);assert.equal(targetPlan([x('a','Tapu Lele-GX'),x('b0',"Lillie's Clefairy ex")]),null);});
+test('prefer high-value funded target over free redundant engine',()=>{const p=targetPlan([x('a','Tapu Lele-GX'),x('b0','Regidrago V',0),x('b1','Regidrago V',2)]);assert.equal(p.target,'b1');});
+test('fixed 60 with Penny replaced; Girafarig preserved',()=>{const d=require('../results/aichi-2026/2026-12/agent8-azelf-abduction-v1.json');assert.equal(d.cards.reduce((a,c)=>a+c.count,0),60);assert.equal(d.cards.find(c=>c.name==='Azelf').count,1);assert.equal(d.cards.find(c=>c.name==='Penny'),undefined);assert.equal(d.cards.find(c=>c.name==='Girafarig').count,1);});
