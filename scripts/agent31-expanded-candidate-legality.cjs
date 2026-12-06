@@ -7,7 +7,12 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const cardDir = path.join(root, 'resources/cards/en');
 const sets = JSON.parse(fs.readFileSync(path.join(root, 'resources/sets/en.json'), 'utf8'));
-const setByCode = new Map(sets.filter(s => s.ptcgoCode).map(s => [s.ptcgoCode, s]));
+const setsByCode = new Map();
+for (const set of sets) {
+  if (!set.ptcgoCode) continue;
+  if (!setsByCode.has(set.ptcgoCode)) setsByCode.set(set.ptcgoCode, []);
+  setsByCode.get(set.ptcgoCode).push(set);
+}
 const setById = new Map(sets.map(s => [s.id, s]));
 const cardsById = new Map();
 
@@ -68,22 +73,34 @@ function auditCandidate(candidate) {
     total += count;
     const setCode = String(entry.printing?.set || '');
     const number = String(entry.printing?.number || '');
-    const set = setByCode.get(setCode) || setById.get(setCode.toLowerCase());
-    const setId = set?.id || setCode.toLowerCase();
-    const cardId = setId + '-' + number;
-    const card = cardsById.get(cardId);
+    const candidateSets = setsByCode.get(setCode) || (setById.has(setCode.toLowerCase()) ? [setById.get(setCode.toLowerCase())] : []);
+    const byManifestId = entry.id ? cardsById.get(String(entry.id)) : null;
+    const bySetAndNumber = candidateSets
+      .map(candidateSet => cardsById.get(candidateSet.id + '-' + number))
+      .filter(Boolean)
+      .filter(candidateCard => normalize(candidateCard.name) === normalize(entry.name));
+    const card = byManifestId || (bySetAndNumber.length === 1 ? bySetAndNumber[0] : null);
+    const cardId = card?.id || (entry.id ? String(entry.id) : (candidateSets[0]?.id || setCode.toLowerCase()) + '-' + number);
+    const setId = card ? card.id.slice(0, card.id.lastIndexOf('-')) : null;
+    const set = setId ? setById.get(setId) : null;
 
     if (!Number.isInteger(count) || count < 1) {
       errors.push({type: 'invalid-count', name: entry.name, count: entry.count});
       continue;
     }
-    if (!set) {
-      errors.push({type: 'missing-set', setCode, name: entry.name});
+    if (!card) {
+      errors.push({type: 'missing-printing', cardId, setCode, number, name: entry.name, candidateSetIds: candidateSets.map(candidateSet => candidateSet.id)});
       continue;
     }
-    if (!card) {
-      errors.push({type: 'missing-printing', cardId, name: entry.name});
+    if (!set) {
+      errors.push({type: 'missing-set', cardId, setCode, name: entry.name});
       continue;
+    }
+    if (card.number !== number) {
+      errors.push({type: 'number-mismatch', cardId, manifestNumber: number, databaseNumber: card.number});
+    }
+    if (set.ptcgoCode && set.ptcgoCode !== setCode) {
+      errors.push({type: 'set-code-mismatch', cardId, manifestSetCode: setCode, databaseSetCode: set.ptcgoCode});
     }
     if (normalize(card.name) !== normalize(entry.name)) {
       errors.push({type: 'name-mismatch', cardId, manifestName: entry.name, databaseName: card.name});
