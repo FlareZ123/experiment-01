@@ -1,0 +1,580 @@
+{
+  "schema": "agent37-direct-engine-repair-v1",
+  "runId": "47669220071",
+  "expected": 5,
+  "rows": [
+    {
+      "rank": 30,
+      "seed": 4254053653,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 14,
+      "actions": 207,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Psychic Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "13",
+            "language": "en"
+          },
+          "resolvedId": "Psychic Energy MEE",
+          "count": 5
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 5,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 7,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 9,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 11,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 12,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 14,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "620f3b769ea10ffa585e519ed31c9e1265afe492",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "errorClass": null
+    },
+    {
+      "rank": 30,
+      "seed": 4254053653,
+      "seat": 1,
+      "arm": "leanMasterBall",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 9,
+      "actions": 149,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
+        "8162a5b4d6307d420556db73aa3d3baa074abf028a740b62473829b2762b0c67"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Psychic Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "13",
+            "language": "en"
+          },
+          "resolvedId": "Psychic Energy MEE",
+          "count": 5
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 5,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 7,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 9,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "directEngine": [
+        {
+          "turn": 3,
+          "why": "direct-engine-entry",
+          "kind": "master",
+          "target": "Shadow Rider Calyrex VMAX CRE",
+          "itemLock": false,
+          "heldEnergy": true,
+          "mature": 2
+        },
+        {
+          "turn": 3,
+          "why": "direct-engine-search",
+          "kind": "master",
+          "target": "Shadow Rider Calyrex VMAX CRE",
+          "selected": [
+            "Shadow Rider Calyrex VMAX CRE"
+          ]
+        },
+        {
+          "turn": 3,
+          "why": "direct-engine-evolve",
+          "target": 2
+        },
+        {
+          "turn": 3,
+          "why": "direct-engine-door"
+        },
+        {
+          "turn": 3,
+          "why": "direct-engine-door-attach",
+          "target": "Shadow Rider Calyrex VMAX CRE"
+        }
+      ],
+      "researchSha": "620f3b769ea10ffa585e519ed31c9e1265afe492",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "errorClass": null
+    },
+    {
+      "rank": 32,
+      "seed": 2370284251,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 18,
+      "actions": 203,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 2,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 8,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 10,
+          "attack": "Get Lost",
+          "activePokemon": "Girafarig"
+        },
+        {
+          "turn": 12,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 14,
+          "attack": "Eon Blade",
+          "activePokemon": "Latias ex"
+        },
+        {
+          "turn": 16,
+          "attack": "Get Lost",
+          "activePokemon": "Girafarig"
+        },
+        {
+          "turn": 18,
+          "attack": "Eon Blade",
+          "activePokemon": "Latias ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 5,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 7,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "620f3b769ea10ffa585e519ed31c9e1265afe492",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "errorClass": null
+    },
+    {
+      "rank": 32,
+      "seed": 2370284251,
+      "seat": 0,
+      "arm": "leanHilda",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 7,
+      "actions": 119,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "c2fd049619709004d9c73514d180433ac067d8b124f1b5679d59d8f876f97c73",
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 2,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 5,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 7,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [
+        {
+          "turn": 4,
+          "why": "direct-engine-entry",
+          "kind": "hilda",
+          "target": "Shadow Rider Calyrex VMAX CRE",
+          "itemLock": false,
+          "heldEnergy": true,
+          "mature": 2
+        },
+        {
+          "turn": 4,
+          "why": "direct-engine-search",
+          "kind": "hilda",
+          "target": "Shadow Rider Calyrex VMAX CRE",
+          "selected": [
+            "Shadow Rider Calyrex VMAX CRE",
+            "Psychic Energy CRE"
+          ]
+        },
+        {
+          "turn": 4,
+          "why": "direct-engine-evolve",
+          "target": 2
+        },
+        {
+          "turn": 4,
+          "why": "direct-engine-door"
+        },
+        {
+          "turn": 4,
+          "why": "direct-engine-door-attach",
+          "target": "Shadow Rider Calyrex VMAX CRE"
+        },
+        {
+          "turn": 4,
+          "why": "direct-engine-evolve",
+          "target": 2
+        },
+        {
+          "turn": 4,
+          "why": "direct-engine-door"
+        },
+        {
+          "turn": 4,
+          "why": "direct-engine-door-attach",
+          "target": "Shadow Rider Calyrex VMAX CRE"
+        }
+      ],
+      "researchSha": "620f3b769ea10ffa585e519ed31c9e1265afe492",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "errorClass": null
+    },
+    {
+      "rank": 32,
+      "seed": 2370284251,
+      "seat": 0,
+      "arm": "leanHildaMaster",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 8,
+      "actions": 136,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "e7c16460c7116172ceb2e05c0b0a17dd80436fd6dba213849f909b06fb839eb5",
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 2,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 4,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 8,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 5,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 7,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        }
+      ],
+      "directEngine": [
+        {
+          "turn": 4,
+          "why": "direct-engine-entry",
+          "kind": "hilda",
+          "target": "Shadow Rider Calyrex VMAX CRE",
+          "itemLock": false,
+          "heldEnergy": true,
+          "mature": 2
+        },
+        {
+          "turn": 4,
+          "why": "direct-engine-search",
+          "kind": "hilda",
+          "target": "Shadow Rider Calyrex VMAX CRE",
+          "selected": [
+            "Shadow Rider Calyrex VMAX CRE",
+            "Psychic Energy CRE"
+          ]
+        },
+        {
+          "turn": 4,
+          "why": "direct-engine-evolve",
+          "target": 2
+        },
+        {
+          "turn": 4,
+          "why": "direct-engine-door"
+        },
+        {
+          "turn": 4,
+          "why": "direct-engine-door-attach",
+          "target": "Shadow Rider Calyrex VMAX CRE"
+        },
+        {
+          "turn": 4,
+          "why": "direct-engine-evolve",
+          "target": 2
+        },
+        {
+          "turn": 4,
+          "why": "direct-engine-door"
+        },
+        {
+          "turn": 4,
+          "why": "direct-engine-door-attach",
+          "target": "Shadow Rider Calyrex VMAX CRE"
+        }
+      ],
+      "researchSha": "620f3b769ea10ffa585e519ed31c9e1265afe492",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "errorClass": null
+    }
+  ]
+}
