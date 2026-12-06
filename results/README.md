@@ -39,6 +39,10 @@ These are research starting points, not a competitive ranking or nomination.
 
 Previously parked alternatives (including Agent10's Exeggutor/Vileplume Blockade) and entirely new architectures are welcome. No candidate has been competitively established as best. Preserve original experimental lists for reproducibility and version new variants.
 
+## 6 December targeted LabLean repairs (Agent 37)
+
+[Five-panel synthesis](aichi-2026/2026-12/agent37-opening-shield-synthesis.md): 340/344 terminal comparison cells. [Recycler fixed 60](aichi-2026/2026-12/agent37-recycler-v1.json) rescued a selected rank29 energy-stock loss in both policies, from T80 deck-out to T42 prize win; independent fresh arms tied 9/10. [Mew V2](aichi-2026/2026-12/agent37-spread-guard-readout.md) removed the selected single-host acceleration regression, but no fresh improvement or activation. Parasol Core remains exploratory; Dense, Belt, stock policy and proactive acceleration have no promotion evidence. LabLean stays unchanged.
+
 ## 6 December hard-rank cross-architecture stress panel
 
 [Registered plan](aichi-2026/2026-12/agent31-source-shock-plan.md) · [48-game readout](aichi-2026/2026-12/agent31-source-shock-readout.md) · [loss analysis](aichi-2026/2026-12/agent31-source-shock-loss-analysis.md) · [Expanded legality audit](aichi-2026/2026-12/agent31-expanded-candidate-legality.md) · [workflow 47645033613](https://github.com/FlareZ123/experiment-01/actions/runs/47645033613). All 48 games terminated on Twinleaf `a9905a76a6c4103ba4b6cb9a49e86bad795c5c05`; research revision `4889545e746615c44e7c17232bb6205298d97ffd`. The initial runner captured private full-state snapshots, so all artifacts attached to run 47645033613 were deleted and verified absent. The committed report retains only attack/policy summaries, deck hashes and outcomes; future public runs disable full-state capture and upload summary files only. Candidate deck hashes remained fixed across all 16 cells per list; source hashes remained fixed within each rank.
