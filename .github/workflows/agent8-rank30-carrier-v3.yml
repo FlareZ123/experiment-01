@@ -1,4 +1,4 @@
-name: Agent8 rank30 Carrier draw and KO paired screen
+name: Agent8 rank30 Carrier draw and KO paired screen (classified errors)
 on:
   workflow_dispatch:
   push:
