@@ -1,0 +1,5 @@
+# Reflective Barrier screen — reject the current one-copy package
+
+MEW150 exact research-only adapter 0091786b; native fixture d9ecd45d / [47649385748](https://github.com/FlareZ123/experiment-01/actions/runs/47649385748) passed all four cases (both seats, 100 reflection and simultaneous two-for-one KO at 180 Rondo). Screen 9034df96 / [47649549869](https://github.com/FlareZ123/experiment-01/actions/runs/47649549869) completed 36/36. Fresh 12 per arm: LeanGlasses 7/12, Barrier stock 6/12, Barrier pilot 6/12; one lost former win rank30 seed2178546331 seat1, turn8 vs T15 win. Zero actual Reflective Barrier/Psyslash attacks across either Barrier arm. The source rank30 tactics optionally subtract reflected attacker prizes when planning visible KO; cannot establish competitive response from this small screen. No promotion or mechanism attribution. The adapter's Psyslash discard has not had a staged dedicated test; no game used it. Native test verifies only staged reflection, not broad card coverage.
+
+Artifacts 15988255278,15988011246,15987882434,15987503457,15987403791,15986944307.

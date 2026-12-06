@@ -1,0 +1,46 @@
+name: Agent10 host exchange connector screen
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent10-communication.yml'
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - {rank: 10, seed: 3741269580, cohort: diagnostic}
+          - {rank: 10, seed: 1413096825, cohort: fresh}
+          - {rank: 12, seed: 3896541270, cohort: fresh}
+          - {rank: 14, seed: 1085672934, cohort: fresh}
+          - {rank: 21, seed: 2763419852, cohort: fresh}
+          - {rank: 32, seed: 3195860143, cohort: fresh}
+          - {rank: 30, seed: 1863472915, cohort: fresh}
+          - {rank: 31, seed: 2947051386, cohort: fresh}
+          - {rank: 29, seed: 2618903174, cohort: fresh}
+          - {rank: 1, seed: 1098347652, cohort: fresh}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/agent10-communication.test.cjs
+      - run: node simulation/twinleaf/2026-11/agent10-communication-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} ${{ matrix.cohort }} artifacts/comm
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: communication-${{ matrix.rank }}-${{ matrix.seed }}
+          path: artifacts/comm
+          retention-days: 7
