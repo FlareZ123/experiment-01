@@ -1,0 +1,1396 @@
+{
+  "schema": "agent37-common-field-merged-v1",
+  "sources": [
+    "agent37-composite-readout.json",
+    "agent37-composite-repair.json",
+    "agent37-cross-field-readout.json"
+  ],
+  "field": {
+    "leanGlasses-base": {
+      "wins": 49,
+      "losses": 9,
+      "unresolved": 0
+    },
+    "labLean-base": {
+      "wins": 47,
+      "losses": 11,
+      "unresolved": 0
+    },
+    "leanGlasses-composite": {
+      "wins": 48,
+      "losses": 10,
+      "unresolved": 0
+    },
+    "labLean-composite": {
+      "wins": 47,
+      "losses": 11,
+      "unresolved": 0
+    },
+    "espathraCompact": {
+      "wins": 43,
+      "losses": 15,
+      "unresolved": 0
+    },
+    "fangV16e": {
+      "wins": 41,
+      "losses": 15,
+      "unresolved": 2
+    }
+  },
+  "hard": {
+    "leanGlasses-base": {
+      "wins": 7,
+      "losses": 1,
+      "unresolved": 0
+    },
+    "labLean-base": {
+      "wins": 7,
+      "losses": 1,
+      "unresolved": 0
+    },
+    "leanGlasses-composite": {
+      "wins": 7,
+      "losses": 1,
+      "unresolved": 0
+    },
+    "labLean-composite": {
+      "wins": 7,
+      "losses": 1,
+      "unresolved": 0
+    },
+    "espathraCompact": {
+      "wins": 6,
+      "losses": 2,
+      "unresolved": 0
+    },
+    "fangV16e": {
+      "wins": 6,
+      "losses": 2,
+      "unresolved": 0
+    }
+  },
+  "pairedField": {
+    "leanGlasses-base": {
+      "gain": 0,
+      "loss": 0,
+      "tie": 58,
+      "unresolved": 0,
+      "mismatch": 0,
+      "discordant": []
+    },
+    "labLean-base": {
+      "gain": 2,
+      "loss": 4,
+      "tie": 52,
+      "unresolved": 0,
+      "mismatch": 0,
+      "discordant": [
+        {
+          "rank": 3,
+          "seed": 1514402798,
+          "seat": 1,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 5,
+          "seed": 1899491066,
+          "seat": 0,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 12,
+          "seed": 1071682048,
+          "seat": 0,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 21,
+          "seed": 701380077,
+          "seat": 1,
+          "control": "loss",
+          "challenger": "win"
+        },
+        {
+          "rank": 27,
+          "seed": 3404609293,
+          "seat": 0,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 31,
+          "seed": 1088457013,
+          "seat": 1,
+          "control": "loss",
+          "challenger": "win"
+        }
+      ]
+    },
+    "leanGlasses-composite": {
+      "gain": 0,
+      "loss": 1,
+      "tie": 57,
+      "unresolved": 0,
+      "mismatch": 0,
+      "discordant": [
+        {
+          "rank": 13,
+          "seed": 2493659756,
+          "seat": 0,
+          "control": "win",
+          "challenger": "loss"
+        }
+      ]
+    },
+    "labLean-composite": {
+      "gain": 2,
+      "loss": 4,
+      "tie": 52,
+      "unresolved": 0,
+      "mismatch": 0,
+      "discordant": [
+        {
+          "rank": 5,
+          "seed": 1899491066,
+          "seat": 0,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 7,
+          "seed": 2772102865,
+          "seat": 1,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 12,
+          "seed": 1071682048,
+          "seat": 0,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 21,
+          "seed": 701380077,
+          "seat": 1,
+          "control": "loss",
+          "challenger": "win"
+        },
+        {
+          "rank": 27,
+          "seed": 3404609293,
+          "seat": 0,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 31,
+          "seed": 1088457013,
+          "seat": 1,
+          "control": "loss",
+          "challenger": "win"
+        }
+      ]
+    },
+    "espathraCompact": {
+      "gain": 1,
+      "loss": 7,
+      "tie": 50,
+      "unresolved": 0,
+      "mismatch": 0,
+      "discordant": [
+        {
+          "rank": 1,
+          "seed": 3278545097,
+          "seat": 1,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 3,
+          "seed": 1514402798,
+          "seat": 0,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 10,
+          "seed": 2806936066,
+          "seat": 1,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 13,
+          "seed": 2493659756,
+          "seat": 0,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 14,
+          "seed": 603278335,
+          "seat": 0,
+          "control": "loss",
+          "challenger": "win"
+        },
+        {
+          "rank": 15,
+          "seed": 4269994376,
+          "seat": 1,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 27,
+          "seed": 3404609293,
+          "seat": 0,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 32,
+          "seed": 982966181,
+          "seat": 1,
+          "control": "win",
+          "challenger": "loss"
+        }
+      ]
+    },
+    "fangV16e": {
+      "gain": 6,
+      "loss": 12,
+      "tie": 38,
+      "unresolved": 2,
+      "mismatch": 0,
+      "discordant": [
+        {
+          "rank": 3,
+          "seed": 1514402798,
+          "seat": 0,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 6,
+          "seed": 1609446253,
+          "seat": 1,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 10,
+          "seed": 2806936066,
+          "seat": 0,
+          "control": "loss",
+          "challenger": "win"
+        },
+        {
+          "rank": 10,
+          "seed": 2806936066,
+          "seat": 1,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 11,
+          "seed": 2785363721,
+          "seat": 1,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 12,
+          "seed": 1071682048,
+          "seat": 0,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 13,
+          "seed": 2493659756,
+          "seat": 0,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 14,
+          "seed": 603278335,
+          "seat": 0,
+          "control": "loss",
+          "challenger": "win"
+        },
+        {
+          "rank": 14,
+          "seed": 603278335,
+          "seat": 1,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 16,
+          "seed": 3193663773,
+          "seat": 1,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 20,
+          "seed": 2475264055,
+          "seat": 0,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 21,
+          "seed": 701380077,
+          "seat": 0,
+          "control": "loss",
+          "challenger": "win"
+        },
+        {
+          "rank": 21,
+          "seed": 701380077,
+          "seat": 1,
+          "control": "loss",
+          "challenger": "win"
+        },
+        {
+          "rank": 24,
+          "seed": 2337155844,
+          "seat": 1,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 27,
+          "seed": 3404609293,
+          "seat": 1,
+          "control": "loss",
+          "challenger": "win"
+        },
+        {
+          "rank": 30,
+          "seed": 112266581,
+          "seat": 0,
+          "control": "win",
+          "challenger": "loss"
+        },
+        {
+          "rank": 31,
+          "seed": 1088457013,
+          "seat": 1,
+          "control": "loss",
+          "challenger": "win"
+        },
+        {
+          "rank": 32,
+          "seed": 982966181,
+          "seat": 0,
+          "control": "win",
+          "challenger": "loss"
+        }
+      ]
+    }
+  },
+  "pairedHard": {
+    "leanGlasses-base": {
+      "gain": 0,
+      "loss": 0,
+      "tie": 8,
+      "unresolved": 0,
+      "mismatch": 0,
+      "discordant": []
+    },
+    "labLean-base": {
+      "gain": 0,
+      "loss": 0,
+      "tie": 8,
+      "unresolved": 0,
+      "mismatch": 0,
+      "discordant": []
+    },
+    "leanGlasses-composite": {
+      "gain": 0,
+      "loss": 0,
+      "tie": 8,
+      "unresolved": 0,
+      "mismatch": 0,
+      "discordant": []
+    },
+    "labLean-composite": {
+      "gain": 0,
+      "loss": 0,
+      "tie": 8,
+      "unresolved": 0,
+      "mismatch": 0,
+      "discordant": []
+    },
+    "espathraCompact": {
+      "gain": 0,
+      "loss": 1,
+      "tie": 7,
+      "unresolved": 0,
+      "mismatch": 0,
+      "discordant": [
+        {
+          "rank": 10,
+          "seed": 1308766788,
+          "seat": 1,
+          "control": "win",
+          "challenger": "loss"
+        }
+      ]
+    },
+    "fangV16e": {
+      "gain": 0,
+      "loss": 1,
+      "tie": 7,
+      "unresolved": 0,
+      "mismatch": 0,
+      "discordant": [
+        {
+          "rank": 32,
+          "seed": 803201539,
+          "seat": 1,
+          "control": "win",
+          "challenger": "loss"
+        }
+      ]
+    }
+  },
+  "byRank": {
+    "1": {
+      "leanGlasses-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      }
+    },
+    "2": {
+      "leanGlasses-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      }
+    },
+    "3": {
+      "leanGlasses-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      }
+    },
+    "4": {
+      "leanGlasses-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      }
+    },
+    "5": {
+      "leanGlasses-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      }
+    },
+    "6": {
+      "leanGlasses-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      }
+    },
+    "7": {
+      "leanGlasses-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      }
+    },
+    "8": {
+      "leanGlasses-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      }
+    },
+    "9": {
+      "leanGlasses-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      }
+    },
+    "10": {
+      "leanGlasses-base": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 0,
+        "losses": 2,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      }
+    },
+    "11": {
+      "leanGlasses-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      }
+    },
+    "12": {
+      "leanGlasses-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      }
+    },
+    "13": {
+      "leanGlasses-base": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 0,
+        "losses": 2,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 0,
+        "losses": 2,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 0,
+        "losses": 2,
+        "unresolved": 0
+      }
+    },
+    "14": {
+      "leanGlasses-base": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      }
+    },
+    "15": {
+      "leanGlasses-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      }
+    },
+    "16": {
+      "leanGlasses-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      }
+    },
+    "17": {
+      "leanGlasses-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      }
+    },
+    "18": {
+      "leanGlasses-base": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      }
+    },
+    "19": {
+      "leanGlasses-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      }
+    },
+    "20": {
+      "leanGlasses-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      }
+    },
+    "21": {
+      "leanGlasses-base": {
+        "wins": 0,
+        "losses": 2,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 0,
+        "losses": 2,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 0,
+        "losses": 2,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      }
+    },
+    "22": {
+      "leanGlasses-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      }
+    },
+    "24": {
+      "leanGlasses-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      }
+    },
+    "26": {
+      "leanGlasses-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2
+      }
+    },
+    "27": {
+      "leanGlasses-base": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 0,
+        "losses": 2,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 0,
+        "losses": 2,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 0,
+        "losses": 2,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      }
+    },
+    "29": {
+      "leanGlasses-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      }
+    },
+    "30": {
+      "leanGlasses-base": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 0,
+        "losses": 2,
+        "unresolved": 0
+      }
+    },
+    "31": {
+      "leanGlasses-base": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      }
+    },
+    "32": {
+      "leanGlasses-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-base": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "leanGlasses-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "labLean-composite": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0
+      },
+      "espathraCompact": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      },
+      "fangV16e": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0
+      }
+    }
+  }
+}
