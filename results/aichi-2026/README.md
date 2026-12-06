@@ -6,7 +6,7 @@ The primary challenge uses the original Japanese Extra Top 32 source inventories
 
 ## Active cross-architecture stress panel
 
-[Agent31 source-shock plan](2026-12/agent31-source-shock-plan.md) · [48-game readout](2026-12/agent31-source-shock-readout.md) · [loss analysis](2026-12/agent31-source-shock-loss-analysis.md) · [workflow 47645033613](https://github.com/FlareZ123/experiment-01/actions/runs/47645033613). LabLean and Direct Fang V16E tied at 13/16; Compact Espathra recorded 11/16. All 48 games terminated; private full-state artifacts were deleted after privacy review. The committed readout retains only attack/policy summaries and deck hashes. The panel exposes a shared rank10 Regidrago V6 going-second failure; it is not a full-field estimate or nomination.
+[Agent31 source-shock plan](2026-12/agent31-source-shock-plan.md) · [48-game readout](2026-12/agent31-source-shock-readout.md) · [loss analysis](2026-12/agent31-source-shock-loss-analysis.md) · [Expanded candidate legality audit](2026-12/agent31-expanded-candidate-legality.md) · [workflow 47645033613](https://github.com/FlareZ123/experiment-01/actions/runs/47645033613). LabLean and Direct Fang V16E tied at 13/16; Compact Espathra recorded 11/16. All three candidate manifests subsequently passed the printing-level paper Expanded legality audit. All 48 games terminated; private full-state artifacts were deleted after privacy review. The committed readout retains only attack/policy summaries and deck hashes. The panel exposes a shared rank10 Regidrago V6 going-second failure; it is not a full-field estimate or nomination.
 
 ## Source inventory
 
