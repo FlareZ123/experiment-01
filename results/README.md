@@ -114,3 +114,5 @@ The [complete previous decision board (30 November snapshot)](https://github.com
 
 
 [Compact Espathra fixed-60 challenger and paired developmental evidence](aichi-2026/2026-12/agent45-invocation-synthesis.md) (not nominated).
+
+**Agent10 6 December:** [native research synthesis](aichi-2026/2026-12/agent10-20261206-session-synthesis.md). Rank31 V5 resolves two prior nonterminal Hood-transfer loops as candidate losses; stronger adversarial source. Unchanged LeanGlasses policy recovers both rank21 diagnostic seats with early Iono and defensive Prime Mimikyu selection (16/16 terminal), plus one rank31 diagnostic recovery via healthy VMAX host. Fresh activation evidence absent; no nomination. Cursed Blast and Bell variants not promoted; matched weakness-kit Bell rerun reproduces both regressions.
