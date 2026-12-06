@@ -1,0 +1,53 @@
+name: Agent8 Budew thin vs dense fixed-list screen
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent8-budew-bridge-v1.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - rank: 10
+            seed: 7589299
+          - rank: 10
+            seed: 1445419211
+          - rank: 29
+            seed: 3137232009
+          - rank: 29
+            seed: 1377562742
+          - rank: 30
+            seed: 475084638
+          - rank: 30
+            seed: 3188138959
+          - rank: 31
+            seed: 940845844
+          - rank: 31
+            seed: 242900554
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent8-budew-bridge.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Run three paired fixed-list arms
+        run: node simulation/twinleaf/2026-12/agent8-budew-bridge-panel.cjs "${{ matrix.rank }}" "${{ matrix.seed }}" artifacts/budew-bridge
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: budew-bridge-${{ matrix.rank }}-${{ matrix.seed }}
+          path: artifacts/budew-bridge/${{ matrix.rank }}/${{ matrix.seed }}/summary.json
+          if-no-files-found: warn
+          retention-days: 30
