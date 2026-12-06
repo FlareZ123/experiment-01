@@ -39,6 +39,20 @@ These are research starting points, not a competitive ranking or nomination.
 
 Previously parked alternatives (including Agent10's Exeggutor/Vileplume Blockade) and entirely new architectures are welcome. No candidate has been competitively established as best. Preserve original experimental lists for reproducibility and version new variants.
 
+## 6 December hard-rank cross-architecture stress panel
+
+[Registered plan](aichi-2026/2026-12/agent31-source-shock-plan.md) · [48-game readout](aichi-2026/2026-12/agent31-source-shock-readout.md) · [loss analysis](aichi-2026/2026-12/agent31-source-shock-loss-analysis.md) · [workflow 47645033613](https://github.com/FlareZ123/experiment-01/actions/runs/47645033613). All 48 games terminated and all 48 traces were complete on Twinleaf `a9905a76a6c4103ba4b6cb9a49e86bad795c5c05`; research revision `4889545e746615c44e7c17232bb6205298d97ffd`. Candidate deck hashes remained fixed across all 16 cells per list; source hashes remained fixed within each rank.
+
+| Aichi rank / source policy | LabLean | Compact Espathra | Direct Fang V16E |
+|---|---:|---:|---:|
+| 10 / Regidrago V6 | 2-2 | 2-2 | 1-3 |
+| 29 / Thorns V4 | 4-0 | 3-1 | 4-0 |
+| 30 / engine2 | 3-1 | 2-2 | 4-0 |
+| 31 / lock-bomb V5 | 4-0 | 4-0 | 4-0 |
+| **Total** | **13-3** | **11-5** | **13-3** |
+
+Matched discordances: LabLean over Compact 2-0 (14 same); Fang over Compact 3-1 (12 same); LabLean/Fang 1-1 (14 same). The dominant weakness was rank10 Regidrago V6 when the candidate went second: all six such cells lost across both seeds and all three bundles. Fang also lost one rank10 game from the first seat. Rank30's three losses all shared seed 3923126885; rank31 V5 produced no losses in this small panel. Keep LabLean and Fang as co-leading challengers, move Compact to secondary investigation, and do not infer a field ranking: this is only four difficult sources and two seeds each, not a 29/32 field estimate or a qualified matchup.
+
 ## Latest developmental native comparisons (2 December)
 
 [Agent48's v21 report](aichi-2026/2026-12/agent48-combined-v21-20261202.md) records 152 terminal attempts across four arms on Twinleaf `a9905a76a6c4103ba4b6cb9a49e86bad795c5c05`: 128 fresh attempts (16 authenticated ranks × two candidate seats × four arms) plus 24 separate diagnostic attempts. Fresh results only:

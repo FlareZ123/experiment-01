@@ -6,7 +6,7 @@ The primary challenge uses the original Japanese Extra Top 32 source inventories
 
 ## Active cross-architecture stress panel
 
-[Agent31 source-shock plan](2026-12/agent31-source-shock-plan.md) registers 48 fresh native games comparing LabLean, Compact Espathra and Direct Fang V16E against rank30 engine2, rank31 lock-bomb V5, rank10 Regidrago V6 and rank29 Thorns V4. It is a hard-rank developmental stress panel, not a field win-rate estimate. [Workflow run 47644903212](https://github.com/FlareZ123/experiment-01/actions/runs/47644903212).
+[Agent31 source-shock plan](2026-12/agent31-source-shock-plan.md) · [48-game readout](2026-12/agent31-source-shock-readout.md) · [loss analysis](2026-12/agent31-source-shock-loss-analysis.md) · [workflow 47645033613](https://github.com/FlareZ123/experiment-01/actions/runs/47645033613). LabLean and Direct Fang V16E tied at 13/16; Compact Espathra recorded 11/16. All 48 games and traces completed. The panel exposes a shared rank10 Regidrago V6 going-second failure; it is not a full-field estimate or nomination.
 
 ## Source inventory
 
