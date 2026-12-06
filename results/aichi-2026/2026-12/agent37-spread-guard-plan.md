@@ -1,0 +1,3 @@
+# Correct the demonstrated sole-host acceleration regression
+
+Rank10 seed4034295736 seat0: V1 Mew spent T3 manual attachment and attack to load two Psychic onto the only Rider V; source gusted it after the first Apex and KOed it on the next Apex. Generic same-list attacked Shadow Mist and won. V2 same exact Mew 60 requires T2 and at least two core targets, uses distinct targets for Mew's two energy allocations; no speculative T3 pivots. Replay separate historical block, compare 3 independent fresh hard-rank seed blocks both seats, generic/V1/V2 and LabLean. 32 total cells, diagnostic separate. Actual gain not assumed; V2 may have low incidence. No new decklist.

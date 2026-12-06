@@ -25,7 +25,8 @@ function planAllocation(targets,max,mode){
  if(!best&&mode==='voltorb'&&max>n)return planAllocation(targets,n,mode);
  return best?best.flatMap((k,i)=>Array(k).fill(targets[i].index)):[];
 }
-function installSpread(ai,seat,mode){
+function installSpread(ai,seat,mode,guard='v1'){
+ const strict=guard==='v2';
  const [tech,attack]=TEC[mode],{PlayCardAction,PlayerType,SlotType}=native('game/store/actions/play-card-action'),{AttackAction,RetreatAction}=native('game/store/actions/game-actions'),{ResolvePromptAction}=native('game/store/actions/resolve-prompt-action'),{ChooseCardsPrompt}=native('game/store/prompts/choose-cards-prompt'),{AttachEnergyPrompt}=native('game/store/prompts/attach-energy-prompt'),{GamePhase}=native('game/store/state/state'),{GameMessage}=native('game/game-message'),{Stage}=native('game/store/card/card-types'),{StateUtils}=native('game/store/state-utils');
  const id=seat===0?101:202,old=ai.decodeNextAction.bind(ai),audit=[];
  const st=s=>StateUtils.getStadiumCard(s)?.name??'',target=(slot,index=0)=>({player:PlayerType.BOTTOM_PLAYER,slot,index}),board={player:PlayerType.ANY,slot:SlotType.BOARD,index:0},active=target(SlotType.ACTIVE),bench=i=>target(SlotType.BENCH,i);
@@ -33,7 +34,7 @@ function installSpread(ai,seat,mode){
  const manual=(s,p)=>p.energyPlayedTurn<s.turn&&!p.cannotPlayEnergyCards;
  const valid=(s,a)=>{try{return ai.isValidAction(s,a)===true}catch{return false}};
  const free=(s,p,o)=>!p.active?.specialConditions?.length&&p.retreatedTurn!==s.turn&&((pk(p.active)?.retreat?.length??99)===0||(st(s)!=='Jamming Tower'&&cards(p.active.tools).some(c=>c.name==='Float Stone')&&!cards(o.active.tools).some(c=>c.name==='Tool Jammer'))||(pk(p.active)?.stage===Stage.BASIC&&!['Silent Lab','Path to the Peak'].includes(st(s))&&!['Galarian Weezing','Wobbuffet','Klefki','Iron Thorns ex'].includes(pk(o.active)?.name)&&rows(p).some(x=>full(x)==='Latias ex SSP')));
- const window=s=>mode==='voltorb'?s.turn===2:s.turn===2||s.turn===3;
+ const window=s=>strict||mode==='voltorb'?s.turn===2:s.turn===2||s.turn===3;
  const pureThorns=o=>rows(o).length>0&&rows(o).every(x=>pk(x)?.name==='Iron Thorns ex');
  let pending=null,turn=-1,tried=new Set();
  const emit=(s,a,why)=>{if(tried.has(why)||!valid(s,a))return null;tried.add(why);audit.push({turn:s.turn,why});return a};
@@ -43,10 +44,10 @@ function installSpread(ai,seat,mode){
   const p=s.players.find(x=>x.id===id),o=s.players.find(x=>x.id!==id);if(!p||!o)return old(s);
   const q=s.prompts.find(x=>x.playerId===id&&x.result===undefined);
   if(q){
-   if(q instanceof AttachEnergyPrompt&&q.cardList===p.deck&&full(p.active)===tech&&s.phase!==GamePhase.SETUP){
+   if(q instanceof AttachEnergyPrompt&&q.cardList===p.deck&&full(p.active)===tech&&s.phase!==GamePhase.SETUP&&(!strict||window(s)&&targets(s,p).length>=2)){
     const ts=targets(s,p),es=cards(q.cardList).filter(c=>c.name==='Psychic Energy');
     const max=Math.min(es.length,q.options.max??2,mode==='voltorb'?ts.length:Infinity);
-    const alloc=planAllocation(ts,max,mode),choice=alloc.map((index,i)=>({card:es[i],to:bench(index)}));
+    const alloc=planAllocation(ts,max,strict&&mode==='mew'?'voltorb':mode),choice=alloc.map((index,i)=>({card:es[i],to:bench(index)}));
     if(choice.length&&q.validate(choice,s)){audit.push({turn:s.turn,why:'accel-prompt',count:choice.length,distinct:new Set(alloc).size});return new ResolvePromptAction(q.id,choice)}
    }
    if(pending&&q instanceof ChooseCardsPrompt&&q.cards===p.deck){
@@ -55,7 +56,7 @@ function installSpread(ai,seat,mode){
    }
    if(mode==='mew'&&q instanceof ChooseCardsPrompt&&q.cards===p.hand&&q.message===GameMessage.CHOOSE_STARTING_POKEMONS){
     const h=cards(q.cards),t=h.find(c=>c.fullName===tech),cs=h.filter(c=>[V,CLEF].includes(c.fullName));
-    if(t&&cs.length&&hand(p,'Psychic Energy'))for(const chosen of [[t,...cs.slice(0,3)],[t,cs[0]]])try{if(q.validate(chosen,s)){audit.push({turn:s.turn,why:'setup-free-retreat-mew'});return new ResolvePromptAction(q.id,chosen)}}catch{}
+    if(t&&cs.length>=(strict?2:1)&&hand(p,'Psychic Energy'))for(const chosen of [[t,...cs.slice(0,3)],[t,cs[0]]])try{if(q.validate(chosen,s)){audit.push({turn:s.turn,why:'setup-free-retreat-mew'});return new ResolvePromptAction(q.id,chosen)}}catch{}
    }
    return old(s);
   }
@@ -63,7 +64,7 @@ function installSpread(ai,seat,mode){
   if(turn!==s.turn){turn=s.turn;tried=new Set();pending=null}
   const a=old(s);if(!window(s)||pureThorns(o))return a;
   const kind=a?.constructor.name,end=['AttackAction','PassTurnAction'].includes(kind),ts=targets(s,p),isTech=full(p.active)===tech;
-  const enough=ts.length>=(mode==='voltorb'?2:1),heldEnergy=!!hand(p,'Psychic Energy'),need=mode!=='voltorb'&&energy(p.active)===0;
+  const enough=ts.length>=(strict||mode==='voltorb'?2:1),heldEnergy=!!hand(p,'Psychic Energy'),need=mode!=='voltorb'&&energy(p.active)===0;
   if(isTech&&enough){
    // For zero-cost Voltorb preserve the manual attachment for a future attacker.
    const genericAttach=kind==='PlayCardAction'&&cards(p.hand)[a.handIndex]?.name==='Psychic Energy';
@@ -84,7 +85,7 @@ function installSpread(ai,seat,mode){
   if(!isTech&&free(s,p,o)&&ready&&(low||attach)){
    const wi=p.bench.findIndex(x=>full(x)===tech);
    const prospective=ts.length+Number(core(p.active));
-   if(prospective>=(mode==='voltorb'?2:1)){
+   if(prospective>=(strict||mode==='voltorb'?2:1)){
     if(wi>=0){const next=emit(s,new RetreatAction(id,wi),'pivot-accelerator');if(next)return next}
     const open=p.bench.findIndex((x,i)=>i<(st(s)==='Sky Field'?8:5)&&!pk(x)&&cards(x).length===0);
     if(open>=0&&hand(p,tech)){const next=play(s,p,tech,bench(open),'bench-accelerator');if(next)return next}
