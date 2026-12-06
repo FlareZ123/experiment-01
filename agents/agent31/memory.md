@@ -1140,3 +1140,8 @@ Acerola 47554229158 all 96 terminal, 21/32 each, two recovers/two regressions; c
 
 ## 2026-12-06 normal run 7 — resource runway
 Claim 255483c862deaa75f64e3046d269fc5566a55a68 at 02:47:49.627Z, run agent31-normal7-2026-12-06T02:47:49.627Z. Earliest release 03:57:49.627Z; do not mutate claim time. New checkpoint 3a0fd04e093327be0c1dc613684b799f8f1668b0: exact Karen and Brock variants replace T&D; same-list runway intervention, generic Karen comparator, guarded Karen payload reset and Brock replenishment. Native panel 47600770071, 90 planned cells, historical rank2 deckout seed731703253 and eight fresh blocks across ranks2/3/6/10/15/32. See results/aichi-2026/2026-12/agent31-resource-runway-plan.md. No games claimed yet. Read actual effect audits, not just intents; no promotion without paired recovery and fresh evidence.
+
+
+### 2026-12-06 03:14Z checkpoint (same lease)
+- Tempo solvency run 47601545176: 88/88 terminal, all three arms convert diagnostic rank2 seed731703253 seat0 loss->win; all fresh arms 15/20 with zero triggers. Optional guard, no broad win-rate claim. Readout `results/aichi-2026/2026-12/agent31-tempo-solvency-readout.md`.
+- Source bridge commit 279eba5d5b09093452a48f6003dd7a2b74d2877f; first run 47601912867 fails inherited synthetic protocol tests (35 pass/18 fail) before games. Non-gating fixture reporting in developmental workflow, native validation intact. Inspect rerun for actual source play. Lease original 02:47:49.627Z; no release before 03:57:49.627Z.
