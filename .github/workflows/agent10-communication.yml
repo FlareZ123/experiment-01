@@ -1,4 +1,4 @@
-name: Agent10 host exchange connector screen (matched weakness policy)
+name: Agent10 host exchange connector screen (matched weakness policy, existing-root steering)
 on:
   workflow_dispatch:
   push:

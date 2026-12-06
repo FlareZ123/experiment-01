@@ -6,6 +6,8 @@ const load=p=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-serv
 const pk=x=>x?.getPokemonCard?.(),name=x=>pk(x)?.name,rows=p=>[p.active,...p.bench].filter(pk);
 const V='Shadow Rider Calyrex V',MAX='Shadow Rider Calyrex VMAX';
 const COMM='Pokémon Communication';
+const isComm=c=>c?.name===COMM||c?.name==='Pokemon Communication'||c?.fullName==='Pokemon Communication TEU';
+function isExchangeRoot(action,held,PlayCardAction){return action instanceof PlayCardAction&&isComm(held[action.handIndex]);}
 function exchangePlan(x){
  if(x.turn>5||!x.freeBench||x.hostCount>0||x.heldV||x.itemLocked||!x.heldCommunication||!x.heldVMAX)return null;
  // Do not return the only evolution if already a host in play. When there is
@@ -52,14 +54,18 @@ function installCommunication(ai,seat){
    const b=new PlayCardAction(id,held.indexOf(h),{player:PlayerType.BOTTOM_PLAYER,slot:SlotType.BENCH,index:free});
    if(valid(s,b)){audit.push({turn:s.turn,why:'communication-deploy-host'});return b;}
   }
-  if(!terminal)return a;
-  const c=held.find(c=>c.name===COMM&&!tried.has(c));
+  const chosen=isExchangeRoot(a,held,PlayCardAction)?held[a.handIndex]:null;
+  // Generic policy may play Communication before the terminal-action guard.
+  // Steer only this actual selected card's return/search prompts when no host exists.
+  if(!terminal&&!chosen)return a;
+  const c=chosen||held.find(c=>isComm(c)&&!tried.has(c));
   const plan=exchangePlan({turn:s.turn,freeBench:free>=0,hostCount:rows(p).filter(x=>name(x)===V||name(x)===MAX).length,heldV:!!h,itemLocked:p.cannotPlayItemCards,heldCommunication:!!c,heldVMAX:held.some(c=>c.name===MAX)});
   if(!plan)return a;
+  if(chosen){pending=plan;audit.push({turn:s.turn,why:'communication-steer-existing-root'});return a;}
   tried.add(c);const b=new PlayCardAction(id,held.indexOf(c),board);
   if(valid(s,b)){pending=plan;audit.push({turn:s.turn,why:'communication-exchange-root'});return b;}
   return a;
  };
  return audit;
 }
-module.exports={exchangePlan,installCommunication};
+module.exports={exchangePlan,installCommunication,isExchangeRoot};
