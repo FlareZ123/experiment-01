@@ -1,0 +1,10 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict');
+const {geoDamage:d,canConvert:c,fundingUseful:f}=require('../simulation/twinleaf/2026-11/agent10-geo-storm.cjs');
+const base={funded:3,total:7,targetHP:190,targetPrizes:2,ownPrizes:6,activePrizes:3};
+test('one prize Xerneas can KO a 190 HP target at seven Psychic',()=>{a.equal(d(7),210);a.equal(c(base),true);a.equal(c({...base,total:6}),false);});
+test('retreat payment is charged against field damage',()=>{a.equal(d(7,2),150);a.equal(c({...base,retreatPaid:2}),false);});
+test('actual resistance is charged, no speculative weakness',()=>{a.equal(c({...base,resistance:30}),false);});
+test('funding must satisfy triple Psychic independently of field total',()=>{a.equal(c({...base,funded:2,total:12}),false);});
+test('do not displace a single prize attacker for marginal trade except pass or terminal',()=>{a.equal(c({...base,activePrizes:1}),false);a.equal(c({...base,activePrizes:1,baselinePass:true}),true);a.equal(c({...base,targetPrizes:1}),false);a.equal(c({...base,targetPrizes:1,ownPrizes:1}),true);});
+test('reserve funding requires existing ready attacker, not early core sacrifice',()=>{const x={funded:1,total:6,handEnergy:2,targetHP:190,targetPrizes:2,ownPrizes:6,engineCount:2,otherReady:true};a.equal(f(x),true);a.equal(f({...x,otherReady:false}),false);a.equal(f({...x,handEnergy:0}),false);a.equal(f({...x,funded:3}),false);});
