@@ -896,3 +896,6 @@ Hand Block v1 run 47574182952 complete (36/36), totals {"labLean":{"wins":9,"los
 
 
 2026-12-05 current continuation: corrected FCO Stadium ownership hook 14/14; v2 opening model 31.32% route vs 9.67% v1, exact v2 Secret Box list. Paired corrected run 47576327859: labLean 10/12, v1 generic 9/12, v2 generic and dedicated 9/12, both lose rank32 twice. No promotion. One first-own-turn settled lock in 12 dedicated games. Investigate smaller VSTAR tax or actual source counterplay, not more copies blindly.
+
+## 2026-12-06 2026-12-06T02:49:05.512Z checkpoint
+Lease 4390a747, claimed 02:17:53.279 UTC, unchanged. Temple 80/80 no flips, 7f18d2d2. Girafarig forced-promotion +1/-0 diagnostic, 48/48, ec7aae8a. Penny starting-Lele connector +1/-0 diagnostic, 48/48, 67898c95. Both have zero fresh trigger. Corrected supporterTurn per-turn count, broadcast c9f142d8. Fresh three-arm 29-rank screen 47599339791 (173/174) Compact 52/58, draw bridge 50/57, Faba 48/58, report 116a04e7. Retain Compact; all six losses against Regidrago. Investigate common failure: early engine starvation, active attacker trapped, missed payload denial. No qualification. Next inspect rank21 Girafarig (no attacks) and rank27 early prize conversion; implement a genuine broader route, not rank-specific script.
