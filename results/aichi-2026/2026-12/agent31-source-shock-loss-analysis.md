@@ -46,7 +46,7 @@ The candidate was in seat 1 (going second) in all six losses across the two rank
 
 ### Seed 1231340873, candidate seat 0: Fang loss
 
-This was the additional rank-10 loss outside the six shared going-second losses. The game lasted 45 turns. The source opened with Budew's Itchy Pollen on turns 2, 4 and 6, then Regidrago VSTAR used Dragon Laser repeatedly from turn 12 through turn 34 before the source shifted to Timeless-GX, Shred and Phantom Dive. Fang's attack trace shows Super Fang on turns 7, 9 and 35 only. The long game and low attack count deserve a full-state review; do not assume the loss was solely a deck-list problem.
+This was the additional rank-10 loss outside the six shared going-second losses. The game lasted 45 turns. The source opened with Budew's Itchy Pollen on turns 2, 4 and 6, then Regidrago VSTAR used Dragon Laser repeatedly from turn 12 through turn 34 before the source shifted to Timeless-GX, Shred and Phantom Dive. Fang's attack trace shows Super Fang on turns 7, 9 and 35 only. The long game and low attack count warrant a private/encrypted full-state diagnostic if needed; do not assume the loss was solely a deck-list problem.
 
 **Working hypothesis:** the V6 Regidrago source is exploiting a first-turn setup/attack tempo window that none of the three candidate bundles reliably closes when going second. The turn-2 Shadow Mist did not interrupt the observed basic-energy-funded Apex Dragon line. Validate the full opening board, attachments, and legal alternative actions before designing a response.
 
@@ -67,7 +67,7 @@ The source policy audit records exact-KO planning. Fang went 4/4 against rank30 
 ## Next experiments
 
 1. If needed, rerun the rank10 V6 loss seeds with private/encrypted full-state diagnostics on a trusted offline machine. Separate bad opening draws, decision-policy mistakes, and structural matchup limits without uploading or committing concealed-state snapshots.
-2. Run a larger fresh rank10 V6 block with both seats after the trace review. Compare a generalizable defensive policy against baseline on the same fixed lists; do not hard-code a rank-only exception into the eventual playing policy.
+2. Run a larger fresh rank10 V6 block with both seats after a private/encrypted diagnostic review. Compare a generalizable defensive policy against baseline on the same fixed lists; do not hard-code a rank-only exception into the eventual playing policy.
 3. Review rank30 engine2 exact-KO and prize-mapping traces. The three losses share one seed, so use fresh seeds for validation.
 4. Keep LabLean and Fang as co-leading challengers. Keep Compact as a secondary challenger until it recovers its matched losses. No card substitution or nomination is justified by this panel alone.
 5. Keep the Aichi objective honest: the source field remains 29/32 authenticated, ranks 23/25/28 are missing, and no matchup is qualified.
