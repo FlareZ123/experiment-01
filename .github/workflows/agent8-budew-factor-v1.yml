@@ -1,0 +1,53 @@
+name: Agent8 Budew package independent factorial holdout
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent8-budew-factor-v1.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - rank: 10
+            seed: 88873656
+          - rank: 10
+            seed: 3207620337
+          - rank: 12
+            seed: 2140311622
+          - rank: 18
+            seed: 3177211226
+          - rank: 29
+            seed: 2096121951
+          - rank: 30
+            seed: 3118484881
+          - rank: 30
+            seed: 473856343
+          - rank: 31
+            seed: 3107711538
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent8-budew-bridge.test.cjs tests/agent8-budew-factor.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Run three paired fixed-list arms
+        run: node simulation/twinleaf/2026-12/agent8-budew-factor-panel.cjs "${{ matrix.rank }}" "${{ matrix.seed }}" artifacts/budew-factor
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: budew-factor-${{ matrix.rank }}-${{ matrix.seed }}
+          path: artifacts/budew-factor/${{ matrix.rank }}/${{ matrix.seed }}/summary.json
+          if-no-files-found: warn
+          retention-days: 30
