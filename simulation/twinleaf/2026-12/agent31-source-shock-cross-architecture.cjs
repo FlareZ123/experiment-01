@@ -2,7 +2,6 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { runPanel } = require('../2026-11/agent48-mew-relay-native-panel.cjs');
 
 const MATRIX = [
   { rank: 30, sourcePolicy: 'rank30-engine2', sourceOptions: { rank30Tactics: 'engine2' }, seeds: [3131608985, 3923126885] },
@@ -128,6 +127,7 @@ function candidateAuditFor(outcome) {
 }
 
 function main() {
+  const { runPanel } = require('../2026-11/agent48-mew-relay-native-panel.cjs');
   const rank = Number(process.argv[2]);
   const seed = Number(process.argv[3]);
   const outputRoot = process.argv[4] || 'artifacts/source-shock';
