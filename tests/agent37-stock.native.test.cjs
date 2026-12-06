@@ -51,6 +51,9 @@ test('stock accounting and prize-clock lower bound',()=>{
 for(const seat of [0,1])test('Native Energy Recycler restores five basic energies seat '+seat,()=>{
  const s=stage(seat,null,false),m=initializeCards(),card=n=>{const c=m.getCardByName(n);assert.ok(c,n);c.id=serial++;return c};
  s.candidate.hand.cards=[card('Energy Recycler BST')];for(let i=0;i<5;i++)s.candidate.discard.cards.push(card('Psychic Energy SVE'));
+ // Native ShuffleDeckPrompt.validate uses default lexicographic Array.sort;
+ // keep this isolated card-effect fixture under ten shuffled indices.
+ s.candidate.deck.cards=s.candidate.deck.cards.slice(0,4);
  const before=s.candidate.deck.cards.length;
  s.state.activePlayer=1-seat;s.store.dispatch(new PlayCardAction(s.candidate.id,0,{player:PlayerType.ANY,slot:SlotType.BOARD,index:0}));settle(s);
  assert.equal(s.candidate.deck.cards.length,before+5);
