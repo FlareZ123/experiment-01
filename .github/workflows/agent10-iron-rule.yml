@@ -1,0 +1,46 @@
+name: Agent10 Iron Rule fixed-60 tempo bridge
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent10-iron-rule.yml'
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - {rank: 10, seed: 1057979033, cohort: diagnostic}
+          - {rank: 10, seed: 1231340873, cohort: diagnostic}
+          - {rank: 10, seed: 2573036711, cohort: fresh}
+          - {rank: 10, seed: 817458923, cohort: fresh}
+          - {rank: 21, seed: 3129179031, cohort: fresh}
+          - {rank: 32, seed: 1503867731, cohort: fresh}
+          - {rank: 14, seed: 3506931379, cohort: fresh}
+          - {rank: 29, seed: 2036179391, cohort: fresh}
+          - {rank: 30, seed: 1929581227, cohort: fresh}
+          - {rank: 31, seed: 2970216283, cohort: fresh}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/agent10-iron-rule.test.cjs tests/agent10-iron-rule.native.test.cjs
+      - run: node simulation/twinleaf/2026-11/agent10-iron-rule-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} ${{ matrix.cohort }} artifacts/iron-rule
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iron-rule-${{ matrix.rank }}-${{ matrix.seed }}
+          path: artifacts/iron-rule/iron-rule-summary.json
+          retention-days: 7
