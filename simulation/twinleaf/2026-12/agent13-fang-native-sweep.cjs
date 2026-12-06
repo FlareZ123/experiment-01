@@ -97,7 +97,7 @@ const outDir='artifacts/agent13-fang-sweep';fs.mkdirSync(outDir,{recursive:true}
 const result={researchSha:git(['rev-parse','HEAD']),twinleafGitlink:pin,variants,ranks,seeds,rankSeedMode,dragoSource,fangSemantics,cap,unknownRanks:[23,25,28],evidenceClass:'developmental only; not qualified',outcomes:[]};
 function save(){fs.writeFileSync(path.join(outDir,'summary.json'),JSON.stringify(result,null,2)+'\n');}
 function resolve(deck,label){
- const d=resolveManifest({source:label,decks:[{...deck,cards:deck.cards.map(c=>({...c,name:c.nativeName||c.name}))}]},{allowEquivalentBasicEnergies:true,allowJapanesePromoHooks:true}).decks[0];
+ const d=resolveManifest({source:label,decks:[{...deck,cards:deck.cards.map(c=>({...c,name:c.nativeName||c.name}))}]},{allowEquivalentBasicEnergies:true,allowJapanesePromoHooks:true,allowClaydolHook:!!arms[label]?.claydol}).decks[0];
  if(!d?.playableUnderEngine||d.cardIds.length!==60)throw Error('Unresolved '+label+': '+JSON.stringify(d.unresolved??d));
  return d;
 }

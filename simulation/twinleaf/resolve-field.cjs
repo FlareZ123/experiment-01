@@ -27,7 +27,7 @@ const { DeckAnalyser } = require(path.join(serverOutput, 'game/cards/deck-analys
  * @returns {object} Complete lists and unresolved items per placement.
  */
 function resolveManifest(manifest, options = {}) {
-  const { allowEquivalentBasicEnergies = false, allowJapanesePromoHooks = false } = options;
+  const { allowEquivalentBasicEnergies = false, allowJapanesePromoHooks = false, allowClaydolHook = false } = options;
   const manager = initializeCards();
   const native = reportCoverage(manifest);
   const resolved = [];
@@ -104,6 +104,13 @@ function resolveManifest(manifest, options = {}) {
         reason = 'research-only-japanese-promo-implementation';
       }
 
+      if (!name && allowClaydolHook && item.name === 'Claydol' &&
+          item.printing.set === 'OBF' && String(item.printing.number) === '95') {
+        const { registerClaydol, CLAYDOL_PRINT } = require('./2026-12/agent47-fang-counters-paper-hook.cjs');
+        name = registerClaydol();
+        if (name !== CLAYDOL_PRINT) throw new Error('Unexpected Claydol research printing');
+        reason = 'research-only-claydol-obf95-implementation';
+      }
       if (!name) {
         unresolved.push({
           name: item.name, count: item.count, requested: item.printing,
@@ -138,7 +145,7 @@ function resolveManifest(manifest, options = {}) {
     source: manifest.source,
     caveat: 'Deck ID resolution is not paper legality or verified card-effect correctness.',
     engineRevision: 'a9905a76a6c4103ba4b6cb9a49e86bad795c5c05',
-    permissions: { allowEquivalentBasicEnergies, allowJapanesePromoHooks },
+    permissions: { allowEquivalentBasicEnergies, allowJapanesePromoHooks, allowClaydolHook },
     resolvedDecks: resolved.filter(deck => deck.playableUnderEngine).length,
     totalPublishedDecks: resolved.length,
     decks: resolved

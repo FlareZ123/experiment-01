@@ -33,8 +33,12 @@ jobs:
           npm run compile
       - name: Native rules and policy tests
         run: node --test tests/agent47-claydol-policy.test.cjs tests/agent47-fang-counters-paper.native.test.cjs tests/agent47-fang-conversion.test.cjs tests/agent13-fang-policy.test.cjs
-      - name: Paired fresh source v6 developmental games
+      - name: Paired fresh source v6 developmental games (explicit Claydol resolution)
         run: node simulation/twinleaf/2026-12/agent13-fang-native-sweep.cjs "${{ matrix.arms }}" 1,3,6,10,21,22,24,32 1645070219,4080012217 500 decorrelated v6 paper-counters
+      - name: Require both arms actually executed
+        if: always()
+        run: |
+          node -e 'const s=require("./artifacts/agent13-fang-sweep/summary.json");for(const v of s.variants){const rows=s.outcomes.filter(x=>x.variant===v&&x.label);if(rows.length!==32)throw Error(v+" attempted "+rows.length+" / 32")}'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
