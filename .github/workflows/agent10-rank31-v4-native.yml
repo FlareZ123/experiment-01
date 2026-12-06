@@ -1,0 +1,44 @@
+name: Agent10 native source V4 recovery and lockbreaker trade
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent10-rank31-v4-native.yml'
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - seed: 2083760599
+            cohort: diagnostic
+          - seed: 2981702635
+            cohort: diagnostic
+          - seed: 3185306727
+            cohort: fresh
+          - seed: 1364053292
+            cohort: fresh
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/agent10-rank31-recovery.test.cjs tests/agent10-bell-break.test.cjs
+      - run: node simulation/twinleaf/2026-11/agent10-rank31-v4-panel.cjs ${{ matrix.seed }} ${{ matrix.cohort }} artifacts/rank31-v4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rank31-v4-${{ matrix.seed }}
+          path: artifacts/rank31-v4
+          retention-days: 7
