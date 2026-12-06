@@ -1,0 +1,5501 @@
+{
+  "schema": "agent37-opening-attack-readout-v1",
+  "expected": 60,
+  "workflowRunIds": [
+    "47668984021"
+  ],
+  "dispatchedCommits": [
+    "865325f353a64bbd5aaf5a19f951791457b6a468"
+  ],
+  "fresh": {
+    "labLean": {
+      "wins": 8,
+      "losses": 8,
+      "unresolved": 0,
+      "interventionGames": 0,
+      "searchGames": 0,
+      "attackChoiceGames": 0,
+      "paidEffectGames": 0,
+      "interventions": 0
+    },
+    "leanSmoochum": {
+      "wins": 9,
+      "losses": 7,
+      "unresolved": 0,
+      "interventionGames": 0,
+      "searchGames": 0,
+      "attackChoiceGames": 0,
+      "paidEffectGames": 0,
+      "interventions": 0
+    },
+    "leanSigilyph": {
+      "wins": 9,
+      "losses": 7,
+      "unresolved": 0,
+      "interventionGames": 0,
+      "searchGames": 0,
+      "attackChoiceGames": 0,
+      "paidEffectGames": 0,
+      "interventions": 0
+    }
+  },
+  "diagnostic": {
+    "labLean": {
+      "wins": 1,
+      "losses": 3,
+      "unresolved": 0,
+      "interventionGames": 0,
+      "searchGames": 0,
+      "attackChoiceGames": 0,
+      "paidEffectGames": 0,
+      "interventions": 0
+    },
+    "leanSmoochum": {
+      "wins": 1,
+      "losses": 3,
+      "unresolved": 0,
+      "interventionGames": 0,
+      "searchGames": 0,
+      "attackChoiceGames": 0,
+      "paidEffectGames": 0,
+      "interventions": 0
+    },
+    "leanSigilyph": {
+      "wins": 1,
+      "losses": 3,
+      "unresolved": 0,
+      "interventionGames": 0,
+      "searchGames": 0,
+      "attackChoiceGames": 0,
+      "paidEffectGames": 0,
+      "interventions": 0
+    }
+  },
+  "byRank": {
+    "10": {
+      "labLean": {
+        "wins": 0,
+        "losses": 2,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      },
+      "leanSmoochum": {
+        "wins": 0,
+        "losses": 2,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      },
+      "leanSigilyph": {
+        "wins": 0,
+        "losses": 2,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      }
+    },
+    "12": {
+      "labLean": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      },
+      "leanSmoochum": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      },
+      "leanSigilyph": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      }
+    },
+    "14": {
+      "labLean": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      },
+      "leanSmoochum": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      },
+      "leanSigilyph": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      }
+    },
+    "18": {
+      "labLean": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      },
+      "leanSmoochum": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      },
+      "leanSigilyph": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      }
+    },
+    "21": {
+      "labLean": {
+        "wins": 0,
+        "losses": 2,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      },
+      "leanSmoochum": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      },
+      "leanSigilyph": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      }
+    },
+    "27": {
+      "labLean": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      },
+      "leanSmoochum": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      },
+      "leanSigilyph": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      }
+    },
+    "30": {
+      "labLean": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      },
+      "leanSmoochum": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      },
+      "leanSigilyph": {
+        "wins": 2,
+        "losses": 0,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      }
+    },
+    "32": {
+      "labLean": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      },
+      "leanSmoochum": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      },
+      "leanSigilyph": {
+        "wins": 1,
+        "losses": 1,
+        "unresolved": 0,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "attackChoiceGames": 0,
+        "paidEffectGames": 0,
+        "interventions": 0
+      }
+    }
+  },
+  "paired": {
+    "leanSmoochum": {
+      "gain": 1,
+      "loss": 0,
+      "unresolved": 0
+    },
+    "leanSigilyph": {
+      "gain": 1,
+      "loss": 0,
+      "unresolved": 0
+    }
+  },
+  "rows": [
+    {
+      "rank": 10,
+      "seed": 1120361237,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 13,
+      "actions": 154,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 7,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 9,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 4,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 6,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 8,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 10,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 12,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 13,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 1120361237,
+      "seat": 0,
+      "arm": "leanSigilyph",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 13,
+      "actions": 154,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "31812694927e40da6090724819d1d829b735d9cb8e0656e774de5659e94d6156",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 7,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 9,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 4,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 6,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 8,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 10,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 12,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 13,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 1120361237,
+      "seat": 0,
+      "arm": "leanSmoochum",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 13,
+      "actions": 154,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "f309c45cde6ea9de43908419fbee84a30e3649ca441be345918d602d33a502ea",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 7,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 9,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 4,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 6,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 8,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 10,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 12,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 13,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 1120361237,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 11,
+      "actions": 132,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 5,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 7,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 9,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 11,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 1120361237,
+      "seat": 1,
+      "arm": "leanSigilyph",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 11,
+      "actions": 144,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "31812694927e40da6090724819d1d829b735d9cb8e0656e774de5659e94d6156"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 10,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 5,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 7,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 9,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 11,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 1120361237,
+      "seat": 1,
+      "arm": "leanSmoochum",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 13,
+      "actions": 187,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "f309c45cde6ea9de43908419fbee84a30e3649ca441be345918d602d33a502ea"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 10,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 5,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 7,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 9,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 11,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 13,
+          "attack": "Dragon Laser",
+          "activePokemon": "Regidrago V"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 2806936066,
+      "diagnostic": true,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 11,
+      "actions": 121,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 2,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 10,
+          "attack": "Psychic Assault",
+          "activePokemon": "Wobbuffet"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 5,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 7,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 9,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 11,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 2806936066,
+      "diagnostic": true,
+      "seat": 0,
+      "arm": "leanSigilyph",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 11,
+      "actions": 121,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "31812694927e40da6090724819d1d829b735d9cb8e0656e774de5659e94d6156",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 2,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 10,
+          "attack": "Psychic Assault",
+          "activePokemon": "Wobbuffet"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 5,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 7,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 9,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 11,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 2806936066,
+      "diagnostic": true,
+      "seat": 0,
+      "arm": "leanSmoochum",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 11,
+      "actions": 121,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "f309c45cde6ea9de43908419fbee84a30e3649ca441be345918d602d33a502ea",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 2,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 10,
+          "attack": "Psychic Assault",
+          "activePokemon": "Wobbuffet"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 5,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 7,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 9,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 11,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 2806936066,
+      "diagnostic": true,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 9,
+      "actions": 153,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 5,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 7,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 9,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 4,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 6,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 8,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 2806936066,
+      "diagnostic": true,
+      "seat": 1,
+      "arm": "leanSigilyph",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 9,
+      "actions": 153,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "31812694927e40da6090724819d1d829b735d9cb8e0656e774de5659e94d6156"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 5,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 7,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 9,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 4,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 6,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 8,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 10,
+      "seed": 2806936066,
+      "diagnostic": true,
+      "seat": 1,
+      "arm": "leanSmoochum",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 9,
+      "actions": 153,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "f309c45cde6ea9de43908419fbee84a30e3649ca441be345918d602d33a502ea"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 5,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 7,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 9,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 4,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 6,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 8,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 12,
+      "seed": 2166119873,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 10,
+      "actions": 148,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "521453d41a79fde5b5753149d0a8a9f51b15ea0de1a03293e5b703ee526c7d42"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 5,
+          "attack": "Dragon Laser",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 7,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 9,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 10,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 12,
+      "seed": 2166119873,
+      "seat": 0,
+      "arm": "leanSigilyph",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 10,
+      "actions": 148,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "31812694927e40da6090724819d1d829b735d9cb8e0656e774de5659e94d6156",
+        "521453d41a79fde5b5753149d0a8a9f51b15ea0de1a03293e5b703ee526c7d42"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 5,
+          "attack": "Dragon Laser",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 7,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 9,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 10,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 12,
+      "seed": 2166119873,
+      "seat": 0,
+      "arm": "leanSmoochum",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 10,
+      "actions": 148,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "f309c45cde6ea9de43908419fbee84a30e3649ca441be345918d602d33a502ea",
+        "521453d41a79fde5b5753149d0a8a9f51b15ea0de1a03293e5b703ee526c7d42"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 5,
+          "attack": "Dragon Laser",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 7,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 9,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 10,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 12,
+      "seed": 2166119873,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 9,
+      "actions": 159,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "521453d41a79fde5b5753149d0a8a9f51b15ea0de1a03293e5b703ee526c7d42",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 5,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 7,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 9,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 8,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 12,
+      "seed": 2166119873,
+      "seat": 1,
+      "arm": "leanSigilyph",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 9,
+      "actions": 159,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "521453d41a79fde5b5753149d0a8a9f51b15ea0de1a03293e5b703ee526c7d42",
+        "31812694927e40da6090724819d1d829b735d9cb8e0656e774de5659e94d6156"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 5,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 7,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 9,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 8,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 12,
+      "seed": 2166119873,
+      "seat": 1,
+      "arm": "leanSmoochum",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 9,
+      "actions": 159,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "521453d41a79fde5b5753149d0a8a9f51b15ea0de1a03293e5b703ee526c7d42",
+        "f309c45cde6ea9de43908419fbee84a30e3649ca441be345918d602d33a502ea"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 5,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 7,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 9,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 8,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 14,
+      "seed": 1360918217,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 8,
+      "actions": 87,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "7c2aa191202213bc7530558b75179cd1dee94a975653c673d920dc0fe8ea6a04"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 8,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 5,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 14,
+      "seed": 1360918217,
+      "seat": 0,
+      "arm": "leanSigilyph",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 8,
+      "actions": 87,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "31812694927e40da6090724819d1d829b735d9cb8e0656e774de5659e94d6156",
+        "7c2aa191202213bc7530558b75179cd1dee94a975653c673d920dc0fe8ea6a04"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 8,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 5,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 14,
+      "seed": 1360918217,
+      "seat": 0,
+      "arm": "leanSmoochum",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 8,
+      "actions": 87,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "f309c45cde6ea9de43908419fbee84a30e3649ca441be345918d602d33a502ea",
+        "7c2aa191202213bc7530558b75179cd1dee94a975653c673d920dc0fe8ea6a04"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 8,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 5,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 14,
+      "seed": 1360918217,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 10,
+      "actions": 129,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "7c2aa191202213bc7530558b75179cd1dee94a975653c673d920dc0fe8ea6a04",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 6,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 10,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 14,
+      "seed": 1360918217,
+      "seat": 1,
+      "arm": "leanSigilyph",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 10,
+      "actions": 130,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "7c2aa191202213bc7530558b75179cd1dee94a975653c673d920dc0fe8ea6a04",
+        "31812694927e40da6090724819d1d829b735d9cb8e0656e774de5659e94d6156"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 6,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 10,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 14,
+      "seed": 1360918217,
+      "seat": 1,
+      "arm": "leanSmoochum",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 10,
+      "actions": 130,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "7c2aa191202213bc7530558b75179cd1dee94a975653c673d920dc0fe8ea6a04",
+        "f309c45cde6ea9de43908419fbee84a30e3649ca441be345918d602d33a502ea"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 6,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 10,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 18,
+      "seed": 2987636711,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 10,
+      "actions": 119,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 2
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 8,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 10,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 18,
+      "seed": 2987636711,
+      "seat": 0,
+      "arm": "leanSigilyph",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 10,
+      "actions": 119,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "31812694927e40da6090724819d1d829b735d9cb8e0656e774de5659e94d6156",
+        "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 2
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 8,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 10,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 18,
+      "seed": 2987636711,
+      "seat": 0,
+      "arm": "leanSmoochum",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 10,
+      "actions": 119,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "f309c45cde6ea9de43908419fbee84a30e3649ca441be345918d602d33a502ea",
+        "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 2
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 8,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 10,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 18,
+      "seed": 2987636711,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 12,
+      "actions": 198,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 2
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 5,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 7,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 10,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 12,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 4,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 6,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 8,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 9,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 18,
+      "seed": 2987636711,
+      "seat": 1,
+      "arm": "leanSigilyph",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 12,
+      "actions": 198,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706",
+        "31812694927e40da6090724819d1d829b735d9cb8e0656e774de5659e94d6156"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 2
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 5,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 7,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 10,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 12,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 4,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 6,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 8,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 9,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 18,
+      "seed": 2987636711,
+      "seat": 1,
+      "arm": "leanSmoochum",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 12,
+      "actions": 198,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706",
+        "f309c45cde6ea9de43908419fbee84a30e3649ca441be345918d602d33a502ea"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 2
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 5,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 7,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 10,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 12,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 4,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 6,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 8,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 9,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 1278421913,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 11,
+      "actions": 108,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 3
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 5,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 7,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 9,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 11,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 1278421913,
+      "seat": 0,
+      "arm": "leanSigilyph",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 14,
+      "actions": 199,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "31812694927e40da6090724819d1d829b735d9cb8e0656e774de5659e94d6156",
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 3
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 8,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 12,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 14,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 5,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 7,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 9,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 11,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 1278421913,
+      "seat": 0,
+      "arm": "leanSmoochum",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 14,
+      "actions": 199,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "f309c45cde6ea9de43908419fbee84a30e3649ca441be345918d602d33a502ea",
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 3
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 8,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 12,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 14,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 5,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 7,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 9,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 11,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 1278421913,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 12,
+      "actions": 139,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 3
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 5,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 7,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 8,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 10,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 12,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 1278421913,
+      "seat": 1,
+      "arm": "leanSigilyph",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 12,
+      "actions": 139,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6",
+        "31812694927e40da6090724819d1d829b735d9cb8e0656e774de5659e94d6156"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 3
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 5,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 7,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 8,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 10,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 12,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 21,
+      "seed": 1278421913,
+      "seat": 1,
+      "arm": "leanSmoochum",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 12,
+      "actions": 139,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "70efd69be5e60e885cca2d7e49bacd559f335f908e2c02e726c2b4639a8cf3d6",
+        "f309c45cde6ea9de43908419fbee84a30e3649ca441be345918d602d33a502ea"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 3
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 5,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 7,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 8,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 10,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 12,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 27,
+      "seed": 1987609021,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 9,
+      "actions": 113,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "59d5a5b741181601adf3b93bc82e35ebd1dd3cecc1984dd4f5a3f3e59c1be66b"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 5,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 7,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 9,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 4,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 6,
+          "attack": "Dragon Laser",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 8,
+          "attack": "Red Knuckles",
+          "activePokemon": "Marshadow"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 27,
+      "seed": 1987609021,
+      "seat": 0,
+      "arm": "leanSigilyph",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 9,
+      "actions": 113,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "31812694927e40da6090724819d1d829b735d9cb8e0656e774de5659e94d6156",
+        "59d5a5b741181601adf3b93bc82e35ebd1dd3cecc1984dd4f5a3f3e59c1be66b"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 5,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 7,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 9,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 4,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 6,
+          "attack": "Dragon Laser",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 8,
+          "attack": "Red Knuckles",
+          "activePokemon": "Marshadow"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 27,
+      "seed": 1987609021,
+      "seat": 0,
+      "arm": "leanSmoochum",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 9,
+      "actions": 113,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "f309c45cde6ea9de43908419fbee84a30e3649ca441be345918d602d33a502ea",
+        "59d5a5b741181601adf3b93bc82e35ebd1dd3cecc1984dd4f5a3f3e59c1be66b"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 5,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 7,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 9,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 4,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 6,
+          "attack": "Dragon Laser",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 8,
+          "attack": "Red Knuckles",
+          "activePokemon": "Marshadow"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 27,
+      "seed": 1987609021,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 13,
+      "actions": 155,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "59d5a5b741181601adf3b93bc82e35ebd1dd3cecc1984dd4f5a3f3e59c1be66b",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 2,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 8,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 10,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 7,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 11,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 13,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 27,
+      "seed": 1987609021,
+      "seat": 1,
+      "arm": "leanSigilyph",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 15,
+      "actions": 169,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "59d5a5b741181601adf3b93bc82e35ebd1dd3cecc1984dd4f5a3f3e59c1be66b",
+        "31812694927e40da6090724819d1d829b735d9cb8e0656e774de5659e94d6156"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 2,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 8,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 10,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 7,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 11,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 13,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 15,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 27,
+      "seed": 1987609021,
+      "seat": 1,
+      "arm": "leanSmoochum",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 15,
+      "actions": 172,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "59d5a5b741181601adf3b93bc82e35ebd1dd3cecc1984dd4f5a3f3e59c1be66b",
+        "f309c45cde6ea9de43908419fbee84a30e3649ca441be345918d602d33a502ea"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 2,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 8,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 10,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 7,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 11,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 13,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 15,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 27,
+      "seed": 3404609293,
+      "diagnostic": true,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 26,
+      "actions": 194,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "59d5a5b741181601adf3b93bc82e35ebd1dd3cecc1984dd4f5a3f3e59c1be66b"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 5,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 7,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 9,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 11,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 13,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 23,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 25,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 14,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 16,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 18,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 20,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 22,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 24,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 26,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 27,
+      "seed": 3404609293,
+      "diagnostic": true,
+      "seat": 0,
+      "arm": "leanSigilyph",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 26,
+      "actions": 194,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "31812694927e40da6090724819d1d829b735d9cb8e0656e774de5659e94d6156",
+        "59d5a5b741181601adf3b93bc82e35ebd1dd3cecc1984dd4f5a3f3e59c1be66b"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 5,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 7,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 9,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 11,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 13,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 23,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 25,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 14,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 16,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 18,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 20,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 22,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 24,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 26,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 27,
+      "seed": 3404609293,
+      "diagnostic": true,
+      "seat": 0,
+      "arm": "leanSmoochum",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 26,
+      "actions": 194,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "f309c45cde6ea9de43908419fbee84a30e3649ca441be345918d602d33a502ea",
+        "59d5a5b741181601adf3b93bc82e35ebd1dd3cecc1984dd4f5a3f3e59c1be66b"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 5,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 7,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 9,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 11,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 13,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 23,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 25,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 14,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 16,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 18,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 20,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 22,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 24,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 26,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 27,
+      "seed": 3404609293,
+      "diagnostic": true,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 7,
+      "actions": 69,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "59d5a5b741181601adf3b93bc82e35ebd1dd3cecc1984dd4f5a3f3e59c1be66b",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 6,
+          "attack": "Eon Blade",
+          "activePokemon": "Latias ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 5,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 7,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 27,
+      "seed": 3404609293,
+      "diagnostic": true,
+      "seat": 1,
+      "arm": "leanSigilyph",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 7,
+      "actions": 69,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "59d5a5b741181601adf3b93bc82e35ebd1dd3cecc1984dd4f5a3f3e59c1be66b",
+        "31812694927e40da6090724819d1d829b735d9cb8e0656e774de5659e94d6156"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 6,
+          "attack": "Eon Blade",
+          "activePokemon": "Latias ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 5,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 7,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 27,
+      "seed": 3404609293,
+      "diagnostic": true,
+      "seat": 1,
+      "arm": "leanSmoochum",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 7,
+      "actions": 68,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "59d5a5b741181601adf3b93bc82e35ebd1dd3cecc1984dd4f5a3f3e59c1be66b",
+        "f309c45cde6ea9de43908419fbee84a30e3649ca441be345918d602d33a502ea"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 6,
+          "attack": "Eon Blade",
+          "activePokemon": "Latias ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 5,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 7,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 30,
+      "seed": 3768192341,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 11,
+      "actions": 120,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Psychic Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "13",
+            "language": "en"
+          },
+          "resolvedId": "Psychic Energy MEE",
+          "count": 5
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 7,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 9,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 11,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 8,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 30,
+      "seed": 3768192341,
+      "seat": 0,
+      "arm": "leanSigilyph",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 11,
+      "actions": 120,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "31812694927e40da6090724819d1d829b735d9cb8e0656e774de5659e94d6156",
+        "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Psychic Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "13",
+            "language": "en"
+          },
+          "resolvedId": "Psychic Energy MEE",
+          "count": 5
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 7,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 9,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 11,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 8,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 30,
+      "seed": 3768192341,
+      "seat": 0,
+      "arm": "leanSmoochum",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 11,
+      "actions": 120,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "f309c45cde6ea9de43908419fbee84a30e3649ca441be345918d602d33a502ea",
+        "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Psychic Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "13",
+            "language": "en"
+          },
+          "resolvedId": "Psychic Energy MEE",
+          "count": 5
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 7,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 9,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 11,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 8,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 30,
+      "seed": 3768192341,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 10,
+      "actions": 134,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Psychic Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "13",
+            "language": "en"
+          },
+          "resolvedId": "Psychic Energy MEE",
+          "count": 5
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 8,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 10,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 5,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 30,
+      "seed": 3768192341,
+      "seat": 1,
+      "arm": "leanSigilyph",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 10,
+      "actions": 134,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
+        "31812694927e40da6090724819d1d829b735d9cb8e0656e774de5659e94d6156"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Psychic Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "13",
+            "language": "en"
+          },
+          "resolvedId": "Psychic Energy MEE",
+          "count": 5
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 8,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 10,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 5,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 30,
+      "seed": 3768192341,
+      "seat": 1,
+      "arm": "leanSmoochum",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 10,
+      "actions": 134,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
+        "f309c45cde6ea9de43908419fbee84a30e3649ca441be345918d602d33a502ea"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Psychic Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "13",
+            "language": "en"
+          },
+          "resolvedId": "Psychic Energy MEE",
+          "count": 5
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 8,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 10,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 5,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 3185276621,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 20,
+      "actions": 147,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 11,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 13,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 6,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 8,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 10,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 12,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 14,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 16,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 18,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 20,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 3185276621,
+      "seat": 0,
+      "arm": "leanSigilyph",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 20,
+      "actions": 147,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "31812694927e40da6090724819d1d829b735d9cb8e0656e774de5659e94d6156",
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 11,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 13,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 6,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 8,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 10,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 12,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 14,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 16,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 18,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 20,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 3185276621,
+      "seat": 0,
+      "arm": "leanSmoochum",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 20,
+      "actions": 147,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "f309c45cde6ea9de43908419fbee84a30e3649ca441be345918d602d33a502ea",
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 11,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 13,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        },
+        {
+          "turn": 6,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 8,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 10,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 12,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 14,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 16,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 18,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 20,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 3185276621,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 10,
+      "actions": 122,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 8,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 10,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 7,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 9,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 3185276621,
+      "seat": 1,
+      "arm": "leanSigilyph",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 10,
+      "actions": 122,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246",
+        "31812694927e40da6090724819d1d829b735d9cb8e0656e774de5659e94d6156"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 8,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 10,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 7,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 9,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    },
+    {
+      "rank": 32,
+      "seed": 3185276621,
+      "seat": 1,
+      "arm": "leanSmoochum",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 10,
+      "actions": 122,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "3087510a0bf2d708e92037d222ec40de98ee48acac0e76ff796940b17b167246",
+        "f309c45cde6ea9de43908419fbee84a30e3649ca441be345918d602d33a502ea"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 8,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 10,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 7,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 9,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        }
+      ],
+      "directEngine": [],
+      "researchSha": "865325f353a64bbd5aaf5a19f951791457b6a468",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+    }
+  ]
+}
