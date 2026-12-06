@@ -46,7 +46,9 @@ function count(rows) {
     losses: rows.filter(row => row.status === 'loss').length,
     unresolved: rows.filter(row => row.status === 'unresolved').length,
     terminalOther: rows.filter(row => row.status === 'terminal-other').length,
-    traceComplete: rows.filter(row => row.traceComplete).length,
+    fullStateTraceCapturedAtRuntime: rows.filter(row => row.fullStateTraceCapturedAtRuntime).length,
+    decisionTraceEnabled: rows.filter(row => row.decisionTraceEnabled).length,
+    publicAttackEvents: rows.reduce((sum, row) => sum + (row.publicAttackEvents || 0), 0),
     total: rows.length
   };
 }
@@ -117,7 +119,10 @@ function markdown(report) {
     '- Twinleaf pins: ' + (report.twinleafPins.join(', ') || 'not recorded'),
     '- Registered source/seed blocks: ' + report.blocks.length + ' of 8',
     '- Games: ' + report.rows.length + ' of 48 expected',
-    '- Trace-complete games: ' + report.overall.traceComplete + '/' + report.rows.length,
+    '- Decision traces enabled: ' + report.overall.decisionTraceEnabled + '/' + report.rows.length,
+    '- Public attack events: ' + report.overall.publicAttackEvents,
+    '- Full-state capture at runtime: ' + report.overall.fullStateTraceCapturedAtRuntime + '/' + report.rows.length,
+    '- Privacy: no full-state snapshots are retained in public artifacts',
     '- Unresolved: ' + report.overall.unresolved + '; terminal-other: ' + report.overall.terminalOther,
     '',
     '## Per-rank candidate outcomes',
@@ -156,7 +161,7 @@ function markdown(report) {
     '',
     'The four sources are ranks 30 (engine2), 31 (lock-bomb V5), 10 (Regidrago V6) and 29 (Iron Thorns V4). The panel is intentionally enriched for difficult opponents and contains only two seeds per rank. Do not pool it into the 29-list field cohorts, infer performance on missing ranks 23/25/28, or call any outcome a qualified paper matchup.',
     '',
-    'Full game traces and per-game policy audits remain in the corresponding workflow artifacts. Inspect losses and source responses before making a deck or policy change.',
+    'The public readout retains attack histories and per-game policy audits only. Full native state traces are not uploaded or committed; request a private/encrypted diagnostic run if a full-state review is necessary.',
     ''
   );
   return lines.join('\n');
@@ -176,6 +181,11 @@ function main() {
     blocks: blocks.map(block => block.registration),
     rows,
     overall: stats,
+    privacyReview: {
+      fullStateTraceCaptureEnabled: false,
+      privateFullStateSnapshotsRetained: false,
+      publicArtifacts: ['registration.json', 'summary.json']
+    },
     ...grouped,
     workflowRunIds: [...new Set(blocks.map(block => block.registration.workflowRunId).filter(Boolean))],
     researchShas: [...new Set(rows.map(row => row.researchSha).filter(Boolean))],

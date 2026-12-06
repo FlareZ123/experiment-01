@@ -33,9 +33,9 @@ All source lists are authenticated originals. The official Aichi Open League ben
 
 - Use the repository's shared Twinleaf headless runner and strict prompt validation.
 - Pin and record the research commit and Twinleaf gitlink for every game; the runner refuses a submodule checkout that differs from the committed gitlink.
-- Capture full synthetic state traces, decision traces, attack histories, deck hashes, source audits and candidate-policy audits.
+- Capture decision/attack summaries, deck hashes, source audits and candidate-policy audits. Full native state snapshots include concealed hands, deck order and Prize identities; they must never be uploaded or committed. Any full-state diagnostic must run privately with encrypted retention.
 - Preserve unresolved games as unresolved; never convert action caps, errors or missing artifacts into wins.
-- The workflow uploads each rank/seed block and publishes a compact machine-readable and human-readable readout to this directory.
+- The workflow uploads only registration.json and summary.json for each rank/seed block and publishes a compact machine-readable and human-readable readout to this directory. Per-game game files remain ephemeral; full-state trace capture is disabled.
 - The 60-card manifests are resolved by Twinleaf before play. Engine-resolvable playability is not a substitute for a separate paper Expanded legality audit.
 
 ## Interpretation boundary

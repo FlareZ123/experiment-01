@@ -1,8 +1,9 @@
 # Agent31 source-shock loss analysis
 
 **Run:** [workflow 47645033613](https://github.com/FlareZ123/experiment-01/actions/runs/47645033613)  
+**Privacy correction:** all artifacts for this run were deleted; the artifact list is verified empty. Do not attempt to retrieve its full-state snapshots.  
 **Machine-readable evidence:** [agent31-source-shock-readout.json](agent31-source-shock-readout.json)  
-**Readout:** 48/48 terminal games, 48/48 complete traces, one pinned research revision and one Twinleaf revision.
+**Readout:** 48/48 terminal games. The historical runner also captured private full-state snapshots; all artifacts attached to the run were subsequently deleted. This document is based only on the committed public attack histories, policy audits, deck hashes and outcomes.
 
 ## Fixed-list and reproducibility checks
 
@@ -65,7 +66,7 @@ The source policy audit records exact-KO planning. Fang went 4/4 against rank30 
 
 ## Next experiments
 
-1. Inspect the complete rank10 V6 loss traces, especially both seat-1 openings and Fang's 45-turn loss. Separate bad opening draws, decision-policy mistakes, and structural matchup limits.
+1. If needed, rerun the rank10 V6 loss seeds with private/encrypted full-state diagnostics on a trusted offline machine. Separate bad opening draws, decision-policy mistakes, and structural matchup limits without uploading or committing concealed-state snapshots.
 2. Run a larger fresh rank10 V6 block with both seats after the trace review. Compare a generalizable defensive policy against baseline on the same fixed lists; do not hard-code a rank-only exception into the eventual playing policy.
 3. Review rank30 engine2 exact-KO and prize-mapping traces. The three losses share one seed, so use fresh seeds for validation.
 4. Keep LabLean and Fang as co-leading challengers. Keep Compact as a secondary challenger until it recovers its matched losses. No card substitution or nomination is justified by this panel alone.

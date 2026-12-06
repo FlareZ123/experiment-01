@@ -312,9 +312,6 @@
         "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
         "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
       ],
-      "traceComplete": true,
-      "traceSteps": 150,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 5,
@@ -629,7 +626,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 7
     },
     {
       "rank": 10,
@@ -651,9 +651,6 @@
         "9c2ef1f5639f5be893d73b03c617ab6f782e38347302327fdb90143bfa1a5a39",
         "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
       ],
-      "traceComplete": true,
-      "traceSteps": 168,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 9,
@@ -1088,7 +1085,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 8
     },
     {
       "rank": 10,
@@ -1110,9 +1110,6 @@
         "a00e93eb9515512a8a7461cecb92186d0d937ee8f21939a7fdfa5a3617ac4796",
         "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
       ],
-      "traceComplete": true,
-      "traceSteps": 225,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 5,
@@ -1664,7 +1661,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 8
     },
     {
       "rank": 10,
@@ -1686,9 +1686,6 @@
         "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
         "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
       ],
-      "traceComplete": true,
-      "traceSteps": 173,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 2,
@@ -2252,7 +2249,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 13
     },
     {
       "rank": 10,
@@ -2274,9 +2274,6 @@
         "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
         "9c2ef1f5639f5be893d73b03c617ab6f782e38347302327fdb90143bfa1a5a39"
       ],
-      "traceComplete": true,
-      "traceSteps": 140,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 2,
@@ -2766,7 +2763,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 12
     },
     {
       "rank": 10,
@@ -2788,9 +2788,6 @@
         "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
         "a00e93eb9515512a8a7461cecb92186d0d937ee8f21939a7fdfa5a3617ac4796"
       ],
-      "traceComplete": true,
-      "traceSteps": 203,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 2,
@@ -3567,7 +3564,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 11
     },
     {
       "rank": 10,
@@ -3589,9 +3589,6 @@
         "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
         "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
       ],
-      "traceComplete": true,
-      "traceSteps": 130,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 3,
@@ -3895,7 +3892,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 7
     },
     {
       "rank": 10,
@@ -3917,9 +3917,6 @@
         "9c2ef1f5639f5be893d73b03c617ab6f782e38347302327fdb90143bfa1a5a39",
         "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
       ],
-      "traceComplete": true,
-      "traceSteps": 227,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 3,
@@ -4499,7 +4496,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 14
     },
     {
       "rank": 10,
@@ -4521,9 +4521,6 @@
         "a00e93eb9515512a8a7461cecb92186d0d937ee8f21939a7fdfa5a3617ac4796",
         "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
       ],
-      "traceComplete": true,
-      "traceSteps": 361,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 7,
@@ -5904,7 +5901,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 23
     },
     {
       "rank": 10,
@@ -5926,9 +5926,6 @@
         "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
         "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
       ],
-      "traceComplete": true,
-      "traceSteps": 55,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 4,
@@ -6124,7 +6121,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 3
     },
     {
       "rank": 10,
@@ -6146,9 +6146,6 @@
         "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
         "9c2ef1f5639f5be893d73b03c617ab6f782e38347302327fdb90143bfa1a5a39"
       ],
-      "traceComplete": true,
-      "traceSteps": 55,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 4,
@@ -6344,7 +6341,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 3
     },
     {
       "rank": 10,
@@ -6366,9 +6366,6 @@
         "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
         "a00e93eb9515512a8a7461cecb92186d0d937ee8f21939a7fdfa5a3617ac4796"
       ],
-      "traceComplete": true,
-      "traceSteps": 83,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 2,
@@ -6760,7 +6757,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 4
     },
     {
       "rank": 29,
@@ -6782,9 +6782,6 @@
         "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
         "cd2d65fa5ebc1ba4711d5ab4417f90538b8d2c81b4954d903201975b40a8c194"
       ],
-      "traceComplete": true,
-      "traceSteps": 366,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 8,
@@ -7381,7 +7378,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 20
     },
     {
       "rank": 29,
@@ -7403,9 +7403,6 @@
         "9c2ef1f5639f5be893d73b03c617ab6f782e38347302327fdb90143bfa1a5a39",
         "cd2d65fa5ebc1ba4711d5ab4417f90538b8d2c81b4954d903201975b40a8c194"
       ],
-      "traceComplete": true,
-      "traceSteps": 188,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 8,
@@ -7659,7 +7656,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 7
     },
     {
       "rank": 29,
@@ -7681,9 +7681,6 @@
         "a00e93eb9515512a8a7461cecb92186d0d937ee8f21939a7fdfa5a3617ac4796",
         "cd2d65fa5ebc1ba4711d5ab4417f90538b8d2c81b4954d903201975b40a8c194"
       ],
-      "traceComplete": true,
-      "traceSteps": 87,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 2,
@@ -7886,7 +7883,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 3
     },
     {
       "rank": 29,
@@ -7908,9 +7908,6 @@
         "cd2d65fa5ebc1ba4711d5ab4417f90538b8d2c81b4954d903201975b40a8c194",
         "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
       ],
-      "traceComplete": true,
-      "traceSteps": 154,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 3,
@@ -8176,7 +8173,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 12
     },
     {
       "rank": 29,
@@ -8198,9 +8198,6 @@
         "cd2d65fa5ebc1ba4711d5ab4417f90538b8d2c81b4954d903201975b40a8c194",
         "9c2ef1f5639f5be893d73b03c617ab6f782e38347302327fdb90143bfa1a5a39"
       ],
-      "traceComplete": true,
-      "traceSteps": 154,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 3,
@@ -8466,7 +8463,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 12
     },
     {
       "rank": 29,
@@ -8488,9 +8488,6 @@
         "cd2d65fa5ebc1ba4711d5ab4417f90538b8d2c81b4954d903201975b40a8c194",
         "a00e93eb9515512a8a7461cecb92186d0d937ee8f21939a7fdfa5a3617ac4796"
       ],
-      "traceComplete": true,
-      "traceSteps": 154,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 13,
@@ -8805,7 +8802,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 6
     },
     {
       "rank": 29,
@@ -8827,9 +8827,6 @@
         "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
         "cd2d65fa5ebc1ba4711d5ab4417f90538b8d2c81b4954d903201975b40a8c194"
       ],
-      "traceComplete": true,
-      "traceSteps": 153,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 3,
@@ -9092,7 +9089,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 12
     },
     {
       "rank": 29,
@@ -9114,9 +9114,6 @@
         "9c2ef1f5639f5be893d73b03c617ab6f782e38347302327fdb90143bfa1a5a39",
         "cd2d65fa5ebc1ba4711d5ab4417f90538b8d2c81b4954d903201975b40a8c194"
       ],
-      "traceComplete": true,
-      "traceSteps": 153,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 3,
@@ -9379,7 +9376,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 12
     },
     {
       "rank": 29,
@@ -9401,9 +9401,6 @@
         "a00e93eb9515512a8a7461cecb92186d0d937ee8f21939a7fdfa5a3617ac4796",
         "cd2d65fa5ebc1ba4711d5ab4417f90538b8d2c81b4954d903201975b40a8c194"
       ],
-      "traceComplete": true,
-      "traceSteps": 136,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 7,
@@ -9665,7 +9662,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 3
     },
     {
       "rank": 29,
@@ -9687,9 +9687,6 @@
         "cd2d65fa5ebc1ba4711d5ab4417f90538b8d2c81b4954d903201975b40a8c194",
         "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
       ],
-      "traceComplete": true,
-      "traceSteps": 245,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 4,
@@ -10100,7 +10097,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 15
     },
     {
       "rank": 29,
@@ -10122,9 +10122,6 @@
         "cd2d65fa5ebc1ba4711d5ab4417f90538b8d2c81b4954d903201975b40a8c194",
         "9c2ef1f5639f5be893d73b03c617ab6f782e38347302327fdb90143bfa1a5a39"
       ],
-      "traceComplete": true,
-      "traceSteps": 417,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 4,
@@ -10609,7 +10606,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 12
     },
     {
       "rank": 29,
@@ -10631,9 +10631,6 @@
         "cd2d65fa5ebc1ba4711d5ab4417f90538b8d2c81b4954d903201975b40a8c194",
         "a00e93eb9515512a8a7461cecb92186d0d937ee8f21939a7fdfa5a3617ac4796"
       ],
-      "traceComplete": true,
-      "traceSteps": 270,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 2,
@@ -11152,7 +11149,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 10
     },
     {
       "rank": 30,
@@ -11174,9 +11174,6 @@
         "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
         "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b"
       ],
-      "traceComplete": true,
-      "traceSteps": 184,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 9,
@@ -11586,7 +11583,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 6
     },
     {
       "rank": 30,
@@ -11608,9 +11608,6 @@
         "9c2ef1f5639f5be893d73b03c617ab6f782e38347302327fdb90143bfa1a5a39",
         "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b"
       ],
-      "traceComplete": true,
-      "traceSteps": 227,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 11,
@@ -12094,7 +12091,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 8
     },
     {
       "rank": 30,
@@ -12116,9 +12116,6 @@
         "a00e93eb9515512a8a7461cecb92186d0d937ee8f21939a7fdfa5a3617ac4796",
         "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b"
       ],
-      "traceComplete": true,
-      "traceSteps": 124,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 5,
@@ -12448,7 +12445,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 3
     },
     {
       "rank": 30,
@@ -12470,9 +12470,6 @@
         "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
         "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
       ],
-      "traceComplete": true,
-      "traceSteps": 192,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 2,
@@ -12922,7 +12919,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 10
     },
     {
       "rank": 30,
@@ -12944,9 +12944,6 @@
         "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
         "9c2ef1f5639f5be893d73b03c617ab6f782e38347302327fdb90143bfa1a5a39"
       ],
-      "traceComplete": true,
-      "traceSteps": 166,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 2,
@@ -13283,7 +13280,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 6
     },
     {
       "rank": 30,
@@ -13305,9 +13305,6 @@
         "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
         "a00e93eb9515512a8a7461cecb92186d0d937ee8f21939a7fdfa5a3617ac4796"
       ],
-      "traceComplete": true,
-      "traceSteps": 178,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 2,
@@ -13782,7 +13779,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 5
     },
     {
       "rank": 30,
@@ -13804,9 +13804,6 @@
         "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
         "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b"
       ],
-      "traceComplete": true,
-      "traceSteps": 179,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 5,
@@ -14175,7 +14172,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 5
     },
     {
       "rank": 30,
@@ -14197,9 +14197,6 @@
         "9c2ef1f5639f5be893d73b03c617ab6f782e38347302327fdb90143bfa1a5a39",
         "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b"
       ],
-      "traceComplete": true,
-      "traceSteps": 292,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 3,
@@ -14912,7 +14909,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 18
     },
     {
       "rank": 30,
@@ -14934,9 +14934,6 @@
         "a00e93eb9515512a8a7461cecb92186d0d937ee8f21939a7fdfa5a3617ac4796",
         "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b"
       ],
-      "traceComplete": true,
-      "traceSteps": 200,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 5,
@@ -15417,7 +15414,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 7
     },
     {
       "rank": 30,
@@ -15439,9 +15439,6 @@
         "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
         "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
       ],
-      "traceComplete": true,
-      "traceSteps": 135,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 2,
@@ -15795,7 +15792,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 7
     },
     {
       "rank": 30,
@@ -15817,9 +15817,6 @@
         "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
         "9c2ef1f5639f5be893d73b03c617ab6f782e38347302327fdb90143bfa1a5a39"
       ],
-      "traceComplete": true,
-      "traceSteps": 138,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 2,
@@ -16166,7 +16163,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 7
     },
     {
       "rank": 30,
@@ -16188,9 +16188,6 @@
         "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
         "a00e93eb9515512a8a7461cecb92186d0d937ee8f21939a7fdfa5a3617ac4796"
       ],
-      "traceComplete": true,
-      "traceSteps": 177,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 2,
@@ -16734,7 +16731,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 8
     },
     {
       "rank": 31,
@@ -16756,9 +16756,6 @@
         "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
         "6a38420649c4ed689f3e5bf831d97f5990cecad18b294b353d3b62bae38ddd32"
       ],
-      "traceComplete": true,
-      "traceSteps": 155,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 3,
@@ -17040,7 +17037,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 5
     },
     {
       "rank": 31,
@@ -17062,9 +17062,6 @@
         "9c2ef1f5639f5be893d73b03c617ab6f782e38347302327fdb90143bfa1a5a39",
         "6a38420649c4ed689f3e5bf831d97f5990cecad18b294b353d3b62bae38ddd32"
       ],
-      "traceComplete": true,
-      "traceSteps": 197,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 3,
@@ -17398,7 +17395,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 7
     },
     {
       "rank": 31,
@@ -17420,9 +17420,6 @@
         "a00e93eb9515512a8a7461cecb92186d0d937ee8f21939a7fdfa5a3617ac4796",
         "6a38420649c4ed689f3e5bf831d97f5990cecad18b294b353d3b62bae38ddd32"
       ],
-      "traceComplete": true,
-      "traceSteps": 262,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 5,
@@ -17909,7 +17906,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 5
     },
     {
       "rank": 31,
@@ -17931,9 +17931,6 @@
         "6a38420649c4ed689f3e5bf831d97f5990cecad18b294b353d3b62bae38ddd32",
         "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
       ],
-      "traceComplete": true,
-      "traceSteps": 187,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 2,
@@ -18254,7 +18251,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 5
     },
     {
       "rank": 31,
@@ -18276,9 +18276,6 @@
         "6a38420649c4ed689f3e5bf831d97f5990cecad18b294b353d3b62bae38ddd32",
         "9c2ef1f5639f5be893d73b03c617ab6f782e38347302327fdb90143bfa1a5a39"
       ],
-      "traceComplete": true,
-      "traceSteps": 166,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 2,
@@ -18582,7 +18579,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 6
     },
     {
       "rank": 31,
@@ -18604,9 +18604,6 @@
         "6a38420649c4ed689f3e5bf831d97f5990cecad18b294b353d3b62bae38ddd32",
         "a00e93eb9515512a8a7461cecb92186d0d937ee8f21939a7fdfa5a3617ac4796"
       ],
-      "traceComplete": true,
-      "traceSteps": 192,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 2,
@@ -19058,7 +19055,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 7
     },
     {
       "rank": 31,
@@ -19080,9 +19080,6 @@
         "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
         "6a38420649c4ed689f3e5bf831d97f5990cecad18b294b353d3b62bae38ddd32"
       ],
-      "traceComplete": true,
-      "traceSteps": 268,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 11,
@@ -19606,7 +19603,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 12
     },
     {
       "rank": 31,
@@ -19628,9 +19628,6 @@
         "9c2ef1f5639f5be893d73b03c617ab6f782e38347302327fdb90143bfa1a5a39",
         "6a38420649c4ed689f3e5bf831d97f5990cecad18b294b353d3b62bae38ddd32"
       ],
-      "traceComplete": true,
-      "traceSteps": 312,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 7,
@@ -20214,7 +20211,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 14
     },
     {
       "rank": 31,
@@ -20236,9 +20236,6 @@
         "a00e93eb9515512a8a7461cecb92186d0d937ee8f21939a7fdfa5a3617ac4796",
         "6a38420649c4ed689f3e5bf831d97f5990cecad18b294b353d3b62bae38ddd32"
       ],
-      "traceComplete": true,
-      "traceSteps": 317,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 15,
@@ -21010,7 +21007,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 9
     },
     {
       "rank": 31,
@@ -21032,9 +21032,6 @@
         "6a38420649c4ed689f3e5bf831d97f5990cecad18b294b353d3b62bae38ddd32",
         "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
       ],
-      "traceComplete": true,
-      "traceSteps": 179,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 4,
@@ -21391,7 +21388,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 6
     },
     {
       "rank": 31,
@@ -21413,9 +21413,6 @@
         "6a38420649c4ed689f3e5bf831d97f5990cecad18b294b353d3b62bae38ddd32",
         "9c2ef1f5639f5be893d73b03c617ab6f782e38347302327fdb90143bfa1a5a39"
       ],
-      "traceComplete": true,
-      "traceSteps": 217,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 4,
@@ -21842,7 +21839,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 7
     },
     {
       "rank": 31,
@@ -21864,9 +21864,6 @@
         "6a38420649c4ed689f3e5bf831d97f5990cecad18b294b353d3b62bae38ddd32",
         "a00e93eb9515512a8a7461cecb92186d0d937ee8f21939a7fdfa5a3617ac4796"
       ],
-      "traceComplete": true,
-      "traceSteps": 225,
-      "traceErrors": [],
       "candidateAttacks": [
         {
           "turn": 12,
@@ -22428,7 +22425,10 @@
       "resolvedCandidateMods": [],
       "researchSha": "4889545e746615c44e7c17232bb6205298d97ffd",
       "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
-      "error": null
+      "error": null,
+      "fullStateTraceCapturedAtRuntime": true,
+      "decisionTraceEnabled": true,
+      "publicAttackEvents": 15
     }
   ],
   "overall": {
@@ -22436,8 +22436,10 @@
     "losses": 11,
     "unresolved": 0,
     "terminalOther": 0,
-    "traceComplete": 48,
-    "total": 48
+    "total": 48,
+    "fullStateTraceCapturedAtRuntime": 48,
+    "decisionTraceEnabled": 48,
+    "publicAttackEvents": 425
   },
   "perRank": [
     {
@@ -22715,5 +22717,11 @@
   ],
   "twinleafPins": [
     "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
-  ]
+  ],
+  "privacyReview": {
+    "fullStateTraceCaptureWasEnabledInThisHistoricalRun": true,
+    "allArtifactsForRunDeleted": true,
+    "remainingArtifacts": 0,
+    "retainedPublicData": "Outcome rows, attack histories, policy audits, deck hashes and run metadata only; no full-state snapshots."
+  }
 }

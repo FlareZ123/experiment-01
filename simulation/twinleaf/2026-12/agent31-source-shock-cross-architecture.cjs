@@ -108,6 +108,7 @@ function sourceAuditFor(outcome) {
   return {
     rank30Engine: outcome.rank30EngineAudit || [],
     rank30Tactics: outcome.rank30TacticsAudit || [],
+    rank30Counter: outcome.rank30CounterAudit || [],
     rank31: outcome.rank31Audit || [],
     regidrago: outcome.regidragoAudit || [],
     thorns: outcome.thornsAudit || []
@@ -122,7 +123,12 @@ function candidateAuditFor(outcome) {
     tax: outcome.taxAudit || [],
     lab: outcome.labPilotAudit || [],
     wallResponse: outcome.wallResponseAudit || [],
-    terminalGust: outcome.terminalGustAudit || []
+    terminalGust: outcome.terminalGustAudit || [],
+    rank31Defense: outcome.rank31DefenseAudit || [],
+    energyPrompt: outcome.energyPromptAudit || [],
+    weaknessKit: outcome.weaknessKitAudit || [],
+    strandedEngine: outcome.strandedEngineAudit || [],
+    rondoPassRescue: outcome.rondoPassRescueAudit || []
   };
 }
 
@@ -153,7 +159,7 @@ function main() {
     expectedGames: 6,
     candidates: CANDIDATES,
     candidateSeats: [0, 1],
-    methodology: 'Three fixed 60-card candidate/policy bundles, two fresh seeds per authenticated source, both physical seats. Stress panel only; not a field win-rate estimate.'
+    methodology: 'Three fixed 60-card candidate/policy bundles, two fresh seeds per authenticated source, both physical seats. Stress panel only; not a field win-rate estimate. Public artifacts contain only registration and decision/attack/policy summaries; no full-state snapshots are captured or uploaded.'
   };
 
   fs.writeFileSync(registrationPath, JSON.stringify(registration, null, 2) + '\n');
@@ -191,9 +197,9 @@ function main() {
         actions: outcome.actions === undefined ? null : outcome.actions,
         firstTurnSlot: outcome.firstTurnSlot === undefined ? null : outcome.firstTurnSlot,
         deckHashes: outcome.deckHashes || null,
-        traceComplete: Boolean(outcome.traceComplete),
-        traceSteps: outcome.traceSteps === undefined ? null : outcome.traceSteps,
-        traceErrors: outcome.traceErrors || [],
+        decisionTraceEnabled: true,
+        fullStateTraceCapturedAtRuntime: false,
+        publicAttackEvents: (outcome.candidateAttacks || []).length + (outcome.opponentAttacks || []).length,
         candidateAttacks: outcome.candidateAttacks || [],
         opponentAttacks: outcome.opponentAttacks || [],
         sourceAudit: sourceAuditFor(outcome),
@@ -208,7 +214,9 @@ function main() {
         ...cell,
         status: 'unresolved',
         finished: false,
-        traceComplete: false,
+        decisionTraceEnabled: true,
+        fullStateTraceCapturedAtRuntime: false,
+        publicAttackEvents: 0,
         error: String(error && (error.stack || error.message) || error)
       };
     }
@@ -223,7 +231,7 @@ function main() {
       arm: cell.arm,
       status: row.status,
       turns: row.turns,
-      traceComplete: row.traceComplete,
+      fullStateTraceCapturedAtRuntime: row.fullStateTraceCapturedAtRuntime,
       error: row.error || null
     }));
   }
