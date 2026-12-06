@@ -35,7 +35,11 @@ function chooseCursedBlast({ownBoard,ownPrizes,oppPrizes,bombs,targets,attack}){
 function projectedAfterBomb(x,b){
  return damage({...x,bench:Math.max(0,x.bench-1),fieldEnergy:Math.max(0,x.fieldEnergy-b.psychic)});
 }
-function installCursedBridge(ai,seat,{stage2=false}={}){
+function optionalSearchAllowed({maxCount,fieldEnergy,heldEnergy,fundedAttacker,openBench}){
+ // A single VMAX and one attached energy is not a solved engine.
+ return maxCount>=1&&fieldEnergy>=4&&heldEnergy>=1&&fundedAttacker&&openBench>=2;
+}
+function installCursedBridge(ai,seat,{stage2=false,engineFirst=false}={}){
  const native=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
  const {PlayCardAction,PlayerType,SlotType}=native('game/store/actions/play-card-action');
  const {AttackAction,UseAbilityAction}=native('game/store/actions/game-actions');
@@ -104,12 +108,15 @@ function installCursedBridge(ai,seat,{stage2=false}={}){
   // Establish the Psychic engine first. Don't replace a critical core search.
   const relevant=opp.some(x=>/^(Budew|Chimecho|Regidrago V|Mimikyu)/.test(pk(x).name));
   const engine=own.some(x=>[V,MAX].includes(full(x)));
+  const maxCount=own.filter(x=>full(x)===MAX).length;
+  const fundedAttacker=own.some(x=>full(x)===MAX&&energy(x)>=(st(s)==='Dimension Valley'?2:3)||full(x)===CLEF&&energy(x)>=(st(s)==='Dimension Valley'?1:2));
+  const searchSafe=!engineFirst||optionalSearchAllowed({maxCount,fieldEnergy:own.reduce((a,x)=>a+energy(x),0),heldEnergy:cards(p.hand).filter(c=>c.name==='Psychic Energy').length,fundedAttacker,openBench:spaces(s,p).length});
   if(relevant&&engine&&o.getPrizeLeft()>1){
    for(const x of own){
     const wanted=full(x)===DU?DC:stage2&&full(x)===DC?DN:null;if(!wanted)continue;
     const c=hand(p,wanted);
     if(c){const a=play(s,p,c,x,'curse-evolve');if(a)return a;}
-    if(!c&&!p.cannotPlayItemCards&&own.some(x=>full(x)===MAX)){
+    if(!c&&searchSafe&&!p.cannotPlayItemCards&&own.some(x=>full(x)===MAX)){
      const item=cards(p.discard).some(c=>c.fullName===wanted)?hand(p,'Night Stretcher'):hand(p,'Evolution Incense');
      if(item){const a=play(s,p,item,null,'curse-search',{kind:'search',wanted,item:item.name});if(a)return a;}
     }
@@ -117,7 +124,7 @@ function installCursedBridge(ai,seat,{stage2=false}={}){
    if(!own.some(x=>[DU,DC,DN].includes(full(x)))&&spaces(s,p).length>=2&&(hand(p,DC)||hand(p,'Evolution Incense'))){
     const c=hand(p,DU);
     if(c){const a=play(s,p,c,spaces(s,p)[0],'curse-bench');if(a)return a;}
-    if(!p.cannotPlayItemCards&&own.some(x=>full(x)===MAX)){
+    if(searchSafe&&!p.cannotPlayItemCards&&own.some(x=>full(x)===MAX)){
      const item=hand(p,'Fog Crystal');if(item){const a=play(s,p,item,null,'curse-search',{kind:'search',wanted:DU,item:item.name});if(a)return a;}
     }
    }
@@ -126,4 +133,4 @@ function installCursedBridge(ai,seat,{stage2=false}={}){
  };
  return audit;
 }
-module.exports={chooseCursedBlast,projectedAfterBomb,installCursedBridge};
+module.exports={chooseCursedBlast,projectedAfterBomb,optionalSearchAllowed,installCursedBridge};

@@ -1,0 +1,54 @@
+name: Agent10 Cursed Blast engine-first connector gate
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent10-cursed-safe-native.yml'
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - rank: 10
+            seed: 3200437801
+            cohort: diagnostic
+          - rank: 31
+            seed: 2083760599
+            cohort: diagnostic
+          - rank: 10
+            seed: 2916190534
+            cohort: fresh
+          - rank: 31
+            seed: 1038624719
+            cohort: fresh
+          - rank: 21
+            seed: 2193085793
+            cohort: fresh
+          - rank: 6
+            seed: 1503230168
+            cohort: fresh
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/agent10-cursed-bridge.test.cjs
+      - run: node simulation/twinleaf/2026-11/agent10-cursed-safe-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} ${{ matrix.cohort }} artifacts/curse-safe
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: curse-safe-${{ matrix.rank }}-${{ matrix.seed }}
+          path: artifacts/curse-safe
+          retention-days: 7
