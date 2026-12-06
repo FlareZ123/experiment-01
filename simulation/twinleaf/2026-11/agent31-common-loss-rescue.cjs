@@ -20,6 +20,7 @@ function preferPressure({visibleBasic,visibleSpecial,visibleDrago,remaining,prev
     !prevented&&freePivot&&damage>=60;
 }
 function installCommonLossRescue(ai,seat,mode){
+  if(mode==='boardInsurance')return require('./agent45-board-insurance.cjs').installBoardInsurance(ai,seat);
   if(!['engine','pressure','combined'].includes(mode))throw Error('unknown common-loss mode');
   const native=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
   const {PlayCardAction,PlayerType,SlotType}=native('game/store/actions/play-card-action');
