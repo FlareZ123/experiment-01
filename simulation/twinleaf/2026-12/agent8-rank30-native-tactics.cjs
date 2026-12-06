@@ -173,8 +173,9 @@ function installRank30Tactics(ai,seat,{beforeAttack,recoveryV3=false,reflectionA
    const float=stadium!=='Jamming Tower'&&tools(x).some(z=>z.name==='Float Stone');
    const skyliner=c.stage===Stage.BASIC&&slots(isOwn?p:o).some(y=>name(y.s)===LATIAS&&abilityLive(s,y.s,isOwn?p:o));
    const retreat=skyliner||float?0:Number(c.retreat?.length??c.retreatCost?.length??NaN);
+   const belt=require('./agent37-threshold-defense.cjs').publicBasicToolBonus({basic:c.stage===Stage.BASIC,tools:tools(x).map(z=>z.name),stadium,disabled:s.players.some(y=>y.stadiumAndToolHaveNoEffectTurnsRemaining>0),opposingTools:tools((isOwn?o:p).active).map(z=>z.name),active:key==='a'});
    return {key,name:n,fullName:c.fullName,copycatEnabled:copycatV4&&c.fullName==='Mimikyu GRI',prizes:prizeValue(n,tags(c)),type:ty,psychic:ty===CardType.PSYCHIC,dragon:ty===CardType.DRAGON,
-    hp:Math.max(c.hp??0,(c.hp??0)+(x.hpBonus??0),x.hp??0)-(x.damage??0),
+    hp:Math.max((c.hp??0)+belt.hp,(c.hp??0)+(x.hpBonus??0),x.hp??0)-(x.damage??0),
     energy:es,energyFloor:es.filter(z=>/^(?:Basic )?(?:Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal|Fairy) Energy$/.test(z)||knownSpecial.includes(z)).length,
     weakness:weak,resistance:res,retreat,hood:stadium!=='Jamming Tower'&&tools(x).some(z=>z.name==='Stealthy Hood'),
     wallLive:c.fullName===wallName&&!x.noAbilities&&stadium!=='Silent Lab',
@@ -182,7 +183,7 @@ function installRank30Tactics(ai,seat,{beforeAttack,recoveryV3=false,reflectionA
     uncertainProtection:effectFlag(x),reduction:x.damageReductionNextTurn??0,
     attackLocked:!!(x.cannotAttackNextTurn||x.cannotAttack),
     uncertainOutgoing:!!(x.attackDamageReductionNextTurnFilter||x.outgoingAttackDamageBonusNextTurnFilter),
-    outgoingBonus:(x.whileActiveAttackDamageBonus??0)+(x.outgoingAttackDamageBonusNextTurn??0),
+    outgoingBonus:(x.whileActiveAttackDamageBonus??0)+(x.outgoingAttackDamageBonusNextTurn??0)+belt.damage,
     outgoingReduction:x.attackDamageReductionNextTurn??0,
     reflectArmed:!!x.retaliateOnDamageNextTurn?.reflect,
     prizeReduction:tools(x).some(z=>z.name==='Life Dew')&&stadium!=='Jamming Tower'||es.includes('Legacy Energy')&&stadium!=='Temple of Sinnoh'||!!x.denyPrizesIfKnockedOutNextTurn};

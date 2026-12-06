@@ -140,7 +140,8 @@ function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false,engineV3=false,t
       const copycat=n==='Mimikyu'&&(c.attacks??[]).some(a=>a.name==='Copycat');
       const clefairy=n==="Lillie's Clefairy ex";
       const reduction=(!x.damageReductionNextTurnFilter||sourceFilterMatches(x.damageReductionNextTurnFilter))?(x.damageReductionNextTurn??0):0;
-      return {key,active:key==='a',name:n,hp:actualHP(x),prizes:x.denyPrizesIfKnockedOutNextTurn?0:tactics.prizes(n,tagList(c)),
+      const belt=require('../2026-12/agent37-threshold-defense.cjs').publicBasicToolBonus({basic:c.stage===Stage.BASIC,tools:tools(x).map(z=>z.name),stadium,disabled:s.players.some(y=>y.stadiumAndToolHaveNoEffectTurnsRemaining>0),opposingTools:tools(act).map(z=>z.name),active:key==='a'});
+      return {key,active:key==='a',name:n,hp:Math.max(actualHP(x),(c.hp??0)+belt.hp-(x.damage??0)),beltDamage:belt.damage,prizes:x.denyPrizesIfKnockedOutNextTurn?0:tactics.prizes(n,tagList(c)),
         wall:wallLive(s,x),preventDamage:sourceFilterMatches(x.preventDamageNextTurn),
         preventEffects:parasol||sourceFilterMatches(x.preventEffectsOfAttacksNextTurn)||energy(x).some(e=>e.name==='Mist Energy')&&stadium!=='Temple of Sinnoh',
         damageReduction:reduction,weaknessMultiplier:weakness?(weakness.value??2):1,resistance:Math.abs(resistance?.value??0),
@@ -151,7 +152,7 @@ function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false,engineV3=false,t
     const fairyZone=stadium!=='Silent Lab'&&!tools(act).some(c=>c.name==='Stealthy Hood')&&ts.some(r=>r.clefairy);
     const psychicTotal=ts.reduce((n,r)=>n+r.psychic,0);
     const benchCount=all.length-1+p.bench.filter(occupied).length;
-    const counters=ts.map(r=>({basic:r.basic,damage:r.clefairy&&r.ready?(20+20*benchCount)*(fairyZone?2:1):
+    const counters=ts.map(r=>({basic:r.basic,damage:r.clefairy&&r.ready?(20+20*benchCount+(r.beltDamage??0))*(fairyZone?2:1):
       r.name==='Shadow Rider Calyrex VMAX'&&r.psychic>0&&r.units>=(stadium==='Dimension Valley'?2:3)?(10+30*psychicTotal)*(fairyZone?2:1):0}));
     return {targets:ts,prizes:nPrizes(p),oppPrizes:nPrizes(o),ownHP:actualHP(act),ownDamage:act.damage??0,
       ownPrize:tactics.prizes(ownCard?.name??'',ownTags),ownBench:p.bench.filter(occupied).length,ownGX:!!p.usedGX,
