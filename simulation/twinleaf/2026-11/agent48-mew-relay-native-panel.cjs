@@ -105,7 +105,7 @@ function runPanel({raichuPilot=false,rank=6,seed=20261130,seat=0,maxActions=450,
   if(championPilot&&(!['transfer','wall'].includes(championPilot)||rank!==1))throw Error('Champion pilot requires original rank 1 and valid mode');
   if(rank30Tactics&&rank!==30)throw Error('Rank30 tactics requires exact source rank 30');
   let rank26Native=null;
-  if(rank26Pilot||rank2Pilot){
+  if(rank26Pilot||(rank2Pilot&&rank2Pilot!=='native-lock')){
     if(rank26Pilot&&rank!==26)throw Error('Rank26 pilot requires exact source rank 26');
     if(rank2Pilot&&rank!==2)throw Error('Rank2 pilot requires exact source rank 2');
     const runner=require('../../evaluation/2026-11/agent36-v3-runner.cjs');
@@ -130,7 +130,7 @@ function runPanel({raichuPilot=false,rank=6,seed=20261130,seat=0,maxActions=450,
     let gatekeeper=null;let rank2Bridge=null,rank15Bridge=null,rank26Bridge=null,setupEntryAudit=[],rank30TacticsAudit=[],rank30EngineAudit=[],rondoPassRescueAudit=[],wallResponseAudit=[],labPilotAudit=[],solarAudit=[],solarFix=null,thornsWallClockAudit=[],terminalGustAudit=[],costlessOpeningAudit=[],championPilotAudit=null,goalArvenAudit=[],weaknessKitAudit=[],openingConversionAudit=[],prizeClosureAudit=[],gateOpeningAudit=[],strandedEngineAudit=[],evolutionItemsAudit=[],energyItemsAudit=[],copyDenialAudit=[],resourceReservationAudit=[],lockSupportAudit=[],elixirAudit=[],twoPsychicAudit=[],fangAudit=[],heldDrawPassAudit=[],sealDrawPassAudit=[],dawnAudit=[],auroraAudit=[],firstAttackAudit=[],valleyBridgeAudit=[],wallExitRescueAudit=[],halaBridgeAudit=[],earlyDisruptAudit=[],openingCostAudit=[];
     try {
       if(rank15Pilot){if(rank!==15)throw Error('rank15 source pilot requires exact source rank 15');rank15Bridge=require(rank15Pilot==='dual-lock-v2'?'../2026-12/agent31-rank15-source-v2.cjs':'../2026-12/agent31-rank15-source.cjs').createRank15Source({seat:1-seat,mode:rank15Pilot,deckIds:opponent.cardIds});}
-      if(rank2Pilot)rank2Bridge=require('../2026-12/agent31-rank2-headless-bridge.cjs').createRank2Bridge({native:rank26Native,enginePin:pin,seat:1-seat,seed,mode:rank2Pilot});
+      if(rank2Pilot){if(rank!==2)throw Error('rank2 source requires rank 2');rank2Bridge=rank2Pilot==='native-lock'?require('../2026-12/agent31-rank2-native-lock.cjs').createRank2Native({seat:1-seat,deckIds:opponent.cardIds}):require('../2026-12/agent31-rank2-headless-bridge.cjs').createRank2Bridge({native:rank26Native,enginePin:pin,seat:1-seat,seed,mode:rank2Pilot});}
       if(rank26Pilot)rank26Bridge=require('../2026-12/agent21-rank26-headless-bridge.cjs').createRank26HeadlessBridge({native:rank26Native,enginePin:pin,seat:1-seat,seed});
       const manifest=read(armFile);
       const candidate=resolveOne(arm==='fangV16e'?{...manifest,cards:manifest.cards.map(c=>({...c,name:c.nativeName||c.name}))}:manifest,arm);
@@ -182,11 +182,11 @@ function runPanel({raichuPilot=false,rank=6,seed=20261130,seat=0,maxActions=450,
         captureHorrorHouseRootResolution:true,
         capturePoltergeistEffectTrace:true,
         ...(rank26Bridge?{onRootStoreCreated:rank26Bridge.attachStore,onRootActionDispatched:rank26Bridge.onDispatched}:{}),
-        ...(rank2Bridge?{onRootStoreCreated:rank2Bridge.attachStore,onRootActionDispatched:rank2Bridge.onDispatched}:{}),
+        ...(rank2Bridge?{...rank2Bridge.nativeOptions,onRootStoreCreated:rank2Bridge.attachStore,onRootActionDispatched:rank2Bridge.onDispatched}:{}),
         ...(rank15Bridge?{...rank15Bridge.nativeOptions,onRootStoreCreated:rank15Bridge.attachStore}:{}),
         ...(taxMode?{onRootActionDispatched:(store,action,ordinal,actor,turnBefore)=>require('./agent45-tax-pilot.cjs').observeTax(store,seat,ordinal,action,turnBefore,taxPublicAudit,taxMode)}:{}),
         ...(barbFix?{onRootActionDispatched:(store,action,ordinal,actor,turnBefore)=>require('./agent45-hand-block-v2.cjs').observePublicLock(store,seat,ordinal,action,turnBefore,barbPublicAudit)}:{}),
-        ...(rank15Bridge?{onRootActionDispatched:(...args)=>{rank15Bridge.onDispatched(...args);if(taxMode){const [store,action,ordinal,actor,turnBefore]=args;require('./agent45-tax-pilot.cjs').observeTax(store,seat,ordinal,action,turnBefore,taxPublicAudit,taxMode);}if(barbFix){const [store,action,ordinal,actor,turnBefore]=args;require('./agent45-hand-block-v2.cjs').observePublicLock(store,seat,ordinal,action,turnBefore,barbPublicAudit);}}}:{}),
+        ...((rank15Bridge||rank2Pilot==='native-lock')?{onRootActionDispatched:(...args)=>{(rank15Bridge??rank2Bridge).onDispatched(...args);if(taxMode){const [store,action,ordinal,actor,turnBefore]=args;require('./agent45-tax-pilot.cjs').observeTax(store,seat,ordinal,action,turnBefore,taxPublicAudit,taxMode);}if(barbFix){const [store,action,ordinal,actor,turnBefore]=args;require('./agent45-hand-block-v2.cjs').observePublicLock(store,seat,ordinal,action,turnBefore,barbPublicAudit);}}}:{}),
         ...((raichuPilot||pressurePolicy||thornsPilot||regidragoPilot||energyPromptRepair||stallOpponent||experimentalFiles[arm]||rank26Bridge||rank30Tactics||setupEntryReserve||costlessOpening||championPilot||goalArven||weaknessKit||openingConversion||prizeClosure||strandedEngine||heldDrawPassRescue||firstAttackDenial||valleyBridgePilot||wallExitRescue||halaBridgePilot||earlyDisruptPilot||openingCostGuard||forecastTemple||sealDrawPass||commonLossRescue||runwayPolicy||tempoSolvency||rank2Bridge||rank15Bridge||rank31Pilot||rank31Defense)?{onRootAgentsCreated:agents=>{
           if(['setup','setup2'].includes(raichuPilot)){if(![4,17].includes(rank))throw Error('Raichu source rank');raichuAudit=require('./agent48-raichu-setup.cjs').installRaichuSetup(agents[1-seat],1-seat,{v2:raichuPilot==='setup2'});}
           if(pressurePolicy)pressureAudit=pressure.installOpeningPressurePolicy(agents[seat],seat,candidate.cardIds,{protectControl:['v13','v14','v15'].includes(policyName)});
@@ -390,7 +390,7 @@ function runPanel({raichuPilot=false,rank=6,seed=20261130,seat=0,maxActions=450,
       if(setupEntryReserve||['kangaskhan','trolley','trolleyIncense','catchIncense'].includes(arm))record.setupEntryAudit=setupEntryAudit;
       if(gatekeeper){record.gatekeeperAudit=gatekeeper.audit;gatekeeper.close();}
       if(rank15Bridge){record.rank15PilotVersion=rank15Bridge.version;record.rank15Audit=rank15Bridge.audit;record.rank15Public=rank15Bridge.public;rank15Bridge.close();}
-      if(rank2Bridge){record.rank2PilotVersion=rank2Bridge.version;record.rank2Audit=rank2Bridge.audit;rank2Bridge.close();}
+      if(rank2Bridge){record.rank2PilotVersion=rank2Bridge.version;record.rank2Audit=rank2Bridge.audit;record.rank2Public=rank2Bridge.public;rank2Bridge.close();}
       if(rank26Bridge){record.rank26PilotVersion=rank26Bridge.version;record.rank26PilotAudit=rank26Bridge.audit;rank26Bridge.close();}
     }
     outcomes.push(record);
