@@ -1,0 +1,48 @@
+name: Agent10 unchanged LeanGlasses early economy
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent10-early-economy-native.yml'
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - rank: 21
+            seed: 2470053589
+            cohort: diagnostic
+          - rank: 10
+            seed: 1465633981
+            cohort: diagnostic
+          - rank: 21
+            seed: 1872391827
+            cohort: fresh
+          - rank: 10
+            seed: 3081746192
+            cohort: fresh
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/agent10-early-economy.test.cjs
+      - run: node simulation/twinleaf/2026-11/agent10-early-economy-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} ${{ matrix.cohort }} artifacts/early-economy
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: early-economy-${{ matrix.rank }}-${{ matrix.seed }}
+          path: artifacts/early-economy
+          retention-days: 7
