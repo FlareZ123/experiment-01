@@ -1,0 +1,48 @@
+name: Agent10 matched weakness-kit minimal Bell follow-up
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent10-matched-bell-native.yml'
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - rank: 10
+            seed: 1465633981
+            cohort: diagnostic
+          - rank: 32
+            seed: 2968471529
+            cohort: diagnostic
+          - rank: 10
+            seed: 1395738724
+            cohort: fresh
+          - rank: 32
+            seed: 2803147198
+            cohort: fresh
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/agent10-candidate-bell.test.cjs
+      - run: node simulation/twinleaf/2026-11/agent10-matched-bell-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} ${{ matrix.cohort }} artifacts/matched-bell
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: matched-bell-${{ matrix.rank }}-${{ matrix.seed }}
+          path: artifacts/matched-bell
+          retention-days: 7
