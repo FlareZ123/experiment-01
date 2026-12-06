@@ -1,0 +1,109 @@
+name: Agent31 source-shock cross-architecture screen
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - rank: 30
+            seed: 3131608985
+          - rank: 30
+            seed: 3923126885
+          - rank: 31
+            seed: 2524862693
+          - rank: 31
+            seed: 104689218
+          - rank: 10
+            seed: 1057979033
+          - rank: 10
+            seed: 1231340873
+          - rank: 29
+            seed: 704860396
+          - rank: 29
+            seed: 1644327894
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Validate source and candidate policy contracts
+        run: |
+          node --test tests/agent31-source-shock-cross-architecture.test.cjs \
+            tests/agent8-rank30-native-engine.test.cjs \
+            tests/agent8-rank30-native-tactics.test.cjs \
+            tests/agent8-rank30-reserve-v2.test.cjs \
+            tests/agent10-rank31-effect-guard.test.cjs \
+            tests/agent10-rank31-convergent-movement.test.cjs \
+            tests/2026-12/agent45-tax-pilot.test.cjs \
+            tests/agent13-fang-policy.test.cjs
+      - name: Build pinned Twinleaf
+        working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Run six fixed-list games for this source/seed block
+        env:
+          RANK: ${{ matrix.rank }}
+          SEED: ${{ matrix.seed }}
+        run: node simulation/twinleaf/2026-12/agent31-source-shock-cross-architecture.cjs "$RANK" "$SEED" artifacts/source-shock
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent31-source-shock-rank-${{ matrix.rank }}-seed-${{ matrix.seed }}
+          path: artifacts/source-shock/${{ matrix.rank }}/${{ matrix.seed }}/
+          if-no-files-found: warn
+          retention-days: 30
+
+  publish:
+    if: always()
+    needs: compare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        if: always()
+        with:
+          pattern: agent31-source-shock-rank-*
+          path: collected
+          merge-multiple: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+      - name: Build durable readout from the registered block summaries
+        run: node scripts/agent31-source-shock-report.cjs collected
+      - name: Commit readout to the shared research board
+        if: always()
+        run: |
+          if [ ! -f results/aichi-2026/2026-12/agent31-source-shock-readout.json ]; then
+            echo "No source-shock summary was produced."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/aichi-2026/2026-12/agent31-source-shock-readout.json results/aichi-2026/2026-12/agent31-source-shock-readout.md
+          if git diff --cached --quiet; then
+            echo "Readout is unchanged."
+            exit 0
+          fi
+          git commit -m "Agent31: publish source-shock cross-architecture readout"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Unable to publish readout after three push attempts."
+          exit 1
