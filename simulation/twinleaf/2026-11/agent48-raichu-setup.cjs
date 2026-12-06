@@ -52,6 +52,7 @@ function installRaichuSetup(agent,seat){
  const {GamePhase}=require(path.join(root,'game/store/state/state'));
  const {GameMessage}=require(path.join(root,'game/game-message'));
  const {StateUtils}=require(path.join(root,'game/store/state-utils'));
+ const {ChooseCardsPrompt}=require(path.join(root,'game/store/prompts/choose-cards-prompt'));
  const original=agent.decodeNextAction.bind(agent),id=seat===0?101:202,audit=[];
  let pending=null,lastTurn=-1,failed=new Set();
  const emit=(kind,action,detail)=>{audit.push({kind,...detail});return action;};
@@ -61,7 +62,7 @@ function installRaichuSetup(agent,seat){
  const hand=p.hand.cards,slots=[p.active,...p.bench],board=slots.map(x=>x.getPokemonCard()).filter(Boolean),funded=slots.some(x=>['rai','pika','ditto'].includes(role(x.getPokemonCard()))&&x.energies.cards.length>0);
  const valid=a=>{try{return agent.isValidAction(state,a)}catch{return false}};
  const resolve=(result,kind)=>{try{if(q.validate(result,state))return emit(kind,new ResolvePromptAction(q.id,result),{turn:state.turn,cards:Array.isArray(result)?result.map(c=>c.name):result});}catch{}return null;};
- if(q){
+ if(q instanceof ChooseCardsPrompt){
   if(q.cards===p.hand&&q.message===GameMessage.CHOOSE_STARTING_POKEMONS){
    const b=hand.filter(c=>['pika','volt','ditto'].includes(role(c)));
    const ordered=['pika','ditto','volt'].flatMap(r=>b.filter(c=>role(c)===r));
@@ -79,6 +80,7 @@ function installRaichuSetup(agent,seat){
   }
   return original(state);
  }
+ if(state.prompts.some(x=>x.result===undefined))return original(state);
  pending=null;
  if(state.phase!==GamePhase.PLAYER_TURN||state.players[state.activePlayer]?.id!==id)return original(state);
  if(lastTurn!==state.turn){lastTurn=state.turn;failed=new Set();}
