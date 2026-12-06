@@ -1,0 +1,3 @@
+# Azelf V2 pilot, unchanged fixed list
+
+V1 improved 3/16 paired cells but never attacked. V2 budgets Fog Crystal independently for attacker, core and energy before investing. It may establish a held/searchable core while Azelf is not active, attach held Float Stone when legal, or use switch-gust into Azelf while preserving a high-value benched target. This changes only pilot, not list. Compare baseline, V1 and V2 across four independent seed blocks ranks 10 and 30, both seats, 24 games. Require actual Psychic Abduction and beneficial matched outcome to justify mechanism claim. No concealed-state tracing. No promotion on small sample.

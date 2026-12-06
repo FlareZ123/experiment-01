@@ -33,7 +33,20 @@ function targetPlan(enemy,{canGust=false}={}){
  }
  return out.sort((a,b)=>b.score-a.score)[0]??null;
 }
-function installAbduction(ai,seat){
+// Count search expenditure before committing to the bridge. Fog Crystal is
+// the same scarce connector for the attacker, core and manual fuel.
+function fogBudget({hasA,heldA,core,heldV,funded,valley,manual,heldEnergy,fog,freeBench}){
+ const basicSearch=Number(!hasA&&!heldA)+Number(!core&&!heldV);
+ const energySearch=Number(!funded&&!valley&&!heldEnergy);
+ const bodies=Number(!hasA)+Number(!core);
+ return freeBench>=bodies&&(funded||valley||manual)&&fog>=basicSearch+energySearch;
+}
+function pivotGust(plan,enemy,canSwitch){
+ if(!plan||plan.gust||!canSwitch)return plan;
+ const other=enemy.filter(x=>x.key!=='a'&&x.key!==plan.target&&!primary(x.name)).sort((a,b)=>a.units-b.units||b.retreat-a.retreat)[0];
+ return other?{...plan,gust:other.key}:plan;
+}
+function installAbduction(ai,seat,{v2=false}={}){
  const native=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
  const {PlayCardAction,PlayerType,SlotType}=native('game/store/actions/play-card-action');
  const {AttackAction,RetreatAction}=native('game/store/actions/game-actions');
@@ -102,17 +115,24 @@ function installAbduction(ai,seat){
   const supporter=p.supporterTurn<s.turn&&!p.cannotPlaySupporterCards;
   const gustCard=isActive?(supporter&&hand(p,"Boss's Orders")?"Boss's Orders":null):
    !p.cannotPlayItemCards&&hand(p,'Prime Catcher')?'Prime Catcher':supporter&&hand(p,'Guzma')?'Guzma':null;
-  const plan=targetPlan(enemy(s,o),{canGust:!!gustCard});
+  const enemies=enemy(s,o);
+  let plan=targetPlan(enemies,{canGust:!!gustCard});
   if(!plan||!fuel)return old(s);
-  if(isActive&&!core&&open(s,p).length){
+  const freePivot=p.retreatedTurn!==s.turn&&!p.active?.cannotRetreatNextTurn&&!p.active?.specialConditions?.length&&((pk(p.active)?.retreat?.length??99)===0||(stadium!=='Jamming Tower'&&!toolCards(o.active).some(c=>c.name==='Tool Jammer')&&toolCards(p.active).some(c=>c.name==='Float Stone'))||(pk(p.active)?.stage===0&&rows(p).some(x=>full(x)==='Latias ex SSP')&&!['Silent Lab','Path to the Peak'].includes(stadium)));
+  const floatReady=v2&&!isActive&&!freePivot&&p.retreatedTurn!==s.turn&&!p.active?.cannotRetreatNextTurn&&!p.active?.specialConditions?.length&&stadium!=='Jamming Tower'&&!toolCards(o.active).some(c=>c.name==='Tool Jammer')&&!toolCards(p.active).length&&!!hand(p,'Float Stone');
+  if(v2){
+   if(!isActive&&!freePivot&&!floatReady)plan=pivotGust(plan,enemies,!!gustCard);
+   if(!isActive&&!freePivot&&!floatReady&&!plan.gust)return old(s);
+   if(!fogBudget({hasA,heldA:!!hand(p,A),core,heldV:!!hand(p,V),funded:hasA&&cards((isActive?p.active:p.bench[idx]).energies).length>0,valley,manual,heldEnergy:!!hand(p,'Psychic Energy'),fog:p.cannotPlayItemCards?0:cards(p.hand).filter(c=>c.name==='Fog Crystal').length,freeBench:open(s,p).length}))return old(s);
+  }
+  if((isActive||v2)&&!core&&open(s,p).length){
    const z=hand(p,V)?play(s,p,V,loc(SlotType.BENCH,open(s,p)[0].i),'azelf-bench-core'):
     !p.cannotPlayItemCards?play(s,p,'Fog Crystal',board,'azelf-core-search',{kind:'search',target:V}):null;
    if(z)return z;
   }
   if(!core)return old(s);
-  const freePivot=p.retreatedTurn!==s.turn&&!p.active?.cannotRetreatNextTurn&&!p.active?.specialConditions?.length&&((pk(p.active)?.retreat?.length??99)===0||(stadium!=='Jamming Tower'&&!toolCards(o.active).some(c=>c.name==='Tool Jammer')&&toolCards(p.active).some(c=>c.name==='Float Stone'))||(pk(p.active)?.stage===0&&rows(p).some(x=>full(x)==='Latias ex SSP')&&!['Silent Lab','Path to the Peak'].includes(stadium)));
   if(!isActive){
-   if(!freePivot&&!(plan.gust&&gustCard))return old(s);
+   if(!freePivot&&!floatReady&&!(plan.gust&&gustCard))return old(s);
    if(!hasA&&open(s,p).length){
     const z=hand(p,A)?play(s,p,A,loc(SlotType.BENCH,open(s,p)[0].i),'azelf-deploy'):
      !p.cannotPlayItemCards?play(s,p,'Fog Crystal',board,'azelf-basic-search',{kind:'search',target:A}):null;
@@ -127,6 +147,8 @@ function installAbduction(ai,seat){
      if(z)return z;
     }
     const z=play(s,p,gustCard,board,'azelf-gust',{kind:'gust',target:plan.gust,card:gustCard});if(z)return z;
+   } else if(floatReady){
+    const z=play(s,p,'Float Stone',active,'azelf-float-pivot');if(z)return z;
    } else if(freePivot){
     const z=emit(s,new RetreatAction(id,idx),'pivot','azelf-pivot');if(z)return z;
    }
@@ -154,4 +176,4 @@ function observeAbduction(store,seat,ordinal,action,turnBefore,out){
  const x={turn:s.turn,drago:rows(o).filter(x=>primary(pk(x).name)==='drago').length,clef:rows(o).filter(x=>primary(pk(x).name)==='clef').length,energy:rows(o).filter(x=>primary(pk(x).name)).reduce((n,x)=>n+cards(x.energies).length,0),last:s.playerLastAttack?.[p.id]?.attack?.name??null};
  if(JSON.stringify(out.at(-1)?.public)!==JSON.stringify(x))out.push({ordinal,turnBefore,action:action?.constructor.name,public:x});
 }
-module.exports={targetPlan,selectStart,installAbduction,observeAbduction};
+module.exports={targetPlan,selectStart,fogBudget,pivotGust,installAbduction,observeAbduction};

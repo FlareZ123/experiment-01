@@ -1,0 +1,44 @@
+name: Agent8 Psychic Abduction budgeted pilot V2
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent8-azelf-abduction-v2.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - rank: 10
+            seed: 1185229968
+          - rank: 10
+            seed: 3179557350
+          - rank: 10
+            seed: 1989124110
+          - rank: 30
+            seed: 2246526200
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent8-azelf-abduction.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node simulation/twinleaf/2026-12/agent8-azelf-abduction-v2-panel.cjs "${{ matrix.rank }}" "${{ matrix.seed }}" artifacts/azelf-abduction-v2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: azelf-abduction-v2-${{ matrix.rank }}-${{ matrix.seed }}
+          path: artifacts/azelf-abduction-v2/${{ matrix.rank }}/${{ matrix.seed }}/summary.json
+          if-no-files-found: warn
+          retention-days: 30
