@@ -1,0 +1,11 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {selectStart,forestGoal,chooseSearch}=require('../simulation/twinleaf/2026-12/agent8-forest-bridge.cjs');
+const P={fullName:'Phantump BKP'},V={fullName:'Shadow Rider Calyrex V CRE'},T={fullName:'Trevenant XY'},L={fullName:'Tapu Lele-GX GRI'};
+test('setup selects Phantump and reserves core while withholding Lele',()=>assert.deepEqual(selectStart([L,V,P],xs=>xs.length<=2),[P,V]));
+test('no Phantump defers setup',()=>assert.equal(selectStart([V],()=>true),null));
+test('exact evolution search validates selection, not arbitrary name',()=>assert.deepEqual(chooseSearch([{name:'Trevenant'},T],'Trevenant XY',xs=>xs[0]===T),[T]));
+test('search failure can legally choose empty',()=>assert.deepEqual(chooseSearch([L],'Trevenant XY',xs=>!xs.length),[]));
+test('early lock only when viable; no powered source, blocked ability or known exhaustion',()=>{const x={turn:2,active:'Phantump BKP',core:true,blocked:false,remaining:1,enemyReady:false,freePivot:false};assert.equal(forestGoal(x),true);for(const d of [{turn:5},{blocked:true},{remaining:0},{enemyReady:true}])assert.equal(forestGoal({...x,...d}),false)});
+test('nonactive pivot requires early turn, core, free retreat',()=>{const x={turn:2,active:'Mimikyu PAL',core:true,blocked:false,remaining:2,enemyReady:false,freePivot:true};assert.equal(forestGoal(x),true);for(const d of [{turn:3},{core:false},{freePivot:false}])assert.equal(forestGoal({...x,...d}),false)});
+test('manifest 60 cards, exact structural deltas',()=>{const m=require('../results/aichi-2026/2026-12/agent8-forest-bridge-v1.json'),b=require('../results/aichi-2026/2026-12/agent31-lab-lean-v1.json');assert.equal(m.cards.reduce((a,c)=>a+c.count,0),60);const map=d=>Object.fromEntries(d.cards.map(c=>[c.name,c.count]));const x=map(m),y=map(b);assert.equal(x.Phantump,3);assert.equal(x.Trevenant,2);for(const n of ['Girafarig','Wobbuffet','Silent Lab','Arven','Penny'])assert.equal(x[n],undefined);for(const n of Object.keys(y).filter(n=>!['Girafarig','Wobbuffet','Silent Lab','Arven','Penny'].includes(n)))assert.equal(x[n],y[n])});

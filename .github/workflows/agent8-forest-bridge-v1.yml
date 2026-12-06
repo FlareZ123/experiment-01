@@ -1,0 +1,61 @@
+name: Agent8 Forest Bridge structural paired screen
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent8-forest-bridge-v1.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - rank: 10
+            seed: 3572167783
+          - rank: 10
+            seed: 4277867859
+          - rank: 10
+            seed: 3945814754
+          - rank: 29
+            seed: 2707591905
+          - rank: 29
+            seed: 2544476693
+          - rank: 29
+            seed: 2228702255
+          - rank: 30
+            seed: 1093786925
+          - rank: 30
+            seed: 2990856611
+          - rank: 30
+            seed: 957458248
+          - rank: 31
+            seed: 3596789533
+          - rank: 31
+            seed: 2399202123
+          - rank: 31
+            seed: 1748791984
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent8-forest-bridge.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Run three paired fixed-list arms
+        run: node simulation/twinleaf/2026-12/agent8-forest-bridge-panel.cjs "${{ matrix.rank }}" "${{ matrix.seed }}" artifacts/forest-bridge
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forest-bridge-${{ matrix.rank }}-${{ matrix.seed }}
+          path: artifacts/forest-bridge/${{ matrix.rank }}/${{ matrix.seed }}/summary.json
+          if-no-files-found: warn
+          retention-days: 30
