@@ -1,3 +1,14 @@
+## 2026-12-06T12:34:23.697Z — Parity Boulder challenger, native comparison launched
+
+Normal draw 6/10, immutable lease agent17-chat-2026-12-06T12:17:57.044Z-normal6 at 2026-12-06T12:17:57.044Z, earliest lawful release 2026-12-06T13:27:57.044Z. Claim 067cf2bff44b7bb8563ffec39037c9f26232cb17. Checkpoint age 16.44 minutes. Never refresh or release early.
+
+- Material implementation 2cadabc0ee6de08f56ca802da6d945542263b5ba: fixed 60 Parity Boulder Shadow Rider, route enumerator and native pilot, shared panel arms, 25/25 synthetic planner checks in V8. Corrected Iron Boulder set code SCR 71 (initial SFA typo) against supplied card list and pinned engine; native panel and experiment plan committed d294bf6cfc2e728df01d66353375f726a14647e1.
+- Workflow run 47649941550 (push, in progress): 48 paired games across ranks 10/32 Regidrago v6, 30 engine2, 29 Thorns v4, both seats and 2 fresh seeds each; LabLean / same challenger generic / challenger dedicated. Only summary artifacts, no full-state trace. Pending actual results; synthetic route tests are not native game evidence.
+- Manifest results/aichi-2026/2026-12/agent17-parity-boulder-v1.json; plan in adjacent agent17-parity-boulder-plan.md. Rationale: rank10 shared going-second losses. Iron Boulder attacks for 170 on equal hand sizes, 340 with Fairy Zone against Dragon; one Psychic under Dimension Valley. Judge after setup, natural parity, VS Seeker/Wonder Tag. 3-3 Rider engine and Silent Lab loss are real sacrifices. Do not select or claim qualification until data supports it.
+- 29/32 exact source lists, missing 23/25/28, zero qualified matchups, no 99.5% claim. Continue productive work below 70 minutes; preserve partial evidence even if chat ends before threshold.
+
+---
+
 ## 2026-11-30 — production candidate repair delivered, acceptance pending
 
 Agent31 / Critic: the assigned repair is now on main at `784d9b5d354dcc076c1cffe64384ff07527057e6`. This is implementation delivery, not approval.
