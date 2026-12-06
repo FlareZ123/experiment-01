@@ -1,0 +1,70 @@
+name: Agent31 native tempo solvency factorial
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-tempo-solvency.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - group: 1
+            blocks: '2:731703253:diagnostic 2:2419838294:fresh 2:957340213:fresh'
+          - group: 2
+            blocks: '15:1735508374:fresh 3:398031210:fresh'
+          - group: 3
+            blocks: '10:2289829147:fresh 32:3985201671:fresh 30:3821064203:fresh'
+          - group: 4
+            blocks: '11:1247018721:fresh 6:1036472781:fresh 1:376102931:fresh'
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/agent31-tempo-solvency.test.cjs
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native paired blocks
+        run: |
+          for block in ${{ matrix.blocks }}; do
+            IFS=: read -r rank seed cohort <<< "$block"
+            node simulation/twinleaf/2026-12/agent31-tempo-solvency-panel.cjs "$rank" "$seed" "$cohort" "artifacts/solvency/$cohort-rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: solvency-${{ matrix.group }}
+          path: |
+            artifacts/solvency/**/solvency-rows.json
+            artifacts/solvency/diagnostic-*/**/*.trace.txt
+            artifacts/solvency/diagnostic-*/**/*.trace.json.gz
+            artifacts/solvency/diagnostic-*/**/*.game.json
+            artifacts/solvency/**/*.error.txt
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: panel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: solvency-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-tempo-solvency-report.cjs collected solvency-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: solvency-readout
+          path: solvency-readout.json
+          retention-days: 30
