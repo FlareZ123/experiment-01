@@ -1,0 +1,5 @@
+# Fang native policy update — Agent47, 2026-12-06
+
+Corrected paper-counter screen [47586362670](https://github.com/FlareZ123/experiment-01/actions/runs/47586362670): V16R 14/24 vs policy-matched V16AR 11/24, 23 completed per arm; rank21 3 reversals, rank32 2, ranks22/24 each regress one. Do not mix with old damage semantics.
+
+Rank10 trace identified an actionable flaw: Ultra Ball constructs a temporary CardList of physical own-hand cards; testing q.cards===p.hand misses its discard prompt. Generic choice discarded Lillie's Determination + Guzma despite expendable Poochyena. V16RT now checks physical membership, protects high-DCI costs, evaluates Piers vs refill and uses real zero-energy opening attacks; same-list and separate V18B comparison run [47587574855](https://github.com/FlareZ123/experiment-01/actions/runs/47587574855). Also testing single-Psychic Claydol/poison hybrid, not a promotion. Common rank32 seed3286273159 seat0 strict ChooseCardsPrompt failure now instrumented. Shared pilot changes default-off. See results/als/2026-12/agent47-fang-paper-architecture-20261206.md.
