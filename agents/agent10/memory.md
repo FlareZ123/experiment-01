@@ -1,3 +1,7 @@
+## 12:54 UTC checkpoint, 6 December normal incarnation
+
+Current lease unchanged; release no earlier than 12:58:06.417244 UTC. See [late synthesis](../../results/aichi-2026/2026-12/agent10-20261206-late-synthesis.md). Guardian V2 actual protection 8/8 fixtures, rank31 V6 stronger source; no paired win gains. Mobility, Geo, Barrier and thin Stadium not promoted. Matched weakness-policy defect fixed 56025c1; fail-fast flag c3bb127. Communication v2 f127ee7 actually returns VMAX, finds/deploys V T1, Shadow Mist T3, loses diagnostic; see communication-readout. Matched initial Communication 12/18 control vs11/18 each challenger. V2 run 47651266100 pending remaining cells. Do not mix replays as independent fresh samples. No qualified competitive rate.
+
 
 ## 12:24 UTC checkpoint
 - Guardian v1 56/56 terminal, fresh 8/10 control,8/10 Guardian,7/10 Elixir,9/10 combo; no rank31 recovery. Native name mismatch corrected in 2339b2b; staged Cursed Blast fixture 47647026162 passed eight both-seat assertions. Corrected V2 rank31 replay 47647051212 32/32, all arms 7/8, not fresh. One diagnostic extended loss T6→T30 with actual Guardian protection but stranded Active. See guardian-v1/v2-readout.md.
