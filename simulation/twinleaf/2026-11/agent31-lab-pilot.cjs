@@ -4,7 +4,7 @@
 const path=require('node:path');
 const WALL='Mimikyu PAL',MAX='Shadow Rider Calyrex VMAX CRE',CLEF="Lillie's Clefairy ex JTG",TREV='Trevenant & Dusknoir-GX SMP',LATIAS='Latias ex SSP';
 const LAB='Silent Lab';
-const CONTROL=new Set([WALL,'Snorlax PGO','Robo Substitute PHF',"Lillie's Poké Doll CEC",'Girafarig LOT','Wobbuffet PHF','Regirock XYP','Galarian Stunfisk SSH']);
+const {isControlBoard,allowLabWallKO}=require('./agent45-safeguard-control-window.cjs');
 function labAttack({active,psychic,fieldPsychic,benchCount,hp}){
  if(active===MAX&&psychic>=3&&10+30*fieldPsychic>=hp)return 'Max Geist';
  if(active===CLEF&&psychic>=2&&20+20*benchCount>=hp)return 'Full Moon Rondo';
@@ -20,7 +20,7 @@ function chooseLabPlan(x){
  if(x.genesect&&x.ownMax>0&&!x.heldLele&&x.oppHand<=6&&x.stadium!=='Temple of Sinnoh')return 'genesect-denial';
  return null;
 }
-function installLabPilot(ai,seat,deckIds){
+function installLabPilot(ai,seat,deckIds,{electrike=false}={}){
  const engine=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
  const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
  const {AttackAction,RetreatAction,UseAbilityAction}=engine('game/store/actions/game-actions');
@@ -49,7 +49,7 @@ function installLabPilot(ai,seat,deckIds){
    const estimate=x=>labAttack({active:full(x),psychic:psych(x),fieldPsychic,benchCount,hp:hp(o.active)});
    const readyBench=p.bench.findIndex(x=>full(x)===MAX&&estimate(x));
    const doorTarget=p.bench.map((x,i)=>({x,i})).filter(r=>pokemon(r.x)&&['Shadow Rider Calyrex V CRE',MAX,CLEF].includes(full(r.x))).sort((a,b)=>psych(a.x)-psych(b.x))[0]?.i??-1;
-   const args={oppActive:full(o.active),oppDrago:names.some(n=>/^Regidrago V/.test(n)),ownActive:full(p.active),controlBoard:names.every(n=>CONTROL.has(n)),targetTools:toolCards(o.active).length,attack:estimate(p.active),freeFloat:toolCards(p.active).some(c=>c.name==='Float Stone'),readyBench,retreatUnused:p.retreatedTurn!==s.turn,onlyThorns:names.every(n=>n.startsWith('Iron Thorns ex ')),ownMax:maxes(p).length,handPsychic:cards(p.hand).filter(c=>c.name==='Psychic Energy').length,doorTarget,deckCount:cards(p.deck).length,genesect:names.some(n=>n==='Genesect V FST'),heldLele:!!find(p,'Tapu Lele-GX'),oppHand:cards(o.hand).length,stadium:stadium(s)};
+   const args={oppActive:full(o.active),oppDrago:names.some(n=>/^Regidrago V/.test(n)),ownActive:full(p.active),controlBoard:isControlBoard(names,electrike),targetTools:toolCards(o.active).length,attack:estimate(p.active),freeFloat:toolCards(p.active).some(c=>c.name==='Float Stone'),readyBench,retreatUnused:p.retreatedTurn!==s.turn,onlyThorns:names.every(n=>n.startsWith('Iron Thorns ex ')),ownMax:maxes(p).length,handPsychic:cards(p.hand).filter(c=>c.name==='Psychic Energy').length,doorTarget,deckCount:cards(p.deck).length,genesect:names.some(n=>n==='Genesect V FST'),heldLele:!!find(p,'Tapu Lele-GX'),oppHand:cards(o.hand).length,stadium:stadium(s)};
    return {kind:chooseLabPlan(args),...args};
  };
  let turn=-1,pending=null,failedLab=false,doors=new Set();
@@ -74,6 +74,7 @@ function installLabPilot(ai,seat,deckIds){
  function root(s,p,o){
    if(s.turn<=1)return;
    const x=plan(s,p,o);if(!x.kind)return;
+   if(x.kind==='wall-ko'&&!allowLabWallKO(stadium(s),electrike))return;
    if(stadium(s)===LAB){
      if(x.kind==='wall-ko')return emit(s,new AttackAction(id,x.attack),'wall-attack',{target:x.oppActive});
      if(x.kind==='block-exit'){

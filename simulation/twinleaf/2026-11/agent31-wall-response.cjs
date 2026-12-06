@@ -3,8 +3,7 @@
 // Native action/prompt validation is authoritative; no hidden zone inspection.
 const path=require('node:path');
 const WALL='Mimikyu PAL',MAX='Shadow Rider Calyrex VMAX CRE';
-const CONTROL=new Set([WALL,'Snorlax PGO','Robo Substitute PHF',"Lillie's Poké Doll CEC",'Girafarig LOT','Wobbuffet PHF','Regirock XYP','Galarian Stunfisk SSH']);
-function wallWindow(active,bench){return active===WALL&&bench.every(n=>CONTROL.has(n));}
+const {wallWindow,reserveWallSlot}=require('./agent45-safeguard-control-window.cjs');
 function wallNeed(psychic,stadium){return Math.max(0,(stadium==='Dimension Valley'?1:2)-psychic);}
 function wallNeedV2(psychic,stadium){return Math.max(0,2-(stadium==='Dimension Valley'?1:0)+(stadium.startsWith('Wondrous Labyrinth')?1:0)-psychic);}
 const RELEASE_ORDER=['Mimikyu GRI','Dialga-GX UPR','Tapu Lele-GX GRI','Marshadow UNB','Latias ex SSP'];
@@ -14,7 +13,7 @@ function wallBenchRelease({full,heldWall,stadium,sky,penny,deadBenched,psychicHa
  if(penny&&deadBenched>=0)return 'penny';
  return null;
 }
-function installWallResponse(ai,seat,{v2=false}={}){
+function installWallResponse(ai,seat,{v2=false,electrike=false,reserve=false,wallCopies=0}={}){
  const engine=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
  const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
  const {AttackAction,RetreatAction,UseAbilityAction,PassTurnAction}=engine('game/store/actions/game-actions');
@@ -25,6 +24,7 @@ function installWallResponse(ai,seat,{v2=false}={}){
  const {GamePhase}=engine('game/store/state/state');
  const {GameMessage}=engine('game/game-message');
  const {StateUtils}=engine('game/store/state-utils');
+ const {Stage}=engine('game/store/card/card-types');
  const id=seat===0?101:202,original=ai.decodeNextAction.bind(ai),audit=[];
  const cards=x=>x?.cards??[],pokemon=x=>x?.getPokemonCard?.(),full=x=>pokemon(x)?.fullName;
  const psych=x=>cards(x?.energies).filter(c=>c.name==='Psychic Energy').length;
@@ -56,7 +56,23 @@ function installWallResponse(ai,seat,{v2=false}={}){
    }
   }
  }
- function root(s,p,o){
+ function shouldReserve(s,p,o){
+  if(!reserve)return false;
+  const capacity=stadium(s)==='Sky Field'?8:5;
+  return reserveWallSlot({opponentNames:[o.active,...o.bench].filter(pokemon).map(full),ownNames:own(p).map(r=>full(r.x)),occupied:p.bench.filter(pokemon).length,capacity,wallCopies,lostWalls:cards(p.lostzone).filter(c=>c.fullName===WALL).length,deckCount:cards(p.deck).length,heldWall:!!find(p,WALL),discardWall:cards(p.discard).some(c=>c.fullName===WALL),canRecover:!!find(p,'Night Stretcher')&&!p.cannotPlayItemCards});
+ }
+ function blocksLastSlot(s,p,o,a){
+  if(!shouldReserve(s,p,o)||a?.constructor.name!=='PlayCardAction')return false;
+  const c=cards(p.hand)[a.handIndex];
+  return c?.stage===Stage.BASIC&&c.fullName!==WALL&&a.target?.slot===SlotType.BENCH;
+ }
+ // Let lower native tactics find a different action; do not turn one rejected
+ // bench play into an unconditional premature pass.
+ if(reserve)for(const tactic of ai.tactics??[]){
+  const previous=tactic.useTactic?.bind(tactic);if(!previous)continue;
+  tactic.useTactic=function(s,p){const a=previous(s,p),o=s.players.find(x=>x.id!==id);if(p.id===id&&o&&blocksLastSlot(s,p,o,a)){audit.push({turn:s.turn,why:'wall-response-reserve-slot',card:cards(p.hand)[a.handIndex]?.fullName});return undefined;}return a;};
+ }
+ function root(s,p,o,prepareOnly=false){
   const rows=own(p),wall=rows.filter(r=>full(r.x)===WALL).sort((a,b)=>psych(b.x)-psych(a.x)||Number(b.x===p.active)-Number(a.x===p.active))[0];
   const stNow=stadium(s),cap=stNow==='Sky Field'?8:5;
   const free=p.bench.findIndex((x,i)=>!pokemon(x)&&cards(x).length===0&&(!v2||i<cap));
@@ -72,7 +88,7 @@ function installWallResponse(ai,seat,{v2=false}={}){
    if(p.deck.cards.length>2){const n=search(s,p,'Fog Crystal',WALL);if(n)return n;}
    return;
   }
-  if(!wall)return;
+  if(!wall||prepareOnly)return;
   const {x,t}=wall,active=x===p.active,n=psych(x),st=stadium(s),need=v2?wallNeedV2(n,st):wallNeed(n,st);
   if(active&&s.turn>1&&!need){const a=emit(s,new AttackAction(id,'Ghost Eye'),'attack',{target:full(o.active)});if(a)return a;}
   // Play Valley only when its discount permits an immediate wall attack.
@@ -103,9 +119,15 @@ function installWallResponse(ai,seat,{v2=false}={}){
   if(s.prompts.some(x=>x.result===undefined)||s.phase!==GamePhase.PLAYER_TURN||s.players[s.activePlayer]?.id!==id)return original(s);
   if(turn!==s.turn){turn=s.turn;pending=null;failed=new Set();doors=new Set();}
   if(pending){if(pending.key)failed.add(pending.key);pending=null;}
-  if(!wallWindow(full(o.active),o.bench.filter(pokemon).map(full)))return original(s);
-  const a=root(s,p,o);if(a)return a;
+  const activeWindow=wallWindow(full(o.active),o.bench.filter(pokemon).map(full),electrike);
+  const preparing=shouldReserve(s,p,o);
+  if(!activeWindow&&!preparing)return original(s);
+  const a=root(s,p,o,!activeWindow);if(a)return a;
   const b=original(s);
+  if(blocksLastSlot(s,p,o,b)){
+   if(!activeWindow&&full(p.active)===MAX){const x=emit(s,new AttackAction(id,'Max Geist'),'reserve-attack');if(x)return x;}
+   const x=emit(s,new PassTurnAction(id),'reserve-pass');if(x)return x;
+  }
   // Retain already-funded single-prize answer rather than returning to a
   // rule-box attacker that cannot damage the wall. Other actions unchanged.
   if(full(p.active)===WALL&&b?.constructor.name==='RetreatAction'&&psych(p.active)>0){
