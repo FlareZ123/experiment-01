@@ -205,5 +205,9 @@ if (process.argv.includes('--write')) {
   fs.writeFileSync(path.join(outDir, 'agent31-expanded-candidate-legality.json'), JSON.stringify(report, null, 2) + '\\n');
   fs.writeFileSync(path.join(outDir, 'agent31-expanded-candidate-legality.md'), markdown + '\\n');
 }
-console.log(JSON.stringify(report, null, 2));
+console.log(JSON.stringify({
+  format: report.format,
+  banlistOverlay: report.banlistOverlay,
+  decks: report.decks.map(({label, manifest, status, totalCards, uniquePrintings, aceSpecCopies, errors, unknowns}) => ({label, manifest, status, totalCards, uniquePrintings, aceSpecCopies, errors, unknowns}))
+}, null, 2));
 if (decks.some(deck => deck.status !== 'legal')) process.exitCode = 1;
