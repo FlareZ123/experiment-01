@@ -1,0 +1,55 @@
+name: Agent50 Patch Rondo continuation and allocation crossover
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent50-patch-rondo-v2.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: diagnostic-drago, cohort: diagnostic, source: v6, blocks: '10:2850703325 10:3116547775 32:4240384695'}
+          - {group: diagnostic-30, cohort: diagnostic, source: engine2, blocks: '30:231699666'}
+          - {group: fresh-drago-a, cohort: fresh, source: v6, blocks: '10:3457368958 10:494122127 13:218423088'}
+          - {group: fresh-drago-b, cohort: fresh, source: v6, blocks: '18:2148539004 32:2716503487 32:1639586959'}
+          - {group: fresh-other-drago, cohort: fresh, source: v6, blocks: '12:2228282329 21:1300702276'}
+          - {group: fresh-30, cohort: fresh, source: engine2, blocks: '30:2992020462 30:668508602'}
+          - {group: source-shock-30, cohort: fresh, source: engine4copycat, blocks: '30:2992020462 30:668508602'}
+          - {group: source-shock-drago, cohort: fresh, source: v7, blocks: '10:3457368958 32:2716503487'}
+          - {group: control-thorns, cohort: control, source: thorns-v4, blocks: '6:2976020547 24:391845012 29:182047315'}
+          - {group: control-22, cohort: control, source: generic, blocks: '22:315330812'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent50-patch-rondo.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native matched continuation and allocation comparison
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+          COHORT: ${{ matrix.cohort }}
+          SOURCE: ${{ matrix.source }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent50-patch-rondo-v2-panel.cjs "$rank" "$seed" "$COHORT" "$SOURCE" "artifacts/patch-v2/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: patch-v2-${{ matrix.group }}
+          path: artifacts/patch-v2/**/patch-v2-public-summary.json
+          retention-days: 30

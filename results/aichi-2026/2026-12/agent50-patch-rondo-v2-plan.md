@@ -1,0 +1,9 @@
+# Patch Rondo V2 controlled continuation and slot allocation
+
+V1 fresh hard-source result 12/16 vs 9/16 LeanGlasses, no net advantage for native over same-60 generic, despite one rescue and one regression. Full [V1 readout](agent50-patch-rondo-readout.md). New opening probe found 397/800 attack routes for 4P/2BC/0S vs 378/800 3P/2BC/1S; bounded oracle and unopposed opening only. Four Patch version replaces the Energy Switch, no other slot change.
+
+Five arms: LeanGlasses; original PatchRondoNative; same 60 with deferred forced attack (only override attack/pass boundary); same 60 with deferral plus physical Compressor+VS draw and Treasure-to-Psychic discard conversion; 4-Patch fixed 60 with identical connector policy. The three same-list arms separate policy effects; the two connector arms separate slot allocation. Diagnostic seeds explicitly seen: rank10 2850703325/3116547775, rank32 4240384695, rank30 231699666. 40 attempts, not validation.
+
+Fresh 10 blocks × both seats × five arms =100, hard ranks 10/12/13/18/21/32 v6, 30 engine2. Separate source-shock crossover (same seeds, not independent samples): v7 rank10/32, engine4copycat rank30 =40 attempts. Controls four new blocks (Thorns v4 ranks6/24/29, generic rank22) =40. Total 220 attempts. Fresh seeds drawn before launch from local CSPRNG. Read runner/workflow for exact registered blocks. All arms matched for source version, common policy, cap and slot alignment. No private state uploaded. Outcomes, public attack transitions and activation counts retained.
+
+Decision criteria: do not advance because of one recovered historical seed. Compare fresh paired rescues/regressions separately, current source-shock, non-Dragon control losses, actual draw/fuel connector uses, and first attack plus follow-up. If low connector incidence, diagnose opportunity coverage; if new list loses broad controls, preserve the stronger earlier candidate rather than hide those failures.
