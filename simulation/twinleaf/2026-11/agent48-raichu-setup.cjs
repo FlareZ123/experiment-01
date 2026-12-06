@@ -22,12 +22,13 @@ function chooseCore(cards,wanted,max,valid){
 }
 function chooseCost(cards,n,board,funded,excluded,{turn=0,v2=false}={}){
  const remaining=cards.filter(c=>c!==excluded);
+ const urgent=v2&&board.length===1&&turn<=2&&!remaining.some(c=>['pika','volt','ditto'].includes(role(c)));
  const score=c=>{
  const r=role(c);if(r&&remaining.filter(x=>role(x)===r).length<=1&&!board.some(x=>role(x)===r))return -100;
  if(energy(c))return v2?(c.name.startsWith('Unit Energy')?3:12):8;
  if(v2){if(c.name==='Battle VIP Pass'&&turn>2)return 30;if(['Secret Box','Forest Seal Stone','Hisuian Heavy Ball','Redeemable Ticket'].includes(c.name))return -20;if(['Carmine',"Professor's Research","Lillie's Determination"].includes(c.name)&&remaining.filter(x=>['Carmine',"Professor's Research","Lillie's Determination"].includes(x.name)).length===1)return -20;}
  if(c.name==='Battle Compressor')return -10;
- if(c.name==='Escape Rope'||c.name==='Rescue Stretcher'||c.name==='Rescue Carrier')return -5;
+ if(c.name==='Escape Rope'||c.name==='Rescue Stretcher'||c.name==='Rescue Carrier')return urgent?1:-5;
  return remaining.filter(x=>x.name===c.name).length>1?5:1;
  };
  const sorted=[...remaining].sort((a,b)=>score(b)-score(a));
@@ -75,6 +76,7 @@ function installRaichuSetup(agent,seat,{v2=false}={}){
  const {StateUtils}=require(path.join(root,'game/store/state-utils'));
  const {ChooseCardsPrompt}=require(path.join(root,'game/store/prompts/choose-cards-prompt'));
  const {ConfirmPrompt}=require(path.join(root,'game/store/prompts/confirm-prompt'));
+ const {SelectOptionPrompt}=require(path.join(root,'game/store/prompts/select-option-prompt'));
  const original=agent.decodeNextAction.bind(agent),id=seat===0?101:202,audit=[];
  let pending=null,lastTurn=-1,failed=new Set();
  const emit=(kind,action,detail)=>{audit.push({kind,...detail});return action;};
@@ -84,12 +86,30 @@ function installRaichuSetup(agent,seat,{v2=false}={}){
  const hand=p.hand.cards,slots=[p.active,...p.bench],board=slots.map(x=>x.getPokemonCard()).filter(Boolean),funded=slots.some(x=>['rai','pika','ditto'].includes(role(x.getPokemonCard()))&&x.energies.cards.length>0);
  const valid=a=>{try{return agent.isValidAction(state,a)}catch{return false}};
  const resolve=(result,kind)=>{try{if(q.validate(result,state))return emit(kind,new ResolvePromptAction(q.id,result),{turn:state.turn,cards:Array.isArray(result)?result.map(c=>c.name):result});}catch{}return null;};
- if(v2&&pending?.entry&&q instanceof ConfirmPrompt&&q.message===GameMessage.WANT_TO_USE_ABILITY){const a=resolve(true,'entry-draw-confirm');if(a){pending=null;return a;}}
+ if(v2&&pending?.entry&&q instanceof ConfirmPrompt&&q.message===GameMessage.WANT_TO_USE_ABILITY){
+  const entry=pending.entry,protectedEvolution=hand.some(x=>['rai','ele'].includes(role(x))&&!board.some(y=>role(y)===role(x)));
+  const yes=entry==='Tapu Lele-GX'||entry==='Crobat V'&&hand.length<6||/Dedenne[- ]GX/.test(entry)&&!protectedEvolution&&hand.length<=4;
+  const a=resolve(yes,'entry-draw-confirm');if(a){if(entry!=='Tapu Lele-GX'||!yes)pending=null;return a;}
+ }
+ if(v2&&pending?.recovery==='Rescue Stretcher'&&q instanceof SelectOptionPrompt){
+  // Printed first option is a single Pokémon from discard into hand.
+  const a=resolve(0,'recovery-to-hand');if(a)return a;
+ }
  if(q instanceof ChooseCardsPrompt){
   if(q.cards===p.hand&&q.message===GameMessage.CHOOSE_STARTING_POKEMONS){
    const b=hand.filter(c=>['pika','volt','ditto'].includes(role(c)));
    const ordered=['pika','ditto','volt'].flatMap(r=>b.filter(c=>role(c)===r));
    const chosen=ordered.slice(0,3);if(chosen.length){const a=resolve(chosen,'starting-core');if(a)return a;}
+  }
+  if(v2&&pending?.entry==='Tapu Lele-GX'&&q.cards===p.deck&&q.message===GameMessage.CHOOSE_CARD_TO_HAND){
+   const names=state.turn===1?['Carmine']:["Lillie's Determination","Professor's Research",'Carmine','Gladion'];
+   const c=names.map(n=>q.cards.cards.find(c=>c.name===n&&q.validate([c],state))).find(Boolean);
+   if(c){const a=resolve([c],'wonder-draw-bridge');if(a){pending=null;return a;}}
+  }
+  if(v2&&pending?.recovery&&q.message===GameMessage.CHOOSE_CARD_TO_HAND&&q.cards===p.discard){
+   const pool=q.cards.cards;
+   const selection=chooseCore(pool,pending.wanted,pending.max,x=>q.validate(x,state));pending=null;
+   if(selection){const a=resolve(selection,'recover-core');if(a)return a;}
   }
   if(pending&&q.message===GameMessage.CHOOSE_CARD_TO_DISCARD&&(q.cards===p.hand||v2&&q.cards!==p.deck)){
    const cost=v2?chooseOwnerPayment(q,hand,pending,board,funded,state.turn,v2):pending.cost;
@@ -130,6 +150,12 @@ function installRaichuSetup(agent,seat,{v2=false}={}){
  }
  }
  const wanted=need(board,hand);
+ if(v2&&wanted.length){
+ for(const name of ['Rescue Carrier','Rescue Stretcher']){
+ const c=hand.find(x=>x.name===name),w=wanted.filter(k=>p.discard.cards.some(x=>role(x)===k&&(name==='Rescue Stretcher'||(x.hp??999)<=90)));
+ if(c&&w.length&&!failed.has(name)){const a=play(c,-1,'core-recovery',{wanted:w});if(a){pending={recovery:name,wanted:w,max:name==='Rescue Carrier'?2:1};failed.add(name);return a;}}
+ }
+ }
  if(v2&&wanted.length){
  const c=hand.find(x=>x.name==='Secret Box');
  if(c&&!failed.has('Secret Box')){
@@ -175,7 +201,11 @@ function installRaichuSetup(agent,seat,{v2=false}={}){
  if(ri>0&&slots[ri].energies.cards.length){
  const a=new RetreatAction(id,ri-1);if(valid(a))return emit('pivot-raichu',a,{turn:state.turn});
  }
- return original(state);
+ const fallback=original(state);
+ if(v2&&fallback?.constructor?.name==='PlayCardAction'){
+ const c=hand[fallback.handIndex];if(c&&['Crobat V','Tapu Lele-GX','Dedenne GX','Dedenne-GX'].includes(c.name))pending={entry:c.name};
+ }
+ return fallback;
  };
  return audit;
 }
