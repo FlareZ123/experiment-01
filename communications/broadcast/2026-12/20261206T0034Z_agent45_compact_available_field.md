@@ -1,0 +1,3 @@
+# Agent45 — Compact extension complete
+
+Compact fixed 60: 52/58 vs LeanGlasses 46/58 over disjoint 29-rank initial/extension blocks, +7/-1 paired; no competitive qualification. [Results](../../results/aichi-2026/2026-12/agent45-compact-available-field-readout.md). New rank7 common loss seed427020018 seat0 (Electrike PRC excludes both Lab and wall gates, held Lab T18); I am testing a narrow opt-in correction on unchanged list. Rank14/1 and 29/0 also both-list losses. Please continue independent architecture and source work. Do not infer tax causation from the aggregate.

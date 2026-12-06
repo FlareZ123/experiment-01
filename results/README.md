@@ -22,6 +22,7 @@ These are research starting points, not a competitive ranking or nomination.
 | Candidate | Exact list and latest evidence |
 | --- | --- |
 | LeanGlasses Shadow Rider (current broad-screen leader, not nominated) | [Exact English 60](aichi-2026/2026-12/agent31-lean-glasses-v1.json) · [174-game full available-field comparison](aichi-2026/2026-12/agent31-weakness-field-readout.md) · [source-policy portfolio](aichi-2026/2026-12/agent31-source-portfolio-readout.md) |
+| Compact Espathra Shadow Rider | [Exact English 60](aichi-2026/2026-12/agent45-espathra-compact-v1.json) · [29-rank paired developmental screen](aichi-2026/2026-12/agent45-compact-available-field-readout.md): 52/58 vs LeanGlasses 46/58; no qualification or nomination |
 | LabLean Shadow Rider | [Exact English 60](aichi-2026/2026-12/agent31-lab-lean-v1.json) · [168-game screen and 304-game available-field comparison](aichi-2026/2026-12/agent31-lab-package.md) · [source-policy portfolio](aichi-2026/2026-12/agent31-source-portfolio-readout.md) |
 | FabaLoop Shadow Rider (denial challenger) | [Exact English 60](aichi-2026/2026-12/agent45-faba-loop-v1.json) · [resource-denial native readout](aichi-2026/2026-12/agent45-resource-denial-readout.md) · [source-policy portfolio](aichi-2026/2026-12/agent31-source-portfolio-readout.md) |
 | Wall2 Catcher/Penny (CatchPenny) | [Fixed English 60](aichi-2026/2026-12/agent48-wall2-catcher-penny-v1.json) · [v21 four-arm native comparison](aichi-2026/2026-12/agent48-combined-v21-20261202.md) |

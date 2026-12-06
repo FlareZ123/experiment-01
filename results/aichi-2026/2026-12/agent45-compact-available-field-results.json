@@ -1,0 +1,489 @@
+{
+  "leanGlasses": 46,
+  "espathraCompact": 52,
+  "gamesPerArm": 58,
+  "recoveries": 7,
+  "regressions": 1,
+  "initialRun": 47579125905,
+  "extensionRun": 47579433915,
+  "extensionArtifactIds": [
+    15958445083,
+    15958030827,
+    15957956215,
+    15957945830,
+    15957684198,
+    15957622451,
+    15956784610
+  ],
+  "missingRanks": [
+    23,
+    25,
+    28
+  ],
+  "rows": [
+    {
+      "rank": 1,
+      "seed": 3569411220,
+      "seat": 0,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 1,
+      "seed": 3569411220,
+      "seat": 1,
+      "run": 47579433915,
+      "leanGlasses": 0,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 2,
+      "seed": 1989766727,
+      "seat": 0,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 2,
+      "seed": 1989766727,
+      "seat": 1,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 3,
+      "seed": 2421289014,
+      "seat": 0,
+      "run": 47579433915,
+      "leanGlasses": 0,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 3,
+      "seed": 2421289014,
+      "seat": 1,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 4,
+      "seed": 841645025,
+      "seat": 0,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 4,
+      "seed": 841645025,
+      "seat": 1,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 5,
+      "seed": 873014913,
+      "seat": 0,
+      "run": 47579125905,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 5,
+      "seed": 873014913,
+      "seat": 1,
+      "run": 47579125905,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 6,
+      "seed": 2055137291,
+      "seat": 0,
+      "run": 47579125905,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 6,
+      "seed": 2055137291,
+      "seat": 1,
+      "run": 47579125905,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 7,
+      "seed": 427020018,
+      "seat": 0,
+      "run": 47579433915,
+      "leanGlasses": 0,
+      "espathraCompact": 0
+    },
+    {
+      "rank": 7,
+      "seed": 427020018,
+      "seat": 1,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 8,
+      "seed": 1519772681,
+      "seat": 0,
+      "run": 47579125905,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 8,
+      "seed": 1519772681,
+      "seat": 1,
+      "run": 47579125905,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 9,
+      "seed": 2573113397,
+      "seat": 0,
+      "run": 47579125905,
+      "leanGlasses": 0,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 9,
+      "seed": 2573113397,
+      "seat": 1,
+      "run": 47579125905,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 10,
+      "seed": 3200437801,
+      "seat": 0,
+      "run": 47579125905,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 10,
+      "seed": 3200437801,
+      "seat": 1,
+      "run": 47579125905,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 11,
+      "seed": 2257954750,
+      "seat": 0,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 11,
+      "seed": 2257954750,
+      "seat": 1,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 12,
+      "seed": 544090473,
+      "seat": 0,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 12,
+      "seed": 544090473,
+      "seat": 1,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 13,
+      "seed": 1109831896,
+      "seat": 0,
+      "run": 47579433915,
+      "leanGlasses": 0,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 13,
+      "seed": 1109831896,
+      "seat": 1,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 14,
+      "seed": 3992926859,
+      "seat": 0,
+      "run": 47579433915,
+      "leanGlasses": 0,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 14,
+      "seed": 3992926859,
+      "seat": 1,
+      "run": 47579433915,
+      "leanGlasses": 0,
+      "espathraCompact": 0
+    },
+    {
+      "rank": 15,
+      "seed": 263699578,
+      "seat": 0,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 15,
+      "seed": 263699578,
+      "seat": 1,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 16,
+      "seed": 2843739701,
+      "seat": 0,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 16,
+      "seed": 2843739701,
+      "seat": 1,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 17,
+      "seed": 3411577316,
+      "seat": 0,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 17,
+      "seed": 3411577316,
+      "seat": 1,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 18,
+      "seed": 1427182423,
+      "seat": 0,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 0
+    },
+    {
+      "rank": 18,
+      "seed": 1427182423,
+      "seat": 1,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 19,
+      "seed": 4108948742,
+      "seat": 0,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 19,
+      "seed": 4108948742,
+      "seat": 1,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 20,
+      "seed": 379722993,
+      "seat": 0,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 20,
+      "seed": 379722993,
+      "seat": 1,
+      "run": 47579433915,
+      "leanGlasses": 0,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 21,
+      "seed": 1709176153,
+      "seat": 0,
+      "run": 47579125905,
+      "leanGlasses": 0,
+      "espathraCompact": 0
+    },
+    {
+      "rank": 21,
+      "seed": 1709176153,
+      "seat": 1,
+      "run": 47579125905,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 22,
+      "seed": 3895153431,
+      "seat": 0,
+      "run": 47579125905,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 22,
+      "seed": 3895153431,
+      "seat": 1,
+      "run": 47579125905,
+      "leanGlasses": 0,
+      "espathraCompact": 0
+    },
+    {
+      "rank": 24,
+      "seed": 2680485309,
+      "seat": 0,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 24,
+      "seed": 2680485309,
+      "seat": 1,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 26,
+      "seed": 1532348127,
+      "seat": 0,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 26,
+      "seed": 1532348127,
+      "seat": 1,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 27,
+      "seed": 3845015694,
+      "seat": 0,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 27,
+      "seed": 3845015694,
+      "seat": 1,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 29,
+      "seed": 2797556776,
+      "seat": 0,
+      "run": 47579433915,
+      "leanGlasses": 0,
+      "espathraCompact": 0
+    },
+    {
+      "rank": 29,
+      "seed": 2797556776,
+      "seat": 1,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 30,
+      "seed": 3229081499,
+      "seat": 0,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 30,
+      "seed": 3229081499,
+      "seat": 1,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 31,
+      "seed": 1648369994,
+      "seat": 0,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 31,
+      "seed": 1648369994,
+      "seat": 1,
+      "run": 47579433915,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 32,
+      "seed": 1394173659,
+      "seat": 0,
+      "run": 47579125905,
+      "leanGlasses": 0,
+      "espathraCompact": 1
+    },
+    {
+      "rank": 32,
+      "seed": 1394173659,
+      "seat": 1,
+      "run": 47579125905,
+      "leanGlasses": 1,
+      "espathraCompact": 1
+    }
+  ]
+}
