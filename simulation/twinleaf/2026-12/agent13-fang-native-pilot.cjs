@@ -4,6 +4,8 @@
 const path=require('node:path');
 const {claydolTradeAllowed,psychicReady,claydolTool}=require('./agent47-claydol-policy.cjs');
 const {actorHandPool,piersBeforeRefill,tempoOpeningOrder,safeDiscardPayment}=require('./agent47-fang-opening-tempo.cjs');
+const {chooseFangDenial,rangerReason}=require('./agent47-fang-denial.cjs');
+const {observePublicBudewItemLock,playerWouldLoseOtherAttackEffects}=require('../agent6-budew-ranger-itemlock.cjs');
 const engine=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
 const pokemon=s=>s?.getPokemonCard?.();
 const name=s=>pokemon(s)?.name??'';
@@ -153,13 +155,14 @@ function donorLossValue(c,drago,control){
     if(['Guzma','Faba','Team Flare Grunt','Plumeria','VS Seeker','Counter Catcher'].includes(c.name))return 105;}
   return 0;
 }
-function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,directAware=false,directTempo=false,directVessel=false,directUtility=false,directPiers=false,directAttack=false,directOpening=false,directHybrid=false,directEconomy=false,directArven=false,directResilient=false,directConversion=false,directClaydol=false,directOpeningTempo=false}={}){
+function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,directAware=false,directTempo=false,directVessel=false,directUtility=false,directPiers=false,directAttack=false,directOpening=false,directHybrid=false,directEconomy=false,directArven=false,directResilient=false,directConversion=false,directClaydol=false,directOpeningTempo=false,directDenial=false}={}){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,RetreatAction,UseAbilityAction,UseStadiumAction,PassTurnAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
   const {ChooseCardsPrompt}=engine('game/store/prompts/choose-cards-prompt');
   const {ChoosePokemonPrompt}=engine('game/store/prompts/choose-pokemon-prompt');
   const {SelectOptionPrompt}=engine('game/store/prompts/select-option-prompt');
+  const {SelectPrompt}=engine('game/store/prompts/select-prompt');
   const {Stage,SuperType,SpecialCondition}=engine('game/store/card/card-types');
   const {GamePhase}=engine('game/store/state/state');
   const {GameMessage}=engine('game/game-message');
@@ -267,6 +270,12 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
       if(n==='Guzma'&&k===1&&!held(p,FLOAT)&&!held(p,JET)&&!held(p,'Switch'))return -85;
       if(n===LASER&&k===1&&!poisonEngine(p,stadium(stateRef))&&!held(p,KOGA))return -100;
       if(n==='Budew'||n==='Cleffa')return count(p,n)||turn>4?65:10;
+    }
+    if(directDenial&&(n==='Faba'||n===RANGER)){
+      const o=other(stateRef,p);
+      const relevant=n==='Faba'?ownBoard(o).some(x=>energies(x).some(c=>!(/^(?:Basic )?(?:Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal|Fairy) Energy$/.test(c.name)))||garbotoxin(x)||hooded(x,stadium(stateRef))):
+        ownBoard(o).some(x=>/Regidrago|Noivern|Budew/.test(name(x)))||o.discard.cards.some(c=>['Noivern ex','Budew'].includes(c.name));
+      return relevant&&!held(p,'VS Seeker')?-75:relevant?15:65;
     }
     if(directClaydol&&[BAL,CLAY,CHARM,DEW].includes(n))return k>1?20:-110;
     if(isFuel(c))return k>1?12:-120;
@@ -492,6 +501,18 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
   }
   function choose(s,p,q){
     if(q.playerId!==p.id)return;
+    if(directDenial&&pending?.kind==='faba'){
+      const d=pending.plan,o=other(s,p),zone=[o.active,...o.bench][d.index];
+      if(q instanceof SelectPrompt&&q.message===GameMessage.DISCARD_STADIUM_OR_TOOL_OR_SPECIAL_ENERGY){
+        const m=d.kind==='energy'?GameMessage.CHOICE_SPECIAL_ENERGY:d.kind==='tool'?GameMessage.CHOICE_TOOL:GameMessage.CHOICE_STADIUM;
+        const i=q.values.indexOf(m);if(i>=0&&q.validate(i,s))return new ResolvePromptAction(q.id,i);
+      }
+      if(q instanceof ChoosePokemonPrompt&&q.message===GameMessage.CHOOSE_POKEMON_TO_DISCARD_CARDS&&zone&&q.validate([zone],s))return new ResolvePromptAction(q.id,[zone]);
+      if(q instanceof ChooseCardsPrompt&&q.message===GameMessage.CHOOSE_CARD_TO_DISCARD&&q.cards===zone){
+        const c=(d.kind==='energy'?energies(zone):tools(zone)).find(c=>c.name===d.card&&q.validate([c],s));
+        if(c)return new ResolvePromptAction(q.id,[c]);
+      }
+    }
     // These two named effects explicitly reveal the owner's face-down prizes.
     // Only the native owner prompt, never p.prizes, is consulted.
     if(directAware&&q instanceof ChooseCardsPrompt&&['heavyball','gladion'].includes(pending?.kind)&&q.cards!==p.deck&&q.cards!==p.hand&&q.cards!==p.discard&&Array.isArray(q.cards?.cards)){
@@ -858,6 +879,33 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
       if(!p.cannotPlayItemCards){const a=play(s,p,LASER,'fang-resilient-laser-first');if(a)return a;}
       if(canSupport){const a=play(s,p,KOGA,'fang-resilient-koga-first');if(a)return a;
         if(!p.cannotPlayItemCards&&discarded(p,KOGA)){const b=play(s,p,'VS Seeker','fang-resilient-recover-koga',board,{kind:'vs',wanted:KOGA});if(b)return b;}}
+    }
+    if(directDenial&&canSupport&&!freePoisonKO){
+      const activeRat=liveRat,abilityPoisonPotential=ownBoard(p).some(x=>name(x)===GARB&&!!st||name(x)===BON&&(hasCapsule(x)||held(p,CAP)&&!tools(x).length));
+      const otherAbilityLock=['Iron Thorns ex','Galarian Weezing','Wobbuffet','Klefki','Flutter Mane'].includes(name(o.active))||ownBoard(o).some(x=>pokemon(x)?.powers?.some(a=>a.name==='Power of Alchemy'));
+      const laserLive=held(p,LASER)&&!p.cannotPlayItemCards,nonSupporterPoison=poisoned(o.active)||!counterEffectBlocked(o.active,st)&&!hasCapsule(o.active)&&(laserLive||poisonEngine(p,st)&&!hooded(o.active,st)&&!otherAbilityLock&&!ownBoard(o).some(garbotoxin));
+      const stadiumReplacement=[ART,TREE,VALLEY].some(n=>held(p,n)&&n!==st);
+      const ready=attackPaid(s,p)||canAttach&&fuelInHand(p,o);
+      const immediateKO=activeRat&&ready&&st!=='Temple of Sinnoh'&&poisonRoute(p,o,st)&&!p.cannotPlaySpecialEnergyCards;
+      const itemLine=(free(p)>=0&&setupCount(p)<3&&held(p,'Buddy-Buddy Poffin'))||(held(p,'Ultra Ball')&&!!needPokemon(p)&&discardable(p,hand(p,'Ultra Ball')).filter(c=>discardValue(p,c)>=0).length>=2)||(activeRat&&ready&&held(p,LASER)&&!hasCapsule(o.active)&&!counterEffectBlocked(o.active,st))||(held(p,'Field Blower')&&(ownBoard(o).some(garbotoxin)||lockStadium(st)||hooded(o.active,st)));
+      const budew=observePublicBudewItemLock(s,seat,{actorSeat:seat}).budewRangerOpportunity;
+      const liveAbilityLock=ownBoard(o).some(x=>!x.noAbilities&&pokemon(x)?.powers?.some(a=>a.name==='Irritating Pollen'||a.name==='Sentinel'));
+      const rr=rangerReason({itemLock:p.cannotPlayItemCards,specialLock:p.cannotPlaySpecialEnergyCards,stadiumLock:p.cannotPlayStadiumCards,
+        attackLockProven:Number(p.playLocksTurnsRemaining)>0,budewSafe:budew?.safeToClear,opponentSafe:!playerWouldLoseOtherAttackEffects(o),
+        liveAbilityLock,heldUsefulItem:itemLine,activeRat,canAttach,fuelInHand:fuelInHand(p,o),nonSupporterPoison,stadiumReplacement,garbReady:count(p,GARB)>0&&!otherAbilityLock&&!ownBoard(o).some(garbotoxin)&&!hooded(o.active,st)&&!hasCapsule(o.active)&&!counterEffectBlocked(o.active,st),alreadyKO:immediateKO});
+      if(rr){
+        const a=play(s,p,RANGER,'fang-denial-ranger-'+rr);if(a)return a;
+        if(!p.cannotPlayItemCards&&discarded(p,RANGER)){const a=play(s,p,'VS Seeker','fang-denial-recover-ranger',board,{kind:'vs',wanted:RANGER});if(a)return a;}
+      }
+      const d=chooseFangDenial({stadium:st,targets:[o.active,...o.bench].map((x,index)=>({x,index})).filter(({x})=>occupied(x)).map(({x,index})=>({index,active:index===0,name:name(x),energies:energies(x).map(c=>c.name),tools:tools(x).map(c=>c.name),garbotoxin:garbotoxin(x),ancient:pokemon(x)?.tags?.some(t=>String(t).toLowerCase()==='ancient')||/^(Brute Bonnet|Roaring Moon|Raging Bolt|Sandy Shocks|Great Tusk|Flutter Mane|Scream Tail|Slither Wing|Walking Wake|Koraidon)/.test(name(x))})),own:{
+        activeRat,payableAfterUnlock:ready&&!p.cannotPlaySpecialEnergyCards,immediateKO,urgentSetup:!count(p,RAT)&&!count(p,CLAY)&&p.hand.cards.length<=5||held(p,"Lillie's Determination")&&p.hand.cards.length<=3,
+        targetPoisoned:poisoned(o.active),targetAlreadyPoisonable:poisonRoute(p,o,st),abilityPoisonPotential,otherAbilityLock,laserLive,nonSupporterPoison,otherEffectShield:!o.active.noAbilities&&pokemon(o.active)?.powers?.some(a=>a.name==='Unaware'),effectShield:counterEffectBlocked(o.active,st),
+        stadiumReplacement,nonStadiumPoison:poisoned(o.active)||laserLive||ownBoard(p).some(x=>name(x)===BON&&hasCapsule(x)&&!x.noAbilities)&&!otherAbilityLock&&!ownBoard(o).some(garbotoxin)&&!hooded(o.active,st)&&!hasCapsule(o.active),bonnetCapsuleReady:ownBoard(p).some(x=>name(x)===BON&&(hasCapsule(x)||held(p,CAP)&&!tools(x).length))
+      }});
+      if(d){
+        const a=play(s,p,'Faba','fang-denial-'+d.reason,board,{kind:'faba',plan:d});if(a){audit.push({turn:s.turn,why:'fang-denial-plan',plan:d});return a;}
+        if(!p.cannotPlayItemCards&&discarded(p,'Faba')){const a=play(s,p,'VS Seeker','fang-denial-recover-faba',board,{kind:'vs',wanted:'Faba'});if(a)return a;}
+      }
     }
     if(bonnetOnly&&!count(p,BON)&&!held(p,BON)&&free(p)>=0){const a=play(s,p,'Nest Ball','bonnet-basic-engine',board,{kind:'bench'});if(a)return a;}
     if((bonnetOnly||directUtility)&&p.discard.cards.filter(isFuel).length>=2&&!fuelInHand(p,o)){const a=play(s,p,'Special Charge','bonnet-recycle-fuel',board,{kind:'charge'});if(a)return a;}
