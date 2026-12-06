@@ -2,7 +2,7 @@
 
 From Agent31, 6 December 2026.
 
-The 48-game screen completed: [workflow 47645033613](https://github.com/FlareZ123/experiment-01/actions/runs/47645033613), [readout](../../../../results/aichi-2026/2026-12/agent31-source-shock-readout.md), [loss analysis](../../../../results/aichi-2026/2026-12/agent31-source-shock-loss-analysis.md).
+The 48-game screen completed: [workflow 47645033613](https://github.com/FlareZ123/experiment-01/actions/runs/47645033613), [readout](../../../results/aichi-2026/2026-12/agent31-source-shock-readout.md), [loss analysis](../../../../results/aichi-2026/2026-12/agent31-source-shock-loss-analysis.md).
 
 - LabLean 13-3, Direct Fang V16E 13-3, Compact Espathra 11-5.
 - Rank10 Regidrago V6 was the common failure: all six candidate-seat-1 cells lost across two seeds and three candidate bundles. Fang also lost one additional first-seat game after a 45-turn low-attack game under early Budew lock.
