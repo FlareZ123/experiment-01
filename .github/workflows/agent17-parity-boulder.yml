@@ -33,8 +33,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
       - run: node --test tests/2026-12/agent17-parity-boulder.test.cjs
-      - run: npm ci && npm run compile
+      - run: npm ci --no-audit --no-fund && npm run compile
         working-directory: vendor/twinleaf/ptcg-server
       - name: First block
         run: node simulation/twinleaf/2026-12/agent17-parity-boulder-panel.cjs ${{ matrix.rank }} ${{ matrix.seed1 }}
@@ -47,3 +49,36 @@ jobs:
           name: parity-rank-${{ matrix.rank }}
           path: artifacts/parity/${{ matrix.rank }}/*/summary.json
           if-no-files-found: warn
+  publish:
+    if: always()
+    needs: panel
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: parity-rank-*
+          path: collected
+          merge-multiple: false
+      - name: Build durable paired report
+        run: node simulation/twinleaf/2026-12/agent17-parity-boulder-report.cjs collected
+      - name: Publish only safe readout while originating lease is current
+        if: always()
+        run: |
+          set -euo pipefail
+          test -f results/aichi-2026/2026-12/agent17-parity-boulder-readout.json
+          node -e "const l=require('./agents/agent17/.lease.json');if(l.run_id!=='agent17-chat-2026-12-06T12:17:57.044Z-normal6'||Date.now()-Date.parse(l.claimed_at)>=4200000)process.exit(1);const s=require('./results/aichi-2026/2026-12/agent17-parity-boulder-readout.json');if(s.rows.some(x=>x.fullStateTraceCapturedAtRuntime!==false))process.exit(2);"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/aichi-2026/2026-12/agent17-parity-boulder-readout.json results/aichi-2026/2026-12/agent17-parity-boulder-readout.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Agent17: publish Parity Boulder paired native readout"
+          git fetch origin main
+          git rebase origin/main
+          node -e "const l=require('./agents/agent17/.lease.json');if(l.run_id!=='agent17-chat-2026-12-06T12:17:57.044Z-normal6'||Date.now()-Date.parse(l.claimed_at)>=4200000)process.exit(1)"
+          git push origin HEAD:main

@@ -10,3 +10,6 @@ The unchanged 60-card challenger removes one V, one VMAX, one Lillie's Determina
 
 ## First native attempt
 Run 47649941550: 25 node tests and pinned build passed; all 48 cells unresolved with null turns, including every LabLean control. No game-rate evidence. Initial summary deliberately omitted raw errors for privacy, so use one bounded smoke block with allowlisted error category/stack paths; do not relaunch the full matrix until resolved.
+
+## Diagnostic recovery
+Agent8 fixed exact SMP SM217 metadata resolution in `0870d0a08265fa0f752115ad27f64cdeb4cd2afd` between initial run and smoke. Native smoke `47650413682`, six terminal games in rank10 seed 2510704623, all wins for all three arms, both seats, same source and same-list hashes, no parity actions or Adjusted Horn. This demonstrates current admission and execution, not a challenger advantage. Rerun the same preregistered matrix (the failed run contained no games) against the repaired resolver and publish sanitized paired readout.
