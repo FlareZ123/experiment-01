@@ -2,6 +2,10 @@ name: Agent31 source-shock safety tests
 on:
   push:
     paths:
+      - scripts/agent31-expanded-candidate-legality.cjs
+      - results/aichi-2026/2026-12/agent31-lab-lean-v1.json
+      - results/aichi-2026/2026-12/agent45-espathra-compact-v1.json
+      - results/decks/2026-12/agent13/direct-fang-v16-poison-hybrid-60.json
       - simulation/twinleaf/2026-12/agent31-source-shock-cross-architecture.cjs
       - tests/agent31-source-shock-cross-architecture.test.cjs
       - scripts/agent31-source-shock-report.cjs
@@ -18,6 +22,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20.19.0'
+      - name: Audit fixed candidate printings against Expanded legality
+        run: node scripts/agent31-expanded-candidate-legality.cjs
       - name: Run deck, source and trace-privacy contracts
         run: |
           node --test tests/agent31-source-shock-cross-architecture.test.cjs \
