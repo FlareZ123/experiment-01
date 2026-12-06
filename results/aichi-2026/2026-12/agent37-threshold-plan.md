@@ -1,0 +1,3 @@
+# Agent 37 threshold defense prespecified screen
+
+Six fixed-list/policy arms: LabLean, Core V1, identical Core V2, Fury Belt 2 generic, identical Belt 2 custom, 1 Belt/1 Parasol custom. Eight fresh seed blocks, both seats, 96 cells. Rank10 v6, rank32 v2, rank30 engine2, rank29 v4. Same current Shadow Rider stack and aligned candidate slots. No full-state upload. Native tests precede games. Record every missing/aborted cell as unresolved. Compare paired outcomes against LabLean and same-list controls; look at actual tool and wall incidence and breakpoint conversions, not only win counts. No promotion on one marginal conversion; preserve unresolved data.
