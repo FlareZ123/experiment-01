@@ -1,0 +1,94 @@
+name: Agent31 candidate active gate and direct evolution crossover
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-gatekeeper.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - rank: 15
+            seed: 1943501529
+            cohort: diagnostic
+          - rank: 15
+            seed: 2274931101
+            cohort: diagnostic
+          - rank: 15
+            seed: 314865710
+            cohort: diagnostic
+          - rank: 15
+            seed: 1870359014
+            cohort: diagnostic
+          - rank: 15
+            seed: 2578231091
+            cohort: fresh
+          - rank: 15
+            seed: 998472631
+            cohort: fresh
+          - rank: 2
+            seed: 2187849921
+            cohort: fresh
+          - rank: 2
+            seed: 301178346
+            cohort: fresh
+          - rank: 21
+            seed: 1702239431
+            cohort: control
+          - rank: 22
+            seed: 193674093
+            cohort: control
+          - rank: 10
+            seed: 2917462251
+            cohort: control
+          - rank: 24
+            seed: 1594753331
+            cohort: control
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/agent31-gatekeeper.test.cjs
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native paired candidate games
+        run: node simulation/twinleaf/2026-12/agent31-gatekeeper-panel.cjs "${{ matrix.rank }}" "${{ matrix.seed }}" "${{ matrix.cohort }}" "artifacts/gatekeeper/${{ matrix.cohort }}-${{ matrix.seed }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gatekeeper-${{ matrix.rank }}-${{ matrix.seed }}
+          path: |
+            artifacts/gatekeeper/**/gatekeeper-rows.json
+            artifacts/gatekeeper/**/*.trace.txt
+            artifacts/gatekeeper/**/*.trace.json.gz
+            artifacts/gatekeeper/**/*.game.json
+            artifacts/gatekeeper/**/*.error.txt
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: panel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gatekeeper-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-gatekeeper-report.cjs collected gatekeeper-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gatekeeper-readout
+          path: gatekeeper-readout.json
+          retention-days: 30
