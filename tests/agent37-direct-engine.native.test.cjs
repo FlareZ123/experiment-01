@@ -33,8 +33,8 @@ for(const seat of [0,1]){
   const x=fixture(seat),h=x.card('Hilda SV11W'),v=x.card('Shadow Rider Calyrex VMAX CRE'),e=x.p.deck.cards[0];x.p.deck.cards.push(v);x.p.hand.cards.push(h);x.p.cannotPlayItemCards=true;
   x.store.dispatch(new PlayCardAction(x.p.id,0,board));resolve(x,[v,e]);
   assert.ok(x.p.hand.cards.includes(v));assert.ok(x.p.hand.cards.includes(e));assert.ok(x.p.discard.cards.includes(h));
-  x.store.dispatch(new PlayCardAction(x.p.id,x.p.hand.cards.indexOf(v),bench));assert.equal(x.p.bench[0].getPokemonCard().fullName,'Shadow Rider Calyrex VMAX CRE');
-  const before=x.p.hand.cards.length;x.store.dispatch(new UseAbilityAction(x.p.id,'Underworld Door',bench));const q=x.state.prompts.find(q=>q.result===undefined);assert.equal(q.constructor.name,'AttachEnergyPrompt');const a=[{card:e,to:bench}];assert.equal(q.validate(a,x.state),true);x.store.dispatch(new ResolvePromptAction(q.id,a));assert.ok(x.p.bench[0].energies.cards.includes(e));assert.equal(x.p.hand.cards.length,before+1);
+  x.store.dispatch(new PlayCardAction(x.p.id,x.p.hand.cards.indexOf(v),bench));assert.equal(x.p.bench[0].getPokemonCard().fullName,'Shadow Rider Calyrex VMAX CRE');resolve(x,[]);
+  const before=x.p.hand.cards.length;x.store.dispatch(new UseAbilityAction(x.p.id,'Underworld Door',bench));let q=x.state.prompts.find(q=>q.result===undefined);while(q?.constructor.name==='WaitPrompt'){x.store.dispatch(new ResolvePromptAction(q.id,null));q=x.state.prompts.find(q=>q.result===undefined);}assert.equal(q?.constructor.name,'AttachEnergyPrompt');const a=[{card:e,to:bench}];assert.equal(q.validate(a,x.state),true);x.store.dispatch(new ResolvePromptAction(q.id,a));resolve(x,[]);assert.ok(x.p.bench[0].energies.cards.includes(e));assert.equal(x.p.hand.cards.length,before+1);
  });
  test('Master Ball searches an evolution without discards and consumes its one ACE slot card seat '+seat,()=>{
   const x=fixture(seat),m=x.card('Master Ball TEF'),v=x.card('Shadow Rider Calyrex VMAX CRE'),e=x.card('Psychic Energy SVE');x.p.deck.cards.push(v);x.p.hand.cards.push(m,e);
