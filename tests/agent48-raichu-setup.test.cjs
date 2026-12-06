@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
-const {role,need,chooseCore,chooseCost,nativeOptions}=require('../simulation/twinleaf/2026-11/agent48-raichu-setup.cjs');
+const {role,need,chooseCore,chooseCost,chooseSecretBox,chooseOwnerPayment,nativeOptions}=require('../simulation/twinleaf/2026-11/agent48-raichu-setup.cjs');
 const c=(name,fullName=name)=>({name,fullName});
 test('both Pikachu printings and Ditto native identity',()=>{
  assert.equal(role(c('Pikachu','Pikachu XY')),'pika');
@@ -40,4 +40,23 @@ test('seat-specific native tactical options and rules controls',()=>{
  assert.equal(o.rank4RaichuBombRecipientSeat,seat);
  }
  assert.throws(()=>nativeOptions('invalid',0));
+});
+
+test('native temporary payment list retains physical owner objects; protect held Raichu',()=>{
+ const pika=c('Pikachu'),rai=c('Alolan Raichu'),rev=c('Reversal Energy'),unit=c('Unit Energy LPM'),ball=c('Quick Ball');
+ const hand=[rai,rev,unit],prompt={cards:{cards:[...hand]},options:{min:1}};
+ const cost=chooseCost([...hand,ball],1,[pika],false,ball,{turn:2,v2:true});
+ assert.deepEqual(cost,[rev]);
+ assert.deepEqual(chooseOwnerPayment(prompt,hand,{cost},[pika],false,2,true),[rev]);
+ assert.equal(chooseOwnerPayment({cards:{cards:[c('Reversal Energy')]},options:{min:1}},hand,{cost},[pika],false,2,true),null);
+});
+test('urgent solo opening permits recovery and Rope payment but not the last viable Energy',()=>{
+ const box=c('Secret Box'),rope=c('Escape Rope'),stretcher=c('Rescue Stretcher'),carrier=c('Rescue Carrier'),rev=c('Reversal Energy'),counter=c('Counter Energy');
+ const cost=chooseCost([box,rope,stretcher,carrier,rev,counter],3,[c('Pikachu')],false,box,{turn:2,v2:true});
+ assert.equal(cost.length,3);assert.ok(cost.includes(rev));assert.ok(!cost.includes(counter));
+});
+test('Secret Box first turn yields actual missing-base Item, mobility Tool, draw and Stadium',()=>{
+ const pool=['Battle VIP Pass','Quick Ball','U-Turn Board','Carmine','PokéStop'].map(n=>c(n));
+ assert.deepEqual(chooseSecretBox(pool,['pika','volt'],1,'Pikachu',[],[],()=>true).map(x=>x.name),['Battle VIP Pass','U-Turn Board','Carmine','PokéStop']);
+ assert.equal(chooseSecretBox(pool,['pika'],1,'Pikachu',[],[],()=>false),null);
 });
