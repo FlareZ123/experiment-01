@@ -1,0 +1,66 @@
+name: Agent31 rank2 original-list control runway
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-rank2-runway.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - seed: 731703253
+            cohort: diagnostic
+          - seed: 1973425993
+            cohort: fresh
+          - seed: 2918901153
+            cohort: fresh
+          - seed: 418206233
+            cohort: fresh
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/agent31-rank2-native.test.cjs
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native paired candidate games
+        run: node simulation/twinleaf/2026-12/agent31-rank2-runway-panel.cjs "${{ matrix.seed }}" "${{ matrix.cohort }}" "artifacts/rank2-runway/${{ matrix.cohort }}-${{ matrix.seed }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rank2-runway-${{ matrix.seed }}
+          path: |
+            artifacts/rank2-runway/**/rank2-runway-rows.json
+            artifacts/rank2-runway/**/*.trace.txt
+            artifacts/rank2-runway/**/*.trace.json.gz
+            artifacts/rank2-runway/**/*.game.json
+            artifacts/rank2-runway/**/*.error.txt
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: panel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rank2-runway-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-rank2-runway-report.cjs collected rank2-runway-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rank2-runway-readout
+          path: rank2-runway-readout.json
+          retention-days: 30
