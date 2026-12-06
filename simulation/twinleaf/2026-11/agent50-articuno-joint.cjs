@@ -6,10 +6,10 @@ const path=require('node:path');
 const N={A:'Galarian Articuno',C:"Lillie's Clefairy ex",L:'Latias ex',V:'Shadow Rider Calyrex V',W:'Tapu Lele-GX',E:'Psychic Energy',F:'Fog Crystal',T:'Mysterious Treasure',P:"Professor's Letter",D:'Dimension Valley',R:'Float Stone',S:'Forest Seal Stone',U:'Arven',G:'Prime Catcher'};
 const K=Object.keys(N),key=c=>K.find(k=>N[k]===c?.name),zero=()=>Object.fromEntries(K.map(k=>[k,0]));
 const counts=xs=>{const h=zero();for(const c of xs){const k=key(c);if(k)h[k]++;}return h;};
-function planRoute({hand,stock,slots,fairy,pivot,canLatias,canFloat,manual,valley,canValley,needValley=false,items,support,sealHost,usedSeal,gust,spare=0,maxNodes=4000}){
- if(slots<1||(!manual&&!valley&&!canValley)||(!gust&&!pivot&&!canLatias&&!canFloat))return null;
+function planRoute({hand,stock,slots,fairy,pivot,canLatias,canFloat,manual,valley,canValley,needValley=false,items,support,sealHost,usedSeal,gust,tools=true,toolPlay=true,canLele=true,spare=0,maxNodes=4000}){
+ if(slots<1||gust&&!items||(!manual&&!valley&&!canValley)||(!gust&&!pivot&&!canLatias&&!(canFloat&&tools&&toolPlay)))return null;
  const h={...zero(),...hand},d={...zero(),...stock};
- const start={h,d,slots,spare,support,usedSeal,sealHost};
+ const start={h,d,slots,spare,support,usedSeal:usedSeal||!tools,sealHost};
  let nodes=0;const bestSeen=new Map();
  function goal(s){
   const x=s.h,v=valley||canValley&&x.D>0;
@@ -17,7 +17,7 @@ function planRoute({hand,stock,slots,fairy,pivot,canLatias,canFloat,manual,valle
   let extra=1+Number(!fairy),route=null;
   if(gust){if(!x.G)return null;route='prime';}
   else if(pivot)route='free';
-  else if(canFloat&&x.R&&s.sealHost!==-1)route='float';
+  else if(canFloat&&tools&&toolPlay&&x.R&&s.sealHost!==-1)route='float';
   else if(canLatias&&x.L){route='latias';extra++;}
   else return null;
   if(s.slots<extra)return null;
@@ -35,16 +35,16 @@ function planRoute({hand,stock,slots,fairy,pivot,canLatias,canFloat,manual,valle
   const x=s.h,y=s.d;
   const want=new Set();
   if(!x.A)want.add('A');if(!fairy&&!x.C)want.add('C');
-  if(!gust&&!pivot){if(canLatias&&!x.L)want.add('L');if(canFloat&&!x.R)want.add('R');}
+  if(!gust&&!pivot){if(canLatias&&!x.L)want.add('L');if(canFloat&&tools&&toolPlay&&s.sealHost!==-1&&!x.R)want.add('R');}
   if(gust&&!x.G)want.add('G');
   if(x.E<3){want.add('E');if(canValley&&!valley&&!x.D)want.add('D');}
-  if(needValley&&!valley&&!x.D)want.add('D');
+  if((needValley||!manual)&&canValley&&!valley&&!x.D)want.add('D');
   // No speculative cards unless a corresponding remaining need exists.
   if(items){if([...want].some(k=>['A','C','L','E'].includes(k)))want.add('F');
    if(x.E<3)want.add('P');
    if(s.spare>0&&[...want].some(k=>['A','C','L'].includes(k)))want.add('T');}
-  if(s.support&&items){if(!x.U)want.add('U');if(!x.U&&!x.W&&s.slots>=3)want.add('W');}
-  if(!s.usedSeal){if(!x.S&&s.sealHost!==2)want.add('S');if(!s.sealHost&&!x.V&&s.slots>=3)want.add('V');}
+  if(s.support&&(items||toolPlay)){if(!x.U)want.add('U');if(canLele&&!x.U&&!x.W&&s.slots>=3)want.add('W');}
+  if(!s.usedSeal&&toolPlay){if(!x.S&&s.sealHost!==2&&s.sealHost!==-1)want.add('S');if((!s.sealHost||s.sealHost===-2)&&!x.V&&s.slots>=3)want.add('V');}
   const move=(kind,consume,targets,c,change={},discard=0)=>{
    if(consume&&!x[consume]||targets.some(k=>!y[k]))return;
    const hh={...x},dd={...y};if(consume)hh[consume]--;
@@ -55,18 +55,17 @@ function planRoute({hand,stock,slots,fairy,pivot,canLatias,canFloat,manual,valle
   if(items&&x.P&&y.E&&x.E<3)move('letter','P',Array(Math.min(2,y.E)).fill('E'),1);
   if(items&&x.F)for(const k of ['A','C','L','E','W','V'])if(want.has(k)&&y[k])move('fog','F',[k],1);
   if(items&&x.T&&s.spare)for(const k of ['A','C','L','W','V'])if(want.has(k)&&y[k])move('treasure','T',[k],2.2,{},1);
-  if(s.support&&items&&x.U){
-   const is=['F','P','T','G'].filter(k=>want.has(k)&&y[k]&&(!x[k]||k==='F'));
-   const ts=['R','S'].filter(k=>want.has(k)&&y[k]&&!x[k]);
+  if(s.support&&x.U){
+   const is=items?['F','P','T','G'].filter(k=>want.has(k)&&y[k]&&(!x[k]||k==='F')):[];
+   const ts=toolPlay?['R','S'].filter(k=>want.has(k)&&y[k]&&!x[k]):[];
    for(const i of [...is,null])for(const t of [...ts,null])if(i||t)move('arven','U',[i,t].filter(Boolean),3,{support:false});
   }
-  if(s.support&&items&&!x.U&&x.W&&y.U&&s.slots>1+Number(!fairy))move('lele','W',['U'],2,{slots:s.slots-1});
+  if(s.support&&canLele&&!x.U&&x.W&&y.U&&s.slots>1+Number(!fairy))move('lele','W',['U'],2,{slots:s.slots-1});
   if(!s.usedSeal){
-   if(s.sealHost===2)for(const k of want)if(y[k])move('seal',null,[k],3.5,{usedSeal:true});
-   else if(x.S&&s.sealHost===1)for(const k of want)if(y[k]&&k!=='S')move('attach-seal','S',[],1,{sealHost:2});
-   else if(x.S&&s.sealHost===-2&&s.slots>1+Number(!fairy))move('attach-active-seal','S',[],1,{sealHost:-1});
-   else if(s.sealHost===-1)for(const k of want)if(y[k])move('seal',null,[k],3.5,{usedSeal:true});
-   else if(!s.sealHost&&x.S&&x.V&&s.slots>1+Number(!fairy))move('host','V',[],2,{slots:s.slots-1,sealHost:1});
+   if(s.sealHost===2||s.sealHost===-1){for(const k of want)if(y[k])move('seal',null,[k],3.5,{usedSeal:true});}
+   if(toolPlay&&x.S&&s.sealHost===1&&[...want].some(k=>k!=='S'&&y[k]))move('attach-seal','S',[],1,{sealHost:2});
+   if(toolPlay&&x.S&&s.sealHost===-2&&[...want].some(k=>k!=='S'&&y[k]))move('attach-active-seal','S',[],1,{sealHost:-1});
+   if(toolPlay&&(!s.sealHost||s.sealHost===-2)&&x.S&&x.V&&s.slots>1+Number(!fairy))move('host','V',[],2,{slots:s.slots-1,sealHost:1});
   }
  }
  visit(start,[],0);
@@ -100,27 +99,29 @@ function installJoint(ai,seat,manifest){
  const play=(s,p,k,why,t=board)=>{const c=hand(p,k);return c&&emit(s,new PlayCardAction(id,cards(p.hand).indexOf(c),t),why,{card:c.name});};
  const manual=(s,p)=>p.energyPlayedTurn<s.turn&&!p.cannotPlayEnergyCards;
  const broad=(p,o)=>[p.active,o.active].some(x=>['Klefki','Galarian Weezing','Iron Thorns ex','Wobbuffet'].includes(name(x)))||[...rows(p),...rows(o)].some(x=>pk(x)?.powers?.some(q=>q.name==='Power of Alchemy'||q.name==='Garbotoxin'&&toolCards(x).length>0));
- const targetGood=x=>/^Regidrago V(?:STAR)?$/.test(name(x)??'')&&!x.noWeaknessNextTurn&&!x.preventDamageNextTurn&&toolCards(x).every(c=>['Forest Seal Stone','Float Stone','Air Balloon','Muscle Band','Choice Band','Choice Belt','Stealthy Hood'].includes(c.name))&&(pk(x)?.hp??Infinity)+Math.max(0,x.hpBonus??0)-(x.damage??0)<=240-Math.max(0,Number(x.damageReductionNextTurn)||0);
- const safeDiscards=p=>cards(p.hand).filter(c=>!key(c)&&(
-  ['Stealthy Hood','Shadow Rider Calyrex VMAX','Mimikyu'].includes(c.name)&&cards(p.hand).filter(x=>x.name===c.name).length>=2||['Marshadow','Wobbuffet'].includes(c.name)&&rows(p).some(x=>name(x)===c.name)));
+ const targetGood=x=>/^Regidrago V(?:STAR)?$/.test(name(x)??'')&&!x.noWeaknessNextTurn&&!x.preventDamageNextTurn&&toolCards(x).every(c=>['Forest Seal Stone','Float Stone','Air Balloon','Muscle Band','Choice Band','Choice Belt'].includes(c.name))&&Number(pk(x)?.hp??Infinity)+Math.max(0,x.hpBonus??0)-(x.damage??0)<=240-Math.max(0,Number(x.damageReductionNextTurn)||0);
+ const safeDiscards=p=>cards(p.hand).filter((c,i,all)=>!key(c)&&(
+  ['Stealthy Hood','Shadow Rider Calyrex VMAX','Mimikyu'].includes(c.name)&&all.slice(i+1).some(x=>x.name===c.name)||['Marshadow','Wobbuffet'].includes(c.name)&&rows(p).some(x=>name(x)===c.name)));
  const totals=zero();for(const c of manifest.cards){const k=key(c);if(k)totals[k]+=c.count;}
  let turn=-1,pending=null,execution=null,failed=false,missing=new Set(),rootSteps=0;
  function visibleStock(p){
-  const seen=new Set([...cards(p.hand),...cards(p.discard),...cards(p.lostzone),...cards(p.stadium)]);
+  const seen=new Set([...cards(p.hand),...cards(p.discard),...cards(p.lostzone),...cards(p.stadium),...cards(p.supporter)]);
   for(const x of rows(p))for(const c of [...cards(x),...cards(x.energies),...toolCards(x)])seen.add(c);
   const used=counts([...seen]);return Object.fromEntries(K.map(k=>[k,missing.has(k)?0:Math.max(0,totals[k]-used[k])]));
  }
  function context(s,p,o,gust){
   const stadium=st(s),canValley=stadium!=='Dimension Valley'&&stadium!=='Temple of Sinnoh'&&p.stadiumPlayedTurn<s.turn&&!p.cannotPlayStadiumCards&&p.bench.filter(pk).length<=5&&o.bench.filter(pk).length<=5;
-  const lock=['Silent Lab','Path to the Peak'].includes(stadium);
-  if(lock&&!canValley)return null;
-  if(broad(p,o)||s.turn<=1||s.turn>8||has(p,'A')||free(s,p)<0)return null;
+  const lock=['Silent Lab','Path to the Peak'].includes(stadium),needValley=lock||stadium.startsWith('Wondrous Labyrinth');
+  if(needValley&&!canValley)return null;
+  if(broad(p,o)||s.turn<=1||s.turn>8||has(p,'A')||free(s,p)<0||p.cannotPlayPokemonCards||p.cannotPlayPokemonWithAbilities||
+     p.cannotAttackTurnsRemaining>0||p.cannotAttackMaxEnergyTurnsRemaining>0||p.attackPowerSuppressions?.length||
+     p.coinFlipCancelTrainerPlayTurnsRemaining>0||s.players.some(x=>x.stadiumAndToolHaveNoEffectTurnsRemaining>0))return null;
   const noRetreat=p.retreatedTurn===s.turn||p.active.asleep||p.active.paralyzed;
   const basic=pk(p.active)?.stage===Stage.BASIC,ownTool=toolCards(p.active),toolLive=stadium!=='Jamming Tower'&&!p.stadiumAndToolHaveNoEffectTurnsRemaining&&!toolCards(o.active).some(c=>c.name==='Tool Jammer');
-  const pivot=!noRetreat&&((pk(p.active)?.retreat??[]).length===0||basic&&has(p,'L')&&!lock||toolLive&&ownTool.some(c=>c.name===N.R));
+  const pivot=!noRetreat&&((pk(p.active)?.retreat??[]).length===0||basic&&has(p,'L')&&(!lock||canValley)||toolLive&&ownTool.some(c=>c.name===N.R));
   const sealRows=loc(p).filter(r=>[N.V,'Shadow Rider Calyrex VMAX'].includes(name(r.x)));
-  const sealHost=sealRows.some(r=>toolCards(r.x).some(c=>c.name===N.S))?2:sealRows.some(r=>r.x!==p.active&&!toolCards(r.x).length)?1:sealRows.some(r=>r.x===p.active&&!toolCards(r.x).length)?-2:0;
-  return {hand:counts(cards(p.hand)),stock:visibleStock(p),slots:Math.min(stadium==='Sky Field'?8:5,5)-p.bench.filter(pk).length,fairy:has(p,'C'),pivot,canLatias:!noRetreat&&basic,canFloat:!noRetreat&&toolLive&&!ownTool.length,manual:manual(s,p),valley:stadium==='Dimension Valley',canValley,needValley:lock,items:!p.cannotPlayItemCards,support:p.supporterTurn<s.turn&&!p.cannotPlaySupporterCards,sealHost,usedSeal:p.usedVSTAR||lock,gust,spare:safeDiscards(p).length};
+  const sealHost=sealRows.some(r=>r.x!==p.active&&toolCards(r.x).some(c=>c.name===N.S))?2:sealRows.some(r=>r.x===p.active&&toolCards(r.x).some(c=>c.name===N.S))?-1:sealRows.some(r=>r.x!==p.active&&!toolCards(r.x).length)?1:sealRows.some(r=>r.x===p.active&&!toolCards(r.x).length)?-2:0;
+  return {hand:counts(cards(p.hand)),stock:visibleStock(p),slots:Math.min(stadium==='Sky Field'?8:5,5)-p.bench.filter(pk).length,fairy:has(p,'C'),pivot,canLatias:!noRetreat&&basic,canFloat:!noRetreat&&toolLive&&!ownTool.length&&!p.cannotPlayToolCards,manual:manual(s,p),valley:stadium==='Dimension Valley',canValley,needValley,items:!p.cannotPlayItemCards,support:p.supporterTurn<s.turn&&!p.cannotPlaySupporterCards,sealHost,usedSeal:p.usedVSTAR||lock,gust,tools:toolLive,toolPlay:!p.cannotPlayToolCards,canLele:!lock,spare:safeDiscards(p).length};
  }
  function better(s,p,o,t,gust){
   if(!has(p,'C')||['Silent Lab','Path to the Peak'].includes(st(s)))return false;
@@ -151,7 +152,7 @@ function installJoint(ai,seat,manifest){
    const o=s.players.find(x=>x.id!==id),x=q.playerType===PlayerType.TOP_PLAYER?o.bench[z.oppIndex]:q.playerType===PlayerType.BOTTOM_PLAYER?p.bench[z.ownIndex]:null;
    if(x&&qvalid(s,q,[x])){audit.push({turn,why:'joint-prime-target',name:name(x)});return new ResolvePromptAction(q.id,[x]);}failed=true;return null;
   }
-  if(q instanceof ChooseCardsPrompt&&q.cards===p.deck){
+  if(q instanceof ChooseCardsPrompt&&q.cards===p.deck&&(z.kind==='arven'?q.message===GameMessage.CHOOSE_ONE_ITEM_AND_ONE_TOOL_TO_HAND:['fog','letter','treasure','seal','lele'].includes(z.kind)&&q.message===GameMessage.CHOOSE_CARD_TO_HAND)){
    const pool=cards(q.cards),sel=[];
    for(const k of z.targets??[]){const c=pool.find(c=>c.name===N[k]&&!sel.includes(c));if(c)sel.push(c);else missing.add(k);}
    if(z.kind==='arven'){
@@ -200,7 +201,7 @@ function installJoint(ai,seat,manifest){
    if(oppIndex>=0){ctx=context(s,p,o,true);if(ctx)r=planRoute(ctx);}
   }
   if(!r)return old(s);
-  function step(a,z){if(a){rootSteps++;pending=z??null;return a;}failed=true;return old(s);}
+  function step(a,z){if(a){rootSteps++;pending=z??null;audit.push({turn,why:'joint-plan-commit',route:r.route,cost:r.cost,nodes:r.nodes,steps:r.steps.map(x=>({kind:x.kind,targets:x.targets}))});return a;}failed=true;return old(s);}
   const x=r.steps[0];
   if(x){
    if(x.kind==='seal'){
