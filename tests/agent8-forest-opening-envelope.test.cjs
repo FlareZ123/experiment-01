@@ -1,0 +1,12 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),{I,shape,vec,evaluate,experiment}=require('../simulation/twinleaf/2026-12/agent8-forest-opening-envelope.cjs');
+const empty=()=>vec({});
+test('shape totals exactly 60',()=>assert.equal(Object.values(shape(3,2,2)).reduce((x,y)=>x+y,0),60));
+test('Phantump, bench V and Shake reachable going first',()=>assert.equal(evaluate(vec({P:1,V:1,B:1}),'X',empty(),vec({T:1}),true),true));
+test('first turn attack illegal; no Shake means no first lock',()=>assert.equal(evaluate(vec({P:1,V:1,E:1}),'X',empty(),vec({T:1}),true),false));
+test('second turn direct Ascension requires fuel or Valley',()=>{assert.equal(evaluate(vec({P:1,V:1,E:1}),'X',empty(),vec({T:1}),false),true);assert.equal(evaluate(vec({P:1,V:1}),'X',empty(),vec({T:1}),false),false)});
+test('cannot search evolution entirely outside deck',()=>assert.equal(evaluate(vec({P:1,V:1,B:1,T:2}),'X',empty(),empty(),true),false));
+test('a single Fog cannot be spent twice',()=>assert.equal(evaluate(vec({P:1,F:1}),'X',empty(),vec({T:1,V:1,E:1}),false),false));
+test('two Fog can find both engine V and fuel',()=>assert.equal(evaluate(vec({P:1,F:2}),'X',empty(),vec({T:1,V:1,E:1}),false),true));
+test('retreat payment cannot also fund Ascension',()=>{const h=vec({C:1,P:1,V:1,E:1});assert.equal(evaluate(h,'X',empty(),vec({T:1}),false),true);/* P can start */const h2=vec({C:1,V:1,E:1,F:1});assert.equal(evaluate(h2,'X',empty(),vec({T:1,P:1}),false),false);assert.equal(evaluate(h2,'D',empty(),vec({T:1,P:1}),false),true)});
+test('seeded experiment is reproducible',()=>assert.deepEqual(experiment({p:3,t:2,b:2,n:100,seed:1}),experiment({p:3,t:2,b:2,n:100,seed:1})));
