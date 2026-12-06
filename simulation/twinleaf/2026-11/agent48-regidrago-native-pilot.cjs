@@ -118,6 +118,7 @@ function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false,engineV3=false,t
   function attackContext(s,p){
     const o=other(s,p),act=p.active,ownCard=pokemon(act),stadium=st(s);
     const ownTags=tagList(ownCard);
+    const parasol=require('../2026-12/agent37-parasol-shield.cjs').publicParasolLive({activeTools:tools(o.active).map(c=>c.name),sourceTools:tools(act).map(c=>c.name),stadium,disabled:s.players.some(x=>x.stadiumAndToolHaveNoEffectTurnsRemaining>0)});
     // Exact current source family: Dragon VSTAR versus the public candidate
     // board. Do not assume a hidden hand, draw or opponent list.
     const all=targetRows(o);
@@ -141,7 +142,7 @@ function installRegidragoPilot(ai,seat,deckIds,{tacticsV2=false,engineV3=false,t
       const reduction=(!x.damageReductionNextTurnFilter||sourceFilterMatches(x.damageReductionNextTurnFilter))?(x.damageReductionNextTurn??0):0;
       return {key,active:key==='a',name:n,hp:actualHP(x),prizes:x.denyPrizesIfKnockedOutNextTurn?0:tactics.prizes(n,tagList(c)),
         wall:wallLive(s,x),preventDamage:sourceFilterMatches(x.preventDamageNextTurn),
-        preventEffects:sourceFilterMatches(x.preventEffectsOfAttacksNextTurn)||energy(x).some(e=>e.name==='Mist Energy')&&stadium!=='Temple of Sinnoh',
+        preventEffects:parasol||sourceFilterMatches(x.preventEffectsOfAttacksNextTurn)||energy(x).some(e=>e.name==='Mist Energy')&&stadium!=='Temple of Sinnoh',
         damageReduction:reduction,weaknessMultiplier:weakness?(weakness.value??2):1,resistance:Math.abs(resistance?.value??0),
         legacy:energy(x).some(e=>e.name==='Legacy Energy')&&stadium!=='Temple of Sinnoh',
         copycat,clefairy,girafarig:n==='Girafarig',basic:c.stage===Stage.BASIC,
