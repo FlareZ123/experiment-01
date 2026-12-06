@@ -1,0 +1,10 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {choose,planRefill,planDenial}=require('../simulation/twinleaf/2026-11/agent31-resource-runway.cjs');
+const base={canSupport:true,canRecover:false,deck:3,hand:6,held:['Karen'],discard:[],prizes:1,discardPokemon:4,discardBasicEnergy:3,millRisk:2,readyThreat:false,payloads:0,highImpact:false,opponentHand:5,opponentPrizes:6};
+test('visible mill runway permits a meaningful reset before empty deck',()=>{assert.deepEqual(choose(base),{name:'Karen',access:'held',gain:4,after:7,reason:'runway'});assert.equal(choose({...base,millRisk:0}),null);});
+test('shuffle cannot replenish more cards than its actual draw permits',()=>{assert.equal(planRefill({...base,held:["Lillie's Determination"],hand:7}),null);assert.equal(planRefill({...base,held:['Iono'],hand:6}).gain,4);});
+test('Brock gains at most six; VS access requires legal recovery',()=>{let x={...base,held:[],discard:["Brock's Grit"],canRecover:true};assert.equal(planRefill(x).gain,6);assert.equal(planRefill({...x,canRecover:false}),null);});
+test('do not consume supporter under lock or when stock is healthy',()=>{assert.equal(choose({...base,canSupport:false}),null);assert.equal(choose({...base,deck:5}),null);});
+test('public payload reset needs near-ready threat and multiple high-impact payloads',()=>{let x={...base,deck:20,prizes:4,readyThreat:true,payloads:3,highImpact:true};assert.equal(planDenial(x).reason,'payload-reset');assert.equal(planDenial({...x,payloads:1}),null);assert.equal(planDenial({...x,highImpact:false}),null);assert.equal(planDenial({...x,readyThreat:false}),null);assert.equal(planDenial({...x,prizes:2}),null);assert.equal(planDenial({...x,opponentHand:6}),null);assert.equal(planDenial({...x,opponentHand:6,opponentPrizes:3}).reason,'payload-reset');});
+test('low stock takes precedence over payload reset and no phantom gain',()=>{assert.equal(choose({...base,prizes:4,readyThreat:true,payloads:3,highImpact:true}).reason,'runway');assert.equal(planRefill({...base,discardPokemon:1}),null);});

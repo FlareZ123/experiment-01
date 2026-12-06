@@ -1,0 +1,70 @@
+name: Agent31 native resource runway and payload reset
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-resource-runway.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - group: 1
+            blocks: '2:731703253:diagnostic 2:1916259187:fresh'
+          - group: 2
+            blocks: '2:3208193749:fresh 15:732654125:fresh'
+          - group: 3
+            blocks: '3:2808131041:fresh 10:936489211:fresh 32:1932599741:fresh'
+          - group: 4
+            blocks: '10:1630325987:fresh 6:4162821233:fresh'
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/agent31-resource-runway.test.cjs
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native paired blocks
+        run: |
+          for block in ${{ matrix.blocks }}; do
+            IFS=: read -r rank seed cohort <<< "$block"
+            node simulation/twinleaf/2026-12/agent31-resource-runway-panel.cjs "$rank" "$seed" "$cohort" "artifacts/runway/$cohort-rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: runway-${{ matrix.group }}
+          path: |
+            artifacts/runway/**/runway-rows.json
+            artifacts/runway/diagnostic-*/**/*.trace.txt
+            artifacts/runway/diagnostic-*/**/*.trace.json.gz
+            artifacts/runway/diagnostic-*/**/*.game.json
+            artifacts/runway/**/*.error.txt
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: panel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: runway-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-resource-runway-report.cjs collected runway-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: runway-readout
+          path: runway-readout.json
+          retention-days: 30
