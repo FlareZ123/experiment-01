@@ -1,0 +1,1443 @@
+{
+  "schema": "agent37-direct-engine-readout-v1",
+  "expected": 112,
+  "workflowRunIds": [],
+  "dispatchedCommits": [],
+  "fresh": {
+    "labLean": {
+      "wins": 0,
+      "losses": 0,
+      "unresolved": 24,
+      "interventionGames": 0,
+      "searchGames": 0,
+      "evolutionGames": 0,
+      "doorGames": 0,
+      "interventions": 0
+    },
+    "leanHilda": {
+      "wins": 0,
+      "losses": 0,
+      "unresolved": 24,
+      "interventionGames": 0,
+      "searchGames": 0,
+      "evolutionGames": 0,
+      "doorGames": 0,
+      "interventions": 0
+    },
+    "leanMasterBall": {
+      "wins": 0,
+      "losses": 0,
+      "unresolved": 24,
+      "interventionGames": 0,
+      "searchGames": 0,
+      "evolutionGames": 0,
+      "doorGames": 0,
+      "interventions": 0
+    },
+    "leanHildaMaster": {
+      "wins": 0,
+      "losses": 0,
+      "unresolved": 24,
+      "interventionGames": 0,
+      "searchGames": 0,
+      "evolutionGames": 0,
+      "doorGames": 0,
+      "interventions": 0
+    }
+  },
+  "diagnostic": {
+    "labLean": {
+      "wins": 0,
+      "losses": 0,
+      "unresolved": 4,
+      "interventionGames": 0,
+      "searchGames": 0,
+      "evolutionGames": 0,
+      "doorGames": 0,
+      "interventions": 0
+    },
+    "leanHilda": {
+      "wins": 0,
+      "losses": 0,
+      "unresolved": 4,
+      "interventionGames": 0,
+      "searchGames": 0,
+      "evolutionGames": 0,
+      "doorGames": 0,
+      "interventions": 0
+    },
+    "leanMasterBall": {
+      "wins": 0,
+      "losses": 0,
+      "unresolved": 4,
+      "interventionGames": 0,
+      "searchGames": 0,
+      "evolutionGames": 0,
+      "doorGames": 0,
+      "interventions": 0
+    },
+    "leanHildaMaster": {
+      "wins": 0,
+      "losses": 0,
+      "unresolved": 4,
+      "interventionGames": 0,
+      "searchGames": 0,
+      "evolutionGames": 0,
+      "doorGames": 0,
+      "interventions": 0
+    }
+  },
+  "byRank": {
+    "1": {
+      "labLean": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanHilda": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanMasterBall": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanHildaMaster": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      }
+    },
+    "2": {
+      "labLean": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanHilda": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanMasterBall": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanHildaMaster": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      }
+    },
+    "6": {
+      "labLean": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanHilda": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanMasterBall": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanHildaMaster": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      }
+    },
+    "10": {
+      "labLean": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 4,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanHilda": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 4,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanMasterBall": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 4,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanHildaMaster": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 4,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      }
+    },
+    "15": {
+      "labLean": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanHilda": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanMasterBall": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanHildaMaster": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      }
+    },
+    "21": {
+      "labLean": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanHilda": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanMasterBall": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanHildaMaster": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      }
+    },
+    "24": {
+      "labLean": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanHilda": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanMasterBall": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanHildaMaster": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      }
+    },
+    "30": {
+      "labLean": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanHilda": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanMasterBall": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanHildaMaster": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      }
+    },
+    "31": {
+      "labLean": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanHilda": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanMasterBall": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanHildaMaster": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 2,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      }
+    },
+    "32": {
+      "labLean": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 4,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanHilda": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 4,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanMasterBall": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 4,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      },
+      "leanHildaMaster": {
+        "wins": 0,
+        "losses": 0,
+        "unresolved": 4,
+        "interventionGames": 0,
+        "searchGames": 0,
+        "evolutionGames": 0,
+        "doorGames": 0,
+        "interventions": 0
+      }
+    }
+  },
+  "paired": {
+    "leanHilda": {
+      "gain": 0,
+      "loss": 0,
+      "unresolved": 24
+    },
+    "leanMasterBall": {
+      "gain": 0,
+      "loss": 0,
+      "unresolved": 24
+    },
+    "leanHildaMaster": {
+      "gain": 0,
+      "loss": 0,
+      "unresolved": 24
+    }
+  },
+  "rows": [
+    {
+      "rank": 1,
+      "seed": 1831069535,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 1,
+      "seed": 1831069535,
+      "seat": 0,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 1,
+      "seed": 1831069535,
+      "seat": 0,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 1,
+      "seed": 1831069535,
+      "seat": 0,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 1,
+      "seed": 1831069535,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 1,
+      "seed": 1831069535,
+      "seat": 1,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 1,
+      "seed": 1831069535,
+      "seat": 1,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 1,
+      "seed": 1831069535,
+      "seat": 1,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 2,
+      "seed": 3464517242,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 2,
+      "seed": 3464517242,
+      "seat": 0,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 2,
+      "seed": 3464517242,
+      "seat": 0,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 2,
+      "seed": 3464517242,
+      "seat": 0,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 2,
+      "seed": 3464517242,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 2,
+      "seed": 3464517242,
+      "seat": 1,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 2,
+      "seed": 3464517242,
+      "seat": 1,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 2,
+      "seed": 3464517242,
+      "seat": 1,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 6,
+      "seed": 2978312073,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 6,
+      "seed": 2978312073,
+      "seat": 0,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 6,
+      "seed": 2978312073,
+      "seat": 0,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 6,
+      "seed": 2978312073,
+      "seat": 0,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 6,
+      "seed": 2978312073,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 6,
+      "seed": 2978312073,
+      "seat": 1,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 6,
+      "seed": 2978312073,
+      "seat": 1,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 6,
+      "seed": 2978312073,
+      "seat": 1,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1057979033,
+      "diagnostic": true,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1057979033,
+      "diagnostic": true,
+      "seat": 0,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1057979033,
+      "diagnostic": true,
+      "seat": 0,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1057979033,
+      "diagnostic": true,
+      "seat": 0,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1057979033,
+      "diagnostic": true,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1057979033,
+      "diagnostic": true,
+      "seat": 1,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1057979033,
+      "diagnostic": true,
+      "seat": 1,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1057979033,
+      "diagnostic": true,
+      "seat": 1,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1178168215,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1178168215,
+      "seat": 0,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1178168215,
+      "seat": 0,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1178168215,
+      "seat": 0,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1178168215,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1178168215,
+      "seat": 1,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1178168215,
+      "seat": 1,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1178168215,
+      "seat": 1,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1231340873,
+      "diagnostic": true,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1231340873,
+      "diagnostic": true,
+      "seat": 0,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1231340873,
+      "diagnostic": true,
+      "seat": 0,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1231340873,
+      "diagnostic": true,
+      "seat": 0,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1231340873,
+      "diagnostic": true,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1231340873,
+      "diagnostic": true,
+      "seat": 1,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1231340873,
+      "diagnostic": true,
+      "seat": 1,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1231340873,
+      "diagnostic": true,
+      "seat": 1,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1983445643,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1983445643,
+      "seat": 0,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1983445643,
+      "seat": 0,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1983445643,
+      "seat": 0,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1983445643,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1983445643,
+      "seat": 1,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1983445643,
+      "seat": 1,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 10,
+      "seed": 1983445643,
+      "seat": 1,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 15,
+      "seed": 3064728391,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 15,
+      "seed": 3064728391,
+      "seat": 0,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 15,
+      "seed": 3064728391,
+      "seat": 0,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 15,
+      "seed": 3064728391,
+      "seat": 0,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 15,
+      "seed": 3064728391,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 15,
+      "seed": 3064728391,
+      "seat": 1,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 15,
+      "seed": 3064728391,
+      "seat": 1,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 15,
+      "seed": 3064728391,
+      "seat": 1,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 21,
+      "seed": 2241533748,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 21,
+      "seed": 2241533748,
+      "seat": 0,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 21,
+      "seed": 2241533748,
+      "seat": 0,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 21,
+      "seed": 2241533748,
+      "seat": 0,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 21,
+      "seed": 2241533748,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 21,
+      "seed": 2241533748,
+      "seat": 1,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 21,
+      "seed": 2241533748,
+      "seat": 1,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 21,
+      "seed": 2241533748,
+      "seat": 1,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 24,
+      "seed": 4161254419,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 24,
+      "seed": 4161254419,
+      "seat": 0,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 24,
+      "seed": 4161254419,
+      "seat": 0,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 24,
+      "seed": 4161254419,
+      "seat": 0,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 24,
+      "seed": 4161254419,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 24,
+      "seed": 4161254419,
+      "seat": 1,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 24,
+      "seed": 4161254419,
+      "seat": 1,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 24,
+      "seed": 4161254419,
+      "seat": 1,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 30,
+      "seed": 4254053653,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 30,
+      "seed": 4254053653,
+      "seat": 0,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 30,
+      "seed": 4254053653,
+      "seat": 0,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 30,
+      "seed": 4254053653,
+      "seat": 0,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 30,
+      "seed": 4254053653,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 30,
+      "seed": 4254053653,
+      "seat": 1,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 30,
+      "seed": 4254053653,
+      "seat": 1,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 30,
+      "seed": 4254053653,
+      "seat": 1,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 31,
+      "seed": 4262058907,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 31,
+      "seed": 4262058907,
+      "seat": 0,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 31,
+      "seed": 4262058907,
+      "seat": 0,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 31,
+      "seed": 4262058907,
+      "seat": 0,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 31,
+      "seed": 4262058907,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 31,
+      "seed": 4262058907,
+      "seat": 1,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 31,
+      "seed": 4262058907,
+      "seat": 1,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 31,
+      "seed": 4262058907,
+      "seat": 1,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 32,
+      "seed": 2370284251,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 32,
+      "seed": 2370284251,
+      "seat": 0,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 32,
+      "seed": 2370284251,
+      "seat": 0,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 32,
+      "seed": 2370284251,
+      "seat": 0,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 32,
+      "seed": 2370284251,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 32,
+      "seed": 2370284251,
+      "seat": 1,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 32,
+      "seed": 2370284251,
+      "seat": 1,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 32,
+      "seed": 2370284251,
+      "seat": 1,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 32,
+      "seed": 2513297611,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 32,
+      "seed": 2513297611,
+      "seat": 0,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 32,
+      "seed": 2513297611,
+      "seat": 0,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 32,
+      "seed": 2513297611,
+      "seat": 0,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 32,
+      "seed": 2513297611,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 32,
+      "seed": 2513297611,
+      "seat": 1,
+      "arm": "leanHilda",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 32,
+      "seed": 2513297611,
+      "seat": 1,
+      "arm": "leanHildaMaster",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    },
+    {
+      "rank": 32,
+      "seed": 2513297611,
+      "seat": 1,
+      "arm": "leanMasterBall",
+      "status": "unresolved",
+      "endReason": "missing-artifact"
+    }
+  ]
+}
