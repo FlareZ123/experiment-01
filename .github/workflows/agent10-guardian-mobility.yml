@@ -1,4 +1,4 @@
-name: Agent10 Guardian Blossom Tail recovery
+name: Agent10 Guardian Blossom Tail recovery (exact reference)
 on:
   workflow_dispatch:
   push:

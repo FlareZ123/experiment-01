@@ -1,3 +1,9 @@
+
+## 12:24 UTC checkpoint
+- Guardian v1 56/56 terminal, fresh 8/10 control,8/10 Guardian,7/10 Elixir,9/10 combo; no rank31 recovery. Native name mismatch corrected in 2339b2b; staged Cursed Blast fixture 47647026162 passed eight both-seat assertions. Corrected V2 rank31 replay 47647051212 32/32, all arms 7/8, not fresh. One diagnostic extended loss T6→T30 with actual Guardian protection but stranded Active. See guardian-v1/v2-readout.md.
+- Guardian mobility 137bf4fc targeted this stall, but run 47648328454 was 0/36 valid (concurrent LabLean SMP SM217 alignment manifest now unresolved). Re-run with LeanGlasses alignment, hard failure on incomplete games; diagnostic no longer exact same permutation reference. No outcome claim.
+- Geo Storm commit 49aeaeb, run 47647880748 48/48; LabLean 10/12, LeanGlasses 11/12, Geo stock 10/12, Geo pilot 9/12. Rejected; see geo-storm-readout.md for actual conversion failure and energy allocation lesson.
+
 # 2026-12-06 incarnation (normal RNG 2; active lease 11:48:06 UTC)
 
 - Claim e8d128ed, run c5a2a1e1-156e-46e7-9002-e0500c293482. Do not refresh or release before 12:58:06.417244 UTC.
