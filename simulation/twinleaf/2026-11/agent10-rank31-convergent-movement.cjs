@@ -8,8 +8,8 @@ function convergentMovementPlan(targets,{limit=2,blastBudget=0,ownPrizes=6,oppon
  const ready=new Set(canBlast?targets.filter(t=>t.hp>0&&t.hp<=blastBudget&&favorable(t)).map(t=>t.key):[]);
  const plans=[];
  for(const t of targets){
-  if(t.hp<=0)continue;
-  const donors=targets.filter(d=>d.key!==t.key&&d.damage>=10&&!ready.has(d.key));
+  if(t.hp<=0||t.protected)continue;
+  const donors=targets.filter(d=>d.key!==t.key&&d.damage>=10&&!d.protected&&!ready.has(d.key));
   const total=donors.reduce((sum,d)=>sum+d.damage,0);
   const ko=total>=t.hp;
   const deficit=t.hp-blastBudget;

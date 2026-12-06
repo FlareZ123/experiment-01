@@ -74,7 +74,7 @@ function installRank31Recovery(ai,seat){
     failed.add(goal.item+'|'+goal.target);
    }
   }
-  if(pending.kind==='bomb'&&q instanceof ChoosePokemonPrompt){
+  if(pending?.kind==='bomb'&&q instanceof ChoosePokemonPrompt){
    const t=pending.target===-1?o.active:o.bench[pending.target];pending=null;
    if(t&&q.validate([t],s)){audit.push({turn:s.turn,kind:'v4-bomb-result',target:full(t),hp:hp(t)});return new ResolvePromptAction(q.id,[t]);}
   }

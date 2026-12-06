@@ -1,0 +1,44 @@
+name: Agent10 native source V5 effect-safe movement
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent10-rank31-v5-native.yml'
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - seed: 2083760599
+            cohort: diagnostic
+          - seed: 1648369994
+            cohort: diagnostic
+          - seed: 2871036249
+            cohort: fresh
+          - seed: 1742306751
+            cohort: fresh
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/agent10-rank31-effect-guard.test.cjs tests/agent10-rank31-convergent-movement.test.cjs
+      - run: node simulation/twinleaf/2026-11/agent10-rank31-v5-panel.cjs ${{ matrix.seed }} ${{ matrix.cohort }} artifacts/rank31-v5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rank31-v5-${{ matrix.seed }}
+          path: artifacts/rank31-v5
+          retention-days: 7

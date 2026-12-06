@@ -60,7 +60,7 @@ function movementPlan(targets,{limit=2,blastBudget=0,ownPrizes=6,opponentPrizes=
  }
  return plans.sort((a,b)=>Number(b.ko)-Number(a.ko)||b.prizes-a.prizes||a.remaining-b.remaining||b.donorDamage-a.donorDamage)[0]??null;
 }
-function installRank31PilotV2(ai,seat,{convergent=false}={}){
+function installRank31PilotV2(ai,seat,{convergent=false,effectGuard=false}={}){
  const audit=installRank31Pilot(ai,seat,'lock-bomb');
  const native=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
  const {PlayCardAction,PlayerType,SlotType}=native('game/store/actions/play-card-action');
@@ -75,6 +75,7 @@ function installRank31PilotV2(ai,seat,{convergent=false}={}){
  const {PokemonCard}=native('game/store/card/pokemon-card');
  const {Stage,CardTag}=native('game/store/card/card-types');
  const id=seat===0?101:202,old=ai.decodeNextAction.bind(ai);
+ const {toolCards}=require('./agent48-control-mobility.cjs');
  const board={player:PlayerType.ANY,slot:SlotType.BOARD,index:0};
  const slot=(p,x,side=PlayerType.BOTTOM_PLAYER)=>x===p.active?{player:side,slot:SlotType.ACTIVE,index:0}:{player:side,slot:SlotType.BENCH,index:p.bench.indexOf(x)};
  const eligible=c=>c instanceof PokemonCard&&!c.hasTag(CardTag.POKEMON_GX)&&!c.hasTag(CardTag.POKEMON_EX);
@@ -85,7 +86,7 @@ function installRank31PilotV2(ai,seat,{convergent=false}={}){
  const energy=(s,x)=>cards(x?.energies).filter(c=>basicP(c)||(tele(c)&&stadium(s)!=='Temple of Sinnoh')).length;
  const present=(p,n)=>rows(p).some(x=>full(x)===n);
  const reserve=(p,n)=>rows(p).filter(x=>full(x)===n).length;
- let pending=null,turn=-1,treeTried=false,spoonsTried=false;
+ let pending=null,turn=-1,treeTried=false,spoonsTried=false,attemptedMoves=new Set();
  function emit(s,a,why,extra={},next=null){
   try{if(ai.isValidAction(s,a)===true){pending=next;audit.push({turn:s.turn,kind:'v2-'+why,...extra});return a;}}catch{}
  }
@@ -167,7 +168,7 @@ function installRank31PilotV2(ai,seat,{convergent=false}={}){
   const p=s.players.find(x=>x.id===id),o=s.players.find(x=>x.id!==id);if(!p||!o)return old(s);
   const q=s.prompts.find(x=>x.playerId===id&&x.result===undefined);if(q)return resolve(s,p,o,q)||old(s);
   if(s.prompts.some(x=>x.result===undefined)||s.phase!==GamePhase.PLAYER_TURN||s.players[s.activePlayer]?.id!==id)return old(s);
-  if(turn!==s.turn){turn=s.turn;treeTried=false;spoonsTried=false;}
+  if(turn!==s.turn){turn=s.turn;treeTried=false;spoonsTried=false;attemptedMoves=new Set();}
   pending=null;
   const h=cards(p.hand),f=rows(p),op=rows(o),active=full(p.active),early=s.turn<=6;
   const oppMax=op.some(x=>/VMAX|VSTAR/.test(full(x)));
@@ -232,15 +233,17 @@ function installRank31PilotV2(ai,seat,{convergent=false}={}){
     treeTried=true;const a=emit(s,new UseStadiumAction(id),'use-tree',{}, {kind:'tree'});if(a)return a;
    }
   }
-  const targets=op.map((x,key)=>({key,hp:hp(x),damage:x.damage??0,prizes:prizes(pk(x))}));
+  const targets=op.map((x,key)=>({key,hp:hp(x),damage:x.damage??0,prizes:prizes(pk(x)),...(effectGuard?{protected:toolCards(x).some(c=>c.name==='Stealthy Hood')}: {})}));
   const blastBudget=o.getPrizeLeft()>1&&f.length>1?Math.max(0,...p.bench.map(x=>full(x)===DN?130:full(x)===DC?50:0)):0;
   for(const x of f.filter(x=>full(x)===SH||full(x)===RA)){
    if(full(x)===RA&&spoonsTried)continue;
    const plan=(convergent?require('./agent10-rank31-convergent-movement.cjs').convergentMovementPlan:movementPlan)(targets,{limit:full(x)===RA?2:1,blastBudget,ownPrizes:p.getPrizeLeft(),opponentPrizes:o.getPrizeLeft()});
    if(!plan)continue;
+   const fingerprint=JSON.stringify([full(x),targets,plan]);
+   if(effectGuard&&attemptedMoves.has(fingerprint)){audit.push({turn:s.turn,kind:'v5-no-progress-stop',from:plan.from,to:plan.to});continue;}
    const ability=full(x)===RA?'Painful Spoons':'Sinister Hand';
    if(full(x)===RA)spoonsTried=true;
-   const a=emit(s,new UseAbilityAction(id,ability,slot(p,x)),'concentrate-counters',{ability,...plan},{kind:'move',plan});if(a)return a;
+   const a=emit(s,new UseAbilityAction(id,ability,slot(p,x)),'concentrate-counters',{ability,...plan},{kind:'move',plan});if(a){if(effectGuard)attemptedMoves.add(fingerprint);return a;}
   }
   return old(s);
  };
