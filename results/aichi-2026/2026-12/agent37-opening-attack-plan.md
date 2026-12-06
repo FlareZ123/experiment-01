@@ -1,0 +1,3 @@
+# Free acceleration / wide setup attack
+
+Two fixed LabLean variants, each replacing T&D-GX with Smoochum SSP75 or Sigilyph SIT75. Paper Smoochum Delightful Kiss attaches up to 2 Basic Psychic to one benched Pokémon for zero Energy; native calls it Happy Kiss and allows splitting, so the actor's deck-source AttachEnergyPrompt is constrained to one target. Sigilyph Warning benches up to five Basics against an Active Pokémon V; prioritize two Shadow Rider V, Clefairy, Latias rather than fill blindly. First going-second turn only, don't displace funded Shadow Mist/Rondo. Native tests exercise both seats. Preregistered 60 cells: 2 known loss diagnostic blocks and 8 new hard blocks, 3 arms and both seats. Developmental outcome only.
