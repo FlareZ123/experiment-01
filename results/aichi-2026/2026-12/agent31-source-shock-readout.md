@@ -14,20 +14,20 @@
 
 ## Per-rank candidate outcomes
 
-| Rank | Source policy | Candidate bundle | Wins | Losses | Unresolved / other | Trace complete |
+| Rank | Source policy | Candidate bundle | Wins | Losses | Unresolved / other | Public attack events |
 |---:|---|---|---:|---:|---:|---:|
-| 10 | regidrago-v6 | LabLean Shadow Rider | 2 | 2 | 0 | 4/4 |
-| 10 | regidrago-v6 | Compact Espathra Shadow Rider | 2 | 2 | 0 | 4/4 |
-| 10 | regidrago-v6 | Direct Fang V16E | 1 | 3 | 0 | 4/4 |
-| 29 | thorns-v4 | LabLean Shadow Rider | 4 | 0 | 0 | 4/4 |
-| 29 | thorns-v4 | Compact Espathra Shadow Rider | 3 | 1 | 0 | 4/4 |
-| 29 | thorns-v4 | Direct Fang V16E | 4 | 0 | 0 | 4/4 |
-| 30 | rank30-engine2 | LabLean Shadow Rider | 3 | 1 | 0 | 4/4 |
-| 30 | rank30-engine2 | Compact Espathra Shadow Rider | 2 | 2 | 0 | 4/4 |
-| 30 | rank30-engine2 | Direct Fang V16E | 4 | 0 | 0 | 4/4 |
-| 31 | rank31-lock-bomb-v5 | LabLean Shadow Rider | 4 | 0 | 0 | 4/4 |
-| 31 | rank31-lock-bomb-v5 | Compact Espathra Shadow Rider | 4 | 0 | 0 | 4/4 |
-| 31 | rank31-lock-bomb-v5 | Direct Fang V16E | 4 | 0 | 0 | 4/4 |
+| 10 | regidrago-v6 | LabLean Shadow Rider | 2 | 2 | 0 | 30 |
+| 10 | regidrago-v6 | Compact Espathra Shadow Rider | 2 | 2 | 0 | 37 |
+| 10 | regidrago-v6 | Direct Fang V16E | 1 | 3 | 0 | 46 |
+| 29 | thorns-v4 | LabLean Shadow Rider | 4 | 0 | 0 | 59 |
+| 29 | thorns-v4 | Compact Espathra Shadow Rider | 3 | 1 | 0 | 43 |
+| 29 | thorns-v4 | Direct Fang V16E | 4 | 0 | 0 | 22 |
+| 30 | rank30-engine2 | LabLean Shadow Rider | 3 | 1 | 0 | 28 |
+| 30 | rank30-engine2 | Compact Espathra Shadow Rider | 2 | 2 | 0 | 39 |
+| 30 | rank30-engine2 | Direct Fang V16E | 4 | 0 | 0 | 23 |
+| 31 | rank31-lock-bomb-v5 | LabLean Shadow Rider | 4 | 0 | 0 | 28 |
+| 31 | rank31-lock-bomb-v5 | Compact Espathra Shadow Rider | 4 | 0 | 0 | 34 |
+| 31 | rank31-lock-bomb-v5 | Direct Fang V16E | 4 | 0 | 0 | 36 |
 
 ## Matched candidate discordances
 
