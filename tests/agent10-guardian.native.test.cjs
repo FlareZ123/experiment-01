@@ -27,8 +27,8 @@ function stage(seat,config){
  }
  source.active.cards.push(card('Chimecho CIN'));
  source.bench[0].cards.push(card('Duskull PRE'),card('Dusclops PRE'),card('Dusknoir PRE'));
- candidate.active.cards.push(card(config.self?'Enamorus V LOR':'Shadow Rider Calyrex V CRE'));
- if(config.guardian&&!config.self)candidate.bench[0].cards.push(card('Enamorus V LOR'));
+ candidate.active.cards.push(card(config.self?'Enamorus V LOR 82':'Shadow Rider Calyrex V CRE'));
+ if(config.guardian&&!config.self)candidate.bench[0].cards.push(card('Enamorus V LOR 82'));
  else candidate.bench[0].cards.push(card('Shadow Rider Calyrex V CRE'));
  if(config.funded){
   const e=card('Psychic Energy SVE');

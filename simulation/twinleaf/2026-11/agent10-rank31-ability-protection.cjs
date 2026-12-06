@@ -2,10 +2,11 @@
 // Exact rank31 source scope: public board, candidate Psychic basics only.
 // Guardian is inactive under Silent Lab/Path to the Peak. Enamorus itself
 // never receives Guardian protection; Stealthy Hood is independent.
+const isGuardian=n=>/^Enamorus V LOR(?: 82)?$/.test(n);
 function protection(rows,stadium=''){
- const guardian=stadium!=='Silent Lab'&&stadium!=='Path to the Peak'&&rows.some(r=>r.name==='Enamorus V LOR');
+ const guardian=stadium!=='Silent Lab'&&stadium!=='Path to the Peak'&&rows.some(r=>isGuardian(r.name));
  const tools=stadium!=='Jamming Tower';
- return rows.map(r=>Boolean((tools&&r.hood)||(guardian&&r.psychic&&r.name!=='Enamorus V LOR')));
+ return rows.map(r=>Boolean((tools&&r.hood)||(guardian&&r.psychic&&!isGuardian(r.name))));
 }
 const name=c=>c?.fullName??c?.name??'';
 function nativeProtection(rows,stadium){

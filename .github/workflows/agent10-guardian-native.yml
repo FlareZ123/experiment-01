@@ -1,4 +1,4 @@
-name: Agent10 Guardian of Love protection factorial
+name: Agent10 Guardian of Love protection factorial v2
 on:
   workflow_dispatch:
   push:
@@ -24,18 +24,9 @@ jobs:
             cohort: diagnostic
           - rank: 31
             seed: 3414051083
-            cohort: fresh
+            cohort: replay
           - rank: 31
             seed: 2194738621
-            cohort: fresh
-          - rank: 10
-            seed: 1962145809
-            cohort: fresh
-          - rank: 30
-            seed: 3349487001
-            cohort: fresh
-          - rank: 29
-            seed: 1496253894
             cohort: fresh
     steps:
       - uses: actions/checkout@v4

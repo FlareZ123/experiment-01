@@ -11,13 +11,14 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
+      - run: git submodule update --init --depth=1 vendor/twinleaf
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
       - name: Build pinned Twinleaf
         working-directory: vendor/twinleaf/ptcg-server
-        run: npm ci && npm run compile
+        run: npm ci --no-audit --no-fund && npm run compile
       - name: Native ability and sacrifice assertions
         run: node --test tests/agent10-guardian.native.test.cjs
