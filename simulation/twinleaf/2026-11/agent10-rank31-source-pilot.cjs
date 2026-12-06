@@ -24,7 +24,7 @@ function setupOrder(hand,basic=isBasic){
 }
 function bombPlan({ownPrizes,oppPrizes,budget,targets}){
  if(oppPrizes<=1)return null;
- return targets.filter(t=>t.hp>0&&t.hp<=budget&&(t.prizes>=2||t.prizes>=ownPrizes))
+ return targets.filter(t=>!t.protected&&t.hp>0&&t.hp<=budget&&(t.prizes>=2||t.prizes>=ownPrizes))
  .sort((a,b)=>b.prizes-a.prizes||a.hp-b.hp)[0]||null;
 }
 function withRank31Paper(fn){
@@ -46,7 +46,7 @@ function withRank31Paper(fn){
  try{return withRoxieTrainerDiscardType(()=>withPaperRoxiePayment(fn));}
  finally{ChooseCardsPrompt.prototype.validate=old;}
 }
-function installRank31Pilot(ai,seat,mode){
+function installRank31Pilot(ai,seat,mode,{abilityGuard=false}={}){
  const audit=[];
  const {PlayCardAction,PlayerType,SlotType}=load('game/store/actions/play-card-action');
  const {AttackAction,UseAbilityAction,RetreatAction}=load('game/store/actions/game-actions');
@@ -150,7 +150,8 @@ function installRank31Pilot(ai,seat,mode){
   for(const x of p.bench.filter(x=>pokemon(x))){
    const n=name(pokemon(x)),budget=n==='Dusknoir PRE'?130:n==='Dusclops PRE'?50:0;
    if(!budget||f.length<=1)continue;
-   const targets=op.map(t=>({x:t,hp:hp(t),prizes:prizes(pokemon(t))}));
+   const protection=abilityGuard?require('./agent10-rank31-ability-protection.cjs').nativeProtection(op,load('game/store/state-utils').StateUtils.getStadiumCard(state)?.name??''):[];
+    const targets=op.map((t,i)=>({x:t,hp:hp(t),prizes:prizes(pokemon(t)),protected:protection[i]===true}));
    const t=bombPlan({ownPrizes:p.getPrizeLeft(),oppPrizes:o.getPrizeLeft(),budget,targets});
    if(t){const a=root(state,new UseAbilityAction(p.id,'Cursed Blast',slot(p,x)),'blast',{source:n,target:name(pokemon(t.x)),hp:t.hp,prizes:t.prizes},{kind:'bomb',target:t.x});if(a)return a;}
   }

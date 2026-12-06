@@ -2,10 +2,10 @@
 // A damage counter is 10 HP. Protect an already affordable Cursed Blast
 // recipient instead of redistributing its damage to prime another recipient.
 // No hidden opponent cards, no seed-dependent choice.
-function convergentMovementPlan(targets,{limit=2,blastBudget=0,ownPrizes=6,opponentPrizes=6}={}){
+function convergentMovementPlan(targets,{limit=2,blastBudget=0,ownPrizes=6,opponentPrizes=6,excludeProtectedReady=false}={}){
  const canBlast=opponentPrizes>1&&blastBudget>0;
  const favorable=t=>t.prizes>=2||t.prizes>=ownPrizes;
- const ready=new Set(canBlast?targets.filter(t=>t.hp>0&&t.hp<=blastBudget&&favorable(t)).map(t=>t.key):[]);
+ const ready=new Set(canBlast?targets.filter(t=>(!excludeProtectedReady||!t.protected)&&t.hp>0&&t.hp<=blastBudget&&favorable(t)).map(t=>t.key):[]);
  const plans=[];
  for(const t of targets){
   if(t.hp<=0||t.protected)continue;

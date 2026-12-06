@@ -60,8 +60,8 @@ function movementPlan(targets,{limit=2,blastBudget=0,ownPrizes=6,opponentPrizes=
  }
  return plans.sort((a,b)=>Number(b.ko)-Number(a.ko)||b.prizes-a.prizes||a.remaining-b.remaining||b.donorDamage-a.donorDamage)[0]??null;
 }
-function installRank31PilotV2(ai,seat,{convergent=false,effectGuard=false}={}){
- const audit=installRank31Pilot(ai,seat,'lock-bomb');
+function installRank31PilotV2(ai,seat,{convergent=false,effectGuard=false,abilityGuard=false}={}){
+ const audit=installRank31Pilot(ai,seat,'lock-bomb',{abilityGuard});
  const native=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
  const {PlayCardAction,PlayerType,SlotType}=native('game/store/actions/play-card-action');
  const {AttackAction,RetreatAction,UseAbilityAction,UseStadiumAction}=native('game/store/actions/game-actions');
@@ -233,11 +233,12 @@ function installRank31PilotV2(ai,seat,{convergent=false,effectGuard=false}={}){
     treeTried=true;const a=emit(s,new UseStadiumAction(id),'use-tree',{}, {kind:'tree'});if(a)return a;
    }
   }
-  const targets=op.map((x,key)=>({key,hp:hp(x),damage:x.damage??0,prizes:prizes(pk(x)),...(effectGuard?{protected:toolCards(x).some(c=>c.name==='Stealthy Hood')}: {})}));
+  const protectedRows=abilityGuard?require('./agent10-rank31-ability-protection.cjs').nativeProtection(op,stadium(s)):[];
+  const targets=op.map((x,key)=>({key,hp:hp(x),damage:x.damage??0,prizes:prizes(pk(x)),...(effectGuard?{protected:abilityGuard?protectedRows[key]:toolCards(x).some(c=>c.name==='Stealthy Hood')}: {})}));
   const blastBudget=o.getPrizeLeft()>1&&f.length>1?Math.max(0,...p.bench.map(x=>full(x)===DN?130:full(x)===DC?50:0)):0;
   for(const x of f.filter(x=>full(x)===SH||full(x)===RA)){
    if(full(x)===RA&&spoonsTried)continue;
-   const plan=(convergent?require('./agent10-rank31-convergent-movement.cjs').convergentMovementPlan:movementPlan)(targets,{limit:full(x)===RA?2:1,blastBudget,ownPrizes:p.getPrizeLeft(),opponentPrizes:o.getPrizeLeft()});
+   const plan=(convergent?require('./agent10-rank31-convergent-movement.cjs').convergentMovementPlan:movementPlan)(targets,{limit:full(x)===RA?2:1,blastBudget,ownPrizes:p.getPrizeLeft(),opponentPrizes:o.getPrizeLeft(),excludeProtectedReady:abilityGuard});
    if(!plan)continue;
    const fingerprint=JSON.stringify([full(x),targets,plan]);
    if(effectGuard&&attemptedMoves.has(fingerprint)){audit.push({turn:s.turn,kind:'v5-no-progress-stop',from:plan.from,to:plan.to});continue;}

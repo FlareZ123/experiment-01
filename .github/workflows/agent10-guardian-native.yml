@@ -1,0 +1,57 @@
+name: Agent10 Guardian of Love protection factorial
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent10-guardian-native.yml'
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - rank: 31
+            seed: 1648369994
+            cohort: diagnostic
+          - rank: 31
+            seed: 2083760599
+            cohort: diagnostic
+          - rank: 31
+            seed: 3414051083
+            cohort: fresh
+          - rank: 31
+            seed: 2194738621
+            cohort: fresh
+          - rank: 10
+            seed: 1962145809
+            cohort: fresh
+          - rank: 30
+            seed: 3349487001
+            cohort: fresh
+          - rank: 29
+            seed: 1496253894
+            cohort: fresh
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/agent10-rank31-ability-protection.test.cjs tests/agent10-rank31-source-pilot.test.cjs tests/agent10-rank31-convergent-movement.test.cjs tests/agent10-rank31-effect-guard.test.cjs
+      - run: node simulation/twinleaf/2026-11/agent10-guardian-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} ${{ matrix.cohort }} artifacts/guardian
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: guardian-${{ matrix.rank }}-${{ matrix.seed }}
+          path: artifacts/guardian
+          retention-days: 7
