@@ -1,0 +1,88 @@
+name: Agent17 Jellicent paired native
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent17-jelly-lock.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - rank: 10
+            seed1: 1954823071
+            seed2: 3027613457
+          - rank: 32
+            seed1: 366503601
+            seed2: 1575939103
+          - rank: 30
+            seed1: 947367121
+            seed2: 3372509641
+          - rank: 29
+            seed1: 1711005923
+            seed2: 691037293
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/2026-12/agent17-jelly-lock.test.cjs
+      - run: npm ci --no-audit --no-fund && npm run compile
+        working-directory: vendor/twinleaf/ptcg-server
+      - name: First block
+        run: node simulation/twinleaf/2026-12/agent17-jelly-lock-panel.cjs ${{ matrix.rank }} ${{ matrix.seed1 }}
+      - name: Second block
+        if: always()
+        run: node simulation/twinleaf/2026-12/agent17-jelly-lock-panel.cjs ${{ matrix.rank }} ${{ matrix.seed2 }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jelly-rank-${{ matrix.rank }}
+          path: artifacts/jelly/${{ matrix.rank }}/*/summary.json
+          if-no-files-found: warn
+  publish:
+    if: always()
+    needs: panel
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: jelly-rank-*
+          path: collected
+          merge-multiple: false
+      - name: Build durable paired report
+        run: node simulation/twinleaf/2026-12/agent17-jelly-lock-report.cjs collected
+      - name: Publish only safe readout while originating lease is current
+        if: always()
+        run: |
+          set -euo pipefail
+          test -f results/aichi-2026/2026-12/agent17-jelly-lock-readout.json
+          node -e "const l=require('./agents/agent17/.lease.json');if(l.run_id!=='agent17-chat-2026-12-06T12:17:57.044Z-normal6'||Date.now()-Date.parse(l.claimed_at)>=4200000)process.exit(1);const s=require('./results/aichi-2026/2026-12/agent17-jelly-lock-readout.json');if(s.rows.some(x=>x.fullStateTraceCapturedAtRuntime!==false))process.exit(2);"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/aichi-2026/2026-12/agent17-jelly-lock-readout.json results/aichi-2026/2026-12/agent17-jelly-lock-readout.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Agent17: publish Jellicent paired native readout"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+          node -e "const l=require('./agents/agent17/.lease.json');if(l.run_id!=='agent17-chat-2026-12-06T12:17:57.044Z-normal6'||Date.now()-Date.parse(l.claimed_at)>=4200000)process.exit(1)"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1

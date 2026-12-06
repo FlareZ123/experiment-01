@@ -1,0 +1,8 @@
+'use strict';const {test}=require('node:test'),assert=require('node:assert/strict');
+const {openingPlan,powerPress}=require('../../simulation/twinleaf/2026-12/agent17-jelly-lock.cjs');
+const b={active:false,benched:false,funded:false,hand:{F:1,E:1},stock:{},target:true,manual:true,items:true,slots:2,freePivot:true};
+const kinds=x=>openingPlan({...b,...x})?.steps.map(z=>z.kind)??null;
+for(const [n,x,w] of [
+ ['held direct route',{},['bench','energy','retreat','attack']],['active funded',{active:true,funded:true,manual:false,hand:{}},['attack']],['active manual',{active:true,hand:{E:1}},['energy','attack']],['bench funded',{benched:true,funded:true,hand:{}},['retreat','attack']],['fog search',{hand:{S:1,E:1},stock:{F:1}},['fog','bench','energy','retreat','attack']],['two fog required',{hand:{S:2},stock:{F:1,E:1}},['fog','fog','bench','energy','retreat','attack']],['one fog insufficient',{hand:{S:1},stock:{F:1,E:1}},null],['prized or unavailable',{hand:{S:1,E:1},stock:{}},null],['locked item',{hand:{S:1,E:1},stock:{F:1},items:false},null],['manual used',{manual:false},null],['no bench slot',{slots:0},null],['no retreat',{freePivot:false},null],['float pivot',{freePivot:false,canFloat:true,hand:{F:1,E:1,R:1}},['bench','float','energy','retreat','attack']],['Latias pivot',{freePivot:false,canLatias:true,hand:{F:1,E:1,L:1}},['bench','bench','energy','retreat','attack']],['Latias needs second bench slot',{freePivot:false,canLatias:true,hand:{F:1,E:1,L:1},slots:1},null],['no target',{target:false},null],['attack blocked',{blocked:true},null]
+])test(n,()=>assert.deepEqual(kinds(x),w));
+for(const [n,v,w] of [[0,true,0],[1,true,80],[2,true,80],[3,true,160],[2,false,80],[3,false,80],[4,false,160]])test('press '+n+'/'+v,()=>assert.equal(powerPress(n,v),w));
