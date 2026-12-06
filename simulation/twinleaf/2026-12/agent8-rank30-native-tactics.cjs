@@ -22,15 +22,28 @@ function prizeValue(n,t=[]){
  if(t.some(x=>['Mega ex','Tag Team','VMAX','V-UNION'].includes(x))||/^Mega .* ex$| VMAX$| V-UNION$| & .*?-GX$/.test(n))return 3;
  return / ex$| V$| VSTAR$|-GX$|-EX$/.test(n)?2:1;
 }
+// Last declared attack is maintained by the shared history/pass correction.
+// Deliberately limit to exact printings and understood non-GX payloads.
+const copyPayloads={
+ 'Mimikyu PAL':'Ghost Eye',
+ "Lillie's Clefairy ex JTG":'Full Moon Rondo',
+ 'Shadow Rider Calyrex VMAX CRE':'Max Geist',
+ 'Latias ex SSP':'Eon Blade',
+ 'Trevenant & Dusknoir-GX SMP':'Night Watch'
+};
+function publicCopycat(last){
+ const card=last?.sourceCard?.fullName,attack=last?.attack?.name;
+ return !last?.attack?.gxAttack&&copyPayloads[card]===attack&&typeof attack==='string'?attack:null;
+}
 function sourceCost(n,stadium,psychic){
- const cost=n===CLEF||n===LELE?2:n===LATIAS?3:n==='Minior'||n==='Unown'?1:null;
+ const cost=n===CLEF||n===LELE||n==='Mimikyu'?2:n===LATIAS?3:n==='Minior'||n==='Unown'?1:null;
  if(cost===null)return null;
- const colored=n===CLEF?1:n===LATIAS?2:0;
+ const colored=n===CLEF||n==='Mimikyu'?1:n===LATIAS?2:0;
  const colorless=cost-colored+(stadium==='Wondrous Labyrinth ◇'||stadium==='Wondrous Labyrinth Prism Star'?1:0)+(stadium==='Pokémon League Headquarters'?1:0)-(stadium==='Dimension Valley'&&psychic?1:0);
  return {colored,total:colored+Math.max(0,colorless)};
 }
 function ready(row,stadium,added=[]){
- const c=sourceCost(row.name,stadium,row.psychic);if(!c||row.attackLocked)return false;
+ const c=sourceCost(row.name==='Mimikyu'&&!row.copycatEnabled?'unrecognized-mimikyu':row.name,stadium,row.psychic);if(!c||row.attackLocked)return false;
  const es=[...row.energy,...added];return es.length>=c.total&&es.filter(n=>isPsychic(n,stadium)).length>=c.colored;
 }
 function damage(attacker,target,ctx,{added=[],extraBench=0}={}){
@@ -41,7 +54,20 @@ function damage(attacker,target,ctx,{added=[],extraBench=0}={}){
  else if(attacker.name===LATIAS){attack='Eon Blade';base=200;}
  else if(attacker.name==='Minior'){attack='Gravitational Tackle';if(!Number.isFinite(target.retreat))return null;base=20*target.retreat;}
  else if(attacker.name==='Unown'){attack='Hidden Power';base=10;}
- else return null;
+ else if(attacker.fullName==='Mimikyu GRI'&&ctx.copycat){
+  attack='Copycat';
+  if(ctx.copycat==='Ghost Eye'){
+   // Counter placement, not damage; never treat it as a reflect trigger.
+   // Narrow to the observed 70-HP Safeguard wall, reject effect protection.
+   if(target.key!=='a'||target.fullName!=='Mimikyu PAL'||target.effectProtected)return null;
+   return {attack,damage:70,counters:true,copied:ctx.copycat};
+  }
+  if(ctx.copycat==='Full Moon Rondo')base=20*(1+ctx.ownBench+ctx.oppBench+extraBench);
+  else if(ctx.copycat==='Max Geist')base=10+30*((ctx.ownPsychic??0)+added.filter(n=>isPsychic(n,ctx.stadium)).length);
+  else if(ctx.copycat==='Eon Blade')base=200;
+  else if(ctx.copycat==='Night Watch')base=150;
+  else return null;
+ } else return null;
  if(target.uncertainProtection||attacker.uncertainOutgoing)return null;
  if(target.wallLive&&ruleBoxDamageBlocked(attacker.name))return {attack,damage:0};
  if(base<=0)return {attack,damage:0};
@@ -51,7 +77,7 @@ function damage(attacker,target,ctx,{added=[],extraBench=0}={}){
   const fairy=attacker.psychic&&target.dragon&&ctx.fairyLive&&!target.hood;
   d=d*(fairy?2:target.weakness?.[attacker.type]??1)-(target.resistance?.[attacker.type]??0);
  }
- return {attack,damage:Math.max(0,d-(target.reduction??0))};
+ return {attack,damage:Math.max(0,d-(target.reduction??0)),...(attack==='Copycat'?{copied:ctx.copycat}:{})};
 }
 function plans(ctx){
  const out=[];
@@ -71,7 +97,7 @@ function plans(ctx){
      const r=damage(a,t,ctx,{added,extraBench:fills.length});
      if(!r||r.damage<t.hp||t.hp<=0)continue;
      const prize=Math.max(0,t.prizes-Number(t.prizeReduction||false));
-     const reflectedKO=!!ctx.reflectionAware&&t.key==='a'&&t.reflectArmed&&r.damage>=a.hp;
+     const reflectedKO=!!ctx.reflectionAware&&!r.counters&&t.key==='a'&&t.reflectArmed&&r.damage>=a.hp;
      // Reflective Barrier is cleared by gusting the target out of Active. If the attacker also falls,
      // account for its own prizes. A simultaneous prize finish is not a clean terminal win.
      const terminal=(prize>=ctx.prizes||ctx.opp.length===1)&&!(reflectedKO&&(a.prizes>=ctx.oppPrizes||ctx.own.length===1));
@@ -81,7 +107,7 @@ function plans(ctx){
      // attacker when equivalent. A terminal route dominates all.
      const cost=added.length*7+Number(gust)*12+Number(a.key!=='a'&&!gust)*5+fills.length*6+liability*10;
      const score=Number(terminal)*100000+prize*1000-(reflectedKO?a.prizes*1000:0)-cost-a.prizes*2+Math.min(5,r.damage-t.hp)/100;
-     out.push({attacker:a.key,target:t.key,attack:r.attack,damage:r.damage,prize,terminal,reflectedKO,added,fills:fills.map(x=>x.name),score});
+     out.push({attacker:a.key,target:t.key,attack:r.attack,damage:r.damage,...(r.copied?{copied:r.copied,counters:!!r.counters}:{}),prize,terminal,reflectedKO,added,fills:fills.map(x=>x.name),score});
      break;
     }
    }
@@ -108,7 +134,7 @@ function carrierPlan(ctx,recoverable,freeSlots){
  }
  return null;
 }
-function installRank30Tactics(ai,seat,{beforeAttack,recoveryV3=false,reflectionAware=false}={}){
+function installRank30Tactics(ai,seat,{beforeAttack,recoveryV3=false,reflectionAware=false,copycatV4=false}={}){
  const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
  const {AttackAction,RetreatAction}=engine('game/store/actions/game-actions');
  const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -147,11 +173,12 @@ function installRank30Tactics(ai,seat,{beforeAttack,recoveryV3=false,reflectionA
    const float=stadium!=='Jamming Tower'&&tools(x).some(z=>z.name==='Float Stone');
    const skyliner=c.stage===Stage.BASIC&&slots(isOwn?p:o).some(y=>name(y.s)===LATIAS&&abilityLive(s,y.s,isOwn?p:o));
    const retreat=skyliner||float?0:Number(c.retreat?.length??c.retreatCost?.length??NaN);
-   return {key,name:n,prizes:prizeValue(n,tags(c)),type:ty,psychic:ty===CardType.PSYCHIC,dragon:ty===CardType.DRAGON,
+   return {key,name:n,fullName:c.fullName,copycatEnabled:copycatV4&&c.fullName==='Mimikyu GRI',prizes:prizeValue(n,tags(c)),type:ty,psychic:ty===CardType.PSYCHIC,dragon:ty===CardType.DRAGON,
     hp:Math.max(c.hp??0,(c.hp??0)+(x.hpBonus??0),x.hp??0)-(x.damage??0),
     energy:es,energyFloor:es.filter(z=>/^(?:Basic )?(?:Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal|Fairy) Energy$/.test(z)||knownSpecial.includes(z)).length,
     weakness:weak,resistance:res,retreat,hood:stadium!=='Jamming Tower'&&tools(x).some(z=>z.name==='Stealthy Hood'),
     wallLive:c.fullName===wallName&&!x.noAbilities&&stadium!=='Silent Lab',
+    effectProtected:es.includes('Mist Energy')&&stadium!=='Temple of Sinnoh'||!!(x.preventEffectsOfAttackNextTurn||x.preventEffectsNextTurn||x.preventEffectsOfAttack),
     uncertainProtection:effectFlag(x),reduction:x.damageReductionNextTurn??0,
     attackLocked:!!(x.cannotAttackNextTurn||x.cannotAttack),
     uncertainOutgoing:!!(x.attackDamageReductionNextTurnFilter||x.outgoingAttackDamageBonusNextTurnFilter),
@@ -171,7 +198,7 @@ function installRank30Tactics(ai,seat,{beforeAttack,recoveryV3=false,reflectionA
   // Latias/Float can be played from hand first (handled by native checks).
   const pivot=ow.some(r=>r.key!=='a'&&legalRetreat(s,p,r.key));
   return {own:ow.map(r=>row(r,true)),opp:op.map(r=>row(r,false)),ownBench:ow.length-1,oppBench:op.length-1,
-   prizes:nPrizes(p),oppPrizes:nPrizes(o),reflectionAware,stadium,fairyLive:liveFairy,manual:p.energyPlayedTurn<s.turn&&!p.cannotPlayEnergyCards,
+   prizes:nPrizes(p),oppPrizes:nPrizes(o),reflectionAware,copycat:copycatV4?publicCopycat(s.playerLastAttack?.[o.id]):null,ownPsychic:ow.reduce((n,r)=>n+energy(r.s).filter(c=>isPsychic(c.name,stadium)).length,0),stadium,fairyLive:liveFairy,manual:p.energyPlayedTurn<s.turn&&!p.cannotPlayEnergyCards,
    handEnergy:p.hand.cards.map(c=>c.name).filter(n=>psychicNames.includes(n)),
    gust:support(s,p)&&(!!get(p,'Guzma')||!p.cannotPlayItemCards&&!!get(p,'VS Seeker')&&p.discard.cards.some(c=>c.name==='Guzma')),
    fillers,pivot};
@@ -223,7 +250,7 @@ function installRank30Tactics(ai,seat,{beforeAttack,recoveryV3=false,reflectionA
     const attack=new AttackAction(id,plan.attack);
     // Only defer a native-valid attack; replan from live state after the investment.
     if(beforeAttack&&valid(s,attack)){const investment=beforeAttack(s,p,{attack:plan.attack,terminal:plan.terminal,exactKO:true});if(investment)return investment}
-    a=emit(s,attack,'r30-exact-ko',{plan});
+    a=emit(s,attack,plan.attack==='Copycat'?'r30-v4-copycat-ko':'r30-exact-ko',{plan});
    }
    if(a)return a;
    failed.add(key);
@@ -239,4 +266,4 @@ function installRank30Tactics(ai,seat,{beforeAttack,recoveryV3=false,reflectionA
  };
  return audit;
 }
-module.exports={installRank30Tactics,sourceCost,ready,damage,plans,prizeValue,carrierPlan};
+module.exports={installRank30Tactics,sourceCost,ready,damage,plans,prizeValue,carrierPlan,publicCopycat};

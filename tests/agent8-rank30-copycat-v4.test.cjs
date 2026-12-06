@@ -1,0 +1,12 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {publicCopycat,damage,ready,plans}=require('../simulation/twinleaf/2026-12/agent8-rank30-native-tactics.cjs');
+const actor={name:'Mimikyu',fullName:'Mimikyu GRI',copycatEnabled:true,key:'a',energy:['Psychic Energy','Psychic Energy'],psychic:true,type:'P',prizes:1,hp:70};
+const target={key:'a',fullName:'Mimikyu PAL',hp:70,prizes:1,wallLive:true,weakness:{P:2},resistance:{P:30},reflectArmed:true,reduction:100};
+const ctx={own:[actor],opp:[target],ownBench:4,oppBench:3,prizes:2,oppPrizes:1,stadium:'Sky Field',fairyLive:false,manual:false,handEnergy:[],gust:false,fillers:[],pivot:false,reflectionAware:true,copycat:'Ghost Eye',ownPsychic:5};
+const last=(fullName,name,gxAttack=false)=>({sourceCard:{fullName},attack:{name,gxAttack}});
+test('history exact whitelist; no copied GX, stale/empty or wrong source',()=>{assert.equal(publicCopycat(last('Mimikyu PAL','Ghost Eye')),'Ghost Eye');for(const x of [undefined,{},last('Mimikyu GRI','Ghost Eye'),last('Mimikyu PAL','Ghost Eye',true),last('Regidrago VSTAR SIT','Apex Dragon')])assert.equal(publicCopycat(x),null);});
+test('Ghost Eye is seven counters independent of damage defenses and reflection',()=>{assert.deepEqual(damage(actor,target,ctx),{attack:'Copycat',damage:70,counters:true,copied:'Ghost Eye'});assert.equal(plans(ctx)[0].reflectedKO,false);assert.equal(plans(ctx)[0].terminal,true);});
+test('Ghost Eye reject bench, wrong printing, or effect immunity',()=>{for(const t of [{...target,key:'b0'},{...target,fullName:'Mimikyu GRI'},{...target,effectProtected:true}])assert.equal(damage(actor,t,ctx),null);});
+test('copy Rondo and Max Geist using source board energy and bench counts',()=>{const t={...target,weakness:{},resistance:{},reduction:0};assert.equal(damage(actor,t,{...ctx,copycat:'Full Moon Rondo'}).damage,160);assert.equal(damage(actor,t,{...ctx,copycat:'Max Geist'}).damage,160);assert.equal(damage(actor,t,{...ctx,copycat:'Max Geist'},{added:['Psychic Energy']}).damage,190);});
+test('copy mode only; colored cost, Valley and disabled Telepath',()=>{assert.equal(ready({...actor,copycatEnabled:false},'Sky Field'),false);assert.equal(ready({...actor,energy:['Psychic Energy']},'Dimension Valley'),true);assert.equal(ready({...actor,energy:['Telepathic Psychic Energy','Telepathic Psychic Energy']},'Temple of Sinnoh'),false);assert.equal(damage({...actor,fullName:'Mimikyu PAL'},target,ctx),null);});

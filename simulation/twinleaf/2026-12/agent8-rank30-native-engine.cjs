@@ -3,7 +3,7 @@
 // search prompts; original native tactical KO overlay retains priority.
 const path=require('node:path');
 const engine=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
-const {ready,sourceCost}=require('./agent8-rank30-native-tactics.cjs');
+const {ready,sourceCost,publicCopycat}=require('./agent8-rank30-native-tactics.cjs');
 const CLEF="Lillie's Clefairy ex",LELE='Tapu Lele-GX',LATIAS='Latias ex',PATCH='Wondrous Patch',TELE='Telepathic Psychic Energy';
 const basic=c=>['Psychic Energy','Basic Psychic Energy'].includes(c?.name);
 const ene=c=>basic(c)||c?.name===TELE;
@@ -54,7 +54,7 @@ function drawCarrierIntents({deckCount,handCount,freeSlots,benchUnown,handUnown,
  if(discardUnown&&carrierInHand&&!itemLocked)return ['recover'];
  return [];
 }
-function installRank30Engine(ai,seat,{reserveV2=false,recoveryV3=false}={}){
+function installRank30Engine(ai,seat,{reserveV2=false,recoveryV3=false,copycatV4=false}={}){
  const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
  const {AttackAction,RetreatAction,UseAbilityAction}=engine('game/store/actions/game-actions');
  const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -80,6 +80,7 @@ function installRank30Engine(ai,seat,{reserveV2=false,recoveryV3=false}={}){
  const psychic=x=>mon(x)?.cardType?.includes(CardType.PSYCHIC);
  const powered=(s,x)=>ready({name:name(x),energy:en(x),psychic:psychic(x),attackLocked:!!(x.cannotAttackNextTurn||x.cannotAttack)},st(s));
  const oppWall=(s,p)=>wall(other(s,p).active)&&st(s)!=='Silent Lab'&&!other(s,p).active.noAbilities;
+ const ghostOpportunity=(s,p)=>copycatV4&&oppWall(s,p)&&publicCopycat(s.playerLastAttack?.[other(s,p).id])==='Ghost Eye'&&!en(other(s,p).active).includes('Mist Energy');
  const valid=(s,a)=>{try{return !!a&&ai.isValidAction(s,a)}catch{return false}};
  const emit=(s,a,why,extra={})=>{if(valid(s,a)){audit.push({turn:s.turn,why,...extra});return a}};
  let turn=-1,pending=null,tried=new Set();
@@ -115,6 +116,9 @@ function installRank30Engine(ai,seat,{reserveV2=false,recoveryV3=false}={}){
    const ps=q.cards.cards.filter(c=>c.stage===Stage.BASIC);
    const start=[CLEF,LATIAS,'Unown','Minior',LELE].map(n=>ps.find(c=>c.name===n)).find(Boolean)??ps[0];
    if(start){let xs=[start];for(const n of [CLEF,LATIAS]){const c=ps.find(c=>c.name===n&&!xs.includes(c));if(c&&xs.length<q.options.max&&ok([...xs,c]))xs.push(c)}return sel(xs,'r30-engine-start')}
+  }
+  if(kind==='copycat-carrier'&&q.cards===p.discard&&q.message===GameMessage.CHOOSE_CARD_TO_HAND){
+   const c=q.cards.cards.find(c=>c.fullName==='Mimikyu GRI'&&ok([c]));pending=null;return sel(c?[c]:[],'r30-v4-copycat-carrier-selected');
   }
   if(kind==='carrier-draw'&&q.cards===p.discard&&q.message===GameMessage.CHOOSE_CARD_TO_HAND){
    const cs=q.cards.cards.filter(c=>c.name==='Unown'&&c.stage===Stage.BASIC&&Number(c.hp)<=90);
@@ -183,6 +187,27 @@ function installRank30Engine(ai,seat,{reserveV2=false,recoveryV3=false}={}){
  function plan(s,p){
   const a=p.active,op=other(s,p),rs=rows(p),h=p.hand.cards;
   const live=attackable(s,p,a),funded=rs.find(r=>r.i>=0&&attackable(s,p,r.x));
+  if(ghostOpportunity(s,p)&&s.turn>=2){
+   const mimic=rs.find(r=>copy(r.x));
+   const cost=sourceCost('Mimikyu',st(s),true).total;
+   const have=mimic?en(mimic.x).length:0,patch=!!get(p,PATCH)&&!p.cannotPlayItemCards&&p.discard.cards.some(basic);
+   const fuel=manual(s,p)?h.find(basic)??(st(s)!=='Temple of Sinnoh'?get(p,TELE):null):null;
+   const canFund=have+Number(!!fuel)+Number(patch&&(!mimic||mimic.i>=0))>=cost;
+   if(canFund){
+    if(!mimic&&free(p)>=0&&p.retreatedTurn!==s.turn){
+     let z=bench(s,p,'Mimikyu');
+     if(!z&&get(p,'Rescue Carrier')&&p.discard.cards.some(c=>c.fullName==='Mimikyu GRI')&&!p.cannotPlayItemCards)z=rootCard(s,p,'Rescue Carrier',board,'copycat-carrier');
+     if(!z)z=search(s,p,'Mimikyu');
+     if(z){audit.push({turn:s.turn,why:'r30-v4-assemble-copycat'});return z;}
+    } else if(mimic&&have<cost){
+     if(patch&&mimic.i>=0){const z=rootCard(s,p,PATCH,board,'patch',{targetIndex:mimic.i});if(z){audit.push({turn:s.turn,why:'r30-v4-patch-copycat'});return z;}}
+     if(fuel){const z=rootCard(s,p,fuel.name,slot(mimic.i),fuel.name===TELE?'telepath':'fund',{target:'Mimikyu'});if(z){audit.push({turn:s.turn,why:'r30-v4-fund-copycat'});return z;}}
+    }
+    if(mimic&&have>=cost&&mimic.i>=0&&p.retreatedTurn!==s.turn&&!tools(a).length&&get(p,'Float Stone')){
+     const z=rootCard(s,p,'Float Stone',slot(-1),'float');if(z){audit.push({turn:s.turn,why:'r30-v4-copycat-mobility'});return z;}
+    }
+   }
+  }
   const move=funded&&p.retreatedTurn!==s.turn&&emit(s,new RetreatAction(id,funded.i),'r30-engine-funded-pivot');
   if(!live&&move)return move;
   // Do not bury the current funded attacker underneath new draw plays.
