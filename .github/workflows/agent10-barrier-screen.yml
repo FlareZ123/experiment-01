@@ -1,4 +1,4 @@
-name: Agent10 Mewtwo retaliation field screen
+name: Agent10 Mewtwo retaliation field screen (matched weakness policy)
 on:
   workflow_dispatch:
   push:

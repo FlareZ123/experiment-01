@@ -1,4 +1,4 @@
-name: Agent10 thin opening Stadium denial
+name: Agent10 thin opening Stadium denial (matched weakness policy)
 on:
   workflow_dispatch:
   push:
