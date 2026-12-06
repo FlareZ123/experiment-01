@@ -1,0 +1,59 @@
+name: Agent17 Parity Boulder diagnostic smoke
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent17-parity-boulder-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/2026-12/agent17-parity-boulder.test.cjs
+      - run: npm ci --no-audit --no-fund && npm run compile
+        working-directory: vendor/twinleaf/ptcg-server
+      - run: node simulation/twinleaf/2026-12/agent17-parity-boulder-panel.cjs 10 2510704623
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parity-smoke
+          path: artifacts/parity/10/2510704623/summary.json
+          if-no-files-found: warn
+  publish:
+    if: always()
+    needs: smoke
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: parity-smoke
+          path: collected
+      - name: Publish only safe summary, while originating lease is current
+        run: |
+          set -euo pipefail
+          node -e "const fs=require('fs');const l=JSON.parse(fs.readFileSync('agents/agent17/.lease.json'));if(l.run_id!=='agent17-chat-2026-12-06T12:17:57.044Z-normal6'||Date.now()-Date.parse(l.claimed_at)>=4200000)process.exit(1);const s=JSON.parse(fs.readFileSync('collected/summary.json'));if(s.schema!=='agent17-parity-boulder-native-v1'||s.rows.length!==6||s.rows.some(x=>x.fullStateTraceCapturedAtRuntime!==false))process.exit(2);"
+          cp collected/summary.json results/aichi-2026/2026-12/agent17-parity-boulder-smoke.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/aichi-2026/2026-12/agent17-parity-boulder-smoke.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Agent17: publish bounded diagnostic smoke summary"
+          git fetch origin main
+          git rebase origin/main
+          node -e "const l=require('./agents/agent17/.lease.json');if(l.run_id!=='agent17-chat-2026-12-06T12:17:57.044Z-normal6'||Date.now()-Date.parse(l.claimed_at)>=4200000)process.exit(1)"
+          git push origin HEAD:main

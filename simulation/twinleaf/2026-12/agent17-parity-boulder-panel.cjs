@@ -74,6 +74,12 @@ function options(rank,seed,seat,arm,outDir){
  return {rank,seed,seat,arms:[arm],crossArchitecture:true,energyPromptRepair:true,maxActions:950,outDir,captureTrace:false,quiet:true,...SHADOW_RIDER_POLICY,...block.options,...(arm==='labLean'?{}:{alignCandidateTo:'labLean'})};
 }
 function attackSummary(xs){return (xs||[]).map(x=>Object.fromEntries(['turn','attack','attackName','name','seat','damage','prizes','prizesTaken','target','attacker'].filter(k=>['string','number','boolean'].includes(typeof x[k])).map(k=>[k,x[k]])));}
+function safeError(message,stack=''){
+ const m=String(message||'');
+ const prefix=m.match(/^(?:Unresolved [^:]{1,60}:|Invalid bounded panel parameters|Unknown policy|Unknown arm [A-Za-z0-9]+|No authenticated source list for rank \d+|Submodule does not match research gitlink|Cannot read properties of (?:undefined|null) \(reading '[A-Za-z0-9_$]+'\)|[A-Za-z0-9_$.]+ is not a function|[A-Za-z0-9_$]+ is not defined|Cannot find module '[A-Za-z0-9_./-]+'|[A-Za-z0-9_$]+ overlay requires [A-Za-z0-9_$ -]+|[A-Za-z0-9_$]+ requires [A-Za-z0-9_$ -]+)/);
+ const frames=String(stack).split('\n').flatMap(x=>x.match(/(?:simulation|vendor\/twinleaf)\/[A-Za-z0-9_./-]+\.(?:js|cjs|ts):\d+:\d+/g)||[]).slice(0,8);
+ return {category:prefix?.[0]||'other',frames};
+}
 function main(){
  const {runPanel}=require('../2026-11/agent48-mew-relay-native-panel.cjs');
  const rank=Number(process.argv[2]),seed=Number(process.argv[3]),root=process.argv[4]||'artifacts/parity';
@@ -86,9 +92,9 @@ function main(){
   try{
    const r=runPanel(options(rank,seed,seat,arm,path.join(dir,'seat-'+seat,arm))),o=r.outcomes?.[0];if(!o)throw Error('missing outcome');
    const audit=o.parityBoulderAudit||[];
-   row={...row,status:o.finished?(o.winnerRaw===seat?'win':o.winnerRaw===1-seat?'loss':'terminal-other'):'unresolved',finished:!!o.finished,winnerRaw:o.winnerRaw??null,turns:o.turns??null,actions:o.actions??null,firstTurnSlot:o.firstTurnSlot??null,deckHashes:o.deckHashes??null,researchSha:r.researchSha??null,twinleafGitlink:r.twinleafGitlink??null,candidateAttacks:attackSummary(o.candidateAttacks),opponentAttacks:attackSummary(o.opponentAttacks),parityAudit:audit.map(a=>Object.fromEntries(['turn','why','damage','remaining','handCount','kind'].filter(k=>['string','number'].includes(typeof a[k])).map(k=>[k,a[k]]))),errorPresent:!!o.error};
-  }catch(e){row.errorPresent=true;row.errorType=e?.name||'Error';}
-  rows.push(row);save();console.log(JSON.stringify({rank,seed,seat,arm,status:row.status,turns:row.turns,parityActions:row.parityAudit?.length||0}));
+   row={...row,status:o.finished?(o.winnerRaw===seat?'win':o.winnerRaw===1-seat?'loss':'terminal-other'):'unresolved',finished:!!o.finished,winnerRaw:o.winnerRaw??null,turns:o.turns??null,actions:o.actions??null,firstTurnSlot:o.firstTurnSlot??null,deckHashes:o.deckHashes??null,researchSha:r.researchSha??null,twinleafGitlink:r.twinleafGitlink??null,candidateAttacks:attackSummary(o.candidateAttacks),opponentAttacks:attackSummary(o.opponentAttacks),parityAudit:audit.map(a=>Object.fromEntries(['turn','why','damage','remaining','handCount','kind'].filter(k=>['string','number'].includes(typeof a[k])).map(k=>[k,a[k]]))),errorPresent:!!o.error,...(o.error?{diagnostic:safeError(o.error,fs.existsSync(path.join(dir,'seat-'+seat,arm,o.label+'.error.txt'))?fs.readFileSync(path.join(dir,'seat-'+seat,arm,o.label+'.error.txt'),'utf8'):'')}: {})};
+  }catch(e){row.errorPresent=true;row.errorType=e?.name||'Error';row.diagnostic=safeError(e?.message,e?.stack);}
+  rows.push(row);save();console.log(JSON.stringify({rank,seed,seat,arm,status:row.status,turns:row.turns,parityActions:row.parityAudit?.length||0,diagnostic:row.diagnostic}));
  }
  if(rows.some(r=>!['win','loss'].includes(r.status)))process.exitCode=1;
 }
