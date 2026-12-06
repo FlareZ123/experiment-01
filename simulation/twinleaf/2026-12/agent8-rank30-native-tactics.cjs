@@ -86,7 +86,7 @@ function plans(ctx){
  }
  return out.sort((a,b)=>b.score-a.score);
 }
-function installRank30Tactics(ai,seat){
+function installRank30Tactics(ai,seat,{beforeAttack}={}){
  const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
  const {AttackAction,RetreatAction}=engine('game/store/actions/game-actions');
  const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -182,7 +182,12 @@ function installRank30Tactics(ai,seat){
     else if(get(p,'VS Seeker')){a=play(s,p,get(p,'VS Seeker'),board,'r30-recover-gust',{plan});if(a)pending={kind:'recover'};}
    }else if(plan.attacker!=='a'){
     a=emit(s,new RetreatAction(id,Number(plan.attacker.slice(1))),'r30-retreat-exact-ko',{plan});
-   }else a=emit(s,new AttackAction(id,plan.attack),'r30-exact-ko',{plan});
+   }else{
+    const attack=new AttackAction(id,plan.attack);
+    // Only defer a native-valid attack; replan from live state after the investment.
+    if(beforeAttack&&valid(s,attack)){const investment=beforeAttack(s,p,{attack:plan.attack,terminal:plan.terminal,exactKO:true});if(investment)return investment}
+    a=emit(s,attack,'r30-exact-ko',{plan});
+   }
    if(a)return a;
    failed.add(key);
   }

@@ -290,8 +290,8 @@ function runPanel({raichuPilot=false,rank=6,seed=20261130,seat=0,maxActions=450,
            if(rank15Bridge)rank15Bridge.attachAgent(agents[1-seat]);
            if(rank26Bridge)rank26Bridge.attachAgent(agents[1-seat]);
           if(rank30Tactics){
-            if(rank30Tactics==='engine')rank30EngineAudit=require('../2026-12/agent8-rank30-native-engine.cjs').installRank30Engine(agents[1-seat],1-seat);
-            rank30TacticsAudit=require('../2026-12/agent8-rank30-native-tactics.cjs').installRank30Tactics(agents[1-seat],1-seat);
+            if(['engine','engine2'].includes(rank30Tactics))rank30EngineAudit=require('../2026-12/agent8-rank30-native-engine.cjs').installRank30Engine(agents[1-seat],1-seat,{reserveV2:rank30Tactics==='engine2'});
+            rank30TacticsAudit=require('../2026-12/agent8-rank30-native-tactics.cjs').installRank30Tactics(agents[1-seat],1-seat,{beforeAttack:rank30Tactics==='engine2'?rank30EngineAudit.beforeAttack:undefined});
           }
           if(thornsPilot&&[6,24,29].includes(rank))thornsAudit=(thornsPilot==='v4'?installThornsPilotV4:thornsPilot==='v3'?installThornsPilotV3:thornsPilot==='v2'?installThornsPilotV2:installThornsPilot)(agents[1-seat],1-seat);
         }}:{})

@@ -26,7 +26,25 @@ function discardScore(c,hand,{turn,hasClef,patch,manual,wallActive}){
  if(n==='Quick Ball'||n==='Ultra Ball'||n==="Trainers' Mail")return k>1?50:5;
  return 0;
 }
-function installRank30Engine(ai,seat){
+// Ordered optional pre-attack investments. Terminal wins take precedence.
+// Exact-KO lines can invest in a replacement, but do not add pure damage bodies.
+function reserveIntents({attack,terminal,exactKO,wallActive,freeSlots,hasReserve,reserveReady,clefInHand,manualEnergy,patchInHand,discardPsychic,compressorInHand,unownInHand}){
+ if(terminal||attack!=='Full Moon Rondo'||wallActive)return [];
+ const out=[];
+ if(!hasReserve&&freeSlots>0){
+  if(clefInHand)out.push('bench');
+  else if(manualEnergy||patchInHand&&(discardPsychic||compressorInHand))out.push('search');
+ }
+ if(hasReserve&&!reserveReady){
+  if(manualEnergy)out.push('fund');
+  if(patchInHand)out.push(discardPsychic?'patch':compressorInHand?'compressor':null);
+ }
+ // One additional single-Prize draw body boosts Rondo without closing the
+ // final free Bench slot. Do not gratuitously alter an exact-KO line.
+ if(!exactKO&&hasReserve&&unownInHand&&freeSlots>=2)out.push('body');
+ return out.filter(Boolean);
+}
+function installRank30Engine(ai,seat,{reserveV2=false}={}){
  const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
  const {AttackAction,RetreatAction,UseAbilityAction}=engine('game/store/actions/game-actions');
  const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -55,6 +73,7 @@ function installRank30Engine(ai,seat){
  const valid=(s,a)=>{try{return !!a&&ai.isValidAction(s,a)}catch{return false}};
  const emit=(s,a,why,extra={})=>{if(valid(s,a)){audit.push({turn:s.turn,why,...extra});return a}};
  let turn=-1,pending=null,tried=new Set();
+ const beginTurn=s=>{if(turn!==s.turn){turn=s.turn;tried=new Set();pending=null}};
  const play=(s,p,c,t,why,extra={})=>c&&emit(s,new PlayCardAction(id,p.hand.cards.indexOf(c),t),why,{card:c.name,...extra});
  const rootCard=(s,p,n,t,kind,extra={})=>{const c=get(p,n);if(!c||tried.has(c))return;const a=play(s,p,c,t,'r30-engine-'+kind,extra);tried.add(c);if(a){pending={kind,...extra};return a}};
  const attackable=(s,p,x)=>powered(s,x)&&(!oppWall(s,p)||name(x)===LELE||name(x)==='Minior'||name(x)==='Unown');
@@ -118,11 +137,33 @@ function installRank30Engine(ai,seat){
   if(q instanceof ChooseCardsPrompt){const a=chooseCards(s,p,q);if(a)return a}
   if(pending&&['bench','draw','wonder'].includes(pending.kind)&&q instanceof ConfirmPrompt&&q.message===GameMessage.WANT_TO_USE_ABILITY){return new ResolvePromptAction(q.id,true)}
   if(pending?.kind==='patch'&&q instanceof AttachEnergyPrompt&&q.cardList===p.discard){
-   const r=target(s,p,true);if(r){const c=q.cardList.cards.find(c=>basic(c)&&q.validate([{to:slot(r.i),card:c}],s));if(c){pending=null;audit.push({turn:s.turn,why:'r30-engine-patch-target',target:name(r.x),index:r.i});return new ResolvePromptAction(q.id,[{to:slot(r.i),card:c}])}}
+   const r=pending.targetIndex===undefined?target(s,p,true):rows(p).find(x=>x.i===pending.targetIndex);if(r){const c=q.cardList.cards.find(c=>basic(c)&&q.validate([{to:slot(r.i),card:c}],s));if(c){pending=null;audit.push({turn:s.turn,why:'r30-engine-patch-target',target:name(r.x),index:r.i});return new ResolvePromptAction(q.id,[{to:slot(r.i),card:c}])}}
   }
   if(q instanceof ChoosePokemonPrompt&&q.playerType===PlayerType.BOTTOM_PLAYER&&q.slots.includes(SlotType.BENCH)&&q.message===GameMessage.CHOOSE_NEW_ACTIVE_POKEMON){
    const rs=rows(p).filter(r=>r.i>=0&&q.validate([r.x],s)).sort((a,b)=>Number(attackable(s,p,b.x))*100-Number(attackable(s,p,a.x))*100+Number(name(b.x)===CLEF)*10-Number(name(a.x)===CLEF)*10);
    if(rs.length)return new ResolvePromptAction(q.id,[rs[0].x]);
+  }
+ }
+ function beforeAttack(s,p,{attack,terminal=false,exactKO=false}={}){
+  if(!reserveV2||s.turn<2)return;
+  beginTurn(s);
+  const reserves=rows(p).filter(r=>r.i>=0&&name(r.x)===CLEF)
+   .sort((a,b)=>Number(powered(s,b.x))-Number(powered(s,a.x))||need(s,a.x)-need(s,b.x));
+  const reserve=reserves[0],energyCard=manual(s,p)?p.hand.cards.find(basic)??(st(s)!=='Temple of Sinnoh'?get(p,TELE):null):null;
+  const actions=reserveIntents({attack,terminal,exactKO,wallActive:oppWall(s,p),
+   freeSlots:p.bench.filter(x=>!mon(x)&&x.cards.length===0).length,
+   hasReserve:!!reserve,reserveReady:!!reserve&&powered(s,reserve.x),clefInHand:!!get(p,CLEF),
+   manualEnergy:!!energyCard,patchInHand:!!get(p,PATCH),discardPsychic:p.discard.cards.some(basic),
+   compressorInHand:!!get(p,'Battle Compressor'),unownInHand:!!get(p,'Unown')});
+  for(const kind of actions){
+   let a;
+   if(kind==='bench')a=bench(s,p,CLEF);
+   if(kind==='search')a=search(s,p,CLEF);
+   if(kind==='fund'&&reserve&&energyCard)a=rootCard(s,p,energyCard.name,slot(reserve.i),energyCard.name===TELE?'telepath':'fund',{target:CLEF});
+   if(kind==='patch'&&reserve)a=rootCard(s,p,PATCH,board,'patch',{targetIndex:reserve.i});
+   if(kind==='compressor')a=rootCard(s,p,'Battle Compressor',board,'compressor');
+   if(kind==='body')a=bench(s,p,'Unown');
+   if(a){audit.push({turn:s.turn,why:'r30-v2-before-attack',investment:kind,attack,exactKO});return a}
   }
  }
  function plan(s,p){
@@ -136,7 +177,9 @@ function installRank30Engine(ai,seat){
    const attack=name(a)===CLEF?'Full Moon Rondo':name(a)===LELE?'Energy Drive':name(a)===LATIAS?'Eon Blade':name(a)==='Minior'?'Gravitational Tackle':null;
    if(attack){
     if(name(a)===CLEF&&st(s)!=='Sky Field'&&get(p,'Sky Field')&&rs.length>=5){const x=rootCard(s,p,'Sky Field',board,'stadium');if(x)return x}
-    const x=emit(s,new AttackAction(id,attack),'r30-engine-funded-attack',{attack});if(x)return x;
+    const attackAction=new AttackAction(id,attack);
+    if(reserveV2&&valid(s,attackAction)){const investment=beforeAttack(s,p,{attack});if(investment)return investment}
+    const x=emit(s,attackAction,'r30-engine-funded-attack',{attack});if(x)return x;
    }
   }
   if(free(p)>=0&&s.turn<=2&&!has(p,CLEF)){const x=rootCard(s,p,'Battle VIP Pass',board,'vip');if(x)return x}
@@ -188,9 +231,10 @@ function installRank30Engine(ai,seat){
   const p=s.players.find(x=>x.id===id);if(!p)return original(s);
   const q=s.prompts.find(x=>x.playerId===id&&x.result===undefined);if(q)return choose(s,p,q)||original(s);
   if(s.prompts.some(x=>x.result===undefined)||s.phase!==GamePhase.PLAYER_TURN||s.players[s.activePlayer]?.id!==id)return original(s);
-  if(turn!==s.turn){turn=s.turn;tried=new Set();pending=null}
+  beginTurn(s);
   pending=null;return plan(s,p)||original(s);
  };
+ Object.defineProperty(audit,'beforeAttack',{value:beforeAttack,enumerable:false});
  return audit;
 }
-module.exports={installRank30Engine,discardScore};
+module.exports={installRank30Engine,discardScore,reserveIntents};
