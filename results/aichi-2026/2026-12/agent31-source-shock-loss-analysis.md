@@ -29,9 +29,9 @@ Matched discordances across 16 shared seed/seat cells per pair:
 
 This is evidence to move Compact to secondary investigation, not to declare a final winner. LabLean and Fang are tied on total wins and split their pairwise discordance.
 
-## Highest-priority failure: Regidrago V6 from the first seat
+## Reconfirmation of the known rank10 Regidrago V6 going-second failure
 
-The candidate was in seat 1 (going second) in all six losses across the two rank-10 seeds. All three candidates lost both seat-1 cells. In the two matched seat-0 cells per candidate, LabLean won 2/2, Compact won 2/2, and Fang won 1/2. This strong seat asymmetry is a small-panel observation, not a population estimate.
+The candidate was in seat 1 (going second) in all six losses across the two rank-10 seeds. All three candidates lost both seat-1 cells. In the two matched seat-0 cells per candidate, LabLean won 2/2, Compact won 2/2, and Fang won 1/2. This strong seat asymmetry is a small-panel observation, not a population estimate. It corroborates the previously documented rank10 seat-1 common loss rather than discovering a new failure mechanism; see the [five-cell common-loss synthesis](agent31-common-losses-synthesis.md) and [162-cell source portfolio](agent31-source-portfolio-readout.md).
 
 ### Seed 1057979033, candidate seat 1
 
@@ -48,7 +48,7 @@ The candidate was in seat 1 (going second) in all six losses across the two rank
 
 This was the additional rank-10 loss outside the six shared going-second losses. The game lasted 45 turns. The source opened with Budew's Itchy Pollen on turns 2, 4 and 6, then Regidrago VSTAR used Dragon Laser repeatedly from turn 12 through turn 34 before the source shifted to Timeless-GX, Shred and Phantom Dive. Fang's attack trace shows Super Fang on turns 7, 9 and 35 only. The long game and low attack count warrant a private/encrypted full-state diagnostic if needed; do not assume the loss was solely a deck-list problem.
 
-**Working hypothesis:** the V6 Regidrago source is exploiting a first-turn setup/attack tempo window that none of the three candidate bundles reliably closes when going second. The turn-2 Shadow Mist did not interrupt the observed basic-energy-funded Apex Dragon line. Validate the full opening board, attachments, and legal alternative actions before designing a response.
+**Working hypothesis:** the V6 Regidrago source is exploiting the already-known early-engine/evolution/energy-conversion bottleneck when the candidate goes second. The turn-2 Shadow Mist did not interrupt the observed basic-energy-funded Apex Dragon line. The prior synthesis already rejected widening first-attack v1/v2 triggers; do not repeat those tests. If the full opening board must be inspected, rerun privately with encrypted full-state diagnostics.
 
 ## Secondary failure: rank30 engine2
 
