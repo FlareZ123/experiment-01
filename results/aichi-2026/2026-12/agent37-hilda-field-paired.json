@@ -1,0 +1,158 @@
+{
+  "labLean": {
+    "gain": 2,
+    "loss": 5,
+    "tie": 49,
+    "unresolved": 2,
+    "mismatch": 0,
+    "discordant": [
+      [
+        1,
+        1,
+        "win",
+        "loss"
+      ],
+      [
+        5,
+        0,
+        "loss",
+        "win"
+      ],
+      [
+        7,
+        1,
+        "win",
+        "loss"
+      ],
+      [
+        13,
+        0,
+        "win",
+        "loss"
+      ],
+      [
+        22,
+        1,
+        "win",
+        "loss"
+      ],
+      [
+        27,
+        0,
+        "loss",
+        "win"
+      ],
+      [
+        32,
+        0,
+        "win",
+        "loss"
+      ]
+    ]
+  },
+  "leanGlasses": {
+    "gain": 2,
+    "loss": 7,
+    "tie": 47,
+    "unresolved": 2,
+    "mismatch": 0,
+    "discordant": [
+      [
+        1,
+        1,
+        "win",
+        "loss"
+      ],
+      [
+        3,
+        1,
+        "win",
+        "loss"
+      ],
+      [
+        7,
+        1,
+        "win",
+        "loss"
+      ],
+      [
+        12,
+        0,
+        "win",
+        "loss"
+      ],
+      [
+        13,
+        0,
+        "win",
+        "loss"
+      ],
+      [
+        21,
+        1,
+        "loss",
+        "win"
+      ],
+      [
+        22,
+        1,
+        "win",
+        "loss"
+      ],
+      [
+        31,
+        1,
+        "loss",
+        "win"
+      ],
+      [
+        32,
+        0,
+        "win",
+        "loss"
+      ]
+    ]
+  },
+  "labLeanHard": {
+    "gain": 0,
+    "loss": 2,
+    "tie": 6,
+    "unresolved": 0,
+    "mismatch": 0,
+    "discordant": [
+      [
+        10,
+        1,
+        "win",
+        "loss"
+      ],
+      [
+        32,
+        1,
+        "win",
+        "loss"
+      ]
+    ]
+  },
+  "leanGlassesHard": {
+    "gain": 0,
+    "loss": 2,
+    "tie": 6,
+    "unresolved": 0,
+    "mismatch": 0,
+    "discordant": [
+      [
+        10,
+        1,
+        "win",
+        "loss"
+      ],
+      [
+        32,
+        1,
+        "win",
+        "loss"
+      ]
+    ]
+  }
+}
