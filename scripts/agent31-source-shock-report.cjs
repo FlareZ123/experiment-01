@@ -127,7 +127,7 @@ function markdown(report) {
     '',
     '## Per-rank candidate outcomes',
     '',
-    '| Rank | Source policy | Candidate bundle | Wins | Losses | Unresolved / other | Trace complete |',
+    '| Rank | Source policy | Candidate bundle | Wins | Losses | Unresolved / other | Public attack events |',
     '|---:|---|---|---:|---:|---:|---:|'
   ];
 
@@ -137,7 +137,7 @@ function markdown(report) {
         '| ' + rank.rank + ' | ' + rank.sourcePolicy + ' | ' + candidate.label +
         ' | ' + candidate.wins + ' | ' + candidate.losses +
         ' | ' + (candidate.unresolved + candidate.terminalOther) +
-        ' | ' + candidate.traceComplete + '/' + candidate.total + ' |'
+        ' | ' + candidate.publicAttackEvents + ' |'
       );
     }
   }
