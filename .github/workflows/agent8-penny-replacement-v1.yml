@@ -1,0 +1,49 @@
+name: Agent8 Penny-slot comparison across six blocks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent8-penny-replacement-v1.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - rank: 10
+            seed: 2685199032
+          - rank: 10
+            seed: 3820761281
+          - rank: 12
+            seed: 2859738111
+          - rank: 18
+            seed: 1570166479
+          - rank: 30
+            seed: 3208801423
+          - rank: 31
+            seed: 1945080119
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent8-azelf-abduction.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Run three paired fixed-list arms
+        run: node simulation/twinleaf/2026-12/agent8-penny-replacement-panel.cjs "${{ matrix.rank }}" "${{ matrix.seed }}" artifacts/penny-replacement
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: penny-replacement-${{ matrix.rank }}-${{ matrix.seed }}
+          path: artifacts/penny-replacement/${{ matrix.rank }}/${{ matrix.seed }}/summary.json
+          if-no-files-found: warn
+          retention-days: 30

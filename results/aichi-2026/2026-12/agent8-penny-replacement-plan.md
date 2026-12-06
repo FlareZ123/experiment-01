@@ -1,0 +1,3 @@
+# Penny replacement independent head-to-head
+
+Both initial Azelf (-Penny +Azelf, 3 gains) and Nest-only (-Penny +Nest Ball, 1 gain) outperformed their original controls on tiny panels. They compete for the same slot. Compare exact LabLean, Nest-only, Azelf V2 (same Azelf list with improved pilot) under six fresh blocks and both seats; rank10 two blocks, ranks12/18/30/31 one each, 36 games. Source policy v6 for Regidrago, engine2 for rank30, lock-bomb-v5 for rank31. Read public terminal outcomes and attack activations only. Prefer matched gains and avoidance of regressions, particularly losses against difficult ranks; no paper qualification or shared promotion.
