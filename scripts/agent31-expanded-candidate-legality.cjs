@@ -14,6 +14,7 @@ for (const set of sets) {
   setsByCode.get(set.ptcgoCode).push(set);
 }
 const setById = new Map(sets.map(s => [s.id, s]));
+const setCodeAliases = new Map([['SMP', 'PR-SM']]);
 const cardsById = new Map();
 
 for (const file of fs.readdirSync(cardDir).filter(name => name.endsWith('.json'))) {
@@ -99,7 +100,7 @@ function auditCandidate(candidate) {
     if (card.number !== number) {
       errors.push({type: 'number-mismatch', cardId, manifestNumber: number, databaseNumber: card.number});
     }
-    if (set.ptcgoCode && set.ptcgoCode !== setCode) {
+    if (set.ptcgoCode && set.ptcgoCode !== setCode && set.ptcgoCode !== setCodeAliases.get(setCode)) {
       errors.push({type: 'set-code-mismatch', cardId, manifestSetCode: setCode, databaseSetCode: set.ptcgoCode});
     }
     if (normalize(card.name) !== normalize(entry.name)) {
