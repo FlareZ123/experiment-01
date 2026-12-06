@@ -1,0 +1,49 @@
+name: Agent17 Parity Boulder paired native
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent17-parity-boulder.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - rank: 10
+            seed1: 2510704623
+            seed2: 1954823071
+          - rank: 32
+            seed1: 366503601
+            seed2: 2817118549
+          - rank: 30
+            seed1: 3469810727
+            seed2: 947367121
+          - rank: 29
+            seed1: 1711005923
+            seed2: 421291735
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+      - run: node --test tests/2026-12/agent17-parity-boulder.test.cjs
+      - run: npm ci && npm run compile
+        working-directory: vendor/twinleaf/ptcg-server
+      - name: First block
+        run: node simulation/twinleaf/2026-12/agent17-parity-boulder-panel.cjs ${{ matrix.rank }} ${{ matrix.seed1 }}
+      - name: Second block
+        if: always()
+        run: node simulation/twinleaf/2026-12/agent17-parity-boulder-panel.cjs ${{ matrix.rank }} ${{ matrix.seed2 }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parity-rank-${{ matrix.rank }}
+          path: artifacts/parity/${{ matrix.rank }}/*/summary.json
+          if-no-files-found: warn
