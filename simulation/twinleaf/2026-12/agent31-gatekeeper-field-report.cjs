@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
-const [root,out]=process.argv.slice(2);let rows=[];function walk(p){for(const x of fs.readdirSync(p,{withFileTypes:true})){const f=path.join(p,x.name);if(x.isDirectory())walk(f);else if(x.name==='summary.json')rows.push(...JSON.parse(fs.readFileSync(f)));}}walk(root);
+const [root,out]=process.argv.slice(2);let rows=[];function walk(p){for(const x of fs.readdirSync(p,{withFileTypes:true})){const f=path.join(p,x.name);if(x.isDirectory())walk(f);else if(x.name==='summary.json'){const v=JSON.parse(fs.readFileSync(f));if(Array.isArray(v))rows.push(...v);}}}walk(root);
 const groups={},ranks={},pairs={};const arms=['labLean','labLeanGatekeeperV2','espathraGatekeeperGeneric','espathraGatekeeperV2'];
 const status=r=>!r?.finished?'unresolved':r.winner===r.seat?'win':r.winner===1-r.seat?'loss':'other';
 for(const r of rows){const a=groups[r.arm]??={win:0,loss:0,unresolved:0,other:0,interventions:{}};a[status(r)]++;for(const q of r.gatekeeperAudit??[])if(q.dispatched)a.interventions[q.why]=(a.interventions[q.why]??0)+1;const g=(ranks[r.rank]??={})[r.arm]??={win:0,loss:0,unresolved:0,other:0};g[status(r)]++;}
