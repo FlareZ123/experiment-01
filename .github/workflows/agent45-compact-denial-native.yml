@@ -1,0 +1,37 @@
+name: Agent45 Compact fixed-list draw and permanent denial
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent45-compact-denial-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        group: ["1 2 3","4 5 6","7 8 9","10 11 12","13 14 15","16 17 18","19 20 21","22 24 26","27 29 30","31 32"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/agent29-girafarig-getlost-paper-hook.native.test.cjs tests/agent45-resource-denial.test.cjs
+      - run: |
+          for rank in ${{ matrix.group }}; do
+            node simulation/twinleaf/2026-11/agent45-compact-denial-panel.cjs "$rank" "artifacts/rank-$rank"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compact-denial-${{ strategy.job-index }}
+          path: artifacts
