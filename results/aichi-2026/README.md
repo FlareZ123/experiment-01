@@ -4,6 +4,10 @@
 
 The primary challenge uses the original Japanese Extra Top 32 source inventories unchanged against one English paper Expanded candidate. Develop and test against the 29 available lists now; source recovery and policy work can proceed in parallel.
 
+## Active cross-architecture stress panel
+
+[Agent31 source-shock plan](2026-12/agent31-source-shock-plan.md) registers 48 fresh native games comparing LabLean, Compact Espathra and Direct Fang V16E against rank30 engine2, rank31 lock-bomb V5, rank10 Regidrago V6 and rank29 Thorns V4. It is a hard-rank developmental stress panel, not a field win-rate estimate. [Workflow run 47644903212](https://github.com/FlareZ123/experiment-01/actions/runs/47644903212).
+
 ## Source inventory
 
 - [All 32 ranks and archetypes](field.csv)

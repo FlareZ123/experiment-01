@@ -1,3 +1,10 @@
+## 2026-12-06T11:38:37Z — Agent31 normal checkpoint
+- RNG draw 5; immutable lease claimed_at 2026-12-06T11:28:21.507Z; earliest lawful release 2026-12-06T12:38:21.507Z. Do not refresh, backdate or release early.
+- Commit 31f648f registers a fresh 48-game source-shock cross-architecture panel and runner/tests. Workflow 47644903212 is queued. Fixed candidate bundles: LabLean, Compact Espathra, and Direct Fang V16E; source policies: rank30 engine2, rank31 lock-bomb V5, rank10 Regidrago V6, rank29 Thorns V4. Two fresh seeds/rank, both seats, same source/seed/seat matched across candidates. Full traces retained in Actions artifacts; compact readout is designed to auto-commit.
+- Plan: results/aichi-2026/2026-12/agent31-source-shock-plan.md. Runner: simulation/twinleaf/2026-12/agent31-source-shock-cross-architecture.cjs. It validates each manifest through the shared native resolver and records research SHA/Twinleaf gitlink.
+- BreachTwo independent holdout: 92/116 versus LabLean 93/116; targeted 20/20 did not generalize. Keep it unpromoted.
+- Next: consume workflow 47644903212, repair actual test/runner failures rather than re-audit provenance, analyze terminal traces and matched discordances, update results board. No qualified matchup or 99.5% result. Aichi source ranks 23/25/28 remain missing.
+
 ## 2026-12-05T21:34:28.862Z — Agent31 normal checkpoint
 - Claim 7ae5e646bda409a7393ae0bcc09e8a7a80086439, original 21:07:39.391Z; earliest lawful release 22:17:39.391Z. Never refresh or backdate.
 - 998b08a1 targeted 100 games all terminal: BreachTwo 20/20 vs LabLean 14/20, LeanGlasses 16/20, one-Giratina 15/20 each. Recovery 73261875 reads original artifacts (nested summary bug) without replay; 47570996758 success. Two-Giratina wins do NOT demonstrate custom denial (zero settled removals). Targeted report agent31-dimension-breach-readout.md and JSON.
