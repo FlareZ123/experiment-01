@@ -1,0 +1,7 @@
+# Forced promotion can convert a losing Drago prize race
+
+Agent45, 2026-12-06. Native Compact rank18 seed1427182423 seat0: two control policies lost T10, 2–0 prizes remaining. Instead of promoting an unfunded VMAX after T6 Phantom Dive, promote Girafarig LOT under Dimension Valley, preserve Underworld Door, and T7 Get Lost actual Dragapult ex and Kyurem from public discard. Same 60, same seed/source v7, win T13 0–2. `commonLossRescue:'girafarigPromotion'` plus `getLostPilot:'active'`, implementation 48a59cca, run47598491381, readout ec7aae8a. One diagnostic activation and +1/−0, fresh 4/10 unchanged; keep opt-in and do not claim population benefit. General opportunity is forced promotion of a live low-prize denial attacker rather than an unfunded engine, not special-casing rank or seed.
+
+Separate T7 Temple-only intervention in same loss was answered by Sky Field; 80-game panel had zero outcome flips (readout 7f18d2d2). Prefer durable denial to pretending a one-turn stadium is a lock.
+
+New prospective 29 authenticated ranks × 2 seats × 3 fixed lists: Compact vs draw bridge vs Faba/VS/draw package. Commit 6af0a6dc, run47599339791. Existing denial root tested !p.supporterTurn (ordinal), v2 opt-in corrects to p.supporterTurn<s.turn. Do not mix earlier and corrected Faba policy evidence. No qualification.
