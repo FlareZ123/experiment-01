@@ -1,0 +1,76 @@
+{
+  "generatedAt": "2026-12-06T12:14:13Z",
+  "format": "paper Expanded, Black & White onward",
+  "workflowRun": "https://github.com/FlareZ123/experiment-01/actions/runs/47648087509",
+  "researchRevision": "47822e70e419ad8c0c18c773e718687357f50a20",
+  "banlistSource": "results/aichi-2026/2026-11/agent3-expanded-banlist-snapshot-discrepancy-20261113.md",
+  "officialAnnouncement": "https://www.pokemon.com/uk/play-pokemon/about/mega-evolution/mega-evolution-pitch-black-rule-changes-announcement",
+  "banlistOverlay": {
+    "apiFlaggedPrintings": 41,
+    "staleFlagCorrections": [
+      "sm12-83",
+      "swsh2-22",
+      "swsh45sv-SV013",
+      "swsh10tg-TG02",
+      "swshp-SWSH022",
+      "swsh7-83",
+      "swsh7-185",
+      "swsh7-186"
+    ],
+    "uniqueBannedPrintings": 49,
+    "expectedPrintingsFromRepositoryReconciliation": 49
+  },
+  "candidates": [
+    {
+      "label": "LabLean Shadow Rider",
+      "manifest": "results/aichi-2026/2026-12/agent31-lab-lean-v1.json",
+      "status": "legal",
+      "totalCards": 60,
+      "uniquePrintings": 32,
+      "aceSpecCopies": 1,
+      "errors": [],
+      "unknowns": []
+    },
+    {
+      "label": "Compact Espathra Shadow Rider",
+      "manifest": "results/aichi-2026/2026-12/agent45-espathra-compact-v1.json",
+      "status": "legal",
+      "totalCards": 60,
+      "uniquePrintings": 34,
+      "aceSpecCopies": 1,
+      "errors": [],
+      "unknowns": []
+    },
+    {
+      "label": "Direct Fang V16E",
+      "manifest": "results/decks/2026-12/agent13/direct-fang-v16-poison-hybrid-60.json",
+      "status": "legal",
+      "totalCards": 60,
+      "uniquePrintings": 35,
+      "aceSpecCopies": 1,
+      "errors": [],
+      "unknowns": []
+    }
+  ],
+  "correction": {
+    "card": "Trevenant & Dusknoir-GX",
+    "manifestPrintingBefore": "SMP 217",
+    "exactEnglishPrinting": "SMP SM217",
+    "cardId": "smp-SM217",
+    "setCodeAlias": "SMP -> PR-SM"
+  },
+  "checks": [
+    "Exact English printing resolves to the bundled card ID",
+    "Card name and collector number match the manifest",
+    "Expanded legality flag is Legal and no exact printing is in the 49-printing banned overlay",
+    "Set release date is on or after the Black & White release",
+    "60-card deck size",
+    "Four-copy limit, excluding Basic Energy",
+    "At most one ACE SPEC"
+  ],
+  "limitations": [
+    "This validates only the three candidate manifests, not the Aichi opponent lists.",
+    "The Aichi source field is Japanese Extra; this is a cross-format benchmark.",
+    "Legality is based on the repository's 2026-11-13 official-list reconciliation and the latest accessible official announcement confirming no Expanded banlist changes on 2026-07-31."
+  ]
+}
