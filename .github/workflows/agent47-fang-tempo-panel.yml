@@ -1,0 +1,51 @@
+name: Agent47 Fang opening tempo and real discard payment
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent47-fang-tempo-panel.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: policy
+            arms: v16r,v16rt
+          - label: deck
+            arms: v16rt,v18b
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Build pinned engine
+        working-directory: vendor/twinleaf/ptcg-server
+        run: |
+          npm ci --no-audit --no-fund
+          npm run compile
+      - name: Native rules and policy tests
+        run: node --test tests/agent47-fang-opening-tempo.test.cjs tests/agent47-claydol-policy.test.cjs tests/agent47-fang-counters-paper.native.test.cjs tests/agent13-fang-policy.test.cjs
+      - name: Diagnose common rank32 abort before fresh comparison
+        if: matrix.label == 'policy'
+        run: |
+          node simulation/twinleaf/2026-12/agent13-fang-native-sweep.cjs v16r,v16rt 32 3286273159 500 shared v6 paper-counters
+          mv artifacts/agent13-fang-sweep artifacts/rank32-diagnostic
+      - name: Paired fresh source v6 developmental games
+        run: node simulation/twinleaf/2026-12/agent13-fang-native-sweep.cjs "${{ matrix.arms }}" 1,3,6,10,21,22,24,32 2856138269,1362094381 500 decorrelated v6 paper-counters
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent47-fang-tempo-${{ matrix.label }}
+          path: |
+            artifacts/agent13-fang-sweep/
+            artifacts/rank32-diagnostic/
+          if-no-files-found: warn
+          retention-days: 30

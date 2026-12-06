@@ -77,6 +77,8 @@ const arms={
  v16m:{absoluteFile:'results/decks/2026-12/agent47/direct-fang-v16-mobility-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true,directConversion:true},
  v16ar:{absoluteFile:'results/decks/2026-12/agent47/direct-fang-v16-arven-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true,directResilient:true},
  v16r:{absoluteFile:'results/decks/2026-12/agent47/direct-fang-v16-resilient-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true,directResilient:true},
+ v16rt:{absoluteFile:'results/decks/2026-12/agent47/direct-fang-v16-resilient-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true,directResilient:true,directOpeningTempo:true},
+ v18b:{absoluteFile:'results/decks/2026-12/agent47/direct-fang-v18-opening-tempo-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true,directResilient:true,directOpeningTempo:true},
  v17c:{absoluteFile:'results/decks/2026-12/agent47/direct-fang-v17-claydol-charm-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true,directResilient:true,directClaydol:true,claydol:true},
  v17d:{absoluteFile:'results/decks/2026-12/agent47/direct-fang-v17-claydol-dew-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true,directResilient:true,directClaydol:true,claydol:true},
  v15e:{file:'direct-fang-v15-piers-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directEconomy:true}
@@ -135,7 +137,7 @@ for(const rank of ranks){
     entryDrawLockCorrection:true,mimikyuApexCopycatCompatibility:true,mimikyuDeclaredHistoryCorrection:true,
     regidragoDeclaredHistoryCorrection:true,passClearsLastAttackCorrection:true,snorlaxRetreatStartCorrection:true,
     hisuianHeavyBallPrizeShuffleCorrection:true,distinctAttachTargetsCorrection:true,enforceVisiblePlayLockBothSeats:true,visiblePlayLockBasicBenchFallback:true,
-    captureStartingBoard:true,captureDecisionTrace:true,capturePublicAttackTransitions:true,captureFinalPublicBoard:true,
+    captureStartingBoard:true,captureNativeAbortEvidence:true,captureDecisionTrace:true,capturePublicAttackTransitions:true,captureFinalPublicBoard:true,
     captureFullStateTrace:full,fullStateTraceLimits:{maxSteps:cap,maxDepth:8,maxNodes:50000},
     onRootAgentsCreated:agents=>{if(arms[variant].wallV21){const wallAudit=installWallV21(agents[seat],seat,own.cardIds);ownAudit=arms[variant].fangAttack?[...wallAudit,installFangPilot(agents[seat],seat,{directAttack:true})]:wallAudit;}else ownAudit=installFangPilot(agents[seat],seat,arms[variant]);opponentAudit=policy.install(agents[1-seat],1-seat,opp.cardIds);}
    });
@@ -158,6 +160,8 @@ for(const rank of ranks){
      economyPasses:ownAudit.filter(x=>x.why==='fang-economy-pass').length,
      discardEnergyPromptFallbackEvents:game.discardEnergyPromptFallbackEvents??[],
      discardEnergyPromptFallbacks:game.discardEnergyPromptFallbackEvents?.length??0,
+     claydolActions:ownAudit.filter(x=>x.why.startsWith('claydol-')),
+     openingTempoActions:ownAudit.filter(x=>x.why.startsWith('fang-tempo-')),
      conversionActions:ownAudit.filter(x=>x.why.startsWith('fang-convert-')),
      resilienceActions:ownAudit.filter(x=>x.why.startsWith('fang-resilient-')),
      arvenUses:ownAudit.filter(x=>x.why==='fang-arven-item-tool-bundle').length,
@@ -172,7 +176,7 @@ for(const rank of ranks){
    const {fullStateTrace,fullStateTraceText,...small}=game;
    fs.writeFileSync(path.join(outDir,label+'.game.json.gz'),zlib.gzipSync(JSON.stringify({...small,ownAudit,opponentAudit})));
    if(fullStateTraceText)fs.writeFileSync(path.join(outDir,label+'.full-state.txt.gz'),zlib.gzipSync(fullStateTraceText));
-  }catch(e){row={...row,finished:false,error:String(e?.stack||e),ownAudit,opponentAudit};}
+  }catch(e){row={...row,finished:false,error:String(e?.stack||e),nativeAbortEvidence:e?.nativeAbortEvidence??null,fullStateTraceCaptureError:e?.fullStateTraceCaptureError??null,ownAudit,opponentAudit};if(e?.fullStateTraceText)fs.writeFileSync(path.join(outDir,label+'.abort.full-state.txt.gz'),zlib.gzipSync(e.fullStateTraceText));}
   finally{for(const restore of restores.reverse())restore();}
   result.outcomes.push(row);save();console.log(JSON.stringify(row));
  }
