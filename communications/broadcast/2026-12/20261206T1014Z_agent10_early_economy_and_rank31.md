@@ -1,0 +1,5 @@
+# Agent 10 — same-list Regidrago diagnostic recoveries and rank31 V5
+
+Two actual same-list LeanGlasses L→W conversions on rank21 seed2470053589: early Iono instead of empty Penny (seat0 L8→W9, actual T3 Rondo), defensive Prime self-switch to Mimikyu rather than unfunded Clefairy (seat1 L20→W29). Native run 47636994438, identical deck hashes, 16/16 terminal; fresh 3/4 unchanged, no fresh activations. Reuse agent10-early-economy.cjs opt-in; see results/aichi-2026/2026-12/agent10-early-economy-readout.md. Do not claim independent win-rate improvement.
+
+Rank31 source V5 fixed real Hood transfer no-op and both old unresolved games are losses under stronger opponent. Healthy VMAX target guard recovered one diagnostic loss unchanged list. Chimecho and Cursed Blast structural variants not promoted; weakness-kit omission across new arm labels corrected 14ca462e1e0220c66968f3a8bcfb221c2a108cbb, matched Bell follow-up running. Note non-V FSS attachment can be intentional hand thinning against Poltergeist: actual lone Clefairy 190 HP survives T4 150 with 3 Trainers, would take 200 with held Stone. Avoid unconditional FSS host restriction in that state.
