@@ -57,7 +57,7 @@ function installLeleTax(ai,seat,mode){
   if(pending==='wonder')pending=null;
   const esp=p.bench.findIndex(x=>full(x)===ESP&&psychic(x)>=1);
   const enemyEnergy=cards(o.active?.energies),x={turn:s.turn,active:full(p.active),activePsychic:psychic(p.active),benchEsp:esp>=0,core:own.some(x=>[V,MAX].includes(full(x))),ownPrizes:p.getPrizeLeft?.(),enemyDrago:/^Regidrago V(?:STAR)?$/.test(pk(o.active)?.name??''),enemyDde:enemyEnergy.filter(c=>c.name==='Double Dragon Energy').length,enemyEnergy:enemyEnergy.length,abilityBlock,hand:h.map(c=>c.name)};
-  if(!attempted&&eligible(x)&&p.supporterTurn<s.turn&&!p.cannotPlaySupporterCards&&!['Temple of Sinnoh','Wondrous Labyrinth Prism Star'].includes(stadium)){
+  if(!attempted&&eligible(x)&&p.supporterTurn===0&&!p.cannotPlaySupporterCards&&!['Temple of Sinnoh','Wondrous Labyrinth Prism Star'].includes(stadium)){
    let a;
    if(mode==='penny')a=new PlayCardAction(id,h.findIndex(c=>c.name==='Penny'),board);
    else if(p.retreatedTurn!==s.turn)a=new RetreatAction(id,esp);

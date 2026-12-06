@@ -134,7 +134,7 @@ function installResourceDenial(ai,seat,{v2=false}={}){
     if((!alreadyKO||mega?.reason==='legacy-prize')&&mega&&!p.cannotPlayItemCards){const a=emit(s,p,'Megaton Blower',mega);if(a)return a;}
     const plan=chooseDenial(v);
     const maxKO=v2&&pc(p.active)?.name==='Shadow Rider Calyrex VMAX'&&v.own.fairyLive&&!v.targets[0]?.preventBasic&&!v.targets[0]?.noWeakness&&v.targets[0]?.tools.length===0&&10+30*rows(p).reduce((n,x)=>n+cards(x.energies).filter(c=>/Psychic Energy$/.test(c.name)).length,0)>=(v.targets[0]?.hp??Infinity)+(v.targets[0]?.reduction??0)&&valid(s,new AttackAction(id,'Max Geist'));
-    if((!alreadyKO&&!maxKO||plan?.reason==='legacy-prize')&&plan&&s.turn>1&&(v2?p.supporterTurn<s.turn:!p.supporterTurn)&&!p.cannotPlaySupporterCards){
+    if((!alreadyKO&&!maxKO||plan?.reason==='legacy-prize')&&plan&&s.turn>1&&!p.supporterTurn&&!p.cannotPlaySupporterCards){
       const a=emit(s,p,'Faba',plan);if(a){pending={kind:'faba',plan};return a;}
       if(!get(p,'Faba')&&!p.cannotPlayItemCards&&cards(p.discard).some(c=>c.name==='Faba')){
         const a=emit(s,p,'VS Seeker',plan);if(a){pending={kind:'seeker'};return a;}
