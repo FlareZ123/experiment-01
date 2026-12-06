@@ -1,0 +1,68 @@
+name: Agent31 rank15 corrected funded attacker and lock source
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-rank15-source-v2.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - seed: 1943501529
+            cohort: diagnostic
+          - seed: 382197601
+            cohort: diagnostic
+          - seed: 2274931101
+            cohort: fresh
+          - seed: 314865710
+            cohort: fresh
+          - seed: 1870359014
+            cohort: fresh
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/agent31-rank15-source.test.cjs
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native paired rank15 source games
+        run: node simulation/twinleaf/2026-12/agent31-rank15-source-v2-panel.cjs "${{ matrix.seed }}" "${{ matrix.cohort }}" "artifacts/rank15v2/${{ matrix.cohort }}-${{ matrix.seed }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rank15v2-${{ matrix.seed }}
+          path: |
+            artifacts/rank15v2/**/rank15-v2-rows.json
+            artifacts/rank15v2/**/*.trace.txt
+            artifacts/rank15v2/**/*.trace.json.gz
+            artifacts/rank15v2/**/*.game.json
+            artifacts/rank15v2/**/*.error.txt
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: panel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rank15v2-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-rank15-source-v2-report.cjs collected rank15v2-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rank15v2-readout
+          path: rank15v2-readout.json
+          retention-days: 30
