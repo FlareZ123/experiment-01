@@ -40,7 +40,7 @@ Object.assign(experimentalFiles,{barbLock:'results/aichi-2026/2026-12/agent45-ha
 Object.assign(experimentalFiles,{articunoJoint:'results/aichi-2026/2026-12/agent50-articuno-bridge-v1.json'});
 Object.assign(experimentalFiles,{espathraActiveTax:'results/aichi-2026/2026-12/agent45-espathra-tax-v2.json'});
 Object.assign(experimentalFiles,{compactFaba:'results/aichi-2026/2026-12/agent45-compact-faba-v1.json',compactDrawBridge:'results/aichi-2026/2026-12/agent45-compact-draw-bridge-v1.json'});
-Object.assign(experimentalFiles,{labLeanGatekeeper:'results/aichi-2026/2026-12/agent31-lab-lean-v1.json',espathraGatekeeper:'results/aichi-2026/2026-12/agent31-compact-gatekeeper-v1.json',espathraGatekeeperGeneric:'results/aichi-2026/2026-12/agent31-compact-gatekeeper-v1.json'});
+Object.assign(experimentalFiles,{labLeanGatekeeperV2:'results/aichi-2026/2026-12/agent31-lab-lean-v1.json',espathraGatekeeperV2:'results/aichi-2026/2026-12/agent31-compact-gatekeeper-v1.json',labLeanGatekeeper:'results/aichi-2026/2026-12/agent31-lab-lean-v1.json',espathraGatekeeper:'results/aichi-2026/2026-12/agent31-compact-gatekeeper-v1.json',espathraGatekeeperGeneric:'results/aichi-2026/2026-12/agent31-compact-gatekeeper-v1.json'});
 Object.assign(experimentalFiles,{espathraCompact:'results/aichi-2026/2026-12/agent45-espathra-compact-v1.json',espathraCompactGeneric:'results/aichi-2026/2026-12/agent45-espathra-compact-v1.json'});
 Object.assign(experimentalFiles,{ariadosTax:'results/aichi-2026/2026-12/agent45-ariados-tax-v1.json',ariadosGeneric:'results/aichi-2026/2026-12/agent45-ariados-tax-v1.json',espathraTax:'results/aichi-2026/2026-12/agent45-espathra-tax-v2.json',espathraGeneric:'results/aichi-2026/2026-12/agent45-espathra-tax-v2.json'});
 Object.assign(experimentalFiles,{labLeanBreakpoint:'results/aichi-2026/2026-12/agent31-lab-lean-v1.json',leanGlassesBreakpoint:'results/aichi-2026/2026-12/agent31-lean-glasses-v1.json'});
@@ -275,7 +275,7 @@ function runPanel({raichuPilot=false,rank=6,seed=20261130,seat=0,maxActions=450,
            if(arm==='articunoJoint')articunoJointAudit=require('./agent50-articuno-joint.cjs').installJoint(agents[seat],seat,manifest);
           if(arm==='barbLock')barbAudit=require('./agent45-hand-block.cjs').installHandBlock(agents[seat],seat);
           if(arm==='barbSecret')barbAudit=require('./agent45-hand-block-v2.cjs').installHandBlockV2(agents[seat],seat);
-          if(['ariadosTax','espathraTax','espathraCompact','espathraGatekeeper','espathraGatekeeperGeneric','espathraActiveTax'].includes(arm))taxAudit=require('./agent45-tax-pilot.cjs').installTax(agents[seat],seat,taxMode,['espathraCompact','espathraGatekeeper','espathraGatekeeperGeneric'].includes(arm)?{copies:1,compact:true}:arm==='espathraActiveTax'?{activeTax:true}:{});
+          if(['ariadosTax','espathraTax','espathraCompact','espathraGatekeeper','espathraGatekeeperV2','espathraGatekeeperGeneric','espathraActiveTax'].includes(arm))taxAudit=require('./agent45-tax-pilot.cjs').installTax(agents[seat],seat,taxMode,['espathraCompact','espathraGatekeeper','espathraGatekeeperV2','espathraGatekeeperGeneric'].includes(arm)?{copies:1,compact:true}:arm==='espathraActiveTax'?{activeTax:true}:{});
           if(arm.endsWith('Breakpoint'))breakpointAudit=require('./agent45-rondo-breakpoint.cjs').installBreakpoint(agents[seat],seat);
           if(arm.endsWith('PreAttack'))preAttackAudit=require('./agent45-pre-attack-engine.cjs').installPreAttackEngine(agents[seat],seat);
           if(earlyCoreTM)earlyCoreTMAudit=require('./agent31-early-core-tm.cjs').installEarlyCoreTM(agents[seat],seat,{tm:earlyCoreTM==='tm'});
@@ -292,8 +292,8 @@ function runPanel({raichuPilot=false,rank=6,seed=20261130,seat=0,maxActions=450,
           if(thornsPilot&&[6,24,29].includes(rank))thornsAudit=(thornsPilot==='v4'?installThornsPilotV4:thornsPilot==='v3'?installThornsPilotV3:thornsPilot==='v2'?installThornsPilotV2:installThornsPilot)(agents[1-seat],1-seat);
         }}:{})
       };
-      if(['labLeanGatekeeper','espathraGatekeeper'].includes(arm)){
-        gatekeeper=require('../2026-12/agent31-gatekeeper.cjs').createGatekeeper({seat,deckIds:candidate.cardIds,mode:arm==='espathraGatekeeper'?'jacq':'bridge'});
+      if(['labLeanGatekeeper','espathraGatekeeper','labLeanGatekeeperV2','espathraGatekeeperV2'].includes(arm)){
+        gatekeeper=require('../2026-12/agent31-gatekeeper.cjs').createGatekeeper({seat,deckIds:candidate.cardIds,mode:(arm.startsWith('espathra')?'jacq':'bridge')+(arm.endsWith('V2')?'-v2':'')});
         const storeHook=opts.onRootStoreCreated,agentHook=opts.onRootAgentsCreated,dispatchHook=opts.onRootActionDispatched;
         opts.onRootStoreCreated=(...args)=>{storeHook?.(...args);gatekeeper.attachStore(args[0]);};
         opts.onRootAgentsCreated=(agents)=>{agentHook?.(agents);gatekeeper.attachAgent(agents[seat]);};

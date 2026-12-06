@@ -36,6 +36,7 @@ function chooseWanted(pool,wanted,max,valid) {
  return valid([])?[]:null;
 }
 function createGatekeeper({seat,deckIds,mode='bridge'}) {
+ const v2=mode.endsWith('-v2'),jacq=mode.startsWith('jacq');
  const audit=[];let store,bot,old,last=null,pending=null,turn=-1,attempted=new Set();
  const id=seat===0?101:202;
  function attachStore(s){store=s;}
@@ -104,7 +105,7 @@ function createGatekeeper({seat,deckIds,mode='bridge'}) {
    const max=n.filter(x=>full(x)===MAX),vs=n.filter(x=>full(x)===V),matureV=vs.filter(x=>mature(s,x)),matureF=n.filter(x=>full(x)===FL&&mature(s,x));
    const heldMax=h.filter(c=>c.fullName===MAX).length,heldEsp=h.filter(c=>c.fullName===ESP).length;
    // Direct manual evolution is cheaper than consuming a search/supporter.
-   if((isThreat||mode==='jacq')&&s.turn>2&&p.canEvolve!==false&&!p.cannotEvolvePokemonCards)for(const x of matureV){
+   if((isThreat||jacq)&&s.turn>2&&p.canEvolve!==false&&!p.cannotEvolvePokemonCards)for(const x of matureV){
     const a=play(s,p,held(p,MAX),target(p,x),'evolve-held-core');if(a)return a;
    }
    if(isThreat&&f>=0&&vs.length>0&&max.length===0&&held(p,WOB)){
@@ -117,12 +118,13 @@ function createGatekeeper({seat,deckIds,mode='bridge'}) {
    // has no Ability; our Psychic engines retain theirs.
    if(w===p.active&&plume&&s.turn>2&&matureV.length&&heldMax===0&&!attempted.has('treasure')&&unseen(p,MAX)>0){
     const fuel=h.filter(c=>c.name==='Psychic Energy');
-    const cost=fuel.length>=3?fuel[0]:h.find(c=>c.name==='Fog Crystal'&&h.filter(x=>x.name===c.name).length>=2);
+    const spare=h.find(c=>h.filter(x=>x.fullName===c.fullName).length>=2&&c.name!=='Psychic Energy'&&![MAX,V].includes(c.fullName));
+    const cost=fuel.length>=3?fuel[0]:(h.find(c=>c.name==='Fog Crystal'&&h.filter(x=>x.name===c.name).length>=2)??(v2?spare:null));
     if(cost){const a=play(s,p,held(p,'Mysterious Treasure'),board,'unlock-evolution-item');if(a){pending={kind:'treasure',cost,wanted:[MAX]};attempted.add('treasure');return a;}}
    }
    // Jacq does not use Item access; prioritize an actual evolution host
    // over indiscriminate draw, and preserve the once-per-turn supporter.
-   if(mode==='jacq'&&support(s,p)&&p.canEvolve!==false&&!p.cannotEvolvePokemonCards&&!attempted.has('jacq')){
+   if(jacq&&support(s,p)&&p.canEvolve!==false&&!p.cannotEvolvePokemonCards&&!attempted.has('jacq')){
     const wanted=jacqGoal({matureV:matureV.length,matureF:matureF.length,heldMax,heldEsp,engine:max.length,fuel:h.some(c=>c.name==='Psychic Energy'),threat:isThreat||p.cannotPlayItemCards,availableMax:unseen(p,MAX),availableEsp:unseen(p,ESP)});
     if(wanted.length){
      const a=play(s,p,held(p,'Jacq'),board,'direct-evolution-support',{wanted});if(a){pending={kind:'jacq',wanted};attempted.add('jacq');return a;}
@@ -130,6 +132,22 @@ function createGatekeeper({seat,deckIds,mode='bridge'}) {
       const b=play(s,p,lele,tgt(SlotType.BENCH,f),'wonder-for-evolution',{wanted});if(b){pending={kind:'wonder'};attempted.add('wonder');return b;}
      }
     }
+   }
+   // Convert the current legal Supporter window before exposing Wobbuffet
+   // or passing with a stranded engine and small hand.
+   if(v2&&isThreat&&s.turn>2&&matureV.length&&max.length===0&&heldMax===0&&support(s,p)&&!attempted.has('gate-draw')){
+    const draw=held(p,"Lillie's Determination");
+    const fresh=cards(p.prizes).length===6?8:6;
+    if(draw&&cards(p.deck).length>=fresh&&h.length-1<fresh&&(!held(p,'Jacq')||!jacq)){
+      const a=play(s,p,draw,board,'convert-lock-draw',{hand:h.length,draw:fresh});if(a){attempted.add('gate-draw');return a;}
+    }
+    const iono=held(p,'Iono'),nPrize=cards(p.prizes).length;
+    if(iono&&nPrize>=4&&h.length-1<nPrize&&cards(p.deck).length>=nPrize){
+      const a=play(s,p,iono,board,'convert-lock-iono',{hand:h.length,draw:nPrize});if(a){attempted.add('gate-draw');return a;}
+    }
+   }
+   if(v2&&w===p.active&&plume&&jacq&&max.length===0&&matureV.length&&support(s,p)&&f>=0&&!held(p,'Jacq')&&!held(p,'Tapu Lele-GX')&&unseen(p,'Jacq SVI')>0&&unseen(p,'Tapu Lele-GX GRI')>0&&!attempted.has('fog-lele')){
+    const a=play(s,p,held(p,'Fog Crystal'),board,'unlocked-fog-wonder');if(a){pending={kind:'fog',wanted:['Tapu Lele-GX GRI']};attempted.add('fog-lele');return a;}
    }
    if(w&&plume&&!basicAbilityOff(s)){
     const wi=p.bench.indexOf(w);
@@ -182,6 +200,6 @@ function createGatekeeper({seat,deckIds,mode='bridge'}) {
   };
  }
  function close(){if(bot)bot.decodeNextAction=old;}
- return {attachStore,attachAgent,onDispatched,close,audit,version:'gatekeeper-v1-'+mode};
+ return {attachStore,attachAgent,onDispatched,close,audit,version:(v2?'gatekeeper-v2-':'gatekeeper-v1-')+mode};
 }
 module.exports={gateNeed,jacqGoal,chooseWanted,createGatekeeper};

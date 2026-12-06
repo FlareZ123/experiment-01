@@ -1,0 +1,74 @@
+name: Agent31 Gatekeeper independent available-field
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-gatekeeper-field.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - group: 1
+            blocks: '1:1852467756 9:3910995796 17:2894879100 27:491579556'
+          - group: 2
+            blocks: '2:2624577435 10:641217187 18:2824005291 29:369892275'
+          - group: 3
+            blocks: '3:2539130942 11:2204202918 19:1463798798 30:3801132406'
+          - group: 4
+            blocks: '4:2557377157 12:1833183949 20:56091669 31:1399506525'
+          - group: 5
+            blocks: '5:4124650016 13:536333768 21:3000166000 32:1660490776'
+          - group: 6
+            blocks: '6:1549719295 14:2961839751 22:3655681807'
+          - group: 7
+            blocks: '7:3050338386 15:1805312570 24:2547681570'
+          - group: 8
+            blocks: '8:1207417737 16:2165935185 26:1769829913'
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/agent31-gatekeeper.test.cjs tests/agent31-rank2-native.test.cjs
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native fresh paired blocks
+        run: |
+          for block in ${{ matrix.blocks }}; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-12/agent31-gatekeeper-field-panel.cjs "$rank" "$seed" "artifacts/gatekeeper-field/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gatekeeper-field-${{ matrix.group }}
+          path: artifacts/gatekeeper-field/**/summary.json
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: panel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gatekeeper-field-*
+          path: collected
+      - run: node simulation/twinleaf/2026-12/agent31-gatekeeper-field-report.cjs collected gatekeeper-field-readout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gatekeeper-field-readout
+          path: gatekeeper-field-readout.json
+          retention-days: 30
