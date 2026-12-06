@@ -12,7 +12,7 @@ const isK=c=>name(c)==='Koffing CEC';
 const isD=c=>name(c)==='Duskull PRE';
 const isP=c=>/^(Psychic Energy|Telepathic Psychic Energy)( |$)/.test(name(c));
 const isLock=c=>['Chimecho CIN','Gengar & Mimikyu-GX TEU'].includes(name(c));
-const hp=s=>Math.max(0,Number(pokemon(s)?.hp||0)-Number(s.damage||0));
+const hp=s=>Math.max(0,Number(pokemon(s)?.hp||0)+Number(s.hpBonus||0)-Number(s.damage||0));
 function prizes(c){const n=name(c);return /VMAX|TAG TEAM|Gengar & Mimikyu-GX|Mega .* ex/.test(n)?3:/ VSTAR| V |[- ]GX|[- ]EX| ex( |$)/.test(n)?2:1;}
 function setupOrder(hand,basic=isBasic){
  const bs=hand.filter(basic), funded=hand.some(isP);
@@ -33,12 +33,12 @@ function withRank31Paper(fn){
  const {ChooseCardsPrompt}=load('game/store/prompts/choose-cards-prompt');
  const old=ChooseCardsPrompt.prototype.validate;
  ChooseCardsPrompt.prototype.validate=function(result,state){
-  if(name(this.sourceCard)==='Roxie CEC'&&this.message==='CHOOSE_CARD_TO_DISCARD'){
+  if(name(this.sourceCard)==='Roxie CEC'){
    const p=state.players.find(x=>x.id===this.playerId);
    if(p&&this.cards===p.hand&&Array.isArray(result)){
     const {PokemonCard}=load('game/store/card/pokemon-card');
     const {CardTag}=load('game/store/card/card-types');
-    return result.length>=1&&result.length<=2&&new Set(result).size===result.length&&result.every(c=>cards(p.hand).includes(c)&&c instanceof PokemonCard&&!c.tags.includes(CardTag.POKEMON_GX)&&!c.tags.includes(CardTag.POKEMON_EX));
+    return result.length>=1&&result.length<=2&&new Set(result).size===result.length&&result.every(c=>cards(p.hand).includes(c)&&c instanceof PokemonCard&&!c.hasTag(CardTag.POKEMON_GX)&&!c.hasTag(CardTag.POKEMON_EX));
    }
   }
   return old.call(this,result,state);
@@ -48,19 +48,22 @@ function withRank31Paper(fn){
 }
 function installRank31Pilot(ai,seat,mode){
  const audit=[];
- const {PlayCardAction,AttackAction,UseAbilityAction,RetreatAction,ResolvePromptAction}=load('game/store/actions/game-actions');
- const {PlayerType,SlotType,GamePhase,Stage,CardTag}=load('game/store/card/card-types');
+ const {PlayCardAction,PlayerType,SlotType}=load('game/store/actions/play-card-action');
+ const {AttackAction,UseAbilityAction,RetreatAction}=load('game/store/actions/game-actions');
+ const {ResolvePromptAction}=load('game/store/actions/resolve-prompt-action');
+ const {GamePhase}=load('game/store/state/state');
+ const {Stage,CardTag}=load('game/store/card/card-types');
  const {GameMessage}=load('game/game-message');
  const {PokemonCard}=load('game/store/card/pokemon-card');
  const {ChooseCardsPrompt}=load('game/store/prompts/choose-cards-prompt');
  const {ChoosePokemonPrompt}=load('game/store/prompts/choose-pokemon-prompt');
  const {ConfirmPrompt}=load('game/store/prompts/confirm-prompt');
- const {MoveDamagePrompt}=load('game/store/prompts/move-damage-prompt');
+ 
  const old=ai.decodeNextAction.bind(ai);
  const valid=(s,a)=>{try{return ai.isValidAction(s,a)===true;}catch{return false;}};
  const pkm=c=>c instanceof PokemonCard;
  const basic=c=>pkm(c)&&c.stage===Stage.BASIC;
- const eligible=c=>pkm(c)&&!c.tags.includes(CardTag.POKEMON_GX)&&!c.tags.includes(CardTag.POKEMON_EX);
+ const eligible=c=>pkm(c)&&!c.hasTag(CardTag.POKEMON_GX)&&!c.hasTag(CardTag.POKEMON_EX);
  const board={player:PlayerType.ANY,slot:SlotType.BOARD,index:0};
  const slot=(p,x,side=PlayerType.BOTTOM_PLAYER)=>x===p.active?{player:side,slot:SlotType.ACTIVE,index:0}:{player:side,slot:SlotType.BENCH,index:p.bench.indexOf(x)};
  let pending=null,lastTurn=null;
@@ -81,15 +84,15 @@ function installRank31Pilot(ai,seat,mode){
     const c=a instanceof PlayCardAction?cards(p.hand)[a.handIndex]:null;
     const badRoxie=name(c)==='Roxie CEC'&&!cards(p.hand).some(eligible);
     const badK=mode==='lock-bomb'&&isK(c)&&field(p).length>=2;
-    const badBomb=mode==='lock-bomb'&&a instanceof UseAbilityAction&&['Cursed Blast','Painful Spoons','Sinister Hand'].includes(a.name);
-    if(badRoxie||badK||badBomb){p.supporterTurn=before;return null;}
+    const badBomb=mode==='lock-bomb'&&a instanceof UseAbilityAction&&a.name==='Cursed Blast';
+    if(badRoxie||badK||badBomb){p.supporterTurn=before;return undefined;}
     return a;
    };
   }
  }
  installGuard();
  ai.decodeNextAction=function(state){
-  const p=state.players.find(x=>x.id===ai.playerId)||state.players[seat],o=state.players.find(x=>x.id!==p?.id);
+  const p=state.players.find(x=>x.id===(seat===0?101:202)),o=state.players.find(x=>x.id!==p?.id);
   if(!p||!o)return old(state);
   if(lastTurn!==state.turn){lastTurn=state.turn;pending=null;}
   const q=state.prompts.find(x=>x.playerId===p.id&&x.result===undefined);
@@ -139,7 +142,7 @@ function installRank31Pilot(ai,seat,mode){
    return old(state);
   }
   pending=null;
-  if(mode!=='lock-bomb'||state.activePlayer!==state.players.indexOf(p))return old(state);
+  if(mode!=='lock-bomb'||state.prompts.some(x=>x.result===undefined)||state.phase!==GamePhase.PLAYER_TURN||state.players[state.activePlayer]?.id!==p.id)return old(state);
   const h=cards(p.hand),f=field(p),op=field(o);
   const put=(c,x,kind,next)=>root(state,new PlayCardAction(p.id,h.indexOf(c),x?slot(p,x):board),kind,{card:name(c)},next);
   const active=pokemon(p.active), free=p.bench.find(x=>!pokemon(x));
@@ -149,7 +152,7 @@ function installRank31Pilot(ai,seat,mode){
    if(!budget||f.length<=1)continue;
    const targets=op.map(t=>({x:t,hp:hp(t),prizes:prizes(pokemon(t))}));
    const t=bombPlan({ownPrizes:p.getPrizeLeft(),oppPrizes:o.getPrizeLeft(),budget,targets});
-   if(t){const a=root(state,new UseAbilityAction(p.id,slot(p,x),'Cursed Blast'),'blast',{source:n,target:name(pokemon(t.x)),hp:t.hp,prizes:t.prizes},{kind:'bomb',target:t.x});if(a)return a;}
+   if(t){const a=root(state,new UseAbilityAction(p.id,'Cursed Blast',slot(p,x)),'blast',{source:n,target:name(pokemon(t.x)),hp:t.hp,prizes:t.prizes},{kind:'bomb',target:t.x});if(a)return a;}
   }
   // Development before draw: establish Duskull and keep the opening lock viable.
   if(free){

@@ -1,0 +1,42 @@
+name: Agent10 rank31 source native
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/agent10-rank31-source-native.yml'
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - seed: 1648369994
+            cohort: historical
+          - seed: 2981702635
+            cohort: fresh
+          - seed: 1374621901
+            cohort: fresh
+          - seed: 386714572
+            cohort: fresh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+        working-directory: vendor/twinleaf/ptcg-server
+      - run: npm run build
+        working-directory: vendor/twinleaf/ptcg-server
+      - run: node --test tests/agent10-rank31-source-pilot.test.cjs
+      - run: node simulation/twinleaf/2026-11/agent10-rank31-source-panel.cjs ${{ matrix.seed }} ${{ matrix.cohort }} artifacts/rank31
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rank31-${{ matrix.seed }}
+          path: artifacts/rank31
+          retention-days: 7
