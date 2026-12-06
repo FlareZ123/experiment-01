@@ -1,0 +1,34 @@
+name: Agent45 compact Thorns wall frontier
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent45-compact-thorns-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        block: [0,1,2,3,4,5,6,7]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/2026-12/agent45-wall-frontier.test.cjs tests/2026-12/agent45-tax-pilot.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node simulation/twinleaf/2026-11/agent45-compact-thorns-panel.cjs ${{ matrix.block }} artifacts/compact-thorns
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compact-thorns-${{ matrix.block }}
+          path: artifacts/compact-thorns
