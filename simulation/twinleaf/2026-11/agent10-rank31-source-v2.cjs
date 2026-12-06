@@ -60,7 +60,7 @@ function movementPlan(targets,{limit=2,blastBudget=0,ownPrizes=6,opponentPrizes=
  }
  return plans.sort((a,b)=>Number(b.ko)-Number(a.ko)||b.prizes-a.prizes||a.remaining-b.remaining||b.donorDamage-a.donorDamage)[0]??null;
 }
-function installRank31PilotV2(ai,seat){
+function installRank31PilotV2(ai,seat,{convergent=false}={}){
  const audit=installRank31Pilot(ai,seat,'lock-bomb');
  const native=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
  const {PlayCardAction,PlayerType,SlotType}=native('game/store/actions/play-card-action');
@@ -236,7 +236,7 @@ function installRank31PilotV2(ai,seat){
   const blastBudget=o.getPrizeLeft()>1&&f.length>1?Math.max(0,...p.bench.map(x=>full(x)===DN?130:full(x)===DC?50:0)):0;
   for(const x of f.filter(x=>full(x)===SH||full(x)===RA)){
    if(full(x)===RA&&spoonsTried)continue;
-   const plan=movementPlan(targets,{limit:full(x)===RA?2:1,blastBudget,ownPrizes:p.getPrizeLeft(),opponentPrizes:o.getPrizeLeft()});
+   const plan=(convergent?require('./agent10-rank31-convergent-movement.cjs').convergentMovementPlan:movementPlan)(targets,{limit:full(x)===RA?2:1,blastBudget,ownPrizes:p.getPrizeLeft(),opponentPrizes:o.getPrizeLeft()});
    if(!plan)continue;
    const ability=full(x)===RA?'Painful Spoons':'Sinister Hand';
    if(full(x)===RA)spoonsTried=true;
