@@ -1,4 +1,5 @@
 name: Agent47 paper-corrected Fang architecture panel
+# Re-run after correcting the Life Dew fixture to use the native Tool zone.
 on:
   push:
     branches: [main]

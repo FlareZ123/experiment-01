@@ -49,7 +49,8 @@ test('Claydol must not self-damage if target already has 10 HP or Mist blocks co
 });
 test('Life Dew reduces the self-knockout prize of the Claydol recipient',()=>{
  registerClaydol();const f=fixture(['Claydol','OBF'],['Regidrago VSTAR','SIT']);
- const dew=f.card('Life Dew','PLF');f.p.active.cards.push(dew);f.p.active.tools.push(dew);
+ // Native AttachPokemonToolEffect removes the Tool from slot.cards and stores it in slot.tools only.
+ const dew=f.card('Life Dew','PLF');f.p.active.tools.push(dew);
  f.attack(0);assert.equal(f.p.active.damage,120);
  const ko=new f.KnockOutEffect(f.p,f.p.active);f.store.reduceEffect(f.state,ko);assert.equal(ko.prizeCount,0);
 });
