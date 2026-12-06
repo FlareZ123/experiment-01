@@ -1,0 +1,36 @@
+name: Agent50 Patch Rondo available-field architecture factorial
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent50-patch-field.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent50-patch-rondo.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Isolated native field cells
+        run: node simulation/twinleaf/2026-11/agent50-patch-field-panel.cjs "${{ matrix.shard }}" artifacts/patch-field
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: patch-field-${{ matrix.shard }}
+          path: artifacts/patch-field/**/patch-field-public.json
+          retention-days: 30
