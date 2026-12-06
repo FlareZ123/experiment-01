@@ -29,6 +29,8 @@
 | 31 | rank31-lock-bomb-v5 | Compact Espathra Shadow Rider | 4 | 0 | 0 | 34 |
 | 31 | rank31-lock-bomb-v5 | Direct Fang V16E | 4 | 0 | 0 | 36 |
 
+All three candidate manifests subsequently passed the printing-level paper Expanded legality audit; see the [exact-printing audit](agent31-expanded-candidate-legality.md). The LabLean promo printing metadata was corrected to Trevenant & Dusknoir-GX SMP SM217 before the audit; the card identity remains unchanged.
+
 ## Matched candidate discordances
 
 | Rank | Candidate A | Candidate B | A win / B loss | A loss / B win | Same result | Unresolved |
