@@ -1,0 +1,88 @@
+name: Agent37 exact composite supplemental replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - shard: 0
+            cells: '26:1309442682:0:labLean-base 26:1309442682:0:labLean-composite 26:1309442682:0:leanGlasses-base 26:1309442682:0:leanGlasses-composite'
+          - shard: 1
+            cells: '26:1309442682:1:labLean-base 26:1309442682:1:labLean-composite 26:1309442682:1:leanGlasses-base 26:1309442682:1:leanGlasses-composite'
+          - shard: 2
+            cells: '3:1514402798:1:labLean-base 3:1514402798:1:labLean-composite'
+          - shard: 3
+            cells: '7:2772102865:1:labLean-base 7:2772102865:1:labLean-composite'
+          - shard: 4
+            cells: '13:2493659756:0:leanGlasses-base 13:2493659756:0:leanGlasses-composite'
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cp scripts/agent37-composite-repair.cjs /tmp/agent37-composite-repair.cjs
+          git fetch origin a64166e98614c248d9495ce7050d03592366d68f
+          git checkout --detach a64166e98614c248d9495ce7050d03592366d68f
+          git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Replay exact cells in isolated processes
+        env:
+          CELLS: ${{ matrix.cells }}
+        run: |
+          for cell in $CELLS; do
+            IFS=: read -r rank seed seat arm <<< "$cell"
+            node /tmp/agent37-composite-repair.cjs "$rank" "$seed" "$seat" "$arm"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent37-composite-repair-${{ matrix.shard }}
+          path: artifacts/repair/**/summary.json
+          retention-days: 7
+  publish:
+    if: always()
+    needs: replay
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: agent37-composite-repair-*
+          path: collected
+      - name: Write supplement
+        run: |
+          python - <<'PY'
+          import json,pathlib,os
+          rows=[json.loads(p.read_text()) for p in pathlib.Path('collected').rglob('summary.json')]
+          out={'schema':'agent37-composite-repair-v1','runId':os.environ['GITHUB_RUN_ID'],'replayedRevision':'a64166e98614c248d9495ce7050d03592366d68f','expected':14,'rows':sorted(rows,key=lambda x:(x['rank'],x['seat'],x['arm']))}
+          pathlib.Path('results/aichi-2026/2026-12/agent37-composite-repair.json').write_text(json.dumps(out,indent=2)+'\n')
+          print([(r['rank'],r['seat'],r['arm'],r['status'],len(r.get('door',[]))) for r in rows])
+          PY
+      - name: Publish supplement
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/aichi-2026/2026-12/agent37-composite-repair.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Agent 37: Publish isolated composite supplemental replay"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1
