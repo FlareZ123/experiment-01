@@ -89,7 +89,7 @@ function buildOptions({ rank, seed, seat, arm, outDir }) {
     energyPromptRepair: true,
     maxActions: 950,
     outDir,
-    captureTrace: true,
+    captureTrace: false,
     quiet: true
   };
 

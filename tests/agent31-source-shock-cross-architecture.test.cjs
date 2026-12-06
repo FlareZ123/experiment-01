@@ -89,8 +89,8 @@ test('public CI disables private full-state capture and uploads summary files on
   const runnerSource = fs.readFileSync(path.join(root, 'simulation/twinleaf/2026-12/agent31-source-shock-cross-architecture.cjs'), 'utf8');
   const workflowSource = fs.readFileSync(path.join(root, '.github/workflows/agent31-source-shock-cross-architecture.yml'), 'utf8');
   const reportSource = fs.readFileSync(path.join(root, 'scripts/agent31-source-shock-report.cjs'), 'utf8');
-  assert.ok(runnerSource.includes('captureTrace:false'));
-  assert.ok(!runnerSource.includes('captureTrace:true'));
+  assert.match(runnerSource, /captureTrace:\s*false/);
+  assert.doesNotMatch(runnerSource, /captureTrace:\s*true/);
   assert.ok(workflowSource.includes('registration.json'));
   assert.ok(workflowSource.includes('summary.json'));
   assert.ok(!workflowSource.includes('path: artifacts/source-shock/'));
