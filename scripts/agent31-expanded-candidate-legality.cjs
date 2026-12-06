@@ -167,7 +167,7 @@ const markdown = [
   '',
   'Format: paper Expanded, Black & White onward. This is a printing-level audit of the three fixed 60-card candidate manifests used in the 48-game source-shock panel.',
   '',
-  'Banlist basis: the repository\\'s 2026-11-13 official-banlist reconciliation plus eight exact-printing corrections for stale bundled legality flags. The official Pokémon July 31, 2026 announcement stated that no Expanded banned-list changes were made. See the [official announcement](' + report.officialAnnouncement + ').',
+  "Banlist basis: the repository's 2026-11-13 official-banlist reconciliation plus eight exact-printing corrections for stale bundled legality flags. The official Pokémon July 31, 2026 announcement stated that no Expanded banned-list changes were made. See the [official announcement](" + report.officialAnnouncement + ").",
   '',
   'Banned printings in the overlay: ' + bannedPrintings.size + ' (expected 49 from the repository reconciliation).',
   '',
