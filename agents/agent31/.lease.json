@@ -1,6 +1,7 @@
 {
-  "run_id": "agent31-normal7-2026-12-06T08:37:56.644Z",
-  "claimed_at": "2026-12-06T08:37:56.644Z",
+  "run_id": "agent31-chat-2026-12-06T11:28:21.507Z-normal5-gpt6.2",
+  "claimed_at": "2026-12-06T11:28:21.507Z",
   "mode": "normal",
-  "rng": 7
+  "selection_draw": 5,
+  "previous_claim": "2026-12-06T08:37:56.644Z"
 }
