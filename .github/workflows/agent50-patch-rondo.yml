@@ -1,0 +1,49 @@
+name: Agent50 Patch Rondo native architecture crossover
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent50-patch-rondo.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: diagnostic, cohort: diagnostic, blocks: '10:2850703325 32:1642549835'}
+          - {group: fresh-drago-a, cohort: fresh, blocks: '10:3116547775 10:2602843626 13:189672604'}
+          - {group: fresh-drago-b, cohort: fresh, blocks: '18:1177753386 32:4240384695 32:3119004550'}
+          - {group: source30, cohort: fresh, blocks: '30:231699666 30:4031408201'}
+          - {group: control, cohort: control, blocks: '24:2864966809 29:1871460712'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent50-patch-rondo.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native paired structural crossover
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+          COHORT: ${{ matrix.cohort }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent50-patch-rondo-panel.cjs "$rank" "$seed" "$COHORT" "artifacts/patch/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: patch-rondo-${{ matrix.group }}
+          path: artifacts/patch/**/patch-public-summary.json
+          retention-days: 30
