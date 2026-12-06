@@ -26,6 +26,7 @@ function createRank2Bridge({native,enginePin,seat,mode='hybrid'}){
  function attachAgent(ai){
   assert.ok(store&&provenance&&!bot);bot=ai;old=bot.decodeNextAction;
   ai.decodeNextAction=function(state){
+   if(state!==store.state)return old.call(bot,state);
    if(last){audit.push({...last.row,dispatched:false,reason:'superseded-before-dispatch'});last=null}
    const p=state.prompts.find(p=>p.result===undefined);
    if(p){

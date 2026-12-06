@@ -1,4 +1,4 @@
-name: Agent31 rank2 detached policy native bridge
+name: Agent31 rank2 detached policy isolated native cells
 on:
   workflow_dispatch:
   push:
@@ -9,7 +9,7 @@ permissions:
 jobs:
   panel:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 65
     strategy:
       fail-fast: false
       max-parallel: 4
