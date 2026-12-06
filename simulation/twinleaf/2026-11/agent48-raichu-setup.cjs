@@ -20,11 +20,12 @@ function chooseCore(cards,wanted,max,valid){
  while(out.length){if(valid(out))return out;out.pop();}
  return null;
 }
-function chooseCost(cards,n,board,funded,excluded){
+function chooseCost(cards,n,board,funded,excluded,{turn=0,v2=false}={}){
  const remaining=cards.filter(c=>c!==excluded);
  const score=c=>{
  const r=role(c);if(r&&remaining.filter(x=>role(x)===r).length<=1&&!board.some(x=>role(x)===r))return -100;
- if(energy(c))return 8;
+ if(energy(c))return v2?(c.name.startsWith('Unit Energy')?3:12):8;
+ if(v2){if(c.name==='Battle VIP Pass'&&turn>2)return 30;if(['Secret Box','Forest Seal Stone','Hisuian Heavy Ball','Redeemable Ticket'].includes(c.name))return -20;if(['Carmine',"Professor's Research","Lillie's Determination"].includes(c.name)&&remaining.filter(x=>['Carmine',"Professor's Research","Lillie's Determination"].includes(x.name)).length===1)return -20;}
  if(c.name==='Battle Compressor')return -10;
  if(c.name==='Escape Rope'||c.name==='Rescue Stretcher'||c.name==='Rescue Carrier')return -5;
  return remaining.filter(x=>x.name===c.name).length>1?5:1;
@@ -33,6 +34,7 @@ function chooseCost(cards,n,board,funded,excluded){
  function pick(i,selected){
  if(selected.length===n){
  if(!funded&&remaining.some(energy)&&!remaining.some(c=>energy(c)&&!selected.includes(c)))return null;
+ if(v2&&!funded&&remaining.some(c=>c.name.startsWith('Unit Energy'))&&!remaining.some(c=>c.name.startsWith('Unit Energy')&&!selected.includes(c)))return null;
  for(const c of selected){const r=role(c);if(r&&!board.some(x=>role(x)===r)&&!remaining.some(x=>role(x)===r&&!selected.includes(x)))return null;}
  return selected;
  }
@@ -40,12 +42,31 @@ function chooseCost(cards,n,board,funded,excluded){
  return null;
  }return pick(0,[]);
 }
+function chooseSecretBox(cards,wanted,turn,activeName,board,hand,valid){
+ const item=turn<=2&&wanted.some(k=>k==='pika'||k==='volt')?['Battle VIP Pass','Quick Ball','Ultra Ball','Hisuian Heavy Ball','Trainers\' Mail','Battle Compressor']:wanted.some(k=>k==='rai'||k==='ele')?['Ultra Ball','Rescue Stretcher','Trainers\' Mail','Hisuian Heavy Ball','Battle Compressor']:['Battle Compressor','Rescue Stretcher','Rescue Carrier','Trainers\' Mail','Escape Rope'];
+ const tool=activeName==='Alolan Raichu'?['Telescopic Sight','U-Turn Board','Forest Seal Stone']:['U-Turn Board','Forest Seal Stone','Telescopic Sight'];
+ const supporter=turn===1?['Carmine',"Lillie's Determination","Professor's Research"]:["Lillie's Determination","Professor's Research",'Carmine','Gladion'];
+ const stadium=['PokéStop','Sky Field'];
+ const groups=[item,tool,supporter,stadium],selected=[];
+ for(const group of groups){const c=group.map(n=>cards.find(c=>c.name===n&&!selected.includes(c))).find(Boolean);if(c)selected.push(c);}
+ // Native category validation remains authoritative; try largest valid subset.
+ for(let k=selected.length;k>0;k--){
+  function visit(i,out){if(out.length===k)return valid(out)?out:null;for(let j=i;j<selected.length;j++){const v=visit(j+1,[...out,selected[j]]);if(v)return v;}return null;}
+  const a=visit(0,[]);if(a)return a;
+ }return null;
+}
+function chooseOwnerPayment(prompt,hand,pending,board,funded,turn,v2){
+ const pool=prompt.cards?.cards??[];
+ if(!pending?.cost||!pool.every(c=>hand.includes(c)))return null;
+ if(pending.cost.length===prompt.options.min&&pending.cost.every(c=>pool.includes(c)))return pending.cost;
+ return chooseCost(pool,prompt.options.min,board,funded,null,{turn,v2});
+}
 function nativeOptions(mode,seat){
- if(!['rules','tactical','setup'].includes(mode))throw Error('invalid Raichu mode');
+ if(!['rules','tactical','setup','setup2'].includes(mode))throw Error('invalid Raichu mode');
  const base={electroRainDamageCorrection:true,electrodeGXEnergyCorrection:true};
  return mode==='rules'?base:{...base,electrodeGXPrizeTradePolicy:true,raichuSightToolPolicy:true,raichuPrizeAllocationPolicy:true,rank4RaichuCompressorSeat:seat,rank4RaichuRopePivotSeat:seat,rank4RaichuBombRecipientSeat:seat};
 }
-function installRaichuSetup(agent,seat){
+function installRaichuSetup(agent,seat,{v2=false}={}){
  const {PlayCardAction,PlayerType,SlotType}=require(path.join(root,'game/store/actions/play-card-action'));
  const {UseAbilityAction,RetreatAction}=require(path.join(root,'game/store/actions/game-actions'));
  const {ResolvePromptAction}=require(path.join(root,'game/store/actions/resolve-prompt-action'));
@@ -53,6 +74,7 @@ function installRaichuSetup(agent,seat){
  const {GameMessage}=require(path.join(root,'game/game-message'));
  const {StateUtils}=require(path.join(root,'game/store/state-utils'));
  const {ChooseCardsPrompt}=require(path.join(root,'game/store/prompts/choose-cards-prompt'));
+ const {ConfirmPrompt}=require(path.join(root,'game/store/prompts/confirm-prompt'));
  const original=agent.decodeNextAction.bind(agent),id=seat===0?101:202,audit=[];
  let pending=null,lastTurn=-1,failed=new Set();
  const emit=(kind,action,detail)=>{audit.push({kind,...detail});return action;};
@@ -62,17 +84,19 @@ function installRaichuSetup(agent,seat){
  const hand=p.hand.cards,slots=[p.active,...p.bench],board=slots.map(x=>x.getPokemonCard()).filter(Boolean),funded=slots.some(x=>['rai','pika','ditto'].includes(role(x.getPokemonCard()))&&x.energies.cards.length>0);
  const valid=a=>{try{return agent.isValidAction(state,a)}catch{return false}};
  const resolve=(result,kind)=>{try{if(q.validate(result,state))return emit(kind,new ResolvePromptAction(q.id,result),{turn:state.turn,cards:Array.isArray(result)?result.map(c=>c.name):result});}catch{}return null;};
+ if(v2&&pending?.entry&&q instanceof ConfirmPrompt&&q.message===GameMessage.WANT_TO_USE_ABILITY){const a=resolve(true,'entry-draw-confirm');if(a){pending=null;return a;}}
  if(q instanceof ChooseCardsPrompt){
   if(q.cards===p.hand&&q.message===GameMessage.CHOOSE_STARTING_POKEMONS){
    const b=hand.filter(c=>['pika','volt','ditto'].includes(role(c)));
    const ordered=['pika','ditto','volt'].flatMap(r=>b.filter(c=>role(c)===r));
    const chosen=ordered.slice(0,3);if(chosen.length){const a=resolve(chosen,'starting-core');if(a)return a;}
   }
-  if(pending&&q.cards===p.hand&&q.message===GameMessage.CHOOSE_CARD_TO_DISCARD){
-   const a=resolve(pending.cost,'core-search-cost');if(a)return a;
+  if(pending&&q.message===GameMessage.CHOOSE_CARD_TO_DISCARD&&(q.cards===p.hand||v2&&q.cards!==p.deck)){
+   const cost=v2?chooseOwnerPayment(q,hand,pending,board,funded,state.turn,v2):pending.cost;
+   if(cost){const a=resolve(cost,'core-search-cost');if(a)return a;}
   }
   if(pending&&q.cards===p.deck&&(q.message===GameMessage.CHOOSE_CARD_TO_HAND||q.message===GameMessage.CHOOSE_CARD_TO_PUT_ONTO_BENCH)){
-   const selection=chooseCore(q.cards.cards,pending.wanted,pending.max,x=>q.validate(x,state));pending=null;
+   const selection=v2&&pending.secret?chooseSecretBox(q.cards.cards,pending.wanted,state.turn,p.active.getPokemonCard()?.name,board,hand,x=>q.validate(x,state)):chooseCore(q.cards.cards,pending.wanted,pending.max,x=>q.validate(x,state));pending=null;
    if(selection){const a=resolve(selection,'core-search-target');if(a)return a;}
   }
   if(pending?.ditto&&q.cards===p.hand){
@@ -106,10 +130,17 @@ function installRaichuSetup(agent,seat){
  }
  }
  const wanted=need(board,hand);
+ if(v2&&wanted.length){
+ const c=hand.find(x=>x.name==='Secret Box');
+ if(c&&!failed.has('Secret Box')){
+ const cost=chooseCost(hand,3,board,funded,c,{turn:state.turn,v2});
+ if(cost){const a=play(c,-1,'secret-box-core-bridge',{wanted});if(a){pending={secret:true,wanted,max:4,cost};failed.add('Secret Box');return a;}}
+ }
+ }
  for(const [name,n,max,eligible] of [['Battle VIP Pass',0,2,['pika','volt']],['Quick Ball',1,1,['pika','volt']],['Ultra Ball',2,1,['pika','volt','rai','ele']]]){
  const c=hand.find(x=>x.name===name),w=wanted.filter(x=>eligible.includes(x));
  if(!c||!w.length||failed.has(name)||(empty<0&&w.every(x=>['pika','volt'].includes(x))))continue;
- const cost=chooseCost(hand,n,board,funded,c);if(!cost)continue;
+ const cost=chooseCost(hand,n,board,funded,c,{turn:state.turn,v2});if(!cost)continue;
  const a=play(c,-1,'core-search',{wanted:w});if(a){pending={wanted:w,max,cost};failed.add(name);return a;}
  }
  const ri=slots.findIndex(x=>role(x.getPokemonCard())==='rai'),pi=slots.findIndex(x=>role(x.getPokemonCard())==='pika');
@@ -121,6 +152,26 @@ function installRaichuSetup(agent,seat){
  const c=hand.find(x=>x.name?.startsWith('Unit Energy'))||(ri>=0&&p.getPrizeLeft()>state.players[1-state.activePlayer].getPrizeLeft()?hand.find(energy):null);
  if(c){const a=play(c,ri>=0?ri:pi,'fund-core');if(a)return a;}
  }
+ if(v2){
+ const incomplete=!board.some(x=>role(x)==='rai')||!board.some(x=>role(x)==='ele');
+ const protectedEvolution=hand.some(x=>['rai','ele'].includes(role(x))&&!board.some(y=>role(y)===role(x)));
+ if(incomplete&&empty>=0&&hand.length<=4&&!failed.has('entry-draw')){
+  const c=hand.find(x=>x.name==='Crobat V'&&hand.length<5)||(!protectedEvolution?hand.find(x=>/Dedenne[- ]GX/.test(x.name)):null);
+  if(c){const a=play(c,empty,'entry-draw');if(a){failed.add('entry-draw');pending={entry:c.name};return a;}}
+ }
+ if(incomplete&&state.turn<=2&&!p.usedSquawkAndSeizeThisTurn&&!protectedEvolution&&!failed.has('squawk')){
+  const si=slots.findIndex(x=>x.getPokemonCard()?.name==='Squawkabilly ex');
+  if(si>=0&&hand.length<=4){const a=new UseAbilityAction(id,'Squawk and Seize',target(si));if(valid(a)){failed.add('squawk');return emit('squawk-draw',a,{turn:state.turn});}}
+ }
+ if(incomplete&&hand.length<=4&&!failed.has('draw-supporter')){
+  const c=hand.find(x=>x.name==="Lillie's Determination")||(!protectedEvolution?hand.find(x=>["Carmine","Professor's Research"].includes(x.name)):null);
+  if(c){const a=play(c,-1,'draw-supporter');if(a){failed.add('draw-supporter');return a;}}
+ }
+ if(incomplete&&hand.length<=3&&!failed.has('farewell')){
+  const ui=slots.findIndex((x,i)=>i>0&&x.getPokemonCard()?.name==='Unown'&&x.energies.cards.length===0);
+  if(ui>0){const a=new UseAbilityAction(id,'Farewell Letter',target(ui));if(valid(a)){failed.add('farewell');return emit('farewell-draw',a,{turn:state.turn});}}
+ }
+ }
  if(ri>0&&slots[ri].energies.cards.length){
  const a=new RetreatAction(id,ri-1);if(valid(a))return emit('pivot-raichu',a,{turn:state.turn});
  }
@@ -128,4 +179,4 @@ function installRaichuSetup(agent,seat){
  };
  return audit;
 }
-module.exports={role,need,chooseCore,chooseCost,nativeOptions,installRaichuSetup};
+module.exports={role,need,chooseCore,chooseCost,chooseSecretBox,chooseOwnerPayment,nativeOptions,installRaichuSetup};
