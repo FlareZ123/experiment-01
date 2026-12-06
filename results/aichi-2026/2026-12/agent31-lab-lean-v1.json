@@ -54,9 +54,10 @@
       "name": "Trevenant & Dusknoir-GX",
       "printing": {
         "set": "SMP",
-        "number": "217",
+        "number": "SM217",
         "language": "en"
-      }
+      },
+      "id": "smp-SM217"
     },
     {
       "category": "Pokémon",
