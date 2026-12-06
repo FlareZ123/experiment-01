@@ -1,0 +1,2 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');const {denialWindow}=require('../simulation/twinleaf/2026-12/agent31-seal-denial.cjs');const x={turn:2,activeCore:true,activeEnergy:0,max:0,cores:1,dde:true,temple:false,stadiumSpent:false,shadowMistReady:false};test('only actual stranded early core and public DDE',()=>{assert.equal(denialWindow(x),true);for(const d of [{turn:6},{activeEnergy:1},{max:1},{cores:2},{dde:false},{temple:true},{stadiumSpent:true},{shadowMistReady:true}])assert.equal(denialWindow({...x,...d}),false);});

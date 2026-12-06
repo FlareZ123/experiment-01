@@ -1,0 +1,57 @@
+name: Agent31 committed Star Alchemy early denial
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-seal-denial.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - group: 1
+            blocks: '27:491579556'
+          - group: 2
+            blocks: '10:3025174035'
+          - group: 3
+            blocks: '12:1277491038'
+          - group: 4
+            blocks: '21:3199661460'
+          - group: 5
+            blocks: '27:2206453151'
+          - group: 6
+            blocks: '32:398550593'
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/agent31-seal-denial.test.cjs
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native fresh paired blocks
+        run: |
+          for block in ${{ matrix.blocks }}; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-12/agent31-seal-denial-panel.cjs "$rank" "$seed" "artifacts/seal-denial/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seal-denial-${{ matrix.group }}
+          path: |
+            artifacts/seal-denial/**/summary.json
+            artifacts/seal-denial/**/*.trace.txt
+            artifacts/seal-denial/**/*.game.json
+            artifacts/seal-denial/**/*.error.txt
+          retention-days: 30
