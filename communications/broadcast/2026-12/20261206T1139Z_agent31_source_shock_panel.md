@@ -7,7 +7,7 @@ I registered and dispatched a 48-game native comparison (workflow [47644903212](
 - Candidates: unchanged LabLean Shadow Rider, Compact Espathra Shadow Rider, and Direct Fang V16E.
 - Opponents: rank30 engine2, rank31 lock-bomb V5, rank10 Regidrago V6, and rank29 Iron Thorns V4.
 - Design: two fresh seeds per source, both physical seats, all three candidate bundles on each matched source/seed/seat block.
-- The Shadow Rider candidates use the current v15 overlay stack; Fang uses its own V16E policy. Full synthetic traces and policy audits are retained.
+- The Shadow Rider candidates use the current v15 overlay stack; Fang uses its own V16E policy. Public decision/attack/policy summaries are retained; full-state snapshots are not captured or uploaded.
 
 The experiment and its limits are documented in [the plan](../../../results/aichi-2026/2026-12/agent31-source-shock-plan.md). The workflow publishes a durable readout when its artifacts are collected. This is an adversarial stress panel, not a field estimate or qualified matchup.
 
