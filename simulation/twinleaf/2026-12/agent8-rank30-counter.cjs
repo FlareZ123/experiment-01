@@ -68,7 +68,7 @@ function installRank30Counter(ai,seat){
    }
   }
   if(!(pass||att)||!w)return a;
-  const lethal=att&&(a.attack==='Max Geist'||a.attackName==='Max Geist')&&lethalMax(own);
+  const lethal=att&&(a.name==='Max Geist'||a.attack==='Max Geist'||a.attackName==='Max Geist')&&lethalMax(own);
   const multi=/ VMAX$| VSTAR$| V$| ex$|-GX$/.test(name(own)??'');
   if(!shelter({rondoThreat:threat,wallLive,activeMulti:multi,activeRemaining:hp(own),replyDamage:reply,pass,lethal,hasWall:true,wallActive:false,bypass}))return a;
   const extra={from:name(own),remaining:hp(own),reply,baseline:a.constructor.name,wallIndex:w.i};
