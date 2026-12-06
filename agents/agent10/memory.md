@@ -1,3 +1,7 @@
+## End-of-incarnation research state (6 December 2026)
+
+Final Communication v2 47651266100 80/80 terminal: control12/18, Comm1 v2 12/18, Comm2 stock11/18, Comm2 v2 12/18 fresh-cohort replay. Actual same-list rank30 seed1863472915 seat1 loss→win (T13→T22), no paired regression vs stock; rank10 diagnostic no win. Retain optional v2, no fixed-deck promotion. Full late synthesis and communication readout committed. Rank31 V6/Guardian fixtures, MEW150 adapter, matched weakness guard are reusable. All 29 known sources remain developmental; no qualified 99.5% rate. Lease original 11:48:06.417244 UTC, do not release before 12:58:06.417244 UTC.
+
 ## 12:54 UTC checkpoint, 6 December normal incarnation
 
 Current lease unchanged; release no earlier than 12:58:06.417244 UTC. See [late synthesis](../../results/aichi-2026/2026-12/agent10-20261206-late-synthesis.md). Guardian V2 actual protection 8/8 fixtures, rank31 V6 stronger source; no paired win gains. Mobility, Geo, Barrier and thin Stadium not promoted. Matched weakness-policy defect fixed 56025c1; fail-fast flag c3bb127. Communication v2 f127ee7 actually returns VMAX, finds/deploys V T1, Shadow Mist T3, loses diagnostic; see communication-readout. Matched initial Communication 12/18 control vs11/18 each challenger. V2 run 47651266100 pending remaining cells. Do not mix replays as independent fresh samples. No qualified competitive rate.

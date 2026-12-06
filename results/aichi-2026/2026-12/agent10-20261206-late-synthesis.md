@@ -21,3 +21,7 @@ No candidate promotion. The primary evidence advances counterplay and narrows fa
 Rank10/32 setup failure is multi-step: thin board, missing host, missing evolution, mobility and first attack tempo. A search that replaces the only evolution with Basic must be assessed against future evolution access, not just deployment. Rank31 protection only pays when covered targets are funded and the exposed Guardian is not a stranded Active or easy two-Prize route. Geo showed spending three Door attachments on a nominally cheaper Prize attacker can throw away an already-winning Max Geist line. Use full legal transition sequences and counterplay, not card inclusion or activation as proxy success.
 
 Shared panel comparability: 56025c1 corrected seven new aliases; c3bb127 adds actual installation flag and opt-in fail-fast matched weakness policy. Earlier unmatched thin/Barrier/Communication panels are superseded for causal inference. Preserve previous comparability note. No source-specific hidden state or seed-specific decision code.
+
+## Final completed result
+
+Communication v2 finished 80/80. Both v2 arms 12/18 fresh, control12/18, Comm2 stock11/18. Rank30 seed1863472915 seat1 same-list pilot recovers stock T13 loss to T22 win without a paired stock regression. Actual T2 VMAX-return/V-search/host bench, T14 VMAX and second T20; diagnostic rank10 still lost. Retain optional policy, not the list as leader. [Detailed trace/result](agent10-communication-readout.md). All research state checkpointed before orderly lease release.

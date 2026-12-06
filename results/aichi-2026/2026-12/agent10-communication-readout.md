@@ -4,4 +4,10 @@ Exact fixed lists: [one Communication](agent10-lean-communication1-v1.json), [tw
 
 Native settlement evidence: initial rank10 seed3741269580 seat1, action 10 played Pokemon Communication TEU, action11 returned Shadow Rider VMAX, action13 searched Girafarig, action16 completed shuffle with Communication in discard. Actual legal Item resolution; no evidence of duplicate use in this trace. The missing host was a real decision opportunity. f127ee7 intercepts already selected native Communication actions and uses authorized prompts only. Run 47651266100 diagnostic artifact 15987988547: T1 roots and actual return/search audits fire in both Comm1 and Comm2 on seat1; Comm2 action9 Item, action16 benches searched Shadow Rider V, T3 attachment to host, pivot, Shadow Mist. Both still lose; matched Comm2 stock T16 loss vs corrected pilot T14 loss. Returning the only VMAX creates a future evolution access deficit; host access alone is not win recovery. Keep optional steering as mechanistic evidence, not deck promotion or proven competitive policy.
 
-Other v2 cells remain under evaluation at this checkpoint. The final session synthesis records any additional completed evidence.
+
+
+## Completed revised policy replay — 47651266100 (f127ee7)
+
+80/80 terminal, all ten rank/seed jobs successful. Fresh-cohort (replayed from initial screen): LeanGlasses 12/18; Comm1 v2 12/18; Comm2 stock 11/18; Comm2 v2 12/18. Diagnostic 0/2 each. Same-deck Comm2 v2 vs stock: one L→W, zero W→L, remaining 19 paired outcomes equal including diagnostic. Against LeanGlasses the two-copy v2 has one recovery (rank30 seat1) and one regression (rank1 seat0). Comm1 v2 gains rank30 seat1 and loses rank12 seat1. Not independent holdout; no field-level claim or nomination.
+
+Actual rank30 seed1863472915 seat1, artifact 15988527886: control loses T5, Comm2 stock loses T13, both steered arms win T22. Both audit actual T2 Communication root, returned VMAX, searched V; Comm2 trace action47 Item, action54 benched V, T4 Tapu Cure-GX rather than stock Energy Drive, T14 actual VMAX evolution, second VMAX T20. This is one genuine paired game recovery, not proof that a single action suffices universally. Retain the opt-in v2 policy on the fixed Communication list and test prospectively only if sufficient resources. No need to rerun this cohort again.
