@@ -40,6 +40,6 @@ All source lists are authenticated originals. The official Aichi Open League ben
 
 ## Interpretation boundary
 
-This deliberately difficult four-rank panel is designed to expose source-policy sensitivity and architecture-specific failure modes. It is not representative enough to estimate a 29- or 32-rank mean, and the source pilots are developmental rather than established human-equivalent opponents. Report per-rank outcomes, paired discordances, terminal coverage and trace completeness. Do not call any result a qualified matchup, a paper win rate, or evidence that the 99.5% target has been achieved.
+This deliberately difficult four-rank panel is designed to expose source-policy sensitivity and architecture-specific failure modes. It is not representative enough to estimate a 29- or 32-rank mean, and the source pilots are developmental rather than established human-equivalent opponents. Report per-rank outcomes, paired discordances, terminal coverage and public attack/decision-audit coverage. Do not call any result a qualified matchup, a paper win rate, or evidence that the 99.5% target has been achieved.
 
-The next decision should follow actual game traces: inspect candidate losses and source responses, distinguish list limitations from policy mistakes, and only then choose a genuinely structural next experiment.
+The next decision should follow public attack histories and policy audits: inspect candidate losses and source responses, distinguish list limitations from policy mistakes, and only then choose a genuinely structural next experiment.
