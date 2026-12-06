@@ -7,7 +7,7 @@ const sourceOptions=rank=>[6,24,29].includes(rank)?{thornsPilot:'v4'}:rank===30?
 function buildOptions(rank,seed,seat,arm,outDir){
  if(!MATRIX.some(x=>x.rank===rank&&x.seed===seed)||![0,1].includes(seat)||!ARMS.includes(arm))throw Error('unregistered cell');
  const opts=baselineOptions({rank:10,seed:1057979033,seat,arm:'labLean',outDir});
- return {...opts,...sourceOptions(rank),regidragoPilot:rank===10?'v6':rank===32?'v2':false,rank,seed,arms:[arm],...(arm==='labLean'?{}:{alignCandidateTo:'labLean'}),captureTrace:false};
+ return {...opts,...sourceOptions(rank),regidragoPilot:rank===10?'v6':rank===32?'v2':false,rank,seed,arms:[arm],...(arm==='labLean'?{}:{alignCandidateTo:'labLean'}),captureTrace:false,stockTelemetry:true};
 }
 function summary(r,seat,arm,result){
  const o=result.outcomes?.[0]??{};
