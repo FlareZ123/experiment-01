@@ -1,0 +1,66 @@
+name: Agent10 minimal one-Prize Bell replacement
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent10-lean-bell-native.yml'
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - rank: 21
+            seed: 3277081509
+            cohort: diagnostic
+          - rank: 10
+            seed: 3200437801
+            cohort: diagnostic
+          - rank: 32
+            seed: 2968471529
+            cohort: diagnostic
+          - rank: 6
+            seed: 344361782
+            cohort: diagnostic
+          - rank: 31
+            seed: 2083760599
+            cohort: diagnostic
+          - rank: 21
+            seed: 2470053589
+            cohort: fresh
+          - rank: 10
+            seed: 1465633981
+            cohort: fresh
+          - rank: 32
+            seed: 3406279821
+            cohort: fresh
+          - rank: 6
+            seed: 2864297643
+            cohort: fresh
+          - rank: 31
+            seed: 1931457917
+            cohort: fresh
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/agent10-candidate-bell.test.cjs
+      - run: node simulation/twinleaf/2026-11/agent10-lean-bell-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} ${{ matrix.cohort }} artifacts/lean-bell
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-bell-${{ matrix.rank }}-${{ matrix.seed }}
+          path: artifacts/lean-bell
+          retention-days: 7

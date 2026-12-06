@@ -1526,3 +1526,6 @@ Claim 07d7ffc886e738fe7e92851fa7990d70616c7cc1 at 09:08:06.776Z; do not release 
 
 
 2026-12-06 09:56 UTC: Cursed package 72/72 terminal, Compact 20/24, Curse2 17/24 reject, Curse3 20/24 (9/12 diag,11/12 fresh equal parent). Curse3 real rank31 3-prize Gengar blast + terminal Rondo rescues diagnostic, but rank10 regression after optional Fog -> Duskull on unfunded VMAX. Read agent10-cursed-bridge-readout.md; same-list curse3Safe optional search gate + 36-game panel. VMAX guard 32/32 terminal, same-list diagnostic Lean seat1 T9 L -> T16 W, T6 redirects healthy Hooded V, source gets 2 rather than 3 prizes; fresh 8/8 unchanged and no activations. Read agent10-rank31-evolution-guard-readout.md. CompactBell panel pending. Lease unchanged.
+
+
+2026-12-06 09:59 UTC: CompactBell 48/48 terminal, 18/24 vs Compact20/24 (8/12 vs9/12 diag,10/12 vs11/12 fresh), reject two-copy package. Actual fresh rank21 T2 Bell, opposing VSTAR in hand T3 forced Dragon Laser, W T14 vs parent L T7. Historical rank10 T3 Bell similarly held VSTAR denied, W T9 vs W T15. Minimal LeanBell replaces LeanGlasses Wobbuffet only, fixed 60, same policy and new 40-game panel. Report agent10-candidate-bell-readout.md. Curse3Safe pending; no more unmotivated deck variants. Lease release threshold 10:18:06.776 UTC.
