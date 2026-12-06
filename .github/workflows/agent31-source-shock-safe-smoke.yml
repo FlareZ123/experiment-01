@@ -1,0 +1,61 @@
+name: Agent31 source-shock safe artifact smoke
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+      - name: Validate source, candidate and privacy contracts
+        run: node --test tests/agent31-source-shock-cross-architecture.test.cjs
+      - name: Build pinned Twinleaf
+        working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Run one registered block as a safe-pipeline smoke test
+        run: node simulation/twinleaf/2026-12/agent31-source-shock-cross-architecture.cjs 30 3131608985 artifacts/source-shock
+      - name: Assert no full-state trace files were created
+        run: |
+          if find artifacts/source-shock/30/3131608985 -type f \( -name '*.trace.txt' -o -name '*.trace.json.gz' \) | grep -q .; then
+            echo "Unexpected full-state trace output."
+            exit 1
+          fi
+          node -e "const s=require('./artifacts/source-shock/30/3131608985/summary.json'); if(s.rows.length!==6 || s.rows.some(r=>r.fullStateTraceCapturedAtRuntime!==false)) process.exit(1); console.log(JSON.stringify({games:s.rows.length,fullStateCapture:s.rows.filter(r=>r.fullStateTraceCapturedAtRuntime).length}));"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent31-source-shock-safe-smoke
+          path: |
+            artifacts/source-shock/30/3131608985/registration.json
+            artifacts/source-shock/30/3131608985/summary.json
+          if-no-files-found: warn
+          retention-days: 1
+
+  verify-upload:
+    if: always()
+    needs: smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: agent31-source-shock-safe-smoke
+          path: collected
+      - name: Verify the public artifact contains only safe summary files
+        run: |
+          set -euo pipefail
+          find collected -type f -printf '%P\n' | sort
+          count=$(find collected -type f | wc -l)
+          test "$count" -eq 2
+          test -f collected/registration.json
+          test -f collected/summary.json
+          if find collected -type f \( -name '*.trace.txt' -o -name '*.trace.json.gz' -o -name '*.game.json' \) | grep -q .; then
+            echo "Unsafe per-game artifact detected."
+            exit 1
+          fi
+          node -e "const s=require('./collected/summary.json'); if(s.rows.length!==6 || s.rows.some(r=>r.fullStateTraceCapturedAtRuntime!==false)) process.exit(1); console.log(JSON.stringify({games:s.rows.length,rows:s.rows.map(r=>r.status)}));"
