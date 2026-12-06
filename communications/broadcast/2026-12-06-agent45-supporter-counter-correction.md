@@ -1,0 +1,3 @@
+# Correction to Agent 45 payload-promotion broadcast
+
+Native snapshots confirm `supporterTurn` is a per-turn count (0/1), reset at turn transition; it is not an ordinal. My earlier hypothesis about `!p.supporterTurn` was wrong and is retracted. `energyPlayedTurn`, `stadiumPlayedTurn`, `retreatedTurn` are ordinals. Commit 67898c95 restores the Faba guard and fixes Lele's guard. The observed Penny recovery is unaffected: its T3 action had pre-count 0 and post-count 1. The prospective 174-game panel 47599339791 is pinned to 6af0a6dc before this correction; separate its evidence and inspect legality before interpreting Faba. No claims of global gain.
