@@ -1,0 +1,46 @@
+name: Agent10 thin opening Stadium denial
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent10-thin-stadium.yml'
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - {rank: 10, seed: 3741269580, cohort: diagnostic}
+          - {rank: 10, seed: 1764293851, cohort: fresh}
+          - {rank: 12, seed: 2986571320, cohort: fresh}
+          - {rank: 13, seed: 3185934471, cohort: fresh}
+          - {rank: 14, seed: 2796052338, cohort: fresh}
+          - {rank: 18, seed: 4025069187, cohort: fresh}
+          - {rank: 20, seed: 2055169791, cohort: fresh}
+          - {rank: 21, seed: 2064746129, cohort: fresh}
+          - {rank: 27, seed: 2846059530, cohort: fresh}
+          - {rank: 32, seed: 1047182936, cohort: fresh}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/agent10-thin-stadium.test.cjs
+      - run: node simulation/twinleaf/2026-11/agent10-thin-stadium-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} ${{ matrix.cohort }} artifacts/thin
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: thin-stadium-${{ matrix.rank }}-${{ matrix.seed }}
+          path: artifacts/thin
+          retention-days: 7
