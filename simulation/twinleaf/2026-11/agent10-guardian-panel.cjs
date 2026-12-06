@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const {runPanel}=require('./agent48-mew-relay-native-panel.cjs');
 const rank=Number(process.argv[2]),seed=Number(process.argv[3]),cohort=process.argv[4],out=process.argv[5];
-if(!Number.isInteger(seed)||!out||!['diagnostic','fresh'].includes(cohort))throw Error('usage rank seed diagnostic|fresh out');
+if(!Number.isInteger(seed)||!out||!['diagnostic','fresh','replay'].includes(cohort))throw Error('usage rank seed diagnostic|fresh|replay out');
 fs.mkdirSync(out,{recursive:true});
 const results=[];
 for(const seat of [0,1]){
