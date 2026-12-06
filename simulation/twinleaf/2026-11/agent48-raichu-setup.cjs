@@ -46,8 +46,10 @@ function nativeOptions(mode,seat){
  return mode==='rules'?base:{...base,electrodeGXPrizeTradePolicy:true,raichuSightToolPolicy:true,raichuPrizeAllocationPolicy:true,rank4RaichuCompressorSeat:seat,rank4RaichuRopePivotSeat:seat,rank4RaichuBombRecipientSeat:seat};
 }
 function installRaichuSetup(agent,seat){
- const {PlayCardAction,UseAbilityAction,RetreatAction,ResolvePromptAction}=require(path.join(root,'game/store/actions'));
- const {PlayerType,SlotType,GamePhase}=require(path.join(root,'game/store/state/state'));
+ const {PlayCardAction,PlayerType,SlotType}=require(path.join(root,'game/store/actions/play-card-action'));
+ const {UseAbilityAction,RetreatAction}=require(path.join(root,'game/store/actions/game-actions'));
+ const {ResolvePromptAction}=require(path.join(root,'game/store/actions/resolve-prompt-action'));
+ const {GamePhase}=require(path.join(root,'game/store/state/state'));
  const {GameMessage}=require(path.join(root,'game/game-message'));
  const {StateUtils}=require(path.join(root,'game/store/state-utils'));
  const original=agent.decodeNextAction.bind(agent),id=seat===0?101:202,audit=[];
@@ -82,7 +84,7 @@ function installRaichuSetup(agent,seat){
  if(lastTurn!==state.turn){lastTurn=state.turn;failed=new Set();}
  const target=(i)=>({player:PlayerType.BOTTOM_PLAYER,slot:i===0?SlotType.ACTIVE:SlotType.BENCH,index:i===0?0:i-1});
  const play=(c,i,kind,detail={})=>{
- const a=new PlayCardAction(id,hand.indexOf(c),target(i));return valid(a)?emit(kind,a,{turn:state.turn,card:c.name,...detail}):null;
+ const a=new PlayCardAction(id,hand.indexOf(c),i===-1?{player:PlayerType.ANY,slot:SlotType.BOARD,index:0}:target(i));return valid(a)?emit(kind,a,{turn:state.turn,card:c.name,...detail}):null;
  };
  if(state.turn>=3){
  for(let i=0;i<slots.length;i++){
@@ -106,19 +108,19 @@ function installRaichuSetup(agent,seat){
  const c=hand.find(x=>x.name===name),w=wanted.filter(x=>eligible.includes(x));
  if(!c||!w.length||failed.has(name)||(empty<0&&w.every(x=>['pika','volt'].includes(x))))continue;
  const cost=chooseCost(hand,n,board,funded,c);if(!cost)continue;
- const a=play(c,0,'core-search',{wanted:w});if(a){pending={wanted:w,max,cost};failed.add(name);return a;}
+ const a=play(c,-1,'core-search',{wanted:w});if(a){pending={wanted:w,max,cost};failed.add(name);return a;}
  }
  const ri=slots.findIndex(x=>role(x.getPokemonCard())==='rai'),pi=slots.findIndex(x=>role(x.getPokemonCard())==='pika');
  const stadium=StateUtils.getStadiumCard(state);
  if(stadium?.name==='Temple of Sinnoh'){
- const c=hand.find(x=>['Sky Field','PokéStop'].includes(x.name));if(c){const a=play(c,0,'replace-temple');if(a)return a;}
+ const c=hand.find(x=>['Sky Field','PokéStop'].includes(x.name));if(c){const a=play(c,-1,'replace-temple');if(a)return a;}
  }
  if(!funded&&(ri>=0||pi>=0)){
  const c=hand.find(x=>x.name?.startsWith('Unit Energy'))||(ri>=0&&p.getPrizeLeft()>state.players[1-state.activePlayer].getPrizeLeft()?hand.find(energy):null);
  if(c){const a=play(c,ri>=0?ri:pi,'fund-core');if(a)return a;}
  }
  if(ri>0&&slots[ri].energies.cards.length){
- const a=new RetreatAction(id,ri-1,[]);if(valid(a))return emit('pivot-raichu',a,{turn:state.turn});
+ const a=new RetreatAction(id,ri-1);if(valid(a))return emit('pivot-raichu',a,{turn:state.turn});
  }
  return original(state);
  };
