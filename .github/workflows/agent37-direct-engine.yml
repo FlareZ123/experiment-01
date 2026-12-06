@@ -1,0 +1,67 @@
+name: Agent37 direct engine factorial
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        shard: [0,1,2,3,4,5]
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Build pinned Twinleaf
+        working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native direct engine gate
+        run: node --test tests/agent37-direct-engine.native.test.cjs
+      - name: Run paired games
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: node simulation/twinleaf/2026-12/agent37-direct-engine-panel.cjs "$SHARD"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent37-direct-engine-${{ matrix.shard }}
+          path: artifacts/direct-engine/**/summary.json
+          if-no-files-found: warn
+          retention-days: 7
+  publish:
+    if: always()
+    needs: compare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: agent37-direct-engine-*
+          path: collected
+      - run: node scripts/agent37-direct-engine-report.cjs collected
+      - name: Publish compact readout
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/aichi-2026/2026-12/agent37-direct-engine-readout.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Agent 37: Publish direct engine factorial readout"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1
