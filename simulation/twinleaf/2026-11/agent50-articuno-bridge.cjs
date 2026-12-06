@@ -70,13 +70,13 @@ function installArticuno(ai,seat){
    const name=pk(r.x).name,dragon=/^Regidrago V(?:STAR)?$/.test(name);
    const otherModifier=!safeTools(r.x)||(!r.active&&benchGuard)||(!dragon&&r.active&&(pk(r.x)?.resistance??[]).length>0);
    return {...r,prizes:prizes(r.x),pressure:dragon?100:/(Budew|Dedenne|Crobat|Squawkabilly|Tapu Lele)/.test(name)?50:0,
-    projection:projection({active:r.active,dragon,fairy:fairy(s,p,o,stadium)&&!r.x.noWeaknessNextTurn,remaining:remaining(r.x),reduction:Number(r.x.damageReductionNextTurn)||0,prevented:!!r.x.preventDamageNextTurn,otherModifier})};
+    projection:projection({active:r.active,dragon,fairy:fairy(s,p,o,stadium)&&!r.x.noWeaknessNextTurn&&!toolCards(r.x).some(c=>c.name==='Stealthy Hood'),remaining:remaining(r.x),reduction:Number(r.x.damageReductionNextTurn)||0,prevented:!!r.x.preventDamageNextTurn,otherModifier})};
   });
  }
  function existingLethal(s,p,o){
   if(!pk(o.active)||!safeTools(o.active)||o.active.preventDamageNextTurn)return false;
   const name=full(p.active),opp=pk(o.active).name,dragon=/^Regidrago V(?:STAR)?$/.test(opp);
-  if(!dragon||!fairy(s,p,o)||o.active.noWeaknessNextTurn)return false;
+  if(!dragon||!fairy(s,p,o)||o.active.noWeaknessNextTurn||toolCards(o.active).some(c=>c.name==='Stealthy Hood'))return false;
   const energy=rows(p).reduce((n,x)=>n+nP(x),0);
   const a=name===CLEF?['Full Moon Rondo',20+20*(p.bench.filter(pk).length+o.bench.filter(pk).length)]:name===MAX?['Max Geist',10+30*energy]:name==='Latias ex SSP'?['Eon Blade',200]:null;
   return !!a&&2*a[1]-(Number(o.active.damageReductionNextTurn)||0)>=remaining(o.active)&&valid(s,new AttackAction(id,a[0]));

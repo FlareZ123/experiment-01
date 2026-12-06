@@ -1,0 +1,51 @@
+name: Agent50 joint Articuno native comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent50-articuno-joint.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {group: diagnostic, cohort: diagnostic, source: v6, blocks: '10:2850703325 32:1642549835'}
+          - {group: rank10-v2, cohort: fresh, source: v2, blocks: '10:1179980162 10:4162264423 10:3297645402'}
+          - {group: rank10-v6, cohort: fresh, source: v6, blocks: '10:1179980162 10:4162264423 10:3297645402'}
+          - {group: rank32-v2, cohort: fresh, source: v2, blocks: '32:3213302964 32:3658081853 32:3121287339'}
+          - {group: rank32-v6, cohort: fresh, source: v6, blocks: '32:3213302964 32:3658081853 32:3121287339'}
+          - {group: controls, cohort: control, source: control, blocks: '22:3786029638 24:3437498235 29:456045750'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent50-articuno-bridge.test.cjs tests/agent50-articuno-joint.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native paired joint Articuno comparison
+        env:
+          BLOCKS: ${{ matrix.blocks }}
+          COHORT: ${{ matrix.cohort }}
+          SOURCE: ${{ matrix.source }}
+        run: |
+          for block in $BLOCKS; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-11/agent50-articuno-joint-panel.cjs "$rank" "$seed" "$COHORT" "$SOURCE" "artifacts/joint/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: articuno-joint-${{ matrix.group }}
+          path: artifacts/joint
+          retention-days: 30
