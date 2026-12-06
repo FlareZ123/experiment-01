@@ -294,8 +294,8 @@ function runPanel({raichuPilot=false,rank=6,seed=20261130,seat=0,maxActions=450,
            if(rank15Bridge)rank15Bridge.attachAgent(agents[1-seat]);
            if(rank26Bridge)rank26Bridge.attachAgent(agents[1-seat]);
           if(rank30Tactics){
-            if(['engine','engine2','engine2counter'].includes(rank30Tactics))rank30EngineAudit=require('../2026-12/agent8-rank30-native-engine.cjs').installRank30Engine(agents[1-seat],1-seat,{reserveV2:rank30Tactics!=='engine'});
-            rank30TacticsAudit=require('../2026-12/agent8-rank30-native-tactics.cjs').installRank30Tactics(agents[1-seat],1-seat,{beforeAttack:['engine2','engine2counter'].includes(rank30Tactics)?rank30EngineAudit.beforeAttack:undefined});
+            if(['engine','engine2','engine2counter','engine3'].includes(rank30Tactics))rank30EngineAudit=require('../2026-12/agent8-rank30-native-engine.cjs').installRank30Engine(agents[1-seat],1-seat,{reserveV2:rank30Tactics!=='engine',recoveryV3:rank30Tactics==='engine3'});
+            rank30TacticsAudit=require('../2026-12/agent8-rank30-native-tactics.cjs').installRank30Tactics(agents[1-seat],1-seat,{beforeAttack:['engine2','engine2counter','engine3'].includes(rank30Tactics)?rank30EngineAudit.beforeAttack:undefined,recoveryV3:rank30Tactics==='engine3'});
             if(rank30Tactics==='engine2counter')rank30CounterAudit=require('../2026-12/agent8-rank30-counter.cjs').installRank30Counter(agents[seat],seat);
           }
           if(arm==='leanGeoPilot')geoStormAudit=require('./agent10-geo-storm.cjs').installGeoStorm(agents[seat],seat);

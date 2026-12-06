@@ -86,7 +86,26 @@ function plans(ctx){
  }
  return out.sort((a,b)=>b.score-a.score);
 }
-function installRank30Tactics(ai,seat,{beforeAttack}={}){
+// A Carrier is worth spending before a currently payable Active Rondo only
+// if public discard recovery crosses a strictly better prize threshold.
+// The caller separately verifies the native Item and AttackAction roots.
+function carrierPlan(ctx,recoverable,freeSlots){
+ const baseline=plans(ctx)[0];
+ if(baseline?.terminal||!Number.isInteger(freeSlots)||freeSlots<1)return null;
+ const bodies=recoverable.filter(x=>['Unown','Minior','Mimikyu'].includes(x.name)&&x.prizes===1).slice(0,2);
+ if(!bodies.length)return null;
+ const hand=ctx.fillers||[];
+ const fillers=[...hand.filter(x=>x.prizes===1),...bodies,...hand.filter(x=>x.prizes!==1)].slice(0,freeSlots);
+ for(const plan of plans({...ctx,fillers})){
+  if(plan.attacker!=='a'||plan.target!=='a'||plan.attack!=='Full Moon Rondo'||plan.added.length)continue;
+  if(!plan.terminal&&plan.prize<=(baseline?.prize??0))continue;
+  const available=hand.map(x=>x.name),wanted=[];
+  for(const n of plan.fills){const i=available.indexOf(n);if(i>=0)available.splice(i,1);else wanted.push(n)}
+  if(wanted.length&&wanted.length<=2)return {plan,wanted};
+ }
+ return null;
+}
+function installRank30Tactics(ai,seat,{beforeAttack,recoveryV3=false}={}){
  const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
  const {AttackAction,RetreatAction}=engine('game/store/actions/game-actions');
  const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -156,6 +175,11 @@ function installRank30Tactics(ai,seat,{beforeAttack}={}){
  let pending=null,lastTurn=-1,failed=new Set();
  function resolve(s,p,q){
   if(!pending)return;
+  if(pending.kind==='carrier'&&q instanceof ChooseCardsPrompt&&q.cards===p.discard&&q.message===GameMessage.CHOOSE_CARD_TO_HAND){
+   const selected=[];
+   for(const n of pending.wanted){const c=q.cards.cards.find(c=>c.name===n&&!selected.includes(c)&&c.stage===Stage.BASIC&&Number(c.hp)<=90);if(c)selected.push(c)}
+   if(selected.length===pending.wanted.length&&q.validate(selected,s)){pending=null;audit.push({turn:s.turn,why:'r30-v3-carrier-ko-recovered',count:selected.length});return new ResolvePromptAction(q.id,selected)}
+  }
   if(pending.kind==='recover'&&q instanceof ChooseCardsPrompt&&q.cards===p.discard&&q.message===GameMessage.CHOOSE_CARD_TO_HAND){
    const c=p.discard.cards.find(c=>c.name==='Guzma'&&q.validate([c],s));
    if(c){pending=null;return new ResolvePromptAction(q.id,[c]);}
@@ -168,6 +192,15 @@ function installRank30Tactics(ai,seat,{beforeAttack}={}){
  }
  function root(s,p){
   const ctx=project(s,p);
+  if(recoveryV3&&!p.cannotPlayItemCards&&get(p,'Rescue Carrier')&&name(p.active)===CLEF&&valid(s,new AttackAction(id,'Full Moon Rondo'))){
+   const freeSlots=Math.max(0,Math.min(p.bench.filter(x=>!occupied(x)&&x.cards.length===0).length,(ctx.stadium==='Sky Field'?8:5)-ctx.ownBench));
+   const bodies=p.discard.cards.filter(c=>c.stage===Stage.BASIC&&Number(c.hp)<=90&&['Unown','Minior','Mimikyu'].includes(c.name)).sort((a,b)=>['Unown','Minior','Mimikyu'].indexOf(a.name)-['Unown','Minior','Mimikyu'].indexOf(b.name)).map(c=>({name:c.name,prizes:1}));
+   const line=carrierPlan(ctx,bodies,freeSlots);
+   if(line){
+    const a=play(s,p,get(p,'Rescue Carrier'),board,'r30-v3-carrier-ko',{count:line.wanted.length,prize:line.plan.prize,terminal:line.plan.terminal});
+    if(a){pending={kind:'carrier',wanted:line.wanted};return a}
+   }
+  }
   for(const plan of plans(ctx)){
    const key=JSON.stringify([plan.attacker,plan.target,plan.added,plan.fills]);
    if(failed.has(key))continue;
@@ -202,4 +235,4 @@ function installRank30Tactics(ai,seat,{beforeAttack}={}){
  };
  return audit;
 }
-module.exports={installRank30Tactics,sourceCost,ready,damage,plans,prizeValue};
+module.exports={installRank30Tactics,sourceCost,ready,damage,plans,prizeValue,carrierPlan};

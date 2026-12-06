@@ -44,7 +44,17 @@ function reserveIntents({attack,terminal,exactKO,wallActive,freeSlots,hasReserve
  if(!exactKO&&hasReserve&&unownInHand&&freeSlots>=2)out.push('body');
  return out.filter(Boolean);
 }
-function installRank30Engine(ai,seat,{reserveV2=false}={}){
+// Carrier draws are sequential: recycle Unown from public discard, then
+// bench and Farewell Letter. A single free slot is sufficient for two Unown.
+function drawCarrierIntents({deckCount,handCount,freeSlots,benchUnown,handUnown,discardUnown,carrierInHand,itemLocked}){
+ if(deckCount<=5||handCount>5)return [];
+ if(benchUnown)return ['farewell'];
+ if(freeSlots<1)return [];
+ if(handUnown)return ['bench'];
+ if(discardUnown&&carrierInHand&&!itemLocked)return ['recover'];
+ return [];
+}
+function installRank30Engine(ai,seat,{reserveV2=false,recoveryV3=false}={}){
  const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
  const {AttackAction,RetreatAction,UseAbilityAction}=engine('game/store/actions/game-actions');
  const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -105,6 +115,10 @@ function installRank30Engine(ai,seat,{reserveV2=false}={}){
    const ps=q.cards.cards.filter(c=>c.stage===Stage.BASIC);
    const start=[CLEF,LATIAS,'Unown','Minior',LELE].map(n=>ps.find(c=>c.name===n)).find(Boolean)??ps[0];
    if(start){let xs=[start];for(const n of [CLEF,LATIAS]){const c=ps.find(c=>c.name===n&&!xs.includes(c));if(c&&xs.length<q.options.max&&ok([...xs,c]))xs.push(c)}return sel(xs,'r30-engine-start')}
+  }
+  if(kind==='carrier-draw'&&q.cards===p.discard&&q.message===GameMessage.CHOOSE_CARD_TO_HAND){
+   const cs=q.cards.cards.filter(c=>c.name==='Unown'&&c.stage===Stage.BASIC&&Number(c.hp)<=90);
+   for(let n=Math.min(2,cs.length,q.options.max??2);n>=1;n--){const a=sel(cs.slice(0,n),'r30-v3-carrier-draw-recovered');if(a){pending=null;return a}}
   }
   if(kind==='search'&&q.message===GameMessage.CHOOSE_CARD_TO_DISCARD){
    const xs=rankDiscard(s,p,q.cards.cards.filter(c=>p.hand.cards.includes(c))).filter(x=>x.v>0).slice(0,q.options.min).map(x=>x.c);
@@ -205,6 +219,17 @@ function installRank30Engine(ai,seat,{reserveV2=false}={}){
   if(p.deck.cards.length>5){
    if(support(s,p)&&get(p,'Marnie')&&h.length<=6){const x=rootCard(s,p,'Marnie',board,'draw');if(x)return x}
    if(get(p,"Trainers' Mail")){const x=rootCard(s,p,"Trainers' Mail",board,'mail');if(x)return x}
+   if(recoveryV3){
+    const unown=rs.find(r=>r.i>=0&&name(r.x)==='Unown'&&!en(r.x).length);
+    const intents=drawCarrierIntents({deckCount:p.deck.cards.length,handCount:h.length,freeSlots:free(p)>=0?1:0,benchUnown:!!unown,handUnown:!!get(p,'Unown'),discardUnown:p.discard.cards.some(c=>c.name==='Unown'&&c.stage===Stage.BASIC&&Number(c.hp)<=90),carrierInHand:!!get(p,'Rescue Carrier'),itemLocked:!!p.cannotPlayItemCards});
+    for(const kind of intents){
+     let a;
+     if(kind==='farewell'&&unown)a=emit(s,new UseAbilityAction(id,'Farewell Letter',slot(unown.i)),'r30-v3-farewell');
+     if(kind==='bench')a=bench(s,p,'Unown');
+     if(kind==='recover')a=rootCard(s,p,'Rescue Carrier',board,'carrier-draw');
+     if(a){audit.push({turn:s.turn,why:'r30-v3-draw-intent',intent:kind});return a}
+    }
+   }
    if(h.length<=5&&free(p)>=0){
     if(support(s,p)&&!oppWall(s,p)&&!get(p,'Marnie')&&!has(p,LELE)&&!tried.has('wonder')){
      const x=bench(s,p,LELE);if(x){pending={kind:'wonder'};tried.add('wonder');return x}
@@ -237,4 +262,4 @@ function installRank30Engine(ai,seat,{reserveV2=false}={}){
  Object.defineProperty(audit,'beforeAttack',{value:beforeAttack,enumerable:false});
  return audit;
 }
-module.exports={installRank30Engine,discardScore,reserveIntents};
+module.exports={installRank30Engine,discardScore,reserveIntents,drawCarrierIntents};

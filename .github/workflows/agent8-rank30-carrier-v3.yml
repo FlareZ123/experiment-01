@@ -1,0 +1,37 @@
+name: Agent8 rank30 Carrier draw and KO paired screen
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent8-rank30-carrier-v3.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        seed: [1551316479, 520301469, 1853123948, 3069666357]
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent8-rank30-native-tactics.test.cjs tests/agent8-rank30-native-engine.test.cjs tests/agent8-rank30-reserve-v2.test.cjs tests/agent8-rank30-carrier-v3.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Run paired source modes with three unchanged bundles
+        run: node simulation/twinleaf/2026-12/agent8-rank30-carrier-panel.cjs "${{ matrix.seed }}" artifacts/rank30-carrier-v3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rank30-carrier-v3-${{ matrix.seed }}
+          path: artifacts/rank30-carrier-v3/${{ matrix.seed }}/summary.json
+          if-no-files-found: warn
+          retention-days: 30
