@@ -2,6 +2,8 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const {
   MATRIX,
   ARMS,
@@ -79,4 +81,18 @@ test('Fang uses its own policy without Shadow Rider overlays or slot alignment',
   assert.equal(options.alignCandidateTo, undefined);
   assert.equal(options.rank31Defense, undefined);
   assert.equal(CANDIDATES.fangV16e.manifest, 'results/decks/2026-12/agent13/direct-fang-v16-poison-hybrid-60.json');
+});
+
+
+test('public CI disables private full-state capture and uploads summary files only', () => {
+  const root = path.resolve(__dirname, '..');
+  const runnerSource = fs.readFileSync(path.join(root, 'simulation/twinleaf/2026-12/agent31-source-shock-cross-architecture.cjs'), 'utf8');
+  const workflowSource = fs.readFileSync(path.join(root, '.github/workflows/agent31-source-shock-cross-architecture.yml'), 'utf8');
+  const reportSource = fs.readFileSync(path.join(root, 'scripts/agent31-source-shock-report.cjs'), 'utf8');
+  assert.ok(runnerSource.includes('captureTrace:false'));
+  assert.ok(!runnerSource.includes('captureTrace:true'));
+  assert.ok(workflowSource.includes('registration.json'));
+  assert.ok(workflowSource.includes('summary.json'));
+  assert.ok(!workflowSource.includes('path: artifacts/source-shock/'));
+  assert.ok(reportSource.includes('fullStateTraceCaptureEnabled: false'));
 });

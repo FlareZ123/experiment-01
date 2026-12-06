@@ -1,0 +1,30 @@
+name: Agent31 source-shock safety tests
+on:
+  push:
+    paths:
+      - simulation/twinleaf/2026-12/agent31-source-shock-cross-architecture.cjs
+      - tests/agent31-source-shock-cross-architecture.test.cjs
+      - scripts/agent31-source-shock-report.cjs
+      - .github/workflows/agent31-source-shock-cross-architecture.yml
+      - .github/workflows/agent31-source-shock-safety.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+      - name: Run deck, source and trace-privacy contracts
+        run: |
+          node --test tests/agent31-source-shock-cross-architecture.test.cjs \
+            tests/agent8-rank30-native-engine.test.cjs \
+            tests/agent8-rank30-native-tactics.test.cjs \
+            tests/agent8-rank30-reserve-v2.test.cjs \
+            tests/agent10-rank31-effect-guard.test.cjs \
+            tests/agent10-rank31-convergent-movement.test.cjs \
+            tests/2026-12/agent45-tax-pilot.test.cjs \
+            tests/agent13-fang-policy.test.cjs
