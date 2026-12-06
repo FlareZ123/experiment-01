@@ -94,6 +94,25 @@ function resolveManifest(manifest, options = {}) {
         }
       }
 
+      // Printed SM217 has the SM prefix on the card. The pinned native
+      // TrevenantDusknoirGX class uses set SMP, number 217. This is a
+      // same-printing metadata repair, never a generic reprint fallback.
+      if (!name && item.name === 'Trevenant & Dusknoir-GX' &&
+          item.printing.set === 'SMP' && String(item.printing.number).toUpperCase() === 'SM217') {
+        const matches = row.alternatives.filter(card =>
+          card.fullName === 'Trevenant & Dusknoir-GX SMP' &&
+          String(card.set).toUpperCase() === 'SMP' && String(card.number) === '217');
+        if (matches.length === 1) {
+          const nativeCard = manager.getCardByName(matches[0].fullName);
+          if (nativeCard.hp === 270 &&
+              nativeCard.attacks.some(a => a.name === 'Night Watch' && a.damage === 150) &&
+              nativeCard.attacks.some(a => a.name === 'Pale Moon-GX')) {
+            name = matches[0].fullName;
+            reason = 'verified-smp-sm217-prefix-metadata-alias';
+          }
+        }
+      }
+
       if (!name && allowJapanesePromoHooks &&
           item.name === "Player's Ceremony" &&
           item.printing.set === 'SP' && String(item.printing.number) === '127') {

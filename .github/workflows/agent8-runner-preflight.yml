@@ -20,4 +20,5 @@ jobs:
           cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
       - working-directory: vendor/twinleaf/ptcg-server
         run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/agent8-sm217-metadata-alias.test.cjs
       - run: node simulation/twinleaf/2026-12/agent8-runner-preflight.cjs
