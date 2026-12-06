@@ -1,0 +1,3 @@
+# Native control gate repair on unchanged Compact 60
+
+48/48 games terminal; rank7 seed427020018 seat0 deck-out at turn64 -> prize win turn22 after narrow Electrike PRC Lab gate allows actual held Silent Lab and immediate Max Geist KO. Fresh 11/12 both baseline and Lab-only, no fresh Lab activations. Broader wall reserve loses both fresh seats of rank7 seed4100474306; reject it. Readout results/aichi-2026/2026-12/agent45-compact-safeguard-readout.md. Opt-in labPilot:'electrike', wallResponse:true for subsequent challenger tests. Do not equate diagnostic fix with field win-rate gain.
