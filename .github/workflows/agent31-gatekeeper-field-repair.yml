@@ -1,0 +1,57 @@
+name: Agent31 Gatekeeper field hard cells and observer repair
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-gatekeeper-field-repair.yml']
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - group: 1
+            blocks: '26:1769829913'
+          - group: 2
+            blocks: '2:2624577435'
+          - group: 3
+            blocks: '1:1852467756'
+          - group: 4
+            blocks: '27:491579556'
+          - group: 5
+            blocks: '30:3801132406'
+          - group: 6
+            blocks: '7:3050338386'
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/agent31-gatekeeper.test.cjs tests/agent31-rank2-native.test.cjs
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native fresh paired blocks
+        run: |
+          for block in ${{ matrix.blocks }}; do
+            rank="${block%:*}"
+            seed="${block#*:}"
+            node simulation/twinleaf/2026-12/agent31-gatekeeper-field-repair-panel.cjs "$rank" "$seed" "artifacts/gatekeeper-field-repair/rank-$rank-seed-$seed"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gatekeeper-field-${{ matrix.group }}
+          path: |
+            artifacts/gatekeeper-field-repair/**/summary.json
+            artifacts/gatekeeper-field-repair/**/*.trace.txt
+            artifacts/gatekeeper-field-repair/**/*.game.json
+            artifacts/gatekeeper-field-repair/**/*.error.txt
+          retention-days: 30
