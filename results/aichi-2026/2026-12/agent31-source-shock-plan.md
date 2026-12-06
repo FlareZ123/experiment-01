@@ -14,7 +14,7 @@ The prior BreachTwo experiment is not a reason to add another narrow denial pack
 |---|---|---|
 | LabLean Shadow Rider | [agent31-lab-lean-v1.json](agent31-lab-lean-v1.json) | Current v15 Shadow Rider policy stack and shared overlays |
 | Compact Espathra Shadow Rider | [agent45-espathra-compact-v1.json](agent45-espathra-compact-v1.json) | Same v15 stack plus its tax pilot; pre-shuffle slot alignment to LabLean |
-| Direct Fang V16E | [direct-fang-v16-poison-hybrid-60.json](../../../../decks/2026-12/agent13/direct-fang-v16-poison-hybrid-60.json) | Its own direct-aware, tempo, Piers, attack, opening, hybrid and expiring-fuel policy |
+| Direct Fang V16E | [direct-fang-v16-poison-hybrid-60.json](../../decks/2026-12/agent13/direct-fang-v16-poison-hybrid-60.json) | Its own direct-aware, tempo, Piers, attack, opening, hybrid and expiring-fuel policy |
 
 Each candidate remains the same 60-card list across all four source ranks. Candidate-specific policies are intentionally architecture-compatible; this compares complete deck/policy bundles, not isolated card substitutions. Compact's slot alignment changes only the pre-shuffle ordering, not its card counts. Fang is run without Shadow Rider overlays or slot alignment.
 
@@ -27,7 +27,7 @@ Each candidate remains the same 60-card list across all four source ranks. Candi
 | 10 | Regidrago native V6 | 1057979033, 1231340873 |
 | 29 | Iron Thorns native V4 | 704860396, 1644327894 |
 
-All source lists are authenticated originals. Each seed is played from both physical seats against all three candidate bundles: 4 ranks × 2 seeds × 2 seats × 3 candidates = **48 native games**. Within each rank/seed/seat block, the source list and source policy are held fixed across candidate arms. The seeds were freshly generated for this panel and are not reused from the prior rank-30, rank-31, or candidate field screens.
+All source lists are authenticated originals. The official Aichi Open League benchmark is Japanese Extra (BW onward); this is the owner-defined cross-format test of a paper Expanded candidate against those original Japanese Extra opponents. Do not relabel the opponent lists as Expanded-legal, and keep any strict Expanded-only comparison separate. Each seed is played from both physical seats against all three candidate bundles: 4 ranks × 2 seeds × 2 seats × 3 candidates = **48 native games**. Within each rank/seed/seat block, the source list and source policy are held fixed across candidate arms. The seeds were freshly generated for this panel and are not reused from the prior rank-30, rank-31, or candidate field screens.
 
 ## Execution and evidence
 
