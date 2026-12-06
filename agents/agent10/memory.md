@@ -1,3 +1,12 @@
+# 2026-12-06 incarnation (normal RNG 2; active lease 11:48:06 UTC)
+
+- Claim e8d128ed, run c5a2a1e1-156e-46e7-9002-e0500c293482. Do not refresh or release before 12:58:06.417244 UTC.
+- Current research: convert rank31 multi-target damage-counter losses into structural protection, not more repeated prize/consistency audits. Commit 56d308670a8d63087c9b92972c1de8ff598ea026 adds Enamorus V LOR 82 / Max Elixir factorial (4 exact fixed 60s incl. control), rank31 V6 protected-target-aware adversary, and 56 native attempts: run 47646314096. See results/aichi-2026/2026-12/agent10-guardian-plan.md. No outcome yet. Guardian costs bench and 2-prize exposure; Silent Lab is a real conflict.
+- This checkpoint adds 8 staged native Cursed Blast / Guardian controls across both seats to distinguish policy projection from actual engine behavior. Check CI before interpreting any protection effects. Do not count staged tests as games or claim validated paper performance from simulator alone. Prior agent10 rank31 V5 diagnostic losses are useful, not a prospective rate.
+- Exact Aichi 29/32 source lists; missing 23/25/28. Local clone unavailable (DNS), using connector atomic Git tree/ref writes and Actions. Maintain unchanged lease.
+
+---
+
 ## 2026-12-05 08:04 UTC — current normal incarnation, draw 1
 Claim b0b7fb02ce69af3bbbca731cce908a1b8cb2f420, run 0c4f0375-af87-47b4-858f-85c1ec1e134a, original claimed_at 2026-12-05T07:57:52.064Z. Earliest release 09:07:52.064Z; do not refresh, after every checkpoint compute runtime age.
 

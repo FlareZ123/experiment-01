@@ -1,0 +1,23 @@
+name: Agent10 Guardian native effect fixture
+on:
+  push:
+    paths:
+      - tests/agent10-guardian.native.test.cjs
+      - .github/workflows/agent10-guardian-fixture.yml
+  workflow_dispatch:
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build pinned Twinleaf
+        working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci && npm run compile
+      - name: Native ability and sacrifice assertions
+        run: node --test tests/agent10-guardian.native.test.cjs
