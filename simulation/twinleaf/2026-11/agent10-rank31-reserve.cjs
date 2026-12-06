@@ -21,7 +21,8 @@ function chooseReserve(legal){
  return legal.slice().sort((a,b)=>reserveScore(b)-reserveScore(a))[0]||null;
 }
 function installRank31Defense(ai,seat,mode='reserve'){
- if(mode!=='reserve')throw Error('unknown rank31Defense '+mode);
+ if(mode==='bell')return require('./agent10-bell-break.cjs').installBellBreak(ai,seat);
+ if(!['reserve','reserve-bell'].includes(mode))throw Error('unknown rank31Defense '+mode);
  const native=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
  const {PlayCardAction,PlayerType,SlotType}=native('game/store/actions/play-card-action');
  const {ResolvePromptAction}=native('game/store/actions/resolve-prompt-action');
@@ -74,6 +75,6 @@ function installRank31Defense(ai,seat,mode='reserve'){
   }
   return old(s);
  };
- return audit;
+ return mode==='reserve-bell'?require('./agent10-bell-break.cjs').installBellBreak(ai,seat,audit):audit;
 }
 module.exports={reserveRisk,reserveScore,chooseReserve,installRank31Defense};
