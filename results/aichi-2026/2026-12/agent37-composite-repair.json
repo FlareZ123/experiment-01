@@ -1,0 +1,1381 @@
+{
+  "schema": "agent37-composite-repair-v1",
+  "runId": "47668200130",
+  "replayedRevision": "a64166e98614c248d9495ce7050d03592366d68f",
+  "expected": 14,
+  "rows": [
+    {
+      "rank": 3,
+      "seed": 1514402798,
+      "seat": 1,
+      "arm": "labLean-base",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 50,
+      "actions": 330,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "72c61d594eee5ee1d593b738af627c3ab8f3a38d1a5f29695ff39c8c09c2264f",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "sourceMods": [
+        {
+          "reason": "research-only-japanese-promo-implementation",
+          "sourceName": "Player's Ceremony",
+          "sourcePrinting": {
+            "set": "SP",
+            "number": "127",
+            "language": "en"
+          },
+          "resolvedId": "Player's Ceremony SP 127",
+          "count": 1
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Water Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "11",
+            "language": "en"
+          },
+          "resolvedId": "Water Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 2,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 16,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "opponentAttacks": [],
+      "economy": [],
+      "healthyHost": [],
+      "firstAttack": [],
+      "heldDraw": [],
+      "door": [],
+      "researchSha": "a64166e98614c248d9495ce7050d03592366d68f",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "earlyEconomyCount": 0,
+      "healthyHostCount": 0,
+      "firstAttackCount": 0,
+      "heldDrawCount": 0,
+      "tempoReasons": {
+        "tempo-attack-boundary": 3,
+        "tempo-manual": 3,
+        "tempo-search": 1
+      }
+    },
+    {
+      "rank": 3,
+      "seed": 1514402798,
+      "seat": 1,
+      "arm": "labLean-composite",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 20,
+      "actions": 234,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "72c61d594eee5ee1d593b738af627c3ab8f3a38d1a5f29695ff39c8c09c2264f",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "sourceMods": [
+        {
+          "reason": "research-only-japanese-promo-implementation",
+          "sourceName": "Player's Ceremony",
+          "sourcePrinting": {
+            "set": "SP",
+            "number": "127",
+            "language": "en"
+          },
+          "resolvedId": "Player's Ceremony SP 127",
+          "count": 1
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Water Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "11",
+            "language": "en"
+          },
+          "resolvedId": "Water Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 2,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 4,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 14,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 16,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 18,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 20,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "opponentAttacks": [],
+      "economy": [],
+      "healthyHost": [],
+      "firstAttack": [],
+      "heldDraw": [],
+      "door": [
+        {
+          "turn": 14,
+          "why": "tempo-door-before-manual"
+        }
+      ],
+      "researchSha": "a64166e98614c248d9495ce7050d03592366d68f",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "earlyEconomyCount": 0,
+      "healthyHostCount": 0,
+      "firstAttackCount": 0,
+      "heldDrawCount": 0,
+      "tempoReasons": {
+        "tempo-attack-boundary": 2,
+        "tempo-manual": 2,
+        "tempo-door-before-manual": 1,
+        "tempo-door-target": 1,
+        "tempo-search": 1
+      }
+    },
+    {
+      "rank": 7,
+      "seed": 2772102865,
+      "seat": 1,
+      "arm": "labLean-base",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 14,
+      "actions": 153,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "2db83beda395a22439a1e04d64262a5dfa8779b13d2489a948fcc3527b6fa290",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "sourceMods": [
+        {
+          "reason": "verified-prc60-omega-barrier-disambiguation",
+          "sourceName": "Electrike",
+          "sourcePrinting": {
+            "set": "PRC",
+            "number": "60",
+            "language": "en"
+          },
+          "resolvedId": "Electrike PRC",
+          "count": 1
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 6,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 8,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 10,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 12,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 14,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "opponentAttacks": [],
+      "economy": [],
+      "healthyHost": [],
+      "firstAttack": [],
+      "heldDraw": [],
+      "door": [],
+      "researchSha": "a64166e98614c248d9495ce7050d03592366d68f",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "earlyEconomyCount": 0,
+      "healthyHostCount": 0,
+      "firstAttackCount": 0,
+      "heldDrawCount": 0,
+      "tempoReasons": {
+        "tempo-pivot": 1
+      }
+    },
+    {
+      "rank": 7,
+      "seed": 2772102865,
+      "seat": 1,
+      "arm": "labLean-composite",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 26,
+      "actions": 243,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "2db83beda395a22439a1e04d64262a5dfa8779b13d2489a948fcc3527b6fa290",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "sourceMods": [
+        {
+          "reason": "verified-prc60-omega-barrier-disambiguation",
+          "sourceName": "Electrike",
+          "sourcePrinting": {
+            "set": "PRC",
+            "number": "60",
+            "language": "en"
+          },
+          "resolvedId": "Electrike PRC",
+          "count": 1
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 6,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 8,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "opponentAttacks": [],
+      "economy": [],
+      "healthyHost": [],
+      "firstAttack": [],
+      "heldDraw": [],
+      "door": [],
+      "researchSha": "a64166e98614c248d9495ce7050d03592366d68f",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "earlyEconomyCount": 0,
+      "healthyHostCount": 0,
+      "firstAttackCount": 0,
+      "heldDrawCount": 0,
+      "tempoReasons": {}
+    },
+    {
+      "rank": 13,
+      "seed": 2493659756,
+      "seat": 0,
+      "arm": "leanGlasses-base",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 13,
+      "actions": 211,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+        "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 3
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 5,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 7,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 11,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 13,
+          "attack": "Full Moon Rondo",
+          "activePokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 4,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 6,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 8,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 12,
+          "attack": "Celestial Roar",
+          "activePokemon": "Regidrago V"
+        }
+      ],
+      "economy": [],
+      "healthyHost": [],
+      "firstAttack": [],
+      "heldDraw": [],
+      "door": [],
+      "researchSha": "a64166e98614c248d9495ce7050d03592366d68f",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "earlyEconomyCount": 0,
+      "healthyHostCount": 0,
+      "firstAttackCount": 0,
+      "heldDrawCount": 0,
+      "tempoReasons": {
+        "tempo-attack-boundary": 2,
+        "tempo-manual": 1
+      }
+    },
+    {
+      "rank": 13,
+      "seed": 2493659756,
+      "seat": 0,
+      "arm": "leanGlasses-composite",
+      "status": "loss",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 9,
+      "actions": 123,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+        "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169"
+      ],
+      "sourceMods": [
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Grass Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "9",
+            "language": "en"
+          },
+          "resolvedId": "Grass Energy MEE",
+          "count": 4
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Fire Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "10",
+            "language": "en"
+          },
+          "resolvedId": "Fire Energy MEE",
+          "count": 3
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 5,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "attack": "Itchy Pollen",
+          "activePokemon": "Budew"
+        },
+        {
+          "turn": 4,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 6,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 7,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 9,
+          "attack": "Apex Dragon",
+          "activePokemon": "Regidrago VSTAR"
+        }
+      ],
+      "economy": [],
+      "healthyHost": [],
+      "firstAttack": [],
+      "heldDraw": [],
+      "door": [],
+      "researchSha": "a64166e98614c248d9495ce7050d03592366d68f",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "earlyEconomyCount": 0,
+      "healthyHostCount": 0,
+      "firstAttackCount": 0,
+      "heldDrawCount": 0,
+      "tempoReasons": {
+        "tempo-attack-boundary": 2
+      }
+    },
+    {
+      "rank": 26,
+      "seed": 1309442682,
+      "seat": 0,
+      "arm": "labLean-base",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 12,
+      "actions": 229,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "e0d1b02d134aa142a4289493b6990a304e2983219508de99d793c09c99359f00"
+      ],
+      "sourceMods": [
+        {
+          "reason": "prism-glyph-name-alias",
+          "sourceName": "Tapu Koko \u2662",
+          "sourcePrinting": {
+            "set": "TEU",
+            "number": "51",
+            "language": "en"
+          },
+          "resolvedId": "Tapu Koko Prism Star TEU",
+          "count": 1
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Lightning Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "12",
+            "language": "en"
+          },
+          "resolvedId": "Lightning Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "attack": "Ghost Eye",
+          "activePokemon": "Mimikyu"
+        },
+        {
+          "turn": 6,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 8,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 10,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 12,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Burrow",
+          "activePokemon": "Bunnelby"
+        },
+        {
+          "turn": 9,
+          "attack": "Burrow",
+          "activePokemon": "Bunnelby"
+        }
+      ],
+      "economy": [],
+      "healthyHost": [],
+      "firstAttack": [],
+      "heldDraw": [],
+      "door": [],
+      "researchSha": "a64166e98614c248d9495ce7050d03592366d68f",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "earlyEconomyCount": 0,
+      "healthyHostCount": 0,
+      "firstAttackCount": 0,
+      "heldDrawCount": 0,
+      "tempoReasons": {
+        "tempo-manual": 1,
+        "tempo-pivot": 2,
+        "tempo-attack-boundary": 4,
+        "tempo-winning-attack": 1
+      }
+    },
+    {
+      "rank": 26,
+      "seed": 1309442682,
+      "seat": 0,
+      "arm": "labLean-composite",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 12,
+      "actions": 229,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "e0d1b02d134aa142a4289493b6990a304e2983219508de99d793c09c99359f00"
+      ],
+      "sourceMods": [
+        {
+          "reason": "prism-glyph-name-alias",
+          "sourceName": "Tapu Koko \u2662",
+          "sourcePrinting": {
+            "set": "TEU",
+            "number": "51",
+            "language": "en"
+          },
+          "resolvedId": "Tapu Koko Prism Star TEU",
+          "count": 1
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Lightning Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "12",
+            "language": "en"
+          },
+          "resolvedId": "Lightning Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "attack": "Ghost Eye",
+          "activePokemon": "Mimikyu"
+        },
+        {
+          "turn": 6,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 8,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 10,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 12,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Burrow",
+          "activePokemon": "Bunnelby"
+        },
+        {
+          "turn": 9,
+          "attack": "Burrow",
+          "activePokemon": "Bunnelby"
+        }
+      ],
+      "economy": [],
+      "healthyHost": [],
+      "firstAttack": [],
+      "heldDraw": [],
+      "door": [],
+      "researchSha": "a64166e98614c248d9495ce7050d03592366d68f",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "earlyEconomyCount": 0,
+      "healthyHostCount": 0,
+      "firstAttackCount": 0,
+      "heldDrawCount": 0,
+      "tempoReasons": {
+        "tempo-manual": 1,
+        "tempo-pivot": 2,
+        "tempo-attack-boundary": 4,
+        "tempo-winning-attack": 1
+      }
+    },
+    {
+      "rank": 26,
+      "seed": 1309442682,
+      "seat": 0,
+      "arm": "leanGlasses-base",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 12,
+      "actions": 227,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+        "e0d1b02d134aa142a4289493b6990a304e2983219508de99d793c09c99359f00"
+      ],
+      "sourceMods": [
+        {
+          "reason": "prism-glyph-name-alias",
+          "sourceName": "Tapu Koko \u2662",
+          "sourcePrinting": {
+            "set": "TEU",
+            "number": "51",
+            "language": "en"
+          },
+          "resolvedId": "Tapu Koko Prism Star TEU",
+          "count": 1
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Lightning Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "12",
+            "language": "en"
+          },
+          "resolvedId": "Lightning Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "attack": "Ghost Eye",
+          "activePokemon": "Mimikyu"
+        },
+        {
+          "turn": 6,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 8,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 10,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 12,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Burrow",
+          "activePokemon": "Bunnelby"
+        }
+      ],
+      "economy": [],
+      "healthyHost": [],
+      "firstAttack": [],
+      "heldDraw": [],
+      "door": [],
+      "researchSha": "a64166e98614c248d9495ce7050d03592366d68f",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "earlyEconomyCount": 0,
+      "healthyHostCount": 0,
+      "firstAttackCount": 0,
+      "heldDrawCount": 0,
+      "tempoReasons": {
+        "tempo-manual": 1,
+        "tempo-pivot": 2,
+        "tempo-attack-boundary": 4,
+        "tempo-winning-attack": 1
+      }
+    },
+    {
+      "rank": 26,
+      "seed": 1309442682,
+      "seat": 0,
+      "arm": "leanGlasses-composite",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 12,
+      "actions": 227,
+      "firstTurnSlot": 1,
+      "deckHashes": [
+        "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+        "e0d1b02d134aa142a4289493b6990a304e2983219508de99d793c09c99359f00"
+      ],
+      "sourceMods": [
+        {
+          "reason": "prism-glyph-name-alias",
+          "sourceName": "Tapu Koko \u2662",
+          "sourcePrinting": {
+            "set": "TEU",
+            "number": "51",
+            "language": "en"
+          },
+          "resolvedId": "Tapu Koko Prism Star TEU",
+          "count": 1
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Lightning Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "12",
+            "language": "en"
+          },
+          "resolvedId": "Lightning Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "attack": "Ghost Eye",
+          "activePokemon": "Mimikyu"
+        },
+        {
+          "turn": 6,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 8,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 10,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 12,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Burrow",
+          "activePokemon": "Bunnelby"
+        }
+      ],
+      "economy": [],
+      "healthyHost": [],
+      "firstAttack": [],
+      "heldDraw": [],
+      "door": [],
+      "researchSha": "a64166e98614c248d9495ce7050d03592366d68f",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "earlyEconomyCount": 0,
+      "healthyHostCount": 0,
+      "firstAttackCount": 0,
+      "heldDrawCount": 0,
+      "tempoReasons": {
+        "tempo-manual": 1,
+        "tempo-pivot": 2,
+        "tempo-attack-boundary": 4,
+        "tempo-winning-attack": 1
+      }
+    },
+    {
+      "rank": 26,
+      "seed": 1309442682,
+      "seat": 1,
+      "arm": "labLean-base",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 12,
+      "actions": 187,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "e0d1b02d134aa142a4289493b6990a304e2983219508de99d793c09c99359f00",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "sourceMods": [
+        {
+          "reason": "prism-glyph-name-alias",
+          "sourceName": "Tapu Koko \u2662",
+          "sourcePrinting": {
+            "set": "TEU",
+            "number": "51",
+            "language": "en"
+          },
+          "resolvedId": "Tapu Koko Prism Star TEU",
+          "count": 1
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Lightning Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "12",
+            "language": "en"
+          },
+          "resolvedId": "Lightning Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 2,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 4,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 6,
+          "attack": "Eon Blade",
+          "activePokemon": "Latias ex"
+        },
+        {
+          "turn": 10,
+          "attack": "Eon Blade",
+          "activePokemon": "Latias ex"
+        },
+        {
+          "turn": 12,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 7,
+          "attack": "Burrow",
+          "activePokemon": "Bunnelby"
+        },
+        {
+          "turn": 9,
+          "attack": "Burrow",
+          "activePokemon": "Bunnelby"
+        }
+      ],
+      "economy": [],
+      "healthyHost": [],
+      "firstAttack": [],
+      "heldDraw": [],
+      "door": [],
+      "researchSha": "a64166e98614c248d9495ce7050d03592366d68f",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "earlyEconomyCount": 0,
+      "healthyHostCount": 0,
+      "firstAttackCount": 0,
+      "heldDrawCount": 0,
+      "tempoReasons": {
+        "tempo-search": 1,
+        "tempo-deploy": 1,
+        "tempo-pivot": 2,
+        "tempo-attack-boundary": 3,
+        "tempo-manual": 2,
+        "tempo-winning-attack": 1
+      }
+    },
+    {
+      "rank": 26,
+      "seed": 1309442682,
+      "seat": 1,
+      "arm": "labLean-composite",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 12,
+      "actions": 187,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "e0d1b02d134aa142a4289493b6990a304e2983219508de99d793c09c99359f00",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "sourceMods": [
+        {
+          "reason": "prism-glyph-name-alias",
+          "sourceName": "Tapu Koko \u2662",
+          "sourcePrinting": {
+            "set": "TEU",
+            "number": "51",
+            "language": "en"
+          },
+          "resolvedId": "Tapu Koko Prism Star TEU",
+          "count": 1
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Lightning Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "12",
+            "language": "en"
+          },
+          "resolvedId": "Lightning Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [
+        {
+          "reason": "verified-smp-sm217-prefix-metadata-alias",
+          "sourceName": "Trevenant & Dusknoir-GX",
+          "sourcePrinting": {
+            "set": "SMP",
+            "number": "SM217",
+            "language": "en"
+          },
+          "resolvedId": "Trevenant & Dusknoir-GX SMP",
+          "count": 1
+        }
+      ],
+      "candidateAttacks": [
+        {
+          "turn": 2,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 4,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 6,
+          "attack": "Eon Blade",
+          "activePokemon": "Latias ex"
+        },
+        {
+          "turn": 10,
+          "attack": "Eon Blade",
+          "activePokemon": "Latias ex"
+        },
+        {
+          "turn": 12,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 7,
+          "attack": "Burrow",
+          "activePokemon": "Bunnelby"
+        },
+        {
+          "turn": 9,
+          "attack": "Burrow",
+          "activePokemon": "Bunnelby"
+        }
+      ],
+      "economy": [],
+      "healthyHost": [],
+      "firstAttack": [],
+      "heldDraw": [],
+      "door": [],
+      "researchSha": "a64166e98614c248d9495ce7050d03592366d68f",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "earlyEconomyCount": 0,
+      "healthyHostCount": 0,
+      "firstAttackCount": 0,
+      "heldDrawCount": 0,
+      "tempoReasons": {
+        "tempo-search": 1,
+        "tempo-deploy": 1,
+        "tempo-pivot": 2,
+        "tempo-attack-boundary": 3,
+        "tempo-manual": 2,
+        "tempo-winning-attack": 1
+      }
+    },
+    {
+      "rank": 26,
+      "seed": 1309442682,
+      "seat": 1,
+      "arm": "leanGlasses-base",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 12,
+      "actions": 187,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "e0d1b02d134aa142a4289493b6990a304e2983219508de99d793c09c99359f00",
+        "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+      ],
+      "sourceMods": [
+        {
+          "reason": "prism-glyph-name-alias",
+          "sourceName": "Tapu Koko \u2662",
+          "sourcePrinting": {
+            "set": "TEU",
+            "number": "51",
+            "language": "en"
+          },
+          "resolvedId": "Tapu Koko Prism Star TEU",
+          "count": 1
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Lightning Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "12",
+            "language": "en"
+          },
+          "resolvedId": "Lightning Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 2,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 4,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 6,
+          "attack": "Eon Blade",
+          "activePokemon": "Latias ex"
+        },
+        {
+          "turn": 10,
+          "attack": "Eon Blade",
+          "activePokemon": "Latias ex"
+        },
+        {
+          "turn": 12,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 7,
+          "attack": "Burrow",
+          "activePokemon": "Bunnelby"
+        },
+        {
+          "turn": 9,
+          "attack": "Burrow",
+          "activePokemon": "Bunnelby"
+        }
+      ],
+      "economy": [],
+      "healthyHost": [],
+      "firstAttack": [],
+      "heldDraw": [],
+      "door": [],
+      "researchSha": "a64166e98614c248d9495ce7050d03592366d68f",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "earlyEconomyCount": 0,
+      "healthyHostCount": 0,
+      "firstAttackCount": 0,
+      "heldDrawCount": 0,
+      "tempoReasons": {
+        "tempo-search": 1,
+        "tempo-deploy": 1,
+        "tempo-pivot": 2,
+        "tempo-attack-boundary": 3,
+        "tempo-manual": 2,
+        "tempo-winning-attack": 1
+      }
+    },
+    {
+      "rank": 26,
+      "seed": 1309442682,
+      "seat": 1,
+      "arm": "leanGlasses-composite",
+      "status": "win",
+      "finished": true,
+      "endReason": "engine-game-end",
+      "turns": 12,
+      "actions": 187,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "e0d1b02d134aa142a4289493b6990a304e2983219508de99d793c09c99359f00",
+        "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+      ],
+      "sourceMods": [
+        {
+          "reason": "prism-glyph-name-alias",
+          "sourceName": "Tapu Koko \u2662",
+          "sourcePrinting": {
+            "set": "TEU",
+            "number": "51",
+            "language": "en"
+          },
+          "resolvedId": "Tapu Koko Prism Star TEU",
+          "count": 1
+        },
+        {
+          "reason": "same-set-basic-energy-number-mismatch",
+          "sourceName": "Lightning Energy",
+          "sourcePrinting": {
+            "set": "MEE",
+            "number": "12",
+            "language": "en"
+          },
+          "resolvedId": "Lightning Energy MEE",
+          "count": 2
+        }
+      ],
+      "candidateMods": [],
+      "candidateAttacks": [
+        {
+          "turn": 2,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 4,
+          "attack": "Shadow Mist",
+          "activePokemon": "Shadow Rider Calyrex V"
+        },
+        {
+          "turn": 6,
+          "attack": "Eon Blade",
+          "activePokemon": "Latias ex"
+        },
+        {
+          "turn": 10,
+          "attack": "Eon Blade",
+          "activePokemon": "Latias ex"
+        },
+        {
+          "turn": 12,
+          "attack": "Max Geist",
+          "activePokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 7,
+          "attack": "Burrow",
+          "activePokemon": "Bunnelby"
+        },
+        {
+          "turn": 9,
+          "attack": "Burrow",
+          "activePokemon": "Bunnelby"
+        }
+      ],
+      "economy": [],
+      "healthyHost": [],
+      "firstAttack": [],
+      "heldDraw": [],
+      "door": [],
+      "researchSha": "a64166e98614c248d9495ce7050d03592366d68f",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "earlyEconomyCount": 0,
+      "healthyHostCount": 0,
+      "firstAttackCount": 0,
+      "heldDrawCount": 0,
+      "tempoReasons": {
+        "tempo-search": 1,
+        "tempo-deploy": 1,
+        "tempo-pivot": 2,
+        "tempo-attack-boundary": 3,
+        "tempo-manual": 2,
+        "tempo-winning-attack": 1
+      }
+    }
+  ]
+}
