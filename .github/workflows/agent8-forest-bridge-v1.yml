@@ -1,4 +1,4 @@
-name: Agent8 Forest Bridge structural paired screen
+name: Agent8 Forest Bridge structural screen (SM217 repaired)
 on:
   workflow_dispatch:
   push:
@@ -47,7 +47,7 @@ jobs:
           node-version: '20.19.0'
           cache: npm
           cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
-      - run: node --test tests/agent8-forest-bridge.test.cjs
+      - run: node --test tests/agent8-forest-bridge.test.cjs tests/agent8-forest-opening-envelope.test.cjs
       - working-directory: vendor/twinleaf/ptcg-server
         run: npm ci --no-audit --no-fund && npm run compile
       - name: Run three paired fixed-list arms

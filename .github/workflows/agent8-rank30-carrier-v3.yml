@@ -1,4 +1,4 @@
-name: Agent8 rank30 Carrier draw and KO paired screen (classified errors)
+name: Agent8 rank30 Carrier paired screen (SM217 resolution repaired)
 on:
   workflow_dispatch:
   push:
