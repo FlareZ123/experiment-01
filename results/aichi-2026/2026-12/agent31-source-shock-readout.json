@@ -22453,8 +22453,10 @@
           "losses": 2,
           "unresolved": 0,
           "terminalOther": 0,
-          "traceComplete": 4,
-          "total": 4
+          "total": 4,
+          "fullStateTraceCapturedAtRuntime": 4,
+          "decisionTraceEnabled": 4,
+          "publicAttackEvents": 30
         },
         {
           "arm": "espathraCompact",
@@ -22463,8 +22465,10 @@
           "losses": 2,
           "unresolved": 0,
           "terminalOther": 0,
-          "traceComplete": 4,
-          "total": 4
+          "total": 4,
+          "fullStateTraceCapturedAtRuntime": 4,
+          "decisionTraceEnabled": 4,
+          "publicAttackEvents": 37
         },
         {
           "arm": "fangV16e",
@@ -22473,8 +22477,10 @@
           "losses": 3,
           "unresolved": 0,
           "terminalOther": 0,
-          "traceComplete": 4,
-          "total": 4
+          "total": 4,
+          "fullStateTraceCapturedAtRuntime": 4,
+          "decisionTraceEnabled": 4,
+          "publicAttackEvents": 46
         }
       ]
     },
@@ -22489,8 +22495,10 @@
           "losses": 0,
           "unresolved": 0,
           "terminalOther": 0,
-          "traceComplete": 4,
-          "total": 4
+          "total": 4,
+          "fullStateTraceCapturedAtRuntime": 4,
+          "decisionTraceEnabled": 4,
+          "publicAttackEvents": 59
         },
         {
           "arm": "espathraCompact",
@@ -22499,8 +22507,10 @@
           "losses": 1,
           "unresolved": 0,
           "terminalOther": 0,
-          "traceComplete": 4,
-          "total": 4
+          "total": 4,
+          "fullStateTraceCapturedAtRuntime": 4,
+          "decisionTraceEnabled": 4,
+          "publicAttackEvents": 43
         },
         {
           "arm": "fangV16e",
@@ -22509,8 +22519,10 @@
           "losses": 0,
           "unresolved": 0,
           "terminalOther": 0,
-          "traceComplete": 4,
-          "total": 4
+          "total": 4,
+          "fullStateTraceCapturedAtRuntime": 4,
+          "decisionTraceEnabled": 4,
+          "publicAttackEvents": 22
         }
       ]
     },
@@ -22525,8 +22537,10 @@
           "losses": 1,
           "unresolved": 0,
           "terminalOther": 0,
-          "traceComplete": 4,
-          "total": 4
+          "total": 4,
+          "fullStateTraceCapturedAtRuntime": 4,
+          "decisionTraceEnabled": 4,
+          "publicAttackEvents": 28
         },
         {
           "arm": "espathraCompact",
@@ -22535,8 +22549,10 @@
           "losses": 2,
           "unresolved": 0,
           "terminalOther": 0,
-          "traceComplete": 4,
-          "total": 4
+          "total": 4,
+          "fullStateTraceCapturedAtRuntime": 4,
+          "decisionTraceEnabled": 4,
+          "publicAttackEvents": 39
         },
         {
           "arm": "fangV16e",
@@ -22545,8 +22561,10 @@
           "losses": 0,
           "unresolved": 0,
           "terminalOther": 0,
-          "traceComplete": 4,
-          "total": 4
+          "total": 4,
+          "fullStateTraceCapturedAtRuntime": 4,
+          "decisionTraceEnabled": 4,
+          "publicAttackEvents": 23
         }
       ]
     },
@@ -22561,8 +22579,10 @@
           "losses": 0,
           "unresolved": 0,
           "terminalOther": 0,
-          "traceComplete": 4,
-          "total": 4
+          "total": 4,
+          "fullStateTraceCapturedAtRuntime": 4,
+          "decisionTraceEnabled": 4,
+          "publicAttackEvents": 28
         },
         {
           "arm": "espathraCompact",
@@ -22571,8 +22591,10 @@
           "losses": 0,
           "unresolved": 0,
           "terminalOther": 0,
-          "traceComplete": 4,
-          "total": 4
+          "total": 4,
+          "fullStateTraceCapturedAtRuntime": 4,
+          "decisionTraceEnabled": 4,
+          "publicAttackEvents": 34
         },
         {
           "arm": "fangV16e",
@@ -22581,8 +22603,10 @@
           "losses": 0,
           "unresolved": 0,
           "terminalOther": 0,
-          "traceComplete": 4,
-          "total": 4
+          "total": 4,
+          "fullStateTraceCapturedAtRuntime": 4,
+          "decisionTraceEnabled": 4,
+          "publicAttackEvents": 36
         }
       ]
     }
