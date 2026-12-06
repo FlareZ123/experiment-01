@@ -56,4 +56,3 @@ The three rows are fixed deck-and-policy bundles. Candidate policies are archite
 
 The four sources are ranks 30 (engine2), 31 (lock-bomb V5), 10 (Regidrago V6) and 29 (Iron Thorns V4). The panel is intentionally enriched for difficult opponents and contains only two seeds per rank. Do not pool it into the 29-list field cohorts, infer performance on missing ranks 23/25/28, or call any outcome a qualified paper matchup.
 
-The committed public readout retains attack histories, candidate/source policy audits, deck hashes and outcomes only. The runner's captureTrace option also enabled private full-state snapshots; all artifacts attached to workflow run 47645033613 were deleted after this was identified. Future runs disable full-state capture and upload only registration.json and summary.json. Any required full-state review must use a private, encrypted diagnostic workflow.
