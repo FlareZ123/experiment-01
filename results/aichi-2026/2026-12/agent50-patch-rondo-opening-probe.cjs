@@ -32,13 +32,13 @@ function openingModel(manifest,opts={}){
   let threshold=Math.max(0,Math.ceil((220/mult-20)/20)-bench);
   return {threshold,bench,mult,manual,patches,cost};
  };
- const key=s=>[s.h.join(''),s.d.join(','),s.e,s.placed,+s.support,+s.seal,+s.sealActive,+s.heavy].join('/');
+ const key=s=>[s.h.join(','),s.d.join(','),s.e,s.placed,+s.support,+s.seal,+s.sealActive,+s.heavy].join('/');
  function probe(seed,cap=1800){
   const deal=sample(seed),starts=[...new Set(deal.seven.filter(i=>basic.includes(i)))];let best=Infinity,raw=Infinity,nodes=0,limited=false,first=null;
+  const initial=start=>{const h=deal.h.slice();h[start]--;return {h,d:deal.d,e:0,placed:0,support:false,seal:false,sealActive:false,heavy:false,depth:0}};
+  for(const start of starts){const r=terminal(initial(start),start);if(r)raw=Math.min(raw,r.threshold)}
   for(const start of starts){
-   const h=deal.h.slice();h[start]--;
-   const init={h,d:deal.d,e:0,placed:0,support:false,seal:false,sealActive:false,heavy:false,depth:0};
-   const r=terminal(init,start);if(r)raw=Math.min(raw,r.threshold);
+   const init=initial(start);
    const seen=new Set(),stack=[init];let local=0;
    while(stack.length){
     const s=stack.pop(),k=key(s);if(seen.has(k))continue;seen.add(k);nodes++;local++;
@@ -79,4 +79,9 @@ function openingModel(manifest,opts={}){
  }
  return {probe,names,deck};
 }
-module.exports={openingModel};
+function report(manifest,{trials=1000,seed=2350561201,cap=1000}={}){
+ let mod=openingModel(manifest),summary={trials,seed,cap,attack:0,directAttack:0,ko:[0,0,0,0,0,0],directKO:[0,0,0,0,0,0],limited:0,nodes:0,mull:0};
+ for(let i=0;i<trials;i++){let r=mod.probe((seed+i*2654435761)>>>0,cap);summary.attack+=Number(r.best!==null);summary.directAttack+=Number(r.raw!==null);summary.limited+=Number(r.limited);summary.nodes+=r.nodes;summary.mull+=r.mull;for(let b=0;b<=5;b++){summary.ko[b]+=Number(r.best!==null&&r.best<=b);summary.directKO[b]+=Number(r.raw!==null&&r.raw<=b)}}
+ return summary;
+}
+module.exports={openingModel,report};
