@@ -1,0 +1,22 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),path=require('node:path');
+const {initializeCards}=require('../simulation/twinleaf/headless.cjs');
+const {assertValidPromptAction}=require('../simulation/twinleaf/prompt-integrity.cjs');
+const {repairCynthiaHandPrompt}=require('../simulation/twinleaf/2026-12/agent47-cynthia-discard-continuation.cjs');
+const load=n=>require(path.resolve(__dirname,'../vendor/twinleaf/ptcg-server/output',n));
+const {State,GamePhase}=load('game/store/state/state'),{Player}=load('game/store/state/player'),{Store}=load('game/store/store'),{CardList}=load('game/store/state/card-list');
+const {PlayCardAction,PlayerType,SlotType}=load('game/store/actions/play-card-action'),{ResolvePromptAction}=load('game/store/actions/resolve-prompt-action');
+const {ChooseCardsPrompt}=load('game/store/prompts/choose-cards-prompt');
+for(const seat of [0,1])test('native singleton donor after C&C leaves hand, seat '+seat,()=>{
+ const manager=initializeCards();let id=1;const card=n=>{const c=manager.getCardByName(n);assert.ok(c,n);const x=Object.assign(Object.create(Object.getPrototypeOf(c)),c);x.id=id++;return x;};
+ const s=new State();s.turn=4;s.phase=GamePhase.PLAYER_TURN;s.activePlayer=seat;
+ s.players=[new Player(),new Player()];s.players.forEach((p,i)=>{p.id=i?202:101;p.name='P'+i;p.active.cards.push(card('Regidrago V SIT'));p.deck.cards.push(...Array.from({length:5},()=>card('Dratini OBF')));p.prizes=Array.from({length:6},()=>{const l=new CardList();l.cards.push(card('Dratini OBF'));return l;});});
+ const p=s.players[seat],cc=card('Cynthia & Caitlin CEC'),donor=card('Dragapult ex TWM');p.hand.cards.push(cc,donor);
+ const store=new Store({onStateChange(){}});store.state=s;
+ store.dispatch(new PlayCardAction(p.id,0,{player:PlayerType.ANY,slot:SlotType.BOARD,index:0}));
+ const q=s.prompts.find(q=>q instanceof ChooseCardsPrompt&&q.result===undefined);
+ assert.ok(q);assert.ok(p.supporter.cards.includes(cc));assert.deepEqual(p.hand.cards,[donor]);assert.equal(q.validate([donor]),false);
+ const a=repairCynthiaHandPrompt(p,q);assert.ok(a);assert.deepEqual(a.oldBlocked,[0]);assert.deepEqual(a.newBlocked,[]);
+ const choice=new ResolvePromptAction(q.id,[donor]);assertValidPromptAction(s,choice);store.dispatch(choice);
+ assert.ok(p.discard.cards.includes(donor));assert.equal(p.hand.cards.length,3);assert.equal(p.deck.cards.length,2);
+});

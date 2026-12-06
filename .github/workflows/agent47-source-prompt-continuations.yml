@@ -1,0 +1,40 @@
+name: Agent47 exact source prompt continuations
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent47-source-prompt-continuations.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - name: Build pinned engine
+        working-directory: vendor/twinleaf/ptcg-server
+        run: |
+          npm ci --no-audit --no-fund
+          npm run compile
+      - name: Native exact C&C card movement
+        run: node --test tests/agent47-cynthia-discard-continuation.native.test.cjs
+      - name: Replay old rank32 abort and rank3 Capture failure
+        run: |
+          node simulation/twinleaf/2026-12/agent13-fang-native-sweep.cjs v16rt 32 3286273159 500 shared v6 paper-counters source-continuations full
+          mv artifacts/agent13-fang-sweep artifacts/rank32
+          node simulation/twinleaf/2026-12/agent13-fang-native-sweep.cjs v16rt 3 2761139299 500 shared v6 paper-counters source-continuations full
+          mv artifacts/agent13-fang-sweep artifacts/rank3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent47-source-prompt-diagnostic
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 30
