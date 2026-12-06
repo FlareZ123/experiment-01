@@ -1,0 +1,54 @@
+name: Agent10 Guardian Blossom Tail recovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agent10-guardian-mobility.yml'
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - rank: 31
+            seed: 1648369994
+            cohort: diagnostic
+          - rank: 31
+            seed: 3461982057
+            cohort: fresh
+          - rank: 31
+            seed: 2150976831
+            cohort: fresh
+          - rank: 30
+            seed: 1349067291
+            cohort: fresh
+          - rank: 10
+            seed: 3741269580
+            cohort: fresh
+          - rank: 29
+            seed: 2589614703
+            cohort: fresh
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - run: node --test tests/agent10-guardian-mobility.test.cjs tests/agent10-rank31-ability-protection.test.cjs
+      - run: node simulation/twinleaf/2026-11/agent10-guardian-mobility-panel.cjs ${{ matrix.rank }} ${{ matrix.seed }} ${{ matrix.cohort }} artifacts/guardian
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: guardian-mobility-${{ matrix.rank }}-${{ matrix.seed }}
+          path: artifacts/guardian
+          retention-days: 7

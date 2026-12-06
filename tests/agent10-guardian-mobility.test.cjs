@@ -1,0 +1,7 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict');
+const {cost,activeFunding:f,chooseTransfers:c}=require('../simulation/twinleaf/2026-11/agent10-guardian-mobility.cjs');
+test('Dimension Valley only reduces colorless part',()=>{a.equal(cost('Dimension Valley'),2);a.equal(cost(''),3);a.equal(cost('Wondrous Labyrinth'),4);});
+test('fund stranded active to create retreat or attack',()=>{const x={attached:1,handEnergy:1,attackCost:3,retreatCost:2,discardEnergy:2,readyBench:false,heldValley:false};a.equal(f(x),true);a.equal(f({...x,readyBench:true}),false);a.equal(f({...x,readyBench:true,heldValley:true}),true);a.equal(f({...x,handEnergy:0}),false);});
+test('two actual discard energies may go to one or two legal receivers',()=>{const e=[{name:'Psychic Energy',id:1},{name:'Psychic Energy',id:2}];const targets=[{name:'Shadow Rider Calyrex VMAX',energy:1,target:{index:0}},{name:'Mimikyu',energy:0,target:{index:1}}];const result=c({energyCards:e,targets,stadium:'',validate:x=>x.length<=2});a.equal(result.length,2);a.deepEqual(result.map(x=>x.card.id),[1,2]);a.deepEqual(result.map(x=>x.to.index),[0,0]);});
+test('cannot reuse an energy or bypass prompt legality',()=>{const e=[{name:'Psychic Energy',id:1}];const targets=[{name:'Shadow Rider Calyrex VMAX',energy:1,target:{index:0}}];a.equal(c({energyCards:e,targets,stadium:'',validate:()=>false}),undefined);});
