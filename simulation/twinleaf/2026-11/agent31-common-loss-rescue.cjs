@@ -21,6 +21,7 @@ function preferPressure({visibleBasic,visibleSpecial,visibleDrago,remaining,prev
 }
 function installCommonLossRescue(ai,seat,mode){
   if(mode==='wallFrontier')return require('./agent45-wall-frontier.cjs').installWallFrontier(ai,seat);
+  if(mode==='templePass')return require('./agent45-pass-temple.cjs').installPassTemple(ai,seat);
   if(mode==='boardInsurance')return require('./agent45-board-insurance.cjs').installBoardInsurance(ai,seat);
   if(!['engine','pressure','combined'].includes(mode))throw Error('unknown common-loss mode');
   const native=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));

@@ -1,0 +1,10 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {choosePassTemple,missing}=require('../../simulation/twinleaf/2026-11/agent45-pass-temple.cjs');
+const active=(...energies)=>({active:true,printing:'Regidrago VSTAR SIT',energies});
+const bench=(...energies)=>({active:false,printing:'Regidrago V SIT',energies});
+const actual={action:'PassTurnAction',heldTemple:true,stadiumUnused:true,stadium:'Dimension Valley',ownActive:'Shadow Rider Calyrex VMAX CRE',ownPsychic:1,ownSpecial:false,dragons:[active('Double Dragon Energy','Fire Energy')]};
+test('rank18 T7 public state: no attack lost, two colored units denied',()=>{assert.equal(missing(actual.dragons[0].energies,false),0);assert.equal(missing(actual.dragons[0].energies,true),2);assert.equal(choosePassTemple(actual).after,2)});
+test('guard native turn closure and availability',()=>{for(const x of [{action:'AttackAction'},{heldTemple:false},{stadiumUnused:false},{stadium:'Temple of Sinnoh'},{stadium:'Sky Field'},{ownPsychic:2},{ownActive:'Lillie’s Clefairy ex JTG'},{ownSpecial:true}])assert.equal(choosePassTemple({...actual,...x}),null,JSON.stringify(x))});
+test('positive evidence required; one-attachment repair or backup vetoes',()=>{for(const dragons of [[],[active('Grass Energy','Grass Energy','Fire Energy')],[active('Double Dragon Energy')],[active('Double Dragon Energy','Grass Energy','Fire Energy')],[...actual.dragons,bench('Grass Energy','Grass Energy')],[...actual.dragons,bench('Double Colorless Energy')],[{...actual.dragons[0],active:false}]])assert.equal(choosePassTemple({...actual,dragons}),null,JSON.stringify(dragons))});
+test('empty stadium and two DDE threat; bare backup permitted',()=>{assert.equal(choosePassTemple({...actual,stadium:'',ownPsychic:2,dragons:[active('Double Dragon Energy','Double Dragon Energy'),bench()]}).after,3);assert.equal(choosePassTemple({...actual,stadium:'',ownPsychic:3}),null)});
