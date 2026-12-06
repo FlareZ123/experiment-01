@@ -1,0 +1,114 @@
+{
+  "config": {
+    "trials": 800,
+    "seed": 2350561201,
+    "cap": 1000
+  },
+  "results": {
+    "rondoDensityControl": {
+      "trials": 800,
+      "seed": 2350561201,
+      "cap": 1000,
+      "attack": 432,
+      "directAttack": 165,
+      "ko": [
+        141,
+        253,
+        370,
+        413,
+        430,
+        432
+      ],
+      "directKO": [
+        0,
+        1,
+        5,
+        14,
+        31,
+        47
+      ],
+      "limited": 236,
+      "nodes": 518733,
+      "mull": 255
+    },
+    "patchRondoValley2": {
+      "trials": 800,
+      "seed": 2350561201,
+      "cap": 1000,
+      "attack": 444,
+      "directAttack": 181,
+      "ko": [
+        153,
+        264,
+        351,
+        426,
+        439,
+        444
+      ],
+      "directKO": [
+        0,
+        3,
+        9,
+        21,
+        38,
+        51
+      ],
+      "limited": 168,
+      "nodes": 394864,
+      "mull": 255
+    },
+    "patchRondoFront": {
+      "trials": 800,
+      "seed": 2350561201,
+      "cap": 1000,
+      "attack": 450,
+      "directAttack": 198,
+      "ko": [
+        163,
+        263,
+        353,
+        428,
+        444,
+        450
+      ],
+      "directKO": [
+        0,
+        4,
+        11,
+        25,
+        46,
+        63
+      ],
+      "limited": 143,
+      "nodes": 351829,
+      "mull": 255
+    },
+    "patchRondoSeeker2": {
+      "trials": 800,
+      "seed": 2350561201,
+      "cap": 1000,
+      "attack": 368,
+      "directAttack": 133,
+      "ko": [
+        103,
+        193,
+        283,
+        344,
+        364,
+        368
+      ],
+      "directKO": [
+        0,
+        1,
+        5,
+        10,
+        26,
+        36
+      ],
+      "limited": 155,
+      "nodes": 373124,
+      "mull": 255
+    }
+  },
+  "interpretation": "bounded route existence; draw supporters omitted, so density control underestimated; no native inference"
+}
