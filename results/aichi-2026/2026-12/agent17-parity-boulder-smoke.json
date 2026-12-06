@@ -1,0 +1,400 @@
+{
+  "schema": "agent17-parity-boulder-native-v1",
+  "rank": 10,
+  "seed": 2510704623,
+  "sourcePolicy": "regidrago-v6",
+  "workflowRunId": "47650413682",
+  "dispatchedCommit": "6c411d2c1c70f9313a82cc1d68db5faa7720f039",
+  "rows": [
+    {
+      "rank": 10,
+      "seed": 2510704623,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "fullStateTraceCapturedAtRuntime": false,
+      "finished": true,
+      "winnerRaw": 0,
+      "turns": 9,
+      "actions": 113,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "researchSha": "6c411d2c1c70f9313a82cc1d68db5faa7720f039",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Full Moon Rondo",
+          "seat": 0
+        },
+        {
+          "turn": 5,
+          "attack": "Full Moon Rondo",
+          "seat": 0
+        },
+        {
+          "turn": 7,
+          "attack": "Full Moon Rondo",
+          "seat": 0
+        },
+        {
+          "turn": 9,
+          "attack": "Full Moon Rondo",
+          "seat": 0
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 4,
+          "attack": "Celestial Roar",
+          "seat": 1
+        },
+        {
+          "turn": 6,
+          "attack": "Motivate",
+          "seat": 1
+        },
+        {
+          "turn": 8,
+          "attack": "Red Knuckles",
+          "seat": 1
+        }
+      ],
+      "parityAudit": [],
+      "errorPresent": false
+    },
+    {
+      "rank": 10,
+      "seed": 2510704623,
+      "seat": 0,
+      "arm": "parityBoulderGeneric",
+      "status": "win",
+      "fullStateTraceCapturedAtRuntime": false,
+      "finished": true,
+      "winnerRaw": 0,
+      "turns": 9,
+      "actions": 121,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "1c656871e8cc3a663737ad208cb37082f9bf479c5c2fba9c5dc58492dd715517",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "researchSha": "6c411d2c1c70f9313a82cc1d68db5faa7720f039",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Full Moon Rondo",
+          "seat": 0
+        },
+        {
+          "turn": 5,
+          "attack": "Full Moon Rondo",
+          "seat": 0
+        },
+        {
+          "turn": 7,
+          "attack": "Full Moon Rondo",
+          "seat": 0
+        },
+        {
+          "turn": 9,
+          "attack": "Full Moon Rondo",
+          "seat": 0
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 4,
+          "attack": "Celestial Roar",
+          "seat": 1
+        },
+        {
+          "turn": 6,
+          "attack": "Motivate",
+          "seat": 1
+        },
+        {
+          "turn": 8,
+          "attack": "Red Knuckles",
+          "seat": 1
+        }
+      ],
+      "parityAudit": [],
+      "errorPresent": false
+    },
+    {
+      "rank": 10,
+      "seed": 2510704623,
+      "seat": 0,
+      "arm": "parityBoulder",
+      "status": "win",
+      "fullStateTraceCapturedAtRuntime": false,
+      "finished": true,
+      "winnerRaw": 0,
+      "turns": 9,
+      "actions": 121,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "1c656871e8cc3a663737ad208cb37082f9bf479c5c2fba9c5dc58492dd715517",
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+      ],
+      "researchSha": "6c411d2c1c70f9313a82cc1d68db5faa7720f039",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "candidateAttacks": [
+        {
+          "turn": 3,
+          "attack": "Full Moon Rondo",
+          "seat": 0
+        },
+        {
+          "turn": 5,
+          "attack": "Full Moon Rondo",
+          "seat": 0
+        },
+        {
+          "turn": 7,
+          "attack": "Full Moon Rondo",
+          "seat": 0
+        },
+        {
+          "turn": 9,
+          "attack": "Full Moon Rondo",
+          "seat": 0
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 4,
+          "attack": "Celestial Roar",
+          "seat": 1
+        },
+        {
+          "turn": 6,
+          "attack": "Motivate",
+          "seat": 1
+        },
+        {
+          "turn": 8,
+          "attack": "Red Knuckles",
+          "seat": 1
+        }
+      ],
+      "parityAudit": [],
+      "errorPresent": false
+    },
+    {
+      "rank": 10,
+      "seed": 2510704623,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "fullStateTraceCapturedAtRuntime": false,
+      "finished": true,
+      "winnerRaw": 1,
+      "turns": 12,
+      "actions": 128,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "90835047c4670d0713772ebd57b1bccc9d8139dd1af261520d58149ddbd6970c"
+      ],
+      "researchSha": "6c411d2c1c70f9313a82cc1d68db5faa7720f039",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "candidateAttacks": [
+        {
+          "turn": 6,
+          "attack": "Full Moon Rondo",
+          "seat": 1
+        },
+        {
+          "turn": 8,
+          "attack": "Full Moon Rondo",
+          "seat": 1
+        },
+        {
+          "turn": 10,
+          "attack": "Full Moon Rondo",
+          "seat": 1
+        },
+        {
+          "turn": 12,
+          "attack": "Full Moon Rondo",
+          "seat": 1
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 7,
+          "attack": "Celestial Roar",
+          "seat": 0
+        }
+      ],
+      "parityAudit": [],
+      "errorPresent": false
+    },
+    {
+      "rank": 10,
+      "seed": 2510704623,
+      "seat": 1,
+      "arm": "parityBoulderGeneric",
+      "status": "win",
+      "fullStateTraceCapturedAtRuntime": false,
+      "finished": true,
+      "winnerRaw": 1,
+      "turns": 20,
+      "actions": 222,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "1c656871e8cc3a663737ad208cb37082f9bf479c5c2fba9c5dc58492dd715517"
+      ],
+      "researchSha": "6c411d2c1c70f9313a82cc1d68db5faa7720f039",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "attack": "Shadow Mist",
+          "seat": 1
+        },
+        {
+          "turn": 6,
+          "attack": "Shadow Mist",
+          "seat": 1
+        },
+        {
+          "turn": 8,
+          "attack": "Shadow Mist",
+          "seat": 1
+        },
+        {
+          "turn": 10,
+          "attack": "Full Moon Rondo",
+          "seat": 1
+        },
+        {
+          "turn": 12,
+          "attack": "Full Moon Rondo",
+          "seat": 1
+        },
+        {
+          "turn": 14,
+          "attack": "Full Moon Rondo",
+          "seat": 1
+        },
+        {
+          "turn": 16,
+          "attack": "Shadow Mist",
+          "seat": 1
+        },
+        {
+          "turn": 18,
+          "attack": "Full Moon Rondo",
+          "seat": 1
+        },
+        {
+          "turn": 20,
+          "attack": "Full Moon Rondo",
+          "seat": 1
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 5,
+          "attack": "Itchy Pollen",
+          "seat": 0
+        },
+        {
+          "turn": 9,
+          "attack": "Celestial Roar",
+          "seat": 0
+        }
+      ],
+      "parityAudit": [],
+      "errorPresent": false
+    },
+    {
+      "rank": 10,
+      "seed": 2510704623,
+      "seat": 1,
+      "arm": "parityBoulder",
+      "status": "win",
+      "fullStateTraceCapturedAtRuntime": false,
+      "finished": true,
+      "winnerRaw": 1,
+      "turns": 20,
+      "actions": 222,
+      "firstTurnSlot": 0,
+      "deckHashes": [
+        "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+        "1c656871e8cc3a663737ad208cb37082f9bf479c5c2fba9c5dc58492dd715517"
+      ],
+      "researchSha": "6c411d2c1c70f9313a82cc1d68db5faa7720f039",
+      "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+      "candidateAttacks": [
+        {
+          "turn": 4,
+          "attack": "Shadow Mist",
+          "seat": 1
+        },
+        {
+          "turn": 6,
+          "attack": "Shadow Mist",
+          "seat": 1
+        },
+        {
+          "turn": 8,
+          "attack": "Shadow Mist",
+          "seat": 1
+        },
+        {
+          "turn": 10,
+          "attack": "Full Moon Rondo",
+          "seat": 1
+        },
+        {
+          "turn": 12,
+          "attack": "Full Moon Rondo",
+          "seat": 1
+        },
+        {
+          "turn": 14,
+          "attack": "Full Moon Rondo",
+          "seat": 1
+        },
+        {
+          "turn": 16,
+          "attack": "Shadow Mist",
+          "seat": 1
+        },
+        {
+          "turn": 18,
+          "attack": "Full Moon Rondo",
+          "seat": 1
+        },
+        {
+          "turn": 20,
+          "attack": "Full Moon Rondo",
+          "seat": 1
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 5,
+          "attack": "Itchy Pollen",
+          "seat": 0
+        },
+        {
+          "turn": 9,
+          "attack": "Celestial Roar",
+          "seat": 0
+        }
+      ],
+      "parityAudit": [],
+      "errorPresent": false
+    }
+  ]
+}
