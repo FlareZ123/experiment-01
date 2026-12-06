@@ -28,3 +28,16 @@ V3 is opt-in (lock-bomb-v3). V2 unchanged by default. Added trace-derived cycle 
 ## Candidate defense
 
 The exact Heavy Ball reserve fixture is now a successful same-list native rescue, not merely a suggestion. The candidate should retain the opt-in rule for GX/blast board-out threat and test against v3 as well; do not globally favor high HP over Safeguard (many other matchups depend on it). The fresh 12/12 vs 12/12 provides no evidence of improved win rate; no activation in those cells. No final deck, no qualified matchups, no 99.5% claim.
+
+## V3 native readout — completed 2026-12-06
+Workflow [47632091048](https://github.com/FlareZ123/experiment-01/actions/runs/47632091048), research 0d72b33383ec0141b1b87ba0286773dc3b6f75dc, Twinleaf a9905a76a6c4103ba4b6cb9a49e86bad795c5c05. Pure tests pass, including 1944 bounded transition cases. Same two fixed candidate lists and source list, both seats, same deal seed within each pair. Candidate W-L-U:
+
+| Seed | Cohort | V1 | V2 | V3 | Artifact |
+|---|---|---:|---:|---:|---:|
+|1648369994|diagnostic|2-2-0|4-0-0|2-2-0|15980476176|
+|2083760599|diagnostic|4-0-0|2-1-1|3-1-0|15979994689|
+|381614723|fresh|4-0-0|4-0-0|4-0-0|15980321758|
+|2719397809|fresh|4-0-0|4-0-0|4-0-0|15980346629|
+|Total|mixed (not rate estimate)|14-2-0|14-1-1|13-3-0| |
+
+V3 retains V2's Compact seat0 win on 2083760599 (323 actions, turn35), restores both V1 source board-outs on 1648369994 (88 and 87 actions, turn6), resolves Compact seat1 action-limit from 950/T16 to 257/T21 candidate win. Actual V3 source trace has four Sinister Hand root transfers (versus 267), followed by successful Cursed Blast on Tapu Lele-GX T16. No fresh losses on eight paired candidate cells; not statistical qualification. V3 is a strict stronger demonstrated threat across these diagnostic outcomes and an engine-stability improvement, but V1 remains a useful independent policy. Candidate reserve-bell comparison queued separately at 6c5bbc57f568685b4fa341773069a426d6b95c44 / run47632772884.
