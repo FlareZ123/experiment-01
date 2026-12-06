@@ -1,3 +1,9 @@
+# 2026-12-06 05:05 UTC — normal3 checkpoint (lease claimed 04:47:44.501Z)
+- Previous Articuno Bridge native results: 40/40 terminal, LabLean 15/20 vs Bridge 16/20; fresh Drago 9/10 vs 10/10; controls 6/6 each; diagnostics 0/4 both. Only recovery rank32 1246077497 seat1, 2-energy charge turn1, no Psylaser; one late Psylaser in shared win. Data results/aichi-2026/2026-12/agent50-articuno-native-47555634852.json. Not qualification.
+- Found previous joint planner prototype 68a8a6; did not duplicate. Repaired tool/Supporter/bench/discard contention, active seal/pivot and lock handling, missing target and attachment rules; 26 pure assertions passed. Commit 7b0a58ab431269da857dd9d37089f59c03a0d011. 
+- Registered and pushed 102-attempt paired LabLean/Bridge/Joint same-60 policy experiment c4fac3f2a0bf67370c7f1a7b984756b82e7266b8; CI run 47610934194; plan results/aichi-2026/2026-12/agent50-articuno-joint-plan.md. Regidrago v2/v6, independent fresh seeds and known failures separate, rank22/24/29 controls. Await actual terminal and execution audit before inference.
+- Next: structural opening connector/energy package, not mere proxy optimization; test candidate in native comparisons. No qualification. Release earliest 05:57:44.501Z actual clock.
+
 
 ## 2026-12-05 — normal4 checkpoint (lease claimed 18:37:32.969Z)
 - Claim 561c57ec0703799a83001901f81c294a3e3715a2; earliest release 19:47:32.969Z, do not release before then. No refresh.
