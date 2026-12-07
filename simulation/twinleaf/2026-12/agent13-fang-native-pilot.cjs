@@ -2,6 +2,7 @@
 /* V8 Fang native development pilot. Actor hand, public board and only
  * legitimately opened own search/discard prompts. Not a qualification bot. */
 const path=require('node:path');
+const {wallOpeningOrder,earlyMachPriority,shieldAxes,adaptiveBallThreshold}=require('./agent13-fang-tempo-repair.cjs');
 const {drawLinePriority,gearPriority}=require('./agent13-fang-draw.cjs');
 const {DENIAL_STADIUM,DCE,threatFromPublic,disruptHand,completionEnergy,preloadScore}=require('./agent13-fang-pressure.cjs');
 const {claydolTradeAllowed,psychicReady,claydolTool}=require('./agent47-claydol-policy.cjs');
@@ -157,7 +158,7 @@ function donorLossValue(c,drago,control){
     if(['Guzma','Faba','Team Flare Grunt','Plumeria','VS Seeker','Counter Catcher'].includes(c.name))return 105;}
   return 0;
 }
-function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,directAware=false,directTempo=false,directVessel=false,directUtility=false,directPiers=false,directAttack=false,directOpening=false,directHybrid=false,directEconomy=false,directArven=false,directResilient=false,directConversion=false,directClaydol=false,directOpeningTempo=false,directDenial=false,directSetupBoost=false,directSetupShield=false,directFastFang=false,directDisrupt=false,directPersistent=false,directDrawEngine=false,directDrawGear=false}={}){
+function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,directAware=false,directTempo=false,directVessel=false,directUtility=false,directPiers=false,directAttack=false,directOpening=false,directHybrid=false,directEconomy=false,directArven=false,directResilient=false,directConversion=false,directClaydol=false,directOpeningTempo=false,directDenial=false,directSetupBoost=false,directSetupShield=false,directFastFang=false,directDisrupt=false,directPersistent=false,directDrawEngine=false,directDrawGear=false,directShieldTempo=false,directAdaptiveSearch=false}={}){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,RetreatAction,UseAbilityAction,UseStadiumAction,PassTurnAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -171,6 +172,9 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
   const {StateUtils}=engine('game/store/state-utils');
   const original=ai.decodeNextAction.bind(ai),id=seat===0?101:202,audit=[];
   const prio=(p,n,selected=[])=>{
+    if(directShieldTempo&&n==='Machop'&&stateRef?.turn>=1){
+      const q=earlyMachPriority({turn:stateRef.turn,spreadThreat:wantsMach(other(stateRef,p)),hasMachoke:count(p,MACH)>0,hasMachop:count(p,'Machop')>0||selected.some(c=>c.name==='Machop'),ratPresent:stageCount(p,BASIC,RAT)>0||selected.some(c=>c.name===BASIC),freeBench:p.bench.filter(x=>!occupied(x)).length-selected.length});if(q!==null)return q;
+    }
     if(directDrawEngine&&n==='Bidoof')return drawLinePriority({
       hasBasic:count(p,'Bidoof')>0||selected.some(c=>c.name==='Bidoof'),hasEvolution:count(p,'Bibarel')>0,
       handSize:p.hand.cards.length,hasRefill:held(p,"Lillie's Determination"),
@@ -263,6 +267,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
     if(directClaydol&&n===BAL)return count(p,CLAY)?50:count(p,RAT)?132:105;
     if(n===ZOR)return count(p,ZO)===0?160:145;
     if(n===BASIC)return count(p,RAT)===0?120:75;
+    if(directShieldTempo&&n==='Machop'&&stateRef?.turn<=5&&wantsMach(other(stateRef,p))&&!count(p,MACH))return 155;
     if(n===TRUB)return count(p,GARB)===0?(directAware?145:115):25;
     if(n==='Machop')return count(p,'Machoke')===0?80:15;
     if(n==='Poochyena')return directAttack&&wantsVmax(other(stateRef,p))?160:20;
@@ -329,6 +334,11 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
     if(c.superType===SuperType.POKEMON)return k>1?30:-35;
     return k>1?50:5;
   }
+  const ballThreshold=(s,p,wanted)=>{
+    if(!directAdaptiveSearch)return 0;
+    const o=other(s,p),st=stadium(s);
+    return adaptiveBallThreshold({turn:s.turn,missingRat:wanted===RAT,eligibleRatHost:ownBoard(p).some(x=>name(x)===BASIC&&x.pokemonPlayedTurn<s.turn),fuelReady:fuelInHand(p,o)||ownBoard(p).some(x=>name(x)===BASIC&&ratUnits(x,p,o,st)>=3),poisonReady:poisonRoute(p,o,st),missingMachoke:wanted===MACH,eligibleMachHost:ownBoard(p).some(x=>name(x)==='Machop'&&x.pokemonPlayedTurn<s.turn),spreadThreat:wantsMach(o),benchCount:p.bench.filter(occupied).length,oppPowered:energies(o.active).length>0,missingBasic:wanted===BASIC,ownBoardCount:ownBoard(p).length});
+  };
   const discardable=(p,exclude)=>p.hand.cards.filter(c=>c!==exclude).sort((a,b)=>discardValue(p,b)-discardValue(p,a));
   function ghThreshold(s,p){
     if(s.turn===2&&p.bench.some(x=>EVO.has(name(x)))&&!has(tools(p.active),TM)&&!held(p,TM))return -75;
@@ -361,6 +371,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
     if(directAware&&primaryMissing(p)&&!count(p,BON)&&!held(p,BON)&&!knownAbsent(p,BON)&&free(p)>=0)return BON;
     if(!directFastFang&&!count(p,GARB)&&!count(p,BON)&&!count(p,TRUB)&&!held(p,TRUB)&&(!directAware||!knownAbsent(p,TRUB)))return TRUB;
     if(count(p,BASIC)&&!count(p,RAT)&&!held(p,RAT))return RAT;
+    if(directShieldTempo&&stateRef?.turn<=5&&wantsMach(other(stateRef,p))&&count(p,'Machop')&&!count(p,MACH)&&!held(p,MACH)&&!knownAbsent(p,MACH))return MACH;
     if(count(p,TRUB)&&!count(p,GARB)&&!held(p,GARB))return GARB;
     if(directDrawEngine&&!count(p,'Bibarel')&&p.hand.cards.length<=5){
       if(count(p,'Bidoof')&&!held(p,'Bibarel')&&!knownAbsent(p,'Bibarel'))return 'Bibarel';
@@ -422,7 +433,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
     const tmTargets=s.turn===2&&!tools(p.active).length&&!held(p,TM)&&canTM?p.bench.filter(x=>EVO.has(name(x))&&!held(p,EVO.get(name(x)))).length:0;
     const needsFloat=active!==RAT&&readyBench&&!tools(p.active).length&&!held(p,FLOAT)&&p.retreatedTurn!==s.turn&&effectOpen&&(poisonRoute(p,o,st)||missingCapsule||!p.cannotPlayItemCards);
     const missingBasic=free(p)>=0&&!p.cannotPlayItemCards&&!held(p,'Buddy-Buddy Poffin')&&(!stageCount(p,BASIC,RAT)&&!held(p,BASIC)||!count(p,TRUB)&&!count(p,GARB)&&!count(p,BON)&&!held(p,TRUB));
-    const wanted=needPokemon(p),needsBall=!!wanted&&!p.cannotPlayItemCards&&!held(p,'Ultra Ball')&&discardable(p,hand(p,'Arven')).filter(c=>discardValue(p,c)>=0).length>=2;
+    const wanted=needPokemon(p),needsBall=!!wanted&&!p.cannotPlayItemCards&&!held(p,'Ultra Ball')&&discardable(p,hand(p,'Arven')).filter(c=>discardValue(p,c)>=ballThreshold(s,p,wanted)).length>=2;
     const needsLaser=poisonMissing&&!held(p,LASER)&&!p.cannotPlayItemCards&&(readyRat||readyBench);
     const needsGust=active===RAT&&(attackPaid(s,p)||canFund)&&p.getPrizeLeft()>o.getPrizeLeft()&&!p.cannotPlayItemCards&&!held(p,'Counter Catcher')&&!poisonable(p,o.active,st)&&o.bench.some(x=>occupied(x)&&poisonable(p,x,st));
     const scores=arvenBundlePriorities({missingCapsule,tmTargets,needsFloat,missingBasic,needsBall,needsLaser,needsGust,immediateFang});
@@ -587,8 +598,8 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
         if(directOpeningTempo&&occupied(p.active)&&q.options.min===0){
           const a=[];for(const c of basics.sort((a,b)=>prio(p,b.name)-prio(p,a.name))){if(a.length>=q.options.max)break;if(prio(p,c.name,a)>=40&&q.validate([...a,c],s))a.push(c);}if(q.validate(a,s))return new ResolvePromptAction(q.id,a);
         }
-        const start=(directOpeningTempo?tempoOpeningOrder(pool.map(c=>c.name),Number.isInteger(s.activePlayer)&&s.activePlayer!==seat):directClaydol?[...openingOrder(pool.map(c=>c.name),Number.isInteger(s.activePlayer)&&s.activePlayer!==seat).filter(n=>n!==BON),BAL,BON]:phantom?[...(tempo?['Mew']:[]),'Mimikyu',BASIC,ZOR,DITTO,TRUB]:directOpening?openingOrder(pool.map(c=>c.name),Number.isInteger(s.activePlayer)&&s.activePlayer!==seat):[...(bonnetOnly?['Mew']:[]),'Bunnelby','Mimikyu','Girafarig','Poochyena',BASIC,TRUB,'Machop',BON]).map(n=>basics.find(c=>c.name===n)).find(Boolean);
-        if(start){let chosen=[start];for(const c of basics.filter(c=>c!==start).sort((a,b)=>prio(p,b.name)-prio(p,a.name))){
+        const start=(directOpeningTempo?(directShieldTempo?wallOpeningOrder(pool.map(c=>c.name),Number.isInteger(s.activePlayer)&&s.activePlayer!==seat,tempoOpeningOrder(pool.map(c=>c.name),Number.isInteger(s.activePlayer)&&s.activePlayer!==seat)):tempoOpeningOrder(pool.map(c=>c.name),Number.isInteger(s.activePlayer)&&s.activePlayer!==seat)):directClaydol?[...openingOrder(pool.map(c=>c.name),Number.isInteger(s.activePlayer)&&s.activePlayer!==seat).filter(n=>n!==BON),BAL,BON]:phantom?[...(tempo?['Mew']:[]),'Mimikyu',BASIC,ZOR,DITTO,TRUB]:directOpening?openingOrder(pool.map(c=>c.name),Number.isInteger(s.activePlayer)&&s.activePlayer!==seat):[...(bonnetOnly?['Mew']:[]),'Bunnelby','Mimikyu','Girafarig','Poochyena',BASIC,TRUB,'Machop',BON]).map(n=>basics.find(c=>c.name===n)).find(Boolean);
+        if(start){if(directShieldTempo&&start.name==='Mimikyu'&&!occupied(p.active))audit.push({turn:s.turn,why:'fang-shield-wall-opening'});let chosen=[start];for(const c of basics.filter(c=>c!==start).sort((a,b)=>prio(p,b.name)-prio(p,a.name))){
           if(chosen.length>=Math.min(5,q.options.max))break;
           if(prio(p,c.name,chosen)>=40)chosen.push(c);
         }if(q.validate(chosen,s))return new ResolvePromptAction(q.id,chosen);}
@@ -673,7 +684,9 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
       }
       if(q.playerType===PlayerType.BOTTOM_PLAYER&&q.message===GameMessage.CHOOSE_POKEMON_TO_EVOLVE){
         const pool=(q.slots.includes(SlotType.ACTIVE)?[p.active,...p.bench]:p.bench).filter(x=>occupied(x)&&EVO.has(name(x)));
-        const axes=directAware?[
+        const axes=directShieldTempo?[
+          ...shieldAxes({urgentSpread:s.turn<=5&&wantsMach(other(s,p)),poisonReady:poisonRoute(p,other(s,p),stadium(s)),ratMissing:!count(p,RAT),garbMissing:!count(p,GARB)&&!poisonEngine(p,stadium(s)),machokeMissing:wantsMach(other(s,p))&&!count(p,MACH)})
+        ]:directAware?[
           ...(!count(p,RAT)?[{names:[BASIC],weight:150}]:[]),
           ...(!count(p,GARB)&&!poisonEngine(p,stadium(s))?[{names:[TRUB],weight:150}]:[]),
           ...(wantsMach(other(s,p))&&!count(p,MACH)?[{names:['Machop'],weight:100}]:[]),
@@ -1033,8 +1046,9 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
       if(tempo){const cs=hand(p,'Computer Search');let need=wanted;if(liveRat&&!attackPaid(s,p)&&!fuelInHand(p,o))need=p.getPrizeLeft()>o.getPrizeLeft()?REV:TAE;else if((!st||lockStadium(st))&&count(p,GARB))need=ART;else if(ownBoard(o).some(garbotoxin))need='Field Blower';else if(!poisonRoute(p,o,st)&&liveRat)need=LASER;else if(chassis(p)>0&&!discarded(p,RAT)&&!count(p,RAT)&&!held(p,'Battle Compressor'))need='Battle Compressor';
         if(cs&&need&&!searched.has('cs-'+need)&&discardable(p,cs).slice(0,2).filter(c=>discardValue(p,c)>=0).length===2){searched.add('cs-'+need);const a=play(s,p,'Computer Search','tempo-any-missing-piece',board,{kind:'computer',wanted:need});if(a)return a;}
       }
-      if(wanted&&ub&&!searched.has(wanted)&&discardable(p,ub).slice(0,2).filter(c=>discardValue(p,c)>=0).length>=2){
-        searched.add(wanted);const a=play(s,p,'Ultra Ball','fang-targeted-ultra-ball',board,{kind:'ultra',wanted});if(a)return a;
+      if(wanted&&ub&&!searched.has(wanted)&&discardable(p,ub).slice(0,2).filter(c=>discardValue(p,c)>=ballThreshold(s,p,wanted)).length>=2){
+        searched.add(wanted);const paid=ballThreshold(s,p,wanted)<0&&discardable(p,ub).slice(0,2).some(c=>discardValue(p,c)<0);
+        const a=play(s,p,'Ultra Ball',paid?'fang-adaptive-ultra-ball':'fang-targeted-ultra-ball',board,{kind:'ultra',wanted});if(a)return a;
       }
     }
     for(const x of rs.filter(x=>name(x.s)===BON&&!tools(x.s).length)){const a=play(s,p,CAP,'fang-capsule',x.t);if(a)return a;}
@@ -1177,7 +1191,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
     if(directOpeningTempo&&a instanceof PlayCardAction){
       const c=p.hand.cards[a.handIndex],o=other(state,p),st=stadium(state),active=name(p.active);
       const n=c?.name,emergency=ownBoard(p).length<2&&free(p)>=0&&!p.hand.cards.some(x=>x!==c&&x.stage===Stage.BASIC);
-      const badCost=n==='Ultra Ball'&&!safeDiscardPayment(discardable(p,c).map(x=>discardValue(p,x)),2,emergency);
+      const badCost=n==='Ultra Ball'&&!safeDiscardPayment(discardable(p,c).map(x=>discardValue(p,x)-ballThreshold(state,p,needPokemon(p))),2,emergency);
       const badPiers=n==='Piers'&&!openingPiersUseful(state,p);
       const badBench=c?.superType===SuperType.POKEMON&&c.stage===Stage.BASIC&&a.target?.slot===SlotType.BENCH&&prio(p,n)<40&&ownBoard(p).length>=2;
       const enemyHp=printedRemainingHp(o.active,st);
