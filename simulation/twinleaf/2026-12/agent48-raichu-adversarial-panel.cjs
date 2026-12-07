@@ -16,7 +16,9 @@ for(const arm of armSet.split(',')){
  for(const r of run.outcomes){
  const file=path.join(dir,r.label+'.game.json'),game=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):null;
  rows.push({rank,seed,seat,mode,arm,finished:r.finished,winner:r.winnerRaw,turns:r.turns,actions:r.actions,firstTurnSlot:r.firstTurnSlot,terminal:game?classifyTerminal(game):null,error:r.error??null,deckHashes:r.deckHashes,prizes:game?.prizesRemaining,
- sourceAttacks:r.opponentAttacks?.map(a=>[a.turn,a.activePokemon,a.attack]),sourcePilot:r.raichuAudit,sourceAbilities:game?.abilityTrace?.filter(a=>a.seat===1-seat),candidateAttacks:r.candidateAttacks?.map(a=>[a.turn,a.activePokemon,a.attack]),engine:run.twinleafGitlink,research:run.researchSha});
+ sourceAttacks:r.opponentAttacks?.map(a=>[a.turn,a.activePokemon,a.attack]),sourcePilot:r.raichuAudit,
+ sourceElectroRain:game?.publicAttackTransitions?.filter(a=>a.triggerPlayerSlot===1-seat&&a.declarations?.some(d=>d.attackName==='Electro Rain')).map(a=>({turn:a.turnBefore,before:a.before,beforePrizes:a.beforePrizesRemaining,settled:a.settled?{after:a.settled.after,prizes:a.settled.prizesRemaining}:null})),
+ sourceInitialBoard:game?.initialBoardAtFirstTurn,sourceCardsPlayed:game?.cardsPlayedBySeat?.[1-seat],finalPublicBoard:game?.finalPublicBoard,sourceAbilities:game?.abilityTrace?.filter(a=>a.seat===1-seat),candidateAttacks:r.candidateAttacks?.map(a=>[a.turn,a.activePokemon,a.attack]),engine:run.twinleafGitlink,research:run.researchSha});
  }
 }
 fs.writeFileSync(path.join(outDir,'rows.json'),JSON.stringify(rows,null,2)+'\n');
