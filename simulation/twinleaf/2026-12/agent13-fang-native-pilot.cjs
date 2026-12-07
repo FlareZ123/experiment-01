@@ -230,7 +230,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
   const poisoned=s=>s.specialConditions?.includes(SpecialCondition.POISONED);
   const action=(p,c,t=board)=>new PlayCardAction(p.id,p.hand.cards.indexOf(c),t);
   const valid=(s,a)=>{try{return !!a&&ai.isValidAction(s,a)}catch{return false;}};
-  let stateRef=null;let turn=-1,pending=null,failed=new Set(),searched=new Set(),poisonAttempts=new Set(),stadiumTried=false,mewTried=false;
+  let stateRef=null;let turn=-1,pending=null,failed=new Set(),searched=new Set(),poisonAttempts=new Set(),stadiumTried=false,mewTried=false;let incisorsAttempted=new Set();
   // K1 evidence: only a legitimate owner deck-search prompt can establish
   // absence. We never inspect p.prizes or p.deck outside that prompt.
   let seenDeckNames=null,missingReported=false;
@@ -775,6 +775,9 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
     }
     if(directDrawEngine&&p.hand.cards.length<=2&&p.deck.cards.length>5){
       for(const x of rs.filter(x=>name(x.s)==='Bibarel'&&!x.s.noAbilities)){
+        const key=x.t.slot+':'+x.t.index,card=pokemon(x.s),marker=card?.INDUSTRIOUS_INCISORS_MARKER;
+        if(incisorsAttempted.has(key)||marker&&p.marker?.hasMarker(marker,card))continue;
+        incisorsAttempted.add(key);
         const a=emit(s,new UseAbilityAction(id,'Industrious Incisors',x.t),'fang-incisors');if(a)return a;
       }
     }
@@ -987,6 +990,9 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
     }
     if(directDrawEngine&&p.hand.cards.length<=4&&p.deck.cards.length>5){
       for(const x of rs.filter(x=>name(x.s)==='Bibarel'&&!x.s.noAbilities)){
+        const key=x.t.slot+':'+x.t.index,card=pokemon(x.s),marker=card?.INDUSTRIOUS_INCISORS_MARKER;
+        if(incisorsAttempted.has(key)||marker&&p.marker?.hasMarker(marker,card))continue;
+        incisorsAttempted.add(key);
         const a=emit(s,new UseAbilityAction(id,'Industrious Incisors',x.t),'fang-incisors');if(a)return a;
       }
     }
@@ -1174,9 +1180,19 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
     const q=state.prompts.find(x=>x.playerId===id&&x.result===undefined);
     if(q)return choose(state,p,q)||original(state);
     if(state.prompts.some(x=>x.result===undefined)||state.phase!==GamePhase.PLAYER_TURN||state.players[state.activePlayer]?.id!==id)return original(state);
-    if(turn!==state.turn){turn=state.turn;pending=null;failed=new Set();searched=new Set();poisonAttempts=new Set();stadiumTried=false;mewTried=false;}
+    if(turn!==state.turn){turn=state.turn;pending=null;failed=new Set();searched=new Set();poisonAttempts=new Set();incisorsAttempted=new Set();stadiumTried=false;mewTried=false;}
     const planned=plan(state,p);if(planned)return planned;
     const a=original(state);
+    if(directDrawEngine&&a instanceof UseAbilityAction&&(a.name==='Industrious Incisors'||a.powerName==='Industrious Incisors')){
+      const x=a.target?.slot===SlotType.ACTIVE?p.active:p.bench[a.target?.index],card=pokemon(x),marker=card?.INDUSTRIOUS_INCISORS_MARKER;
+      if(marker&&p.marker?.hasMarker(marker,card)){
+        for(const attack of ['Super Fang','Ghost Eye','Gnaw','Chase Up','Wild Tackle']){
+          if(attack==='Super Fang'&&!poisoned(other(state,p).active))continue;
+          const act=emit(state,new AttackAction(id,attack),'fang-incisors-fallback');if(act){if(attack==='Chase Up')pending={kind:'chase',wanted:needPokemon(p)};return act;}
+        }
+        return new PassTurnAction(id);
+      }
+    }
     if(directDisrupt&&a instanceof PlayCardAction&&stadium(state)===DENIAL_STADIUM&&disruptionThreat(other(state,p))){
       const n=p.hand.cards[a.handIndex]?.name;
       if([TREE,ART,VALLEY].includes(n)&&!(n===ART&&setupCount(p)<2&&free(p)>=0)&&!(n===TREE&&rows(p).some(x=>EVO.has(name(x.s))&&x.s.pokemonPlayedTurn<state.turn))){

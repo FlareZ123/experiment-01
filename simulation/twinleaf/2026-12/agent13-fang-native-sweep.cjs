@@ -215,7 +215,7 @@ for(const rank of ranks){
    const keys=['label','variant','rank','archetype','seed','baseSeed','seat','opponentPolicy','finished','winnerRaw','win','turns','actions','firstTurnSlot','prizesRemaining','fangFinishes','firstFangFinishTurn','primaryMissingObserved','avoidedUnpoisonedFuel','cleanupAttacks','splitFangAttacks','openTargetGusts','avoidedExpiringTM','economyAttackFallbacks','economyPersistentFallbacks','economyPasses','discardEnergyPromptFallbacks','arvenUses','piersUses','chipKnockoutProposals','mightyenaKoProposals','candidateDeckHash','opponentDeckHash','transformations','vesselUses','attacks','opponentAttacks','setupBoostPlays','setupBoostSelections','setupParasolPlays','shieldWallOpenings','adaptiveUltraBalls','earlyMachokeSelections','incisorsUses','gearPlays','gearSelections','pressurePath','pressureMarnie','pressurePathPreserved','persistentPreloads','persistentCompletions','persistentRecycles','fastSalvatorePlays','fastSalvatoreSelections','fastSecretBoxPlays','fastEntryDraws','fastLelePlays','fullStateTraceCaptured'];
    const clean=Object.fromEntries(keys.filter(k=>Object.hasOwn(row,k)).map(k=>[k,row[k]]));
    if(row.endReason)clean.endReason=/^[\w -]{1,60}$/.test(row.endReason)?row.endReason:'other';
-   if(row.error)clean.error='native-exception';
+   if(row.error){const allowed=[/POWER_ALREADY_USED/i,/CANNOT_USE_POWER/i,/ChooseCardsPrompt/i,/ChoosePokemonPrompt/i,/TypeError/i,/ReferenceError/i,/CANNOT_PLAY_THIS_CARD/i,/INVALID_PROMPT/i];const code=allowed.find(re=>re.test(row.error));clean.error=code?code.source:'native-exception';}
    row=clean;
   }
   result.outcomes.push(row);save();console.log(JSON.stringify(row));
