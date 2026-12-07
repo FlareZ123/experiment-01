@@ -93,7 +93,11 @@ function planElectroRainDamage(state, player, prompt, codes) {
       target,
       cap,
       packetsForKO: Math.max(1, Math.ceil(required / 30)),
-      prizes: nominalKnockoutPrizes(pokemon, slot)
+      prizes: nominalKnockoutPrizes(pokemon, slot),
+      // Optional source-pilot tie break: deprive acceleration and already invested energy.
+      engineValue: (pokemon.name === 'Shadow Rider Calyrex VMAX' ? 100 : 0) +
+        10 * (slot.energies?.cards?.length || 0) +
+        (pokemon.name === 'Shadow Rider Calyrex V' ? 10 : 0)
     });
   });
 
@@ -108,18 +112,20 @@ function planElectroRainDamage(state, player, prompt, codes) {
     let units = 0;
     let prizes = 0;
     let knockouts = 0;
+    let engineValue = 0;
     for (let i = 0; i < entries.length; i++) {
       if ((mask & (1 << i)) === 0) continue;
       units += entries[i].packetsForKO;
       prizes += entries[i].prizes;
       knockouts++;
+      engineValue += entries[i].engineValue;
     }
     if (units > budget || entries.some((entry, i) =>
       (mask & (1 << i)) !== 0 && entry.packetsForKO > entry.cap)) continue;
 
     const score = [
       Number(prizesLeft > 0 && prizes >= prizesLeft),
-      prizes, knockouts, -units
+      prizes, ...(codes.enginePriority ? [engineValue] : []), knockouts, -units
     ];
     if (bestScore) {
       let comparison = 0;
