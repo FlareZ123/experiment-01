@@ -1,0 +1,51 @@
+name: Agent31 Phoenix held-body conversion
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-phoenix-hand-v1.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - group: 1
+            blocks: '10:985172636 10:1837713642'
+          - group: 2
+            blocks: '13:182612363 18:712376431'
+          - group: 3
+            blocks: '29:2815227811 32:1198917209'
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native rules and pure policy gate
+        run: node --test tests/agent31-phoenix.native.test.cjs tests/agent31-phoenix-hand.test.cjs
+      - name: Run matched cells
+        run: |
+          status=0
+          for block in ${{ matrix.blocks }}; do
+            node simulation/twinleaf/2026-12/agent31-phoenix-hand-v1-panel.cjs "${block%:*}" "${block#*:}" || status=1
+          done
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent31-phoenix-hand-v1-${{ matrix.group }}
+          path: artifacts/phoenix-hand-v1/*/*/summary.json
+          if-no-files-found: warn
+          retention-days: 7
+
+# Retry after correcting deep-cloned native array prototypes in fixture assertions.

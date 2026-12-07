@@ -1,0 +1,3 @@
+# Phoenix held-body route — independent 36 games
+
+No list change. Compare LabLean, original Phoenix2 pilot, Phoenix2 with additional first-turn Mysterious Treasure route. When held Ho-Oh would be benched or Treasure is proposed or pass, and a core host plus vacancy exist, use Treasure to discard Ho-Oh and find engine Pokemon only if Compressor also held or two discarded Psychic already available. Original Compressor/Reviving Flame policy remains; no opponent hidden data. Six fresh seed blocks both physical seats, 36 attempts. No nomination from small panel. Actual settlements separate from intent.
