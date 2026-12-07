@@ -902,3 +902,5 @@ Lease 4390a747, claimed 02:17:53.279 UTC, unchanged. Temple 80/80 no flips, 7f18
 
 ## 2026-12-07 checkpoint
 Claim 0275c8ca, 11:07:57.416 UTC, draw 4. Crossover experiment 40a521d0, native run 47808165352 successful, 24/24 target games resolved. Rank14/0 four Compact wins, four Lean losses; rank13 and rank32/0 seed-dependent. Readout agent45-compact-crossover-readout.md. Do not repeat this panel. Next independent Solrock/Lunatone acceleration engine with one-prize attackers; exact manifest and native pilot under development. Lease remains unchanged.
+
+Lunar v1 47810174145: 63/64 terminal, Trolley generic 3/16 dedicated 9/16, Prime 10W/5L/1U, Lean 10/16. Rank29 wall failure; rank30 new wins. Fixed manifests and v1 report adjacent. Flux v2 7ef3dafe, run 47811971931, corrective policy vs same-list Prime and new Flux; read results and separate fresh from replay. Lease unchanged.
