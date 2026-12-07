@@ -34,7 +34,7 @@ function planElectroRainDamage(state, player, prompt, codes) {
 
   const entries = electroRainEntries(state, player, codes, prompt);
   const budget = prompt.damage / 30;
-  const optimum = bestKnockouts(entries, budget, player.getPrizeLeft(), codes.enginePriority);
+  const optimum = bestKnockouts(entries, budget, player.getPrizeLeft(), !!codes.enginePriority);
   if (!optimum) return null;
   const {mask: best} = optimum;
 
