@@ -1,0 +1,74 @@
+[
+  {
+    "ace": "none",
+    "laser": 3,
+    "fuel": 7,
+    "n": 60000,
+    "raw": 1979,
+    "goldfish": 2750
+  },
+  {
+    "ace": "none",
+    "laser": 4,
+    "fuel": 7,
+    "n": 60000,
+    "raw": 2584,
+    "goldfish": 3531
+  },
+  {
+    "ace": "none",
+    "laser": 4,
+    "fuel": 8,
+    "n": 60000,
+    "raw": 2952,
+    "goldfish": 3945
+  },
+  {
+    "ace": "computer",
+    "laser": 3,
+    "fuel": 7,
+    "n": 60000,
+    "raw": 1987,
+    "goldfish": 4446
+  },
+  {
+    "ace": "computer",
+    "laser": 4,
+    "fuel": 7,
+    "n": 60000,
+    "raw": 2654,
+    "goldfish": 5515
+  },
+  {
+    "ace": "computer",
+    "laser": 4,
+    "fuel": 8,
+    "n": 60000,
+    "raw": 2903,
+    "goldfish": 5898
+  },
+  {
+    "ace": "secret",
+    "laser": 3,
+    "fuel": 7,
+    "n": 60000,
+    "raw": 2049,
+    "goldfish": 6785
+  },
+  {
+    "ace": "secret",
+    "laser": 4,
+    "fuel": 7,
+    "n": 60000,
+    "raw": 2664,
+    "goldfish": 7417
+  },
+  {
+    "ace": "secret",
+    "laser": 4,
+    "fuel": 8,
+    "n": 60000,
+    "raw": 2875,
+    "goldfish": 8115
+  }
+]
