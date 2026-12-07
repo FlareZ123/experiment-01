@@ -1,10 +1,10 @@
 {
-  "variants": "v16rt,v23b,v23g",
+  "variants": "v16rt,v16rtw,v16rtu,v16rtwu",
   "ranks": "1,3,6,10,13,18,30,31",
   "seeds": "0",
   "cells": "1:3278545097,3:1514402798,6:1609446253,10:1057979033,13:2493659756,18:689420918,30:112266581,31:1088457013",
   "rankSeedMode": "shared",
   "cap": 600,
   "reason": "Immediate first attacking-turn Fang package; paired both seats across known shared failure cells and complementary archetype controls. Not qualification.",
-  "purpose": "V23 non-rulebox draw and supporter-search architectures; same paired rank/seed cells, 48 games"
+  "purpose": "Same exact V16RT 60, wall/shield and adaptive search policy factorial, 64 games"
 }
