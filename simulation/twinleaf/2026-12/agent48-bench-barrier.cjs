@@ -24,7 +24,19 @@ function barrierThreat({source,discard,sourcePrizes,candidatePrizes}){
 function selectLowPrize(bench,raichu,valid=()=>true){
  return bench.map((n,i)=>({n,i,score:priority(n,raichu)})).filter(x=>x.score>0&&valid(x.i)).sort((a,b)=>b.score-a.score||a.i-b.i)[0]??null;
 }
-function installBenchBarrier(ai,seat){
+// A defensive promotion cannot be allowed to trade away the attack clock.
+// Treat unknown retreat costs as unsafe; free Float Stone and prepaid costs
+// are public board resources. Held cards are not guaranteed off-turn exits.
+function mobilityTier({name,tools=[],energyCount=0,latias=false,heldFloat=false}){
+ const cost=({Wobbuffet:2,Mimikyu:1,Girafarig:1,Marshadow:1,'Mr. Mime':1})[name];
+ if(cost===undefined)return 0;
+ if(tools.includes('Float Stone'))return 3;
+ if(energyCount>=cost)return 2;
+ if(latias)return 1;
+ if(heldFloat&&!tools.length)return 1;
+ return 0;
+}
+function installBenchBarrier(ai,seat,{guarded=false}={}){
  const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
  const {UseAbilityAction,AttackAction,RetreatAction}=engine('game/store/actions/game-actions');
  const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -41,6 +53,8 @@ function installBenchBarrier(ai,seat){
  const hp=x=>Math.max(0,(x.hp||pc(x)?.hp||0)-(x.damage||0));
  const forecast=(p,o)=>barrierThreat({source:rows(o).map(x=>({name:name(x),energy:names(x.energies)})),discard:names(o.discard),sourcePrizes:o.getPrizeLeft(),candidatePrizes:p.getPrizeLeft()});
  const inPlay=p=>rows(p).some(mime);
+ const mobility=(p,x)=>mobilityTier({name:name(x),tools:names(x.tools),energyCount:names(x.energies).length,latias:rows(p).some(y=>name(y)==='Latias ex'),heldFloat:get(p,'Float Stone')>=0});
+ const pickLow=(p,raichu,check=()=>true)=>guarded?p.bench.map((x,i)=>({n:name(x),i,tier:mobility(p,x)})).filter(y=>low(y.n)&&y.tier>=2&&check(y.i)).sort((a,b)=>priority(b.n,raichu)-priority(a.n,raichu)||b.tier-a.tier||a.i-b.i)[0]??null:selectLowPrize(p.bench.map(name),raichu,check);
  let turn=-1,tried=new Set(),pending=null;
  function lethal(s,p,o){
   const n=name(p.active),energy=rows(p).flatMap(x=>names(x.energies)).filter(n=>/^(Basic )?Psychic Energy$/.test(n)).length;
@@ -66,8 +80,8 @@ function installBenchBarrier(ai,seat){
      if(idx!==undefined){audit.push({turn:s.turn,kind:'barrier-gust-target',name:name(o.bench[idx])});return new ResolvePromptAction(q.id,[o.bench[idx]]);}
     }
     const forced=q.message===GameMessage.CHOOSE_NEW_ACTIVE_POKEMON||q.message===GameMessage.CHOOSE_POKEMON_TO_SWITCH&&s.players[s.activePlayer]?.id!==id;
-    if(q.playerType===PlayerType.BOTTOM_PLAYER&&((pending?.kind==='switch')||(forced&&plan.threat&&inPlay(p)))){
-     const pick=selectLowPrize(p.bench.map(name),plan.raichu,i=>q.validate([p.bench[i]],s));
+    if(q.playerType===PlayerType.BOTTOM_PLAYER&&((pending?.kind==='switch')||(!guarded&&forced&&plan.threat&&inPlay(p)))){
+     const pick=pickLow(p,plan.raichu,i=>q.validate([p.bench[i]],s));
      if(pick){pending=null;audit.push({turn:s.turn,kind:forced?'barrier-promotion':'barrier-switch-target',name:pick.n});return new ResolvePromptAction(q.id,[p.bench[pick.i]]);}
     }
    }
@@ -102,7 +116,7 @@ function installBenchBarrier(ai,seat){
   // A prepared KO of Raichu is generally better than hiding. Otherwise
   // convert the exposed three-prize host into a one-prize Active shield.
   if(lethal(s,p,o))return old(s);
-  const pick=selectLowPrize(p.bench.map(name),true);
+  const pick=pickLow(p,true);
   if(!pick)return old(s);
   const a=old(s);
   if(!['PassTurnAction','AttackAction'].includes(a?.constructor?.name))return a;
@@ -119,4 +133,4 @@ function installBenchBarrier(ai,seat){
  };
  return audit;
 }
-module.exports={barrierThreat,selectLowPrize,installBenchBarrier};
+module.exports={barrierThreat,selectLowPrize,mobilityTier,installBenchBarrier};
