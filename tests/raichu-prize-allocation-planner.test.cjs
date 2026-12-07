@@ -309,3 +309,16 @@ console.log(JSON.stringify({
   jammingTowerRows:result.disabled,
   warning:'Pure projected policy math, not a pinned attack or win-rate test'
 },null,2));
+
+// Native T4 rank17 diagnostic: twelve packets can take 3 Prizes either
+// from Girafarig + Clefairy or from a Shadow Rider VMAX. Compare tie-breaks.
+const engineCase=caseState({sight:false,budget:12});
+const engineOpp=engineCase.state.players[1];
+const targets=[{name:'Shadow Rider Calyrex VMAX',hp:320,tags:['VMAX']},{name:'Girafarig',hp:90,tags:[]},{name:"Lillie's Clefairy ex",hp:190,tags:['ex']}];
+[engineOpp.active,...engineOpp.bench].forEach((slot,i)=>{const c=targets[i];slot.hp=c.hp;slot.getPokemonCard=()=>({...c,fullName:c.name});slot.energies={cards:i===0?[{}]:[]};engineCase.prompt.maxAllowedDamage[i].damage=c.hp+360;});
+const stock=planElectroRainDamage(engineCase.state,engineCase.own,engineCase.prompt,engineCase.codes);
+const enginePlan=planElectroRainDamage(engineCase.state,engineCase.own,engineCase.prompt,{...engineCase.codes,enginePriority:true});
+assert.ok(stock.some(r=>r.target.slot===2&&r.target.index===0&&r.damage>=90));
+assert.ok(enginePlan.some(r=>r.target.slot===1&&r.damage>=330));
+assert.equal(enginePlan.reduce((s,r)=>s+r.damage,0),360);
+console.log('Engine-removal tie break passed');
