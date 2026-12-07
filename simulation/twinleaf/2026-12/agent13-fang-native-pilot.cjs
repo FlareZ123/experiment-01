@@ -2,6 +2,7 @@
 /* V8 Fang native development pilot. Actor hand, public board and only
  * legitimately opened own search/discard prompts. Not a qualification bot. */
 const path=require('node:path');
+const {drawLinePriority,gearPriority}=require('./agent13-fang-draw.cjs');
 const {DENIAL_STADIUM,DCE,threatFromPublic,disruptHand,completionEnergy,preloadScore}=require('./agent13-fang-pressure.cjs');
 const {claydolTradeAllowed,psychicReady,claydolTool}=require('./agent47-claydol-policy.cjs');
 const {actorHandPool,piersBeforeRefill,tempoOpeningOrder,safeDiscardPayment}=require('./agent47-fang-opening-tempo.cjs');
@@ -16,7 +17,7 @@ const GH='Guzma & Hala', TM='Technical Machine: Evolution', CAP='Ancient Booster
 const IGN='Ignition Energy', TAE='Triple Acceleration Energy', CAPE='Capture Energy', JET='Jet Energy';
 const TREE='Grand Tree', ART='Artazon', VALLEY='Dimension Valley';
 const BAL='Baltoy',CLAY='Claydol',CHARM='Big Charm',DEW='Life Dew';
-const EVO=new Map([[BAL,CLAY],[BASIC,RAT],[TRUB,GARB],['Machop','Machoke'],['Poochyena','Mightyena'],['Zorua','Zoroark'],['Nincada','Shedinja']]);
+const EVO=new Map([['Bidoof','Bibarel'],[BAL,CLAY],[BASIC,RAT],[TRUB,GARB],['Machop','Machoke'],['Poochyena','Mightyena'],['Zorua','Zoroark'],['Nincada','Shedinja']]);
 const REV='Reversal Energy',ZOR='Zorua',ZO='Zoroark',SHED='Shedinja',SLOW='Slowbro',MIGHT='Mightyena',MACH='Machoke',DITTO='Ditto Prism Star',LASER='Hypnotoxic Laser',KOGA="Koga's Trap",RANGER='Pokémon Ranger';
 const payloads=[RAT,GARB,MACH,MIGHT,SHED,SLOW];
 const lockStadium=n=>['Temple of Sinnoh','Silent Lab','Power Plant','Jamming Tower','Path to the Peak'].includes(n);
@@ -156,7 +157,7 @@ function donorLossValue(c,drago,control){
     if(['Guzma','Faba','Team Flare Grunt','Plumeria','VS Seeker','Counter Catcher'].includes(c.name))return 105;}
   return 0;
 }
-function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,directAware=false,directTempo=false,directVessel=false,directUtility=false,directPiers=false,directAttack=false,directOpening=false,directHybrid=false,directEconomy=false,directArven=false,directResilient=false,directConversion=false,directClaydol=false,directOpeningTempo=false,directDenial=false,directSetupBoost=false,directSetupShield=false,directFastFang=false,directDisrupt=false,directPersistent=false}={}){
+function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,directAware=false,directTempo=false,directVessel=false,directUtility=false,directPiers=false,directAttack=false,directOpening=false,directHybrid=false,directEconomy=false,directArven=false,directResilient=false,directConversion=false,directClaydol=false,directOpeningTempo=false,directDenial=false,directSetupBoost=false,directSetupShield=false,directFastFang=false,directDisrupt=false,directPersistent=false,directDrawEngine=false,directDrawGear=false}={}){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,RetreatAction,UseAbilityAction,UseStadiumAction,PassTurnAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -170,6 +171,13 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
   const {StateUtils}=engine('game/store/state-utils');
   const original=ai.decodeNextAction.bind(ai),id=seat===0?101:202,audit=[];
   const prio=(p,n,selected=[])=>{
+    if(directDrawEngine&&n==='Bidoof')return drawLinePriority({
+      hasBasic:count(p,'Bidoof')>0||selected.some(c=>c.name==='Bidoof'),hasEvolution:count(p,'Bibarel')>0,
+      handSize:p.hand.cards.length,hasRefill:held(p,"Lillie's Determination"),
+      mainLine:stageCount(p,BASIC,RAT)>0||selected.some(c=>c.name===BASIC),
+      poisonLine:stageCount(p,TRUB,GARB)>0||count(p,BON)>0||selected.some(c=>c.name===TRUB),
+      benchFree:p.bench.filter(x=>!occupied(x)).length-selected.length,spreadThreat:wantsMach(other(stateRef,p)),protectedBench:count(p,MACH)>0
+    });
     if(directOpeningTempo&&['Budew','Cleffa'].includes(n)){
       if(count(p,n)||selected.some(c=>c.name===n))return -30;
       if(stateRef?.turn<=2)return n==='Budew'?65:p.hand.cards.length<=5?60:25;
@@ -251,6 +259,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
   const canRetreatTo=(s,p,i)=>i>=0&&p.retreatedTurn!==s.turn&&valid(s,new RetreatAction(p.id,i));
   const evolutionScore=(p,x)=>{
     const n=name(x);
+    if(directDrawEngine&&n==='Bidoof')return count(p,'Bibarel')?15:p.hand.cards.length<=3&&!held(p,"Lillie's Determination")?135:88;
     if(directClaydol&&n===BAL)return count(p,CLAY)?50:count(p,RAT)?132:105;
     if(n===ZOR)return count(p,ZO)===0?160:145;
     if(n===BASIC)return count(p,RAT)===0?120:75;
@@ -262,6 +271,8 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
   };
   function discardValue(p,c){
     const n=c.name,k=p.hand.cards.filter(x=>x.name===n).length;
+    if(directDrawEngine&&['Bidoof','Bibarel'].includes(n))return count(p,'Bibarel')||k>1?45:-100;
+    if(directDrawGear&&n==='Pokégear 3.0')return p.hand.cards.length<=5&&!held(p,"Lillie's Determination")?(k>1?10:-65):35;
     if(directDisrupt&&n===DENIAL_STADIUM)return disruptionThreat(other(stateRef,p))&&stadium(stateRef)!==DENIAL_STADIUM?(k>1?25:-80):55;
     if(directDisrupt&&n==='Marnie')return k>1?35:p.hand.cards.length<=5?-50:15;
     if(directPersistent&&(n===DCE||n==='Special Charge'))return k>1?20:-85;
@@ -351,6 +362,10 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
     if(!directFastFang&&!count(p,GARB)&&!count(p,BON)&&!count(p,TRUB)&&!held(p,TRUB)&&(!directAware||!knownAbsent(p,TRUB)))return TRUB;
     if(count(p,BASIC)&&!count(p,RAT)&&!held(p,RAT))return RAT;
     if(count(p,TRUB)&&!count(p,GARB)&&!held(p,GARB))return GARB;
+    if(directDrawEngine&&!count(p,'Bibarel')&&p.hand.cards.length<=5){
+      if(count(p,'Bidoof')&&!held(p,'Bibarel')&&!knownAbsent(p,'Bibarel'))return 'Bibarel';
+      if(!count(p,'Bidoof')&&!held(p,'Bidoof')&&!knownAbsent(p,'Bidoof')&&prio(p,'Bidoof')>=40)return 'Bidoof';
+    }
     if(!poisonEngine(p,true)&&held(p,CAP)&&!count(p,BON)&&!held(p,BON))return BON;
     if(directClaydol&&count(p,BAL)&&!count(p,CLAY)&&!held(p,CLAY)&&!knownAbsent(p,CLAY))return CLAY;
     if(directClaydol&&!stageCount(p,BAL,CLAY)&&!held(p,BAL)&&!knownAbsent(p,BAL)&&free(p)>=0)return BAL;
@@ -482,6 +497,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
     if(directResilient&&n===KOGA&&!held(p,KOGA)&&!poisonEngine(p,stadium(s)))return 165;
     if(directAware&&n===LASER&&!poisonRoute(p,other(s,p),stadium(s)))return 165;
     if(n===wanted)return 150;
+    if(directDrawEngine&&n==='Bibarel'&&count(p,'Bidoof')&&!count(p,'Bibarel')&&!held(p,n)&&p.hand.cards.length<=4)return 145;
     if(directDisrupt&&n===DENIAL_STADIUM&&!held(p,n)&&stadium(s)!==DENIAL_STADIUM&&disruptionThreat(other(s,p)))return 145;
     if(directPersistent&&n===DCE&&!held(p,n)&&ownBoard(p).some(x=>[BASIC,RAT].includes(name(x))&&ratUnits(x,p,other(s,p),stadium(s))===1))return 155;
     if(directPersistent&&n==='Special Charge'&&!held(p,n)&&p.discard.cards.filter(isFuel).length>=2&&!fuelInHand(p,other(s,p)))return 160;
@@ -556,6 +572,12 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
     }
     if(q instanceof ChooseCardsPrompt&&!q.options.isSecret){
       const pool=q.cards.cards;
+      if(directDrawGear&&pending?.kind==='gear'&&q.message===GameMessage.CHOOSE_CARD_TO_HAND&&q.cards!==p.deck&&q.cards!==p.hand&&q.cards!==p.discard){
+        const o=other(s,p),st=stadium(s),canAttach=p.energyPlayedTurn<s.turn&&!p.cannotPlayEnergyCards;
+        const cfg={handSize:p.hand.cards.length,held:p.hand.cards.map(c=>c.name),needsPokemon:!!needPokemon(p),needsFuel:!fuelInHand(p,o),poisonMissing:!poisoned(o.active)&&!poisonEngine(p,st)&&!held(p,LASER),readyRat:count(p,RAT)>0,canKO:attackPaid(s,p)||canAttach&&fuelInHand(p,o),koLastTurn:p.pokemonKnockedOutDuringOpponentsLastTurn,tmTargets:p.bench.filter(x=>EVO.has(name(x))).length,hasEnergy:energies(p.active).length>0||p.hand.cards.some(ordinary),hasStadium:!!st,canPayGH:ghPayable(s,p,null),needsPivot:name(p.active)!==RAT};
+        const a=bestSet(pool,q.options.min,q.options.max,c=>gearPriority(c.name,cfg),x=>q.validate(x,s));
+        if(a){audit.push({turn:s.turn,why:'fang-gear-selection',count:a.length});return new ResolvePromptAction(q.id,a);}
+      }
       if(directAware&&q.cards===p.deck){
         seenDeckNames=new Set(pool.map(c=>c.name));
         if(primaryMissing(p)&&!missingReported){missingReported=true;audit.push({turn:s.turn,why:'fang-k1-primary-unavailable'});}
@@ -736,6 +758,11 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
       const protectedPieces=p.hand.cards.filter(c=>c.name!=='Marnie'&&[BASIC,RAT,TRUB,GARB,MACH,TM,CAP,IGN,TAE,REV,LASER,KOGA,"Lana's Aid"].includes(c.name)&&discardValue(p,c)<0).length;
       if(disruptHand({turn:s.turn,opponentHand:o.hand.cards.length,ownHand:p.hand.cards.length-1,readyAttack:ready,poisonReady:poisoned(o.active),winningAttack:ready&&poisoned(o.active)&&p.getPrizeLeft()<=prize,setupDebt:resourceAxes(s,p).length,protectedPieces,hasBetterRefill:held(p,"Lillie's Determination"),pathLive:true,threat:true})){
         const a=play(s,p,'Marnie','fang-pressure-marnie');if(a)return a;
+      }
+    }
+    if(directDrawEngine&&p.hand.cards.length<=2&&p.deck.cards.length>5){
+      for(const x of rs.filter(x=>name(x.s)==='Bibarel'&&!x.s.noAbilities)){
+        const a=emit(s,new UseAbilityAction(id,'Industrious Incisors',x.t),'fang-incisors');if(a)return a;
       }
     }
     // Finish now when the legal attack and poison state already exist.
@@ -944,6 +971,14 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
         const a=play(s,p,'Faba','fang-denial-'+d.reason,board,{kind:'faba',plan:d});if(a){audit.push({turn:s.turn,why:'fang-denial-plan',plan:d});return a;}
         if(!p.cannotPlayItemCards&&discarded(p,'Faba')){const a=play(s,p,'VS Seeker','fang-denial-recover-faba',board,{kind:'vs',wanted:'Faba'});if(a)return a;}
       }
+    }
+    if(directDrawEngine&&p.hand.cards.length<=4&&p.deck.cards.length>5){
+      for(const x of rs.filter(x=>name(x.s)==='Bibarel'&&!x.s.noAbilities)){
+        const a=emit(s,new UseAbilityAction(id,'Industrious Incisors',x.t),'fang-incisors');if(a)return a;
+      }
+    }
+    if(directDrawGear&&(s.turn===1||canSupport)&&!p.cannotPlayItemCards&&p.deck.cards.length>7&&!held(p,"Lillie's Determination")&&!(held(p,'Piers')&&darkNeed(p)&&!fuelInHand(p,o))){
+      const a=play(s,p,'Pokégear 3.0','fang-gear',board,{kind:'gear'});if(a)return a;
     }
     if(bonnetOnly&&!count(p,BON)&&!held(p,BON)&&free(p)>=0){const a=play(s,p,'Nest Ball','bonnet-basic-engine',board,{kind:'bench'});if(a)return a;}
     if((bonnetOnly||directUtility||directPersistent)&&p.discard.cards.filter(isFuel).length>=2&&!fuelInHand(p,o)){const a=play(s,p,'Special Charge','bonnet-recycle-fuel',board,{kind:'charge'});if(a)return a;}
