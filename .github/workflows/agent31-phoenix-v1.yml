@@ -49,3 +49,5 @@ jobs:
           path: artifacts/phoenix-v1/*/*/summary.json
           if-no-files-found: warn
           retention-days: 7
+
+# Retry after correcting deep-cloned native array prototypes in fixture assertions.

@@ -31,7 +31,7 @@ function resolve(x,selected){
 test('Reviving Flame attaches only to the revived copy, ends even with zero energy, either seat',()=>{
  const hook=installPhoenixPaper();try{for(const seat of [0,1])for(const [stock,selected] of [[0,0],[2,0],[2,2],[5,4]]){
   const x=fixture(seat,stock);hook.attachStore(x.store);const before=hook.audit.length;
-  assert.deepEqual(x.hooh.weakness,[{type:CardType.LIGHTNING}]);assert.deepEqual(x.hooh.resistance,[{type:CardType.FIGHTING,value:-30}]);
+  assert.equal(x.hooh.weakness.length,1);assert.equal(x.hooh.weakness[0].type,CardType.LIGHTNING);assert.equal(x.hooh.resistance.length,1);assert.equal(x.hooh.resistance[0].type,CardType.FIGHTING);assert.equal(x.hooh.resistance[0].value,-30);
   x.store.dispatch(new UseAbilityAction(x.p.id,'Reviving Flame',target(SlotType.DISCARD,0)));
   assert.equal(resolve(x,selected),stock>0);assert.equal(x.p.bench[1].getPokemonCard(),x.hooh);assert.equal(x.p.bench[0].energies.cards.length,0);assert.equal(x.p.bench[1].energies.cards.length,selected);
   assert.equal(x.p.discard.cards.includes(x.wrong),true);assert.equal(x.state.activePlayer,1-seat);assert.ok(x.state.turn>1);assert.equal(hook.audit.length,before+1);assert.equal(hook.audit.at(-1).settled,selected);
