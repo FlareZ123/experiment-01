@@ -1,0 +1,32 @@
+# Registered 29-original Lunar architecture discovery
+Fixed Prime v1 60 with V2 policy vs LeanGlasses and Compact exact lists. One new deterministic seed per rank, both physical seats, isolated processes; all 174 planned attempts. Each candidate uses its own dedicated pilot. Common sources v7 Drago, v4 Thorns, rank30 engine2, rank2 native-lock-v2, rank15 dual-lock-v2, rank26 native bridge, rank31 lock-bomb-v6, rank3/7 stall, rank4/17 setup2. Other ranks use shared runner stock sources. No assumption of source competence. Neither qualification nor competitive nomination. Unknown ranks 23/25/28 explicitly excluded. Fresh independent discovery, no seed selection based on prior outcomes.
+
+- 1: 3822819828
+- 2: 1099043623
+- 3: 2806680918
+- 4: 87099009
+- 5: 1794736176
+- 6: 3365943907
+- 7: 778613650
+- 8: 2354523597
+- 9: 4062160764
+- 10: 1405493423
+- 11: 2978929374
+- 12: 393565193
+- 13: 1966984632
+- 14: 3672393707
+- 15: 950845722
+- 16: 2660989781
+- 17: 4232311940
+- 18: 1644850743
+- 19: 3287476326
+- 20: 565797265
+- 21: 2271222720
+- 22: 3844642163
+- 24: 2833221853
+- 26: 1817099199
+- 27: 3526702574
+- 29: 2443454792
+- 30: 4151091963
+- 31: 1432050730
+- 32: 3137590885

@@ -1,0 +1,71 @@
+name: Agent45 Lunar Prime available-field discovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent45-lunar-field.yml']
+permissions:
+  contents: read
+jobs:
+  field:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {rank: 1, seed: 3822819828}
+          - {rank: 2, seed: 1099043623}
+          - {rank: 3, seed: 2806680918}
+          - {rank: 4, seed: 87099009}
+          - {rank: 5, seed: 1794736176}
+          - {rank: 6, seed: 3365943907}
+          - {rank: 7, seed: 778613650}
+          - {rank: 8, seed: 2354523597}
+          - {rank: 9, seed: 4062160764}
+          - {rank: 10, seed: 1405493423}
+          - {rank: 11, seed: 2978929374}
+          - {rank: 12, seed: 393565193}
+          - {rank: 13, seed: 1966984632}
+          - {rank: 14, seed: 3672393707}
+          - {rank: 15, seed: 950845722}
+          - {rank: 16, seed: 2660989781}
+          - {rank: 17, seed: 4232311940}
+          - {rank: 18, seed: 1644850743}
+          - {rank: 19, seed: 3287476326}
+          - {rank: 20, seed: 565797265}
+          - {rank: 21, seed: 2271222720}
+          - {rank: 22, seed: 3844642163}
+          - {rank: 24, seed: 2833221853}
+          - {rank: 26, seed: 1817099199}
+          - {rank: 27, seed: 3526702574}
+          - {rank: 29, seed: 2443454792}
+          - {rank: 30, seed: 4151091963}
+          - {rank: 31, seed: 1432050730}
+          - {rank: 32, seed: 3137590885}
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: npm ci --no-audit --no-fund && npm run compile
+        working-directory: vendor/twinleaf/ptcg-server
+      - run: |
+          node simulation/twinleaf/2026-12/agent45-lunar-test.cjs
+          node simulation/twinleaf/2026-12/agent45-lunar-flux-test.cjs
+      - run: |
+          export LUNAR_FIELD=1
+          for seat in 0 1; do
+            for arm in lunarPrimeV2 leanGlasses espathraCompact; do
+              node simulation/twinleaf/2026-12/agent45-lunar-native.cjs ${{ matrix.rank }} ${{ matrix.seed }} "$seat" "$arm"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent45-lunar-field-${{ matrix.rank }}
+          path: public-lunar/*.json
+          retention-days: 7
