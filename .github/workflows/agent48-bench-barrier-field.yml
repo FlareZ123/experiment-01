@@ -1,0 +1,68 @@
+name: Agent48 independent available-field LeanMime versus LeanGlasses
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent48-bench-barrier-field.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - {rank: 1, seed: 2674696968, cohort: independent-field}
+          - {rank: 2, seed: 1034165433, cohort: independent-field}
+          - {rank: 3, seed: 3688601194, cohort: independent-field}
+          - {rank: 4, seed: 2048069659, cohort: independent-field}
+          - {rank: 5, seed: 407538124, cohort: independent-field}
+          - {rank: 6, seed: 3061973885, cohort: independent-field}
+          - {rank: 7, seed: 1421442350, cohort: independent-field}
+          - {rank: 8, seed: 4075878111, cohort: independent-field}
+          - {rank: 9, seed: 2435346576, cohort: independent-field}
+          - {rank: 10, seed: 794815041, cohort: independent-field}
+          - {rank: 11, seed: 3449250802, cohort: independent-field}
+          - {rank: 12, seed: 1808719267, cohort: independent-field}
+          - {rank: 13, seed: 168187732, cohort: independent-field}
+          - {rank: 14, seed: 2822623493, cohort: independent-field}
+          - {rank: 15, seed: 1182091958, cohort: independent-field}
+          - {rank: 16, seed: 3836527719, cohort: independent-field}
+          - {rank: 17, seed: 2195996184, cohort: independent-field}
+          - {rank: 18, seed: 555464649, cohort: independent-field}
+          - {rank: 19, seed: 3209900410, cohort: independent-field}
+          - {rank: 20, seed: 1569368875, cohort: independent-field}
+          - {rank: 21, seed: 4223804636, cohort: independent-field}
+          - {rank: 22, seed: 2583273101, cohort: independent-field}
+          - {rank: 24, seed: 3597177327, cohort: independent-field}
+          - {rank: 26, seed: 316114257, cohort: independent-field}
+          - {rank: 27, seed: 2970550018, cohort: independent-field}
+          - {rank: 29, seed: 3984454244, cohort: independent-field}
+          - {rank: 30, seed: 2343922709, cohort: independent-field}
+          - {rank: 31, seed: 703391174, cohort: independent-field}
+          - {rank: 32, seed: 3357826935, cohort: independent-field}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent48-bench-barrier.test.cjs tests/agent48-raichu-temple-break.test.cjs tests/raichu-prize-allocation-planner.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native crossed-seat fixed-list comparison
+        env:
+          RANK: ${{ matrix.rank }}
+          SEED: ${{ matrix.seed }}
+        run: node simulation/twinleaf/2026-12/agent48-bench-barrier-field.cjs "$RANK" "$SEED" "artifacts/bench-barrier"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench-barrier-${{ matrix.cohort }}-${{ matrix.rank }}-${{ matrix.seed }}
+          path: artifacts/bench-barrier/rows.json
+          retention-days: 30
