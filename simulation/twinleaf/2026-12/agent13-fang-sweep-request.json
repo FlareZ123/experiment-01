@@ -1,8 +1,8 @@
 {
-  "variants": "v16rt,v16rtw,v16rtwg",
+  "variants": "v25wm",
   "ranks": "6,10,13,14,18,20,21,29,30,32",
   "seeds": "3169747811",
   "rankSeedMode": "decorrelated",
   "cap": 600,
-  "reason": "Fresh 60-game hard-rank confirmation of unchanged 60-card wall policy with separate optional higher-Prize gust; no focal-seed reuse."
+  "reason": "One fixed extra Mimikyu+Float activation package derived from W's paired opener rescue; exact predeclared hard-rank confirmation cohort as 8bdbe13c, before results known."
 }
