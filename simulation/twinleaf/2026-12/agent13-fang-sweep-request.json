@@ -1,9 +1,8 @@
 {
-  "variants": "v23b",
+  "variants": "v16rt,v23g,v24pg",
   "ranks": "1,3,6,10,13,18,30,31",
-  "seeds": "0",
-  "cells": "1:3278545097,3:1514402798,6:1609446253,10:1057979033,13:2493659756,18:689420918,30:112266581,31:1088457013",
-  "rankSeedMode": "shared",
+  "seeds": "2738042991",
+  "rankSeedMode": "decorrelated",
   "cap": 600,
-  "reason": "V23B repeat Incisors native fix; 16 exact prior development cells. Compare with preserved V16RT and V23G only if terminal."
+  "reason": "Fresh eight-rank comparison of V23G and V24PG combining previously activated Path and Gear mechanisms, no Marnie. Same fixed lists both seats, fresh seeds; developmental not qualification."
 }
