@@ -7,7 +7,7 @@ const rank=Number(rank0),seed=Number(seed0),seat=Number(seat0);
 if(![4,17].includes(rank)||![0,1].includes(seat)||!Number.isSafeInteger(seed)||!['rules','tactical','setup','setup2'].includes(mode))throw Error('invalid source panel block');
 const rows=[];
 for(const arm of armSet.split(',')){
- if(!['labLean','catchPenny','espathraCompact'].includes(arm))throw Error('invalid candidate arm');
+ if(!['labLean','catchPenny','espathraCompact','leanGlasses'].includes(arm))throw Error('invalid candidate arm');
  const dir=path.join(outDir,arm);
  fs.mkdirSync(dir,{recursive:true});
  const run=runPanel({rank,seed,seat,arms:[arm],pressurePolicy:'v15',connectorV16:true,regidragoTempoV17:true,regidragoTempoV19:true,wallRecursionV18:true,wallEscapeV20:true,
