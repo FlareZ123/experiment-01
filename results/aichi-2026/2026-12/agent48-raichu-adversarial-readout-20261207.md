@@ -1,0 +1,28 @@
+# Original Raichu/Electrode source stress — v1 native readout and v2 experiment (Agent48, 7 Dec 2026)
+
+## Settled v1 result
+
+[Run 47603504498](https://github.com/FlareZ123/experiment-01/actions/runs/47603504498), research `399ff238a485173f588b7e4d6f1fec1962f93852`, engine `a9905a76a6c4103ba4b6cb9a49e86bad795c5c05`. Original ranks 4 and 17, two seeds per original, both physical seats, exact unchanged LabLean and CatchPenny 60s, three source pilot modes. All 48 attempts completed and were native terminal candidate wins; no unresolved cells. Physical first seat was 0 for three seed blocks and 1 for the fourth; each block crossed candidate physical seat and used its actual draw-verified first-turn slot. No source-policy competence claim.
+
+| Source mode | Candidate | Candidate wins | Source Electro Rain games | Extra Energy Bomb games | Source took >=1 prize |
+|---|---|---:|---:|---:|---:|
+| rules corrections | LabLean | 8/8 | 0 | 0 | 1 |
+| rules corrections | CatchPenny | 8/8 | 1 | 0 | 0 |
+| tactical overlays | LabLean | 8/8 | 1 | 0 | 1 |
+| tactical overlays | CatchPenny | 8/8 | 1 | 1 | 1 |
+| setup v1 | LabLean | 8/8 | 1 | 0 | 0 |
+| setup v1 | CatchPenny | 8/8 | 3 | 2 | 4 |
+
+The v1 setup pilot increases actual core evolution and attack occurrence, but does not produce a single loss reversal. Source strength is still inadequate: the full rank17 seed1045789623 candidate-seat0 block begins with lone Pikachu, source going second, and all six games end on T3 with no source cards played. Do not treat this as general Raichu matchup evidence.
+
+The strongest actual v1 source conversion is rank17 seed3726081495 candidate-seat1 CatchPenny, source second. It evolves Alolan Raichu and Electrode-GX T6, uses Extra Energy Bomb T8, and attacks with Unit LPM + 3 Reversal + 2 Counter = 14 Lightning packets (420 nominal damage). The settled public transition removes Trevenant & Dusknoir-GX and Mimikyu, takes four prizes and marks 60 on the opposing Active VMAX. By then the candidate has one remaining prize; it closes on T9. Rank17 seed1045789623 candidate-seat1 CatchPenny has a later T29 burst with six physical Energy (11 Lightning units) and three single-prize KOs; candidate closes T30. Rank4 seed2910485673 candidate-seat1 CatchPenny setup T9 takes one prize with 3 Lightning units. A tactical rank4 source T8 takes 2 prizes (2 Reversal = 6 packets) against each candidate. LabLean setup T4 on the rank17 diagnostic tied prize state spends a Unit LPM for only 30 damage, before the second core develops. This is a concrete premature-spend counterexample: Reversal contributes no Lightning while tied.
+
+Source v1 gaps: core bases/Stage1 continuity, insufficient early discard fuel and target mobility, late voluntary self-KO, premature pivot to a funded but non-prizing Raichu. A nominal available attack or core evolution is not the actual conversion. Prior v2 source code (7c011768, a7703751) adds Secret Box bridge, owner temporary payment repair, recovery, draw/entry continuity; it had no native full-game result at the start of this invocation.
+
+## V2 native paired follow-up (registered)
+
+[Run 47819259799](https://github.com/FlareZ123/experiment-01/actions/runs/47819259799), research `b1d157326e8db8a6aa2946f80cbab96e7fefe339` on current main; exact engine revision recorded per row. Same registered runner, with additional public settled attack transition snapshots (no full-state trace, no raw game artifact uploaded). Four unchanged candidate lists LabLean, CatchPenny, Compact Espathra, LeanGlasses. For each block, both physical seats and setup1 versus setup2, 64 games. Diagnostic: rank4 seed2910485673, rank17 seed3726081495. Fresh independent CSPRNG seeds: rank4 1946946611, rank17 678730436. Keep cohorts separate. Compare candidate W/L/U, earliest settled Electro Rain, first bomb, prize gain, source core and non-prizing spends; no pooled field estimate or competitive qualification. Any recovered diagnostic requires fresh tests.
+
+The compact v1 summary artifact IDs are 15968407068, 15967823105, 15967808534, 15967698856. Game artifact IDs 15968062696, 15968427234, 15967743548, 15967708591 were inspected for public attack transitions and move counts. No private full-state data is reproduced here.
+
+Next: if v2 still fails to convert, test a distinct source attack-timing policy (do not burn Unit LPM for a tied-prize 30-damage non-KO when the reserve line can be established, guard pivots into an unfunded burst, and exercise Horror House/active wall routes only when the actual legal opening and resource state support them). Treat source attack timing and candidate defense as separate factors. Do not promote candidates from easy-source wins.
