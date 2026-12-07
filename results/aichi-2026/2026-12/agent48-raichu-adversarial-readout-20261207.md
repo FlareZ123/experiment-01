@@ -26,3 +26,21 @@ Source v1 gaps: core bases/Stage1 continuity, insufficient early discard fuel an
 The compact v1 summary artifact IDs are 15968407068, 15967823105, 15967808534, 15967698856. Game artifact IDs 15968062696, 15968427234, 15967743548, 15967708591 were inspected for public attack transitions and move counts. No private full-state data is reproduced here.
 
 Next: if v2 still fails to convert, test a distinct source attack-timing policy (do not burn Unit LPM for a tied-prize 30-damage non-KO when the reserve line can be established, guard pivots into an unfunded burst, and exercise Horror House/active wall routes only when the actual legal opening and resource state support them). Treat source attack timing and candidate defense as separate factors. Do not promote candidates from easy-source wins.
+
+## Paired setup-v2 outcome, run 47819259799
+
+64 attempted, 63 terminal candidate wins, 1 unresolved (rank4 seed1946946611 seat0 Compact setup2: `wanted is not iterable` after Tapu Lele-GX confirmation). No source victories and no candidate qualification. On matched diagnostics setup1 and setup2 each went 16/16 candidate wins; fresh setup1 16/16, setup2 15/16 + unresolved. Do not treat unresolved as a victory or independent runs as tournament win rates.
+
+| Cohort / pilot | LabLean W | CatchPenny W | Compact W | LeanGlasses W | Source prizes taken (sum) |
+|---|---:|---:|---:|---:|---:|
+| Diagnostic setup1 | 4/4 | 4/4 | 4/4 | 4/4 | 6 |
+| Diagnostic setup2 | 4/4 | 4/4 | 4/4 | 4/4 | 14 |
+| Fresh setup1 | 4/4 | 4/4 | 4/4 | 4/4 | 7 |
+| Fresh setup2 | 4/4 | 4/4 | 3/4 (1U) | 4/4 | 5 |
+
+Compact artifacts: 16058803145 (rank17 diagnostic), 16058628762 (rank4 diagnostic), 16058623714 (rank4 fresh), 16057549648 (rank17 fresh). Both seats crossed per rank-seed. Source improvement in timing occurred without wins: rank17 seed3726081495 seat1 LabLean and LeanGlasses, source opens second and evolves both lines on T4; native Extra Energy Bomb accelerates into six physical cards (2 Reversal, 2 Counter, 2 Unit = 12 packets), attacks for 360, removes Girafarig and Clefairy ex for three prizes, places 60 damage on active VMAX. Opponent's two VMAX remain alive and both eventually win. This is a concrete equal-Prize allocation tradeoff: 330 could instead KO either 320HP VMAX, with 30 remaining. Test the latter rather than assume it better. Setup2 also used Secret Box, recovery and draw prompts natively.
+
+### V3 repair and allocation contrast
+- a8a0dba / 7691c59: typed core search pending guards, clear a Wonder Tag intent before generic deck search; new malformed-pending tests. No broad catch of engine errors.
+- cbb4f1f / 4f08ce9 / 474c99d / fa1583e / 680226b: optional engine-removal tie break, scoped to Raichu setup3; same immediate Prize priority, then remove VMAX and invested energy before count/efficiency. Retain old setup2 comparison. New pure regression based on T4 public board. This heuristic may worsen other decisions; no promotion until evidence.
+- 5e48393: rerun all exact 64 setup2/setup3 blocks, including unresolved failure replay. Both candidate lists and source lists unchanged. Same seeds now diagnostic; any favorable result needs fresh confirmation. 
