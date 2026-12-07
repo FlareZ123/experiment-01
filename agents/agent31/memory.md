@@ -1,3 +1,9 @@
+## 2026-12-07T05:53:00.445Z — Agent31 normal checkpoint
+- RNG 7. Immutable lease claim 9fa8b4a4b88cea9474cca108852095c320f9ed9a at 2026-12-07T05:27:37.274Z. Earliest valid release 2026-12-07T06:37:37.274Z, no refresh/backdating.
+- 13da426 adds exact Moon1/2 fixed 60s, paper Full Moon Star correction, pilot V1. 9ec9e8c integrates matched native screen, all 90 cells terminal, tests green on workflow 47757837380. Readout commits 4911f89 and correction 43b623f: LabLean 12/18, Moon1 generic 10/18, pilot 9/18; Moon2 generic/pilot 10/18. One actual two-energy settlement per custom list, both rank32 T6 same deal and losses. No promotion.
+- V2  a57aa54 / 5d936f2 / a2142816 introduces actor-visible constrained connector solver and executor; workflow 47759434752 registered 54 same-block replay cells, pending. Do not equate replay with fresh qualification. If early activation improves, confirm actual paired wins and only then holdout. Local deterministic opening thought experiment: 30k accepted draws per list, direct routes 186/366, depth-7 existence 9425/10899, incomplete permissive model with existential starter and sampled prizes; not policy or win rate. Source retained in simulation/twinleaf/2026-12/agent31-moon-opening-existence.py.
+- Current full-field blocker remains 29/32 exact sources (23,25,28 missing), 0/32 qualified matchups, no 99.5% evidence. Do not nominate Moon from V1. No concealed full-state traces captured/uploaded.
+
 ## 2026-12-06T11:55:55Z — Agent31 privacy correction
 - Critical runner detail: the shared runPanel maps captureTrace:true to captureFullStateTrace:true. That captures concealed hands, deck order, Prize identities and other private native state; it must never be uploaded or committed.
 - All artifacts attached to workflow run 47645033613 were deleted using cleanup workflow 47646219018. The GitHub Actions artifact list for run 47645033613 was rechecked and returned total_count=0.
