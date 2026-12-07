@@ -899,3 +899,6 @@ Hand Block v1 run 47574182952 complete (36/36), totals {"labLean":{"wins":9,"los
 
 ## 2026-12-06 2026-12-06T02:49:05.512Z checkpoint
 Lease 4390a747, claimed 02:17:53.279 UTC, unchanged. Temple 80/80 no flips, 7f18d2d2. Girafarig forced-promotion +1/-0 diagnostic, 48/48, ec7aae8a. Penny starting-Lele connector +1/-0 diagnostic, 48/48, 67898c95. Both have zero fresh trigger. Corrected supporterTurn per-turn count, broadcast c9f142d8. Fresh three-arm 29-rank screen 47599339791 (173/174) Compact 52/58, draw bridge 50/57, Faba 48/58, report 116a04e7. Retain Compact; all six losses against Regidrago. Investigate common failure: early engine starvation, active attacker trapped, missed payload denial. No qualification. Next inspect rank21 Girafarig (no attacks) and rank27 early prize conversion; implement a genuine broader route, not rank-specific script.
+
+## 2026-12-07 checkpoint
+Claim 0275c8ca, 11:07:57.416 UTC, draw 4. Crossover experiment 40a521d0, native run 47808165352 successful, 24/24 target games resolved. Rank14/0 four Compact wins, four Lean losses; rank13 and rank32/0 seed-dependent. Readout agent45-compact-crossover-readout.md. Do not repeat this panel. Next independent Solrock/Lunatone acceleration engine with one-prize attackers; exact manifest and native pilot under development. Lease remains unchanged.
