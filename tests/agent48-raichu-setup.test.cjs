@@ -60,3 +60,10 @@ test('Secret Box first turn yields actual missing-base Item, mobility Tool, draw
  assert.deepEqual(chooseSecretBox(pool,['pika','volt'],1,'Pikachu',[],[],()=>true).map(x=>x.name),['Battle VIP Pass','U-Turn Board','Carmine','PokéStop']);
  assert.equal(chooseSecretBox(pool,['pika'],1,'Pikachu',[],[],()=>false),null);
 });
+
+test('non-core pending intents cannot enter core deck targeting',()=>{
+ const pika=c('Pikachu');
+ assert.equal(chooseCore([pika],undefined,undefined,()=>true),null);
+ assert.equal(chooseCore([pika],['pika'],undefined,()=>true),null);
+ assert.equal(chooseCore([pika],['pika'],0,()=>true),null);
+});
