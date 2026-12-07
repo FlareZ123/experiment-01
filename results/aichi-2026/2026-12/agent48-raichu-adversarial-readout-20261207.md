@@ -82,3 +82,40 @@ Run [47826785010](https://github.com/FlareZ123/experiment-01/actions/runs/478267
 **Real mobility regression:** r17 seed3410568452 seat0 stock wins T22, pilot decks out T30 with source six prizes left, just one candidate attack after forced Mimikyu then Wobbuffet promotion; stranded one-energy Wobbuffet. Guarded v2 d6d419b (requires public Float Stone or prepaid retreat; no forced promotions except own pending switch), arm registration 12f3698, unit test 4fc9342. 36-game paired guard run 47828376452 launched at a4916a7. **Real list regression:** r6 seed3655380697 seat0 baseline wins; both Mime arms deck out, identifying risk from losing Silent Lab.
 
 Independent field run [47827736369](https://github.com/FlareZ123/experiment-01/actions/runs/47827736369) froze 29 ranks x 2 seats x 2 arms at ec8437d. Same fixed list throughout. Source profiles Raichu setup5, Regidrago v6, Thorns v4, champion wall, dual-lock-v2, rank30 engine4copycat, rank31 lock-bomb-v6, otherwise stock; not a qualified estimate. Fresh rank3 seat1 Snorlax loss despite baseline win reinforces opportunity cost. **Second immutable list MimeLab** 6e9d88a preserves Silent Lab by substituting Mime for one of two Mimikyu (17/31/12, 60). Compare baseline, Mime stock, MimeLab stock on 12 crossed-seat seed blocks incl stalled r3/Drago/Raichu diagnostics and 8 independent fresh blocks; launched e029562. Do not equate role diversification with measured improvement.
+
+### Completed independent available-field comparison (116/116 terminal)
+Run [47827736369](https://github.com/FlareZ123/experiment-01/actions/runs/47827736369), ec8437d. Independent seed per rank, both seats, same fixed candidate hash throughout: LeanGlasses c7ba095e187e3ce88068668504ab57f73f75275b74c1c59dbda5e1bda195dde8; LeanMime 2c704a449042c7515dfff865b15e902f0c4e1b88b749a7b0c1b119560300bed4. 47/58 (81.03%) vs 48/58 (82.76%); paired WW42, LL5, LW6, WL5 (exact McNemar p=1.0; no demonstrated advantage). The pilot acted in only eight rows. Missing ranks 23/25/28, one seed each, imperfect AI and no qualified field estimate. Rank3, 10, 18, 27, 30 regressions; gains 1,10,14,20,22,29. Report each seat in order 0/1.
+
+| Rank | Seed | LeanGlasses | LeanMime pilot | Artifact |
+|---:|---:|:---:|:---:|---:|
+|1|2674696968|LW|WW|16064256601|
+|2|1034165433|WW|WW|16063491413|
+|3|3688601194|WW|WL|16062423192|
+|4|2048069659|WW|WW|16062314408|
+|5|407538124|WW|WW|16064130821|
+|6|3061973885|WW|WW|16063790551|
+|7|1421442350|WW|WW|16062513826|
+|8|4075878111|WW|WW|16062834963|
+|9|2435346576|WW|WW|16062812271|
+|10|794815041|WL|LW|16063392904|
+|11|3449250802|WW|WW|16062712680|
+|12|1808719267|WW|WW|16063372609|
+|13|168187732|LW|LW|16064246953|
+|14|2822623493|WL|WW|16063213815|
+|15|1182091958|WW|WW|16062634080|
+|16|3836527719|WW|WW|16064400189|
+|17|2195996184|WW|WW|16063376456|
+|18|555464649|WW|WL|16061729607|
+|19|3209900410|WW|WW|16062253816|
+|20|1569368875|LL|LW|16063626483|
+|21|4223804636|LW|LW|16063024628|
+|22|2583273101|LW|WW|16062977171|
+|24|3597177327|WW|WW|16064290267|
+|26|316114257|WW|WW|16063926824|
+|27|2970550018|WL|LL|16062578520|
+|29|3984454244|LW|WW|16062857930|
+|30|2343922709|WW|WL|16064641075|
+|31|703391174|WW|WW|16063098013|
+|32|3357826935|LW|LW|16062469685|
+
+**Do not nominate LeanMime as the best deck.** The field result is a net +1, with genuine tradeoffs and multiple uncorrected difficult games. Preserve the baseline; test the guarded policy and MimeLab construction, and require fresh multi-seed blocks on all ranks before any promotion.
