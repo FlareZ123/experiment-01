@@ -57,7 +57,7 @@ function installRaichuDefense(ai,seat,{temple=true,wob=false,cut=false}={}){
  const get=(p,n)=>cards(p.hand).findIndex(c=>c.name===n);
  const hp=x=>Math.max(0,(x.hp||pc(x)?.hp||0)-(x.damage||0));
  function threat(p,o){
-  return visibleBurst({source:rows(o).map(x=>({name:name(x),energy:names(x.energies)})),discard:names(o.discard),sourcePrizes:o.getPrizeLeft(),candidatePrizes:p.getPrizeLeft(),bombSuppressed:name(p.active)==='Wobbuffet'});
+  return visibleBurst({source:rows(o).map(x=>({name:name(x),energy:names(x.energies)})),discard:names(o.discard),sourcePrizes:o.getPrizeLeft(),candidatePrizes:p.getPrizeLeft(),bombSuppressed:false});
  }
  function immediateKO(s,p,o){
   const n=name(p.active),energy=rows(p).flatMap(x=>names(x.energies)).filter(n=>/^(?:Basic )?Psychic Energy$/.test(n)).length;
@@ -91,7 +91,7 @@ function installRaichuDefense(ai,seat,{temple=true,wob=false,cut=false}={}){
   pending=null;
   const plan=threat(p,o);
   const stadium=StateUtils.getStadiumCard(s)?.name??'';
-  if(!plan?.threat||s.turn>12||p.getPrizeLeft()<=1||immediateKO(s,p,o))return old(s);
+  if(!plan?.threat||s.turn>12||immediateKO(s,p,o))return old(s);
   const detail={visiblePackets:plan.potential,canBomb:plan.canBomb,stadium};
   const heldTemple=get(p,'Temple of Sinnoh'),canStadium=p.stadiumPlayedTurn!==s.turn&&!p.cannotPlayStadiumCards;
   const canChange=canStadium&&stadium!=='Temple of Sinnoh'&&stadium!=='Dimension Valley';
@@ -104,6 +104,9 @@ function installRaichuDefense(ai,seat,{temple=true,wob=false,cut=false}={}){
   if(typ!=='PassTurnAction'&&typ!=='AttackAction')return a;
   // Do not discard an otherwise meaningful attack for an unproven denial.
   if(typ==='AttackAction'&&!['Shadow Mist','Get Lost'].includes(a.name??a.attackName))return a;
+  if(temple&&stadium!=='Temple of Sinnoh'&&canStadium&&heldTemple>=0&&!tried.has('temple')){
+   tried.add('temple');const b=emit(s,new PlayCardAction(id,heldTemple,target(-1)),'pre-burst-temple-at-commit',detail);if(b)return b;
+  }
   if(temple&&stadium!=='Temple of Sinnoh'&&canStadium&&!tried.has('alchemy')&&heldTemple<0&&!p.usedVSTAR&&rows(p).some(x=>name(x)==='Shadow Rider Calyrex VMAX')&&!cards(p.discard).some(c=>c.name==='Temple of Sinnoh')&&!cards(p.lostzone).some(c=>c.name==='Temple of Sinnoh')){
    tried.add('alchemy');
    for(const [i,x] of [p.active,...p.bench].entries())if(pc(x)&&names(x.tools).includes('Forest Seal Stone')){
