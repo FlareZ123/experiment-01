@@ -1,0 +1,68 @@
+# Agent31 — independent energy conversion and full-field readout (2026-12-07)
+
+## Decision
+Keep LeanGlasses / LabLean as the developmental reference. No new list promoted. The one positive mechanistic lead is Phoenix2: native first-turn two-Psychic revival, one matched rank10 win against both identical-list generic and parent; countervailing losses and low activation make this a conditional lead, not a nomination. Counter and Moon broad composition failed to improve the controls.
+
+## Full 29-source independent composition screen
+[Run 47762171651](https://github.com/FlareZ123/experiment-01/actions/runs/47762171651), dispatched fea790b7f435def53b2b5809f2333c8f3febe2dc. 232 attempts; 228 terminal. Four unresolved cells (rank2 seat1 and rank3 seat0, each in both Compressor-containing arms) reported only sanitized exception; no imputation. One new registered seed per authenticated source, both candidate seats. Same native defended stack and source-specific policies; exact fixed lists; no alternate-source pooling.
+
+| Arm | W | L | U | Gains / regressions vs LeanGlasses (terminal pairs) |
+|---|---:|---:|---:|---:|
+| LabLean | 46 | 12 | 0 | 3 / 3 |
+| LeanGlasses | 46 | 12 | 0 | reference |
+| Moon1 generic | 42 | 14 | 2 | 3 / 5 |
+| CompressorRondo (Moon1 minus Lunala plus Clefairy) | 44 | 12 | 2 | 3 / 3 |
+
+Per-rank seat0/seat1 (W/L/U), in arm order LabLean, LeanGlasses, Moon1, CompressorRondo:
+
+```
+1  LW LW LW LW
+2  WW WW LU LU
+3  WW WW UW UW
+4  WW WW WW WW
+5  WW WW WW WW
+6  WW WW WW WW
+7  WW WW WW WW
+8  WW WW WW WW
+9  WW WW WW WW
+10 LL LL WL WL
+11 WL WL WL WL
+12 LW LL LL LL
+13 WL WL WL WL
+14 LW LW LW LW
+15 WW WW WW WW
+16 WW WW WW WW
+17 WW WW WW WW
+18 LW LL LW LW
+19 WW WL WW WW
+20 WL WW WL WL
+21 LW LW LL LW
+22 WW WW WW WW
+24 WW WW WW WW
+26 WW WW WW WW
+27 WW WW LL WL
+29 WL WW WW WW
+30 LW WW WW WW
+31 WW WW WW WW
+32 WW WW WW WW
+```
+
+Only one Moon settlement (rank16 seed204711696 seat0, turn10, one energy, all four arms won). The prior V3 fresh 12/16 vs LabLean 9/16 did not generalize; the rank10 improvement also appears with no Lunala, not evidence that Full Moon Star caused it. Stop broad testing Moon.
+
+## Phoenix: first-turn Reviving Flame
+[Run 47762564582](https://github.com/FlareZ123/experiment-01/actions/runs/47762564582), dispatched 477a9e34e43206a91682d14acf0e6ff6c5e3881d. Initial native gate failed on deep-cloned array prototypes (scalar semantic assertion repaired, no rule relaxation); replacement run passed all native gates and 64/64 terminal. Eight fresh hard-rank seed blocks both seats.
+
+| Arm | W/L | Gains/regressions vs LabLean | Actual revival settlements |
+|---|---|---|---|
+| LabLean | 10/6 | reference | 0 |
+| Phoenix2 generic | 10/6 | 2/2 | 0 |
+| Phoenix2 pilot | 11/5 | 3/2 | 2 |
+| Phoenix3 pilot | 8/8 | 1/3 | 2 |
+
+Phoenix2 rank10 seed1277123904 seat1: first global turn Battle Compressor discards Ho-Oh plus two Psychic; Reviving Flame settles both; parent and generic lose, pilot wins with Rondo T10/T12. Phoenix3 settles same two energy on same deal but loses without attacking. Rank13 seed3123408901 seat1: both pilots settle two T1 and lose; Phoenix2 generic wins. Rank31 seed1896782441 seat0: both pilots discard Ho-Oh+2 Psychic on T1 but no revival; Phoenix2 wins, parent/generic/Phoenix3 lose. Do not assign causal revival credit to rank31. Other discordances: Phoenix2 loses rank18 seat0 and rank32 seat1 where parent wins; gains rank29 seat0 even generic. More copies of Compressor did not improve outcomes or observed activation. Native corrected ability, attack damage, weakness/resistance reusable; card-specific settlement recorded from root store.
+
+## Counter Energy deficit conversion
+[Run 47762911280](https://github.com/FlareZ123/experiment-01/actions/runs/47762911280), dispatched 95fe84fc6bdd6704c9575a24583ccd983b4931af. All 48 terminal, native gates green. LeanGlasses 11/16; generic two-Counter variant 9/16; pilot 9/16, no intent actions, identical outcomes. Regressions rank10 and rank29; no gains. Native paper Max Geist counts two Psychic units from active conditional Counter Energy instead of one physical card, applied symmetrically to every arm. This is a real rules fix, but does not support substituting two basic Energy for Counter. Stop this particular list; do not call the custom pilot tested for efficacy where it did not activate.
+
+## Scope and reproducibility
+Registration plans and exact 60-card manifests remain adjacent. Source and candidate deck hashes, public attacks, policy intent, actual paper-hook settlements, source metadata aliases, terminal status, engine gitlink and research SHA are in run summary artifacts. No concealed full-state trace was captured or retained. The unresolved four cells stay explicit, neither wins nor losses. Original ranks 23/25/28 still missing; 0/32 matchups qualified; these are small developmental experiments, not 99.5% evidence.

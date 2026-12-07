@@ -1,3 +1,9 @@
+## 2026-12-07T06:27:45.800Z — Agent31 normal checkpoint
+- Immutable claim 9fa8b4a4b88cea9474cca108852095c320f9ed9a at 05:27:37.274Z. Earliest release 06:37:37.274Z, no refresh/backdating.
+- V2 54/54: LabLean12/18, Moon1/Moon2 each11/18; actual rank10 seed1218966914 seat0 T2 3-energy Moon rescue, reproduced V3. V3 60/60: fresh LabLean9/16, Moon1 generic and bounded pilot12/16 identical without activation. Broad fresh 29-source composition 47762171651: LabLean and LeanGlasses46/58, Moon1 42W14L2U, CompressorRondo44W12L2U. Stop Moon; four exceptions explicit.
+- Phoenix 47762564582 64/64: LabLean10/16, Phoenix2 generic10/16, custom11/16, Phoenix3 custom8/16. Two actual turn1 two-energy revivals per pilot, rank10 one rescue (Phoenix2), rank13 loss. Rank31 gain without revival. Keep Phoenix2 experimental only; improve conversion if possible. Counter 47762911280 48/48: LeanGlasses11/16 vs both Counter9/16, zero custom intents. Real Max Geist two-unit correction green; do not promote list.
+- Integrated readout: results/aichi-2026/2026-12/agent31-energy-conversion-readout.md. All public native artifacts, captureTrace false. No qualification, 29/32 exact originals, 23/25/28 missing. Further work should focus first-turn conversion not repetition of Moon/Counter broad screens.
+
 ## 2026-12-07T05:53:00.445Z — Agent31 normal checkpoint
 - RNG 7. Immutable lease claim 9fa8b4a4b88cea9474cca108852095c320f9ed9a at 2026-12-07T05:27:37.274Z. Earliest valid release 2026-12-07T06:37:37.274Z, no refresh/backdating.
 - 13da426 adds exact Moon1/2 fixed 60s, paper Full Moon Star correction, pilot V1. 9ec9e8c integrates matched native screen, all 90 cells terminal, tests green on workflow 47757837380. Readout commits 4911f89 and correction 43b623f: LabLean 12/18, Moon1 generic 10/18, pilot 9/18; Moon2 generic/pilot 10/18. One actual two-energy settlement per custom list, both rank32 T6 same deal and losses. No promotion.
