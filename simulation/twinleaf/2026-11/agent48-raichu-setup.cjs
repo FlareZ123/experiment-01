@@ -64,11 +64,11 @@ function chooseOwnerPayment(prompt,hand,pending,board,funded,turn,v2){
  return chooseCost(pool,prompt.options.min,board,funded,null,{turn,v2});
 }
 function nativeOptions(mode,seat){
- if(!['rules','tactical','setup','setup2'].includes(mode))throw Error('invalid Raichu mode');
+ if(!['rules','tactical','setup','setup2','setup3'].includes(mode))throw Error('invalid Raichu mode');
  const base={electroRainDamageCorrection:true,electrodeGXEnergyCorrection:true};
  return mode==='rules'?base:{...base,electrodeGXPrizeTradePolicy:true,raichuSightToolPolicy:true,raichuPrizeAllocationPolicy:true,rank4RaichuCompressorSeat:seat,rank4RaichuRopePivotSeat:seat,rank4RaichuBombRecipientSeat:seat};
 }
-function installRaichuSetup(agent,seat,{v2=false}={}){
+function installRaichuSetup(agent,seat,{v2=false,v3=false}={}){
  const {PlayCardAction,PlayerType,SlotType}=require(path.join(root,'game/store/actions/play-card-action'));
  const {UseAbilityAction,RetreatAction}=require(path.join(root,'game/store/actions/game-actions'));
  const {ResolvePromptAction}=require(path.join(root,'game/store/actions/resolve-prompt-action'));
@@ -78,6 +78,8 @@ function installRaichuSetup(agent,seat,{v2=false}={}){
  const {ChooseCardsPrompt}=require(path.join(root,'game/store/prompts/choose-cards-prompt'));
  const {ConfirmPrompt}=require(path.join(root,'game/store/prompts/confirm-prompt'));
  const {SelectOptionPrompt}=require(path.join(root,'game/store/prompts/select-option-prompt'));
+ const {PutDamagePrompt}=require(path.join(root,'game/store/prompts/put-damage-prompt'));
+ const {planElectroRainDamage}=require('../raichu-prize-allocation-resolver.cjs');
  const original=agent.decodeNextAction.bind(agent),id=seat===0?101:202,audit=[];
  let pending=null,lastTurn=-1,failed=new Set();
  const emit=(kind,action,detail)=>{audit.push({kind,...detail});return action;};
@@ -87,6 +89,10 @@ function installRaichuSetup(agent,seat,{v2=false}={}){
  const hand=p.hand.cards,slots=[p.active,...p.bench],board=slots.map(x=>x.getPokemonCard()).filter(Boolean),funded=slots.some(x=>['rai','pika','ditto'].includes(role(x.getPokemonCard()))&&x.energies.cards.length>0);
  const valid=a=>{try{return agent.isValidAction(state,a)}catch{return false}};
  const resolve=(result,kind)=>{try{if(q.validate(result,state))return emit(kind,new ResolvePromptAction(q.id,result),{turn:state.turn,cards:Array.isArray(result)?result.map(c=>c.name):result});}catch{}return null;};
+ if(v3&&q instanceof PutDamagePrompt){
+  const plan=planElectroRainDamage(state,p,q,{attackPhase:GamePhase.ATTACK,opponentSide:PlayerType.TOP_PLAYER,activeSlot:SlotType.ACTIVE,benchSlot:SlotType.BENCH,enginePriority:true});
+  if(plan){audit.push({kind:'engine-prize-allocation',turn:state.turn,plan});return new ResolvePromptAction(q.id,plan);}
+ }
  if(v2&&pending?.entry&&q instanceof ConfirmPrompt&&q.message===GameMessage.WANT_TO_USE_ABILITY){
   const entry=pending.entry,protectedEvolution=hand.some(x=>['rai','ele'].includes(role(x))&&!board.some(y=>role(y)===role(x)));
   const yes=entry==='Tapu Lele-GX'||entry==='Crobat V'&&hand.length<6||/Dedenne[- ]GX/.test(entry)&&!protectedEvolution&&hand.length<=4;
