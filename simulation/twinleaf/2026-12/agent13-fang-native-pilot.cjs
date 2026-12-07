@@ -158,7 +158,23 @@ function donorLossValue(c,drago,control){
     if(['Guzma','Faba','Team Flare Grunt','Plumeria','VS Seeker','Counter Catcher'].includes(c.name))return 105;}
   return 0;
 }
-function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,directAware=false,directTempo=false,directVessel=false,directUtility=false,directPiers=false,directAttack=false,directOpening=false,directHybrid=false,directEconomy=false,directArven=false,directResilient=false,directConversion=false,directClaydol=false,directOpeningTempo=false,directDenial=false,directSetupBoost=false,directSetupShield=false,directFastFang=false,directDisrupt=false,directPersistent=false,directDrawEngine=false,directDrawGear=false,directShieldTempo=false,directAdaptiveSearch=false}={}){
+// Conservative visible Prize estimates for the ordinary V/ex field. Unknown
+// prize modifiers are vetoed rather than assumed away; no hidden-zone access.
+function fangPrizeYield(n,toolNames=[],energyNames=[]){
+  if(toolNames.some(x=>['Life Dew','Luxurious Cape'].includes(x))||energyNames.includes('Legacy Energy'))return null;
+  if(/ VMAX$| V-UNION$|Mega .* ex$/i.test(n)||n.includes(' & ')&&n.endsWith('-GX'))return 3;
+  if(/ VSTAR$| V$|-GX$| ex$/i.test(n))return 2;
+  if(/-EX$/.test(n))return 2;
+  return 1;
+}
+function choosePrizeUpgrade({ownPrizes,oppPrizes,activeYield,ready,currentFinishes,targets}){
+  if(!ready||ownPrizes<=oppPrizes||activeYield==null||currentFinishes&&activeYield>=ownPrizes)return null;
+  const eligible=targets.filter(t=>t.canFinish&&t.yield!=null&&t.yield>activeYield);
+  eligible.sort((a,b)=>Math.min(b.yield,ownPrizes)-Math.min(a.yield,ownPrizes)||b.yield-a.yield||a.index-b.index);
+  return eligible[0]??null;
+}
+
+function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,directAware=false,directTempo=false,directVessel=false,directUtility=false,directPiers=false,directAttack=false,directOpening=false,directHybrid=false,directEconomy=false,directArven=false,directResilient=false,directConversion=false,directClaydol=false,directOpeningTempo=false,directDenial=false,directSetupBoost=false,directSetupShield=false,directFastFang=false,directDisrupt=false,directPersistent=false,directDrawEngine=false,directDrawGear=false,directShieldTempo=false,directAdaptiveSearch=false,directPrizeGust=false}={}){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,RetreatAction,UseAbilityAction,UseStadiumAction,PassTurnAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -716,6 +732,9 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
       if(q.playerType===PlayerType.TOP_PLAYER&&q.slots.includes(SlotType.BENCH)&&q.message===GameMessage.CHOOSE_POKEMON_TO_SWITCH){
         const o=other(s,p),st=stadium(s),rank=x=>(pokemon(x)?.hasRuleBox?.()?100:0)+((pokemon(x)?.name??'').includes('VMAX')?50:0)-(has(energies(x),'Mist Energy')?300:0);
         const pool=o.bench.filter(x=>occupied(x)&&q.validate([x],s));
+        if(directPrizeGust&&pending?.kind==='fang-prize-upgrade'){
+          const intended=o.bench[pending.index];if(pool.includes(intended))return new ResolvePromptAction(q.id,[intended]);
+        }
         const preferred=directTempo&&['fang-open-target','fang-convert-pivot'].includes(pending?.kind)?pool.filter(x=>poisonable(p,x,st)):pool;
         const a=preferred.sort((a,b)=>rank(b)-rank(a))[0];if(a)return new ResolvePromptAction(q.id,[a]);
       }
@@ -735,6 +754,23 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
     const enemyHp=printedRemainingHp(o.active,st),ownHp=printedRemainingHp(p.active,st);
     const freePoisonKO=directAttack&&enemyHp!==null&&enemyHp<=10&&poisoned(o.active);
     const safeChip=directAttack&&enemyHp!==null&&(enemyHp<=30&&active===BASIC||enemyHp<=80&&active==='Mimikyu'||enemyHp<=10);
+    if(directPrizeGust&&liveRat&&held(p,'Counter Catcher')&&!p.cannotPlayItemCards&&ownHp!==null&&ownHp>10){
+      const ready=attackPaid(s,p)||canAttach&&!['Temple of Sinnoh','Wondrous Labyrinth Prism Star','Wondrous Labyrinth'].includes(st)&&availableFuel(p,o).some(n=>held(p,n)&&valid(s,action(p,hand(p,n),tgt(SlotType.ACTIVE))));
+      // A fresh target must have its own available poison route. Previously
+      // spent Abilities are not counted; do not rely on VS Seeker or draws.
+      const laser=held(p,LASER)&&valid(s,action(p,hand(p,LASER)));
+      const koga=canSupport&&held(p,KOGA)&&valid(s,action(p,hand(p,KOGA)));
+      const activeYield=fangPrizeYield(name(o.active),tools(o.active).map(x=>x.name),energies(o.active).map(x=>x.name));
+      const targets=o.bench.map((x,index)=>{
+        const ability=rs.some(y=>!y.s.noAbilities&&!poisonAttempts.has(y.s)&&
+          (name(y.s)===GARB&&!!st||name(y.s)===BON&&st!=='Jamming Tower'&&hasCapsule(y.s))&&
+          valid(s,new UseAbilityAction(id,name(y.s)===GARB?'Poisonous Puddle':'Toxic Powder',y.t)))&&!hooded(x,st)&&!['Wobbuffet','Galarian Weezing','Iron Thorns ex','Flutter Mane','Klefki'].includes(name(x));
+        return {index,yield:occupied(x)?fangPrizeYield(name(x),tools(x).map(c=>c.name),energies(x).map(c=>c.name)):null,
+          canFinish:occupied(x)&&!counterEffectBlocked(x,st)&&(st==='Jamming Tower'||!hasCapsule(x))&&(laser||koga||ability)};
+      });
+      const pick=choosePrizeUpgrade({ownPrizes:p.getPrizeLeft(),oppPrizes:o.getPrizeLeft(),activeYield,ready,currentFinishes:freePoisonKO||poisonRoute(p,o,st),targets});
+      if(pick){const a=play(s,p,'Counter Catcher','fang-prize-upgrade',board,{kind:'fang-prize-upgrade',index:pick.index});if(a){audit.push({turn:s.turn,why:'fang-prize-upgrade-target',yield:pick.yield,activeYield});return a;}}
+    }
     if(directAttack&&!poisoned(o.active)&&!hooded(o.active,st)&&(safeChip||s.turn<=6)){
       for(const x of rs.filter(x=>name(x.s)===GARB&&st||name(x.s)===BON&&hasCapsule(x.s)&&safeChip&&ownHp!==null&&ownHp>10)){
         if(poisonAttempts.has(x.s))continue;poisonAttempts.add(x.s);
@@ -1310,4 +1346,4 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
   };
   return audit;
 }
-module.exports={installFangPilot,bestSet,basicPriority,poisonEngine,axisBonus,hooded,counterEffectBlocked,ghostEyeWindow,mimikyuCanPayNext,ghAcceptablePayment,visibleControl,refillRemainder,donorLossValue,printedRemainingHp,darkWeakVmax,openingOrder,shouldSpendExpiringFuel,arvenBundlePriorities,conversionCardScore,wrongFangTool};
+module.exports={fangPrizeYield,choosePrizeUpgrade,installFangPilot,bestSet,basicPriority,poisonEngine,axisBonus,hooded,counterEffectBlocked,ghostEyeWindow,mimikyuCanPayNext,ghAcceptablePayment,visibleControl,refillRemainder,donorLossValue,printedRemainingHp,darkWeakVmax,openingOrder,shouldSpendExpiringFuel,arvenBundlePriorities,conversionCardScore,wrongFangTool};

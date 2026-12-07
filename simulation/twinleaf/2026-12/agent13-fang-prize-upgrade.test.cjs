@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {fangPrizeYield,choosePrizeUpgrade}=require('./agent13-fang-native-pilot.cjs');
+assert.equal(fangPrizeYield('Regidrago VSTAR'),2);
+assert.equal(fangPrizeYield('Shadow Rider Calyrex VMAX'),3);
+assert.equal(fangPrizeYield('Mimikyu'),1);
+assert.equal(fangPrizeYield('Iron Thorns ex',['Life Dew']),null);
+const base={ownPrizes:4,oppPrizes:3,activeYield:1,ready:true,currentFinishes:true,targets:[{index:0,yield:3,canFinish:false},{index:1,yield:2,canFinish:true}]};
+assert.equal(choosePrizeUpgrade(base).index,1);
+assert.equal(choosePrizeUpgrade({...base,ready:false}),null);
+assert.equal(choosePrizeUpgrade({...base,ownPrizes:1,oppPrizes:0}),null);
+assert.equal(choosePrizeUpgrade({...base,oppPrizes:4}),null);
+assert.equal(choosePrizeUpgrade({...base,targets:[{index:0,yield:3,canFinish:true},{index:1,yield:2,canFinish:true}]}).index,0);
+console.log('prize upgrade policy tests passed');
