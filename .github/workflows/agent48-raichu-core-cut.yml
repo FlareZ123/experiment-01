@@ -1,0 +1,54 @@
+name: Agent48 proactive core denial vs Temple-breaking original Raichu
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent48-raichu-core-cut.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - {rank: 17, seed: 3726081495, cohort: diagnostic}
+          - {rank: 17, seed: 1978363340, cohort: diagnostic}
+          - {rank: 4, seed: 1946946611, cohort: diagnostic}
+          - {rank: 17, seed: 308031315, cohort: fresh}
+          - {rank: 4, seed: 1370217564, cohort: fresh}
+          - {rank: 17, seed: 2364400951, cohort: fresh}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent48-raichu-core-cut.test.cjs tests/agent48-raichu-temple-break.test.cjs tests/agent48-raichu-defense.test.cjs tests/agent48-raichu-setup.test.cjs tests/raichu-prize-allocation-planner.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native crossed-seat unchanged-60 defense
+        env:
+          RANK: ${{ matrix.rank }}
+          SEED: ${{ matrix.seed }}
+        run: |
+          for defense in temple core coreOnly; do
+            for seat in 0 1; do
+              node simulation/twinleaf/2026-12/agent48-raichu-adversarial-panel.cjs "$RANK" "$SEED" "$seat" setup5 "artifacts/raichu/$RANK-$SEED/$defense/seat-$seat" "labLean,leanGlasses" "$defense"
+            done
+          done
+      - name: Compact readout
+        if: always()
+        run: |
+          node -e 'const fs=require("fs"),path=require("path");function walk(d){return fs.existsSync(d)?fs.readdirSync(d,{withFileTypes:true}).flatMap(x=>x.isDirectory()?walk(path.join(d,x.name)):x.name==="rows.json"?[path.join(d,x.name)]:[]):[]} const rows=walk("artifacts/raichu").flatMap(f=>JSON.parse(fs.readFileSync(f)));fs.writeFileSync("raichu-core-cut-readout.json",JSON.stringify(rows));console.log(JSON.stringify(rows.map(r=>({rank:r.rank,seed:r.seed,seat:r.seat,defense:r.defense,arm:r.arm,finished:r.finished,winner:r.winner,terminal:r.terminal,error:r.error,attacks:r.sourceAttacks,defenseAudit:r.defenseAudit}))))'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raichu-core-cut-${{ matrix.cohort }}-${{ matrix.rank }}-${{ matrix.seed }}
+          path: raichu-core-cut-readout.json
+          retention-days: 30
