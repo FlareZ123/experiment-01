@@ -12,6 +12,7 @@ const need=(board,hand)=>{
  !b.has('ele')&&(b.has('volt')||b.has('ditto'))&&!h.has('ele')?'ele':null].filter(Boolean);
 };
 function chooseCore(cards,wanted,max,valid){
+ if(!Array.isArray(wanted)||!Number.isInteger(max)||max<1)return null;
  const out=[];
  for(const r of wanted){if(out.length>=max)break;const c=cards.find(c=>role(c)===r&&!out.includes(c));if(c)out.push(c);}
  if(out.length<max&&wanted.some(r=>['pika','volt'].includes(r))&&!out.some(c=>role(c)==='ditto')){
@@ -104,18 +105,20 @@ function installRaichuSetup(agent,seat,{v2=false}={}){
   if(v2&&pending?.entry==='Tapu Lele-GX'&&q.cards===p.deck&&q.message===GameMessage.CHOOSE_CARD_TO_HAND){
    const names=state.turn===1?['Carmine']:["Lillie's Determination","Professor's Research",'Carmine','Gladion'];
    const c=names.map(n=>q.cards.cards.find(c=>c.name===n&&q.validate([c],state))).find(Boolean);
-   if(c){const a=resolve([c],'wonder-draw-bridge');if(a){pending=null;return a;}}
+   pending=null;
+   if(c){const a=resolve([c],'wonder-draw-bridge');if(a)return a;}
+   return original(state);
   }
   if(v2&&pending?.recovery&&q.message===GameMessage.CHOOSE_CARD_TO_HAND&&q.cards===p.discard){
    const pool=q.cards.cards;
    const selection=chooseCore(pool,pending.wanted,pending.max,x=>q.validate(x,state));pending=null;
    if(selection){const a=resolve(selection,'recover-core');if(a)return a;}
   }
-  if(pending&&q.message===GameMessage.CHOOSE_CARD_TO_DISCARD&&(q.cards===p.hand||v2&&q.cards!==p.deck)){
+  if(pending?.cost&&q.message===GameMessage.CHOOSE_CARD_TO_DISCARD&&(q.cards===p.hand||v2&&q.cards!==p.deck)){
    const cost=v2?chooseOwnerPayment(q,hand,pending,board,funded,state.turn,v2):pending.cost;
    if(cost){const a=resolve(cost,'core-search-cost');if(a)return a;}
   }
-  if(pending&&q.cards===p.deck&&(q.message===GameMessage.CHOOSE_CARD_TO_HAND||q.message===GameMessage.CHOOSE_CARD_TO_PUT_ONTO_BENCH)){
+  if(Array.isArray(pending?.wanted)&&Number.isInteger(pending?.max)&&q.cards===p.deck&&(q.message===GameMessage.CHOOSE_CARD_TO_HAND||q.message===GameMessage.CHOOSE_CARD_TO_PUT_ONTO_BENCH)){
    const selection=v2&&pending.secret?chooseSecretBox(q.cards.cards,pending.wanted,state.turn,p.active.getPokemonCard()?.name,board,hand,x=>q.validate(x,state)):chooseCore(q.cards.cards,pending.wanted,pending.max,x=>q.validate(x,state));pending=null;
    if(selection){const a=resolve(selection,'core-search-target');if(a)return a;}
   }
