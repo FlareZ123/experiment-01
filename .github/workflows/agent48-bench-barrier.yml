@@ -1,0 +1,50 @@
+name: Agent48 fixed LeanMime architecture versus strengthened original sources
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent48-bench-barrier.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {rank: 17, seed: 3726081495, cohort: diagnostic}
+          - {rank: 17, seed: 1978363340, cohort: diagnostic}
+          - {rank: 4, seed: 1946946611, cohort: diagnostic}
+          - {rank: 17, seed: 3514457646, cohort: fresh}
+          - {rank: 4, seed: 3086895656, cohort: fresh}
+          - {rank: 17, seed: 3410568452, cohort: fresh}
+          - {rank: 10, seed: 3244638752, cohort: fresh-control}
+          - {rank: 32, seed: 2071606922, cohort: fresh-control}
+          - {rank: 6, seed: 3655380697, cohort: fresh-control}
+          - {rank: 29, seed: 448729249, cohort: fresh-control}
+          - {rank: 1, seed: 134778080, cohort: fresh-control}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent48-bench-barrier.test.cjs tests/agent48-raichu-temple-break.test.cjs tests/raichu-prize-allocation-planner.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native crossed-seat fixed-list comparison
+        env:
+          RANK: ${{ matrix.rank }}
+          SEED: ${{ matrix.seed }}
+        run: node simulation/twinleaf/2026-12/agent48-bench-barrier-panel.cjs "$RANK" "$SEED" "artifacts/bench-barrier"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench-barrier-${{ matrix.cohort }}-${{ matrix.rank }}-${{ matrix.seed }}
+          path: artifacts/bench-barrier/rows.json
+          retention-days: 30
