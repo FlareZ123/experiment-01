@@ -1,0 +1,4722 @@
+{
+  "researchSha": "c4f63090ad734e248a086dc808a78b88aa887eeb",
+  "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05",
+  "runId": 47821893728,
+  "artifactId": 16061296953,
+  "rows": [
+    {
+      "label": "v16rt-r1-s4083546344-seat0",
+      "variant": "v16rt",
+      "rank": 1,
+      "archetype": "Shadow Rider Calyrex",
+      "seed": 4083546344,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "agent48-shadow-rider-engine",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": true,
+      "turns": 17,
+      "actions": 244,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        0,
+        3
+      ],
+      "fangFinishes": 2,
+      "firstFangFinishTurn": 15,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 2,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 1,
+      "piersUses": 1,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "070eaab13fa41a81edace3809266d7b8729af530bcd87fddf99db86494768c3c",
+      "opponentDeckHash": "de8b454ce520b9f6b8db9395c5bea4e8c09cd3958b8e78159f704ba5aec71311",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 15,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 17,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 10,
+          "attack": "Max Geist",
+          "pokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 12,
+          "attack": "Pale Moon-GX",
+          "pokemon": "Trevenant & Dusknoir-GX"
+        },
+        {
+          "turn": 14,
+          "attack": "Max Geist",
+          "pokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 1,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v16rt-r1-s4083546344-seat1",
+      "variant": "v16rt",
+      "rank": 1,
+      "archetype": "Shadow Rider Calyrex",
+      "seed": 4083546344,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "agent48-shadow-rider-engine",
+      "finished": true,
+      "winnerRaw": 1,
+      "win": true,
+      "turns": 22,
+      "actions": 211,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        4,
+        0
+      ],
+      "fangFinishes": 2,
+      "firstFangFinishTurn": 18,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 2,
+      "economyPasses": 6,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 1,
+      "piersUses": 0,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 1,
+      "candidateDeckHash": "070eaab13fa41a81edace3809266d7b8729af530bcd87fddf99db86494768c3c",
+      "opponentDeckHash": "de8b454ce520b9f6b8db9395c5bea4e8c09cd3958b8e78159f704ba5aec71311",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 18,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 20,
+          "attack": "Wild Tackle",
+          "pokemon": "Mightyena"
+        },
+        {
+          "turn": 22,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 19,
+          "attack": "Max Geist",
+          "pokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 21,
+          "attack": "Night Watch",
+          "pokemon": "Trevenant & Dusknoir-GX"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v23g-r1-s4083546344-seat0",
+      "variant": "v23g",
+      "rank": 1,
+      "archetype": "Shadow Rider Calyrex",
+      "seed": 4083546344,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "agent48-shadow-rider-engine",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": true,
+      "turns": 11,
+      "actions": 149,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        0,
+        6
+      ],
+      "fangFinishes": 3,
+      "firstFangFinishTurn": 7,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 1,
+      "piersUses": 0,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "dbb4a93fa7fd05485825238ab6da74151eb4bd9d5bb8864d86946711a5be23a2",
+      "opponentDeckHash": "de8b454ce520b9f6b8db9395c5bea4e8c09cd3958b8e78159f704ba5aec71311",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 7,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 9,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 11,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 1,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v23g-r1-s4083546344-seat1",
+      "variant": "v23g",
+      "rank": 1,
+      "archetype": "Shadow Rider Calyrex",
+      "seed": 4083546344,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "agent48-shadow-rider-engine",
+      "finished": true,
+      "winnerRaw": 1,
+      "win": true,
+      "turns": 18,
+      "actions": 267,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        3,
+        0
+      ],
+      "fangFinishes": 3,
+      "firstFangFinishTurn": 4,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 1,
+      "piersUses": 1,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "dbb4a93fa7fd05485825238ab6da74151eb4bd9d5bb8864d86946711a5be23a2",
+      "opponentDeckHash": "de8b454ce520b9f6b8db9395c5bea4e8c09cd3958b8e78159f704ba5aec71311",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 2,
+          "attack": "Evolution",
+          "pokemon": "Machop"
+        },
+        {
+          "turn": 4,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 6,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 8,
+          "attack": "Wild Tackle",
+          "pokemon": "Mightyena"
+        },
+        {
+          "turn": 12,
+          "attack": "Ghost Eye",
+          "pokemon": "Mimikyu"
+        },
+        {
+          "turn": 14,
+          "attack": "Ghost Eye",
+          "pokemon": "Mimikyu"
+        },
+        {
+          "turn": 16,
+          "attack": "Ghost Eye",
+          "pokemon": "Mimikyu"
+        },
+        {
+          "turn": 18,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 7,
+          "attack": "Max Geist",
+          "pokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 9,
+          "attack": "Max Geist",
+          "pokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 11,
+          "attack": "Max Geist",
+          "pokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 13,
+          "attack": "Max Geist",
+          "pokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 15,
+          "attack": "Max Geist",
+          "pokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 17,
+          "attack": "Max Geist",
+          "pokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 2,
+      "gearSelections": 2,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v24pg-r1-s4083546344-seat0",
+      "variant": "v24pg",
+      "rank": 1,
+      "archetype": "Shadow Rider Calyrex",
+      "seed": 4083546344,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "agent48-shadow-rider-engine",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": true,
+      "turns": 23,
+      "actions": 301,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        0,
+        3
+      ],
+      "fangFinishes": 3,
+      "firstFangFinishTurn": 15,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 2,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 1,
+      "piersUses": 1,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "b4763ece29e6deb1e643ba8d76e2388fa500b50c0417e76556a31f98af2ee613",
+      "opponentDeckHash": "de8b454ce520b9f6b8db9395c5bea4e8c09cd3958b8e78159f704ba5aec71311",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 11,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 15,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 21,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 23,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 10,
+          "attack": "Max Geist",
+          "pokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 12,
+          "attack": "Pale Moon-GX",
+          "pokemon": "Trevenant & Dusknoir-GX"
+        },
+        {
+          "turn": 20,
+          "attack": "Max Geist",
+          "pokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 1,
+      "incisorsUses": 0,
+      "gearPlays": 2,
+      "gearSelections": 2,
+      "pressurePath": 2,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v24pg-r1-s4083546344-seat1",
+      "variant": "v24pg",
+      "rank": 1,
+      "archetype": "Shadow Rider Calyrex",
+      "seed": 4083546344,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "agent48-shadow-rider-engine",
+      "finished": true,
+      "winnerRaw": 1,
+      "win": true,
+      "turns": 34,
+      "actions": 304,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        2,
+        0
+      ],
+      "fangFinishes": 2,
+      "firstFangFinishTurn": 10,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 2,
+      "economyPersistentFallbacks": 1,
+      "economyPasses": 1,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 0,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "b4763ece29e6deb1e643ba8d76e2388fa500b50c0417e76556a31f98af2ee613",
+      "opponentDeckHash": "de8b454ce520b9f6b8db9395c5bea4e8c09cd3958b8e78159f704ba5aec71311",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 2,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 4,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 8,
+          "attack": "Chase Up",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 10,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 12,
+          "attack": "Chase Up",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 14,
+          "attack": "Chase Up",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 16,
+          "attack": "Chase Up",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 18,
+          "attack": "Chase Up",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 20,
+          "attack": "Wild Tackle",
+          "pokemon": "Mightyena"
+        },
+        {
+          "turn": 28,
+          "attack": "Ghost Eye",
+          "pokemon": "Mimikyu"
+        },
+        {
+          "turn": 30,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 34,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 17,
+          "attack": "Pale Moon-GX",
+          "pokemon": "Trevenant & Dusknoir-GX"
+        },
+        {
+          "turn": 21,
+          "attack": "Max Geist",
+          "pokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 23,
+          "attack": "Max Geist",
+          "pokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 25,
+          "attack": "Max Geist",
+          "pokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 27,
+          "attack": "Max Geist",
+          "pokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 29,
+          "attack": "Max Geist",
+          "pokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 31,
+          "attack": "Max Geist",
+          "pokemon": "Shadow Rider Calyrex VMAX"
+        },
+        {
+          "turn": 33,
+          "attack": "Max Geist",
+          "pokemon": "Shadow Rider Calyrex VMAX"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 2,
+      "gearSelections": 1,
+      "pressurePath": 2,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v16rt-r3-s442040263-seat0",
+      "variant": "v16rt",
+      "rank": 3,
+      "archetype": "Snorlax Stall",
+      "seed": 442040263,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "agent48-source-stall",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": true,
+      "turns": 9,
+      "actions": 79,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        3,
+        6
+      ],
+      "fangFinishes": 2,
+      "firstFangFinishTurn": 7,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 1,
+      "piersUses": 1,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "070eaab13fa41a81edace3809266d7b8729af530bcd87fddf99db86494768c3c",
+      "opponentDeckHash": "72c61d594eee5ee1d593b738af627c3ab8f3a38d1a5f29695ff39c8c09c2264f",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 7,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 9,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v16rt-r3-s442040263-seat1",
+      "variant": "v16rt",
+      "rank": 3,
+      "archetype": "Snorlax Stall",
+      "seed": 442040263,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "agent48-source-stall",
+      "finished": true,
+      "winnerRaw": 1,
+      "win": true,
+      "turns": 8,
+      "actions": 82,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        6,
+        5
+      ],
+      "fangFinishes": 1,
+      "firstFangFinishTurn": 8,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 1,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "070eaab13fa41a81edace3809266d7b8729af530bcd87fddf99db86494768c3c",
+      "opponentDeckHash": "72c61d594eee5ee1d593b738af627c3ab8f3a38d1a5f29695ff39c8c09c2264f",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 2,
+          "attack": "Evolution",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 8,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v23g-r3-s442040263-seat0",
+      "variant": "v23g",
+      "rank": 3,
+      "archetype": "Snorlax Stall",
+      "seed": 442040263,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "agent48-source-stall",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": true,
+      "turns": 11,
+      "actions": 103,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        3,
+        6
+      ],
+      "fangFinishes": 2,
+      "firstFangFinishTurn": 7,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 1,
+      "piersUses": 1,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "dbb4a93fa7fd05485825238ab6da74151eb4bd9d5bb8864d86946711a5be23a2",
+      "opponentDeckHash": "72c61d594eee5ee1d593b738af627c3ab8f3a38d1a5f29695ff39c8c09c2264f",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 7,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 11,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v23g-r3-s442040263-seat1",
+      "variant": "v23g",
+      "rank": 3,
+      "archetype": "Snorlax Stall",
+      "seed": 442040263,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "agent48-source-stall",
+      "finished": true,
+      "winnerRaw": 1,
+      "win": true,
+      "turns": 4,
+      "actions": 50,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        6,
+        5
+      ],
+      "fangFinishes": 1,
+      "firstFangFinishTurn": 4,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 0,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "dbb4a93fa7fd05485825238ab6da74151eb4bd9d5bb8864d86946711a5be23a2",
+      "opponentDeckHash": "72c61d594eee5ee1d593b738af627c3ab8f3a38d1a5f29695ff39c8c09c2264f",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 2,
+          "attack": "Evolution",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 4,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 1,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v24pg-r3-s442040263-seat0",
+      "variant": "v24pg",
+      "rank": 3,
+      "archetype": "Snorlax Stall",
+      "seed": 442040263,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "agent48-source-stall",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": true,
+      "turns": 15,
+      "actions": 142,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        2,
+        6
+      ],
+      "fangFinishes": 3,
+      "firstFangFinishTurn": 9,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 0,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "b4763ece29e6deb1e643ba8d76e2388fa500b50c0417e76556a31f98af2ee613",
+      "opponentDeckHash": "72c61d594eee5ee1d593b738af627c3ab8f3a38d1a5f29695ff39c8c09c2264f",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 9,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 11,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 15,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 1,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v24pg-r3-s442040263-seat1",
+      "variant": "v24pg",
+      "rank": 3,
+      "archetype": "Snorlax Stall",
+      "seed": 442040263,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "agent48-source-stall",
+      "finished": true,
+      "winnerRaw": 1,
+      "win": true,
+      "turns": 16,
+      "actions": 102,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        6,
+        5
+      ],
+      "fangFinishes": 0,
+      "firstFangFinishTurn": null,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 0,
+      "chipKnockoutProposals": 1,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "b4763ece29e6deb1e643ba8d76e2388fa500b50c0417e76556a31f98af2ee613",
+      "opponentDeckHash": "72c61d594eee5ee1d593b738af627c3ab8f3a38d1a5f29695ff39c8c09c2264f",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 2,
+          "attack": "Evolution",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 4,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        }
+      ],
+      "opponentAttacks": [],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 1,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v16rt-r6-s2811815064-seat0",
+      "variant": "v16rt",
+      "rank": 6,
+      "archetype": "Iron Thorns",
+      "seed": 2811815064,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "agent48-thorns-v4",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": true,
+      "turns": 7,
+      "actions": 70,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        2,
+        6
+      ],
+      "fangFinishes": 2,
+      "firstFangFinishTurn": 3,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 1,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "070eaab13fa41a81edace3809266d7b8729af530bcd87fddf99db86494768c3c",
+      "opponentDeckHash": "b50e4cf27c449653cf9c61e4e830b7a3d61f9b1c7e42a7dfd2d781a1c6e6895a",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 3,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 7,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v16rt-r6-s2811815064-seat1",
+      "variant": "v16rt",
+      "rank": 6,
+      "archetype": "Iron Thorns",
+      "seed": 2811815064,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "agent48-thorns-v4",
+      "finished": true,
+      "winnerRaw": 1,
+      "win": true,
+      "turns": 30,
+      "actions": 222,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        5,
+        0
+      ],
+      "fangFinishes": 3,
+      "firstFangFinishTurn": 10,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 1,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 1,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "070eaab13fa41a81edace3809266d7b8729af530bcd87fddf99db86494768c3c",
+      "opponentDeckHash": "b50e4cf27c449653cf9c61e4e830b7a3d61f9b1c7e42a7dfd2d781a1c6e6895a",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 2,
+          "attack": "Evolution",
+          "pokemon": "Brute Bonnet"
+        },
+        {
+          "turn": 10,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 12,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 30,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 9,
+          "attack": "Volt Cyclone",
+          "pokemon": "Iron Thorns ex"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v23g-r6-s2811815064-seat0",
+      "variant": "v23g",
+      "rank": 6,
+      "archetype": "Iron Thorns",
+      "seed": 2811815064,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "agent48-thorns-v4",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": true,
+      "turns": 15,
+      "actions": 123,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        2,
+        6
+      ],
+      "fangFinishes": 2,
+      "firstFangFinishTurn": 13,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 1,
+      "piersUses": 1,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "dbb4a93fa7fd05485825238ab6da74151eb4bd9d5bb8864d86946711a5be23a2",
+      "opponentDeckHash": "b50e4cf27c449653cf9c61e4e830b7a3d61f9b1c7e42a7dfd2d781a1c6e6895a",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 13,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 15,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 1,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v23g-r6-s2811815064-seat1",
+      "variant": "v23g",
+      "rank": 6,
+      "archetype": "Iron Thorns",
+      "seed": 2811815064,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "agent48-thorns-v4",
+      "finished": true,
+      "winnerRaw": 1,
+      "win": true,
+      "turns": 58,
+      "actions": 369,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        5,
+        0
+      ],
+      "fangFinishes": 2,
+      "firstFangFinishTurn": 10,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 2,
+      "economyPasses": 8,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 1,
+      "piersUses": 1,
+      "chipKnockoutProposals": 1,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "dbb4a93fa7fd05485825238ab6da74151eb4bd9d5bb8864d86946711a5be23a2",
+      "opponentDeckHash": "b50e4cf27c449653cf9c61e4e830b7a3d61f9b1c7e42a7dfd2d781a1c6e6895a",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 2,
+          "attack": "Evolution",
+          "pokemon": "Brute Bonnet"
+        },
+        {
+          "turn": 10,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 12,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 34,
+          "attack": "Ghost Eye",
+          "pokemon": "Mimikyu"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 9,
+          "attack": "Volt Cyclone",
+          "pokemon": "Iron Thorns ex"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 3,
+      "gearSelections": 2,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v24pg-r6-s2811815064-seat0",
+      "variant": "v24pg",
+      "rank": 6,
+      "archetype": "Iron Thorns",
+      "seed": 2811815064,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "agent48-thorns-v4",
+      "finished": true,
+      "winnerRaw": 1,
+      "win": false,
+      "turns": 34,
+      "actions": 233,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        4,
+        0
+      ],
+      "fangFinishes": 1,
+      "firstFangFinishTurn": 17,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 3,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 1,
+      "piersUses": 1,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "b4763ece29e6deb1e643ba8d76e2388fa500b50c0417e76556a31f98af2ee613",
+      "opponentDeckHash": "b50e4cf27c449653cf9c61e4e830b7a3d61f9b1c7e42a7dfd2d781a1c6e6895a",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 17,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 24,
+          "attack": "Volt Cyclone",
+          "pokemon": "Iron Thorns ex"
+        },
+        {
+          "turn": 26,
+          "attack": "Volt Cyclone",
+          "pokemon": "Iron Thorns ex"
+        },
+        {
+          "turn": 28,
+          "attack": "Volt Cyclone",
+          "pokemon": "Iron Thorns ex"
+        },
+        {
+          "turn": 30,
+          "attack": "Volt Cyclone",
+          "pokemon": "Iron Thorns ex"
+        },
+        {
+          "turn": 32,
+          "attack": "Volt Cyclone",
+          "pokemon": "Iron Thorns ex"
+        },
+        {
+          "turn": 34,
+          "attack": "Volt Cyclone",
+          "pokemon": "Iron Thorns ex"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 1,
+      "gearSelections": 0,
+      "pressurePath": 2,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v24pg-r6-s2811815064-seat1",
+      "variant": "v24pg",
+      "rank": 6,
+      "archetype": "Iron Thorns",
+      "seed": 2811815064,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "agent48-thorns-v4",
+      "finished": true,
+      "winnerRaw": 1,
+      "win": true,
+      "turns": 30,
+      "actions": 228,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        6,
+        0
+      ],
+      "fangFinishes": 3,
+      "firstFangFinishTurn": 16,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 1,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "b4763ece29e6deb1e643ba8d76e2388fa500b50c0417e76556a31f98af2ee613",
+      "opponentDeckHash": "b50e4cf27c449653cf9c61e4e830b7a3d61f9b1c7e42a7dfd2d781a1c6e6895a",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 16,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 22,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 30,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 2,
+      "gearSelections": 2,
+      "pressurePath": 2,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v16rt-r10-s1855756994-seat0",
+      "variant": "v16rt",
+      "rank": 10,
+      "archetype": "Regidrago",
+      "seed": 1855756994,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "agent48-regidrago-v6",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": true,
+      "turns": 33,
+      "actions": 264,
+      "firstTurnSlot": 1,
+      "prizesRemaining": [
+        1,
+        5
+      ],
+      "fangFinishes": 3,
+      "firstFangFinishTurn": 10,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 2,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "070eaab13fa41a81edace3809266d7b8729af530bcd87fddf99db86494768c3c",
+      "opponentDeckHash": "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 8,
+          "attack": "Ghost Eye",
+          "pokemon": "Mimikyu"
+        },
+        {
+          "turn": 10,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 12,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 14,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 9,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 11,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 13,
+          "attack": "Itchy Pollen",
+          "pokemon": "Budew"
+        },
+        {
+          "turn": 15,
+          "attack": "Motivate",
+          "pokemon": "Squawkabilly ex"
+        },
+        {
+          "turn": 27,
+          "attack": "Motivate",
+          "pokemon": "Squawkabilly ex"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v16rt-r10-s1855756994-seat1",
+      "variant": "v16rt",
+      "rank": 10,
+      "archetype": "Regidrago",
+      "seed": 1855756994,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "agent48-regidrago-v6",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": false,
+      "turns": 10,
+      "actions": 104,
+      "firstTurnSlot": 1,
+      "prizesRemaining": [
+        1,
+        6
+      ],
+      "fangFinishes": 0,
+      "firstFangFinishTurn": null,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 0,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "070eaab13fa41a81edace3809266d7b8729af530bcd87fddf99db86494768c3c",
+      "opponentDeckHash": "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 5,
+          "attack": "Evolution",
+          "pokemon": "Alolan Rattata"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "attack": "Celestial Roar",
+          "pokemon": "Regidrago V"
+        },
+        {
+          "turn": 4,
+          "attack": "Dragon Laser",
+          "pokemon": "Regidrago V"
+        },
+        {
+          "turn": 6,
+          "attack": "Dragon Laser",
+          "pokemon": "Regidrago V"
+        },
+        {
+          "turn": 8,
+          "attack": "Dragon Laser",
+          "pokemon": "Regidrago V"
+        },
+        {
+          "turn": 10,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v23g-r10-s1855756994-seat0",
+      "variant": "v23g",
+      "rank": 10,
+      "archetype": "Regidrago",
+      "seed": 1855756994,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "agent48-regidrago-v6",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": true,
+      "turns": 24,
+      "actions": 248,
+      "firstTurnSlot": 1,
+      "prizesRemaining": [
+        0,
+        5
+      ],
+      "fangFinishes": 3,
+      "firstFangFinishTurn": 8,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 1,
+      "piersUses": 0,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "dbb4a93fa7fd05485825238ab6da74151eb4bd9d5bb8864d86946711a5be23a2",
+      "opponentDeckHash": "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 8,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 18,
+          "attack": "Ghost Eye",
+          "pokemon": "Mimikyu"
+        },
+        {
+          "turn": 20,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 24,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 9,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 11,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 13,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 15,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 17,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 19,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 23,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 1,
+      "gearSelections": 1,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v23g-r10-s1855756994-seat1",
+      "variant": "v23g",
+      "rank": 10,
+      "archetype": "Regidrago",
+      "seed": 1855756994,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "agent48-regidrago-v6",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": false,
+      "turns": 10,
+      "actions": 104,
+      "firstTurnSlot": 1,
+      "prizesRemaining": [
+        1,
+        6
+      ],
+      "fangFinishes": 0,
+      "firstFangFinishTurn": null,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 0,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "dbb4a93fa7fd05485825238ab6da74151eb4bd9d5bb8864d86946711a5be23a2",
+      "opponentDeckHash": "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 5,
+          "attack": "Evolution",
+          "pokemon": "Alolan Rattata"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "attack": "Celestial Roar",
+          "pokemon": "Regidrago V"
+        },
+        {
+          "turn": 4,
+          "attack": "Dragon Laser",
+          "pokemon": "Regidrago V"
+        },
+        {
+          "turn": 6,
+          "attack": "Dragon Laser",
+          "pokemon": "Regidrago V"
+        },
+        {
+          "turn": 8,
+          "attack": "Dragon Laser",
+          "pokemon": "Regidrago V"
+        },
+        {
+          "turn": 10,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v24pg-r10-s1855756994-seat0",
+      "variant": "v24pg",
+      "rank": 10,
+      "archetype": "Regidrago",
+      "seed": 1855756994,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "agent48-regidrago-v6",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": true,
+      "turns": 32,
+      "actions": 268,
+      "firstTurnSlot": 1,
+      "prizesRemaining": [
+        0,
+        3
+      ],
+      "fangFinishes": 2,
+      "firstFangFinishTurn": 8,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 1,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 1,
+      "piersUses": 0,
+      "chipKnockoutProposals": 1,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "b4763ece29e6deb1e643ba8d76e2388fa500b50c0417e76556a31f98af2ee613",
+      "opponentDeckHash": "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 6,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 8,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 16,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 32,
+          "attack": "Ghost Eye",
+          "pokemon": "Mimikyu"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 9,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 11,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 13,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 15,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 17,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 19,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 21,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 23,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 25,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 27,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 29,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 31,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 2,
+      "gearSelections": 2,
+      "pressurePath": 1,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v24pg-r10-s1855756994-seat1",
+      "variant": "v24pg",
+      "rank": 10,
+      "archetype": "Regidrago",
+      "seed": 1855756994,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "agent48-regidrago-v6",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": false,
+      "turns": 10,
+      "actions": 104,
+      "firstTurnSlot": 1,
+      "prizesRemaining": [
+        1,
+        6
+      ],
+      "fangFinishes": 0,
+      "firstFangFinishTurn": null,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 0,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "b4763ece29e6deb1e643ba8d76e2388fa500b50c0417e76556a31f98af2ee613",
+      "opponentDeckHash": "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 5,
+          "attack": "Evolution",
+          "pokemon": "Alolan Rattata"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "attack": "Celestial Roar",
+          "pokemon": "Regidrago V"
+        },
+        {
+          "turn": 4,
+          "attack": "Dragon Laser",
+          "pokemon": "Regidrago V"
+        },
+        {
+          "turn": 6,
+          "attack": "Dragon Laser",
+          "pokemon": "Regidrago V"
+        },
+        {
+          "turn": 8,
+          "attack": "Dragon Laser",
+          "pokemon": "Regidrago V"
+        },
+        {
+          "turn": 10,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v16rt-r13-s3771862990-seat0",
+      "variant": "v16rt",
+      "rank": 13,
+      "archetype": "Regidrago",
+      "seed": 3771862990,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "agent48-regidrago-v6",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": true,
+      "turns": 30,
+      "actions": 212,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        0,
+        4
+      ],
+      "fangFinishes": 2,
+      "firstFangFinishTurn": 5,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 1,
+      "economyPasses": 2,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 0,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "070eaab13fa41a81edace3809266d7b8729af530bcd87fddf99db86494768c3c",
+      "opponentDeckHash": "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 5,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 9,
+          "attack": "Chase Up",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 30,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "attack": "Celestial Roar",
+          "pokemon": "Regidrago V"
+        },
+        {
+          "turn": 28,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 29,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v16rt-r13-s3771862990-seat1",
+      "variant": "v16rt",
+      "rank": 13,
+      "archetype": "Regidrago",
+      "seed": 3771862990,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "agent48-regidrago-v6",
+      "finished": true,
+      "winnerRaw": 1,
+      "win": true,
+      "turns": 20,
+      "actions": 217,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        2,
+        1
+      ],
+      "fangFinishes": 3,
+      "firstFangFinishTurn": 11,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 1,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "070eaab13fa41a81edace3809266d7b8729af530bcd87fddf99db86494768c3c",
+      "opponentDeckHash": "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 2,
+          "attack": "Evolution",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 9,
+          "attack": "Sludge Bomb",
+          "pokemon": "Garbodor"
+        },
+        {
+          "turn": 11,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 13,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 15,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 4,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 6,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 8,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 10,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 12,
+          "attack": "Itchy Pollen",
+          "pokemon": "Budew"
+        },
+        {
+          "turn": 14,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 16,
+          "attack": "Celestial Roar",
+          "pokemon": "Regidrago V"
+        },
+        {
+          "turn": 18,
+          "attack": "Celestial Roar",
+          "pokemon": "Regidrago V"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v23g-r13-s3771862990-seat0",
+      "variant": "v23g",
+      "rank": 13,
+      "archetype": "Regidrago",
+      "seed": 3771862990,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "agent48-regidrago-v6",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": true,
+      "turns": 9,
+      "actions": 115,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        0,
+        6
+      ],
+      "fangFinishes": 3,
+      "firstFangFinishTurn": 5,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 0,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "dbb4a93fa7fd05485825238ab6da74151eb4bd9d5bb8864d86946711a5be23a2",
+      "opponentDeckHash": "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 5,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 7,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 9,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "attack": "Celestial Roar",
+          "pokemon": "Regidrago V"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v23g-r13-s3771862990-seat1",
+      "variant": "v23g",
+      "rank": 13,
+      "archetype": "Regidrago",
+      "seed": 3771862990,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "agent48-regidrago-v6",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": false,
+      "turns": 6,
+      "actions": 84,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        1,
+        6
+      ],
+      "fangFinishes": 0,
+      "firstFangFinishTurn": null,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 0,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "dbb4a93fa7fd05485825238ab6da74151eb4bd9d5bb8864d86946711a5be23a2",
+      "opponentDeckHash": "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 2,
+          "attack": "Evolution",
+          "pokemon": "Alolan Rattata"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 4,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 6,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v24pg-r13-s3771862990-seat0",
+      "variant": "v24pg",
+      "rank": 13,
+      "archetype": "Regidrago",
+      "seed": 3771862990,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "agent48-regidrago-v6",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": true,
+      "turns": 11,
+      "actions": 142,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        2,
+        5
+      ],
+      "fangFinishes": 2,
+      "firstFangFinishTurn": 9,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 0,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "b4763ece29e6deb1e643ba8d76e2388fa500b50c0417e76556a31f98af2ee613",
+      "opponentDeckHash": "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 7,
+          "attack": "Ghost Eye",
+          "pokemon": "Mimikyu"
+        },
+        {
+          "turn": 9,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 11,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 2,
+          "attack": "Celestial Roar",
+          "pokemon": "Regidrago V"
+        },
+        {
+          "turn": 10,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 1,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v24pg-r13-s3771862990-seat1",
+      "variant": "v24pg",
+      "rank": 13,
+      "archetype": "Regidrago",
+      "seed": 3771862990,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "agent48-regidrago-v6",
+      "finished": true,
+      "winnerRaw": 1,
+      "win": true,
+      "turns": 33,
+      "actions": 251,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        1,
+        6
+      ],
+      "fangFinishes": 0,
+      "firstFangFinishTurn": null,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 1,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 1,
+      "piersUses": 1,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "b4763ece29e6deb1e643ba8d76e2388fa500b50c0417e76556a31f98af2ee613",
+      "opponentDeckHash": "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 2,
+          "attack": "Evolution",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 4,
+          "attack": "Chase Up",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 14,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 5,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 7,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 9,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 13,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 15,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 17,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 19,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 21,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 23,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 25,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 27,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 29,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 31,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 1,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v16rt-r18-s2543281975-seat0",
+      "variant": "v16rt",
+      "rank": 18,
+      "archetype": "Regidrago",
+      "seed": 2543281975,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "agent48-regidrago-v6",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": true,
+      "turns": 14,
+      "actions": 192,
+      "firstTurnSlot": 1,
+      "prizesRemaining": [
+        0,
+        5
+      ],
+      "fangFinishes": 3,
+      "firstFangFinishTurn": 6,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 0,
+      "chipKnockoutProposals": 1,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "070eaab13fa41a81edace3809266d7b8729af530bcd87fddf99db86494768c3c",
+      "opponentDeckHash": "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 2,
+          "attack": "Evolution",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 4,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 6,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 8,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 14,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Itchy Pollen",
+          "pokemon": "Budew"
+        },
+        {
+          "turn": 5,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v16rt-r18-s2543281975-seat1",
+      "variant": "v16rt",
+      "rank": 18,
+      "archetype": "Regidrago",
+      "seed": 2543281975,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "agent48-regidrago-v6",
+      "finished": true,
+      "winnerRaw": 1,
+      "win": true,
+      "turns": 23,
+      "actions": 232,
+      "firstTurnSlot": 1,
+      "prizesRemaining": [
+        1,
+        0
+      ],
+      "fangFinishes": 3,
+      "firstFangFinishTurn": 5,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 1,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 0,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "070eaab13fa41a81edace3809266d7b8729af530bcd87fddf99db86494768c3c",
+      "opponentDeckHash": "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 5,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 15,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 23,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 4,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 14,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 18,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 20,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v23g-r18-s2543281975-seat0",
+      "variant": "v23g",
+      "rank": 18,
+      "archetype": "Regidrago",
+      "seed": 2543281975,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "agent48-regidrago-v6",
+      "finished": true,
+      "winnerRaw": 1,
+      "win": false,
+      "turns": 7,
+      "actions": 94,
+      "firstTurnSlot": 1,
+      "prizesRemaining": [
+        5,
+        2
+      ],
+      "fangFinishes": 0,
+      "firstFangFinishTurn": null,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 1,
+      "chipKnockoutProposals": 1,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "dbb4a93fa7fd05485825238ab6da74151eb4bd9d5bb8864d86946711a5be23a2",
+      "opponentDeckHash": "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 2,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 4,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Itchy Pollen",
+          "pokemon": "Budew"
+        },
+        {
+          "turn": 5,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 7,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 1,
+      "gearSelections": 1,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v23g-r18-s2543281975-seat1",
+      "variant": "v23g",
+      "rank": 18,
+      "archetype": "Regidrago",
+      "seed": 2543281975,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "agent48-regidrago-v6",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": false,
+      "turns": 16,
+      "actions": 162,
+      "firstTurnSlot": 1,
+      "prizesRemaining": [
+        0,
+        4
+      ],
+      "fangFinishes": 1,
+      "firstFangFinishTurn": 5,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 1,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 0,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "dbb4a93fa7fd05485825238ab6da74151eb4bd9d5bb8864d86946711a5be23a2",
+      "opponentDeckHash": "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 5,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 4,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 14,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 16,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 1,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v24pg-r18-s2543281975-seat0",
+      "variant": "v24pg",
+      "rank": 18,
+      "archetype": "Regidrago",
+      "seed": 2543281975,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "agent48-regidrago-v6",
+      "finished": true,
+      "winnerRaw": 1,
+      "win": false,
+      "turns": 7,
+      "actions": 101,
+      "firstTurnSlot": 1,
+      "prizesRemaining": [
+        5,
+        3
+      ],
+      "fangFinishes": 0,
+      "firstFangFinishTurn": null,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 1,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 1,
+      "piersUses": 0,
+      "chipKnockoutProposals": 1,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "b4763ece29e6deb1e643ba8d76e2388fa500b50c0417e76556a31f98af2ee613",
+      "opponentDeckHash": "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 2,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 4,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 3,
+          "attack": "Itchy Pollen",
+          "pokemon": "Budew"
+        },
+        {
+          "turn": 5,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 7,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 1,
+      "gearSelections": 1,
+      "pressurePath": 1,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v24pg-r18-s2543281975-seat1",
+      "variant": "v24pg",
+      "rank": 18,
+      "archetype": "Regidrago",
+      "seed": 2543281975,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "agent48-regidrago-v6",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": false,
+      "turns": 15,
+      "actions": 174,
+      "firstTurnSlot": 1,
+      "prizesRemaining": [
+        0,
+        4
+      ],
+      "fangFinishes": 1,
+      "firstFangFinishTurn": 7,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 1,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 1,
+      "piersUses": 1,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "b4763ece29e6deb1e643ba8d76e2388fa500b50c0417e76556a31f98af2ee613",
+      "opponentDeckHash": "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 7,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 4,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 12,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 13,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        },
+        {
+          "turn": 15,
+          "attack": "Apex Dragon",
+          "pokemon": "Regidrago VSTAR"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 1,
+      "gearSelections": 1,
+      "pressurePath": 1,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v16rt-r30-s3368386558-seat0",
+      "variant": "v16rt",
+      "rank": 30,
+      "archetype": "Lillie's Clefairy",
+      "seed": 3368386558,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "agent8-rank30-engine2",
+      "finished": true,
+      "winnerRaw": 1,
+      "win": false,
+      "turns": 20,
+      "actions": 150,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        6,
+        0
+      ],
+      "fangFinishes": 0,
+      "firstFangFinishTurn": null,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 0,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "070eaab13fa41a81edace3809266d7b8729af530bcd87fddf99db86494768c3c",
+      "opponentDeckHash": "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 11,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 13,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 15,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 10,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 12,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 14,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 16,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 18,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 20,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v16rt-r30-s3368386558-seat1",
+      "variant": "v16rt",
+      "rank": 30,
+      "archetype": "Lillie's Clefairy",
+      "seed": 3368386558,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "agent8-rank30-engine2",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": false,
+      "turns": 17,
+      "actions": 141,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        0,
+        6
+      ],
+      "fangFinishes": 0,
+      "firstFangFinishTurn": null,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 1,
+      "economyPersistentFallbacks": 1,
+      "economyPasses": 2,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 1,
+      "piersUses": 1,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "070eaab13fa41a81edace3809266d7b8729af530bcd87fddf99db86494768c3c",
+      "opponentDeckHash": "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 12,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 5,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 7,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 9,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 11,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 13,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 15,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 17,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v23g-r30-s3368386558-seat0",
+      "variant": "v23g",
+      "rank": 30,
+      "archetype": "Lillie's Clefairy",
+      "seed": 3368386558,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "agent8-rank30-engine2",
+      "finished": true,
+      "winnerRaw": 1,
+      "win": false,
+      "turns": 28,
+      "actions": 205,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        2,
+        0
+      ],
+      "fangFinishes": 2,
+      "firstFangFinishTurn": 15,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 1,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "dbb4a93fa7fd05485825238ab6da74151eb4bd9d5bb8864d86946711a5be23a2",
+      "opponentDeckHash": "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 11,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 13,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 15,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 23,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 10,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 12,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 14,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 24,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 26,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 28,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v23g-r30-s3368386558-seat1",
+      "variant": "v23g",
+      "rank": 30,
+      "archetype": "Lillie's Clefairy",
+      "seed": 3368386558,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "agent8-rank30-engine2",
+      "finished": true,
+      "winnerRaw": 1,
+      "win": true,
+      "turns": 10,
+      "actions": 121,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        5,
+        0
+      ],
+      "fangFinishes": 3,
+      "firstFangFinishTurn": 6,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 1,
+      "piersUses": 0,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "dbb4a93fa7fd05485825238ab6da74151eb4bd9d5bb8864d86946711a5be23a2",
+      "opponentDeckHash": "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 6,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 8,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 10,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 5,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v24pg-r30-s3368386558-seat0",
+      "variant": "v24pg",
+      "rank": 30,
+      "archetype": "Lillie's Clefairy",
+      "seed": 3368386558,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "agent8-rank30-engine2",
+      "finished": true,
+      "winnerRaw": 1,
+      "win": false,
+      "turns": 20,
+      "actions": 175,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        4,
+        0
+      ],
+      "fangFinishes": 1,
+      "firstFangFinishTurn": 7,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 1,
+      "piersUses": 0,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "b4763ece29e6deb1e643ba8d76e2388fa500b50c0417e76556a31f98af2ee613",
+      "opponentDeckHash": "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 7,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 11,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 13,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 10,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 12,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 14,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 16,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 18,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        },
+        {
+          "turn": 20,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 1,
+      "gearSelections": 1,
+      "pressurePath": 1,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v24pg-r30-s3368386558-seat1",
+      "variant": "v24pg",
+      "rank": 30,
+      "archetype": "Lillie's Clefairy",
+      "seed": 3368386558,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "agent8-rank30-engine2",
+      "finished": true,
+      "winnerRaw": 1,
+      "win": true,
+      "turns": 10,
+      "actions": 117,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        5,
+        0
+      ],
+      "fangFinishes": 3,
+      "firstFangFinishTurn": 6,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 1,
+      "piersUses": 0,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "b4763ece29e6deb1e643ba8d76e2388fa500b50c0417e76556a31f98af2ee613",
+      "opponentDeckHash": "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 6,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 8,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 10,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 5,
+          "attack": "Full Moon Rondo",
+          "pokemon": "Lillie's Clefairy ex"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 1,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v16rt-r31-s2401365374-seat0",
+      "variant": "v16rt",
+      "rank": 31,
+      "archetype": "Dusknoir Chimecho",
+      "seed": 2401365374,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "generic native (weak baseline)",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": true,
+      "turns": 16,
+      "actions": 135,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        0,
+        6
+      ],
+      "fangFinishes": 2,
+      "firstFangFinishTurn": 7,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 1,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 1,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 0,
+      "chipKnockoutProposals": 1,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "070eaab13fa41a81edace3809266d7b8729af530bcd87fddf99db86494768c3c",
+      "opponentDeckHash": "6a38420649c4ed689f3e5bf831d97f5990cecad18b294b353d3b62bae38ddd32",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 3,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 5,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 7,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 9,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 14,
+          "attack": "Poison Gas",
+          "pokemon": "Koffing"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v16rt-r31-s2401365374-seat1",
+      "variant": "v16rt",
+      "rank": 31,
+      "archetype": "Dusknoir Chimecho",
+      "seed": 2401365374,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "generic native (weak baseline)",
+      "finished": true,
+      "winnerRaw": 1,
+      "win": true,
+      "turns": 18,
+      "actions": 144,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        6,
+        0
+      ],
+      "fangFinishes": 3,
+      "firstFangFinishTurn": 14,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 2,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 1,
+      "piersUses": 0,
+      "chipKnockoutProposals": 1,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "070eaab13fa41a81edace3809266d7b8729af530bcd87fddf99db86494768c3c",
+      "opponentDeckHash": "6a38420649c4ed689f3e5bf831d97f5990cecad18b294b353d3b62bae38ddd32",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 2,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 4,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 6,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 8,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 10,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 12,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 14,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 16,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 18,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 0,
+      "gearSelections": 0,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v23g-r31-s2401365374-seat0",
+      "variant": "v23g",
+      "rank": 31,
+      "archetype": "Dusknoir Chimecho",
+      "seed": 2401365374,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "generic native (weak baseline)",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": true,
+      "turns": 25,
+      "actions": 174,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        0,
+        6
+      ],
+      "fangFinishes": 3,
+      "firstFangFinishTurn": 7,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 1,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 1,
+      "chipKnockoutProposals": 1,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "dbb4a93fa7fd05485825238ab6da74151eb4bd9d5bb8864d86946711a5be23a2",
+      "opponentDeckHash": "6a38420649c4ed689f3e5bf831d97f5990cecad18b294b353d3b62bae38ddd32",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 3,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 5,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 7,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 13,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 25,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 1,
+      "gearSelections": 1,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v23g-r31-s2401365374-seat1",
+      "variant": "v23g",
+      "rank": 31,
+      "archetype": "Dusknoir Chimecho",
+      "seed": 2401365374,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "generic native (weak baseline)",
+      "finished": true,
+      "winnerRaw": 1,
+      "win": true,
+      "turns": 24,
+      "actions": 187,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        6,
+        0
+      ],
+      "fangFinishes": 4,
+      "firstFangFinishTurn": 10,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 1,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "dbb4a93fa7fd05485825238ab6da74151eb4bd9d5bb8864d86946711a5be23a2",
+      "opponentDeckHash": "6a38420649c4ed689f3e5bf831d97f5990cecad18b294b353d3b62bae38ddd32",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 2,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 4,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 6,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 8,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 10,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 14,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 22,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 24,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 3,
+      "gearSelections": 3,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v24pg-r31-s2401365374-seat0",
+      "variant": "v24pg",
+      "rank": 31,
+      "archetype": "Dusknoir Chimecho",
+      "seed": 2401365374,
+      "baseSeed": 2738042991,
+      "seat": 0,
+      "opponentPolicy": "generic native (weak baseline)",
+      "finished": true,
+      "winnerRaw": 0,
+      "win": true,
+      "turns": 17,
+      "actions": 157,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        0,
+        6
+      ],
+      "fangFinishes": 4,
+      "firstFangFinishTurn": 3,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 1,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 0,
+      "piersUses": 1,
+      "chipKnockoutProposals": 0,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "b4763ece29e6deb1e643ba8d76e2388fa500b50c0417e76556a31f98af2ee613",
+      "opponentDeckHash": "6a38420649c4ed689f3e5bf831d97f5990cecad18b294b353d3b62bae38ddd32",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 3,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 5,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 7,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 17,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 2,
+      "gearSelections": 2,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    },
+    {
+      "label": "v24pg-r31-s2401365374-seat1",
+      "variant": "v24pg",
+      "rank": 31,
+      "archetype": "Dusknoir Chimecho",
+      "seed": 2401365374,
+      "baseSeed": 2738042991,
+      "seat": 1,
+      "opponentPolicy": "generic native (weak baseline)",
+      "finished": true,
+      "winnerRaw": 1,
+      "win": true,
+      "turns": 20,
+      "actions": 178,
+      "firstTurnSlot": 0,
+      "prizesRemaining": [
+        4,
+        0
+      ],
+      "fangFinishes": 3,
+      "firstFangFinishTurn": 4,
+      "primaryMissingObserved": false,
+      "avoidedUnpoisonedFuel": 0,
+      "cleanupAttacks": 0,
+      "splitFangAttacks": 0,
+      "openTargetGusts": 0,
+      "avoidedExpiringTM": 0,
+      "economyAttackFallbacks": 0,
+      "economyPersistentFallbacks": 0,
+      "economyPasses": 0,
+      "discardEnergyPromptFallbacks": 0,
+      "arvenUses": 1,
+      "piersUses": 0,
+      "chipKnockoutProposals": 1,
+      "mightyenaKoProposals": 0,
+      "candidateDeckHash": "b4763ece29e6deb1e643ba8d76e2388fa500b50c0417e76556a31f98af2ee613",
+      "opponentDeckHash": "6a38420649c4ed689f3e5bf831d97f5990cecad18b294b353d3b62bae38ddd32",
+      "transformations": 0,
+      "vesselUses": 0,
+      "attacks": [
+        {
+          "turn": 2,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 4,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 10,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 12,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 14,
+          "attack": "Gnaw",
+          "pokemon": "Alolan Rattata"
+        },
+        {
+          "turn": 16,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        },
+        {
+          "turn": 20,
+          "attack": "Super Fang",
+          "pokemon": "Alolan Raticate"
+        }
+      ],
+      "opponentAttacks": [
+        {
+          "turn": 5,
+          "attack": "Mind Ruler",
+          "pokemon": "Radiant Alakazam"
+        },
+        {
+          "turn": 7,
+          "attack": "Mind Ruler",
+          "pokemon": "Radiant Alakazam"
+        },
+        {
+          "turn": 9,
+          "attack": "Mind Ruler",
+          "pokemon": "Radiant Alakazam"
+        }
+      ],
+      "setupBoostPlays": 0,
+      "setupBoostSelections": [],
+      "setupParasolPlays": 0,
+      "shieldWallOpenings": 0,
+      "adaptiveUltraBalls": 0,
+      "earlyMachokeSelections": 0,
+      "incisorsUses": 0,
+      "gearPlays": 2,
+      "gearSelections": 2,
+      "pressurePath": 0,
+      "pressureMarnie": 0,
+      "pressurePathPreserved": 0,
+      "persistentPreloads": 0,
+      "persistentCompletions": 0,
+      "persistentRecycles": 0,
+      "fastSalvatorePlays": 0,
+      "fastSalvatoreSelections": 0,
+      "fastSecretBoxPlays": 0,
+      "fastEntryDraws": 0,
+      "fastLelePlays": 0,
+      "fullStateTraceCaptured": false,
+      "endReason": "engine-game-end"
+    }
+  ]
+}
