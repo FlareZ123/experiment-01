@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const {runPanel}=require('../2026-11/agent48-mew-relay-native-panel.cjs');
+const ranks=[10,13,14,18,21,32,29,30],rank=Number(process.argv[2]),seed=Number(process.argv[3]),seat=Number(process.argv[4]),arm=process.argv[5];
+if(!ranks.includes(rank)||![0,1].includes(seat)||!['lunarTrolley','lunarTrolleyGeneric','lunarPrime','leanGlasses'].includes(arm))throw Error('invalid cell');
+const tmp=fs.mkdtempSync(path.join(process.env.RUNNER_TEMP||os.tmpdir(),'lunar-'));
+const baseline=arm==='leanGlasses';
+const source={regidragoPilot:'v7',thornsPilot:'v4',...(rank===30?{rank30Tactics:'engine2'}:{})};
+try{
+ const z=runPanel({rank,seed,seat,arms:[arm],crossArchitecture:true,energyPromptRepair:true,maxActions:950,outDir:tmp,captureTrace:false,quiet:true,...source,...(baseline?{alignCandidateTo:'labLean',pressurePolicy:'v15',connectorV16:true,regidragoTempoV17:true,regidragoTempoV19:true,wallRecursionV18:true,wallEscapeV20:true,wallFirstV23:true,thinOpeningRescue:true,exitToolPriority:true,thinDenial:true,drawAccess:true,labPilot:true,wallResponse:true,rondoPassRescue:true,terminalGust:true,weaknessKit:'defended',strandedEngine:'combined'}:{})});
+ const q=z.outcomes[0],attacks=xs=>(xs||[]).map(x=>[x.turn,x.activePokemon,x.attack]);
+ const row={rank,seed,seat,arm,status:q.finished?(q.winnerRaw===seat?'win':q.winnerRaw===1-seat?'loss':'unknown'):'unresolved',turns:q.turns,actions:q.actions,firstTurnSlot:q.firstTurnSlot,candidateAttacks:attacks(q.candidateAttacks),opponentAttacks:attacks(q.opponentAttacks),lunarAudit:(q.lunarAudit||[]).reduce((a,x)=>(a[x.why]=(a[x.why]||0)+1,a),{}),researchSha:z.researchSha,twinleafGitlink:z.twinleafGitlink,error:q.error?String(q.error).slice(0,160):undefined};
+ console.log('LUNAR_RESULT '+JSON.stringify(row));fs.mkdirSync('public-lunar',{recursive:true});fs.writeFileSync('public-lunar/'+rank+'-'+seed+'-'+seat+'-'+arm+'.json',JSON.stringify(row,null,2)+'\n');
+}finally{fs.rmSync(tmp,{recursive:true,force:true});}
