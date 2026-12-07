@@ -1,0 +1,45 @@
+name: Agent48 MimeLab guarded policy conversion
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent48-mime-lab-guard.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - {rank: 17, seed: 3726081495, cohort: diagnostic-raichu}
+          - {rank: 4, seed: 1946946611, cohort: diagnostic-raichu}
+          - {rank: 17, seed: 1978363340, cohort: diagnostic-raichu}
+          - {rank: 27, seed: 2970550018, cohort: diagnostic-drago}
+          - {rank: 4, seed: 2549271891, cohort: fresh-guard-lab}
+          - {rank: 17, seed: 3281048357, cohort: fresh-guard-lab}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent48-bench-barrier.test.cjs tests/agent48-raichu-temple-break.test.cjs tests/raichu-prize-allocation-planner.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native crossed-seat fixed-list comparison
+        env:
+          RANK: ${{ matrix.rank }}
+          SEED: ${{ matrix.seed }}
+        run: node simulation/twinleaf/2026-12/agent48-mime-lab-guard.cjs "$RANK" "$SEED" "artifacts/bench-barrier"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench-barrier-${{ matrix.cohort }}-${{ matrix.rank }}-${{ matrix.seed }}
+          path: artifacts/bench-barrier/rows.json
+          retention-days: 30
