@@ -5,7 +5,7 @@ const {classifyTerminal}=require('../2026-11/agent48-crossed-native-panel.cjs');
 const [rank0,seed0,seat0,mode,outDir,armSet='labLean,catchPenny',defense='off']=process.argv.slice(2);
 const rank=Number(rank0),seed=Number(seed0),seat=Number(seat0);
 if(![4,17].includes(rank)||![0,1].includes(seat)||!Number.isSafeInteger(seed)||!['rules','tactical','setup','setup2','setup3'].includes(mode))throw Error('invalid source panel block');
-if(!['off','temple','cut','full'].includes(defense))throw Error('invalid defense');
+if(!['off','control','temple','cut','full'].includes(defense))throw Error('invalid defense');
 const rows=[];
 for(const arm of armSet.split(',')){
  if(!['labLean','catchPenny','espathraCompact','leanGlasses'].includes(arm))throw Error('invalid candidate arm');
@@ -13,7 +13,7 @@ for(const arm of armSet.split(',')){
  fs.mkdirSync(dir,{recursive:true});
  const run=runPanel({rank,seed,seat,arms:[arm],pressurePolicy:'v15',connectorV16:true,regidragoTempoV17:true,regidragoTempoV19:true,wallRecursionV18:true,wallEscapeV20:true,
  ...(arm!=='catchPenny'?{wallFirstV23:true,thinOpeningRescue:true,exitToolPriority:true,thinDenial:true,drawAccess:true,labPilot:true,wallResponse:true,rondoPassRescue:true,terminalGust:true,weaknessKit:'defended',strandedEngine:'combined'}:{}),
- raichuPilot:mode,raichuDefense:defense==='off'?false:defense,getLostPilot:defense==='cut'||defense==='full'?'control':false,crossArchitecture:true,energyPromptRepair:true,maxActions:950,outDir:dir,captureTrace:false,quiet:true});
+ raichuPilot:mode,raichuDefense:['off','control'].includes(defense)?false:defense,getLostPilot:defense==='off'?false:'control',crossArchitecture:true,energyPromptRepair:true,maxActions:950,outDir:dir,captureTrace:false,quiet:true});
  for(const r of run.outcomes){
  const file=path.join(dir,r.label+'.game.json'),game=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):null;
  rows.push({rank,seed,seat,mode,arm,defense,defenseAudit:r.raichuDefenseAudit,finished:r.finished,winner:r.winnerRaw,turns:r.turns,actions:r.actions,firstTurnSlot:r.firstTurnSlot,terminal:game?classifyTerminal(game):null,error:r.error??null,deckHashes:r.deckHashes,prizes:game?.prizesRemaining,
