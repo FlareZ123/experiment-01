@@ -1,0 +1,63 @@
+name: Agent45 historical Compact crossover
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent45-compact-crossover.yml']
+permissions:
+  contents: read
+jobs:
+  crossover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - stack: aExtension
+            pin: 50ddfab4cf7eca02376018e6b0570dac7cab0cb0
+            cases: '1:1 3:0 13:0 14:0'
+          - stack: aInitial
+            pin: 0500e9ba18cca08247cf5d6bd7ef270b0e98b213
+            cases: '32:1'
+          - stack: bLean
+            pin: a64166e98614c248d9495ce7050d03592366d68f
+            cases: '1:1 3:0 13:0 14:0 32:0 32:1'
+          - stack: bCompact
+            pin: 47bfa4387eb8ba22ca406f045bbcb342e0f792c4
+            cases: '1:1 3:0 13:0 14:0 32:0 32:1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.pin }}
+          path: historical
+          persist-credentials: false
+      - working-directory: historical
+        run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: historical/vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: historical/vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Run off-diagonal cells
+        env:
+          STACK: ${{ matrix.stack }}
+          CASES: ${{ matrix.cases }}
+        run: |
+          for pair in $CASES; do
+            rank=${pair%:*}; seat=${pair#*:}
+            node simulation/twinleaf/2026-12/agent45-compact-crossover.cjs historical "$STACK" "$rank" "$seat" "public-crossover/$STACK-$rank-$seat.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent45-crossover-${{ matrix.stack }}
+          path: public-crossover/*.json
+          if-no-files-found: warn
+          retention-days: 7
