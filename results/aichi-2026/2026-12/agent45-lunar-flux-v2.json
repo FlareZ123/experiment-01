@@ -1,0 +1,326 @@
+{
+  "rank": 0,
+  "player": "Agent 45",
+  "archetype": "Lunar acceleration Flux",
+  "category_counts": {
+    "Pokémon": 15,
+    "Trainer": 33,
+    "Energy": 12
+  },
+  "cards": [
+    {
+      "category": "Pokémon",
+      "count": 4,
+      "name": "Lunatone",
+      "printing": {
+        "set": "PGO",
+        "number": "34",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 4,
+      "name": "Solrock",
+      "printing": {
+        "set": "PGO",
+        "number": "39",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Lillie's Clefairy ex",
+      "printing": {
+        "set": "JTG",
+        "number": "56",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 2,
+      "name": "Mimikyu",
+      "printing": {
+        "set": "PAL",
+        "number": "97",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Latias ex",
+      "printing": {
+        "set": "SSP",
+        "number": "76",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Marshadow",
+      "printing": {
+        "set": "UNB",
+        "number": "81",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Pokémon",
+      "count": 1,
+      "name": "Tapu Lele-GX",
+      "printing": {
+        "set": "GRI",
+        "number": "60",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Energy",
+      "count": 12,
+      "name": "Psychic Energy",
+      "printing": {
+        "set": "CRE",
+        "number": "232",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 3,
+      "name": "Level Ball",
+      "printing": {
+        "set": "BST",
+        "number": "129",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 4,
+      "name": "Fog Crystal",
+      "printing": {
+        "set": "CRE",
+        "number": "140",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Battle Compressor",
+      "printing": {
+        "set": "PHF",
+        "number": "92",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Ultra Ball",
+      "printing": {
+        "set": "MEG",
+        "number": "131",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Nest Ball",
+      "printing": {
+        "set": "SVI",
+        "number": "181",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Rescue Carrier",
+      "printing": {
+        "set": "CRZ",
+        "number": "142",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Night Stretcher",
+      "printing": {
+        "set": "ASC",
+        "number": "196",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Hisuian Heavy Ball",
+      "printing": {
+        "set": "ASR",
+        "number": "146",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Prime Catcher",
+      "printing": {
+        "set": "TEF",
+        "number": "157",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Supereffective Glasses",
+      "printing": {
+        "set": "ASR",
+        "number": "152",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Dimension Valley",
+      "printing": {
+        "set": "PHF",
+        "number": "93",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Temple of Sinnoh",
+      "printing": {
+        "set": "ASR",
+        "number": "155",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Lillie's Determination",
+      "printing": {
+        "set": "MEG",
+        "number": "119",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 2,
+      "name": "Arven",
+      "printing": {
+        "set": "SVI",
+        "number": "166",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Iono",
+      "printing": {
+        "set": "PAL",
+        "number": "185",
+        "language": "en"
+      }
+    },
+    {
+      "category": "Trainer",
+      "count": 1,
+      "name": "Guzma",
+      "printing": {
+        "set": "BUS",
+        "number": "115",
+        "language": "en"
+      }
+    },
+    {
+      "name": "Wondrous Patch",
+      "count": 2,
+      "category": "Trainer",
+      "printing": {
+        "set": "PFL",
+        "number": "94",
+        "language": "en"
+      }
+    },
+    {
+      "name": "Float Stone",
+      "count": 1,
+      "category": "Trainer",
+      "printing": {
+        "set": "BKT",
+        "number": "137",
+        "language": "en"
+      }
+    },
+    {
+      "name": "Switch Cart",
+      "count": 1,
+      "category": "Trainer",
+      "printing": {
+        "set": "ASR",
+        "number": "154",
+        "language": "en"
+      }
+    },
+    {
+      "name": "Pokémon Ranger",
+      "count": 1,
+      "category": "Trainer",
+      "printing": {
+        "set": "STS",
+        "number": "104",
+        "language": "en"
+      }
+    },
+    {
+      "name": "Penny",
+      "count": 1,
+      "category": "Trainer",
+      "printing": {
+        "set": "SVI",
+        "number": "183",
+        "language": "en"
+      }
+    },
+    {
+      "name": "VS Seeker",
+      "count": 1,
+      "category": "Trainer",
+      "printing": {
+        "set": "PHF",
+        "number": "109",
+        "language": "en"
+      }
+    }
+  ],
+  "label": "agent45-lunar-flux-v2",
+  "researchStatus": "Experimental fixed English 60, not qualified",
+  "parents": [
+    "results/aichi-2026/2026-12/agent45-lunar-prime-v1.json"
+  ],
+  "deltas": {
+    "Radiant Greninja": 1,
+    "Nest Ball": 1,
+    "Battle Compressor": 1,
+    "Ultra Ball": 1,
+    "Sky Field": 1,
+    "Level Ball": 1,
+    "Brigette": 1
+  }
+}

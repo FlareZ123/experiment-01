@@ -1,8 +1,8 @@
 'use strict';
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {runPanel}=require('../2026-11/agent48-mew-relay-native-panel.cjs');
-const ranks=[10,13,14,18,21,32,29,30],rank=Number(process.argv[2]),seed=Number(process.argv[3]),seat=Number(process.argv[4]),arm=process.argv[5];
-if(!ranks.includes(rank)||![0,1].includes(seat)||!['lunarTrolley','lunarTrolleyGeneric','lunarPrime','leanGlasses'].includes(arm))throw Error('invalid cell');
+const ranks=[1,2,3,5,6,7,8,10,12,13,14,15,16,18,19,20,21,22,24,26,27,29,30,31,32],rank=Number(process.argv[2]),seed=Number(process.argv[3]),seat=Number(process.argv[4]),arm=process.argv[5];
+if(!ranks.includes(rank)||![0,1].includes(seat)||!['lunarTrolley','lunarTrolleyGeneric','lunarPrime','lunarPrimeV2','lunarFlux','leanGlasses'].includes(arm))throw Error('invalid cell');
 const tmp=fs.mkdtempSync(path.join(process.env.RUNNER_TEMP||os.tmpdir(),'lunar-'));
 const baseline=arm==='leanGlasses';
 const source={regidragoPilot:'v7',thornsPilot:'v4',...(rank===30?{rank30Tactics:'engine2'}:{})};

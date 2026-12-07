@@ -18,7 +18,7 @@ function priorities({board,hand=[],opponent=[],free,active='',stadium='',wantWal
  return result;
 }
 function damage(energy,{fairy=false,glasses=false,reduction=0}={}){return Math.max(0,(30+30*energy)*(fairy?(glasses?3:2):1)-reduction);}
-function installLunar(ai,seat,{trolley=true}={}){
+function installLunar(ai,seat,{trolley=true,v2=false}={}){
  const native=n=>require(path.resolve(__dirname,'../../../vendor/twinleaf/ptcg-server/output',n));
  const {PlayCardAction,PlayerType,SlotType}=native('game/store/actions/play-card-action');
  const {AttackAction,RetreatAction,UseAbilityAction}=native('game/store/actions/game-actions');
@@ -41,16 +41,17 @@ function installLunar(ai,seat,{trolley=true}={}){
  const free=(s,p)=>p.bench.findIndex((x,i)=>i<(stadium(s)==='Sky Field'?8:5)&&!occupied(x)&&arr(x).length===0);
  const spaces=(s,p)=>p.bench.filter((x,i)=>i<(stadium(s)==='Sky Field'?8:5)&&!occupied(x)&&arr(x).length===0).length;
  const valid=(s,a)=>{try{return !!a&&ai.isValidAction(s,a)}catch{return false;}};
- let turn=-1,pending=null,attempts=new Set();
+ let turn=-1,pending=null,attempts=new Set(),spentCards=new Set();
  const emit=(s,a,why)=>{if(valid(s,a)){audit.push({turn:s.turn,why});return a;}};
  const play=(s,p,n,why,t=boardTarget)=>{const c=held(p,n);return c&&emit(s,new PlayCardAction(id,arr(p.hand).indexOf(c),t),why);};
  const opp=(s,p)=>s.players.find(x=>x.id!==p.id);
  const isDragon=n=>/Regidrago|Dragapult|Dragonite|Goodra|Giratina VSTAR|Noivern|Kyurem|Salamence|Raging Bolt/.test(n);
  const isThorns=p=>board(p).includes('Iron Thorns ex');
- function plan(s,p){const o=opp(s,p);return priorities({board:board(p),hand:arr(p.hand).map(c=>c.name),opponent:board(o),free:spaces(s,p),active:name(p.active),stadium:stadium(s),wantWall:isThorns(o)});}
+ function plan(s,p){const o=opp(s,p),b=board(p),a=name(p.active),f=spaces(s,p);if(v2){const out=[],add=(n,max)=>{if(out.length<f&&count(b.concat(out),n)<max)out.push(n);};add(L,1);if(board(o).some(isDragon))add(C,1);add(S,1);if(a!==L&&abilityLive(s,p.active,p,o)&&!['Iron Thorns ex','Galarian Weezing','Klefki'].includes(name(o.active))&&stadium(s)!=='Silent Lab')add(T,1);add(S,2);add(S,3);add(L,2);if(stadium(s)==='Sky Field')add(S,4);return out;}return priorities({board:b,hand:arr(p.hand).map(c=>c.name),opponent:board(o),free:f,active:a,stadium:stadium(s),wantWall:isThorns(o)});}
  function abilityLive(s,x,p,o){
   const n=name(x),st=stadium(s);
   if(x.noAbilities||st==='Silent Lab')return false;
+  if(v2){if(st==='Path to the Peak'&&[C,T,G,LE].includes(n))return false;if(st==='Power Plant'&&n===LE)return false;if(name(o.active)==='Wobbuffet'&&[S,G].includes(n))return false;if(name(o.active)==='Empoleon V'&&[S,W,M].includes(n))return false;if(name(o.active)==='Iron Thorns ex'&&[C,T,G,LE].includes(n))return false;if(['Galarian Weezing','Klefki'].includes(name(o.active)))return false;if([...rows(p),...rows(o)].some(r=>pk(r.x)?.powers?.some(a=>a.name==='Garbotoxin'&&tools(r.x).length||a.name==='Power of Alchemy')))return false;return true;}
   if((n===C||n===T||n===G||n===LE)&&['Path to the Peak','Power Plant'].includes(st)&&n!==G)return false;
   if(n===G&&st==='Path to the Peak')return false;
   if(['Galarian Weezing','Klefki'].includes(name(o.active)))return false;
@@ -59,7 +60,7 @@ function installLunar(ai,seat,{trolley=true}={}){
   return true;
  }
  function bestMoon(s,p){return rows(p).filter(r=>name(r.x)===L).sort((a,b)=>(nE(b.x)*10+Number(b.active))-(nE(a.x)*10+Number(a.active)))[0];}
- function targetWanted(s,p){let ns=plan(s,p);return [...ns.filter(n=>!held(p,n)),...ns, ...(!held(p,E)&&manual(s,p)?[E]:[]),L,S,E,LE];}
+ function targetWanted(s,p){let ns=plan(s,p);return [...(v2&&bestMoon(s,p)&&manual(s,p)&&!held(p,E)?[E]:[]),...ns.filter(n=>!held(p,n)),...ns, ...(!held(p,E)&&manual(s,p)?[E]:[]),L,S,E,LE];}
  function discardScore(p,c){const n=c.name;if(n===E)return arr(p.hand).filter(x=>x.name===E).length>1?160:60;
   if(n==='Precious Trolley'&&!trolley)return 150;
   if([C,T,G,W,M,LE].includes(n)&&board(p).includes(n))return 100;
@@ -136,12 +137,12 @@ function installLunar(ai,seat,{trolley=true}={}){
   return 10+10*en;
  }
  function use(s,p,n,why,kind,t=boardTarget){
-  const key=why+':'+t.slot+':'+t.index;if(attempts.has(key))return;
-  const a=play(s,p,n,why,t);if(a){attempts.add(key);pending={kind};return a;}
+  const key=why+':'+t.slot+':'+t.index,c=held(p,n);if(v2?spentCards.has(c):attempts.has(key))return;
+  const a=play(s,p,n,why,t);if(a){attempts.add(key);spentCards.add(c);pending={kind};return a;}
  }
  ai.decodeNextAction=function(s){
   const p=s.players.find(x=>x.id===id),o=p&&opp(s,p);if(!p||!o)return old(s);
-  if(s.turn!==turn){turn=s.turn;pending=null;attempts=new Set();}
+  if(s.turn!==turn){turn=s.turn;pending=null;attempts=new Set();spentCards=new Set();}
   const q=s.prompts.find(x=>x.playerId===id&&x.result===undefined);
   if(q)return resolve(s,p,q)||old(s);
   if(s.prompts.some(x=>x.result===undefined)||s.phase!==GamePhase.PLAYER_TURN||s.players[s.activePlayer]?.id!==id)return old(s);
