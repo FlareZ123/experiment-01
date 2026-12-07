@@ -32,114 +32,11 @@ function planElectroRainDamage(state, player, prompt, codes) {
       !prompt.slots.includes(codes.activeSlot) ||
       !prompt.slots.includes(codes.benchSlot)) return null;
 
-  const opponent = state.players.find(row => row.id !== player.id);
-  if (!opponent) return null;
-
-  // Wave Veil and Bench Barrier can prevent attack damage to all
-  // opposing Benched Pokémon. Ability suppression is not modeled here,
-  // so conservatively exclude Bench targets while either is visible.
-  // Those Abilities do not protect the opponent's Active Pokémon.
-  let possibleBenchBarrier = false;
-  opponent.forEachPokemon(codes.opponentSide, (_slot, pokemon) => {
-    if ((pokemon.name === 'Manaphy' &&
-        pokemon.powers?.some(power => power.name === 'Wave Veil')) ||
-        (pokemon.name === 'Mr. Mime' &&
-        pokemon.powers?.some(power => power.name === 'Bench Barrier'))) {
-      possibleBenchBarrier = true;
-    }
-  });
-  const hasSight = player.active.tools.some(card =>
-    card.fullName === 'Telescopic Sight VIV');
-  const jammingTower = state.players.some(side =>
-    side.stadium.cards.some(card => card.name === 'Jamming Tower'));
-  // Tool Jammer on the opponent's Active disables our Active Sight. The
-  // pinned vendor Tool Jammer has no effective reducer, so this is a
-  // conservative paper-rule projection only, not an engine correction.
-  const activeToolJammer = opponent.active.tools.some(card =>
-    card.name === 'Tool Jammer');
-  const sightTargetTags = ['GX', 'V', 'VMAX', 'VSTAR', 'V-UNION'];
-  const blocked = prompt.options.blocked || [];
-  const entries = [];
-
-  opponent.forEachPokemon(codes.opponentSide, (slot, pokemon, target) => {
-    if (possibleBenchBarrier && target.slot === codes.benchSlot) return;
-    if (blocked.some(row => row.player === target.player &&
-        row.slot === target.slot && row.index === target.index)) return;
-    const limit = prompt.maxAllowedDamage.find(row =>
-      row.target.player === target.player &&
-      row.target.slot === target.slot &&
-      row.target.index === target.index);
-    if (!limit) return;
-    const cap = Math.floor(limit.damage / 30);
-    if (cap <= 0) return;
-
-    const maximumHp = slot.hp || pokemon.hp + (slot.hpBonus || 0);
-    const remaining = maximumHp - slot.damage;
-    if (remaining <= 0) return;
-    const bonus = hasSight && !jammingTower && !activeToolJammer &&
-      target.slot === codes.benchSlot &&
-      sightTargetTags.some(tag => (pokemon.tags || []).includes(tag)) ? 30 : 0;
-    // Regidrago can copy Hisuian Goodra VSTAR's Rolling Iron. Its 80-point
-    // reduction remains on the Active Pokémon during the opponent's reply.
-    // Treat positive target-side reduction as live unless verified otherwise;
-    // this may miss a KO if a source-specific filter actually excludes Raichu.
-    const reduction = Math.max(0, slot.damageReductionNextTurn || 0);
-    const beforeWeaknessReduction =
-      Math.max(0, slot.damageReductionBeforeWeaknessNextTurn || 0);
-    // Electro Rain explicitly ignores Weakness and Resistance, including
-    // on the opposing Active. Keep actual pre/post damage reductions.
-    const required = remaining + reduction + beforeWeaknessReduction - bonus;
-    entries.push({
-      target,
-      cap,
-      packetsForKO: Math.max(1, Math.ceil(required / 30)),
-      prizes: nominalKnockoutPrizes(pokemon, slot),
-      // Optional source-pilot tie break: deprive acceleration and already invested energy.
-      engineValue: (pokemon.name === 'Shadow Rider Calyrex VMAX' ? 100 : 0) +
-        10 * (slot.energies?.cards?.length || 0) +
-        (pokemon.name === 'Shadow Rider Calyrex V' ? 10 : 0)
-    });
-  });
-
-  if (entries.length === 0 || entries.length > 9) return null;
+  const entries = electroRainEntries(state, player, codes, prompt);
   const budget = prompt.damage / 30;
-  let best = null;
-  let bestScore = null;
-  const prizesLeft = player.getPrizeLeft();
-
-  // At most nine Active/Benched targets, so exhaustive subset search is cheap.
-  for (let mask = 1; mask < 2 ** entries.length; mask++) {
-    let units = 0;
-    let prizes = 0;
-    let knockouts = 0;
-    let engineValue = 0;
-    for (let i = 0; i < entries.length; i++) {
-      if ((mask & (1 << i)) === 0) continue;
-      units += entries[i].packetsForKO;
-      prizes += entries[i].prizes;
-      knockouts++;
-      engineValue += entries[i].engineValue;
-    }
-    if (units > budget || entries.some((entry, i) =>
-      (mask & (1 << i)) !== 0 && entry.packetsForKO > entry.cap)) continue;
-
-    const score = [
-      Number(prizesLeft > 0 && prizes >= prizesLeft),
-      prizes, ...(codes.enginePriority ? [engineValue] : []), knockouts, -units
-    ];
-    if (bestScore) {
-      let comparison = 0;
-      for (let i = 0; i < score.length; i++) {
-        if (score[i] === bestScore[i]) continue;
-        comparison = Math.sign(score[i] - bestScore[i]);
-        break;
-      }
-      if (comparison <= 0) continue;
-    }
-    best = mask;
-    bestScore = score;
-  }
-  if (best === null) return null;
+  const optimum = bestKnockouts(entries, budget, player.getPrizeLeft(), codes.enginePriority);
+  if (!optimum) return null;
+  const {mask: best} = optimum;
 
   const assigned = entries.map((entry, i) =>
     (best & (1 << i)) ? entry.packetsForKO : 0);
@@ -173,6 +70,117 @@ function planElectroRainDamage(state, player, prompt, codes) {
   const result = entries.flatMap((entry, i) =>
     assigned[i] > 0 ? [{target: entry.target, damage: assigned[i] * 30}] : []);
   return prompt.validate(result, state) ? result : null;
+}
+
+// Public-only target model. With no native prompt this is a forecast, not an action.
+function electroRainEntries(state, player, codes, prompt = null) {
+  const opponent = state.players.find(row => row.id !== player.id);
+  if (!opponent) return [];
+
+  // Wave Veil and Bench Barrier can prevent attack damage to all
+  // opposing Benched Pokémon. Ability suppression is not modeled here,
+  // so conservatively exclude Bench targets while either is visible.
+  // Those Abilities do not protect the opponent's Active Pokémon.
+  let possibleBenchBarrier = false;
+  opponent.forEachPokemon(codes.opponentSide, (_slot, pokemon) => {
+    if ((pokemon.name === 'Manaphy' &&
+        pokemon.powers?.some(power => power.name === 'Wave Veil')) ||
+        (pokemon.name === 'Mr. Mime' &&
+        pokemon.powers?.some(power => power.name === 'Bench Barrier'))) {
+      possibleBenchBarrier = true;
+    }
+  });
+  const hasSight = player.active.tools.some(card =>
+    card.fullName === 'Telescopic Sight VIV');
+  const jammingTower = state.players.some(side =>
+    side.stadium.cards.some(card => card.name === 'Jamming Tower'));
+  // Tool Jammer on the opponent's Active disables our Active Sight. The
+  // pinned vendor Tool Jammer has no effective reducer, so this is a
+  // conservative paper-rule projection only, not an engine correction.
+  const activeToolJammer = opponent.active.tools.some(card =>
+    card.name === 'Tool Jammer');
+  const sightTargetTags = ['GX', 'V', 'VMAX', 'VSTAR', 'V-UNION'];
+  const blocked = prompt?.options?.blocked || [];
+  const entries = [];
+
+  opponent.forEachPokemon(codes.opponentSide, (slot, pokemon, target) => {
+    if (possibleBenchBarrier && target.slot === codes.benchSlot) return;
+    if (blocked.some(row => row.player === target.player &&
+        row.slot === target.slot && row.index === target.index)) return;
+    const limit = prompt?.maxAllowedDamage.find(row =>
+      row.target.player === target.player &&
+      row.target.slot === target.slot &&
+      row.target.index === target.index);
+    if (prompt && !limit) return;
+    const cap = limit ? Math.floor(limit.damage / 30) : Infinity;
+    if (cap <= 0) return;
+
+    const maximumHp = slot.hp || pokemon.hp + (slot.hpBonus || 0);
+    const remaining = maximumHp - slot.damage;
+    if (remaining <= 0) return;
+    const bonus = hasSight && !jammingTower && !activeToolJammer &&
+      target.slot === codes.benchSlot &&
+      sightTargetTags.some(tag => (pokemon.tags || []).includes(tag)) ? 30 : 0;
+    // Regidrago can copy Hisuian Goodra VSTAR's Rolling Iron. Its 80-point
+    // reduction remains on the Active Pokémon during the opponent's reply.
+    // Treat positive target-side reduction as live unless verified otherwise;
+    // this may miss a KO if a source-specific filter actually excludes Raichu.
+    const reduction = Math.max(0, slot.damageReductionNextTurn || 0);
+    const beforeWeaknessReduction =
+      Math.max(0, slot.damageReductionBeforeWeaknessNextTurn || 0);
+    // Electro Rain explicitly ignores Weakness and Resistance, including
+    // on the opposing Active. Keep actual pre/post damage reductions.
+    const required = remaining + reduction + beforeWeaknessReduction - bonus;
+    entries.push({
+      target,
+      cap,
+      packetsForKO: Math.max(1, Math.ceil(required / 30)),
+      prizes: nominalKnockoutPrizes(pokemon, slot),
+      // Optional source-pilot tie break: deprive acceleration and already invested energy.
+      engineValue: (pokemon.name === 'Shadow Rider Calyrex VMAX' ? 100 : 0) +
+        10 * (slot.energies?.cards?.length || 0) +
+        (pokemon.name === 'Shadow Rider Calyrex V' ? 10 : 0)
+    });
+  });
+
+  return entries;
+}
+function bestKnockouts(entries, budget, prizesLeft, enginePriority = true) {
+  if (entries.length === 0 || entries.length > 9) return null;
+  let best = null, bestScore = null;
+  // At most nine Active/Benched targets, so exhaustive subset search is cheap.
+  for (let mask = 1; mask < 2 ** entries.length; mask++) {
+    let units = 0;
+    let prizes = 0;
+    let knockouts = 0;
+    let engineValue = 0;
+    for (let i = 0; i < entries.length; i++) {
+      if ((mask & (1 << i)) === 0) continue;
+      units += entries[i].packetsForKO;
+      prizes += entries[i].prizes;
+      knockouts++;
+      engineValue += entries[i].engineValue;
+    }
+    if (units > budget || entries.some((entry, i) =>
+      (mask & (1 << i)) !== 0 && entry.packetsForKO > entry.cap)) continue;
+
+    const score = [
+      Number(prizesLeft > 0 && prizes >= prizesLeft),
+      prizes, ...(enginePriority ? [engineValue] : []), knockouts, -units
+    ];
+    if (bestScore) {
+      let comparison = 0;
+      for (let i = 0; i < score.length; i++) {
+        if (score[i] === bestScore[i]) continue;
+        comparison = Math.sign(score[i] - bestScore[i]);
+        break;
+      }
+      if (comparison <= 0) continue;
+    }
+    best = mask;
+    bestScore = score;
+  }
+  return best === null ? null : {mask: best, score: bestScore};
 }
 
 /** @returns {Function} Scoped SimpleTacticsAi resolver constructor. */
@@ -218,6 +226,8 @@ function withRaichuPrizeAllocationPolicy(options) {
 
 module.exports = {
   planElectroRainDamage,
+  electroRainEntries,
+  bestKnockouts,
   raichuPrizeAllocationResolverClass,
   withRaichuPrizeAllocationPolicy
 };
