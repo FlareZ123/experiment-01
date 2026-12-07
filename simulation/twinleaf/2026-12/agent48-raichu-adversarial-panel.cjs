@@ -5,7 +5,7 @@ const {classifyTerminal}=require('../2026-11/agent48-crossed-native-panel.cjs');
 const [rank0,seed0,seat0,mode,outDir,armSet='labLean,catchPenny',defense='off']=process.argv.slice(2);
 const rank=Number(rank0),seed=Number(seed0),seat=Number(seat0);
 if(![4,17].includes(rank)||![0,1].includes(seat)||!Number.isSafeInteger(seed)||!['rules','tactical','setup','setup2','setup3','setup4','setup5'].includes(mode))throw Error('invalid source panel block');
-if(!['off','control','temple','cut','full'].includes(defense))throw Error('invalid defense');
+if(!['off','control','temple','cut','full','core','coreOnly'].includes(defense))throw Error('invalid defense');
 const rows=[];
 for(const arm of armSet.split(',')){
  if(!['labLean','catchPenny','espathraCompact','leanGlasses'].includes(arm))throw Error('invalid candidate arm');
