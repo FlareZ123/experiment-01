@@ -21,12 +21,12 @@ function chooseCore(cards,wanted,max,valid){
  while(out.length){if(valid(out))return out;out.pop();}
  return null;
 }
-function chooseCost(cards,n,board,funded,excluded,{turn=0,v2=false}={}){
+function chooseCost(cards,n,board,funded,excluded,{turn=0,v2=false,v4=false}={}){
  const remaining=cards.filter(c=>c!==excluded);
  const urgent=v2&&board.length===1&&turn<=2&&!remaining.some(c=>['pika','volt','ditto'].includes(role(c)));
  const score=c=>{
  const r=role(c);if(r&&remaining.filter(x=>role(x)===r).length<=1&&!board.some(x=>role(x)===r))return -100;
- if(energy(c))return v2?(c.name.startsWith('Unit Energy')?3:12):8;
+ if(energy(c))return v2?(c.name.startsWith('Unit Energy')?(v4?0:3):12):8;
  if(v2){if(c.name==='Battle VIP Pass'&&turn>2)return 30;if(['Secret Box','Forest Seal Stone','Hisuian Heavy Ball','Redeemable Ticket'].includes(c.name))return -20;if(['Carmine',"Professor's Research","Lillie's Determination"].includes(c.name)&&remaining.filter(x=>['Carmine',"Professor's Research","Lillie's Determination"].includes(x.name)).length===1)return -20;}
  if(c.name==='Battle Compressor')return -10;
  if(c.name==='Escape Rope'||c.name==='Rescue Stretcher'||c.name==='Rescue Carrier')return urgent?1:-5;
@@ -36,13 +36,13 @@ function chooseCost(cards,n,board,funded,excluded,{turn=0,v2=false}={}){
  function pick(i,selected){
  if(selected.length===n){
  if(!funded&&remaining.some(energy)&&!remaining.some(c=>energy(c)&&!selected.includes(c)))return null;
- if(v2&&!funded&&remaining.some(c=>c.name.startsWith('Unit Energy'))&&!remaining.some(c=>c.name.startsWith('Unit Energy')&&!selected.includes(c)))return null;
+ if(v2&&(!funded||v4)&&remaining.some(c=>c.name.startsWith('Unit Energy'))&&!remaining.some(c=>c.name.startsWith('Unit Energy')&&!selected.includes(c)))return null;
  for(const c of selected){const r=role(c);if(r&&!board.some(x=>role(x)===r)&&!remaining.some(x=>role(x)===r&&!selected.includes(x)))return null;}
  return selected;
  }
  for(let j=i;j<sorted.length;j++){if(score(sorted[j])<0)continue;const a=pick(j+1,[...selected,sorted[j]]);if(a)return a;}
  return null;
- }return pick(0,[]);
+ }return pick(0,[])||(v4?chooseCost(cards,n,board,funded,excluded,{turn,v2,v4:false}):null);
 }
 function chooseSecretBox(cards,wanted,turn,activeName,board,hand,valid){
  const item=turn<=2&&wanted.some(k=>k==='pika'||k==='volt')?['Battle VIP Pass','Quick Ball','Ultra Ball','Hisuian Heavy Ball','Trainers\' Mail','Battle Compressor']:wanted.some(k=>k==='rai'||k==='ele')?['Ultra Ball','Rescue Stretcher','Trainers\' Mail','Hisuian Heavy Ball','Battle Compressor']:['Battle Compressor','Rescue Stretcher','Rescue Carrier','Trainers\' Mail','Escape Rope'];
@@ -57,18 +57,18 @@ function chooseSecretBox(cards,wanted,turn,activeName,board,hand,valid){
   const a=visit(0,[]);if(a)return a;
  }return null;
 }
-function chooseOwnerPayment(prompt,hand,pending,board,funded,turn,v2){
+function chooseOwnerPayment(prompt,hand,pending,board,funded,turn,v2,v4=false){
  const pool=prompt.cards?.cards??[];
  if(!pending?.cost||!pool.every(c=>hand.includes(c)))return null;
  if(pending.cost.length===prompt.options.min&&pending.cost.every(c=>pool.includes(c)))return pending.cost;
- return chooseCost(pool,prompt.options.min,board,funded,null,{turn,v2});
+ return chooseCost(pool,prompt.options.min,board,funded,null,{turn,v2,v4});
 }
 function nativeOptions(mode,seat){
- if(!['rules','tactical','setup','setup2','setup3'].includes(mode))throw Error('invalid Raichu mode');
+ if(!['rules','tactical','setup','setup2','setup3','setup4'].includes(mode))throw Error('invalid Raichu mode');
  const base={electroRainDamageCorrection:true,electrodeGXEnergyCorrection:true};
  return mode==='rules'?base:{...base,electrodeGXPrizeTradePolicy:true,raichuSightToolPolicy:true,raichuPrizeAllocationPolicy:true,rank4RaichuCompressorSeat:seat,rank4RaichuRopePivotSeat:seat,rank4RaichuBombRecipientSeat:seat};
 }
-function installRaichuSetup(agent,seat,{v2=false,v3=false}={}){
+function installRaichuSetup(agent,seat,{v2=false,v3=false,v4=false}={}){
  const {PlayCardAction,PlayerType,SlotType}=require(path.join(root,'game/store/actions/play-card-action'));
  const {UseAbilityAction,RetreatAction}=require(path.join(root,'game/store/actions/game-actions'));
  const {ResolvePromptAction}=require(path.join(root,'game/store/actions/resolve-prompt-action'));
@@ -121,7 +121,7 @@ function installRaichuSetup(agent,seat,{v2=false,v3=false}={}){
    if(selection){const a=resolve(selection,'recover-core');if(a)return a;}
   }
   if(pending?.cost&&q.message===GameMessage.CHOOSE_CARD_TO_DISCARD&&(q.cards===p.hand||v2&&q.cards!==p.deck)){
-   const cost=v2?chooseOwnerPayment(q,hand,pending,board,funded,state.turn,v2):pending.cost;
+   const cost=v2?chooseOwnerPayment(q,hand,pending,board,funded,state.turn,v2,v4):pending.cost;
    if(cost){const a=resolve(cost,'core-search-cost');if(a)return a;}
   }
   if(Array.isArray(pending?.wanted)&&Number.isInteger(pending?.max)&&q.cards===p.deck&&(q.message===GameMessage.CHOOSE_CARD_TO_HAND||q.message===GameMessage.CHOOSE_CARD_TO_PUT_ONTO_BENCH)){
@@ -168,14 +168,14 @@ function installRaichuSetup(agent,seat,{v2=false,v3=false}={}){
  if(v2&&wanted.length){
  const c=hand.find(x=>x.name==='Secret Box');
  if(c&&!failed.has('Secret Box')){
- const cost=chooseCost(hand,3,board,funded,c,{turn:state.turn,v2});
+ const cost=chooseCost(hand,3,board,funded,c,{turn:state.turn,v2,v4});
  if(cost){const a=play(c,-1,'secret-box-core-bridge',{wanted});if(a){pending={secret:true,wanted,max:4,cost};failed.add('Secret Box');return a;}}
  }
  }
  for(const [name,n,max,eligible] of [['Battle VIP Pass',0,2,['pika','volt']],['Quick Ball',1,1,['pika','volt']],['Ultra Ball',2,1,['pika','volt','rai','ele']]]){
  const c=hand.find(x=>x.name===name),w=wanted.filter(x=>eligible.includes(x));
  if(!c||!w.length||failed.has(name)||(empty<0&&w.every(x=>['pika','volt'].includes(x))))continue;
- const cost=chooseCost(hand,n,board,funded,c,{turn:state.turn,v2});if(!cost)continue;
+ const cost=chooseCost(hand,n,board,funded,c,{turn:state.turn,v2,v4});if(!cost)continue;
  const a=play(c,-1,'core-search',{wanted:w});if(a){pending={wanted:w,max,cost};failed.add(name);return a;}
  }
  const ri=slots.findIndex(x=>role(x.getPokemonCard())==='rai'),pi=slots.findIndex(x=>role(x.getPokemonCard())==='pika');
