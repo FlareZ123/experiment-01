@@ -1,0 +1,5 @@
+# Moon V3 independent bounded route
+
+V2 actual one-connector T2 Moon settlement recovered one severe rank10 loss, but three/four-connector paths consumed too much setup and a repeated T4 Moon lost. V3 is a conservative test of the same Moon1 fixed 60, not a new list: at most one connector (Arven may supply Item and Tool), first legal attack window global T2/3, at most one declared Full Moon Star per game; core must be Clefairy or VMAX or V with VMAX held. V3 never uses Star Alchemy as part of the Moon route (cost4 > cap2.4). Continue generic play if route fails; no hidden data or rank/seed triggers. Allocation filters V without held VMAX to avoid funding a stranded host.
+
+Two diagnostic blocks (one previous rescue, one previous failure) and eight independently drawn fresh rank/seed blocks, both physical seats, same control and generic same-list arm, 60 native cells. Fresh primary outcome matched terminal wins and losses; activation, actual settlement, follow-up attack are mechanism evidence. Do not select from diagnostic improvements alone; any positive finding still developmental. Unchanged LabLean is incumbent, Moon unpromoted.

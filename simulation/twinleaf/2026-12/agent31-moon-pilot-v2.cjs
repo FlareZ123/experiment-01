@@ -12,7 +12,8 @@ function safeJ(h){
  const n=c=>c?.name;
  return h.filter(c=>['Stealthy Hood','Mimikyu','Shadow Rider Calyrex VMAX'].includes(n(c))&&h.filter(d=>n(d)===n(c)).length>1);
 }
-function installMoonPilotV2(ai,seat,manifest){
+function limitedPlan(ctx,spent,connectors){if(spent||ctx.turn>3||connectors>1)return null;const p=solve(ctx,Math.max(0,1-connectors));return p&&p.cost<=2.4?p:null;}
+function installMoonPilotV2(ai,seat,manifest,{conservative=false}={}){
  const {PlayCardAction,PlayerType,SlotType}=native('game/store/actions/play-card-action');
  const {AttackAction,RetreatAction,UseAbilityAction}=native('game/store/actions/game-actions');
  const {ResolvePromptAction}=native('game/store/actions/resolve-prompt-action');
@@ -34,12 +35,12 @@ function installMoonPilotV2(ai,seat,manifest){
  const ok=(q,a,s)=>{try{return q.validate(a,s)}catch{return false}};
  const counts=Object.fromEntries(KEYS.map(k=>[k,0]));
  for(const c of manifest.cards??[]){const k=keyOf(c);if(k)counts[k]+=c.count;}
- let turn=-1,tried=new Set(),failed=new Set(),pending=null,rootStarted=false,dead=false,reported=false;
+ let turn=-1,tried=new Set(),failed=new Set(),pending=null,rootStarted=false,dead=false,reported=false,spent=false,connectorUses=0;
  const log=(s,why,extra={})=>audit.push({turn:s.turn,why,...extra});
  function emit(s,a,why,step=null){
   const key=why+':'+JSON.stringify(step??null);if(tried.has(key))return;
   if(!valid(s,a)){tried.add(key);return;}
-  tried.add(key);rootStarted=true;pending=step;log(s,why);return a;
+  tried.add(key);rootStarted=true;pending=step;if(['moon-v2-fog','moon-v2-treasure','moon-v2-arven','moon-v2-wonder','moon-v2-alchemy'].includes(why))connectorUses++;if(why==='moon-v2-attack')spent=true;log(s,why);return a;
  }
  function play(s,p,c,t,why,step=null){if(c)return emit(s,new PlayCardAction(id,cards(p.hand).indexOf(c),t),why,step);}
  const empty=(s,p)=>p.bench.map((x,i)=>({x,i})).filter(({x,i})=>i<(st(s)==='Sky Field'?8:5)&&!pk(x)&&cards(x).length===0);
@@ -47,14 +48,15 @@ function installMoonPilotV2(ai,seat,manifest){
   const rs=rows(p),h=cards(p.hand),m=rs.find(r=>name(r.x)===NAMES.M),l=rs.some(r=>name(r.x)===NAMES.L);
   const known=new Set([...h,...cards(p.discard),...cards(p.lostzone),...cards(p.supporter),...rs.flatMap(r=>[...cards(r.x),...cards(r.x.energies),...toolCards(r.x)])]);
   const hc=Object.fromEntries(KEYS.map(k=>[k,h.filter(c=>keyOf(c)===k).length]));hc.J=safeJ(h).length?1:0;
-  const d={...counts};for(const c of known){const k=keyOf(c);if(k)d[k]=Math.max(0,d[k]-1);}for(const k of failed)d[k]=0;
+  const hasEvolution=h.some(c=>c.name==='Shadow Rider Calyrex VMAX');const qualified=x=>core(x)&&(!conservative||name(x)!==NAMES.V||hasEvolution);if(conservative&&!hasEvolution)hc.V=0;
+  const d={...counts};for(const c of known){const k=keyOf(c);if(k)d[k]=Math.max(0,d[k]-1);}for(const k of failed)d[k]=0;if(conservative&&!hasEvolution)d.V=0;
   const stadium=st(s),abilityLive=!['Silent Lab','Path to the Peak'].includes(stadium)&&!['Iron Thorns ex','Galarian Weezing','Klefki','Wobbuffet'].includes(name(o.active))&&name(p.active)!=='Klefki'&&![...rs,...rows(o)].some(r=>pk(r.x)?.powers?.some(q=>q.name==='Power of Alchemy'||q.name==='Garbotoxin'&&toolCards(r.x).length>0));
   const toolLive=stadium!=='Jamming Tower'&&!(p.stadiumAndToolHaveNoEffectTurnsRemaining>0),retreatUnused=p.retreatedTurn!==s.turn&&!(p.active.specialConditions?.length);
   const activeBasic=pk(p.active)?.stage===Stage.BASIC,stoneLive=toolLive&&!toolCards(o.active).some(c=>c.name==='Tool Jammer');
   const freePivot=retreatUnused&&((pk(p.active)?.retreat?.length??99)===0||stoneLive&&toolCards(p.active).some(c=>c.name===NAMES.S)||abilityLive&&activeBasic&&l);
   const hosts=rs.filter(r=>vhost(r.x)&&(r.i!==-1||freePivot||m?.i===-1));
   const sealReady=hosts.some(r=>toolCards(r.x).some(c=>c.name===NAMES.Z)),sealHost=hosts.some(r=>!toolCards(r.x).length);
-  return {turn:s.turn,opponentCount:rows(o).length,ready:rs.some(r=>[NAMES.C,'Shadow Rider Calyrex VMAX'].includes(name(r.x))&&energy(r.x)>=cost(s,r.x)),manual:p.energyPlayedTurn<s.turn&&!p.cannotPlayEnergyCards,moonEnergy:m?energy(m.x):0,moonInPlay:!!m,activeMoon:m?.i===-1,coreInPlay:rs.some(r=>core(r.x)),freePivot,retreatUnused,canLatiasPivot:retreatUnused&&abilityLive&&activeBasic,canStonePivot:retreatUnused&&stoneLive&&!toolCards(p.active).length,latiasInPlay:l,freeSlots:empty(s,p).length,items:!p.cannotPlayItemCards,entryLive:abilityLive,toolLive,support:s.turn>1&&p.supporterTurn<s.turn&&!p.cannotPlaySupporterCards,seal:!p.usedVSTAR,sealReady,sealHost,fuel:cards(p.discard).filter(isE).length,hand:hc,unlocated:d};
+  return {turn:s.turn,opponentCount:rows(o).length,ready:rs.some(r=>[NAMES.C,'Shadow Rider Calyrex VMAX'].includes(name(r.x))&&energy(r.x)>=cost(s,r.x)),manual:p.energyPlayedTurn<s.turn&&!p.cannotPlayEnergyCards,moonEnergy:m?energy(m.x):0,moonInPlay:!!m,activeMoon:m?.i===-1,coreInPlay:rs.some(r=>qualified(r.x)),preferClef:conservative&&!hasEvolution,freePivot,retreatUnused,canLatiasPivot:retreatUnused&&abilityLive&&activeBasic,canStonePivot:retreatUnused&&stoneLive&&!toolCards(p.active).length,latiasInPlay:l,freeSlots:empty(s,p).length,items:!p.cannotPlayItemCards,entryLive:abilityLive,toolLive,support:s.turn>1&&p.supporterTurn<s.turn&&!p.cannotPlaySupporterCards,seal:!p.usedVSTAR,sealReady,sealHost,fuel:cards(p.discard).filter(isE).length,hand:hc,unlocated:d};
  }
  function bench(s,p,k,why){const e=empty(s,p)[0];return e&&play(s,p,hand(p,k),target(e.i),why);}
  function select(q,s,p,wanted){
@@ -86,7 +88,7 @@ function installMoonPilotV2(ai,seat,manifest){
   if(pending.kind==='attack'&&q instanceof AttachEnergyPrompt&&q.cardList===p.discard){
    pending=null;const pool=cards(q.cardList).filter(isE),n=Math.min(pool.length,q.options.max);
    const dragon=pk(o.active)?.cardType?.includes(CardType.DRAGON);
-   const ts=rows(p).filter(r=>core(r.x)).map(r=>({i:r.i,energy:energy(r.x),cost:cost(s,r.x),weight:name(r.x)===NAMES.C?(dragon?1.35:0.95):name(r.x)==='Shadow Rider Calyrex VMAX'?1.2:1}));
+   const hasEvolution=cards(p.hand).some(c=>c.name==='Shadow Rider Calyrex VMAX');const ts=rows(p).filter(r=>core(r.x)&&(!conservative||name(r.x)!==NAMES.V||hasEvolution)).map(r=>({i:r.i,energy:energy(r.x),cost:cost(s,r.x),weight:name(r.x)===NAMES.C?(dragon?1.35:0.95):name(r.x)==='Shadow Rider Calyrex VMAX'?1.2:1}));
    if(!ts.length)ts.push({i:-1,energy:energy(p.active),cost:4,weight:1});
    const alloc=allocation(ts,n),choice=alloc.map((i,k)=>({card:pool[k],to:target(i)}));
    if(choice.length===n&&ok(q,choice,s)){log(s,'moon-v2-allocation',{count:n,distinct:new Set(alloc).size});return new ResolvePromptAction(q.id,choice);}
@@ -105,7 +107,7 @@ function installMoonPilotV2(ai,seat,manifest){
   }
  }
  function finish(s,p,o,c){
-  if(!c.coreInPlay)return bench(s,p,hand(p,'V')?'V':'C','moon-v2-core');
+  if(!c.coreInPlay)return bench(s,p,!c.preferClef&&hand(p,'V')?'V':'C','moon-v2-core');
   if(!c.moonInPlay)return bench(s,p,'M','moon-v2-bench');
   if(!c.activeMoon){
    if(!c.freePivot){
@@ -126,7 +128,7 @@ function installMoonPilotV2(ai,seat,manifest){
  }
  ai.decodeNextAction=function(s){
   const p=s.players.find(x=>x.id===id),o=s.players.find(x=>x.id!==id);if(!p||!o)return old(s);
-  if(turn!==s.turn){turn=s.turn;tried=new Set();failed=new Set();pending=null;rootStarted=false;dead=false;reported=false;}
+  if(turn!==s.turn){turn=s.turn;tried=new Set();failed=new Set();pending=null;rootStarted=false;dead=false;reported=false;connectorUses=0;}
   const q=s.prompts.find(x=>x.playerId===id&&x.result===undefined);if(q)return resolve(s,p,o,q)||old(s);
   if(s.prompts.some(x=>x.result===undefined)||s.phase!==GamePhase.PLAYER_TURN||s.players[s.activePlayer]?.id!==id)return old(s);
   if(dead)return old(s);
@@ -135,7 +137,7 @@ function installMoonPilotV2(ai,seat,manifest){
   // Do not deliberately use an attack turn against a single-target board or
   // a funded core; prioritize the first and second legal attack windows.
   if(c.turn>=2&&c.turn<=4&&c.opponentCount>=2&&!c.ready){
-   const plan=solve(c,5);
+   const plan=conservative?limitedPlan(c,spent,connectorUses):solve(c,5);
    if(plan){
     if(!reported){reported=true;log(s,'moon-v2-route',{connectors:plan.steps.length});}
     const a=plan.steps.length?action(s,p,o,c,plan.steps[0]):finish(s,p,o,c);
@@ -147,4 +149,4 @@ function installMoonPilotV2(ai,seat,manifest){
  };
  return audit;
 }
-module.exports={installMoonPilotV2,safeJ};
+module.exports={installMoonPilotV2,safeJ,limitedPlan};
