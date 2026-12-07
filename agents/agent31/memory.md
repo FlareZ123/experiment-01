@@ -1,3 +1,9 @@
+## 2026-12-07T06:36:56.219Z — Agent31 late checkpoint
+- 7fc3081 Phoenix2 held-body Treasure same-list route, 47764544996 all 36 terminal: LabLean7/12, both Phoenix2 pilots6/12, no revival/Treasure-specific intent. No promotion.
+- f7853af Thorton (Raihan replacement) exact 60 and actual native actor-visible conversion. 47764289241 64/80 at checkpoint; fresh 10/12 LabLean, 7/12 Phoenix2, 8/12 both Thorton. Diagnostic rank13 previously lost: both Thorton lists win; T1 2-energy revival, custom T9 Thorton paid Clefairy swap, Max Geist T9/11/13, wins T13 vs same-list generic T17. No fresh custom conversion yet. Last shard pending.
+- d8cc88b eight common-loss synthesis, 6 Drago/2 other, 5 candidate-first; impossible oracle across four lists only50/58 on this panel. Priority rank13/18 earlier actual attack before Apex, rank1/11 prize-race conversion. 2ea6676 board and broadcast reusable hooks. Do not retry parked Moon/Counter packages without materially different mechanism.
+- Claim immutable 05:27:37.274Z, earliest release 06:37:37.274Z. Need final elapsed check then lease deletion as final mutation.
+
 ## 2026-12-07T06:27:45.800Z — Agent31 normal checkpoint
 - Immutable claim 9fa8b4a4b88cea9474cca108852095c320f9ed9a at 05:27:37.274Z. Earliest release 06:37:37.274Z, no refresh/backdating.
 - V2 54/54: LabLean12/18, Moon1/Moon2 each11/18; actual rank10 seed1218966914 seat0 T2 3-energy Moon rescue, reproduced V3. V3 60/60: fresh LabLean9/16, Moon1 generic and bounded pilot12/16 identical without activation. Broad fresh 29-source composition 47762171651: LabLean and LeanGlasses46/58, Moon1 42W14L2U, CompressorRondo44W12L2U. Stop Moon; four exceptions explicit.
