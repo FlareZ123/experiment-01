@@ -1,4 +1,4 @@
-name: Agent48 original Raichu Electrode adversarial panel v2
+name: Agent48 original Raichu Electrode adversarial panel v3
 on:
   workflow_dispatch:
   push:
@@ -35,7 +35,7 @@ jobs:
           RANK: ${{ matrix.rank }}
           SEED: ${{ matrix.seed }}
         run: |
-          for mode in setup setup2; do
+          for mode in setup2 setup3; do
             for seat in 0 1; do
               node simulation/twinleaf/2026-12/agent48-raichu-adversarial-panel.cjs "$RANK" "$SEED" "$seat" "$mode" "artifacts/raichu/$RANK-$SEED/$mode/seat-$seat" "labLean,catchPenny,espathraCompact,leanGlasses"
             done
@@ -47,6 +47,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: raichu-v2-readout-${{ matrix.cohort }}-${{ matrix.rank }}-${{ matrix.seed }}
+          name: raichu-v3-readout-${{ matrix.cohort }}-${{ matrix.rank }}-${{ matrix.seed }}
           path: raichu-readout.json
           retention-days: 30
