@@ -1,0 +1,51 @@
+name: Agent48 MimeLab three fixed-list tradeoff
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent48-bench-barrier-lab-tradeoff.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - {rank: 3, seed: 3688601194, cohort: diagnostic-stall}
+          - {rank: 17, seed: 3726081495, cohort: diagnostic-raichu}
+          - {rank: 10, seed: 794815041, cohort: diagnostic-drago}
+          - {rank: 18, seed: 555464649, cohort: diagnostic-drago}
+          - {rank: 3, seed: 3121916631, cohort: fresh-stall}
+          - {rank: 7, seed: 2393461120, cohort: fresh-stall}
+          - {rank: 6, seed: 1326738075, cohort: fresh-thorns}
+          - {rank: 29, seed: 2644459980, cohort: fresh-thorns}
+          - {rank: 4, seed: 1515091141, cohort: fresh-raichu}
+          - {rank: 17, seed: 3948331161, cohort: fresh-raichu}
+          - {rank: 10, seed: 1925086189, cohort: fresh-drago}
+          - {rank: 20, seed: 2310653168, cohort: fresh-drago}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - run: node --test tests/agent48-bench-barrier.test.cjs tests/agent48-raichu-temple-break.test.cjs tests/raichu-prize-allocation-planner.test.cjs
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native crossed-seat fixed-list comparison
+        env:
+          RANK: ${{ matrix.rank }}
+          SEED: ${{ matrix.seed }}
+        run: node simulation/twinleaf/2026-12/agent48-bench-barrier-lab-tradeoff.cjs "$RANK" "$SEED" "artifacts/bench-barrier"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench-barrier-${{ matrix.cohort }}-${{ matrix.rank }}-${{ matrix.seed }}
+          path: artifacts/bench-barrier/rows.json
+          retention-days: 30
