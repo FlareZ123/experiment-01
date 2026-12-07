@@ -1,0 +1,55 @@
+name: Agent31 Full Moon Star V2 explicit route replay
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/agent31-moon-v2.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - group: 1
+            blocks: '10:1057979033 10:1218966914'
+          - group: 2
+            blocks: '10:1231340873 10:1933700865'
+          - group: 3
+            blocks: '18:1527752863 29:2018265179'
+          - group: 4
+            blocks: '30:1021291124 31:1174772327'
+          - group: 5
+            blocks: '32:1604686376'
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+          cache: npm
+          cache-dependency-path: vendor/twinleaf/ptcg-server/package-lock.json
+      - working-directory: vendor/twinleaf/ptcg-server
+        run: npm ci --no-audit --no-fund && npm run compile
+      - name: Native rules and pure policy gate
+        run: node --test tests/agent31-moon.test.cjs tests/agent31-moon.native.test.cjs tests/agent31-moon-route-v2.test.cjs
+      - name: Run matched cells
+        env:
+          MOON_V2: '1'
+        run: |
+          status=0
+          for block in ${{ matrix.blocks }}; do
+            node simulation/twinleaf/2026-12/agent31-moon-panel.cjs "${block%:*}" "${block#*:}" || status=1
+          done
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent31-moon-v2-${{ matrix.group }}
+          path: artifacts/moon/*/*/summary.json
+          if-no-files-found: warn
+          retention-days: 7

@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const {buildOptions:baselineOptions}=require('./agent31-source-shock-cross-architecture.cjs');
-const ARMS=['labLean','moon1Generic','moon1Pilot','moon2Generic','moon2Pilot'];
+const ARMS=process.env.MOON_V2==='1'?['labLean','moon1V2','moon2V2']:['labLean','moon1Generic','moon1Pilot','moon2Generic','moon2Pilot'];
 const MATRIX=[{"rank":10,"seed":1057979033,"diagnostic":true},{"rank":10,"seed":1231340873,"diagnostic":true},{"rank":10,"seed":1218966914},{"rank":10,"seed":1933700865},{"rank":18,"seed":1527752863},{"rank":30,"seed":1021291124},{"rank":29,"seed":2018265179},{"rank":31,"seed":1174772327},{"rank":32,"seed":1604686376}];
 function buildOptions(rank,seed,seat,arm,outDir){
  if(!MATRIX.some(x=>x.rank===rank&&x.seed===seed)||![0,1].includes(seat)||!ARMS.includes(arm))throw Error('unregistered cell');
@@ -17,7 +17,7 @@ function main(){
  if(!block)throw Error('unregistered block');
  const dir=path.join(process.argv[4]??'artifacts/moon',String(rank),String(seed));fs.mkdirSync(dir,{recursive:true});
  const {runPanel}=require('../2026-11/agent48-mew-relay-native-panel.cjs'),rows=[];
- const save=()=>fs.writeFileSync(path.join(dir,'summary.json'),JSON.stringify({schema:'agent31-moon-v1',workflowRunId:process.env.GITHUB_RUN_ID??null,dispatchedCommit:process.env.GITHUB_SHA??null,expected:10,rows},null,2)+'\n');
+ const save=()=>fs.writeFileSync(path.join(dir,'summary.json'),JSON.stringify({schema:process.env.MOON_V2==='1'?'agent31-moon-v2':'agent31-moon-v1',workflowRunId:process.env.GITHUB_RUN_ID??null,dispatchedCommit:process.env.GITHUB_SHA??null,expected:ARMS.length*2,rows},null,2)+'\n');
  save();
  for(const seat of [0,1])for(const arm of ARMS){
   let row;const tmp=path.join(dir,'private-ephemeral',String(seat),arm);
