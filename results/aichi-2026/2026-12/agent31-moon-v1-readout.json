@@ -1,0 +1,995 @@
+{
+  "schema": "agent31-moon-v1-log-readout",
+  "run_id": 47757837380,
+  "commit": "9ec9e8cf52b30d8fb8ce48842e765a57dda4fb9c",
+  "basis": "allowlisted JSON result lines from completed CI jobs; full per-cell summary artifacts remain linked to the workflow",
+  "diagnosticSeeds": [
+    1057979033,
+    1231340873
+  ],
+  "stats": {
+    "labLean": {
+      "total": 18,
+      "win": 12,
+      "fresh": 14,
+      "freshWin": 10,
+      "settlements": 0,
+      "interventions": 0,
+      "vsBaseline": {
+        "wins": 0,
+        "losses": 0,
+        "same": 18
+      }
+    },
+    "moon1Generic": {
+      "total": 18,
+      "win": 10,
+      "fresh": 14,
+      "freshWin": 9,
+      "settlements": 0,
+      "interventions": 0,
+      "vsBaseline": {
+        "wins": 1,
+        "losses": 3,
+        "same": 14
+      }
+    },
+    "moon1Pilot": {
+      "total": 18,
+      "win": 9,
+      "fresh": 14,
+      "freshWin": 8,
+      "settlements": 1,
+      "interventions": 4,
+      "vsBaseline": {
+        "wins": 0,
+        "losses": 3,
+        "same": 15
+      }
+    },
+    "moon2Generic": {
+      "total": 18,
+      "win": 10,
+      "fresh": 14,
+      "freshWin": 9,
+      "settlements": 0,
+      "interventions": 0,
+      "vsBaseline": {
+        "wins": 1,
+        "losses": 3,
+        "same": 14
+      }
+    },
+    "moon2Pilot": {
+      "total": 18,
+      "win": 10,
+      "fresh": 14,
+      "freshWin": 9,
+      "settlements": 1,
+      "interventions": 4,
+      "vsBaseline": {
+        "wins": 1,
+        "losses": 3,
+        "same": 14
+      }
+    }
+  },
+  "rows": [
+    {
+      "rank": 10,
+      "seed": 1057979033,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "turns": 11,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1057979033,
+      "seat": 0,
+      "arm": "moon1Generic",
+      "status": "win",
+      "turns": 11,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1057979033,
+      "seat": 0,
+      "arm": "moon1Pilot",
+      "status": "win",
+      "turns": 11,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1057979033,
+      "seat": 0,
+      "arm": "moon2Generic",
+      "status": "win",
+      "turns": 11,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1057979033,
+      "seat": 0,
+      "arm": "moon2Pilot",
+      "status": "win",
+      "turns": 11,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1057979033,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "loss",
+      "turns": 16,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1057979033,
+      "seat": 1,
+      "arm": "moon1Generic",
+      "status": "loss",
+      "turns": 16,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1057979033,
+      "seat": 1,
+      "arm": "moon1Pilot",
+      "status": "loss",
+      "turns": 16,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1057979033,
+      "seat": 1,
+      "arm": "moon2Generic",
+      "status": "loss",
+      "turns": 16,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1057979033,
+      "seat": 1,
+      "arm": "moon2Pilot",
+      "status": "loss",
+      "turns": 16,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1218966914,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "turns": 11,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1218966914,
+      "seat": 0,
+      "arm": "moon1Generic",
+      "status": "loss",
+      "turns": 13,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1218966914,
+      "seat": 0,
+      "arm": "moon1Pilot",
+      "status": "loss",
+      "turns": 13,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1218966914,
+      "seat": 0,
+      "arm": "moon2Generic",
+      "status": "loss",
+      "turns": 13,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1218966914,
+      "seat": 0,
+      "arm": "moon2Pilot",
+      "status": "loss",
+      "turns": 13,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1218966914,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "turns": 14,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1218966914,
+      "seat": 1,
+      "arm": "moon1Generic",
+      "status": "loss",
+      "turns": 11,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1218966914,
+      "seat": 1,
+      "arm": "moon1Pilot",
+      "status": "loss",
+      "turns": 11,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1218966914,
+      "seat": 1,
+      "arm": "moon2Generic",
+      "status": "loss",
+      "turns": 11,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1218966914,
+      "seat": 1,
+      "arm": "moon2Pilot",
+      "status": "loss",
+      "turns": 11,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 32,
+      "seed": 1604686376,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "turns": 11,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 32,
+      "seed": 1604686376,
+      "seat": 0,
+      "arm": "moon1Generic",
+      "status": "win",
+      "turns": 11,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 32,
+      "seed": 1604686376,
+      "seat": 0,
+      "arm": "moon1Pilot",
+      "status": "loss",
+      "turns": 10,
+      "moonSettled": [
+        {
+          "turn": 6,
+          "opponentCount": 3,
+          "requested": 2,
+          "settled": 2,
+          "distinct": 2
+        }
+      ],
+      "interventions": 4
+    },
+    {
+      "rank": 32,
+      "seed": 1604686376,
+      "seat": 0,
+      "arm": "moon2Generic",
+      "status": "loss",
+      "turns": 12,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 32,
+      "seed": 1604686376,
+      "seat": 0,
+      "arm": "moon2Pilot",
+      "status": "loss",
+      "turns": 10,
+      "moonSettled": [
+        {
+          "turn": 6,
+          "opponentCount": 3,
+          "requested": 2,
+          "settled": 2,
+          "distinct": 2
+        }
+      ],
+      "interventions": 4
+    },
+    {
+      "rank": 32,
+      "seed": 1604686376,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "turns": 9,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 32,
+      "seed": 1604686376,
+      "seat": 1,
+      "arm": "moon1Generic",
+      "status": "win",
+      "turns": 9,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 32,
+      "seed": 1604686376,
+      "seat": 1,
+      "arm": "moon1Pilot",
+      "status": "win",
+      "turns": 9,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 32,
+      "seed": 1604686376,
+      "seat": 1,
+      "arm": "moon2Generic",
+      "status": "win",
+      "turns": 9,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 32,
+      "seed": 1604686376,
+      "seat": 1,
+      "arm": "moon2Pilot",
+      "status": "win",
+      "turns": 9,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 30,
+      "seed": 1021291124,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "turns": 11,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 30,
+      "seed": 1021291124,
+      "seat": 0,
+      "arm": "moon1Generic",
+      "status": "win",
+      "turns": 9,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 30,
+      "seed": 1021291124,
+      "seat": 0,
+      "arm": "moon1Pilot",
+      "status": "win",
+      "turns": 9,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 30,
+      "seed": 1021291124,
+      "seat": 0,
+      "arm": "moon2Generic",
+      "status": "win",
+      "turns": 9,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 30,
+      "seed": 1021291124,
+      "seat": 0,
+      "arm": "moon2Pilot",
+      "status": "win",
+      "turns": 9,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 30,
+      "seed": 1021291124,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "turns": 10,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 30,
+      "seed": 1021291124,
+      "seat": 1,
+      "arm": "moon1Generic",
+      "status": "win",
+      "turns": 10,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 30,
+      "seed": 1021291124,
+      "seat": 1,
+      "arm": "moon1Pilot",
+      "status": "win",
+      "turns": 10,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 30,
+      "seed": 1021291124,
+      "seat": 1,
+      "arm": "moon2Generic",
+      "status": "loss",
+      "turns": 13,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 30,
+      "seed": 1021291124,
+      "seat": 1,
+      "arm": "moon2Pilot",
+      "status": "loss",
+      "turns": 13,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 31,
+      "seed": 1174772327,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "turns": 14,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 31,
+      "seed": 1174772327,
+      "seat": 0,
+      "arm": "moon1Generic",
+      "status": "win",
+      "turns": 14,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 31,
+      "seed": 1174772327,
+      "seat": 0,
+      "arm": "moon1Pilot",
+      "status": "win",
+      "turns": 14,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 31,
+      "seed": 1174772327,
+      "seat": 0,
+      "arm": "moon2Generic",
+      "status": "win",
+      "turns": 14,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 31,
+      "seed": 1174772327,
+      "seat": 0,
+      "arm": "moon2Pilot",
+      "status": "win",
+      "turns": 14,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 31,
+      "seed": 1174772327,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "turns": 19,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 31,
+      "seed": 1174772327,
+      "seat": 1,
+      "arm": "moon1Generic",
+      "status": "win",
+      "turns": 17,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 31,
+      "seed": 1174772327,
+      "seat": 1,
+      "arm": "moon1Pilot",
+      "status": "win",
+      "turns": 17,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 31,
+      "seed": 1174772327,
+      "seat": 1,
+      "arm": "moon2Generic",
+      "status": "win",
+      "turns": 23,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 31,
+      "seed": 1174772327,
+      "seat": 1,
+      "arm": "moon2Pilot",
+      "status": "win",
+      "turns": 23,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1231340873,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "turns": 13,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1231340873,
+      "seat": 0,
+      "arm": "moon1Generic",
+      "status": "loss",
+      "turns": 16,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1231340873,
+      "seat": 0,
+      "arm": "moon1Pilot",
+      "status": "loss",
+      "turns": 16,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1231340873,
+      "seat": 0,
+      "arm": "moon2Generic",
+      "status": "loss",
+      "turns": 16,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1231340873,
+      "seat": 0,
+      "arm": "moon2Pilot",
+      "status": "loss",
+      "turns": 16,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1231340873,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "loss",
+      "turns": 5,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1231340873,
+      "seat": 1,
+      "arm": "moon1Generic",
+      "status": "loss",
+      "turns": 5,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1231340873,
+      "seat": 1,
+      "arm": "moon1Pilot",
+      "status": "loss",
+      "turns": 5,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1231340873,
+      "seat": 1,
+      "arm": "moon2Generic",
+      "status": "loss",
+      "turns": 5,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1231340873,
+      "seat": 1,
+      "arm": "moon2Pilot",
+      "status": "loss",
+      "turns": 5,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1933700865,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "turns": 9,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1933700865,
+      "seat": 0,
+      "arm": "moon1Generic",
+      "status": "win",
+      "turns": 13,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1933700865,
+      "seat": 0,
+      "arm": "moon1Pilot",
+      "status": "win",
+      "turns": 13,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1933700865,
+      "seat": 0,
+      "arm": "moon2Generic",
+      "status": "win",
+      "turns": 13,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1933700865,
+      "seat": 0,
+      "arm": "moon2Pilot",
+      "status": "win",
+      "turns": 13,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1933700865,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "turns": 25,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1933700865,
+      "seat": 1,
+      "arm": "moon1Generic",
+      "status": "loss",
+      "turns": 20,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1933700865,
+      "seat": 1,
+      "arm": "moon1Pilot",
+      "status": "loss",
+      "turns": 20,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1933700865,
+      "seat": 1,
+      "arm": "moon2Generic",
+      "status": "win",
+      "turns": 21,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 10,
+      "seed": 1933700865,
+      "seat": 1,
+      "arm": "moon2Pilot",
+      "status": "win",
+      "turns": 21,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 18,
+      "seed": 1527752863,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "loss",
+      "turns": 13,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 18,
+      "seed": 1527752863,
+      "seat": 0,
+      "arm": "moon1Generic",
+      "status": "loss",
+      "turns": 9,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 18,
+      "seed": 1527752863,
+      "seat": 0,
+      "arm": "moon1Pilot",
+      "status": "loss",
+      "turns": 9,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 18,
+      "seed": 1527752863,
+      "seat": 0,
+      "arm": "moon2Generic",
+      "status": "loss",
+      "turns": 9,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 18,
+      "seed": 1527752863,
+      "seat": 0,
+      "arm": "moon2Pilot",
+      "status": "loss",
+      "turns": 9,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 18,
+      "seed": 1527752863,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "win",
+      "turns": 13,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 18,
+      "seed": 1527752863,
+      "seat": 1,
+      "arm": "moon1Generic",
+      "status": "win",
+      "turns": 15,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 18,
+      "seed": 1527752863,
+      "seat": 1,
+      "arm": "moon1Pilot",
+      "status": "win",
+      "turns": 15,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 18,
+      "seed": 1527752863,
+      "seat": 1,
+      "arm": "moon2Generic",
+      "status": "win",
+      "turns": 15,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 18,
+      "seed": 1527752863,
+      "seat": 1,
+      "arm": "moon2Pilot",
+      "status": "win",
+      "turns": 15,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 29,
+      "seed": 2018265179,
+      "seat": 0,
+      "arm": "labLean",
+      "status": "win",
+      "turns": 62,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 29,
+      "seed": 2018265179,
+      "seat": 0,
+      "arm": "moon1Generic",
+      "status": "win",
+      "turns": 68,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 29,
+      "seed": 2018265179,
+      "seat": 0,
+      "arm": "moon1Pilot",
+      "status": "win",
+      "turns": 68,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 29,
+      "seed": 2018265179,
+      "seat": 0,
+      "arm": "moon2Generic",
+      "status": "win",
+      "turns": 68,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 29,
+      "seed": 2018265179,
+      "seat": 0,
+      "arm": "moon2Pilot",
+      "status": "win",
+      "turns": 68,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 29,
+      "seed": 2018265179,
+      "seat": 1,
+      "arm": "labLean",
+      "status": "loss",
+      "turns": 25,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 29,
+      "seed": 2018265179,
+      "seat": 1,
+      "arm": "moon1Generic",
+      "status": "loss",
+      "turns": 39,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 29,
+      "seed": 2018265179,
+      "seat": 1,
+      "arm": "moon1Pilot",
+      "status": "loss",
+      "turns": 39,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 29,
+      "seed": 2018265179,
+      "seat": 1,
+      "arm": "moon2Generic",
+      "status": "win",
+      "turns": 73,
+      "moonSettled": [],
+      "interventions": 0
+    },
+    {
+      "rank": 29,
+      "seed": 2018265179,
+      "seat": 1,
+      "arm": "moon2Pilot",
+      "status": "win",
+      "turns": 73,
+      "moonSettled": [],
+      "interventions": 0
+    }
+  ]
+}
