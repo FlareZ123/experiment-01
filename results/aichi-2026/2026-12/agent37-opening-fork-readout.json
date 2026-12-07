@@ -1,0 +1,2381 @@
+{
+  "schema": "agent37-opening-native-fork-v1",
+  "workflowRunId": "47751410286",
+  "workflowSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+  "summary": {
+    "diagnostic": {
+      "expected": 8,
+      "returned": 8,
+      "scanMatched": 8,
+      "controlWins": 4,
+      "controlLosses": 4,
+      "controlUnresolved": 0,
+      "categories": {
+        "core": {
+          "opportunities": 1,
+          "attempted": 1,
+          "matchedSettledTerminal": 1,
+          "gains": 0,
+          "regressions": 0,
+          "same": 1,
+          "unresolvedOrUnmatched": 0
+        },
+        "search": {
+          "opportunities": 0,
+          "attempted": 0,
+          "matchedSettledTerminal": 0,
+          "gains": 0,
+          "regressions": 0,
+          "same": 0,
+          "unresolvedOrUnmatched": 0
+        },
+        "draw": {
+          "opportunities": 1,
+          "attempted": 1,
+          "matchedSettledTerminal": 1,
+          "gains": 0,
+          "regressions": 0,
+          "same": 1,
+          "unresolvedOrUnmatched": 0
+        },
+        "door": {
+          "opportunities": 1,
+          "attempted": 1,
+          "matchedSettledTerminal": 1,
+          "gains": 0,
+          "regressions": 0,
+          "same": 1,
+          "unresolvedOrUnmatched": 0
+        },
+        "fund": {
+          "opportunities": 4,
+          "attempted": 4,
+          "matchedSettledTerminal": 4,
+          "gains": 0,
+          "regressions": 0,
+          "same": 4,
+          "unresolvedOrUnmatched": 0
+        },
+        "pivot": {
+          "opportunities": 0,
+          "attempted": 0,
+          "matchedSettledTerminal": 0,
+          "gains": 0,
+          "regressions": 0,
+          "same": 0,
+          "unresolvedOrUnmatched": 0
+        },
+        "wall": {
+          "opportunities": 1,
+          "attempted": 1,
+          "matchedSettledTerminal": 1,
+          "gains": 1,
+          "regressions": 0,
+          "same": 0,
+          "unresolvedOrUnmatched": 0
+        }
+      }
+    },
+    "fresh": {
+      "expected": 16,
+      "returned": 16,
+      "scanMatched": 16,
+      "controlWins": 10,
+      "controlLosses": 6,
+      "controlUnresolved": 0,
+      "categories": {
+        "core": {
+          "opportunities": 7,
+          "attempted": 7,
+          "matchedSettledTerminal": 7,
+          "gains": 0,
+          "regressions": 0,
+          "same": 7,
+          "unresolvedOrUnmatched": 0
+        },
+        "search": {
+          "opportunities": 0,
+          "attempted": 0,
+          "matchedSettledTerminal": 0,
+          "gains": 0,
+          "regressions": 0,
+          "same": 0,
+          "unresolvedOrUnmatched": 0
+        },
+        "draw": {
+          "opportunities": 5,
+          "attempted": 5,
+          "matchedSettledTerminal": 5,
+          "gains": 0,
+          "regressions": 1,
+          "same": 4,
+          "unresolvedOrUnmatched": 0
+        },
+        "door": {
+          "opportunities": 0,
+          "attempted": 0,
+          "matchedSettledTerminal": 0,
+          "gains": 0,
+          "regressions": 0,
+          "same": 0,
+          "unresolvedOrUnmatched": 0
+        },
+        "fund": {
+          "opportunities": 12,
+          "attempted": 12,
+          "matchedSettledTerminal": 12,
+          "gains": 1,
+          "regressions": 1,
+          "same": 10,
+          "unresolvedOrUnmatched": 0
+        },
+        "pivot": {
+          "opportunities": 1,
+          "attempted": 1,
+          "matchedSettledTerminal": 1,
+          "gains": 0,
+          "regressions": 0,
+          "same": 1,
+          "unresolvedOrUnmatched": 0
+        },
+        "wall": {
+          "opportunities": 7,
+          "attempted": 7,
+          "matchedSettledTerminal": 7,
+          "gains": 1,
+          "regressions": 0,
+          "same": 6,
+          "unresolvedOrUnmatched": 0
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "rank": 10,
+      "seed": 1057979033,
+      "cohort": "diagnostic",
+      "seat": 0,
+      "control": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 13,
+        "actions": 172,
+        "firstTurnSlot": 0,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+        ],
+        "firstCandidateAttack": 7,
+        "firstEngineAttack": 7,
+        "firstSourceAttack": 6,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 13,
+        "actions": 172,
+        "firstTurnSlot": 0,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+        ],
+        "firstCandidateAttack": 7,
+        "firstEngineAttack": 7,
+        "firstSourceAttack": 6,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [
+        {
+          "category": "fund",
+          "turn": 1,
+          "ordinal": 13
+        }
+      ],
+      "branches": [
+        {
+          "category": "fund",
+          "turn": 1,
+          "ordinal": 13,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 15,
+          "actions": 208,
+          "firstTurnSlot": 0,
+          "deckHashes": [
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+            "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+          ],
+          "firstCandidateAttack": 7,
+          "firstEngineAttack": 7,
+          "firstSourceAttack": 6,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "seed": 1057979033,
+      "cohort": "diagnostic",
+      "seat": 1,
+      "control": {
+        "status": "loss",
+        "endReason": "engine-game-end",
+        "turns": 16,
+        "actions": 180,
+        "firstTurnSlot": 0,
+        "deckHashes": [
+          "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 2,
+        "firstEngineAttack": 7,
+        "firstSourceAttack": 3,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "loss",
+        "endReason": "engine-game-end",
+        "turns": 16,
+        "actions": 180,
+        "firstTurnSlot": 0,
+        "deckHashes": [
+          "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 2,
+        "firstEngineAttack": 7,
+        "firstSourceAttack": 3,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [],
+      "branches": []
+    },
+    {
+      "rank": 13,
+      "seed": 2493659756,
+      "cohort": "diagnostic",
+      "seat": 0,
+      "control": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 13,
+        "actions": 211,
+        "firstTurnSlot": 0,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169"
+        ],
+        "firstCandidateAttack": 3,
+        "firstEngineAttack": 5,
+        "firstSourceAttack": 2,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 13,
+        "actions": 211,
+        "firstTurnSlot": 0,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169"
+        ],
+        "firstCandidateAttack": 3,
+        "firstEngineAttack": 5,
+        "firstSourceAttack": 2,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [
+        {
+          "category": "fund",
+          "turn": 1,
+          "ordinal": 20
+        }
+      ],
+      "branches": [
+        {
+          "category": "fund",
+          "turn": 1,
+          "ordinal": 20,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 14,
+          "actions": 175,
+          "firstTurnSlot": 0,
+          "deckHashes": [
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+            "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169"
+          ],
+          "firstCandidateAttack": 3,
+          "firstEngineAttack": 8,
+          "firstSourceAttack": 2,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "seed": 2493659756,
+      "cohort": "diagnostic",
+      "seat": 1,
+      "control": {
+        "status": "loss",
+        "endReason": "engine-game-end",
+        "turns": 5,
+        "actions": 63,
+        "firstTurnSlot": 0,
+        "deckHashes": [
+          "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 2,
+        "firstEngineAttack": null,
+        "firstSourceAttack": 3,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "loss",
+        "endReason": "engine-game-end",
+        "turns": 5,
+        "actions": 63,
+        "firstTurnSlot": 0,
+        "deckHashes": [
+          "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 2,
+        "firstEngineAttack": null,
+        "firstSourceAttack": 3,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [
+        {
+          "category": "draw",
+          "turn": 2,
+          "ordinal": 32
+        }
+      ],
+      "branches": [
+        {
+          "category": "draw",
+          "turn": 2,
+          "ordinal": 32,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "loss",
+          "endReason": "engine-game-end",
+          "turns": 6,
+          "actions": 81,
+          "firstTurnSlot": 0,
+          "deckHashes": [
+            "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169",
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+          ],
+          "firstCandidateAttack": 2,
+          "firstEngineAttack": null,
+          "firstSourceAttack": 3,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "seed": 689420918,
+      "cohort": "diagnostic",
+      "seat": 0,
+      "control": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 12,
+        "actions": 134,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706"
+        ],
+        "firstCandidateAttack": 6,
+        "firstEngineAttack": 6,
+        "firstSourceAttack": 7,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 12,
+        "actions": 134,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706"
+        ],
+        "firstCandidateAttack": 6,
+        "firstEngineAttack": 6,
+        "firstSourceAttack": 7,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [
+        {
+          "category": "core",
+          "turn": 4,
+          "ordinal": 59
+        },
+        {
+          "category": "fund",
+          "turn": 4,
+          "ordinal": 59
+        },
+        {
+          "category": "door",
+          "turn": 6,
+          "ordinal": 82
+        }
+      ],
+      "branches": [
+        {
+          "category": "core",
+          "turn": 4,
+          "ordinal": 59,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 12,
+          "actions": 134,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+            "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706"
+          ],
+          "firstCandidateAttack": 6,
+          "firstEngineAttack": 6,
+          "firstSourceAttack": 7,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        },
+        {
+          "category": "fund",
+          "turn": 4,
+          "ordinal": 59,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 12,
+          "actions": 142,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+            "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706"
+          ],
+          "firstCandidateAttack": 6,
+          "firstEngineAttack": 6,
+          "firstSourceAttack": 7,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        },
+        {
+          "category": "door",
+          "turn": 6,
+          "ordinal": 82,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 1,
+          "followAccepted": 1,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 12,
+          "actions": 134,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+            "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706"
+          ],
+          "firstCandidateAttack": 6,
+          "firstEngineAttack": 6,
+          "firstSourceAttack": 7,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "seed": 689420918,
+      "cohort": "diagnostic",
+      "seat": 1,
+      "control": {
+        "status": "loss",
+        "endReason": "engine-game-end",
+        "turns": 10,
+        "actions": 131,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 3,
+        "firstEngineAttack": null,
+        "firstSourceAttack": 4,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "loss",
+        "endReason": "engine-game-end",
+        "turns": 10,
+        "actions": 131,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 3,
+        "firstEngineAttack": null,
+        "firstSourceAttack": 4,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [
+        {
+          "category": "wall",
+          "turn": 1,
+          "ordinal": 11
+        }
+      ],
+      "branches": [
+        {
+          "category": "wall",
+          "turn": 1,
+          "ordinal": 11,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 15,
+          "actions": 179,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706",
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+          ],
+          "firstCandidateAttack": 7,
+          "firstEngineAttack": 7,
+          "firstSourceAttack": 4,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        }
+      ]
+    },
+    {
+      "rank": 30,
+      "seed": 112266581,
+      "cohort": "diagnostic",
+      "seat": 0,
+      "control": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 5,
+        "actions": 61,
+        "firstTurnSlot": 0,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b"
+        ],
+        "firstCandidateAttack": 3,
+        "firstEngineAttack": 3,
+        "firstSourceAttack": 2,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 5,
+        "actions": 61,
+        "firstTurnSlot": 0,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b"
+        ],
+        "firstCandidateAttack": 3,
+        "firstEngineAttack": 3,
+        "firstSourceAttack": 2,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [
+        {
+          "category": "fund",
+          "turn": 3,
+          "ordinal": 29
+        }
+      ],
+      "branches": [
+        {
+          "category": "fund",
+          "turn": 3,
+          "ordinal": 29,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 7,
+          "actions": 60,
+          "firstTurnSlot": 0,
+          "deckHashes": [
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+            "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b"
+          ],
+          "firstCandidateAttack": 3,
+          "firstEngineAttack": 3,
+          "firstSourceAttack": 2,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        }
+      ]
+    },
+    {
+      "rank": 30,
+      "seed": 112266581,
+      "cohort": "diagnostic",
+      "seat": 1,
+      "control": {
+        "status": "loss",
+        "endReason": "engine-game-end",
+        "turns": 11,
+        "actions": 111,
+        "firstTurnSlot": 0,
+        "deckHashes": [
+          "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 10,
+        "firstEngineAttack": 10,
+        "firstSourceAttack": 3,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "loss",
+        "endReason": "engine-game-end",
+        "turns": 11,
+        "actions": 111,
+        "firstTurnSlot": 0,
+        "deckHashes": [
+          "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 10,
+        "firstEngineAttack": 10,
+        "firstSourceAttack": 3,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [],
+      "branches": []
+    },
+    {
+      "rank": 10,
+      "seed": 136788589,
+      "cohort": "fresh",
+      "seat": 0,
+      "control": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 8,
+        "actions": 90,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+        ],
+        "firstCandidateAttack": 2,
+        "firstEngineAttack": 2,
+        "firstSourceAttack": 5,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 8,
+        "actions": 90,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+        ],
+        "firstCandidateAttack": 2,
+        "firstEngineAttack": 2,
+        "firstSourceAttack": 5,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [
+        {
+          "category": "core",
+          "turn": 4,
+          "ordinal": 61
+        },
+        {
+          "category": "fund",
+          "turn": 6,
+          "ordinal": 75
+        }
+      ],
+      "branches": [
+        {
+          "category": "core",
+          "turn": 4,
+          "ordinal": 61,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 8,
+          "actions": 91,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+            "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+          ],
+          "firstCandidateAttack": 2,
+          "firstEngineAttack": 2,
+          "firstSourceAttack": 5,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        },
+        {
+          "category": "fund",
+          "turn": 6,
+          "ordinal": 75,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 8,
+          "actions": 91,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+            "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+          ],
+          "firstCandidateAttack": 2,
+          "firstEngineAttack": 2,
+          "firstSourceAttack": 5,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "seed": 136788589,
+      "cohort": "fresh",
+      "seat": 1,
+      "control": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 11,
+        "actions": 128,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 3,
+        "firstEngineAttack": 7,
+        "firstSourceAttack": 2,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 11,
+        "actions": 128,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 3,
+        "firstEngineAttack": 7,
+        "firstSourceAttack": 2,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [
+        {
+          "category": "wall",
+          "turn": 1,
+          "ordinal": 11
+        }
+      ],
+      "branches": [
+        {
+          "category": "wall",
+          "turn": 1,
+          "ordinal": 11,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 15,
+          "actions": 140,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+          ],
+          "firstCandidateAttack": 9,
+          "firstEngineAttack": 11,
+          "firstSourceAttack": 2,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "seed": 324143873,
+      "cohort": "fresh",
+      "seat": 0,
+      "control": {
+        "status": "loss",
+        "endReason": "engine-game-end",
+        "turns": 10,
+        "actions": 139,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+        ],
+        "firstCandidateAttack": 7,
+        "firstEngineAttack": 7,
+        "firstSourceAttack": 3,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "loss",
+        "endReason": "engine-game-end",
+        "turns": 10,
+        "actions": 139,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+        ],
+        "firstCandidateAttack": 7,
+        "firstEngineAttack": 7,
+        "firstSourceAttack": 3,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [
+        {
+          "category": "core",
+          "turn": 2,
+          "ordinal": 40
+        }
+      ],
+      "branches": [
+        {
+          "category": "core",
+          "turn": 2,
+          "ordinal": 40,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "loss",
+          "endReason": "engine-game-end",
+          "turns": 10,
+          "actions": 139,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+            "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9"
+          ],
+          "firstCandidateAttack": 7,
+          "firstEngineAttack": 7,
+          "firstSourceAttack": 3,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "seed": 324143873,
+      "cohort": "fresh",
+      "seat": 1,
+      "control": {
+        "status": "loss",
+        "endReason": "engine-game-end",
+        "turns": 10,
+        "actions": 140,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 3,
+        "firstEngineAttack": 3,
+        "firstSourceAttack": 2,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "loss",
+        "endReason": "engine-game-end",
+        "turns": 10,
+        "actions": 140,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 3,
+        "firstEngineAttack": 3,
+        "firstSourceAttack": 2,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [
+        {
+          "category": "draw",
+          "turn": 3,
+          "ordinal": 42
+        },
+        {
+          "category": "fund",
+          "turn": 5,
+          "ordinal": 60
+        }
+      ],
+      "branches": [
+        {
+          "category": "draw",
+          "turn": 3,
+          "ordinal": 42,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "loss",
+          "endReason": "engine-game-end",
+          "turns": 10,
+          "actions": 157,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+          ],
+          "firstCandidateAttack": 3,
+          "firstEngineAttack": 3,
+          "firstSourceAttack": 2,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        },
+        {
+          "category": "fund",
+          "turn": 5,
+          "ordinal": 60,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "loss",
+          "endReason": "engine-game-end",
+          "turns": 10,
+          "actions": 149,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "527f78a6ed10b7895c34b230d900974aa2b94db3ef2eee9f970d5eab9c875db9",
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+          ],
+          "firstCandidateAttack": 3,
+          "firstEngineAttack": 3,
+          "firstSourceAttack": 2,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "seed": 2744928800,
+      "cohort": "fresh",
+      "seat": 0,
+      "control": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 14,
+        "actions": 159,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169"
+        ],
+        "firstCandidateAttack": 6,
+        "firstEngineAttack": 6,
+        "firstSourceAttack": 5,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 14,
+        "actions": 159,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169"
+        ],
+        "firstCandidateAttack": 6,
+        "firstEngineAttack": 6,
+        "firstSourceAttack": 5,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [],
+      "branches": []
+    },
+    {
+      "rank": 13,
+      "seed": 2744928800,
+      "cohort": "fresh",
+      "seat": 1,
+      "control": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 13,
+        "actions": 182,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 3,
+        "firstEngineAttack": 3,
+        "firstSourceAttack": 2,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 13,
+        "actions": 182,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 3,
+        "firstEngineAttack": 3,
+        "firstSourceAttack": 2,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [
+        {
+          "category": "core",
+          "turn": 3,
+          "ordinal": 53
+        },
+        {
+          "category": "fund",
+          "turn": 3,
+          "ordinal": 53
+        },
+        {
+          "category": "wall",
+          "turn": 3,
+          "ordinal": 58
+        }
+      ],
+      "branches": [
+        {
+          "category": "core",
+          "turn": 3,
+          "ordinal": 53,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 13,
+          "actions": 183,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169",
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+          ],
+          "firstCandidateAttack": 3,
+          "firstEngineAttack": 3,
+          "firstSourceAttack": 2,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        },
+        {
+          "category": "fund",
+          "turn": 3,
+          "ordinal": 53,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 19,
+          "actions": 240,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169",
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+          ],
+          "firstCandidateAttack": 9,
+          "firstEngineAttack": 9,
+          "firstSourceAttack": 2,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        },
+        {
+          "category": "wall",
+          "turn": 3,
+          "ordinal": 58,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 19,
+          "actions": 223,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169",
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+          ],
+          "firstCandidateAttack": 3,
+          "firstEngineAttack": 3,
+          "firstSourceAttack": 2,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "seed": 4080905471,
+      "cohort": "fresh",
+      "seat": 0,
+      "control": {
+        "status": "loss",
+        "endReason": "engine-game-end",
+        "turns": 22,
+        "actions": 190,
+        "firstTurnSlot": 0,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169"
+        ],
+        "firstCandidateAttack": null,
+        "firstEngineAttack": null,
+        "firstSourceAttack": 2,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "loss",
+        "endReason": "engine-game-end",
+        "turns": 22,
+        "actions": 190,
+        "firstTurnSlot": 0,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169"
+        ],
+        "firstCandidateAttack": null,
+        "firstEngineAttack": null,
+        "firstSourceAttack": 2,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [
+        {
+          "category": "fund",
+          "turn": 1,
+          "ordinal": 14
+        },
+        {
+          "category": "core",
+          "turn": 3,
+          "ordinal": 46
+        }
+      ],
+      "branches": [
+        {
+          "category": "fund",
+          "turn": 1,
+          "ordinal": 14,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "loss",
+          "endReason": "engine-game-end",
+          "turns": 14,
+          "actions": 213,
+          "firstTurnSlot": 0,
+          "deckHashes": [
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+            "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169"
+          ],
+          "firstCandidateAttack": 3,
+          "firstEngineAttack": 5,
+          "firstSourceAttack": 2,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        },
+        {
+          "category": "core",
+          "turn": 3,
+          "ordinal": 46,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "loss",
+          "endReason": "engine-game-end",
+          "turns": 22,
+          "actions": 190,
+          "firstTurnSlot": 0,
+          "deckHashes": [
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+            "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169"
+          ],
+          "firstCandidateAttack": null,
+          "firstEngineAttack": null,
+          "firstSourceAttack": 2,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "seed": 4080905471,
+      "cohort": "fresh",
+      "seat": 1,
+      "control": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 12,
+        "actions": 156,
+        "firstTurnSlot": 0,
+        "deckHashes": [
+          "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 4,
+        "firstEngineAttack": 4,
+        "firstSourceAttack": 3,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 12,
+        "actions": 156,
+        "firstTurnSlot": 0,
+        "deckHashes": [
+          "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 4,
+        "firstEngineAttack": 4,
+        "firstSourceAttack": 3,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [
+        {
+          "category": "core",
+          "turn": 4,
+          "ordinal": 62
+        },
+        {
+          "category": "fund",
+          "turn": 4,
+          "ordinal": 62
+        },
+        {
+          "category": "wall",
+          "turn": 4,
+          "ordinal": 81
+        }
+      ],
+      "branches": [
+        {
+          "category": "core",
+          "turn": 4,
+          "ordinal": 62,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 12,
+          "actions": 156,
+          "firstTurnSlot": 0,
+          "deckHashes": [
+            "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169",
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+          ],
+          "firstCandidateAttack": 4,
+          "firstEngineAttack": 4,
+          "firstSourceAttack": 3,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        },
+        {
+          "category": "fund",
+          "turn": 4,
+          "ordinal": 62,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 12,
+          "actions": 181,
+          "firstTurnSlot": 0,
+          "deckHashes": [
+            "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169",
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+          ],
+          "firstCandidateAttack": 4,
+          "firstEngineAttack": 4,
+          "firstSourceAttack": 3,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        },
+        {
+          "category": "wall",
+          "turn": 4,
+          "ordinal": 81,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 12,
+          "actions": 162,
+          "firstTurnSlot": 0,
+          "deckHashes": [
+            "eb62b85d1a7768c714615df7be940fb01cc552451f4584574d7a82e3eba49169",
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+          ],
+          "firstCandidateAttack": 4,
+          "firstEngineAttack": 4,
+          "firstSourceAttack": 3,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "seed": 571794133,
+      "cohort": "fresh",
+      "seat": 0,
+      "control": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 8,
+        "actions": 110,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706"
+        ],
+        "firstCandidateAttack": 4,
+        "firstEngineAttack": 4,
+        "firstSourceAttack": 3,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 8,
+        "actions": 110,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706"
+        ],
+        "firstCandidateAttack": 4,
+        "firstEngineAttack": 4,
+        "firstSourceAttack": 3,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [
+        {
+          "category": "core",
+          "turn": 2,
+          "ordinal": 44
+        },
+        {
+          "category": "fund",
+          "turn": 4,
+          "ordinal": 73
+        },
+        {
+          "category": "draw",
+          "turn": 6,
+          "ordinal": 93
+        }
+      ],
+      "branches": [
+        {
+          "category": "core",
+          "turn": 2,
+          "ordinal": 44,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 8,
+          "actions": 110,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+            "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706"
+          ],
+          "firstCandidateAttack": 4,
+          "firstEngineAttack": 4,
+          "firstSourceAttack": 3,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        },
+        {
+          "category": "fund",
+          "turn": 4,
+          "ordinal": 73,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "loss",
+          "endReason": "engine-game-end",
+          "turns": 8,
+          "actions": 106,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+            "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706"
+          ],
+          "firstCandidateAttack": null,
+          "firstEngineAttack": null,
+          "firstSourceAttack": 3,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        },
+        {
+          "category": "draw",
+          "turn": 6,
+          "ordinal": 93,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 10,
+          "actions": 137,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+            "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706"
+          ],
+          "firstCandidateAttack": 4,
+          "firstEngineAttack": 4,
+          "firstSourceAttack": 3,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "seed": 571794133,
+      "cohort": "fresh",
+      "seat": 1,
+      "control": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 13,
+        "actions": 155,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 7,
+        "firstEngineAttack": 7,
+        "firstSourceAttack": 8,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 13,
+        "actions": 155,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 7,
+        "firstEngineAttack": 7,
+        "firstSourceAttack": 8,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [
+        {
+          "category": "fund",
+          "turn": 1,
+          "ordinal": 13
+        },
+        {
+          "category": "draw",
+          "turn": 3,
+          "ordinal": 29
+        }
+      ],
+      "branches": [
+        {
+          "category": "fund",
+          "turn": 1,
+          "ordinal": 13,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 13,
+          "actions": 150,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706",
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+          ],
+          "firstCandidateAttack": 5,
+          "firstEngineAttack": 5,
+          "firstSourceAttack": 8,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        },
+        {
+          "category": "draw",
+          "turn": 3,
+          "ordinal": 29,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 13,
+          "actions": 151,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706",
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+          ],
+          "firstCandidateAttack": 5,
+          "firstEngineAttack": 5,
+          "firstSourceAttack": 8,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "seed": 4014326569,
+      "cohort": "fresh",
+      "seat": 0,
+      "control": {
+        "status": "loss",
+        "endReason": "engine-game-end",
+        "turns": 16,
+        "actions": 113,
+        "firstTurnSlot": 0,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706"
+        ],
+        "firstCandidateAttack": null,
+        "firstEngineAttack": null,
+        "firstSourceAttack": 2,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "loss",
+        "endReason": "engine-game-end",
+        "turns": 16,
+        "actions": 113,
+        "firstTurnSlot": 0,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706"
+        ],
+        "firstCandidateAttack": null,
+        "firstEngineAttack": null,
+        "firstSourceAttack": 2,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [
+        {
+          "category": "wall",
+          "turn": 1,
+          "ordinal": 16
+        }
+      ],
+      "branches": [
+        {
+          "category": "wall",
+          "turn": 1,
+          "ordinal": 16,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "loss",
+          "endReason": "engine-game-end",
+          "turns": 16,
+          "actions": 120,
+          "firstTurnSlot": 0,
+          "deckHashes": [
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+            "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706"
+          ],
+          "firstCandidateAttack": null,
+          "firstEngineAttack": null,
+          "firstSourceAttack": 2,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "seed": 4014326569,
+      "cohort": "fresh",
+      "seat": 1,
+      "control": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 10,
+        "actions": 149,
+        "firstTurnSlot": 0,
+        "deckHashes": [
+          "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 4,
+        "firstEngineAttack": 4,
+        "firstSourceAttack": 3,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 10,
+        "actions": 149,
+        "firstTurnSlot": 0,
+        "deckHashes": [
+          "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 4,
+        "firstEngineAttack": 4,
+        "firstSourceAttack": 3,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [
+        {
+          "category": "fund",
+          "turn": 2,
+          "ordinal": 22
+        },
+        {
+          "category": "core",
+          "turn": 4,
+          "ordinal": 61
+        },
+        {
+          "category": "draw",
+          "turn": 4,
+          "ordinal": 67
+        }
+      ],
+      "branches": [
+        {
+          "category": "fund",
+          "turn": 2,
+          "ordinal": 22,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 8,
+          "actions": 120,
+          "firstTurnSlot": 0,
+          "deckHashes": [
+            "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706",
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+          ],
+          "firstCandidateAttack": 2,
+          "firstEngineAttack": 4,
+          "firstSourceAttack": 3,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        },
+        {
+          "category": "core",
+          "turn": 4,
+          "ordinal": 61,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 10,
+          "actions": 149,
+          "firstTurnSlot": 0,
+          "deckHashes": [
+            "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706",
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+          ],
+          "firstCandidateAttack": 4,
+          "firstEngineAttack": 4,
+          "firstSourceAttack": 3,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        },
+        {
+          "category": "draw",
+          "turn": 4,
+          "ordinal": 67,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "loss",
+          "endReason": "engine-game-end",
+          "turns": 9,
+          "actions": 131,
+          "firstTurnSlot": 0,
+          "deckHashes": [
+            "c523140573d1784adb71fa442ccf3c5b2b26ab29f7556d799e9a9b79ef448706",
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+          ],
+          "firstCandidateAttack": 4,
+          "firstEngineAttack": 4,
+          "firstSourceAttack": 3,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        }
+      ]
+    },
+    {
+      "rank": 30,
+      "seed": 772419157,
+      "cohort": "fresh",
+      "seat": 0,
+      "control": {
+        "status": "loss",
+        "endReason": "engine-game-end",
+        "turns": 15,
+        "actions": 166,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b"
+        ],
+        "firstCandidateAttack": 4,
+        "firstEngineAttack": 8,
+        "firstSourceAttack": 11,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "loss",
+        "endReason": "engine-game-end",
+        "turns": 15,
+        "actions": 166,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b"
+        ],
+        "firstCandidateAttack": 4,
+        "firstEngineAttack": 8,
+        "firstSourceAttack": 11,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [
+        {
+          "category": "fund",
+          "turn": 4,
+          "ordinal": 64
+        },
+        {
+          "category": "wall",
+          "turn": 4,
+          "ordinal": 80
+        }
+      ],
+      "branches": [
+        {
+          "category": "fund",
+          "turn": 4,
+          "ordinal": 64,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 10,
+          "actions": 130,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+            "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b"
+          ],
+          "firstCandidateAttack": 6,
+          "firstEngineAttack": 6,
+          "firstSourceAttack": null,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        },
+        {
+          "category": "wall",
+          "turn": 4,
+          "ordinal": 80,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 12,
+          "actions": 162,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+            "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b"
+          ],
+          "firstCandidateAttack": 6,
+          "firstEngineAttack": 6,
+          "firstSourceAttack": 9,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        }
+      ]
+    },
+    {
+      "rank": 30,
+      "seed": 772419157,
+      "cohort": "fresh",
+      "seat": 1,
+      "control": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 11,
+        "actions": 161,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 3,
+        "firstEngineAttack": 3,
+        "firstSourceAttack": 4,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 11,
+        "actions": 161,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 3,
+        "firstEngineAttack": 3,
+        "firstSourceAttack": 4,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [
+        {
+          "category": "fund",
+          "turn": 3,
+          "ordinal": 39
+        },
+        {
+          "category": "draw",
+          "turn": 3,
+          "ordinal": 40
+        }
+      ],
+      "branches": [
+        {
+          "category": "fund",
+          "turn": 3,
+          "ordinal": 39,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 9,
+          "actions": 129,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+          ],
+          "firstCandidateAttack": 3,
+          "firstEngineAttack": 5,
+          "firstSourceAttack": 4,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        },
+        {
+          "category": "draw",
+          "turn": 3,
+          "ordinal": 40,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 9,
+          "actions": 130,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+          ],
+          "firstCandidateAttack": 3,
+          "firstEngineAttack": 3,
+          "firstSourceAttack": 8,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        }
+      ]
+    },
+    {
+      "rank": 30,
+      "seed": 3488865138,
+      "cohort": "fresh",
+      "seat": 0,
+      "control": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 12,
+        "actions": 168,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b"
+        ],
+        "firstCandidateAttack": 2,
+        "firstEngineAttack": 4,
+        "firstSourceAttack": 3,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "win",
+        "endReason": "engine-game-end",
+        "turns": 12,
+        "actions": 168,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+          "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b"
+        ],
+        "firstCandidateAttack": 2,
+        "firstEngineAttack": 4,
+        "firstSourceAttack": 3,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [
+        {
+          "category": "fund",
+          "turn": 2,
+          "ordinal": 28
+        },
+        {
+          "category": "pivot",
+          "turn": 6,
+          "ordinal": 98
+        },
+        {
+          "category": "wall",
+          "turn": 6,
+          "ordinal": 98
+        }
+      ],
+      "branches": [
+        {
+          "category": "fund",
+          "turn": 2,
+          "ordinal": 28,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 10,
+          "actions": 145,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+            "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b"
+          ],
+          "firstCandidateAttack": 4,
+          "firstEngineAttack": 4,
+          "firstSourceAttack": 3,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        },
+        {
+          "category": "pivot",
+          "turn": 6,
+          "ordinal": 98,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 1,
+          "followAccepted": 1,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 12,
+          "actions": 169,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+            "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b"
+          ],
+          "firstCandidateAttack": 2,
+          "firstEngineAttack": 4,
+          "firstSourceAttack": 3,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        },
+        {
+          "category": "wall",
+          "turn": 6,
+          "ordinal": 98,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "win",
+          "endReason": "engine-game-end",
+          "turns": 14,
+          "actions": 217,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38",
+            "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b"
+          ],
+          "firstCandidateAttack": 2,
+          "firstEngineAttack": 4,
+          "firstSourceAttack": 3,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        }
+      ]
+    },
+    {
+      "rank": 30,
+      "seed": 3488865138,
+      "cohort": "fresh",
+      "seat": 1,
+      "control": {
+        "status": "loss",
+        "endReason": "engine-game-end",
+        "turns": 12,
+        "actions": 168,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 3,
+        "firstEngineAttack": 11,
+        "firstSourceAttack": 4,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "instrumented": {
+        "status": "loss",
+        "endReason": "engine-game-end",
+        "turns": 12,
+        "actions": 168,
+        "firstTurnSlot": 1,
+        "deckHashes": [
+          "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
+          "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+        ],
+        "firstCandidateAttack": 3,
+        "firstEngineAttack": 11,
+        "firstSourceAttack": 4,
+        "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+        "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+      },
+      "scanMatched": true,
+      "opportunities": [
+        {
+          "category": "fund",
+          "turn": 1,
+          "ordinal": 18
+        },
+        {
+          "category": "wall",
+          "turn": 3,
+          "ordinal": 68
+        }
+      ],
+      "branches": [
+        {
+          "category": "fund",
+          "turn": 1,
+          "ordinal": 18,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "loss",
+          "endReason": "engine-game-end",
+          "turns": 12,
+          "actions": 168,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+          ],
+          "firstCandidateAttack": 3,
+          "firstEngineAttack": 11,
+          "firstSourceAttack": 4,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        },
+        {
+          "category": "wall",
+          "turn": 3,
+          "ordinal": 68,
+          "prefixMatched": true,
+          "accepted": true,
+          "settled": true,
+          "matched": true,
+          "followProposed": 0,
+          "followAccepted": 0,
+          "status": "loss",
+          "endReason": "engine-game-end",
+          "turns": 12,
+          "actions": 168,
+          "firstTurnSlot": 1,
+          "deckHashes": [
+            "d4bf213df45b67be42ce32e8775c9d603988001932c974b18a75ccc11c1f611b",
+            "b2ad7cc85d4773df163d62427c2fbd448599d27d1fa0becfe41378381b4b7d38"
+          ],
+          "firstCandidateAttack": 5,
+          "firstEngineAttack": 11,
+          "firstSourceAttack": 4,
+          "researchSha": "a7618466559e9f05de49b5f8e775aaaa6e88a4dc",
+          "twinleafGitlink": "a9905a76a6c4103ba4b6cb9a49e86bad795c5c05"
+        }
+      ]
+    }
+  ]
+}
