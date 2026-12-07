@@ -299,7 +299,8 @@ function runPanel({raichuPilot=false,raichuDefense=false,rank=6,seed=20261130,se
            if(['compactFaba','fabaLoop','megatonFabaLoop'].includes(arm))resourceDenialAudit=require('./agent45-resource-denial.cjs').installResourceDenial(agents[seat],seat,{v2:arm==='compactFaba'});
            if(['malamarRondo','malamarRondoV2'].includes(arm))malamarRondoAudit=require('../2026-12/agent21-malamar-rondo.cjs').installMalamarRondo(agents[seat],seat,{v2:arm==='malamarRondoV2'});
            if(['hammerLock','wobHammer'].includes(arm))hammerLockAudit=require('../2026-12/agent21-hammer-lock.cjs').installHammerLock(agents[seat],seat);
-           if(raichuDefense)raichuDefenseAudit=require('../2026-12/agent48-raichu-defense.cjs').installRaichuDefense(agents[seat],seat,{temple:raichuDefense!=='cut',wob:raichuDefense==='full',cut:raichuDefense==='full'||raichuDefense==='cut'});
+           if(raichuDefense&&raichuDefense!=='coreOnly')raichuDefenseAudit=require('../2026-12/agent48-raichu-defense.cjs').installRaichuDefense(agents[seat],seat,{temple:raichuDefense!=='cut',wob:raichuDefense==='full',cut:raichuDefense==='full'||raichuDefense==='cut'});
+           if(['core','coreOnly'].includes(raichuDefense)){const core=require('../2026-12/agent48-raichu-core-cut.cjs').installRaichuCoreCut(agents[seat],seat);raichuDefenseAudit={temple:raichuDefenseAudit,core};}
            if(forecastTemple)forecastTempleAudit=require('./agent31-forecast-temple.cjs').installForecastTemple(agents[seat],seat);
            if(championPilot)championPilotAudit=require('./agent31-champion-mirror-pilot.cjs').installChampionPilot(agents[1-seat],1-seat,opponent.cardIds,championPilot);
           if(commonLossRescue)commonLossAudit=require('./agent31-common-loss-rescue.cjs').installCommonLossRescue(agents[seat],seat,commonLossRescue);
