@@ -119,3 +119,6 @@ Run [47827736369](https://github.com/FlareZ123/experiment-01/actions/runs/478277
 |32|3357826935|LW|LW|16062469685|
 
 **Do not nominate LeanMime as the best deck.** The field result is a net +1, with genuine tradeoffs and multiple uncorrected difficult games. Preserve the baseline; test the guarded policy and MimeLab construction, and require fresh multi-seed blocks on all ranks before any promotion.
+
+### Escape-solvent policy correction (36/36 terminal)
+Run [47828376452](https://github.com/FlareZ123/experiment-01/actions/runs/47828376452), a4916a7. Stock 12/12, proactive v1 11/12, guarded v2 12/12. Regression pair 3410568452 rank17 seat0: stock T22 win, v1 T30 deck-out with opponent six prizes remaining, v2 T22 win. Guard no forced Wob promotion, selects only an actually prepaid/Float Stone pivot. Old diagnostic 3726081495 seat1 all three win, guarded T21 vs stock T23 vs v1 T13; not a new independent result. Fresh eight per arm all win, no demonstrated advantage of guard over stock. Artifacts 16064645866,16064455611,16064360445,16064050825,16063578419,16063234084. Adopt guard rather than proactive v1 for future *experimental* policy comparisons; no candidate promotion. Actual opening and card-search actions still create policy variance; preserve stock baseline.
