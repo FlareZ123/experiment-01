@@ -1,0 +1,55 @@
+name: Agent37 opening fork context
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'simulation/twinleaf/2026-12/agent37-opening-fork-context.cjs'
+permissions:
+  contents: write
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.19.0'
+      - run: git submodule update --init --depth=1 vendor/twinleaf
+      - run: npm ci --no-audit --no-fund && npm run compile
+        working-directory: vendor/twinleaf/ptcg-server
+      - run: node simulation/twinleaf/2026-12/agent37-opening-fork-context.cjs ${{ matrix.shard }} artifacts/fork-context
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fork-context-${{ matrix.shard }}
+          path: artifacts/fork-context/summary.json
+  publish:
+    needs: compare
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fork-context-*
+          path: /tmp/context
+      - run: |
+          node -e "const fs=require('fs');const base='/tmp/context';const rows=fs.readdirSync(base).flatMap(d=>JSON.parse(fs.readFileSync(base+'/'+d+'/summary.json','utf8')).rows);fs.writeFileSync('results/aichi-2026/2026-12/agent37-opening-fork-context.json',JSON.stringify({workflowRunId:process.env.GITHUB_RUN_ID,workflowSha:process.env.GITHUB_SHA,rows},null,2)+'\\n')"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results/aichi-2026/2026-12/agent37-opening-fork-context.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Agent 37: Publish public opening fork context'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1

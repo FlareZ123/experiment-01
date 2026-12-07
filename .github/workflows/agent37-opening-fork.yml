@@ -1,10 +1,6 @@
 name: Agent37 native opening alternative forks
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'simulation/twinleaf/2026-12/agent37-opening-fork-panel.cjs'
-      - 'results/aichi-2026/2026-12/agent37-opening-fork-design.json'
 permissions:
   contents: write
 jobs:

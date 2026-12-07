@@ -90,6 +90,12 @@ function install(ai,seat,session,N){
    (c.name==='Psychic Energy'?h.filter(x=>x.name===c.name).length>=3:h.filter(x=>x.name===c.name).length>=2))
    .sort((a,b)=>String(name(a)).localeCompare(String(name(b))))[0];
  }
+ function publicContext(s,p,incumbent,opt){
+  const o=s.players.find(x=>x.id!==p.id);
+  const describe=x=>({pokemon:full(x)??null,hp:pk(x)?.hp??null,damage:x.damage??0,energy:cards(x.energies).map(name),tools:tool(x).map(name),mature:pk(x)?x.pokemonPlayedTurn<s.turn:null});
+  const proposed=cards(p.hand)[incumbent?.handIndex];
+  return {turn:s.turn,stadium:st(s),active:describe(p.active),bench:p.bench.filter(pk).map(describe),opposingActive:describe(o.active),opposingBench:o.bench.filter(pk).map(describe),ownHandCount:cards(p.hand).length,ownDeckCount:cards(p.deck).length,opposingHandCount:cards(o.hand).length,opposingDiscardDragons:cards(o.discard).filter(c=>c.cardType?.includes(N.CardType.DRAGON)).map(c=>c.fullName),incumbentKind:incumbent?.constructor?.name??null,incumbentAttack:incumbent?.attackName??incumbent?.name??null,incumbentTarget:incumbent?.constructor?.name==='RetreatAction'?full(p.bench[incumbent.benchIndex])??null:incumbent?.constructor?.name==='PlayCardAction'&&proposed?.name==='Psychic Energy'?(incumbent.target?.slot===SlotType.ACTIVE?full(p.active):full(p.bench[incumbent.target?.index]))??null:null,alternative:opt.category==='wall'||opt.category==='fund'?opt.plan.target??null:null,itemLocked:!!p.cannotPlayItemCards,supporterUsed:p.supporterTurn===s.turn,manualUsed:p.energyPlayedTurn===s.turn};
+ }
  function alternatives(s,p,incumbent){
   const out=[],k=incumbent?.constructor?.name,h=cards(p.hand),proposed=h[incumbent?.handIndex],
    boundary=['PassTurnAction','AttackAction','RetreatAction'].includes(k),
@@ -180,7 +186,7 @@ function install(ai,seat,session,N){
   if(s.turn>design.maxGlobalTurn)return a;
   if(session.mode==='scan'){
    for(const opt of alternatives(s,p,a))if(!session.opportunities.has(opt.category))
-    session.opportunities.set(opt.category,{category:opt.category,turn:s.turn,ordinal:session.next,incumbent:actionKey(a),key:opt.key,prefix:session.prefix,view:viewKey(s,seat)});
+    session.opportunities.set(opt.category,{category:opt.category,turn:s.turn,ordinal:session.next,incumbent:actionKey(a),key:opt.key,prefix:session.prefix,view:viewKey(s,seat),context:publicContext(s,p,a,opt)});
   }else if(session.mode==='branch'&&session.next===session.op.ordinal){
    const op=session.op;
    session.matched=session.prefix===op.prefix&&viewKey(s,seat)===op.view&&same(actionKey(a),op.incumbent);
@@ -266,4 +272,4 @@ function main(){
  finally{R.restore();}
 }
 if(require.main===module)main();
-module.exports={actionKey,viewKey,sameReplay,matchedBranch,resultStatus,options};
+module.exports={actionKey,viewKey,sameReplay,matchedBranch,resultStatus,options,createRunner,summarize};
