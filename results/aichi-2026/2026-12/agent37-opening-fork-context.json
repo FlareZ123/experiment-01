@@ -1,0 +1,2164 @@
+{
+  "workflowRunId": "47752442484",
+  "workflowSha": "6ba9f2ca337102b7c6cb0232c85420037501accd",
+  "rows": [
+    {
+      "rank": 13,
+      "seed": 2493659756,
+      "cohort": "diagnostic",
+      "seat": 0,
+      "category": "fund",
+      "control": "win",
+      "branch": "win",
+      "turn": 1,
+      "ordinal": 20,
+      "matched": true,
+      "context": {
+        "turn": 1,
+        "stadium": "",
+        "active": {
+          "pokemon": "Shadow Rider Calyrex V CRE",
+          "hp": 210,
+          "damage": 0,
+          "energy": [],
+          "tools": [],
+          "mature": false
+        },
+        "bench": [
+          {
+            "pokemon": "Shadow Rider Calyrex V CRE",
+            "hp": 210,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": false
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Budew ASC",
+          "hp": 30,
+          "damage": 0,
+          "energy": [],
+          "tools": [],
+          "mature": false
+        },
+        "opposingBench": [
+          {
+            "pokemon": "Tapu Lele-GX GRI",
+            "hp": 170,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": false
+          }
+        ],
+        "ownHandCount": 6,
+        "ownDeckCount": 45,
+        "opposingHandCount": 8,
+        "opposingDiscardDragons": [],
+        "incumbentKind": "PlayCardAction",
+        "incumbentAttack": null,
+        "incumbentTarget": "Shadow Rider Calyrex V CRE",
+        "alternative": "Shadow Rider Calyrex V CRE",
+        "itemLocked": false,
+        "supporterUsed": false,
+        "manualUsed": false
+      }
+    },
+    {
+      "rank": 10,
+      "seed": 136788589,
+      "cohort": "fresh",
+      "seat": 0,
+      "category": "fund",
+      "control": "win",
+      "branch": "win",
+      "turn": 6,
+      "ordinal": 75,
+      "matched": true,
+      "context": {
+        "turn": 6,
+        "stadium": "Dimension Valley",
+        "active": {
+          "pokemon": "Lillie's Clefairy ex JTG",
+          "hp": 190,
+          "damage": 0,
+          "energy": [
+            "Psychic Energy CRE"
+          ],
+          "tools": [
+            "Stealthy Hood UNB"
+          ],
+          "mature": true
+        },
+        "bench": [
+          {
+            "pokemon": "Shadow Rider Calyrex V CRE",
+            "hp": 210,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Tapu Lele-GX GRI",
+            "hp": 170,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Shadow Rider Calyrex V CRE",
+            "hp": 210,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Latias ex SSP",
+            "hp": 210,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Regidrago V SIT",
+          "hp": 220,
+          "damage": 0,
+          "energy": [
+            "Double Dragon Energy ROS",
+            "Grass Energy MEE"
+          ],
+          "tools": [],
+          "mature": true
+        },
+        "opposingBench": [
+          {
+            "pokemon": "Dedenne GX UNB",
+            "hp": 160,
+            "damage": 120,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "ownHandCount": 8,
+        "ownDeckCount": 37,
+        "opposingHandCount": 2,
+        "opposingDiscardDragons": [
+          "Regidrago V SIT",
+          "Regidrago VSTAR SIT"
+        ],
+        "incumbentKind": "AttackAction",
+        "incumbentAttack": "Full Moon Rondo",
+        "incumbentTarget": null,
+        "alternative": "Shadow Rider Calyrex V CRE",
+        "itemLocked": false,
+        "supporterUsed": false,
+        "manualUsed": false
+      }
+    },
+    {
+      "rank": 10,
+      "seed": 136788589,
+      "cohort": "fresh",
+      "seat": 1,
+      "category": "wall",
+      "control": "win",
+      "branch": "win",
+      "turn": 1,
+      "ordinal": 11,
+      "matched": true,
+      "context": {
+        "turn": 1,
+        "stadium": "",
+        "active": {
+          "pokemon": "Mimikyu PAL",
+          "hp": 70,
+          "damage": 0,
+          "energy": [
+            "Psychic Energy CRE"
+          ],
+          "tools": [
+            "Float Stone BKT"
+          ],
+          "mature": false
+        },
+        "bench": [
+          {
+            "pokemon": "Wobbuffet PHF",
+            "hp": 110,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": false
+          },
+          {
+            "pokemon": "Marshadow UNB",
+            "hp": 80,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": false
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Budew ASC",
+          "hp": 30,
+          "damage": 0,
+          "energy": [],
+          "tools": [],
+          "mature": false
+        },
+        "opposingBench": [],
+        "ownHandCount": 3,
+        "ownDeckCount": 46,
+        "opposingHandCount": 6,
+        "opposingDiscardDragons": [],
+        "incumbentKind": "PassTurnAction",
+        "incumbentAttack": null,
+        "incumbentTarget": null,
+        "alternative": "Wobbuffet PHF",
+        "itemLocked": false,
+        "supporterUsed": false,
+        "manualUsed": true
+      }
+    },
+    {
+      "rank": 18,
+      "seed": 571794133,
+      "cohort": "fresh",
+      "seat": 0,
+      "category": "fund",
+      "control": "win",
+      "branch": "loss",
+      "turn": 4,
+      "ordinal": 73,
+      "matched": true,
+      "context": {
+        "turn": 4,
+        "stadium": "Sky Field",
+        "active": {
+          "pokemon": "Lillie's Clefairy ex JTG",
+          "hp": 190,
+          "damage": 0,
+          "energy": [
+            "Psychic Energy CRE"
+          ],
+          "tools": [],
+          "mature": true
+        },
+        "bench": [
+          {
+            "pokemon": "Shadow Rider Calyrex V CRE",
+            "hp": 210,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Shadow Rider Calyrex V CRE",
+            "hp": 210,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Regidrago VSTAR SIT",
+          "hp": 280,
+          "damage": 0,
+          "energy": [
+            "Double Dragon Energy ROS",
+            "Double Dragon Energy ROS"
+          ],
+          "tools": [],
+          "mature": true
+        },
+        "opposingBench": [
+          {
+            "pokemon": "Squawkabilly ex PAL",
+            "hp": 160,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Dedenne GX UNB",
+            "hp": 160,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Tapu Lele-GX GRI",
+            "hp": 170,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Regidrago VSTAR SIT",
+            "hp": 280,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Regidrago V SIT",
+            "hp": 220,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "ownHandCount": 5,
+        "ownDeckCount": 40,
+        "opposingHandCount": 4,
+        "opposingDiscardDragons": [
+          "Dialga-GX UPR",
+          "Hisuian Goodra VSTAR LOR"
+        ],
+        "incumbentKind": "PlayCardAction",
+        "incumbentAttack": null,
+        "incumbentTarget": "Lillie's Clefairy ex JTG",
+        "alternative": "Shadow Rider Calyrex V CRE",
+        "itemLocked": false,
+        "supporterUsed": false,
+        "manualUsed": false
+      }
+    },
+    {
+      "rank": 18,
+      "seed": 571794133,
+      "cohort": "fresh",
+      "seat": 1,
+      "category": "fund",
+      "control": "win",
+      "branch": "win",
+      "turn": 1,
+      "ordinal": 13,
+      "matched": true,
+      "context": {
+        "turn": 1,
+        "stadium": "",
+        "active": {
+          "pokemon": "Lillie's Clefairy ex JTG",
+          "hp": 190,
+          "damage": 0,
+          "energy": [],
+          "tools": [],
+          "mature": false
+        },
+        "bench": [
+          {
+            "pokemon": "Shadow Rider Calyrex V CRE",
+            "hp": 210,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": false
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Tapu Lele-GX GRI",
+          "hp": 170,
+          "damage": 0,
+          "energy": [],
+          "tools": [],
+          "mature": false
+        },
+        "opposingBench": [],
+        "ownHandCount": 6,
+        "ownDeckCount": 45,
+        "opposingHandCount": 6,
+        "opposingDiscardDragons": [],
+        "incumbentKind": "PlayCardAction",
+        "incumbentAttack": null,
+        "incumbentTarget": "Lillie's Clefairy ex JTG",
+        "alternative": "Shadow Rider Calyrex V CRE",
+        "itemLocked": false,
+        "supporterUsed": false,
+        "manualUsed": false
+      }
+    },
+    {
+      "rank": 18,
+      "seed": 689420918,
+      "cohort": "diagnostic",
+      "seat": 0,
+      "category": "fund",
+      "control": "win",
+      "branch": "win",
+      "turn": 4,
+      "ordinal": 59,
+      "matched": true,
+      "context": {
+        "turn": 4,
+        "stadium": "Sky Field",
+        "active": {
+          "pokemon": "Mimikyu PAL",
+          "hp": 70,
+          "damage": 0,
+          "energy": [],
+          "tools": [],
+          "mature": true
+        },
+        "bench": [
+          {
+            "pokemon": "Shadow Rider Calyrex V CRE",
+            "hp": 210,
+            "damage": 0,
+            "energy": [
+              "Psychic Energy CRE"
+            ],
+            "tools": [
+              "Forest Seal Stone SIT"
+            ],
+            "mature": true
+          },
+          {
+            "pokemon": "Lillie's Clefairy ex JTG",
+            "hp": 190,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Latias ex SSP",
+          "hp": 210,
+          "damage": 0,
+          "energy": [],
+          "tools": [],
+          "mature": true
+        },
+        "opposingBench": [
+          {
+            "pokemon": "Marshadow UNB",
+            "hp": 80,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Regidrago VSTAR SIT",
+            "hp": 280,
+            "damage": 0,
+            "energy": [
+              "Double Dragon Energy ROS"
+            ],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Regidrago V SIT",
+            "hp": 220,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Tapu Lele-GX GRI",
+            "hp": 170,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "ownHandCount": 7,
+        "ownDeckCount": 40,
+        "opposingHandCount": 2,
+        "opposingDiscardDragons": [],
+        "incumbentKind": "PlayCardAction",
+        "incumbentAttack": null,
+        "incumbentTarget": "Lillie's Clefairy ex JTG",
+        "alternative": "Shadow Rider Calyrex V CRE",
+        "itemLocked": false,
+        "supporterUsed": false,
+        "manualUsed": false
+      }
+    },
+    {
+      "rank": 18,
+      "seed": 689420918,
+      "cohort": "diagnostic",
+      "seat": 1,
+      "category": "wall",
+      "control": "loss",
+      "branch": "win",
+      "turn": 1,
+      "ordinal": 11,
+      "matched": true,
+      "context": {
+        "turn": 1,
+        "stadium": "",
+        "active": {
+          "pokemon": "Shadow Rider Calyrex V CRE",
+          "hp": 210,
+          "damage": 0,
+          "energy": [
+            "Psychic Energy CRE"
+          ],
+          "tools": [
+            "Float Stone BKT"
+          ],
+          "mature": false
+        },
+        "bench": [
+          {
+            "pokemon": "Mimikyu PAL",
+            "hp": 70,
+            "damage": 0,
+            "energy": [],
+            "tools": [
+              "Stealthy Hood UNB"
+            ],
+            "mature": false
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Sudowoodo GRI",
+          "hp": 100,
+          "damage": 0,
+          "energy": [],
+          "tools": [],
+          "mature": false
+        },
+        "opposingBench": [],
+        "ownHandCount": 3,
+        "ownDeckCount": 46,
+        "opposingHandCount": 6,
+        "opposingDiscardDragons": [],
+        "incumbentKind": "PassTurnAction",
+        "incumbentAttack": null,
+        "incumbentTarget": null,
+        "alternative": "Mimikyu PAL",
+        "itemLocked": false,
+        "supporterUsed": false,
+        "manualUsed": true
+      }
+    },
+    {
+      "rank": 10,
+      "seed": 324143873,
+      "cohort": "fresh",
+      "seat": 1,
+      "category": "fund",
+      "control": "loss",
+      "branch": "loss",
+      "turn": 5,
+      "ordinal": 60,
+      "matched": true,
+      "context": {
+        "turn": 5,
+        "stadium": "",
+        "active": {
+          "pokemon": "Lillie's Clefairy ex JTG",
+          "hp": 190,
+          "damage": 40,
+          "energy": [
+            "Psychic Energy CRE",
+            "Psychic Energy CRE"
+          ],
+          "tools": [],
+          "mature": true
+        },
+        "bench": [
+          {
+            "pokemon": "Girafarig LOT",
+            "hp": 90,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Latias ex SSP",
+            "hp": 210,
+            "damage": 130,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Shadow Rider Calyrex V CRE",
+            "hp": 210,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": false
+          },
+          {
+            "pokemon": "Mimikyu PAL",
+            "hp": 70,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": false
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Budew ASC",
+          "hp": 30,
+          "damage": 0,
+          "energy": [],
+          "tools": [],
+          "mature": true
+        },
+        "opposingBench": [
+          {
+            "pokemon": "Regidrago V SIT",
+            "hp": 220,
+            "damage": 0,
+            "energy": [
+              "Double Dragon Energy ROS"
+            ],
+            "tools": [
+              "Muscle Band XY"
+            ],
+            "mature": true
+          },
+          {
+            "pokemon": "Dedenne GX UNB",
+            "hp": 160,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "ownHandCount": 3,
+        "ownDeckCount": 44,
+        "opposingHandCount": 4,
+        "opposingDiscardDragons": [
+          "Dragapult ex TWM",
+          "Regidrago V SIT"
+        ],
+        "incumbentKind": "PlayCardAction",
+        "incumbentAttack": null,
+        "incumbentTarget": "Latias ex SSP",
+        "alternative": "Shadow Rider Calyrex V CRE",
+        "itemLocked": true,
+        "supporterUsed": false,
+        "manualUsed": false
+      }
+    },
+    {
+      "rank": 18,
+      "seed": 4014326569,
+      "cohort": "fresh",
+      "seat": 0,
+      "category": "wall",
+      "control": "loss",
+      "branch": "loss",
+      "turn": 1,
+      "ordinal": 16,
+      "matched": true,
+      "context": {
+        "turn": 1,
+        "stadium": "",
+        "active": {
+          "pokemon": "Shadow Rider Calyrex V CRE",
+          "hp": 210,
+          "damage": 0,
+          "energy": [],
+          "tools": [
+            "Float Stone BKT"
+          ],
+          "mature": false
+        },
+        "bench": [
+          {
+            "pokemon": "Shadow Rider Calyrex V CRE",
+            "hp": 210,
+            "damage": 0,
+            "energy": [],
+            "tools": [
+              "Stealthy Hood UNB"
+            ],
+            "mature": false
+          },
+          {
+            "pokemon": "Mimikyu PAL",
+            "hp": 70,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": false
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Regidrago V SIT",
+          "hp": 220,
+          "damage": 0,
+          "energy": [],
+          "tools": [],
+          "mature": false
+        },
+        "opposingBench": [],
+        "ownHandCount": 1,
+        "ownDeckCount": 46,
+        "opposingHandCount": 6,
+        "opposingDiscardDragons": [],
+        "incumbentKind": "PassTurnAction",
+        "incumbentAttack": null,
+        "incumbentTarget": null,
+        "alternative": "Mimikyu PAL",
+        "itemLocked": false,
+        "supporterUsed": false,
+        "manualUsed": false
+      }
+    },
+    {
+      "rank": 18,
+      "seed": 4014326569,
+      "cohort": "fresh",
+      "seat": 1,
+      "category": "fund",
+      "control": "win",
+      "branch": "win",
+      "turn": 2,
+      "ordinal": 22,
+      "matched": true,
+      "context": {
+        "turn": 2,
+        "stadium": "",
+        "active": {
+          "pokemon": "Shadow Rider Calyrex V CRE",
+          "hp": 210,
+          "damage": 0,
+          "energy": [],
+          "tools": [],
+          "mature": false
+        },
+        "bench": [
+          {
+            "pokemon": "Lillie's Clefairy ex JTG",
+            "hp": 190,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": false
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Regidrago V SIT",
+          "hp": 220,
+          "damage": 0,
+          "energy": [
+            "Double Dragon Energy ROS"
+          ],
+          "tools": [],
+          "mature": true
+        },
+        "opposingBench": [
+          {
+            "pokemon": "Regidrago V SIT",
+            "hp": 220,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "ownHandCount": 6,
+        "ownDeckCount": 45,
+        "opposingHandCount": 5,
+        "opposingDiscardDragons": [],
+        "incumbentKind": "PlayCardAction",
+        "incumbentAttack": null,
+        "incumbentTarget": "Lillie's Clefairy ex JTG",
+        "alternative": "Shadow Rider Calyrex V CRE",
+        "itemLocked": false,
+        "supporterUsed": false,
+        "manualUsed": false
+      }
+    },
+    {
+      "rank": 30,
+      "seed": 112266581,
+      "cohort": "diagnostic",
+      "seat": 0,
+      "category": "fund",
+      "control": "win",
+      "branch": "win",
+      "turn": 3,
+      "ordinal": 29,
+      "matched": true,
+      "context": {
+        "turn": 3,
+        "stadium": "Dimension Valley",
+        "active": {
+          "pokemon": "Lillie's Clefairy ex JTG",
+          "hp": 190,
+          "damage": 40,
+          "energy": [
+            "Psychic Energy CRE"
+          ],
+          "tools": [
+            "Float Stone BKT"
+          ],
+          "mature": true
+        },
+        "bench": [
+          {
+            "pokemon": "Shadow Rider Calyrex V CRE",
+            "hp": 210,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Shadow Rider Calyrex V CRE",
+            "hp": 210,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": false
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Lillie's Clefairy ex JTG",
+          "hp": 190,
+          "damage": 0,
+          "energy": [
+            "Psychic Energy MEE"
+          ],
+          "tools": [],
+          "mature": true
+        },
+        "opposingBench": [],
+        "ownHandCount": 2,
+        "ownDeckCount": 44,
+        "opposingHandCount": 6,
+        "opposingDiscardDragons": [],
+        "incumbentKind": "PlayCardAction",
+        "incumbentAttack": null,
+        "incumbentTarget": "Lillie's Clefairy ex JTG",
+        "alternative": "Shadow Rider Calyrex V CRE",
+        "itemLocked": false,
+        "supporterUsed": false,
+        "manualUsed": false
+      }
+    },
+    {
+      "rank": 13,
+      "seed": 2744928800,
+      "cohort": "fresh",
+      "seat": 1,
+      "category": "fund",
+      "control": "win",
+      "branch": "win",
+      "turn": 3,
+      "ordinal": 53,
+      "matched": true,
+      "context": {
+        "turn": 3,
+        "stadium": "Silent Lab",
+        "active": {
+          "pokemon": "Mimikyu PAL",
+          "hp": 70,
+          "damage": 0,
+          "energy": [],
+          "tools": [],
+          "mature": true
+        },
+        "bench": [
+          {
+            "pokemon": "Lillie's Clefairy ex JTG",
+            "hp": 190,
+            "damage": 0,
+            "energy": [
+              "Psychic Energy CRE"
+            ],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Shadow Rider Calyrex V CRE",
+            "hp": 210,
+            "damage": 0,
+            "energy": [],
+            "tools": [
+              "Float Stone BKT"
+            ],
+            "mature": true
+          },
+          {
+            "pokemon": "Lillie's Clefairy ex JTG",
+            "hp": 190,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Tapu Lele-GX GRI",
+            "hp": 170,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Regidrago V SIT",
+          "hp": 220,
+          "damage": 0,
+          "energy": [
+            "Grass Energy MEE",
+            "Grass Energy MEE",
+            "Grass Energy MEE",
+            "Grass Energy MEE"
+          ],
+          "tools": [],
+          "mature": true
+        },
+        "opposingBench": [
+          {
+            "pokemon": "Tapu Lele-GX GRI",
+            "hp": 170,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "ownHandCount": 5,
+        "ownDeckCount": 40,
+        "opposingHandCount": 4,
+        "opposingDiscardDragons": [],
+        "incumbentKind": "PlayCardAction",
+        "incumbentAttack": null,
+        "incumbentTarget": "Lillie's Clefairy ex JTG",
+        "alternative": "Lillie's Clefairy ex JTG",
+        "itemLocked": false,
+        "supporterUsed": false,
+        "manualUsed": false
+      }
+    },
+    {
+      "rank": 13,
+      "seed": 2744928800,
+      "cohort": "fresh",
+      "seat": 1,
+      "category": "wall",
+      "control": "win",
+      "branch": "win",
+      "turn": 3,
+      "ordinal": 58,
+      "matched": true,
+      "context": {
+        "turn": 3,
+        "stadium": "Silent Lab",
+        "active": {
+          "pokemon": "Shadow Rider Calyrex VMAX CRE",
+          "hp": 320,
+          "damage": 0,
+          "energy": [],
+          "tools": [
+            "Float Stone BKT"
+          ],
+          "mature": false
+        },
+        "bench": [
+          {
+            "pokemon": "Lillie's Clefairy ex JTG",
+            "hp": 190,
+            "damage": 0,
+            "energy": [
+              "Psychic Energy CRE",
+              "Psychic Energy CRE"
+            ],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Mimikyu PAL",
+            "hp": 70,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Lillie's Clefairy ex JTG",
+            "hp": 190,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Tapu Lele-GX GRI",
+            "hp": 170,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Tapu Lele-GX GRI",
+          "hp": 170,
+          "damage": 0,
+          "energy": [],
+          "tools": [],
+          "mature": true
+        },
+        "opposingBench": [
+          {
+            "pokemon": "Regidrago V SIT",
+            "hp": 220,
+            "damage": 0,
+            "energy": [
+              "Grass Energy MEE",
+              "Grass Energy MEE",
+              "Grass Energy MEE",
+              "Grass Energy MEE"
+            ],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "ownHandCount": 2,
+        "ownDeckCount": 40,
+        "opposingHandCount": 4,
+        "opposingDiscardDragons": [],
+        "incumbentKind": "RetreatAction",
+        "incumbentAttack": null,
+        "incumbentTarget": "Lillie's Clefairy ex JTG",
+        "alternative": "Mimikyu PAL",
+        "itemLocked": false,
+        "supporterUsed": false,
+        "manualUsed": true
+      }
+    },
+    {
+      "rank": 30,
+      "seed": 3488865138,
+      "cohort": "fresh",
+      "seat": 0,
+      "category": "fund",
+      "control": "win",
+      "branch": "win",
+      "turn": 2,
+      "ordinal": 28,
+      "matched": true,
+      "context": {
+        "turn": 2,
+        "stadium": "Sky Field",
+        "active": {
+          "pokemon": "Shadow Rider Calyrex V CRE",
+          "hp": 210,
+          "damage": 0,
+          "energy": [],
+          "tools": [
+            "Stealthy Hood UNB"
+          ],
+          "mature": false
+        },
+        "bench": [
+          {
+            "pokemon": "Shadow Rider Calyrex V CRE",
+            "hp": 210,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": false
+          },
+          {
+            "pokemon": "Lillie's Clefairy ex JTG",
+            "hp": 190,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": false
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Latias ex SSP",
+          "hp": 210,
+          "damage": 0,
+          "energy": [],
+          "tools": [],
+          "mature": true
+        },
+        "opposingBench": [
+          {
+            "pokemon": "Lillie's Clefairy ex JTG",
+            "hp": 190,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Unown AOR",
+            "hp": 60,
+            "damage": 0,
+            "energy": [
+              "Telepath [P] Energy M3"
+            ],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "ownHandCount": 8,
+        "ownDeckCount": 39,
+        "opposingHandCount": 6,
+        "opposingDiscardDragons": [],
+        "incumbentKind": "PlayCardAction",
+        "incumbentAttack": null,
+        "incumbentTarget": "Shadow Rider Calyrex V CRE",
+        "alternative": "Lillie's Clefairy ex JTG",
+        "itemLocked": false,
+        "supporterUsed": false,
+        "manualUsed": false
+      }
+    },
+    {
+      "rank": 30,
+      "seed": 3488865138,
+      "cohort": "fresh",
+      "seat": 0,
+      "category": "wall",
+      "control": "win",
+      "branch": "win",
+      "turn": 6,
+      "ordinal": 98,
+      "matched": true,
+      "context": {
+        "turn": 6,
+        "stadium": "Sky Field",
+        "active": {
+          "pokemon": "Shadow Rider Calyrex VMAX CRE",
+          "hp": 320,
+          "damage": 10,
+          "energy": [
+            "Psychic Energy CRE",
+            "Psychic Energy CRE",
+            "Psychic Energy CRE"
+          ],
+          "tools": [
+            "Float Stone BKT"
+          ],
+          "mature": true
+        },
+        "bench": [
+          {
+            "pokemon": "Shadow Rider Calyrex VMAX CRE",
+            "hp": 320,
+            "damage": 10,
+            "energy": [
+              "Psychic Energy CRE",
+              "Psychic Energy CRE",
+              "Psychic Energy CRE"
+            ],
+            "tools": [
+              "Stealthy Hood UNB"
+            ],
+            "mature": true
+          },
+          {
+            "pokemon": "Lillie's Clefairy ex JTG",
+            "hp": 190,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Wobbuffet PHF",
+            "hp": 110,
+            "damage": 0,
+            "energy": [
+              "Psychic Energy CRE"
+            ],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Unown AOR",
+          "hp": 60,
+          "damage": 0,
+          "energy": [
+            "Telepath [P] Energy M3"
+          ],
+          "tools": [],
+          "mature": true
+        },
+        "opposingBench": [
+          {
+            "pokemon": "Lillie's Clefairy ex JTG",
+            "hp": 190,
+            "damage": 130,
+            "energy": [
+              "Telepath [P] Energy M3"
+            ],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Latias ex SSP",
+            "hp": 210,
+            "damage": 10,
+            "energy": [
+              "Psychic Energy MEE"
+            ],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Lillie's Clefairy ex JTG",
+            "hp": 190,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "ownHandCount": 5,
+        "ownDeckCount": 25,
+        "opposingHandCount": 7,
+        "opposingDiscardDragons": [],
+        "incumbentKind": "AttackAction",
+        "incumbentAttack": "Max Geist",
+        "incumbentTarget": null,
+        "alternative": "Wobbuffet PHF",
+        "itemLocked": false,
+        "supporterUsed": false,
+        "manualUsed": true
+      }
+    },
+    {
+      "rank": 30,
+      "seed": 3488865138,
+      "cohort": "fresh",
+      "seat": 1,
+      "category": "fund",
+      "control": "loss",
+      "branch": "loss",
+      "turn": 1,
+      "ordinal": 18,
+      "matched": true,
+      "context": {
+        "turn": 1,
+        "stadium": "",
+        "active": {
+          "pokemon": "Shadow Rider Calyrex V CRE",
+          "hp": 210,
+          "damage": 0,
+          "energy": [],
+          "tools": [],
+          "mature": false
+        },
+        "bench": [
+          {
+            "pokemon": "Shadow Rider Calyrex V CRE",
+            "hp": 210,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": false
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Unown AOR",
+          "hp": 60,
+          "damage": 0,
+          "energy": [],
+          "tools": [],
+          "mature": false
+        },
+        "opposingBench": [],
+        "ownHandCount": 6,
+        "ownDeckCount": 44,
+        "opposingHandCount": 6,
+        "opposingDiscardDragons": [],
+        "incumbentKind": "PlayCardAction",
+        "incumbentAttack": null,
+        "incumbentTarget": "Shadow Rider Calyrex V CRE",
+        "alternative": "Shadow Rider Calyrex V CRE",
+        "itemLocked": false,
+        "supporterUsed": false,
+        "manualUsed": false
+      }
+    },
+    {
+      "rank": 30,
+      "seed": 3488865138,
+      "cohort": "fresh",
+      "seat": 1,
+      "category": "wall",
+      "control": "loss",
+      "branch": "loss",
+      "turn": 3,
+      "ordinal": 68,
+      "matched": true,
+      "context": {
+        "turn": 3,
+        "stadium": "",
+        "active": {
+          "pokemon": "Shadow Rider Calyrex V CRE",
+          "hp": 210,
+          "damage": 0,
+          "energy": [
+            "Psychic Energy CRE"
+          ],
+          "tools": [
+            "Float Stone BKT"
+          ],
+          "mature": true
+        },
+        "bench": [
+          {
+            "pokemon": "Shadow Rider Calyrex V CRE",
+            "hp": 210,
+            "damage": 0,
+            "energy": [
+              "Psychic Energy CRE"
+            ],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Mimikyu PAL",
+            "hp": 70,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Lillie's Clefairy ex JTG",
+            "hp": 190,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": false
+          },
+          {
+            "pokemon": "Tapu Lele-GX GRI",
+            "hp": 170,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": false
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Latias ex SSP",
+          "hp": 210,
+          "damage": 0,
+          "energy": [],
+          "tools": [],
+          "mature": true
+        },
+        "opposingBench": [
+          {
+            "pokemon": "Lillie's Clefairy ex JTG",
+            "hp": 190,
+            "damage": 0,
+            "energy": [
+              "Psychic Energy MEE",
+              "Psychic Energy MEE"
+            ],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Tapu Lele-GX GRI",
+            "hp": 170,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Squawkabilly ex PAL",
+            "hp": 160,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Dedenne GX UNB",
+            "hp": 160,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Crobat V DAA",
+            "hp": 180,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "ownHandCount": 5,
+        "ownDeckCount": 38,
+        "opposingHandCount": 5,
+        "opposingDiscardDragons": [],
+        "incumbentKind": "AttackAction",
+        "incumbentAttack": "Shadow Mist",
+        "incumbentTarget": null,
+        "alternative": "Mimikyu PAL",
+        "itemLocked": false,
+        "supporterUsed": false,
+        "manualUsed": true
+      }
+    },
+    {
+      "rank": 10,
+      "seed": 1057979033,
+      "cohort": "diagnostic",
+      "seat": 0,
+      "category": "fund",
+      "control": "win",
+      "branch": "win",
+      "turn": 1,
+      "ordinal": 13,
+      "matched": true,
+      "context": {
+        "turn": 1,
+        "stadium": "",
+        "active": {
+          "pokemon": "Shadow Rider Calyrex V CRE",
+          "hp": 210,
+          "damage": 0,
+          "energy": [],
+          "tools": [],
+          "mature": false
+        },
+        "bench": [
+          {
+            "pokemon": "Lillie's Clefairy ex JTG",
+            "hp": 190,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": false
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Regidrago V SIT",
+          "hp": 220,
+          "damage": 0,
+          "energy": [],
+          "tools": [],
+          "mature": false
+        },
+        "opposingBench": [],
+        "ownHandCount": 6,
+        "ownDeckCount": 45,
+        "opposingHandCount": 6,
+        "opposingDiscardDragons": [],
+        "incumbentKind": "PlayCardAction",
+        "incumbentAttack": null,
+        "incumbentTarget": "Lillie's Clefairy ex JTG",
+        "alternative": "Shadow Rider Calyrex V CRE",
+        "itemLocked": false,
+        "supporterUsed": false,
+        "manualUsed": false
+      }
+    },
+    {
+      "rank": 13,
+      "seed": 4080905471,
+      "cohort": "fresh",
+      "seat": 0,
+      "category": "fund",
+      "control": "loss",
+      "branch": "loss",
+      "turn": 1,
+      "ordinal": 14,
+      "matched": true,
+      "context": {
+        "turn": 1,
+        "stadium": "",
+        "active": {
+          "pokemon": "Mimikyu PAL",
+          "hp": 70,
+          "damage": 0,
+          "energy": [],
+          "tools": [],
+          "mature": false
+        },
+        "bench": [
+          {
+            "pokemon": "Shadow Rider Calyrex V CRE",
+            "hp": 210,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": false
+          },
+          {
+            "pokemon": "Wobbuffet PHF",
+            "hp": 110,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": false
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Budew ASC",
+          "hp": 30,
+          "damage": 0,
+          "energy": [],
+          "tools": [],
+          "mature": false
+        },
+        "opposingBench": [],
+        "ownHandCount": 5,
+        "ownDeckCount": 45,
+        "opposingHandCount": 6,
+        "opposingDiscardDragons": [],
+        "incumbentKind": "PlayCardAction",
+        "incumbentAttack": null,
+        "incumbentTarget": "Mimikyu PAL",
+        "alternative": "Shadow Rider Calyrex V CRE",
+        "itemLocked": false,
+        "supporterUsed": false,
+        "manualUsed": false
+      }
+    },
+    {
+      "rank": 13,
+      "seed": 4080905471,
+      "cohort": "fresh",
+      "seat": 1,
+      "category": "fund",
+      "control": "win",
+      "branch": "win",
+      "turn": 4,
+      "ordinal": 62,
+      "matched": true,
+      "context": {
+        "turn": 4,
+        "stadium": "",
+        "active": {
+          "pokemon": "Lillie's Clefairy ex JTG",
+          "hp": 190,
+          "damage": 0,
+          "energy": [
+            "Psychic Energy CRE"
+          ],
+          "tools": [
+            "Float Stone BKT"
+          ],
+          "mature": true
+        },
+        "bench": [
+          {
+            "pokemon": "Marshadow UNB",
+            "hp": 80,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Shadow Rider Calyrex V CRE",
+            "hp": 210,
+            "damage": 0,
+            "energy": [],
+            "tools": [
+              "Stealthy Hood UNB"
+            ],
+            "mature": true
+          },
+          {
+            "pokemon": "Shadow Rider Calyrex V CRE",
+            "hp": 210,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Girafarig LOT",
+            "hp": 90,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Regidrago VSTAR SIT",
+          "hp": 280,
+          "damage": 0,
+          "energy": [
+            "Fire Energy MEE",
+            "Grass Energy MEE",
+            "Grass Energy MEE"
+          ],
+          "tools": [],
+          "mature": true
+        },
+        "opposingBench": [
+          {
+            "pokemon": "Budew ASC",
+            "hp": 30,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "ownHandCount": 6,
+        "ownDeckCount": 36,
+        "opposingHandCount": 5,
+        "opposingDiscardDragons": [],
+        "incumbentKind": "PlayCardAction",
+        "incumbentAttack": null,
+        "incumbentTarget": "Lillie's Clefairy ex JTG",
+        "alternative": "Shadow Rider Calyrex V CRE",
+        "itemLocked": false,
+        "supporterUsed": false,
+        "manualUsed": false
+      }
+    },
+    {
+      "rank": 13,
+      "seed": 4080905471,
+      "cohort": "fresh",
+      "seat": 1,
+      "category": "wall",
+      "control": "win",
+      "branch": "win",
+      "turn": 4,
+      "ordinal": 81,
+      "matched": true,
+      "context": {
+        "turn": 4,
+        "stadium": "",
+        "active": {
+          "pokemon": "Lillie's Clefairy ex JTG",
+          "hp": 190,
+          "damage": 0,
+          "energy": [
+            "Psychic Energy CRE",
+            "Psychic Energy CRE"
+          ],
+          "tools": [
+            "Float Stone BKT"
+          ],
+          "mature": true
+        },
+        "bench": [
+          {
+            "pokemon": "Marshadow UNB",
+            "hp": 80,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Shadow Rider Calyrex VMAX CRE",
+            "hp": 320,
+            "damage": 0,
+            "energy": [
+              "Psychic Energy CRE",
+              "Psychic Energy CRE"
+            ],
+            "tools": [
+              "Stealthy Hood UNB"
+            ],
+            "mature": false
+          },
+          {
+            "pokemon": "Shadow Rider Calyrex VMAX CRE",
+            "hp": 320,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": false
+          },
+          {
+            "pokemon": "Girafarig LOT",
+            "hp": 90,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Mimikyu PAL",
+            "hp": 70,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": false
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Regidrago VSTAR SIT",
+          "hp": 280,
+          "damage": 0,
+          "energy": [
+            "Fire Energy MEE",
+            "Grass Energy MEE",
+            "Grass Energy MEE"
+          ],
+          "tools": [],
+          "mature": true
+        },
+        "opposingBench": [
+          {
+            "pokemon": "Budew ASC",
+            "hp": 30,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "ownHandCount": 3,
+        "ownDeckCount": 31,
+        "opposingHandCount": 5,
+        "opposingDiscardDragons": [],
+        "incumbentKind": "AttackAction",
+        "incumbentAttack": "Full Moon Rondo",
+        "incumbentTarget": null,
+        "alternative": "Mimikyu PAL",
+        "itemLocked": false,
+        "supporterUsed": false,
+        "manualUsed": true
+      }
+    },
+    {
+      "rank": 30,
+      "seed": 772419157,
+      "cohort": "fresh",
+      "seat": 0,
+      "category": "fund",
+      "control": "loss",
+      "branch": "win",
+      "turn": 4,
+      "ordinal": 64,
+      "matched": true,
+      "context": {
+        "turn": 4,
+        "stadium": "Sky Field",
+        "active": {
+          "pokemon": "Tapu Lele-GX GRI",
+          "hp": 170,
+          "damage": 0,
+          "energy": [
+            "Psychic Energy CRE"
+          ],
+          "tools": [
+            "Float Stone BKT"
+          ],
+          "mature": true
+        },
+        "bench": [
+          {
+            "pokemon": "Shadow Rider Calyrex V CRE",
+            "hp": 210,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Lillie's Clefairy ex JTG",
+            "hp": 190,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Latias ex SSP",
+          "hp": 210,
+          "damage": 0,
+          "energy": [],
+          "tools": [
+            "Forest Seal Stone SIT"
+          ],
+          "mature": true
+        },
+        "opposingBench": [
+          {
+            "pokemon": "Lillie's Clefairy ex JTG",
+            "hp": 190,
+            "damage": 0,
+            "energy": [
+              "Psychic Energy MEE"
+            ],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Dialga-GX UPR",
+            "hp": 180,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Dedenne GX UNB",
+            "hp": 160,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Squawkabilly ex PAL",
+            "hp": 160,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Crobat V DAA",
+            "hp": 180,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Lillie's Clefairy ex JTG",
+            "hp": 190,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Empoleon V BST",
+            "hp": 210,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "ownHandCount": 7,
+        "ownDeckCount": 40,
+        "opposingHandCount": 4,
+        "opposingDiscardDragons": [],
+        "incumbentKind": "PlayCardAction",
+        "incumbentAttack": null,
+        "incumbentTarget": "Shadow Rider Calyrex V CRE",
+        "alternative": "Lillie's Clefairy ex JTG",
+        "itemLocked": false,
+        "supporterUsed": false,
+        "manualUsed": false
+      }
+    },
+    {
+      "rank": 30,
+      "seed": 772419157,
+      "cohort": "fresh",
+      "seat": 0,
+      "category": "wall",
+      "control": "loss",
+      "branch": "win",
+      "turn": 4,
+      "ordinal": 80,
+      "matched": true,
+      "context": {
+        "turn": 4,
+        "stadium": "Sky Field",
+        "active": {
+          "pokemon": "Tapu Lele-GX GRI",
+          "hp": 170,
+          "damage": 0,
+          "energy": [
+            "Psychic Energy CRE"
+          ],
+          "tools": [
+            "Float Stone BKT"
+          ],
+          "mature": true
+        },
+        "bench": [
+          {
+            "pokemon": "Shadow Rider Calyrex V CRE",
+            "hp": 210,
+            "damage": 0,
+            "energy": [
+              "Psychic Energy CRE"
+            ],
+            "tools": [
+              "Forest Seal Stone SIT"
+            ],
+            "mature": true
+          },
+          {
+            "pokemon": "Lillie's Clefairy ex JTG",
+            "hp": 190,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Shadow Rider Calyrex V CRE",
+            "hp": 210,
+            "damage": 0,
+            "energy": [],
+            "tools": [
+              "Stealthy Hood UNB"
+            ],
+            "mature": false
+          },
+          {
+            "pokemon": "Latias ex SSP",
+            "hp": 210,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": false
+          },
+          {
+            "pokemon": "Girafarig LOT",
+            "hp": 90,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": false
+          },
+          {
+            "pokemon": "Mimikyu PAL",
+            "hp": 70,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": false
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Latias ex SSP",
+          "hp": 210,
+          "damage": 0,
+          "energy": [],
+          "tools": [
+            "Forest Seal Stone SIT"
+          ],
+          "mature": true
+        },
+        "opposingBench": [
+          {
+            "pokemon": "Lillie's Clefairy ex JTG",
+            "hp": 190,
+            "damage": 0,
+            "energy": [
+              "Psychic Energy MEE"
+            ],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Dialga-GX UPR",
+            "hp": 180,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Dedenne GX UNB",
+            "hp": 160,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Squawkabilly ex PAL",
+            "hp": 160,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Crobat V DAA",
+            "hp": 180,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Lillie's Clefairy ex JTG",
+            "hp": 190,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Empoleon V BST",
+            "hp": 210,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "ownHandCount": 2,
+        "ownDeckCount": 36,
+        "opposingHandCount": 4,
+        "opposingDiscardDragons": [],
+        "incumbentKind": "RetreatAction",
+        "incumbentAttack": null,
+        "incumbentTarget": "Shadow Rider Calyrex V CRE",
+        "alternative": "Mimikyu PAL",
+        "itemLocked": false,
+        "supporterUsed": false,
+        "manualUsed": true
+      }
+    },
+    {
+      "rank": 30,
+      "seed": 772419157,
+      "cohort": "fresh",
+      "seat": 1,
+      "category": "fund",
+      "control": "win",
+      "branch": "win",
+      "turn": 3,
+      "ordinal": 39,
+      "matched": true,
+      "context": {
+        "turn": 3,
+        "stadium": "Dimension Valley",
+        "active": {
+          "pokemon": "Shadow Rider Calyrex V CRE",
+          "hp": 210,
+          "damage": 0,
+          "energy": [],
+          "tools": [
+            "Float Stone BKT"
+          ],
+          "mature": true
+        },
+        "bench": [
+          {
+            "pokemon": "Shadow Rider Calyrex V CRE",
+            "hp": 210,
+            "damage": 0,
+            "energy": [],
+            "tools": [
+              "Forest Seal Stone SIT"
+            ],
+            "mature": true
+          },
+          {
+            "pokemon": "Marshadow UNB",
+            "hp": 80,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Lillie's Clefairy ex JTG",
+            "hp": 190,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Girafarig LOT",
+            "hp": 90,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "opposingActive": {
+          "pokemon": "Latias ex SSP",
+          "hp": 210,
+          "damage": 0,
+          "energy": [],
+          "tools": [],
+          "mature": true
+        },
+        "opposingBench": [
+          {
+            "pokemon": "Lillie's Clefairy ex JTG",
+            "hp": 190,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Crobat V DAA",
+            "hp": 180,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Dialga-GX UPR",
+            "hp": 180,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          },
+          {
+            "pokemon": "Mimikyu GRI",
+            "hp": 70,
+            "damage": 0,
+            "energy": [],
+            "tools": [],
+            "mature": true
+          }
+        ],
+        "ownHandCount": 5,
+        "ownDeckCount": 40,
+        "opposingHandCount": 3,
+        "opposingDiscardDragons": [],
+        "incumbentKind": "PlayCardAction",
+        "incumbentAttack": null,
+        "incumbentTarget": "Lillie's Clefairy ex JTG",
+        "alternative": "Shadow Rider Calyrex V CRE",
+        "itemLocked": false,
+        "supporterUsed": false,
+        "manualUsed": false
+      }
+    }
+  ]
+}
