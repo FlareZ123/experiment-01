@@ -64,7 +64,7 @@ function chooseOwnerPayment(prompt,hand,pending,board,funded,turn,v2,v4=false){
  return chooseCost(pool,prompt.options.min,board,funded,null,{turn,v2,v4});
 }
 function nativeOptions(mode,seat){
- if(!['rules','tactical','setup','setup2','setup3','setup4'].includes(mode))throw Error('invalid Raichu mode');
+ if(!['rules','tactical','setup','setup2','setup3','setup4','setup5'].includes(mode))throw Error('invalid Raichu mode');
  const base={electroRainDamageCorrection:true,electrodeGXEnergyCorrection:true};
  return mode==='rules'?base:{...base,electrodeGXPrizeTradePolicy:true,raichuSightToolPolicy:true,raichuPrizeAllocationPolicy:true,rank4RaichuCompressorSeat:seat,rank4RaichuRopePivotSeat:seat,rank4RaichuBombRecipientSeat:seat};
 }
