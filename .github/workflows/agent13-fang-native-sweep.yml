@@ -40,7 +40,7 @@ jobs:
           npm ci --no-audit --no-fund
           npm run compile
       - name: Native rules and policy tests
-        run: node --test tests/agent13-regidrago-shred-policy.test.cjs tests/agent13-fang-policy.test.cjs tests/agent13-phantom-fang-paper-hooks.native.test.cjs tests/prompt-integrity.test.cjs tests/discard-energy-prompt-resolver.test.cjs
+        run: node --test tests/agent13-fang-setup-shield.test.cjs tests/agent13-regidrago-shred-policy.test.cjs tests/agent13-fang-policy.test.cjs tests/agent13-phantom-fang-paper-hooks.native.test.cjs tests/prompt-integrity.test.cjs tests/discard-energy-prompt-resolver.test.cjs
       - name: Bounded paired candidate comparison
         env:
           VARIANTS: ${{ inputs.variants }}
@@ -57,11 +57,11 @@ jobs:
             CAP=$(jq -er '.cap | tostring' "$request")
             RANK_SEED_MODE=$(jq -r '.rankSeedMode // "shared"' "$request")
           fi
-          node simulation/twinleaf/2026-12/agent13-fang-native-sweep.cjs "$VARIANTS" "$RANKS" "$SEEDS" "$CAP" "${RANK_SEED_MODE:-shared}"
+          node simulation/twinleaf/2026-12/agent13-fang-native-sweep.cjs "$VARIANTS" "$RANKS" "$SEEDS" "$CAP" "${RANK_SEED_MODE:-shared}" v6 paper-counters source-continuations-v2 safe-summary
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: agent13-fang-sweep
-          path: artifacts/agent13-fang-sweep/
+          path: artifacts/agent13-fang-sweep/summary.json
           if-no-files-found: warn
           retention-days: 30

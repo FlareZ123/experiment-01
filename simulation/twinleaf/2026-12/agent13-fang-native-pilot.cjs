@@ -155,7 +155,7 @@ function donorLossValue(c,drago,control){
     if(['Guzma','Faba','Team Flare Grunt','Plumeria','VS Seeker','Counter Catcher'].includes(c.name))return 105;}
   return 0;
 }
-function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,directAware=false,directTempo=false,directVessel=false,directUtility=false,directPiers=false,directAttack=false,directOpening=false,directHybrid=false,directEconomy=false,directArven=false,directResilient=false,directConversion=false,directClaydol=false,directOpeningTempo=false,directDenial=false}={}){
+function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,directAware=false,directTempo=false,directVessel=false,directUtility=false,directPiers=false,directAttack=false,directOpening=false,directHybrid=false,directEconomy=false,directArven=false,directResilient=false,directConversion=false,directClaydol=false,directOpeningTempo=false,directDenial=false,directSetupBoost=false,directSetupShield=false}={}){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,RetreatAction,UseAbilityAction,UseStadiumAction,PassTurnAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -258,6 +258,8 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
   };
   function discardValue(p,c){
     const n=c.name,k=p.hand.cards.filter(x=>x.name===n).length;
+    if(directSetupBoost&&n==='Boost Shake')return turn<=2&&ownBoard(p).some(x=>EVO.has(name(x)))?(k>1?25:-90):65;
+    if(directSetupShield&&n==='Big Parasol')return turn<=6&&/Regidrago|Dragapult/.test(ownBoard(other(stateRef,p)).map(name).join(' '))&&!count(p,MACH)?(k>1?25:-75):45;
     if(phantom){
       if(n===ZO||n===ZOR)return k>2?30:-110;
       if(payloads.includes(n)&&!discarded(p,n)&&!(n===RAT&&count(p,BASIC)&&!count(p,RAT))&&!(n===GARB&&count(p,TRUB)&&!count(p,GARB)))return 110;
@@ -396,6 +398,8 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
     const needsLaser=poisonMissing&&!held(p,LASER)&&!p.cannotPlayItemCards&&(readyRat||readyBench);
     const needsGust=active===RAT&&(attackPaid(s,p)||canFund)&&p.getPrizeLeft()>o.getPrizeLeft()&&!p.cannotPlayItemCards&&!held(p,'Counter Catcher')&&!poisonable(p,o.active,st)&&o.bench.some(x=>occupied(x)&&poisonable(p,x,st));
     const scores=arvenBundlePriorities({missingCapsule,tmTargets,needsFloat,missingBasic,needsBall,needsLaser,needsGust,immediateFang});
+    if(directSetupShield&&s.turn<=6&&ownBoard(o).some(x=>/Regidrago|Dragapult/.test(name(x)))&&!count(p,MACH)&&p.bench.some(occupied)&&active!==BON&&!tools(p.active).length&&!held(p,'Big Parasol')&&st!=='Jamming Tower'&&!tools(o.active).some(c=>c.name==='Tool Jammer'))scores['Big Parasol']=155;
+    if(directSetupBoost&&s.turn===2&&!held(p,'Boost Shake')&&ownBoard(p).some(x=>EVO.has(name(x)))&&!tmTargets&&!readyRat&&!readyBench)scores['Boost Shake']=125;
     if(directConversion&&active!==RAT&&readyBench){
       const idx=readyRatIndex(s,p,o,st);
       if(canRetreatTo(s,p,idx))delete scores[FLOAT];

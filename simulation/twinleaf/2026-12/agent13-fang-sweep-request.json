@@ -1,8 +1,8 @@
 {
-  "variants": "v16e,catchpenny21",
-  "ranks": "1,7,10,21,24,32",
-  "seeds": "615441221,2198268337",
-  "cap": 400,
+  "variants": "v16rt,v20s,v20p,v20sp",
+  "ranks": "10,13,18,30",
+  "seeds": "3872491163,1818537246",
   "rankSeedMode": "decorrelated",
-  "reason": "Shared candidate architecture/pilot comparison after the same-list V16 economy result: Fang V16E versus Agent48 CatchPenny v21 on identical authenticated source lists, rank-specific opponent pilots, engine, fresh decorrelated seeds and crossed seats. Candidate list and candidate pilot stay bundled; rank9 deferred until its tactical worker is native-integrated."
+  "cap": 600,
+  "reason": "Opening protection factorial, paper counter semantics, common strong source pilots and both seats; no private traces."
 }
