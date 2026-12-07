@@ -1,0 +1,90 @@
+{
+  "schema": "agent37-opening-native-fork-v1",
+  "candidate": "results/aichi-2026/2026-12/agent31-lean-glasses-v1.json",
+  "candidatePolicy": "6 Dec LeanGlasses base common-field stack",
+  "sourcePolicyByRank": {
+    "10": "regidrago-v6",
+    "13": "regidrago-v6",
+    "18": "regidrago-v6",
+    "30": "rank30-engine2"
+  },
+  "blocks": [
+    {
+      "rank": 13,
+      "seed": 2493659756,
+      "cohort": "diagnostic"
+    },
+    {
+      "rank": 18,
+      "seed": 689420918,
+      "cohort": "diagnostic"
+    },
+    {
+      "rank": 30,
+      "seed": 112266581,
+      "cohort": "diagnostic"
+    },
+    {
+      "rank": 10,
+      "seed": 1057979033,
+      "cohort": "diagnostic"
+    },
+    {
+      "rank": 10,
+      "seed": 136788589,
+      "cohort": "fresh"
+    },
+    {
+      "rank": 10,
+      "seed": 324143873,
+      "cohort": "fresh"
+    },
+    {
+      "rank": 13,
+      "seed": 2744928800,
+      "cohort": "fresh"
+    },
+    {
+      "rank": 13,
+      "seed": 4080905471,
+      "cohort": "fresh"
+    },
+    {
+      "rank": 18,
+      "seed": 571794133,
+      "cohort": "fresh"
+    },
+    {
+      "rank": 18,
+      "seed": 4014326569,
+      "cohort": "fresh"
+    },
+    {
+      "rank": 30,
+      "seed": 3488865138,
+      "cohort": "fresh"
+    },
+    {
+      "rank": 30,
+      "seed": 772419157,
+      "cohort": "fresh"
+    }
+  ],
+  "seats": [
+    0,
+    1
+  ],
+  "maxGlobalTurn": 6,
+  "maxBranchesPerCell": 5,
+  "categories": [
+    "core",
+    "search",
+    "draw",
+    "door",
+    "fund",
+    "pivot",
+    "wall"
+  ],
+  "selection": "First observed native-valid alternative of each category at a meaningful incumbent root. Branch the first five categories in ascending root ordinal (ties in category order). No selection on baseline winner. Control and instrumented baseline must match exact native root ledger and ephemeral actor-observation digest. Historical branch rescues are debugging evidence only; fresh opportunity incidence separate from conditional outcomes.",
+  "privacy": "No full state capture. Only summary files are uploaded. Native intermediate files stored in temporary directories, removed after each replay. Internal actor-view and prompt-choice digests are never published."
+}
