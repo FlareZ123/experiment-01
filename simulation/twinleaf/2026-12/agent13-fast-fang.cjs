@@ -48,7 +48,7 @@ function installFastFang(ai,seat,{directFastRulebox=false}={}){
  const {GamePhase}=native('game/store/state/state');
  const {StateUtils}=native('game/store/state-utils');
  const {GameMessage}=native('game/game-message');
- const {TrainerType,SpecialCondition}=native('game/store/card/card-types');
+ const {TrainerType,SpecialCondition,CardType}=native('game/store/card/card-types');
  const id=seat===0?101:202,old=ai.decodeNextAction.bind(ai),audit=[];
  const board={player:PlayerType.ANY,slot:SlotType.BOARD,index:0},at=(slot,index=0)=>({player:PlayerType.BOTTOM_PLAYER,slot,index}),active=at(SlotType.ACTIVE);
  const valid=(s,a)=>{try{return !!ai.isValidAction(s,a)}catch{return false}};
@@ -66,7 +66,7 @@ function installFastFang(ai,seat,{directFastRulebox=false}={}){
  const hh=hand(p).map(c=>c.name).filter(n=>!(toolBlocked(s,o)||cards(p.active?.tools).length)&&n==='Float Stone'?true:n!=='Float Stone');
  return {activeRat,benchRat:i>=0,ratIndex:i,pivot:!!pivot,poisoned:o.active?.specialConditions?.includes(SpecialCondition.POISONED),hand:hh};
  };
- const open=(s,p,o)=>!p.cannotPlaySpecialEnergyCards&&!targetBlocked({stadium:st(s),energy:cards(o.active?.energies).map(c=>c.name),tools:cards(o.active?.tools).map(c=>c.name),abilities:o.active.noAbilities?[]:(pk(o.active)?.powers??[]).map(a=>a.name),espeon:own(o).some(x=>name(x)==='Espeon VMAX'&&!x.noAbilities),metalProtected:own(o).some(x=>name(x)==='Cobalion-GX'&&!x.noAbilities)&&(pk(o.active)?.cardType??[]).includes('M')});
+ const open=(s,p,o)=>!p.cannotPlaySpecialEnergyCards&&!targetBlocked({stadium:st(s),energy:cards(o.active?.energies).map(c=>c.name),tools:cards(o.active?.tools).map(c=>c.name),abilities:o.active.noAbilities?[]:(pk(o.active)?.powers??[]).map(a=>a.name),espeon:own(o).some(x=>name(x)==='Espeon VMAX'&&!x.noAbilities),metalProtected:own(o).some(x=>name(x)==='Cobalion-GX'&&!x.noAbilities)&&(pk(o.active)?.cardType??[]).includes(CardType.METAL)});
  const propose=(s,p,n,target,kind,extra={})=>{
  const k=n+':'+kind;if(tried.has(k))return null;
  const i=hand(p).findIndex(c=>c.name===n);if(i<0)return null;

@@ -7,6 +7,7 @@ const {resolveManifest}=require('../resolve-field.cjs');
 const {runMatch}=require('../headless.cjs');
 const {installFangPilot}=require('./agent13-fang-native-pilot.cjs');
 const {installFangSetupShield}=require('./agent13-fang-setup-shield.cjs');
+const {installFastFang}=require('./agent13-fast-fang.cjs');
 const {installCaptureAttachmentDedup}=require('./agent47-capture-attachment-dedup.cjs');
 const {installCynthiaDiscardContinuation}=require('./agent47-cynthia-discard-continuation.cjs');
 const {installFangCountersPaperHook,registerClaydol}=require('./agent47-fang-counters-paper-hook.cjs');
@@ -81,6 +82,8 @@ const arms={
  v16ar:{absoluteFile:'results/decks/2026-12/agent47/direct-fang-v16-arven-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true,directResilient:true},
  v16r:{absoluteFile:'results/decks/2026-12/agent47/direct-fang-v16-resilient-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true,directResilient:true},
  v16rt:{absoluteFile:'results/decks/2026-12/agent47/direct-fang-v16-resilient-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true,directResilient:true,directOpeningTempo:true},
+ v21s:{file:'direct-fang-v21s-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true,directResilient:true,directOpeningTempo:true,directFastFang:true},
+ v21a:{file:'direct-fang-v21a-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true,directResilient:true,directOpeningTempo:true,directFastFang:true,directFastRulebox:true},
  v20s:{file:'direct-fang-v20s-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true,directResilient:true,directOpeningTempo:true,directSetupBoost:true,directSetupShield:false},
  v20p:{file:'direct-fang-v20p-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true,directResilient:true,directOpeningTempo:true,directSetupBoost:false,directSetupShield:true},
  v20sp:{file:'direct-fang-v20sp-60.json',directAware:true,directTempo:true,directPiers:true,directAttack:true,directOpening:true,directHybrid:true,directEconomy:true,directArven:true,directResilient:true,directOpeningTempo:true,directSetupBoost:true,directSetupShield:true},
@@ -96,16 +99,19 @@ const captureAttachmentDedup=args[7]==='source-continuations-v2';
 const sourcePromptContinuations=args[7]==='source-continuations'||captureAttachmentDedup;
 const safeSummary=args[8]==='safe-summary';
 const diagnosticFull=args[8]==='full';
+const cells=args[9]?args[9].split(',').map(x=>x.split(':').map(Number)):null;
+if(cells&&(!safeSummary||rankSeedMode!=='shared'||cells.some(x=>x.length!==2||!ranks.includes(x[0])||!Number.isSafeInteger(x[1])||x[1]<0||x[1]>0xffffffff)||new Set(cells.map(x=>x.join(':'))).size!==cells.length))throw Error('Invalid focal cell list');
+const seedsForRank=rank=>cells?cells.filter(x=>x[0]===rank).map(x=>x[1]):seeds;
 const rankSeed=(base,rank)=>rankSeedMode==='decorrelated'?crypto.createHash('sha256').update('agent13-fang-v1:'+base+':'+rank).digest().readUInt32BE(0):base;
 if(!['paper-counters','legacy-damage'].includes(fangSemantics)||!['v1','v6'].includes(dragoSource)||!['shared','decorrelated'].includes(rankSeedMode)||!variants.length||variants.length>(safeSummary?4:2)||variants.some(x=>!arms[x])||
    ranks.some(x=>!field.decks.some(d=>d.rank===x))||new Set(ranks).size!==ranks.length||
    !seeds.length||seeds.length>4||seeds.some(x=>!Number.isSafeInteger(x)||x<0||x>0xffffffff)||
-   ranks.length*seeds.length*variants.length*2>120||!Number.isSafeInteger(cap)||cap<20||cap>900)
+   (cells?cells.length:ranks.length*seeds.length)*variants.length*2>120||!Number.isSafeInteger(cap)||cap<20||cap>900)
   throw Error('Invalid bounded sweep parameters (at most 120 games)');
 const pin=git(['rev-parse','HEAD:vendor/twinleaf']);
 if(git(['-C','vendor/twinleaf','rev-parse','HEAD'])!==pin)throw Error('Wrong submodule checkout');
 const outDir='artifacts/agent13-fang-sweep';fs.mkdirSync(outDir,{recursive:true});
-const result={researchSha:git(['rev-parse','HEAD']),twinleafGitlink:pin,variants,ranks,seeds,rankSeedMode,dragoSource,fangSemantics,sourcePromptContinuations,captureAttachmentDedup,safeSummary,cap,unknownRanks:[23,25,28],evidenceClass:'developmental only; not qualified',outcomes:[]};
+const result={researchSha:git(['rev-parse','HEAD']),twinleafGitlink:pin,variants,ranks,seeds,rankSeedMode,dragoSource,fangSemantics,sourcePromptContinuations,captureAttachmentDedup,safeSummary,cells,cap,unknownRanks:[23,25,28],evidenceClass:'developmental only; not qualified',outcomes:[]};
 function save(){fs.writeFileSync(path.join(outDir,'summary.json'),JSON.stringify(result,null,2)+'\n');}
 function resolve(deck,label){
  const d=resolveManifest({source:label,decks:[{...deck,cards:deck.cards.map(c=>({...c,name:c.nativeName||c.name}))}]},{allowEquivalentBasicEnergies:true,allowJapanesePromoHooks:true,allowClaydolHook:!!arms[label]?.claydol}).decks[0];
@@ -130,11 +136,11 @@ for(const variant of variants){
 for(const rank of ranks){
  let opp;const source=field.decks.find(d=>d.rank===rank),policy=opponentPolicy(rank);
  try{opp=resolve(source,'rank '+rank);}catch(e){result.outcomes.push({rank,archetype:source.archetype,resolutionError:safeSummary?'resolution-error':String(e)});save();continue;}
- for(const baseSeed of seeds)for(const variant of variants)for(const seat of [0,1]){
+ for(const baseSeed of seedsForRank(rank))for(const variant of variants)for(const seat of [0,1]){
   const seed=rankSeed(baseSeed,rank);
   const own=decks.get(variant);if(!own)continue;
   const label=variant+'-r'+rank+'-s'+seed+'-seat'+seat;
-  let ownAudit=[],setupAudit=[],opponentAudit=[],sourcePromptAudit=[],captureAudit=[],restores=[],row={label,variant,rank,archetype:source.archetype,seed,baseSeed,seat,opponentPolicy:policy.label};
+  let ownAudit=[],setupAudit=[],fastAudit=[],opponentAudit=[],sourcePromptAudit=[],captureAudit=[],restores=[],row={label,variant,rank,archetype:source.archetype,seed,baseSeed,seat,opponentPolicy:policy.label};
   try{
    if(captureAttachmentDedup)restores.push(installCaptureAttachmentDedup(captureAudit));
    if(fangSemantics==='paper-counters')restores.push(installFangCountersPaperHook());
@@ -152,7 +158,7 @@ for(const rank of ranks){
     hisuianHeavyBallPrizeShuffleCorrection:true,distinctAttachTargetsCorrection:true,enforceVisiblePlayLockBothSeats:true,visiblePlayLockBasicBenchFallback:true,
     captureStartingBoard:!safeSummary,captureNativeAbortEvidence:!safeSummary,captureDecisionTrace:!safeSummary,capturePublicAttackTransitions:true,captureFinalPublicBoard:true,
     captureFullStateTrace:full,fullStateTraceLimits:{maxSteps:cap,maxDepth:8,maxNodes:50000},
-    onRootAgentsCreated:agents=>{if(arms[variant].wallV21){const wallAudit=installWallV21(agents[seat],seat,own.cardIds);ownAudit=arms[variant].fangAttack?[...wallAudit,installFangPilot(agents[seat],seat,{directAttack:true})]:wallAudit;}else {ownAudit=installFangPilot(agents[seat],seat,arms[variant]);if(arms[variant].directSetupBoost||arms[variant].directSetupShield)setupAudit=installFangSetupShield(agents[seat],seat,arms[variant]);}opponentAudit=policy.install(agents[1-seat],1-seat,opp.cardIds);if(sourcePromptContinuations)sourcePromptAudit=installCynthiaDiscardContinuation(agents[1-seat],1-seat);}
+    onRootAgentsCreated:agents=>{if(arms[variant].wallV21){const wallAudit=installWallV21(agents[seat],seat,own.cardIds);ownAudit=arms[variant].fangAttack?[...wallAudit,installFangPilot(agents[seat],seat,{directAttack:true})]:wallAudit;}else {ownAudit=installFangPilot(agents[seat],seat,arms[variant]);if(arms[variant].directSetupBoost||arms[variant].directSetupShield)setupAudit=installFangSetupShield(agents[seat],seat,arms[variant]);if(arms[variant].directFastFang)fastAudit=installFastFang(agents[seat],seat,arms[variant]);}opponentAudit=policy.install(agents[1-seat],1-seat,opp.cardIds);if(sourcePromptContinuations)sourcePromptAudit=installCynthiaDiscardContinuation(agents[1-seat],1-seat);}
    });
    if(arms[variant].wallV21)ownAudit=ownAudit.flatMap(a=>Array.isArray(a)?a:[]);
    const ownAttacks=game.attackTrace.filter(x=>x.seat===seat);
@@ -188,6 +194,7 @@ for(const rank of ranks){
      attacks:ownAttacks.map(x=>({turn:x.turn,attack:x.attack,pokemon:x.activePokemon})),
      opponentAttacks:game.attackTrace.filter(x=>x.seat===1-seat).map(x=>({turn:x.turn,attack:x.attack,pokemon:x.activePokemon})),
      setupBoostPlays:setupAudit.filter(x=>x.why==='boost-shake-play').length,setupBoostSelections:setupAudit.filter(x=>x.why==='boost-search-selected').map(x=>({turn:x.turn,evolution:x.evolution})),setupParasolPlays:setupAudit.filter(x=>x.why==='attach-active-parasol').length,
+     fastSalvatorePlays:fastAudit.filter(x=>x.why==='salvatore').length,fastSalvatoreSelections:fastAudit.filter(x=>x.why==='salvatore-raticate-selected').length,fastSecretBoxPlays:fastAudit.filter(x=>x.why==='box').length,fastEntryDraws:fastAudit.filter(x=>['dedenne','fast-squawk-draw'].includes(x.why)).length,fastLelePlays:fastAudit.filter(x=>x.why==='lele').length,
      fullStateTraceCaptured:!!game.fullStateTrace,fullStateTraceError:game.fullStateTraceCaptureError||null};
    if(!safeSummary){const {fullStateTrace,fullStateTraceText,...small}=game;
    fs.writeFileSync(path.join(outDir,label+'.game.json.gz'),zlib.gzipSync(JSON.stringify({...small,ownAudit,opponentAudit})));
@@ -195,7 +202,7 @@ for(const rank of ranks){
   }catch(e){row={...row,finished:false,error:String(e?.stack||e),nativeAbortEvidence:e?.nativeAbortEvidence??null,fullStateTraceCaptureError:e?.fullStateTraceCaptureError??null,ownAudit,opponentAudit};if(!safeSummary&&e?.fullStateTraceText)fs.writeFileSync(path.join(outDir,label+'.abort.full-state.txt.gz'),zlib.gzipSync(e.fullStateTraceText));}
   finally{for(const restore of restores.reverse())restore();}
   if(safeSummary){
-   const keys=['label','variant','rank','archetype','seed','baseSeed','seat','opponentPolicy','finished','winnerRaw','win','turns','actions','firstTurnSlot','prizesRemaining','fangFinishes','firstFangFinishTurn','primaryMissingObserved','avoidedUnpoisonedFuel','cleanupAttacks','splitFangAttacks','openTargetGusts','avoidedExpiringTM','economyAttackFallbacks','economyPersistentFallbacks','economyPasses','discardEnergyPromptFallbacks','arvenUses','piersUses','chipKnockoutProposals','mightyenaKoProposals','candidateDeckHash','opponentDeckHash','transformations','vesselUses','attacks','opponentAttacks','setupBoostPlays','setupBoostSelections','setupParasolPlays','fullStateTraceCaptured'];
+   const keys=['label','variant','rank','archetype','seed','baseSeed','seat','opponentPolicy','finished','winnerRaw','win','turns','actions','firstTurnSlot','prizesRemaining','fangFinishes','firstFangFinishTurn','primaryMissingObserved','avoidedUnpoisonedFuel','cleanupAttacks','splitFangAttacks','openTargetGusts','avoidedExpiringTM','economyAttackFallbacks','economyPersistentFallbacks','economyPasses','discardEnergyPromptFallbacks','arvenUses','piersUses','chipKnockoutProposals','mightyenaKoProposals','candidateDeckHash','opponentDeckHash','transformations','vesselUses','attacks','opponentAttacks','setupBoostPlays','setupBoostSelections','setupParasolPlays','fastSalvatorePlays','fastSalvatoreSelections','fastSecretBoxPlays','fastEntryDraws','fastLelePlays','fullStateTraceCaptured'];
    const clean=Object.fromEntries(keys.filter(k=>Object.hasOwn(row,k)).map(k=>[k,row[k]]));
    if(row.endReason)clean.endReason=/^[\w -]{1,60}$/.test(row.endReason)?row.endReason:'other';
    if(row.error)clean.error='native-exception';

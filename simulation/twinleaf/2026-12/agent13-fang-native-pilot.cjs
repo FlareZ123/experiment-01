@@ -155,7 +155,7 @@ function donorLossValue(c,drago,control){
     if(['Guzma','Faba','Team Flare Grunt','Plumeria','VS Seeker','Counter Catcher'].includes(c.name))return 105;}
   return 0;
 }
-function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,directAware=false,directTempo=false,directVessel=false,directUtility=false,directPiers=false,directAttack=false,directOpening=false,directHybrid=false,directEconomy=false,directArven=false,directResilient=false,directConversion=false,directClaydol=false,directOpeningTempo=false,directDenial=false,directSetupBoost=false,directSetupShield=false}={}){
+function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,directAware=false,directTempo=false,directVessel=false,directUtility=false,directPiers=false,directAttack=false,directOpening=false,directHybrid=false,directEconomy=false,directArven=false,directResilient=false,directConversion=false,directClaydol=false,directOpeningTempo=false,directDenial=false,directSetupBoost=false,directSetupShield=false,directFastFang=false}={}){
   const {PlayCardAction,PlayerType,SlotType}=engine('game/store/actions/play-card-action');
   const {AttackAction,RetreatAction,UseAbilityAction,UseStadiumAction,PassTurnAction}=engine('game/store/actions/game-actions');
   const {ResolvePromptAction}=engine('game/store/actions/resolve-prompt-action');
@@ -175,6 +175,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
       return n==='Cleffa'&&p.hand.cards.length<=3&&!count(p,RAT)?50:-20;
     }
     if(directClaydol&&n===BAL){const k=stageCount(p,BAL,CLAY)+selected.filter(c=>c.name===BAL).length;return k===0?86:k===1&&stageCount(p,BASIC,RAT)<2?42:-25;}
+    if(directFastFang&&n===BON&&!count(p,BON)&&!selected.some(c=>c.name===BON)&&held(p,CAP))return 130;
     if(directHybrid&&n===BON&&!count(p,BON)&&!selected.some(c=>c.name===BON)&&(held(p,CAP)||held(p,GH)&&ghPayable(stateRef,p,hand(p,GH))))return 145;
     if(directAttack&&n==='Poochyena'&&wantsVmax(other(stateRef,p)))return !stageCount(p,'Poochyena',MIGHT)&&!selected.some(c=>c.name===n)?(anyVMAX(other(stateRef,p))?110:74):-30;
     if(directUtility&&n==='Girafarig'&&!count(p,n)&&!selected.some(c=>c.name===n)&&free(p)>=0&&stageCount(p,BASIC,RAT)>=1&&stageCount(p,TRUB,GARB)>=1&&other(stateRef,p)?.discard.cards.some(c=>donorLossValue(c,wantsMach(other(stateRef,p)),visibleControl(other(stateRef,p)))>=145))return 45;
@@ -221,7 +222,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
   // absence. We never inspect p.prizes or p.deck outside that prompt.
   let seenDeckNames=null,missingReported=false;
   const knownAbsent=(p,n)=>seenDeckNames!==null&&!seenDeckNames.has(n)&&!held(p,n)&&!count(p,n)&&!discarded(p,n);
-  const primaryMissing=p=>!count(p,GARB)&&knownAbsent(p,TRUB);
+  const primaryMissing=p=>!directFastFang&&!count(p,GARB)&&knownAbsent(p,TRUB);
   function rememberVisible(p){
     if(!seenDeckNames)return;
     for(const c of [...p.hand.cards,...p.discard.cards,...ownBoard(p).map(pokemon)])if(c?.name)seenDeckNames.add(c.name);
@@ -258,6 +259,12 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
   };
   function discardValue(p,c){
     const n=c.name,k=p.hand.cards.filter(x=>x.name===n).length;
+    if(directFastFang){
+      if(n==='Salvatore')return turn<=2&&count(p,BASIC)&&!count(p,RAT)&&!held(p,RAT)?(k>1?20:-95):k>1?55:15;
+      if(n==='Secret Box')return turn<=6?(k>1?20:-80):20;
+      if(n===LASER&&!poisonEngine(p,stadium(stateRef)))return k>2?25:-90;
+      if(['Tapu Lele-GX','Dedenne-GX','Squawkabilly ex'].includes(n))return turn<=2?15:65;
+    }
     if(directSetupBoost&&n==='Boost Shake')return turn<=2&&ownBoard(p).some(x=>EVO.has(name(x)))?(k>1?25:-90):65;
     if(directSetupShield&&n==='Big Parasol')return turn<=6&&/Regidrago|Dragapult/.test(ownBoard(other(stateRef,p)).map(name).join(' '))&&!count(p,MACH)?(k>1?25:-75):45;
     if(phantom){
@@ -335,7 +342,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
     if(stageCount(p,BASIC,RAT)===0&&!held(p,BASIC))return BASIC;
     if(directHybrid&&held(p,CAP)&&!count(p,BON)&&!held(p,BON)&&!knownAbsent(p,BON)&&free(p)>=0&&!poisonEngine(p,stadium(stateRef)))return BON;
     if(directAware&&primaryMissing(p)&&!count(p,BON)&&!held(p,BON)&&!knownAbsent(p,BON)&&free(p)>=0)return BON;
-    if(!count(p,GARB)&&!count(p,BON)&&!count(p,TRUB)&&!held(p,TRUB)&&(!directAware||!knownAbsent(p,TRUB)))return TRUB;
+    if(!directFastFang&&!count(p,GARB)&&!count(p,BON)&&!count(p,TRUB)&&!held(p,TRUB)&&(!directAware||!knownAbsent(p,TRUB)))return TRUB;
     if(count(p,BASIC)&&!count(p,RAT)&&!held(p,RAT))return RAT;
     if(count(p,TRUB)&&!count(p,GARB)&&!held(p,GARB))return GARB;
     if(!poisonEngine(p,true)&&held(p,CAP)&&!count(p,BON)&&!held(p,BON))return BON;
