@@ -2,7 +2,7 @@
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {runPanel}=require('../2026-11/agent48-mew-relay-native-panel.cjs');
 const ranks=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,24,26,27,29,30,31,32],rank=Number(process.argv[2]),seed=Number(process.argv[3]),seat=Number(process.argv[4]),arm=process.argv[5];
-if(!ranks.includes(rank)||![0,1].includes(seat)||!['lunarTrolley','lunarTrolleyGeneric','lunarPrime','lunarPrimeV2','lunarFlux','leanGlasses','espathraCompact'].includes(arm))throw Error('invalid cell');
+if(!ranks.includes(rank)||![0,1].includes(seat)||!['lunarTrolley','lunarTrolleyGeneric','lunarPrime','lunarPrimeV2','lunarFlux','leanGlasses','espathraCompact','lunarPsystrikeGeneric','lunarPsystrike'].includes(arm))throw Error('invalid cell');
 const tmp=fs.mkdtempSync(path.join(process.env.RUNNER_TEMP||os.tmpdir(),'lunar-'));
 const baseline=['leanGlasses','espathraCompact'].includes(arm);
 const source={regidragoPilot:'v7',thornsPilot:'v4',...(rank===30?{rank30Tactics:'engine2'}:{}),...(process.env.LUNAR_FIELD==='1'?{...([3,7].includes(rank)?{stallOpponent:true}:{}),...([4,17].includes(rank)?{raichuPilot:'setup2'}:{}),...(rank===2?{rank2Pilot:'native-lock-v2'}:{}),...(rank===15?{rank15Pilot:'dual-lock-v2'}:{}),...(rank===26?{rank26Pilot:true}:{}),...(rank===31?{rank31Pilot:'lock-bomb-v6'}:{})}: {})};

@@ -1,0 +1,11 @@
+'use strict';
+const assert=require('node:assert/strict'),{psystrikeOpportunity:p,fundingNeed:f}=require('./agent45-lunar-psystrike.cjs');
+assert.equal(p({barrier:true,reduction:0,hp:280,weakness:true}),true);
+assert.equal(p({barrier:true,reduction:0,hp:280,weakness:false}),false);
+assert.equal(p({barrier:true,reduction:0,hp:280,weakness:true,gxUsed:true}),false);
+assert.equal(p({barrier:false,reduction:0,hp:280,weakness:true}),false);
+assert.equal(f({energy:0,patches:2,discard:2,manual:true,donors:0,active:false}),true);
+assert.equal(f({energy:0,patches:2,discard:1,manual:true,donors:0,active:false}),false);
+assert.equal(f({energy:1,patches:2,discard:2,manual:true,donors:0,active:true}),false);
+assert.equal(f({energy:1,patches:1,discard:1,manual:true,donors:0,active:false}),true);
+console.log('Psystrike gate tests passed');
