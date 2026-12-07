@@ -769,7 +769,7 @@ function installFangPilot(ai,seat,{phantom=false,tempo=false,bonnetOnly=false,di
           canFinish:occupied(x)&&!counterEffectBlocked(x,st)&&(st==='Jamming Tower'||!hasCapsule(x))&&(laser||koga||ability)};
       });
       const pick=choosePrizeUpgrade({ownPrizes:p.getPrizeLeft(),oppPrizes:o.getPrizeLeft(),activeYield,ready,currentFinishes:freePoisonKO||poisonRoute(p,o,st),targets});
-      if(pick){const a=play(s,p,'Counter Catcher','fang-prize-upgrade',board,{kind:'fang-prize-upgrade',index:pick.index});if(a){audit.push({turn:s.turn,why:'fang-prize-upgrade-target',yield:pick.yield,activeYield});return a;}}
+      if(pick&&(!freePoisonKO||pick.yield>=p.getPrizeLeft())){const a=play(s,p,'Counter Catcher','fang-prize-upgrade',board,{kind:'fang-prize-upgrade',index:pick.index});if(a){audit.push({turn:s.turn,why:'fang-prize-upgrade-target',yield:pick.yield,activeYield});return a;}}
     }
     if(directAttack&&!poisoned(o.active)&&!hooded(o.active,st)&&(safeChip||s.turn<=6)){
       for(const x of rs.filter(x=>name(x.s)===GARB&&st||name(x.s)===BON&&hasCapsule(x.s)&&safeChip&&ownHp!==null&&ownHp>10)){
