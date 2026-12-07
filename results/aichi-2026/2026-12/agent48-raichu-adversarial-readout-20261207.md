@@ -122,3 +122,23 @@ Run [47827736369](https://github.com/FlareZ123/experiment-01/actions/runs/478277
 
 ### Escape-solvent policy correction (36/36 terminal)
 Run [47828376452](https://github.com/FlareZ123/experiment-01/actions/runs/47828376452), a4916a7. Stock 12/12, proactive v1 11/12, guarded v2 12/12. Regression pair 3410568452 rank17 seat0: stock T22 win, v1 T30 deck-out with opponent six prizes remaining, v2 T22 win. Guard no forced Wob promotion, selects only an actually prepaid/Float Stone pivot. Old diagnostic 3726081495 seat1 all three win, guarded T21 vs stock T23 vs v1 T13; not a new independent result. Fresh eight per arm all win, no demonstrated advantage of guard over stock. Artifacts 16064645866,16064455611,16064360445,16064050825,16063578419,16063234084. Adopt guard rather than proactive v1 for future *experimental* policy comparisons; no candidate promotion. Actual opening and card-search actions still create policy variance; preserve stock baseline.
+
+### MimeLab construction: restore Silent Lab, exchange duplicate wall (72/72 terminal)
+Run [47829003827](https://github.com/FlareZ123/experiment-01/actions/runs/47829003827), e029562. Fixed 60 [MimeLab](agent48-lean-mime-lab-v1.json), candidate hash 3084a5f41e6645cee1c5c9c7c05a80b9d5b9e43c51911a7f0c69bf89fcf5b790. Three arms matched: LeanGlasses 18/24, Mime stock 18/24, MimeLab stock 18/24. Fresh subset 12/16,13/16,12/16; diagnostics 6/8,5/8,6/8. MimeLab exactly reproduces baseline W/L in all 24 paired seats (distinct hash and turns, not same list), whereas Mime stock changes ten (five gains/five losses). Restoring Lab and cutting Mimikyu reverses rank3 diagnostic stall loss and rank7 fresh stall loss, but loses original Raichu rescue and the new fresh rank3 gain. This is a tradeoff, not promotion. All raw artifacts:
+
+| Rank | Seed | Cohort | LeanGlasses | Mime stock | MimeLab stock | Artifact |
+|---:|---:|---|:---:|:---:|:---:|---:|
+|7|2393461120|fresh|WW|WL|WW|16064980364|
+|29|2644459980|fresh|WL|WW|WL|16064881067|
+|10|794815041|diagnostic|WL|LW|WL|16064656650|
+|4|1515091141|fresh|WW|WW|WW|16064581413|
+|18|555464649|diagnostic|WW|WL|WW|16064248214|
+|3|3688601194|diagnostic|WW|WL|WW|16064241268|
+|20|2310653168|fresh|WW|WW|WW|16064233091|
+|17|3726081495|diagnostic|WL|WW|WL|16064047745|
+|10|1925086189|fresh|LW|WL|LW|16063998330|
+|6|1326738075|fresh|WW|WW|WW|16063886326|
+|17|3948331161|fresh|WW|WW|WW|16063302989|
+|3|3121916631|fresh|LL|LW|LL|16063616956|
+
+Final targeted 36-game comparison at 8091911: MimeLab guarded versus same list stock and original baseline, 4 diagnostic blocks and 2 fresh blocks; no promotion without evidence. Source setup5 retained against Raichu. 
