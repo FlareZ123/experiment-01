@@ -1,14 +1,25 @@
 'use strict';
 
+const {isCanonicalCardTypeName}=require('../../twinleaf/native-card-type-names.cjs');
+
 const INIT_SCHEMA = 'aichi-policy-worker-init-v2';
 const READY_SCHEMA = 'aichi-policy-worker-ready-v3';
 const REQUEST_SCHEMA = 'aichi-policy-request-v2';
 const RESPONSE_SCHEMA = 'aichi-policy-response-v5';
 const POLICY_AUDIT_SCHEMA = 'agent6-policy-audit-v1';
-const OBSERVATION_SCHEMA = 'aichi-actor-observation-v4-ability-lock-order';
-const PROMPT_SCHEMA = 'aichi-owner-prompt-projection-v3';
+const OBSERVATION_SCHEMA = 'aichi-actor-observation-v5-printing-identity-tags';
+const PROMPT_SCHEMA = 'aichi-owner-prompt-projection-v4-printing-identity';
 const EVENT_RECEIPT_VERSION = 'agent8-public-event-receipt-v3-turn-stamped';
-const FRONTIER_SCHEMA = 'aichi-action-frontier-v1';
+const FRONTIER_SCHEMA = 'aichi-action-frontier-v2-printing-identity';
+const ACCEPTED_OBSERVATION_SCHEMAS = new Set([
+  OBSERVATION_SCHEMA, 'aichi-actor-observation-v4-ability-lock-order'
+]);
+const ACCEPTED_PROMPT_SCHEMAS = new Set([
+  PROMPT_SCHEMA, 'aichi-owner-prompt-projection-v3'
+]);
+const ACCEPTED_FRONTIER_SCHEMAS = new Set([
+  FRONTIER_SCHEMA, 'aichi-action-frontier-v1'
+]);
 const ABSTENTION_REASON_CODEBOOK_VERSION = 'agent49-v3-abstention-reasons-v1';
 const PUBLIC_ABSTENTION_REASON_CODE = 'POLICY_ABSTAINED';
 const ABSTENTION_REASON_CODES = Object.freeze([
@@ -193,18 +204,26 @@ const ACTOR_KEYS = [
   'pendingOwnerDeckSearch', 'ownHand', 'ownPublic', 'opponentPublic',
   'ownTurnResources', 'ownerK1'
 ];
-const ACTOR_OPTIONAL_KEYS = ['turnSeat'];
+const ACTOR_OPTIONAL_KEYS = ['turnSeat', 'ownHandIdentities'];
 const PLAYER_KEYS = [
   'active', 'bench', 'stadium', 'discard', 'lostZone', 'resolvingSupporter',
   'publicHand', 'prizeSlots', 'publicTurnRestrictions', 'handCount', 'deckCount', 'prizeCount'
+];
+const PLAYER_OPTIONAL_KEYS = [
+  'stadiumDirection', 'stadiumIdentities', 'discardIdentities',
+  'lostZoneIdentities', 'resolvingSupporterIdentities', 'publicHandIdentities'
 ];
 const POKEMON_KEYS = [
   'printing', 'name', 'hp', 'damage', 'lastPlayedOrEvolvedTurn', 'printed',
   'specialConditions', 'publicRestrictions', 'evolutionPrintings', 'energies',
   'tools', 'attacks', 'abilities', 'abilityDetails', 'abilitySuppressions'
 ];
-const POKEMON_OPTIONAL_KEYS = ['abilityLockActivationOrder'];
+const POKEMON_OPTIONAL_KEYS = [
+  'abilityLockActivationOrder', 'printingIdentity',
+  'evolutionPrintingIdentities', 'energyIdentities', 'toolIdentities'
+];
 const PRINTED_KEYS = ['stage', 'subtypes', 'types', 'retreatCost', 'weakness', 'resistance'];
+const PRINTED_OPTIONAL_KEYS = ['tags'];
 const PUBLIC_RESTRICTION_KEYS = [
   'cannotAttackNextTurn', 'cannotUseAttacksNextTurn', 'blockedAttackNameNextTurn',
   'blockedAttackNameUntilLeavesActive', 'onlyAllowedAttackNameNextTurn',
@@ -327,6 +346,39 @@ function scalarOrNull(value) {
 function stringArray(value) {
   if (!Array.isArray(value) || value.length > 2048 ||
       value.some(item => typeof item !== 'string' || item.length > 512)) fail('BAD_STRING_ARRAY');
+}
+function cardTypeArray(value, requireCanonicalNames = false) {
+  if (!Array.isArray(value) || value.length > 2048) fail('BAD_CARD_TYPE_ARRAY');
+  for (const item of value) {
+    if (requireCanonicalNames) {
+      if (!isCanonicalCardTypeName(item)) fail('UNKNOWN_CARD_TYPE');
+    } else if (!(boundedString(item, null, 128) ||
+        (Number.isSafeInteger(item) && item >= 0 && item <= 255))) {
+      fail('BAD_CARD_TYPE_ARRAY');
+    }
+  }
+}
+function cardTypeValue(value, requireCanonicalNames = false) {
+  if (requireCanonicalNames) {
+    if (!isCanonicalCardTypeName(value)) fail('UNKNOWN_CARD_TYPE');
+  } else if (!(boundedString(value, null, 128) ||
+      (Number.isSafeInteger(value) && value >= 0 && value <= 255))) {
+    fail('BAD_CARD_TYPE');
+  }
+}
+function validatePrintingIdentity(value) {
+  exactKeys(value, ['set', 'setNumber']);
+  for (const key of ['set', 'setNumber']) {
+    if (!(value[key] === null || boundedString(value[key], null, 128))) {
+      fail('BAD_PRINTING_IDENTITY');
+    }
+  }
+  if (value.setNumber !== null && value.set === null) fail('INCOMPLETE_PRINTING_IDENTITY');
+}
+function validatePrintingIdentityArray(identities, printings) {
+  if (!Array.isArray(identities) || !Array.isArray(printings) ||
+      identities.length !== printings.length) fail('BAD_PRINTING_IDENTITY_ALIGNMENT');
+  for (const identity of identities) validatePrintingIdentity(identity);
 }
 // Native Twinleaf SpecialCondition values are numeric codes 0..4.
 // Retain the named form for existing worker/test fixtures, but reject other numbers.
@@ -461,7 +513,7 @@ function validateActionMetadata(value) {
   }
   return value;
 }
-function validatePokemonSlot(slot, allowConcealed) {
+function validatePokemonSlot(slot, allowConcealed, options = {}) {
   if (slot === null) return;
   if (!isRecord(slot)) fail('BAD_POKEMON_SLOT');
   if (allowConcealed && slot.concealed === true) {
@@ -476,17 +528,47 @@ function validatePokemonSlot(slot, allowConcealed) {
   if (!boundedString(slot.printing, null, 256) || !boundedString(slot.name, null, 128)) fail('BAD_POKEMON_IDENTITY');
   if (!Number.isFinite(slot.hp) || !Number.isFinite(slot.damage)) fail('BAD_POKEMON_VITALS');
   if (slot.lastPlayedOrEvolvedTurn !== null && !Number.isSafeInteger(slot.lastPlayedOrEvolvedTurn)) fail('BAD_POKEMON_TURN');
-  exactKeys(slot.printed, PRINTED_KEYS);
-  if (!scalarOrNull(slot.printed.stage)) fail('BAD_PRINTED_STAGE');
-  for (const key of ['subtypes', 'types', 'retreatCost']) {
-    if (!Array.isArray(slot.printed[key])) fail('BAD_PRINTED_ARRAY');
-    assertBoundedJson(slot.printed[key]);
+  exactKeys(slot.printed, PRINTED_KEYS, PRINTED_OPTIONAL_KEYS);
+  if (options.requireNativeStage === true) {
+    const stage = slot.printed.stage;
+    if (!(stage === null ||
+        (Number.isSafeInteger(stage) && stage >= 0 && stage <= 11))) {
+      fail('BAD_PRINTED_STAGE');
+    }
+  } else if (!scalarOrNull(slot.printed.stage)) {
+    fail('BAD_PRINTED_STAGE');
   }
+  if (options.requirePrintedTags === true) {
+    if (!Array.isArray(slot.printed.tags)) fail('MISSING_PRINTED_TAGS');
+    stringArray(slot.printed.tags);
+  } else if (slot.printed.tags !== undefined) {
+    stringArray(slot.printed.tags);
+  }
+  if (options.requirePrintingIdentities === true && slot.printingIdentity === undefined) {
+    fail('MISSING_PRINTING_IDENTITY');
+  }
+  if (slot.printingIdentity !== undefined) validatePrintingIdentity(slot.printingIdentity);
+  for (const [identityKey, printingKey] of [
+    ['evolutionPrintingIdentities', 'evolutionPrintings'],
+    ['energyIdentities', 'energies'],
+    ['toolIdentities', 'tools']
+  ]) {
+    if (options.requirePrintingIdentities === true && slot[identityKey] === undefined) {
+      fail('MISSING_PRINTING_IDENTITY_ARRAY');
+    }
+    if (slot[identityKey] !== undefined) {
+      validatePrintingIdentityArray(slot[identityKey], slot[printingKey]);
+    }
+  }
+  stringArray(slot.printed.subtypes);
+  cardTypeArray(slot.printed.types, options.requireCanonicalCardTypes === true);
+  cardTypeArray(slot.printed.retreatCost, options.requireCanonicalCardTypes === true);
   for (const key of ['weakness', 'resistance']) {
     if (!Array.isArray(slot.printed[key])) fail('BAD_PRINTED_MODIFIERS');
     for (const row of slot.printed[key]) {
       exactKeys(row, ['type', 'value']);
-      if (!scalarOrNull(row.type) || !scalarOrNull(row.value)) fail('BAD_PRINTED_MODIFIER');
+      cardTypeValue(row.type, options.requireCanonicalCardTypes === true);
+      if (!scalarOrNull(row.value)) fail('BAD_PRINTED_MODIFIER');
     }
   }
   specialConditionArray(slot.specialConditions);
@@ -510,7 +592,7 @@ function validatePokemonSlot(slot, allowConcealed) {
         !(attack.text === null || typeof attack.text === 'string') ||
         typeof attack.gxAttack !== 'boolean' || typeof attack.barrage !== 'boolean' ||
         (attack.canUseOnFirstTurn !== undefined && typeof attack.canUseOnFirstTurn !== 'boolean')) fail('BAD_ATTACK_RECORD');
-    assertBoundedJson(attack.cost);
+    cardTypeArray(attack.cost, options.requireCanonicalCardTypes === true);
   }
   if (!Array.isArray(slot.abilityDetails)) fail('BAD_ABILITY_DETAILS');
   for (const ability of slot.abilityDetails) {
@@ -536,19 +618,50 @@ function validatePokemonSlot(slot, allowConcealed) {
     if (seen.size !== knownAbilityNames.size) fail('INCOMPLETE_ABILITY_SUPPRESSION_VIEW');
   }
 }
-function validatePublicPlayer(player, allowConcealed) {
-  exactKeys(player, PLAYER_KEYS, ['stadiumDirection']);
-  validatePokemonSlot(player.active, allowConcealed);
+function validatePublicPlayer(player, allowConcealed, options = {}) {
+  exactKeys(player, PLAYER_KEYS, PLAYER_OPTIONAL_KEYS);
+  validatePokemonSlot(player.active, allowConcealed, options);
   if (!Array.isArray(player.bench) || player.bench.length > 10) fail('BAD_BENCH');
-  for (const slot of player.bench) validatePokemonSlot(slot, allowConcealed);
+  for (const slot of player.bench) validatePokemonSlot(slot, allowConcealed, options);
   for (const key of ['stadium', 'discard', 'lostZone', 'resolvingSupporter']) stringArray(player[key]);
+  for (const [identityKey, printingKey] of [
+    ['stadiumIdentities', 'stadium'],
+    ['discardIdentities', 'discard'],
+    ['lostZoneIdentities', 'lostZone'],
+    ['resolvingSupporterIdentities', 'resolvingSupporter']
+  ]) {
+    if (options.requirePrintingIdentities === true && player[identityKey] === undefined) {
+      fail('MISSING_PRINTING_IDENTITY_ARRAY');
+    }
+    if (player[identityKey] !== undefined) {
+      validatePrintingIdentityArray(player[identityKey], player[printingKey]);
+    }
+  }
   if (!(player.stadiumDirection === undefined || player.stadiumDirection === null || player.stadiumDirection === 'up' || player.stadiumDirection === 'down')) fail('BAD_STADIUM_DIRECTION');
   if (player.publicHand !== null) stringArray(player.publicHand);
+  if (options.requirePrintingIdentities === true && player.publicHandIdentities === undefined) {
+    fail('MISSING_PRINTING_IDENTITY_ARRAY');
+  }
+  if (player.publicHandIdentities !== undefined) {
+    if (player.publicHand === null) {
+      if (player.publicHandIdentities !== null) fail('HIDDEN_PUBLIC_HAND_IDENTITY');
+    } else {
+      validatePrintingIdentityArray(player.publicHandIdentities, player.publicHand);
+    }
+  }
   if (!Array.isArray(player.prizeSlots)) fail('BAD_PRIZE_SLOTS');
   for (const slot of player.prizeSlots) {
-    exactKeys(slot, ['index'], ['printing']);
+    exactKeys(slot, ['index'], ['printing', 'printingIdentity']);
     if (!Number.isSafeInteger(slot.index) || slot.index < 0 || slot.index > 5 ||
         (slot.printing !== undefined && !boundedString(slot.printing, null, 256))) fail('BAD_PRIZE_SLOT');
+    if (options.requirePrintingIdentities === true &&
+        slot.printing !== undefined && slot.printingIdentity === undefined) {
+      fail('MISSING_PRINTING_IDENTITY');
+    }
+    if (slot.printingIdentity !== undefined) {
+      if (slot.printing === undefined) fail('PRINTING_IDENTITY_WITHOUT_PRINTING');
+      validatePrintingIdentity(slot.printingIdentity);
+    }
   }
   exactKeys(player.publicTurnRestrictions, PLAYER_RESTRICTION_KEYS, PLAYER_RESTRICTION_OPTIONAL_KEYS);
   for (const key of ['gxUsed', 'vstarUsed', 'cannotUseGXAttacks', 'pokemonPlayLocked',
@@ -566,7 +679,8 @@ function validatePublicPlayer(player, allowConcealed) {
   }
   if (!(player.publicTurnRestrictions.attackMaxEnergy === null ||
       (Number.isSafeInteger(player.publicTurnRestrictions.attackMaxEnergy) && player.publicTurnRestrictions.attackMaxEnergy >= 0))) fail('BAD_PLAYER_RESTRICTION');
-  stringArray(player.publicTurnRestrictions.ignoreAttackCostCardTypes);
+  cardTypeArray(player.publicTurnRestrictions.ignoreAttackCostCardTypes,
+    options.requireCanonicalCardTypes === true);
   const stadiumSuppression=player.publicTurnRestrictions.stadiumAndToolHaveNoEffectTurnsRemaining;
   if (!(stadiumSuppression===null ||
       (Number.isSafeInteger(stadiumSuppression)&&stadiumSuppression>=0)))
@@ -575,7 +689,7 @@ function validatePublicPlayer(player, allowConcealed) {
     if (!Number.isSafeInteger(player[key]) || player[key] < 0) fail('BAD_PUBLIC_COUNT');
   }
 }
-function validateActorObservation(view, seat) {
+function validateActorObservation(view, seat, options = {}) {
   exactKeys(view, ACTOR_KEYS, ACTOR_OPTIONAL_KEYS);
   if (view.turnSeat !== undefined &&
       !(view.turnSeat === null || view.turnSeat === 0 || view.turnSeat === 1)) {
@@ -589,8 +703,14 @@ function validateActorObservation(view, seat) {
   if (view.decisionKind === 'owner-prompt' && view.pendingPromptType === null) fail('PROMPT_TYPE_MISSING');
   if (view.pendingOwnerDeckSearch && (view.decisionKind !== 'owner-prompt' || view.pendingPromptType !== 'ChooseCardsPrompt')) fail('BAD_OWNER_DECK_SEARCH_FLAG');
   stringArray(view.ownHand);
-  validatePublicPlayer(view.ownPublic, false);
-  validatePublicPlayer(view.opponentPublic, view.phase === 0 || view.phase === 1);
+  if (options.requirePrintingIdentities === true && view.ownHandIdentities === undefined) {
+    fail('MISSING_PRINTING_IDENTITY_ARRAY');
+  }
+  if (view.ownHandIdentities !== undefined) {
+    validatePrintingIdentityArray(view.ownHandIdentities, view.ownHand);
+  }
+  validatePublicPlayer(view.ownPublic, false, options);
+  validatePublicPlayer(view.opponentPublic, view.phase === 0 || view.phase === 1, options);
   exactKeys(view.ownTurnResources, TURN_RESOURCE_KEYS);
   assertBoundedJson(view.ownTurnResources);
   if (view.ownerK1 !== null) {
@@ -853,8 +973,11 @@ function validatePrompt(prompt, seat) {
   if (prompt === null) return null;
   exactKeys(prompt, ['schema', 'actingSeat', 'promptType', 'description', 'source', 'choices', 'publicMetadata']);
   if (seat !== 0 && seat !== 1) fail('BAD_SEAT');
-  if (prompt.schema !== PROMPT_SCHEMA || prompt.actingSeat !== seat) fail('BAD_PROMPT_PROJECTION');
-  exactKeys(prompt.source, ['classification', 'sourceKind', 'sourcePrinting', 'effectName'], ['copiedSourcePrinting', 'copiedAttackName']);
+  if (!ACCEPTED_PROMPT_SCHEMAS.has(prompt.schema) || prompt.actingSeat !== seat) fail('BAD_PROMPT_PROJECTION');
+  exactKeys(prompt.source, ['classification', 'sourceKind', 'sourcePrinting', 'effectName'], [
+    'copiedSourcePrinting', 'copiedAttackName',
+    'sourcePrintingIdentity', 'copiedSourcePrintingIdentity'
+  ]);
   if (prompt.source.classification !== 'actor-choice') fail('NON_ACTOR_PROMPT_CLASS');
   if (!['card-effect', 'engine'].includes(prompt.source.sourceKind) ||
       !boundedString(prompt.source.effectName, null, 256)) fail('BAD_PROMPT_SOURCE');
@@ -863,6 +986,26 @@ function validatePrompt(prompt, seat) {
   for (const key of ['sourcePrinting', 'effectName', 'copiedSourcePrinting', 'copiedAttackName']) {
     if (prompt.source[key] !== undefined && prompt.source[key] !== null &&
         !boundedString(prompt.source[key], null, 256)) fail('BAD_PROMPT_SOURCE');
+  }
+  const requirePrintingIdentities = prompt.schema === PROMPT_SCHEMA;
+  if (requirePrintingIdentities &&
+      prompt.source.sourceKind === 'card-effect' &&
+      prompt.source.sourcePrinting !== null &&
+      prompt.source.sourcePrintingIdentity === undefined) {
+    fail('MISSING_PROMPT_SOURCE_PRINTING_IDENTITY');
+  }
+  if (requirePrintingIdentities &&
+      prompt.source.copiedSourcePrinting !== undefined &&
+      prompt.source.copiedSourcePrintingIdentity === undefined) {
+    fail('MISSING_PROMPT_COPIED_SOURCE_PRINTING_IDENTITY');
+  }
+  if (prompt.source.sourcePrintingIdentity !== undefined) {
+    if (prompt.source.sourcePrinting === null) fail('PRINTING_IDENTITY_WITHOUT_SOURCE');
+    validatePrintingIdentity(prompt.source.sourcePrintingIdentity);
+  }
+  if (prompt.source.copiedSourcePrintingIdentity !== undefined) {
+    if (prompt.source.copiedSourcePrinting === undefined) fail('PRINTING_IDENTITY_WITHOUT_SOURCE');
+    validatePrintingIdentity(prompt.source.copiedSourcePrintingIdentity);
   }
   const hasCopiedSource = prompt.source.copiedSourcePrinting !== undefined || prompt.source.copiedAttackName !== undefined;
   if (hasCopiedSource && prompt.source.sourceKind !== 'card-effect') fail('BAD_ENGINE_PROMPT_SOURCE');
@@ -885,9 +1028,29 @@ function validatePrompt(prompt, seat) {
   if (!Array.isArray(prompt.choices) || prompt.choices.length > 512) fail('BAD_PROMPT_CHOICES');
   uniqueTokens(prompt.choices, 'token');
   for (const choice of prompt.choices) {
-    exactKeys(choice, ['token', 'kind'], ['printing', 'label', 'publicMetadata']);
+    exactKeys(choice, ['token', 'kind'], [
+      'printing', 'printingIdentity', 'targetPrinting', 'targetPrintingIdentity',
+      'label', 'publicMetadata'
+    ]);
     if (!boundedString(choice.kind, /^[A-Za-z][A-Za-z0-9._-]{0,63}$/)) fail('BAD_CHOICE_KIND');
     if (choice.printing !== undefined && !boundedString(choice.printing, null, 256)) fail('BAD_CHOICE_PRINTING');
+    if (requirePrintingIdentities &&
+        choice.printing !== undefined && choice.printingIdentity === undefined) {
+      fail('MISSING_CHOICE_PRINTING_IDENTITY');
+    }
+    if (requirePrintingIdentities &&
+        choice.targetPrinting !== undefined && choice.targetPrintingIdentity === undefined) {
+      fail('MISSING_CHOICE_TARGET_PRINTING_IDENTITY');
+    }
+    if (choice.printingIdentity !== undefined) {
+      if (choice.printing === undefined) fail('PRINTING_IDENTITY_WITHOUT_CHOICE_PRINTING');
+      validatePrintingIdentity(choice.printingIdentity);
+    }
+    if (choice.targetPrinting !== undefined && !boundedString(choice.targetPrinting, null, 256)) fail('BAD_CHOICE_TARGET_PRINTING');
+    if (choice.targetPrintingIdentity !== undefined) {
+      if (choice.targetPrinting === undefined) fail('PRINTING_IDENTITY_WITHOUT_TARGET_PRINTING');
+      validatePrintingIdentity(choice.targetPrintingIdentity);
+    }
     if (choice.label !== undefined && !boundedString(choice.label, null, 256)) fail('BAD_CHOICE_LABEL');
     if (choice.publicMetadata !== undefined) validatePromptMetadata(choice.publicMetadata);
     const cm=choice.publicMetadata;
@@ -920,12 +1083,16 @@ function validatePrompt(prompt, seat) {
 
 function validateFrontier(frontier) {
   exactKeys(frontier, ['schema', 'items']);
-  if (frontier.schema !== FRONTIER_SCHEMA) fail('BAD_ACTION_FRONTIER_SCHEMA');
+  if (!ACCEPTED_FRONTIER_SCHEMAS.has(frontier.schema)) fail('BAD_ACTION_FRONTIER_SCHEMA');
+  const requirePrintingIdentities = frontier.schema === FRONTIER_SCHEMA;
   if (!Array.isArray(frontier.items) || frontier.items.length > 512) fail('BAD_ACTION_FRONTIER');
   uniqueTokens(frontier.items, 'token');
   const selectableTokens = new Set();
   for (const item of frontier.items) {
-    exactKeys(item, ['token', 'kind'], ['label', 'actorPrinting', 'targetPrinting', 'attackName', 'publicMetadata']);
+    exactKeys(item, ['token', 'kind'], [
+      'label', 'actorPrinting', 'actorPrintingIdentity',
+      'targetPrinting', 'targetPrintingIdentity', 'attackName', 'publicMetadata'
+    ]);
     if (!boundedString(item.kind, /^[A-Za-z][A-Za-z0-9._-]{0,63}$/) ||
         (!EXECUTABLE_ACTION_KINDS.has(item.kind) && !ANALYSIS_ONLY_ACTION_KINDS.has(item.kind))) {
       fail('BAD_ACTION_KIND');
@@ -933,6 +1100,22 @@ function validateFrontier(frontier) {
     if (EXECUTABLE_ACTION_KINDS.has(item.kind)) selectableTokens.add(item.token);
     for (const key of ['label', 'actorPrinting', 'targetPrinting', 'attackName']) {
       if (item[key] !== undefined && !boundedString(item[key], null, 256)) fail('BAD_ACTION_METADATA');
+    }
+    if (requirePrintingIdentities &&
+        item.actorPrinting !== undefined && item.actorPrintingIdentity === undefined) {
+      fail('MISSING_ACTION_PRINTING_IDENTITY');
+    }
+    if (requirePrintingIdentities &&
+        item.targetPrinting !== undefined && item.targetPrintingIdentity === undefined) {
+      fail('MISSING_ACTION_TARGET_PRINTING_IDENTITY');
+    }
+    if (item.actorPrintingIdentity !== undefined) {
+      if (item.actorPrinting === undefined) fail('PRINTING_IDENTITY_WITHOUT_ACTION_PRINTING');
+      validatePrintingIdentity(item.actorPrintingIdentity);
+    }
+    if (item.targetPrintingIdentity !== undefined) {
+      if (item.targetPrinting === undefined) fail('PRINTING_IDENTITY_WITHOUT_TARGET_PRINTING');
+      validatePrintingIdentity(item.targetPrintingIdentity);
     }
     if (item.publicMetadata !== undefined) validateActionMetadata(item.publicMetadata);
   }
@@ -949,8 +1132,13 @@ function validateRequest(message, init, expectedSequence, seenRequestIds) {
   if (seenRequestIds.has(message.requestId)) fail('DUPLICATE_REQUEST_ID');
   if (!Number.isSafeInteger(message.sequence) || message.sequence !== expectedSequence) fail('BAD_SEQUENCE');
   if (message.role !== init.role || message.seat !== init.seat) fail('ROLE_SEAT_CHANGED');
-  if (message.observationSchema !== OBSERVATION_SCHEMA) fail('BAD_OBSERVATION_SCHEMA');
-  validateActorObservation(message.observation, init.seat);
+  if (!ACCEPTED_OBSERVATION_SCHEMAS.has(message.observationSchema)) fail('BAD_OBSERVATION_SCHEMA');
+  validateActorObservation(message.observation, init.seat, {
+    requireCanonicalCardTypes: message.observationSchema === OBSERVATION_SCHEMA,
+    requirePrintedTags: message.observationSchema === OBSERVATION_SCHEMA,
+    requireNativeStage: message.observationSchema === OBSERVATION_SCHEMA,
+    requirePrintingIdentities: message.observationSchema === OBSERVATION_SCHEMA
+  });
   if (message.prompt !== null && message.observation.decisionKind !== 'owner-prompt') fail('PROMPT_ROOT_MISMATCH');
   if (message.prompt === null && message.observation.decisionKind === 'owner-prompt') fail('MISSING_PROMPT_PROJECTION');
   const prompt = validatePrompt(message.prompt, init.seat);
@@ -1150,6 +1338,8 @@ module.exports = {
   PROMPT_META_KEYS,
   scalarOrNull,
   stringArray,
+  validatePrintingIdentity,
+  validatePrintingIdentityArray,
   validateFlatMetadata,
   validatePromptMetadata,
   validateActionMetadata,
