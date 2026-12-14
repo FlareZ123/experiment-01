@@ -21,7 +21,7 @@ jobs:
       - name: Allow cancellation test and fail first attempt deliberately
         run: |
           if [ "$GITHUB_RUN_ATTEMPT" = 1 ]; then
-            sleep 15
+            sleep 90
             echo 'MCP_EXPECTED_FIRST_ATTEMPT_FAILURE'
             exit 1
           fi
