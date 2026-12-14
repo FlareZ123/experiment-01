@@ -1,0 +1,17 @@
+name: Agent1 push-trigger smoke test
+on:
+  push:
+    branches:
+      - ci/agent1
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify push event and exact checkout
+        run: python3 .github/ci/agent1-push-smoke.py
