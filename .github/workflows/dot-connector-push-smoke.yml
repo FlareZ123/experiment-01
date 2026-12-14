@@ -1,0 +1,16 @@
+name: Connector-only push smoke
+on:
+  push:
+    branches: [dot-indirect-actions-smoke-20261214-2342]
+    paths: ['.github/workflows/dot-connector-push-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Confirm push triggered this job
+        run: |
+          test "$GITHUB_EVENT_NAME" = push
+          echo "CONNECTOR_PUSH_SMOKE_OK"
